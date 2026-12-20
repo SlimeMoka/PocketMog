@@ -337,7 +337,7 @@ public sealed partial class Minigames
         pose.Tilt = dizzy > 0 ? MathF.Sin(t * 20) * 0.15f : 0;
         MogPainter.Draw(new Vg(dl, new Vector2(min.X + (catchX * size.X), floorY), scale * 0.9f), PlayLook(), pose, t);
 
-        Hud(dl, min, $"{Loc.T("game.score")}: {score}    {Loc.T("game.time")}: {Math.Max(0, (int)Math.Ceiling(CatchSeconds - catchTime))}");
+        Hud(dl, min, $"{Loc.T("game.score")}: {score}    {Loc.T("game.time")}: {Math.Max(0, (int)Math.Ceiling(CatchSeconds - catchTime))}", 1 - (catchTime / CatchSeconds));
         if (ended && Result != null)
             Banner(dl, min, size, Result);
     }
@@ -492,7 +492,7 @@ public sealed partial class Minigames
         pose.LookX = cupPhase == CupPhase.Shuffle ? MathF.Sin(t * 8) : 0;
         MogPainter.Draw(new Vg(dl, new Vector2(min.X + (size.X * 0.08f), min.Y + (size.Y * 0.98f)), scale * 0.5f), PlayLook(), pose, t);
 
-        Hud(dl, min, $"{Loc.T("game.round")}: {round}/5    {Loc.T("game.streak")}: {streak}");
+        Hud(dl, min, $"{Loc.T("game.round")}: {round}/5    {Loc.T("game.streak")}: {streak}    " + Loc.T("game.left", Math.Max(0, 5 - round)), 1 - (Math.Max(0, round - 1) / 5f));
         if (cupPhase == CupPhase.Pick)
             Banner(dl, min, size, Loc.T("game.cups_pick"), top: true);
         if (Result != null)
@@ -683,7 +683,7 @@ public sealed partial class Minigames
         var goalRounds = SimonGoal(Difficulty);
         var cleared = simonPhase is SimonPhase.Good or SimonPhase.Won ? melody.Count : melody.Count - 1;
         var left = goalRounds - cleared;
-        Hud(dl, min, Loc.T("game.simon_round", melody.Count, goalRounds) + "    " + (left > 0 ? Loc.T("game.simon_left", left) : Loc.T("game.simon_done")));
+        Hud(dl, min, Loc.T("game.simon_round", melody.Count, goalRounds) + "    " + (left > 0 ? Loc.T("game.simon_left", left) : Loc.T("game.simon_done")), 1 - ((float)cleared / goalRounds));
         RoundDots(dl, min + new Vector2(10, 38), goalRounds, cleared, simonPhase is SimonPhase.Listen or SimonPhase.Play ? melody.Count - 1 : -1, t);
         if (simonPhase == SimonPhase.Listen)
             Banner(dl, min, size, Loc.T("game.simon_listen"), top: true, y: size.Y - 30);
@@ -703,6 +703,16 @@ public sealed partial class Minigames
         GameDifficulty.Normal => (0.34f, 0.32f, 1.8f, 0f),
         _ => (0.28f, 0.38f, 1.6f, 0.08f),
     };
+
+    /// <summary>Nubes que hay que pasar para terminar el vuelo.</summary>
+    public static int FlightGoalFor(GameDifficulty d) => d switch
+    {
+        GameDifficulty.Easy => 20,
+        GameDifficulty.Normal => 25,
+        _ => 30,
+    };
+
+    private int FlightGoal => FlightGoalFor(Difficulty);
 
     private void DrawFlight(ImDrawListPtr dl, Vector2 min, Vector2 size, float dt, bool flap, float t)
     {
@@ -765,6 +775,12 @@ public sealed partial class Minigames
                     plugin.Service.Sounds.Play(SoundCue.Lose);
                     Finish(score, score * 4, 6 + Math.Min(18, score * 1.5f), "game.flight_result");
                 }
+                else if (score >= FlightGoal)
+                {
+                    // Ha llegado a la meta: termina la partida (mismo premio por nube que antes).
+                    flyDead = true;
+                    Finish(score, score * 4, 6 + Math.Min(18, score * 1.5f), "game.flight_win");
+                }
             }
             else
             {
@@ -789,7 +805,8 @@ public sealed partial class Minigames
         pose.Tilt = Math.Clamp(flyVel * 0.35f, -0.3f, 0.5f);
         MogPainter.Draw(new Vg(dl, min + new Vector2(mogX, (flyY * size.Y) + (radius * 1.4f)), scale * 0.42f), PlayLook(), pose, t);
 
-        Hud(dl, min, $"{Loc.T("game.score")}: {score}");
+        var goal = FlightGoal;
+        Hud(dl, min, Loc.T("game.flight_hud", score, goal) + "    " + Loc.T("game.left", Math.Max(0, goal - score)), 1 - ((float)score / goal));
         if (!flyStarted && !flyDead)
             Banner(dl, min, size, Loc.T("game.flight_start"), top: true, y: size.Y - 30);
         if (Result != null)
@@ -843,10 +860,21 @@ public sealed partial class Minigames
         }
     }
 
-    private static void Hud(ImDrawListPtr dl, Vector2 min, string hud)
+    /// <summary>Marcador de arriba. <paramref name="left"/>: lo que queda de partida (de 1 a 0), se ve como una barra debajo.</summary>
+    private static void Hud(ImDrawListPtr dl, Vector2 min, string hud, float left = -1)
     {
-        dl.AddRectFilled(min + new Vector2(6, 6), min + new Vector2(16 + ImGui.CalcTextSize(hud).X, 30), Vg.Col(0, 0, 0, 130), 6);
+        var w = 16 + ImGui.CalcTextSize(hud).X;
+        var bottom = left >= 0 ? 38 : 30;
+        dl.AddRectFilled(min + new Vector2(6, 6), min + new Vector2(Math.Max(w, 140), bottom), Vg.Col(0, 0, 0, 130), 6);
         dl.AddText(min + new Vector2(11, 10), Vg.Col(255, 255, 255), hud);
+        if (left < 0)
+            return;
+        // Barra de lo que queda: verde, y roja al final.
+        var k = Math.Clamp(left, 0, 1);
+        var b0 = min + new Vector2(11, 30);
+        var bw = Math.Max(w, 140) - 16;
+        dl.AddRectFilled(b0, b0 + new Vector2(bw, 4), Vg.Col(255, 255, 255, 45), 2);
+        dl.AddRectFilled(b0, b0 + new Vector2(bw * k, 4), k < 0.25f ? Vg.Col(240, 110, 90) : Vg.Col(140, 220, 120), 2);
     }
 
     private static void Banner(ImDrawListPtr dl, Vector2 min, Vector2 size, string text, bool top = false, float y = 50)

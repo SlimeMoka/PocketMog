@@ -177,6 +177,7 @@ public sealed class PetService : IDisposable
         {
             HatchProgress = hatch,
             Sick = pet.Sick,
+            Injury = Sim.Adventure.Data.Injury,
             Body = pet.Body,
             Ears = pet.Ears,
             PomShape = pet.PomShape,
@@ -250,6 +251,9 @@ public sealed class PetService : IDisposable
             case GardenEventKind.Harvested:
                 Sounds.Play(SoundCue.Coin);
                 break;
+            case GardenEventKind.CompostCollected or GardenEventKind.PestsCleared:
+                Sounds.Play(SoundCue.Coin);
+                break;
             case GardenEventKind.Planted or GardenEventKind.Watered or GardenEventKind.Fertilized or GardenEventKind.Cured:
                 Sounds.Play(SoundCue.Click);
                 break;
@@ -263,6 +267,10 @@ public sealed class PetService : IDisposable
         {
             GardenEventKind.Died => "h_dead",
             GardenEventKind.GotSick => "h_sick",
+            GardenEventKind.GotPests => "h_pests",
+            GardenEventKind.CompostReady => "h_compost",
+            GardenEventKind.TreeFruit => "h_tree",
+            GardenEventKind.TreeGrown => "h_tree_grown",
             GardenEventKind.Ripe => "h_ripe",
             GardenEventKind.Rain => "h_rain",
             GardenEventKind.LevelUp or GardenEventKind.FarmLevelUp => "h_level",
@@ -292,6 +300,8 @@ public sealed class PetService : IDisposable
                 category = "h_dead";
             else if (plots.Any(p => p.Sick && !p.Dead))
                 category = "h_sick";
+            else if (plots.Any(p => p.Pests > 0 && !p.Dead && !p.Empty))
+                category = "h_pests";
             else if (plots.Any(g.Thirsty))
                 category = "h_thirsty";
             else if (Enumerable.Range(0, g.OpenPlots).Any(g.IsRipe))

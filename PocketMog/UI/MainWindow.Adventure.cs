@@ -118,12 +118,18 @@ public sealed partial class MainWindow
                 ImGui.TextUnformatted(Loc.T("adv.back_stats", r.Wins, r.Losses, r.Xp, Loc.T("adv.role." + r.Role)));
                 if (r.Love >= 0.5f)
                     ImGui.TextColored(new Vector4(1f, 0.6f, 0.75f, 1), Loc.T("adv.back_love", Sim.Pet.Name, (int)MathF.Round(r.Love)));
+                if (r.Injured > 0)
+                    ImGui.TextColored(new Vector4(1f, 0.55f, 0.45f, 1), Loc.T("adv.back_injured", Sim.Pet.Name, Loc.T("adv.injury." + Adv.Data.Injury)));
                 if (r.LevelsGained > 0)
                     ImGui.TextColored(Gold, Loc.T("adv.back_level", Loc.T("adv.role." + r.Role), Adv.Level(r.Role)));
-                if (r.Loot.Count == 0 && r.Treasures.Count == 0)
+                if (r.Loot.Count == 0 && r.Treasures.Count == 0 && r.Seeds.Count == 0 && r.Furniture == null)
                     ImGui.TextColored(Dim, Loc.T("adv.back_empty"));
                 foreach (var g in r.Loot)
                     ImGui.TextColored(RarityColor(g.Rarity), "· " + GearName(g));
+                if (r.Furniture != null)
+                    ImGui.TextColored(EpicColor, $"· {Loc.T("item." + r.Furniture)} ({Loc.T(r.Furniture.StartsWith("tree_", StringComparison.Ordinal) ? "adv.tree_word" : "adv.furn_word")})");
+                foreach (var sd in r.Seeds)
+                    ImGui.TextColored(EpicColor, $"· {Loc.T("crop." + sd)} ({Loc.T("adv.seed_word")})");
                 foreach (var grp in r.Treasures.GroupBy(x => x))
                 {
                     if (AdventureCatalog.Treasure(grp.Key) is { } t)
@@ -133,6 +139,15 @@ public sealed partial class MainWindow
                 ImGui.TextColored(Dim, Loc.T("adv.back_tired"));
                 if (ImGui.Button(Loc.T("adv.back_ok")))
                     Adv.MarkSeen();
+                if (r.Loot.Count > 0 || r.Treasures.Count > 0 || r.Seeds.Count > 0 || r.Furniture != null)
+                {
+                    ImGui.SameLine();
+                    if (IconButton(FontAwesomeIcon.Briefcase, Loc.T("adv.back_bag")))
+                    {
+                        Adv.MarkSeen();
+                        advSub = 3;
+                    }
+                }
             }
         }
 
@@ -146,18 +161,28 @@ public sealed partial class MainWindow
         var why = Adv.CantGo();
         Section(Loc.T("adv.where"), FontAwesomeIcon.MapMarkedAlt);
         var level = Adv.Level();
-        foreach (var place in AdventureCatalog.Places)
+
+        // 26 sitios: van en una lista con barra, ordenados por nivel. Al abrirla se ve el elegido.
+        using (var list = ImRaii.Child("##advplaces", new Vector2(0, ImGui.GetFrameHeightWithSpacing() * 7.5f), true))
         {
-            var ratio = Adv.Ratio(place);
-            var hint = ratio >= 1.25f ? ("adv.easy", Good) : ratio >= 0.95f ? ("adv.fair", Gold) : ratio >= 0.75f ? ("adv.hard", new Vector4(1f, 0.7f, 0.4f, 1)) : ("adv.deadly", Bad);
-            if (ImGui.RadioButton($"{Loc.T("adv.place." + place.Id)}##pl{place.Id}", advPlace == place.Id))
-                advPlace = place.Id;
-            ImGui.SameLine();
-            ImGui.TextColored(Dim, Loc.T("adv.rec_level", place.Level));
-            ImGui.SameLine();
-            ImGui.TextColored(hint.Item2, Loc.T(hint.Item1));
-            if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(Loc.T("adv.win_tip", (int)(Adv.WinChance(place) * 100)));
+            if (list)
+            {
+                foreach (var place in AdventureCatalog.Places.OrderBy(p => p.Level))
+                {
+                    var ratio = Adv.Ratio(place);
+                    var hint = ratio >= 1.25f ? ("adv.easy", Good) : ratio >= 0.95f ? ("adv.fair", Gold) : ratio >= 0.75f ? ("adv.hard", new Vector4(1f, 0.7f, 0.4f, 1)) : ("adv.deadly", Bad);
+                    if (ImGui.RadioButton($"{Loc.T("adv.place." + place.Id)}##pl{place.Id}", advPlace == place.Id))
+                        advPlace = place.Id;
+                    if (advPlace == place.Id && ImGui.IsWindowAppearing())
+                        ImGui.SetScrollHereY(0.3f);
+                    ImGui.SameLine();
+                    ImGui.TextColored(Dim, Loc.T("adv.rec_level", place.Level));
+                    ImGui.SameLine();
+                    ImGui.TextColored(hint.Item2, Loc.T(hint.Item1));
+                    if (ImGui.IsItemHovered())
+                        ImGui.SetTooltip(Loc.T("adv.win_tip", (int)(Adv.WinChance(place) * 100)));
+                }
+            }
         }
 
         if (AdventureCatalog.Place(advPlace) is { } chosen)
@@ -261,6 +286,16 @@ public sealed partial class MainWindow
                 ImGui.SameLine();
                 ImGui.TextColored(RarityColor(t.Rarity), "» " + Loc.T("adv.tr." + t.Id));
             }
+            else if (e.Furniture is { } fid)
+            {
+                ImGui.SameLine();
+                ImGui.TextColored(EpicColor, "» " + Loc.T("item." + fid) + " (" + Loc.T(fid.StartsWith("tree_", StringComparison.Ordinal) ? "adv.tree_word" : "adv.furn_word") + ")");
+            }
+            else if (e.Seed is { } sid)
+            {
+                ImGui.SameLine();
+                ImGui.TextColored(EpicColor, "» " + Loc.T("crop." + sid) + " (" + Loc.T("adv.seed_word") + ")");
+            }
         }
     }
 
@@ -305,6 +340,34 @@ public sealed partial class MainWindow
         var result = Loc.T("adv.q_res." + (e.Result ?? "calm"), e.Xp);
         var col = e.Result switch { "good" or "found" => Gold, "bad" => Bad, "healed" or "rest" => Good, _ => Dim };
         return ($"{who} {result}", col);
+    }
+
+    /// <summary>Nombre de lo que dio un efecto: un tesoro o una cosecha rara («crop:id»).</summary>
+    private static string BuffSource(string source) =>
+        source.StartsWith("crop:", StringComparison.Ordinal) ? Loc.T("crop." + source[5..]) : Loc.T("adv.tr." + source);
+
+    /// <summary>En la Bolsa: semillas raras de aventura, para venderlas (son caras) o plantarlas en el huerto.</summary>
+    private void RareSeedsSection()
+    {
+        var rare = GardenCatalog.Crops.Where(c => c.Rare && Adv.SeedCount(c.Id) > 0).ToList();
+        ImGui.Spacing();
+        Section(Loc.T("adv.seeds"), FontAwesomeIcon.Seedling);
+        if (rare.Count == 0)
+        {
+            ImGui.TextColored(Dim, Loc.T("adv.no_seeds"));
+            return;
+        }
+
+        ImGui.TextColored(Dim, Loc.T("adv.seeds_hint"));
+        foreach (var c in rare)
+        {
+            ImGui.TextColored(EpicColor, $"{Loc.T(c.NameKey)} x{Adv.SeedCount(c.Id)}");
+            if (ImGui.IsItemHovered() && c.Buff is { } b)
+                ImGui.SetTooltip(Loc.T("adv.seed_tip", EffectText(b, AdventureSim.CropBuffValue(b, CropQuality.Normal)), (int)AdventureSim.CropBuffHours, (int)c.GrowHours));
+            ImGui.SameLine();
+            if (ImGui.SmallButton($"{Loc.T("adv.sell_one", c.SeedPrice)}##seed{c.Id}"))
+                SoldMessage(Adv.SellSeed(c.Id));
+        }
     }
     /// <summary>Hacerle volver antes de tiempo, con aviso de lo que cuesta.</summary>
     private void RecallButton()
@@ -373,6 +436,12 @@ public sealed partial class MainWindow
         else if (Adv.Level() >= SkillCatalog.SpecLevel)
         {
             ImGui.TextColored(new Vector4(0.5f, 0.82f, 0.5f, 1), Loc.T("adv.spec_none"));
+        }
+
+        // Comida de aventura que sigue haciendo efecto.
+        foreach (var b in Adv.ActiveBuffs)
+        {
+            ImGui.TextColored(new Vector4(1f, 0.75f, 0.45f, 1), Loc.T("adv.buff_line", BuffSource(b.Source), EffectText(b.Effect, b.Value), GardenView.GardenTime(Math.Max(0, (b.UntilUtc - Sim.Now).TotalHours))));
         }
 
         ImGui.Spacing();
@@ -560,7 +629,8 @@ public sealed partial class MainWindow
         }
 
         MogPainter.Draw(new Vg(dl, feet, scale), look, pose, t);
-        AdventureView.HeldItem(new Vg(dl, feet, scale), role, Adv.Spec(role), pose, Sim.Pet.Stage);
+        var weapon = tryOn is { Slot: GearSlot.Weapon } ? tryOn : AdventureView.WeaponOf(Adv, role);
+        AdventureView.HeldItem(new Vg(dl, feet, scale), role, Adv.Spec(role), pose, look, weapon?.Base, weapon?.Rarity ?? Rarity.Common, t);
         dl.PopClipRect();
 
         var label = tryOn != null ? Loc.T("adv.trying") : Loc.T("adv.wearing");
@@ -585,6 +655,28 @@ public sealed partial class MainWindow
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip($"{Loc.T("adv.rarity." + t.Rarity)} · {Loc.T("adv.place." + t.Place)}\n{Loc.T("adv.price_each", t.Price)}");
             ImGui.SameLine();
+            if (t.Eat is { } eat)
+            {
+                var (eh, ej, el, ev, ehours) = AdventureSim.EatValues(t);
+                if (ImGui.SmallButton($"{Loc.T("adv.eat")}##eat{t.Id}"))
+                {
+                    if (Adv.EatTreasure(t.Id) is { } why)
+                    {
+                        message = Loc.T(why, Sim.Pet.Name);
+                    }
+                    else
+                    {
+                        message = Loc.T("adv.eat_ok", Sim.Pet.Name, Loc.T("adv.tr." + t.Id));
+                        Service.Speech.Say("adv_eat", Sim.Pet, Service.Now);
+                        Service.Sounds.Play(Game.SoundCue.Coin);
+                    }
+                }
+
+                if (ImGui.IsItemHovered())
+                    ImGui.SetTooltip(Loc.T("adv.eat_tip", (int)eh, (int)ej, (int)el, (int)ehours, EffectText(eat, ev)));
+                ImGui.SameLine();
+            }
+
             if (ImGui.SmallButton($"{Loc.T("adv.sell_one", t.Price)}##s1{t.Id}"))
                 SoldMessage(Adv.SellTreasure(t.Id, 1));
             if (n > 1)
@@ -594,6 +686,8 @@ public sealed partial class MainWindow
                     SoldMessage(Adv.SellTreasure(t.Id, n));
             }
         }
+
+        RareSeedsSection();
 
         ImGui.Spacing();
         Section(Loc.T("adv.bag", data.Bag.Count, AdventureCatalog.BagSize), FontAwesomeIcon.Briefcase);

@@ -15,12 +15,13 @@ public sealed partial class MainWindow
 {
     private bool confirmSkillReset;
 
-    private static readonly SkillBranch[] Branches = { SkillBranch.Green, SkillBranch.Trade, SkillBranch.Stamina };
+    private static readonly SkillBranch[] Branches = { SkillBranch.Green, SkillBranch.Trade, SkillBranch.Stamina, SkillBranch.Guard };
 
     private static uint BranchColor(SkillBranch b, int alpha = 255) => b switch
     {
         SkillBranch.Green => Vg.Col(110, 205, 95, alpha),
         SkillBranch.Trade => Vg.Col(245, 195, 70, alpha),
+        SkillBranch.Guard => Vg.Col(225, 120, 200, alpha),
         _ => Vg.Col(100, 170, 250, alpha),
     };
 
@@ -43,6 +44,13 @@ public sealed partial class MainWindow
         "e_light" => FontAwesomeIcon.Feather,
         "e_learn" => FontAwesomeIcon.BookOpen,
         "e_happy" => FontAwesomeIcon.Smile,
+        "p_hammer" => FontAwesomeIcon.Hammer,
+        "p_ladybug" => FontAwesomeIcon.Bug,
+        "p_worms" => FontAwesomeIcon.Recycle,
+        "p_calm" => FontAwesomeIcon.ShieldAlt,
+        "p_hunter" => FontAwesomeIcon.Crosshairs,
+        "p_guardian" => FontAwesomeIcon.Dragon,
+        "e_breath" => FontAwesomeIcon.Bolt,
         _ => FontAwesomeIcon.Bolt,
     };
 
@@ -102,12 +110,19 @@ public sealed partial class MainWindow
 
     private void DrawSkillTree(GardenData data)
     {
-        // Tres columnas si caben; si la ventana es estrecha, las ramas van una debajo de otra.
+        // Las cuatro ramas en fila si hay mucho sitio; si no, de dos en dos (así el texto tiene sitio); muy estrecha, una debajo de otra.
         var avail = ImGui.GetContentRegionAvail().X;
-        var threeCols = avail >= 3 * 175 * S;
-        if (threeCols)
+        if (avail >= 4 * 230 * S)
         {
             DrawSkillRow(data, Branches, avail);
+        }
+        else if (avail >= 2 * 200 * S)
+        {
+            DrawSkillRow(data, Branches[..2], avail);
+            ImGui.Spacing();
+            ImGui.Separator();
+            ImGui.Spacing();
+            DrawSkillRow(data, Branches[2..], avail);
         }
         else
         {
@@ -163,13 +178,13 @@ public sealed partial class MainWindow
                 var sub = owned ? Loc.T("skills.owned") : Loc.T(skill.Cost == 1 ? "skills.cost1" : "skills.cost", skill.Cost);
                 if (skill.Capstone && !owned)
                     sub += " · " + Loc.T("skills.final");
-                return (Skill: skill, Owned: owned, Name: WrapLines(Loc.T(skill.NameKey), textW), Sub: WrapLines(sub, textW));
+                return (Skill: skill, Owned: owned, Name: WrapLines(Loc.T(skill.NameKey), textW), Desc: WrapLines(Loc.T(skill.DescKey), textW), Sub: WrapLines(sub, textW));
             }).ToArray();
-            var rowH = Math.Max(r * 2, cells.Max(c => (c.Name.Count + c.Sub.Count) * lineH));
+            var rowH = Math.Max(r * 2, cells.Max(c => (c.Name.Count + c.Desc.Count + c.Sub.Count) * lineH));
 
             for (var b = 0; b < branches.Length; b++)
             {
-                var (skill, owned, name, sub) = cells[b];
+                var (skill, owned, name, desc, sub) = cells[b];
                 var col = BranchColor(skill.Branch);
                 var state = GardenSkills.Check(data, skill.Id);
                 var x0 = origin.X + (b * colW);
@@ -183,10 +198,16 @@ public sealed partial class MainWindow
                 var nameCol = owned ? col : state == SkillResult.Ok ? Vg.Col(235, 235, 240) : Vg.Col(150, 150, 165);
                 var subCol = owned ? Vg.Col(150, 230, 140) : Vg.Col(160, 160, 175);
                 var textX = center.X + r + (10 * S);
-                var ty = center.Y - ((name.Count + sub.Count) * lineH / 2);
+                var ty = center.Y - ((name.Count + desc.Count + sub.Count) * lineH / 2);
                 foreach (var l in name)
                 {
                     dl.AddText(new Vector2(textX, ty), nameCol, l);
+                    ty += lineH;
+                }
+
+                foreach (var l in desc)
+                {
+                    dl.AddText(new Vector2(textX, ty), owned ? Vg.Col(205, 225, 205) : Vg.Col(190, 200, 215), l);
                     ty += lineH;
                 }
 

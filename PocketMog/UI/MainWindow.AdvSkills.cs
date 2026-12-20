@@ -132,20 +132,49 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Tres columnas (Viajero, la del rol y la de la especialización), con las habilidades de arriba abajo.</summary>
+    /// <summary>
+    /// Tres columnas (Viajero, la del rol y la de la especialización), con las habilidades de arriba abajo.
+    /// El texto va a tamaño normal y, si no cabe, sigue en otra línea: cada fila es tan alta como su casilla más larga.
+    /// </summary>
     private void SkillTree(Role role)
     {
         var spec = Adv.Spec(role);
         var gap = 8 * S;
         var colW = (ImGui.GetContentRegionAvail().X - (gap * 2)) / 3;
-        var nodeH = 58 * S;
         var vgap = 14 * S;
         var dl = ImGui.GetWindowDrawList();
         var fs = ImGui.GetFontSize();
+        var line = fs + (2 * S);
         var start = ImGui.GetCursorScreenPos();
         var headH = fs + (8 * S);
-        var maxRows = 4;
         var roleCol = RoleColor(role);
+        var wrapW = colW - (14 * S);
+
+        // Primero el texto de cada casilla, para saber lo alta que tiene que ser cada fila.
+        var branches = new System.Collections.Generic.List<AdvSkillDef>[3];
+        var texts = new System.Collections.Generic.Dictionary<string, (System.Collections.Generic.List<string> Name, System.Collections.Generic.List<string> Effect)>();
+        var rowH = new System.Collections.Generic.List<float>();
+        for (var b = 0; b < 3; b++)
+        {
+            branches[b] = b == 2 && spec == null ? new() : SkillCatalog.Branch(b, role, spec).OrderBy(s => s.Tier).ToList();
+            for (var i = 0; i < branches[b].Count; i++)
+            {
+                var s = branches[b][i];
+                var name = WrapLines(Loc.T("adv.skill." + s.Id), wrapW);
+                var eff = WrapLines(EffectText(s.Effect, s.PerRank * Math.Max(1, Adv.Rank(role, s.Id))), wrapW);
+                texts[s.Id] = (name, eff);
+                var h = (10 * S) + ((name.Count + eff.Count) * line) + (16 * S);
+                while (rowH.Count <= i)
+                    rowH.Add(58 * S);
+                rowH[i] = Math.Max(rowH[i], h);
+            }
+        }
+
+        while (rowH.Count < 4)
+            rowH.Add(58 * S);
+        var rowY = new float[rowH.Count];
+        for (var i = 1; i < rowH.Count; i++)
+            rowY[i] = rowY[i - 1] + rowH[i - 1] + vgap;
 
         for (var b = 0; b < 3; b++)
         {
@@ -160,23 +189,24 @@ public sealed partial class MainWindow
             var ts = ImGui.CalcTextSize(title);
             dl.AddText(new Vector2(x0 + ((colW - ts.X) / 2), start.Y), bcol, title);
 
-            var skills = SkillCatalog.Branch(b, role, spec).OrderBy(s => s.Tier).ToList();
+            var skills = branches[b];
             if (b == 2 && spec == null)
             {
                 var msg = Loc.T("adv.branch.spec_none");
                 var wrap = colW - (16 * S);
                 var ms = ImGui.CalcTextSize(msg, false, wrap);
                 var box0 = new Vector2(x0, start.Y + headH);
-                var box1 = box0 + new Vector2(colW, nodeH);
+                var box1 = box0 + new Vector2(colW, Math.Max(rowH[0], ms.Y + (16 * S)));
                 dl.AddRect(box0, box1, Vg.Col(255, 255, 255, 30), 8 * S);
-                dl.AddText(ImGui.GetFont(), fs, new Vector2(x0 + ((colW - ms.X) / 2), box0.Y + ((nodeH - ms.Y) / 2)), Vg.Col(170, 170, 180), msg, wrap);
+                dl.AddText(ImGui.GetFont(), fs, new Vector2(x0 + ((colW - ms.X) / 2), box0.Y + ((box1.Y - box0.Y - ms.Y) / 2)), Vg.Col(170, 170, 180), msg, wrap);
                 continue;
             }
 
             for (var i = 0; i < skills.Count; i++)
             {
                 var s = skills[i];
-                var y0 = start.Y + headH + (i * (nodeH + vgap));
+                var nodeH = rowH[i];
+                var y0 = start.Y + headH + rowY[i];
                 var pos = new Vector2(x0, y0);
                 var max = pos + new Vector2(colW, nodeH);
 
@@ -198,28 +228,24 @@ public sealed partial class MainWindow
                 dl.AddRectFilled(pos, max, bg, 8 * S);
                 dl.AddRect(pos, max, can ? Vg.Col(140, 230, 140, 200) : rank > 0 ? bcol : Vg.Col(255, 255, 255, 35), 8 * S, ImDrawFlags.None, can ? 2 * S : 1);
 
-                // Nombre (más pequeño si no cabe), efecto y rangos.
-                var name = Loc.T("adv.skill." + s.Id);
-                var nfs = fs;
-                var ns = ImGui.CalcTextSize(name);
-                if (ns.X > colW - (12 * S))
-                {
-                    nfs = fs * (colW - (12 * S)) / ns.X;
-                    ns *= nfs / fs;
-                }
-
+                // Nombre, efecto (en las líneas que hagan falta) y rangos.
                 var dim = rank == 0 && !can;
-                dl.AddText(ImGui.GetFont(), nfs, new Vector2(pos.X + ((colW - ns.X) / 2), pos.Y + (5 * S)), dim ? Vg.Col(160, 160, 170) : Vg.Col(240, 240, 245), name);
-                var eff = EffectText(s.Effect, s.PerRank * Math.Max(1, rank));
-                var efs = fs * 0.85f;
-                var es = ImGui.CalcTextSize(eff) * 0.85f;
-                if (es.X > colW - (8 * S))
+                var (nameLines, effLines) = texts[s.Id];
+                var y = pos.Y + (6 * S);
+                foreach (var l in nameLines)
                 {
-                    efs *= (colW - (8 * S)) / es.X;
-                    es *= (colW - (8 * S)) / es.X;
+                    var w = ImGui.CalcTextSize(l).X;
+                    dl.AddText(new Vector2(pos.X + ((colW - w) / 2), y), dim ? Vg.Col(170, 170, 180) : Vg.Col(245, 245, 250), l);
+                    y += line;
                 }
 
-                dl.AddText(ImGui.GetFont(), efs, new Vector2(pos.X + ((colW - es.X) / 2), pos.Y + (7 * S) + fs), Vg.Col(140, 210, 255, dim ? 140 : 255), eff);
+                foreach (var l in effLines)
+                {
+                    var w = ImGui.CalcTextSize(l).X;
+                    dl.AddText(new Vector2(pos.X + ((colW - w) / 2), y), Vg.Col(150, 215, 255, dim ? 170 : 255), l);
+                    y += line;
+                }
+
                 var dotR = 3.5f * S;
                 var dotsW = (s.MaxRank * dotR * 2) + ((s.MaxRank - 1) * 4 * S);
                 var dx = pos.X + ((colW - dotsW) / 2) + dotR;
@@ -235,10 +261,11 @@ public sealed partial class MainWindow
 
                 if (hovered)
                 {
+                    var name = Loc.T("adv.skill." + s.Id);
                     var tip = $"{name}  ({rank}/{s.MaxRank})\n{Loc.T("adv.skill_per_rank", EffectText(s.Effect, s.PerRank))}";
                     if (rank > 0)
                         tip += "\n" + Loc.T("adv.skill_now", EffectText(s.Effect, s.PerRank * rank));
-                    tip += "\n\n" + (why == null ? Loc.T("adv.skill_click") : Loc.T(why));
+                    tip += "\n\n" + (why == null ? Loc.T("adv.skill_click") : Loc.T(why, s.MinLevel));
                     ImGui.SetTooltip(tip);
                     if (can)
                         ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -251,6 +278,6 @@ public sealed partial class MainWindow
 
         // Deja sitio para todo el árbol.
         ImGui.SetCursorScreenPos(start);
-        ImGui.Dummy(new Vector2(ImGui.GetContentRegionAvail().X, headH + (maxRows * (nodeH + vgap))));
+        ImGui.Dummy(new Vector2(ImGui.GetContentRegionAvail().X, headH + rowY[^1] + rowH[^1] + vgap));
     }
 }

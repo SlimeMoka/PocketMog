@@ -12,6 +12,9 @@ public enum ItemKind
     Skin,
     Title,
     GardenDecor,
+
+    /// <summary>Árbol frutal del huerto (se planta en uno de los dos huecos de árbol).</summary>
+    GardenTree,
 }
 
 /// <summary>Hueco de la habitación donde va un mueble (uno por hueco).</summary>
@@ -103,8 +106,17 @@ public sealed record ItemDef(string Id, ItemKind Kind, int Price)
     /// <summary>La cosecha se vende este tanto más cara.</summary>
     public float SellBoost { get; init; }
 
+    /// <summary>Las cosechas salen de mejor calidad (plata y oro) en este tanto.</summary>
+    public float QualityBoost { get; init; }
+
+    /// <summary>Más probabilidad de una unidad de más al cosechar.</summary>
+    public float YieldBoost { get; init; }
+
+    /// <summary>Salen este tanto menos plagas.</summary>
+    public float PestSave { get; init; }
+
     /// <summary>Tiene algún bono (además de los de descanso).</summary>
-    public bool HasBonus => HappySave > 0 || HungerSave > 0 || HygieneSave > 0 || HealthBoost > 0 || LoveBoost > 0 || GrowBoost > 0 || WaterSave > 0 || SickSave > 0 || SellBoost > 0;
+    public bool HasBonus => HappySave > 0 || HungerSave > 0 || HygieneSave > 0 || HealthBoost > 0 || LoveBoost > 0 || GrowBoost > 0 || WaterSave > 0 || SickSave > 0 || SellBoost > 0 || QualityBoost > 0 || YieldBoost > 0 || PestSave > 0;
 
     /// <summary>Tiene algo que enseñar en azul: bonos pequeños o de descanso (camas, sofás, cojines). Los de descanso no cuentan para el límite.</summary>
     public bool ShowsBonus => HasBonus || SleepBonus > 0 || AwakeSave > 0;
@@ -117,6 +129,9 @@ public sealed record ItemDef(string Id, ItemKind Kind, int Price)
 
     /// <summary>Hallazgo de un mapa (ver <see cref="FindCatalog"/>): ni se vende ni se gana con logros.</summary>
     public bool Found { get; init; }
+
+    /// <summary>Mueble único de aventura: solo lo trae el moogle de un sitio concreto (ni se vende ni se gana con logros).</summary>
+    public string? AdvPlace { get; init; }
 
     /// <summary>Solo de la Edición Coleccionista (se consigue con un código de canje): se ve en la tienda, pero no se compra.</summary>
     public bool Collector { get; init; }
@@ -131,7 +146,7 @@ public sealed record ItemDef(string Id, ItemKind Kind, int Price)
 
     public bool Boost => CooldownHours > 0;
 
-    public bool Starter => Price == 0 && Achievement == null && !Found && !Collector && !Special;
+    public bool Starter => Price == 0 && Achievement == null && !Found && !Collector && !Special && AdvPlace == null;
 
     public string NameKey => "item." + Id;
 }
@@ -264,6 +279,14 @@ public static class Catalog
         new("furn_pomfountain", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, StampPrice = 30, HygieneSave = 0.05f },
         new("furn_aurora", ItemKind.Furniture, 0) { Slot = Slot.Ceiling, StampPrice = 35, HappySave = 0.06f },
         new("furn_mogthrone", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, StampPrice = 45, LoveBoost = 0.06f },
+
+        // Muebles únicos de aventura (uno por sitio; los trae el moogle de allí).
+        new("furn_adv_flowerpot", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, AdvPlace = "meadow", HappySave = 0.03f },
+        new("furn_adv_lantern", ItemKind.Furniture, 0) { Slot = Slot.Ceiling, AdvPlace = "forest", HappySave = 0.04f },
+        new("furn_adv_shell", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, AdvPlace = "coast", HygieneSave = 0.05f },
+        new("furn_adv_geode", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, AdvPlace = "cave", HealthBoost = 0.05f },
+        new("furn_adv_statue", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, AdvPlace = "ruins", LoveBoost = 0.06f },
+        new("furn_adv_banner", ItemKind.Furniture, 0) { Slot = Slot.WallRight, AdvPlace = "mountain", HappySave = 0.05f },
     };
 
     public static readonly ItemDef[] Backgrounds =
@@ -507,6 +530,23 @@ public static class Catalog
         new("gdec_nuttree", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Scarecrow, StampPrice = 30 },
         new("gdec_fountain", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Left, StampPrice = 35, WaterSave = 0.06f },
         new("gdec_balloon", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Right, StampPrice = 40, SellBoost = 0.05f },
+
+        // Ampliación del huerto: rincón, macetas, abonera y más cosas con bonos de cosecha y contra plagas.
+        new("gdec_gnome", ItemKind.GardenDecor, 180) { GardenSlot = GardenSlot.Corner, QualityBoost = 0.04f },
+        new("gdec_sundial", ItemKind.GardenDecor, 380) { GardenSlot = GardenSlot.Corner, GrowBoost = 0.03f, QualityBoost = 0.03f },
+        new("gdec_nophica", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Corner, Achievement = "garden_level_12", QualityBoost = 0.06f, GrowBoost = 0.03f },
+        new("gdec_pots_herbs", ItemKind.GardenDecor, 140) { GardenSlot = GardenSlot.Pots, PestSave = 0.05f },
+        new("gdec_pots_flowers", ItemKind.GardenDecor, 200) { GardenSlot = GardenSlot.Pots, YieldBoost = 0.04f },
+        new("gdec_bug_hotel", ItemKind.GardenDecor, 260) { GardenSlot = GardenSlot.Pots, PestSave = 0.08f },
+        new("gdec_ladybug_house", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Pots, Achievement = "garden_squash_100", PestSave = 0.1f, YieldBoost = 0.03f },
+        new("gdec_greenhouse", ItemKind.GardenDecor, 640) { GardenSlot = GardenSlot.Left, GrowBoost = 0.04f, QualityBoost = 0.03f },
+        new("gdec_owl_post", ItemKind.GardenDecor, 300) { GardenSlot = GardenSlot.Right, PestSave = 0.07f },
+        new("gdec_compost", ItemKind.GardenDecor, 260) { GardenSlot = GardenSlot.Compost },
+        new("gdec_wormery", ItemKind.GardenDecor, 720) { GardenSlot = GardenSlot.Compost },
+        new("gdec_compost_mog", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Compost, Achievement = "garden_compost_25" },
+        new("gdec_mushroom_lamps", ItemKind.GardenDecor, 240) { GardenSlot = GardenSlot.Lights },
+        new("gdec_fence_bamboo", ItemKind.GardenDecor, 200) { GardenSlot = GardenSlot.Fence },
+        new("gdec_path_wood", ItemKind.GardenDecor, 170) { GardenSlot = GardenSlot.Path },
     };
     public static readonly ItemDef[] Titles =
     {
@@ -570,8 +610,26 @@ public static class Catalog
         new("title_eorzea", ItemKind.Title, 0) { Achievement = "duty_500" },
     };
 
+    /// <summary>
+    /// Árboles frutales del huerto (ver <see cref="GardenCatalog.Trees"/>): tres en la tienda, cuatro por logros
+    /// y tres que solo trae el moogle de aventura de un sitio concreto.
+    /// </summary>
+    public static readonly ItemDef[] GardenTrees =
+    {
+        new("tree_lemon", ItemKind.GardenTree, 450),
+        new("tree_apple", ItemKind.GardenTree, 650),
+        new("tree_orange", ItemKind.GardenTree, 800),
+        new("tree_plum", ItemKind.GardenTree, 0) { Achievement = "orchard_harvest_10" },
+        new("tree_cherry", ItemKind.GardenTree, 0) { Achievement = "garden_tree_10" },
+        new("tree_cloud", ItemKind.GardenTree, 0) { Achievement = "garden_squash_500" },
+        new("tree_dragon", ItemKind.GardenTree, 0) { Achievement = "orchard_harvest_50" },
+        new("tree_moon", ItemKind.GardenTree, 0) { AdvPlace = "starfall" },
+        new("tree_shroom", ItemKind.GardenTree, 0) { AdvPlace = "mushwood" },
+        new("tree_crystal", ItemKind.GardenTree, 0) { AdvPlace = "crystalcave" },
+    };
+
     public static readonly IReadOnlyDictionary<string, ItemDef> ById =
-        Foods.Concat(Toys).Concat(Furniture).Concat(Backgrounds).Concat(Skins).Concat(Titles).Concat(GardenDecor)
+        Foods.Concat(Toys).Concat(Furniture).Concat(Backgrounds).Concat(Skins).Concat(Titles).Concat(GardenDecor).Concat(GardenTrees)
             .GroupBy(i => i.Id).ToDictionary(g => g.Key, g => g.First()); // un id repetido no debe impedir que cargue el plugin
 
     public static ItemDef? Get(string? id) => id == null ? null : ById.TryGetValue(id, out var def) ? def : FindCatalog.Item(id);

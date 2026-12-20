@@ -97,9 +97,12 @@
     "game.simon_play": "¡Tu turno! Te faltan {0} notas",
     "game.simon_result": "¡Melodía de {0} notas! Ganas {1} nueces de oro.",
     "game.flight": "Vuelo kupo",
-    "game.flight.desc": "Haz clic o pulsa espacio para aletear y pasa entre las nubes sin chocar. En difícil los huecos son estrechos y las nubes suben y bajan.",
+    "game.flight.desc": "Haz clic o pulsa espacio para aletear y pasa entre las nubes sin chocar. Llega a la meta: 20 nubes en fácil, 25 en normal y 30 en difícil. En difícil los huecos son estrechos y las nubes suben y bajan.",
     "game.flight_start": "Haz clic o pulsa espacio para volar",
     "game.flight_result": "¡{0} nubes! Ganas {1} nueces de oro.",
+    "game.flight_win": "¡Meta! Has pasado {0} nubes. Ganas {1} nueces de oro.",
+    "game.flight_hud": "Nubes: {0}/{1}",
+    "game.left": "Quedan {0}",
 
     "find.fur": "Pelaje de {0}",
     "find.pom": "Pompón de {0}",

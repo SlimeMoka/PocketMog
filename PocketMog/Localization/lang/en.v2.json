@@ -97,9 +97,12 @@
     "game.simon_play": "Your turn! {0} notes to go",
     "game.simon_result": "A {0}-note melody! You earn {1} golden nuts.",
     "game.flight": "Kupo flight",
-    "game.flight.desc": "Click or press space to flap and fly between the clouds without bumping into them. On Hard the gaps are narrow and the clouds move up and down.",
+    "game.flight.desc": "Click or press space to flap and fly between the clouds without bumping into them. Reach the goal: 20 clouds on Easy, 25 on Normal and 30 on Hard. On Hard the gaps are narrow and the clouds move up and down.",
     "game.flight_start": "Click or press space to fly",
     "game.flight_result": "{0} clouds! You earn {1} golden nuts.",
+    "game.flight_win": "Goal! You passed {0} clouds. You earn {1} golden nuts.",
+    "game.flight_hud": "Clouds: {0}/{1}",
+    "game.left": "{0} left",
 
     "find.fur": "{0} fur",
     "find.pom": "{0} pom",

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility;
@@ -13,7 +14,7 @@ namespace PocketMog.UI;
 /// La escena del huerto: las parcelas, los adornos, la lluvia, las luciérnagas de noche y el moogle,
 /// que va andando a cada parcela a plantar, regar o cosechar lo que le mandas (el efecto ya está hecho; esto es el teatro).
 /// </summary>
-public sealed class GardenView : IDisposable
+public sealed partial class GardenView : IDisposable
 {
     private readonly SceneZoom zoom = new();
 
@@ -119,7 +120,36 @@ public sealed class GardenView : IDisposable
         if (overControls)
             mouse = new Vector2(-9999, -9999);
 
-        UpdateMoogle(dt, width, sim);
+        var playing = GameActive;
+        var showingResult = ShowingResult;
+        if (showingResult && hovered && ImGui.IsMouseClicked(ImGuiMouseButton.Left))
+            DismissResult();
+        if (playing)
+            UpdateGame(dt, width, sim, mouse, hovered && !overControls);
+        else
+            UpdateMoogle(dt, width, sim);
+
+        // Adornos sueltos (se pueden mover), cada uno en la capa que le toca por su altura en la escena.
+        var objects = ObjectLayout(decor, data.Moved, width);
+        for (var i = 0; i < GardenCatalog.OrchardSlots; i++)
+        {
+            // Los dos huecos de árbol, detrás de la fila de atrás (también se pueden mover).
+            var key = "orchard" + i;
+            var at = new Vector2(width * (i == 0 ? 0.3f : 0.7f), 178);
+            var k = 0.9f;
+            if (data.Moved.TryGetValue(key, out var m))
+            {
+                at = new Vector2(width * m.X, m.Y * 330f);
+                // Igual de grande en su sitio de siempre; algo más grande cuanto más delante.
+                k = 0.9f + (0.15f * Math.Clamp((at.Y - 178) / 150f, 0, 1));
+            }
+
+            objects.Add(new Placed(GardenSlot.Orchard, key, at, k));
+        }
+
+        objects = objects.OrderBy(o => o.At.Y).ToList();
+        CompostHovered = false;
+        TreeHovered = -1;
 
         dl.PushClipRect(min, max, true);
         zoom.Begin(dl, min, size, hovered);
@@ -127,24 +157,27 @@ public sealed class GardenView : IDisposable
         decor.TryGetValue(GardenSlot.Fence, out var fence);
         GardenPainter.Fence(v, fence, -10, width + 10, 160, t);
         Lights(v, decor, width, t, back: true);
-        if (decor.TryGetValue(GardenSlot.Scarecrow, out var scare))
-            GardenPainter.Object(At(v, width * 0.1f, 212, 0.95f), scare, t);
+        DrawObjects(v, objects, t, float.MinValue, 200);
 
         Hovered = -1;
         // Fila de atrás, camino, moogle y fila de delante.
-        DrawRow(v, garden, width, t, mouse, hovered, back: true);
+        DrawRow(v, garden, width, t, mouse, hovered && !Arranging && !playing && !showingResult, back: true);
         decor.TryGetValue(GardenSlot.Path, out var path);
         GardenPainter.Path(v, path, width * 0.14f, width * 0.86f, PathTop, PathBottom, t);
+        DrawObjects(v, objects, t, 200, FeetY);
+        if (TreeActive)
+            DrawTree(v, width, t);
         if (!service.Sim.Away)
             DrawMoogle(v, s, service, width, t);
-        DrawRow(v, garden, width, t, mouse, hovered, back: false);
-
-        if (decor.TryGetValue(GardenSlot.Left, out var left))
-            GardenPainter.Object(At(v, width * 0.085f, 322, 1f), left, t);
-        if (decor.TryGetValue(GardenSlot.Right, out var right))
-            GardenPainter.Object(At(v, width * 0.915f, 322, 1f), right, t);
+        DrawObjects(v, objects, t, FeetY, 282);
+        DrawRow(v, garden, width, t, mouse, hovered && !Arranging && !playing && !showingResult, back: false);
+        DrawObjects(v, objects, t, 282, float.MaxValue);
         Lights(v, decor, width, t, back: false);
+        DrawCompostBadge(v, objects, garden, mouse, hovered && !Arranging && !playing && !showingResult, t);
+        DrawTreeBadges(v, objects, garden, mouse, hovered && !Arranging && !playing && !showingResult, t);
 
+        if (playing)
+            DrawGame(v, width, t);
         DrawPops(v, dt, t);
 
         if (raining)
@@ -167,8 +200,39 @@ public sealed class GardenView : IDisposable
         var speech = service.Speech;
         if (speech.Speaking(service.Now) && speech.Text is { } text)
             RoomView.SpeechBubble(dl, Vector2.Max(zoom.ToScreen(headTop), min + new Vector2(0, 30)), text, min, max, 1f);
+        if (Arranging)
+            ArrangeOverlay(v, objects, mouse, hovered && !overControls, width);
+        if (playing || resultUntil > t)
+            DrawGameHud(dl, min, max, t);
         zoom.DrawControls(dl, hovered);
         dl.PopClipRect();
+
+        CompostClicked = false;
+        if (playing || Arranging || showingResult)
+        {
+            RightClicked = -1;
+            return -1;
+        }
+
+        TreeClicked = -1;
+        if (hovered && TreeHovered >= 0)
+        {
+            ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+            TreeTooltip(garden, TreeHovered);
+            if (clicked && !overControls)
+                TreeClicked = TreeHovered;
+            RightClicked = -1;
+            return -1;
+        }
+
+        if (hovered && CompostHovered)
+        {
+            ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+            CompostTooltip(garden);
+            CompostClicked = clicked && !overControls;
+            RightClicked = -1;
+            return -1;
+        }
 
         if (hovered && Hovered >= 0)
         {
@@ -178,6 +242,261 @@ public sealed class GardenView : IDisposable
 
         RightClicked = rightClicked && !overControls ? Hovered : -1;
         return clicked && !overControls ? Hovered : -1;
+    }
+
+    // ---------------- Adornos sueltos ----------------
+
+    /// <summary>Modo «mover adornos»: se arrastran con el ratón y no se puede tocar las parcelas.</summary>
+    public bool Arranging { get; set; }
+
+    /// <summary>Se ha pulsado la abonera en el último dibujo (para recoger el abono).</summary>
+    public bool CompostClicked { get; private set; }
+
+    private bool CompostHovered { get; set; }
+
+    /// <summary>Hueco de árbol pulsado en el último dibujo (-1 ninguno): para recoger la fruta o ir a la pestaña Árboles.</summary>
+    public int TreeClicked { get; private set; } = -1;
+
+    private int TreeHovered { get; set; } = -1;
+
+    private string? dragId;
+    private Vector2 dragGrab;
+
+    /// <summary>Un adorno suelto ya colocado: hueco, id, punto de apoyo (unidades de la escena) y tamaño.</summary>
+    private readonly record struct Placed(GardenSlot Slot, string Id, Vector2 At, float K);
+
+    /// <summary>Sitio de siempre de cada hueco: X en fracción del ancho, Y en unidades de la escena, y tamaño.</summary>
+    private static (float X, float Y, float K) DefaultSpot(GardenSlot slot) => slot switch
+    {
+        GardenSlot.Scarecrow => (0.1f, 212, 0.95f),
+        GardenSlot.Left => (0.085f, 322, 1f),
+        GardenSlot.Right => (0.915f, 322, 1f),
+        GardenSlot.Corner => (0.9f, 212, 0.9f),
+        GardenSlot.Pots => (0.5f, 326, 0.85f),
+        _ => (0.2f, 214, 0.85f),
+    };
+
+    /// <summary>Recuadro para cogerlo con el ratón, respecto a su punto de apoyo (sin escalar).</summary>
+    private static (Vector2 Min, Vector2 Max) ObjectBounds(GardenSlot slot) => slot switch
+    {
+        GardenSlot.Scarecrow => (new(-26, -92), new(26, 6)),
+        GardenSlot.Pots => (new(-36, -32), new(36, 5)),
+        GardenSlot.Compost => (new(-26, -44), new(26, 5)),
+        GardenSlot.Orchard => (new(-32, -118), new(32, 8)),
+        GardenSlot.Corner => (new(-24, -70), new(24, 5)),
+        _ => (new(-36, -80), new(36, 6)),
+    };
+
+    /// <summary>Recuadro de un objeto colocado; el de un árbol va a la medida de lo que ha crecido.</summary>
+    private (Vector2 Min, Vector2 Max) Bounds(Placed o)
+    {
+        if (o.Slot != GardenSlot.Orchard)
+            return ObjectBounds(o.Slot);
+        var garden = plugin.Service.Sim.Garden;
+        var slot = int.Parse(o.Id[7..]);
+        if (garden.Orchard[slot].Tree == null)
+            return (new(-28, -34), new(28, 9));
+        var g = garden.TreeProgress(slot);
+        if (g < 0.3f)
+            return (new(-16, -34), new(16, 6));
+        var k = 0.45f + (0.55f * Math.Clamp((g - 0.3f) / 0.7f, 0, 1));
+        return (new(-42 * k, -120 * k), new(42 * k, 8));
+    }
+
+    private static List<Placed> ObjectLayout(Dictionary<GardenSlot, string> decor, Dictionary<string, FurniturePos> moved, float width)
+    {
+        var list = new List<Placed>();
+        foreach (var (slot, id) in decor)
+        {
+            if (!GardenSim.Movable(slot))
+                continue;
+            var (dx, dy, k) = DefaultSpot(slot);
+            var at = new Vector2(width * dx, dy);
+            if (moved.TryGetValue(id, out var m))
+            {
+                at = new Vector2(width * m.X, m.Y * 330f);
+                // Más al fondo, un poco más pequeño.
+                k = 0.78f + (0.22f * Math.Clamp((at.Y - 196) / 130f, 0, 1));
+            }
+
+            list.Add(new Placed(slot, id, at, k));
+        }
+
+        return list.OrderBy(o => o.At.Y).ToList();
+    }
+
+    private void DrawObjects(Vg v, List<Placed> objects, float t, float fromY, float toY)
+    {
+        foreach (var o in objects)
+        {
+            if (o.At.Y < fromY || o.At.Y >= toY)
+                continue;
+            if (o.Slot == GardenSlot.Orchard)
+                DrawOrchard(At(v, o.At.X, o.At.Y, o.K), int.Parse(o.Id[7..]), t);
+            else
+                GardenPainter.Object(At(v, o.At.X, o.At.Y, o.K), o.Id, t);
+        }
+    }
+
+    // ---------------- Árboles frutales ----------------
+
+    private void DrawOrchard(Vg v, int slot, float t)
+    {
+        var garden = plugin.Service.Sim.Garden;
+        var tree = garden.Orchard[slot];
+        if (tree.Tree == null)
+            GardenPainter.OrchardEmpty(v, t);
+        else
+            GardenPainter.FruitTree(v, tree.Tree, garden.TreeProgress(slot), tree.Ready, t + slot);
+    }
+
+    /// <summary>Sobre cada árbol con fruta lista: una burbuja con su fruta y cuántas tandas hay.</summary>
+    private void DrawTreeBadges(Vg v, List<Placed> objects, GardenSim garden, Vector2 mouse, bool canHover, float t)
+    {
+        foreach (var o in objects)
+        {
+            if (o.Slot != GardenSlot.Orchard)
+                continue;
+            var slot = int.Parse(o.Id[7..]);
+            var tree = garden.Orchard[slot];
+            var grown = garden.TreeProgress(slot);
+            var top = tree.Tree == null ? -34f : grown < 0.3f ? -34f : -118f * (0.45f + (0.55f * Math.Clamp((grown - 0.3f) / 0.7f, 0, 1)));
+            var (bMin, bMax) = Bounds(o);
+            bMin.Y = top;
+            if (canHover && mouse.X >= o.At.X + (bMin.X * o.K) && mouse.X <= o.At.X + (bMax.X * o.K) && mouse.Y >= o.At.Y + (bMin.Y * o.K) && mouse.Y <= o.At.Y + (bMax.Y * o.K))
+                TreeHovered = slot;
+            if (tree.Ready <= 0 || GardenCatalog.Tree(tree.Tree) is not { } def)
+                continue;
+            var b = At(v, o.At.X, o.At.Y + (top * o.K) - 12 + (MathF.Sin((t * 3) + slot) * 1.5f), 1);
+            b.Circle(0, 0, 10, Vg.Col(255, 253, 245, 235), Vg.Col(120, 95, 70), 1.3f);
+            var fruit = b;
+            fruit.Scale *= 0.42f;
+            GardenPainter.Produce(fruit, def.Fruit, t);
+            b.Text(7, -15, tree.Ready.ToString(), Vg.Col(255, 225, 110), 13);
+        }
+    }
+
+    private static void TreeTooltip(GardenSim garden, int slot)
+    {
+        var tree = garden.Orchard[slot];
+        ImGui.BeginTooltip();
+        ImGui.PushTextWrapPos(300 * ImGuiHelpers.GlobalScale);
+        if (GardenCatalog.Tree(tree.Tree) is not { } def)
+        {
+            ImGui.TextUnformatted(Loc.T("orchard.slot", slot + 1));
+            ImGui.TextDisabled(Loc.T("orchard.empty_tip"));
+        }
+        else
+        {
+            ImGui.TextUnformatted(Loc.T("item." + def.Id));
+            if (!garden.TreeGrown(slot))
+            {
+                ImGui.TextUnformatted(Loc.T("orchard.growing", $"{garden.TreeProgress(slot) * 100:0}", GardenTime(garden.TreeLeft(slot))));
+            }
+            else
+            {
+                ImGui.TextUnformatted(Loc.T("orchard.ready", tree.Ready, def.Cap));
+                if (tree.Ready < def.Cap)
+                    ImGui.TextDisabled(Loc.T("orchard.next", GardenTime(garden.TreeLeft(slot))));
+                else
+                    ImGui.TextColored(UiKit.Bad, Loc.T("orchard.full"));
+            }
+
+            ImGui.TextDisabled(Loc.T(tree.Ready > 0 ? "orchard.click_collect" : "orchard.click_open"));
+        }
+
+        ImGui.PopTextWrapPos();
+        ImGui.EndTooltip();
+    }
+
+    /// <summary>Sobre la abonera: un saquito con los sacos listos, o lo que falta para el siguiente.</summary>
+    private void DrawCompostBadge(Vg v, List<Placed> objects, GardenSim garden, Vector2 mouse, bool canHover, float t)
+    {
+        foreach (var o in objects)
+        {
+            if (o.Slot != GardenSlot.Compost || GardenCatalog.Compost(o.Id) == null)
+                continue;
+            var (bMin, bMax) = Bounds(o);
+            var over = canHover && mouse.X >= o.At.X + (bMin.X * o.K) && mouse.X <= o.At.X + (bMax.X * o.K) && mouse.Y >= o.At.Y + (bMin.Y * o.K) && mouse.Y <= o.At.Y + (bMax.Y * o.K);
+            if (over)
+                CompostHovered = true;
+            var ready = garden.Data.CompostReady;
+            if (ready <= 0)
+                continue;
+            var top = At(v, o.At.X, o.At.Y + (bMin.Y * o.K) - 10 + (MathF.Sin(t * 3) * 1.5f), 1);
+            top.Circle(0, 0, 9.5f, Vg.Col(255, 253, 245, 235), Vg.Col(120, 95, 70), 1.3f);
+            var sack = top;
+            sack.Scale *= 0.7f;
+            GardenPainter.Sack(sack, Vg.Col(120, 95, 70));
+            top.Text(6, -14, ready.ToString(), Vg.Col(255, 225, 110), 13);
+        }
+    }
+
+    private static void CompostTooltip(GardenSim garden)
+    {
+        ImGui.BeginTooltip();
+        var bin = garden.CompostBin;
+        ImGui.TextUnformatted(Loc.T("garden.compost_title"));
+        if (bin is { } b)
+        {
+            ImGui.TextUnformatted(Loc.T("garden.compost_ready", garden.Data.CompostReady, b.Cap));
+            if (garden.Data.CompostReady < b.Cap)
+                ImGui.TextDisabled(Loc.T("garden.compost_next", GardenTime(garden.CompostLeft)));
+            else
+                ImGui.TextColored(UiKit.Bad, Loc.T("garden.compost_full"));
+        }
+
+        ImGui.TextDisabled(Loc.T(garden.Data.CompostReady > 0 ? "garden.compost_click" : "garden.compost_wait"));
+        ImGui.EndTooltip();
+    }
+
+    /// <summary>Recuadros de los adornos que se pueden mover y el arrastre (como en la casa).</summary>
+    private void ArrangeOverlay(Vg v, List<Placed> objects, Vector2 mouse, bool inside, float width)
+    {
+        string? hover = null;
+        foreach (var o in objects)
+        {
+            var (bMin, bMax) = Bounds(o);
+            if (inside && mouse.X >= o.At.X + (bMin.X * o.K) && mouse.X <= o.At.X + (bMax.X * o.K) && mouse.Y >= o.At.Y + (bMin.Y * o.K) && mouse.Y <= o.At.Y + (bMax.Y * o.K))
+                hover = o.Id;
+        }
+
+        foreach (var o in objects)
+        {
+            var (bMin, bMax) = Bounds(o);
+            var active = o.Id == dragId || (dragId == null && o.Id == hover);
+            v.Dl.AddRect(v.P(o.At + (bMin * o.K)), v.P(o.At + (bMax * o.K)), active ? Vg.Col(255, 210, 80) : Vg.Col(255, 255, 255, 110), 4, ImDrawFlags.None, active ? 2.5f : 1.2f);
+        }
+
+        var garden = plugin.Service.Sim.Garden;
+        if (hover != null && dragId == null)
+        {
+            ImGui.SetMouseCursor(ImGuiMouseCursor.ResizeAll);
+            var name = hover.StartsWith("orchard", StringComparison.Ordinal) ? Loc.T("orchard.slot", int.Parse(hover[7..]) + 1) : Loc.T("item." + hover);
+            UiKit.WrapTip(name + "\n" + Loc.T("decor.item_tip"));
+            if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
+            {
+                dragId = hover;
+                dragGrab = mouse - objects.First(o => o.Id == hover).At;
+            }
+            else if (ImGui.IsMouseClicked(ImGuiMouseButton.Right))
+            {
+                garden.ResetPlace(hover);
+            }
+        }
+
+        if (dragId == null)
+            return;
+        ImGui.SetMouseCursor(ImGuiMouseCursor.ResizeAll);
+        if (!ImGui.IsMouseDown(ImGuiMouseButton.Left))
+        {
+            dragId = null;
+            plugin.Service.Sim.Touch();
+            return;
+        }
+
+        var spot = mouse - dragGrab;
+        garden.Move(dragId, spot.X / Math.Max(1, width), spot.Y / 330f);
     }
 
     private static Vg At(Vg v, float x, float y, float scale)
@@ -202,7 +521,11 @@ public sealed class GardenView : IDisposable
             var pv = At(v, c.X, c.Y, 1);
             GardenPainter.Soil(pv, w, h, p, locked, over, t);
             if (!locked && GardenCatalog.Get(p.Crop) is { } crop)
+            {
                 GardenPainter.Plant(At(v, c.X, c.Y + (h * 0.05f), k), crop, p, GardenSim.Stage(p, crop), t);
+                if (p.Pests > 0 && !p.Dead)
+                    GardenPainter.Pests(At(v, c.X, c.Y + (h * 0.05f), k), crop, GardenSim.Stage(p, crop), p.Pests, t + i);
+            }
         }
     }
 
@@ -213,7 +536,7 @@ public sealed class GardenView : IDisposable
             var p = garden.Data.Plots[i];
             if (GardenCatalog.Get(p.Crop) is not { } crop)
                 continue;
-            var kind = p.Dead ? "dead" : p.Sick ? "sick" : GardenSim.IsRipe(p, crop) ? "ripe" : garden.Thirsty(p) ? "water" : null;
+            var kind = p.Dead ? "dead" : p.Sick ? "sick" : p.Pests > 0 ? "pests" : GardenSim.IsRipe(p, crop) ? "ripe" : garden.Thirsty(p) ? "water" : null;
             if (kind == null)
                 continue;
             var (c, _, h, k) = PlotRect(i, width);
@@ -394,8 +717,40 @@ public sealed class GardenView : IDisposable
             }
         }
 
+        if (treeOn)
+        {
+            // Sacude el árbol: los brazos arriba con la cesta; si coge una podrida, se marea.
+            pose.ArmL = pose.ArmR = 10;
+            pose.Eyes = dizzyT > 0 ? Eyes.Dizzy : Eyes.Happy;
+            pose.Mouth = dizzyT > 0 ? Mouth.Frown : Mouth.Open;
+        }
+        else if (pestOn)
+        {
+            pose.ArmR = hammerT > 0 ? 9 : 4;
+            pose.Eyes = hammerT > 0 ? Eyes.Wide : Eyes.Open;
+            pose.Mouth = Mouth.Open;
+        }
+
         MogPainter.Draw(vg, service.Look(), pose, t);
         anim.DrawEffects(vg, pet);
+
+        if (treeOn)
+        {
+            var basket = vg;
+            basket.Origin = vg.P(0, -height - 4 + ((pose.Bob - pose.Jump) * size));
+            basket.Scale *= 1.3f;
+            GardenPainter.Basket(basket);
+            return;
+        }
+
+        if (pestOn)
+        {
+            var hammer = vg;
+            hammer.Origin = vg.P(26 * size, (-height * 0.3f) + ((pose.Bob - pose.Jump) * size) - pose.ArmR);
+            hammer.Scale *= 0.8f;
+            GardenPainter.Hammer(hammer, hammerT > 0 ? 0.9f : -0.3f);
+            return;
+        }
 
         if (!working || job is not { } w)
             return;
@@ -640,6 +995,12 @@ public sealed class GardenView : IDisposable
             ImGui.TextUnformatted(Loc.T("garden.water", (int)(p.Water * 100)) + "  ·  " + Loc.T("garden.health", (int)p.Health));
             if (p.Sick)
                 ImGui.TextColored(UiKit.Bad, Loc.T("garden.sick"));
+            if (p.Pests > 0)
+            {
+                ImGui.TextColored(UiKit.Bad, Loc.T("garden.pests", p.Pests));
+                ImGui.TextDisabled(Loc.T("garden.pests_hint"));
+            }
+
             if (p.Fertilized)
                 ImGui.TextColored(UiKit.Good, Loc.T("garden.fertilized"));
             else if (!ripe)

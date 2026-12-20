@@ -235,6 +235,7 @@ public sealed class PetSim
         Decay(hours, 1f);
         Poop(hours);
         UpdateHealth(hours);
+        Adventure.HealOverTime(hours);
 
         sampleAccumulator += seconds;
         if (sampleAccumulator >= 60)
@@ -277,6 +278,7 @@ public sealed class PetSim
             Pet.Sleeping = false;
         if (hours > 1 && Pet.Poops < 1)
             Pet.Poops = 1;
+        Adventure.HealOverTime(hours);
         Changed?.Invoke();
     }
 
@@ -595,6 +597,9 @@ public sealed class PetSim
         Pet.Hunger = Clamp(Pet.Hunger + hunger);
         Pet.Happiness = Clamp(Pet.Happiness + happy);
         Pet.Health = Math.Min(Pet.Sick ? 60 : 100, Clamp(Pet.Health + health));
+        Adventure.CareInjury(health);
+        if (crop.Buff is { } cropBuff)
+            Adventure.AddBuff(cropBuff, AdventureSim.CropBuffValue(cropBuff, quality), AdventureSim.CropBuffHours, "crop:" + crop.Id);
         Love(1);
         Pet.FeedCount++;
         Profile.TotalFeeds++;
@@ -638,6 +643,7 @@ public sealed class PetSim
 
         Pet.Happiness = Clamp(Pet.Happiness + food.Happy);
         Pet.Health = Math.Min(Pet.Sick ? 60 : 100, Clamp(Pet.Health + food.Health));
+        Adventure.CareInjury(food.Health);
         Pet.Energy = Clamp(Pet.Energy + food.Energy);
         Pet.Hygiene = Clamp(Pet.Hygiene + food.Hygiene);
         Love(1);
@@ -955,7 +961,7 @@ public sealed class PetSim
     {
         if (Catalog.Get(id) is not { } item)
             return ActionResult.NoItem;
-        if (item.Achievement != null || item.Collector)
+        if (item.Achievement != null || item.Collector || item.AdvPlace != null)
             return ActionResult.Locked;
         if (item.Special)
             return ActionResult.Special;

@@ -22,7 +22,7 @@ public static class RoomView
     {
         // De aventura: en vez de la casa sale el sitio donde está.
         if (plugin.Service.Sim.Away)
-            return AdventureView.Draw(plugin, size, moogleScale, id);
+            return AdventureView.Draw(plugin, size, moogleScale, id, zoom);
 
         var service = plugin.Service;
         var sim = service.Sim;

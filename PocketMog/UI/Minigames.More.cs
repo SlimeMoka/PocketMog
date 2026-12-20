@@ -241,7 +241,7 @@ public sealed partial class Minigames
             dl.AddRectFilled(new Vector2(nx - (2 * scale), barMin.Y - (6 * scale)), new Vector2(nx + (2 * scale), barMin.Y + barSize.Y + (6 * scale)), Vg.Col(255, 255, 255), 2);
         }
 
-        Hud(dl, min, Loc.T("game.fish_cast", Math.Min(fishCast + 1, FishCasts), FishCasts) + "    " + $"{Loc.T("game.score")}: {score}");
+        Hud(dl, min, Loc.T("game.fish_cast", Math.Min(fishCast + 1, FishCasts), FishCasts) + "    " + $"{Loc.T("game.score")}: {score}    " + Loc.T("game.left", Math.Max(0, FishCasts - fishCast)), 1 - ((float)fishCast / FishCasts));
         RoundDots(dl, min + new Vector2(10, 38), FishCasts, fishCast, fishPhase == FishPhase.Over ? -1 : fishCast, t);
         var text = fishPhase switch
         {
@@ -397,7 +397,7 @@ public sealed partial class Minigames
         MogPainter.Draw(new Vg(dl, min + new Vector2(size.X * 0.88f, size.Y * 0.9f), scale * 0.6f), PlayLook(), pose, t);
 
         var timeLeft = Math.Max(0, (int)Math.Ceiling(seconds - memTime));
-        Hud(dl, min, Loc.T("game.memory_hud", memPairs, memCards.Length / 2) + $"    {Loc.T("game.time")}: {timeLeft}    " + Loc.T("game.memory_miss", memMistakes));
+        Hud(dl, min, Loc.T("game.memory_hud", memPairs, memCards.Length / 2) + $"    {Loc.T("game.time")}: {timeLeft}    " + Loc.T("game.memory_miss", memMistakes), 1 - (memTime / seconds));
         if (Result != null)
             Banner(dl, min, size, Result);
     }
@@ -555,7 +555,7 @@ public sealed partial class Minigames
 
         if (whackStun > 0)
             Banner(dl, min, size, Loc.T("game.whack_stun"), top: true, y: size.Y * 0.32f);
-        Hud(dl, min, $"{Loc.T("game.score")}: {score}    {Loc.T("game.time")}: {Math.Max(0, (int)Math.Ceiling(WhackSeconds - whackTime))}");
+        Hud(dl, min, $"{Loc.T("game.score")}: {score}    {Loc.T("game.time")}: {Math.Max(0, (int)Math.Ceiling(WhackSeconds - whackTime))}", 1 - (whackTime / WhackSeconds));
         if (Result != null)
             Banner(dl, min, size, Result);
     }

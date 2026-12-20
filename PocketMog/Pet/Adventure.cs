@@ -105,6 +105,12 @@ public sealed class AdvEvent
     /// <summary>Tesoro encontrado (se vende por nueces de oro).</summary>
     public string? Treasure { get; set; }
 
+    /// <summary>Semilla rara encontrada (va al huerto).</summary>
+    public string? Seed { get; set; }
+
+    /// <summary>Mueble único de aventura encontrado (va a la casa).</summary>
+    public string? Furniture { get; set; }
+
     /// <summary>Pregunta respondida (Kind = Choice).</summary>
     public string? Question { get; set; }
 
@@ -177,8 +183,17 @@ public sealed class AdventureResult
 
     public List<string> Treasures { get; set; } = new();
 
+    /// <summary>Semillas raras que trajo.</summary>
+    public List<string> Seeds { get; set; } = new();
+
+    /// <summary>Mueble único que trajo (si encontró uno).</summary>
+    public string? Furniture { get; set; }
+
     /// <summary>Cariño que ganó al volver.</summary>
     public float Love { get; set; }
+
+    /// <summary>Niveles de herida con los que volvió.</summary>
+    public int Injured { get; set; }
 
     public bool Seen { get; set; }
 }
@@ -214,20 +229,94 @@ public sealed class AdventureData
 
     /// <summary>Rangos de habilidades, por rol: clave «Rol:habilidad».</summary>
     public Dictionary<string, int> Skills { get; set; } = new();
+
+    /// <summary>Efectos de comida activos (de tesoros que se ha comido).</summary>
+    public List<AdvBuff> Buffs { get; set; } = new();
+
+    /// <summary>Heridas de aventura: 0 sano, 1 leve, 2 moderada, 3 grave. Con 2 o más no puede salir.</summary>
+    public int Injury { get; set; }
+
+    /// <summary>Cuidados acumulados para curar el siguiente nivel de herida (comida sana y descanso en casa).</summary>
+    public float InjuryCare { get; set; }
+
+    // Contadores para logros y tareas diarias.
+    /// <summary>Combates ganados en total.</summary>
+    public int WinsTotal { get; set; }
+
+    /// <summary>Preguntas respondidas (por ti, no las que decidió solo).</summary>
+    public int Answered { get; set; }
+
+    /// <summary>Tesoros encontrados en total.</summary>
+    public int TreasuresFound { get; set; }
+
+    /// <summary>Tipos de tesoro distintos que ha encontrado alguna vez.</summary>
+    public HashSet<string> TreasuresSeen { get; set; } = new();
+
+    /// <summary>Sitios donde ha terminado una aventura con éxito.</summary>
+    public HashSet<string> PlacesDone { get; set; } = new();
 }
 
-/// <summary>Un sitio al que ir de aventura.</summary>
-public sealed record PlaceDef(string Id, int Level, string[] Enemies);
+/// <summary>Color con el que se tiñe la escena de un sitio que reutiliza el dibujo de otro.</summary>
+public enum SceneTint
+{
+    None,
+    Gold,
+    Dark,
+    Purple,
+    Teal,
+    Orange,
+    Sunset,
+    Blue,
+}
+
+/// <summary>
+/// Un sitio de aventura. <paramref name="Level"/>: nivel recomendado.
+/// <see cref="Scene"/>: dibujo que usa (si es otro sitio, se tiñe con <see cref="Tint"/>).
+/// </summary>
+public sealed record PlaceDef(string Id, int Level, string[] Enemies)
+{
+    public string? Scene { get; init; }
+
+    public SceneTint Tint { get; init; }
+
+    /// <summary>El dibujo de fondo (el suyo o el de otro sitio).</summary>
+    public string SceneId => Scene ?? Id;
+
+    /// <summary>Bajo tierra: siempre en penumbra, con antorchas.</summary>
+    public bool Underground => SceneId == "cave";
+}
 
 /// <summary>Un tesoro que se puede vender: de qué sitio sale y cuánto vale.</summary>
-public sealed record TreasureDef(string Id, string Place, Rarity Rarity, int Price);
+public sealed record TreasureDef(string Id, string Place, Rarity Rarity, int Price, SkillEffect? Eat = null);
+
+/// <summary>Efecto temporal de un tesoro de comida: suma a las habilidades de todos los roles hasta que caduca.</summary>
+public sealed class AdvBuff
+{
+    public SkillEffect Effect { get; set; }
+
+    public float Value { get; set; }
+
+    public DateTime UntilUtc { get; set; }
+
+    /// <summary>Qué se comió para tenerlo.</summary>
+    public string Source { get; set; } = string.Empty;
+}
 
 /// <summary>Una clase de pieza de equipo: hueco, rol (armas) y cómo reparte sus estadísticas.</summary>
-public sealed record GearBase(string Id, GearSlot Slot, Role? Role, float Atk, float Mag, float Def, float Hp, float Luck);
+public sealed record GearBase(string Id, GearSlot Slot, Role? Role, float Atk, float Mag, float Def, float Hp, float Luck)
+{
+    /// <summary>Pieza básica de la que es versión (null si es la básica).</summary>
+    public string? Family { get; init; }
+
+    public string FamilyId => Family ?? Id;
+
+    /// <summary>Solo sale en aventura con esta especialización (se puede llevar con cualquiera del rol).</summary>
+    public string? Spec { get; init; }
+}
 
 public static class AdventureCatalog
 {
-    public const int MaxLevel = 30;
+    public const int MaxLevel = 50;
 
     /// <summary>Hueco máximo de la bolsa de equipo.</summary>
     public const int BagSize = 60;
@@ -252,9 +341,32 @@ public static class AdventureCatalog
         new("cave", 15, new[] { "bat", "slime", "golem" }),
         new("ruins", 20, new[] { "ghost", "golem", "bat" }),
         new("mountain", 25, new[] { "yeti", "bird", "wolf" }),
+
+        // Mundo ampliado: 20 sitios más, hasta el nivel 50.
+        new("hills", 3, new[] { "bunny", "bee", "slime" }) { Scene = "meadow", Tint = SceneTint.Gold },
+        new("flowerfield", 7, new[] { "bee", "bunny", "shroom" }) { Scene = "meadow", Tint = SceneTint.Purple },
+        new("deepwood", 12, new[] { "wolf", "shroom", "ghost" }) { Scene = "forest", Tint = SceneTint.Dark },
+        new("swamp", 14, new[] { "frog", "slime", "bat" }),
+        new("mushwood", 17, new[] { "shroom", "slime", "bat" }) { Scene = "forest", Tint = SceneTint.Purple },
+        new("desert", 18, new[] { "scorpion", "bird", "golem" }),
+        new("reef", 22, new[] { "crab", "frog", "bird" }) { Scene = "coast", Tint = SceneTint.Teal },
+        new("mine", 27, new[] { "golem", "bat", "salamander" }) { Scene = "cave", Tint = SceneTint.Orange },
+        new("oasis", 28, new[] { "scorpion", "frog", "bird" }) { Scene = "desert", Tint = SceneTint.Teal },
+        new("isle", 30, new[] { "crab", "bird", "ghost" }) { Scene = "coast", Tint = SceneTint.Sunset },
+        new("temple", 32, new[] { "ghost", "golem", "scorpion" }) { Scene = "ruins", Tint = SceneTint.Gold },
+        new("bog", 33, new[] { "frog", "ghost", "slime" }) { Scene = "swamp", Tint = SceneTint.Dark },
+        new("crystalcave", 35, new[] { "golem", "bat", "ghost" }) { Scene = "cave", Tint = SceneTint.Blue },
+        new("glacier", 37, new[] { "yeti", "wolf", "bird" }) { Scene = "mountain", Tint = SceneTint.Blue },
+        new("volcano", 38, new[] { "salamander", "golem", "drake" }),
+        new("citadel", 40, new[] { "ghost", "golem", "drake" }) { Scene = "ruins", Tint = SceneTint.Dark },
+        new("sky", 42, new[] { "bird", "drake", "ghost" }),
+        new("ashland", 43, new[] { "salamander", "drake", "golem" }) { Scene = "volcano", Tint = SceneTint.Dark },
+        new("summit", 45, new[] { "yeti", "drake", "bird" }) { Scene = "mountain", Tint = SceneTint.Purple },
+        new("starfall", 50, new[] { "ghost", "drake", "golem" }),
     };
 
-    public static readonly GearBase[] Bases =
+    /// <summary>Las piezas básicas de cada tipo. Cada una tiene además sus versiones (mismas estadísticas, otro aspecto).</summary>
+    private static readonly GearBase[] Core =
     {
         new("cap", GearSlot.Head, null, 0.4f, 0.4f, 0.6f, 0.6f, 0.6f),
         new("helm", GearSlot.Head, null, 0.3f, 0, 1.2f, 1, 0),
@@ -269,16 +381,52 @@ public static class AdventureCatalog
         new("axe", GearSlot.Weapon, Role.Melee, 2, 0, 0.4f, 0.6f, 0.4f),
         new("bow", GearSlot.Weapon, Role.Ranged, 1.8f, 0, 0.2f, 0.4f, 1),
         new("rod", GearSlot.Weapon, Role.Caster, 0, 2, 0.2f, 0.6f, 0.6f),
+        new("daggers", GearSlot.Weapon, Role.Melee, 1.8f, 0, 0.3f, 0.5f, 0.9f) { Spec = "ninja" },
+        new("wraps", GearSlot.Weapon, Role.Melee, 1.9f, 0, 0.5f, 0.8f, 0.3f) { Spec = "monk" },
+        new("greataxe", GearSlot.Weapon, Role.Tank, 1.6f, 0, 1.0f, 1.0f, 0) { Spec = "warrior" },
+        new("globe", GearSlot.Weapon, Role.Healer, 0.2f, 1.8f, 0.5f, 0.8f, 0.4f) { Spec = "astrologian" },
+        new("gun", GearSlot.Weapon, Role.Ranged, 1.9f, 0, 0.2f, 0.4f, 0.9f) { Spec = "machinist" },
+        new("flamerod", GearSlot.Weapon, Role.Caster, 0, 2.1f, 0.1f, 0.5f, 0.5f) { Spec = "blackmage" },
+        new("tome", GearSlot.Weapon, Role.Caster, 0.1f, 1.9f, 0.3f, 0.7f, 0.6f) { Spec = "summoner" },
     };
+
+    /// <summary>Versiones de cada pieza básica.</summary>
+    private static readonly (string Family, string[] Ids)[] Looks =
+    {
+        ("cap", new[] { "cap_wide", "cap_beret", "cap_bandana" }),
+        ("helm", new[] { "helm_horned", "helm_winged", "helm_plumed" }),
+        ("hood", new[] { "hood_cat", "hood_scarf", "hood_wizard" }),
+        ("circlet", new[] { "circlet_laurel", "circlet_tiara", "circlet_flowers" }),
+        ("tunic", new[] { "tunic_cape", "tunic_sash", "tunic_quilted" }),
+        ("plate", new[] { "plate_pauldron", "plate_gold", "plate_chain" }),
+        ("leather", new[] { "leather_straps", "leather_fur", "leather_hunter" }),
+        ("robe", new[] { "robe_rope", "robe_night", "robe_mantle" }),
+        ("sword", new[] { "sword_kite", "sword_round", "sword_moogle" }),
+        ("staff", new[] { "staff_flower", "staff_ring", "staff_moon" }),
+        ("axe", new[] { "axe_double", "axe_wood", "axe_bearded" }),
+        ("bow", new[] { "bow_recurve", "bow_long", "bow_leaf" }),
+        ("rod", new[] { "rod_crystal", "rod_twisted", "rod_moon" }),
+        ("daggers", new[] { "daggers_kunai", "daggers_curved", "daggers_crystal" }),
+        ("wraps", new[] { "wraps_iron", "wraps_tiger", "wraps_spirit" }),
+        ("greataxe", new[] { "greataxe_double", "greataxe_crescent", "greataxe_rune" }),
+        ("globe", new[] { "globe_cards", "globe_planet", "globe_sun" }),
+        ("gun", new[] { "gun_rifle", "gun_blaster", "gun_cannon" }),
+        ("flamerod", new[] { "flamerod_ice", "flamerod_thunder", "flamerod_dark" }),
+        ("tome", new[] { "tome_red", "tome_scroll", "tome_star" }),
+    };
+
+    public static readonly GearBase[] Bases = Core
+        .Concat(Looks.SelectMany(l => l.Ids.Select(id => Core.First(c => c.Id == l.Family) with { Id = id, Family = l.Family })))
+        .ToArray();
 
 
     /// <summary>Tesoros de cada sitio. Se venden por nueces de oro según su rareza (más en los sitios difíciles).</summary>
     public static readonly TreasureDef[] Treasures =
     {
         new("tr_clover", "meadow", Rarity.Common, 30),
-        new("tr_honey", "meadow", Rarity.Rare, 110),
+        new("tr_honey", "meadow", Rarity.Rare, 110, SkillEffect.Xp),
         new("tr_sunstone", "meadow", Rarity.Epic, 320),
-        new("tr_acorn", "forest", Rarity.Common, 45),
+        new("tr_acorn", "forest", Rarity.Common, 45, SkillEffect.Stamina),
         new("tr_amber", "forest", Rarity.Rare, 150),
         new("tr_fairylamp", "forest", Rarity.Epic, 420),
         new("tr_shell", "coast", Rarity.Common, 60),
@@ -293,9 +441,88 @@ public static class AdventureCatalog
         new("tr_feather", "mountain", Rarity.Common, 105),
         new("tr_icelily", "mountain", Rarity.Rare, 310),
         new("tr_skyshard", "mountain", Rarity.Epic, 820),
+
+        // Mundo ampliado (precio ~ común 30 + nivel x 3, rara 110 + nivel x 8, épica 320 + nivel x 20).
+        new("tr_dandelion", "hills", Rarity.Common, 39),
+        new("tr_kite", "hills", Rarity.Rare, 134),
+        new("tr_windchime", "hills", Rarity.Epic, 380),
+        new("tr_nectar", "flowerfield", Rarity.Common, 51, SkillEffect.Food),
+        new("tr_rainbowpetal", "flowerfield", Rarity.Rare, 166),
+        new("tr_fairycrown", "flowerfield", Rarity.Epic, 460),
+        new("tr_owlfeather", "deepwood", Rarity.Common, 66),
+        new("tr_oldmap", "deepwood", Rarity.Rare, 206, SkillEffect.Loot),
+        new("tr_heartwood", "deepwood", Rarity.Epic, 560),
+        new("tr_lilypad", "swamp", Rarity.Common, 72),
+        new("tr_swampberry", "swamp", Rarity.Rare, 222, SkillEffect.Heal),
+        new("tr_froggem", "swamp", Rarity.Epic, 600),
+        new("tr_sporecap", "mushwood", Rarity.Common, 81, SkillEffect.Stamina),
+        new("tr_glowshroom", "mushwood", Rarity.Rare, 246),
+        new("tr_mushkingcrown", "mushwood", Rarity.Epic, 680),
+        new("tr_sandglass", "desert", Rarity.Common, 84),
+        new("tr_cactusfruit", "desert", Rarity.Rare, 254, SkillEffect.Grit),
+        new("tr_sunscarab", "desert", Rarity.Epic, 680),
+        new("tr_coral", "reef", Rarity.Common, 96),
+        new("tr_seastar", "reef", Rarity.Rare, 286),
+        new("tr_mermaidcomb", "reef", Rarity.Epic, 760),
+        new("tr_ore", "mine", Rarity.Common, 111),
+        new("tr_minerlamp", "mine", Rarity.Rare, 326),
+        new("tr_goldnugget", "mine", Rarity.Epic, 860),
+        new("tr_date", "oasis", Rarity.Common, 114, SkillEffect.Hp),
+        new("tr_oasiswater", "oasis", Rarity.Rare, 334, SkillEffect.Heal),
+        new("tr_mirage", "oasis", Rarity.Epic, 880),
+        new("tr_coconut", "isle", Rarity.Common, 120, SkillEffect.Stamina),
+        new("tr_pirategold", "isle", Rarity.Rare, 350),
+        new("tr_treasuremap", "isle", Rarity.Epic, 920, SkillEffect.Rare),
+        new("tr_incense", "temple", Rarity.Common, 126),
+        new("tr_goldenmask", "temple", Rarity.Rare, 366),
+        new("tr_sunorb", "temple", Rarity.Epic, 960),
+        new("tr_bogpearl", "bog", Rarity.Common, 129),
+        new("tr_witchbrew", "bog", Rarity.Rare, 374, SkillEffect.Mag),
+        new("tr_shadowstone", "bog", Rarity.Epic, 980),
+        new("tr_prism", "crystalcave", Rarity.Common, 135),
+        new("tr_starcrystal", "crystalcave", Rarity.Rare, 390),
+        new("tr_heartcrystal", "crystalcave", Rarity.Epic, 1020),
+        new("tr_frostberry", "glacier", Rarity.Common, 141, SkillEffect.Def),
+        new("tr_mammothtusk", "glacier", Rarity.Rare, 406),
+        new("tr_eternalice", "glacier", Rarity.Epic, 1060),
+        new("tr_obsidian", "volcano", Rarity.Common, 144),
+        new("tr_firepepper", "volcano", Rarity.Rare, 414, SkillEffect.Atk),
+        new("tr_phoenixfeather", "volcano", Rarity.Epic, 1080),
+        new("tr_banner", "citadel", Rarity.Common, 150),
+        new("tr_knightcrest", "citadel", Rarity.Rare, 430),
+        new("tr_royalsceptre", "citadel", Rarity.Epic, 1120),
+        new("tr_cloudcotton", "sky", Rarity.Common, 156),
+        new("tr_skyapple", "sky", Rarity.Rare, 446, SkillEffect.Luck),
+        new("tr_windharp", "sky", Rarity.Epic, 1160),
+        new("tr_ember", "ashland", Rarity.Common, 159),
+        new("tr_dragonscale", "ashland", Rarity.Rare, 454),
+        new("tr_dragonegg", "ashland", Rarity.Epic, 1180),
+        new("tr_snowcrown", "summit", Rarity.Common, 165),
+        new("tr_auroraveil", "summit", Rarity.Rare, 470),
+        new("tr_skythrone", "summit", Rarity.Epic, 1220),
+        new("tr_stardust", "starfall", Rarity.Common, 180),
+        new("tr_cometcake", "starfall", Rarity.Rare, 510, SkillEffect.Xp),
+        new("tr_fallenstar", "starfall", Rarity.Epic, 1320),
     };
 
     public static TreasureDef? Treasure(string? id) => Treasures.FirstOrDefault(t => t.Id == id);
+
+    /// <summary>Probabilidad de que un hallazgo sea una semilla rara (más con las habilidades de cosas raras).</summary>
+    public const double SeedChance = 0.06;
+
+    /// <summary>Probabilidad de que un hallazgo sea el mueble único del sitio (si aún no lo tiene).</summary>
+    public const double FurnitureChance = 0.04;
+
+    /// <summary>Semilla rara que más sale en cada sitio (las otras también pueden salir).</summary>
+    public static readonly Dictionary<string, string> PlaceSeeds = new()
+    {
+        ["meadow"] = "moon_berry",
+        ["forest"] = "star_shroom",
+        ["coast"] = "cloud_melon",
+        ["cave"] = "crystal_bloom",
+        ["ruins"] = "gold_pumpkin",
+        ["mountain"] = "dragon_pepper",
+    };
 
     /// <summary>Lo que te dan por una pieza de equipo que ya no quieres.</summary>
     public static int GearPrice(GearItem g) => (int)((10 + (g.Level * 2)) * (g.Rarity switch { Rarity.Epic => 3f, Rarity.Rare => 1.8f, _ => 1f }));
@@ -441,7 +668,8 @@ public sealed class AdventureSim
     public float Ratio(PlaceDef place) => Stats().Power / AdventureCatalog.Difficulty(place.Level);
 
     /// <summary>Probabilidad de ganar cada combate en ese sitio.</summary>
-    public float WinChance(PlaceDef place) => Math.Clamp(0.75f + ((Ratio(place) - 1) * 1.1f) + (Effect(Data.Role, SkillEffect.Win) / 100), 0.1f, 0.97f);
+    /// <summary>Probabilidad de ganar cada combate (una herida leve la baja un poco).</summary>
+    public float WinChance(PlaceDef place) => Math.Clamp(0.75f + ((Ratio(place) - 1) * 1.1f) + (Effect(Data.Role, SkillEffect.Win) / 100) - (0.05f * Data.Injury), 0.1f, 0.97f);
 
     public void SetRole(Role role)
     {
@@ -530,6 +758,9 @@ public sealed class AdventureSim
 
         if (SkillCatalog.Spec(Spec(role)) is { } spec)
             total += spec.Passive.Where(p => p.Effect == effect).Sum(p => p.Value);
+
+        // Comida de aventura que se ha comido hace poco.
+        total += ActiveBuffs.Where(b => b.Effect == effect).Sum(b => b.Value);
         return total;
     }
 
@@ -542,6 +773,8 @@ public sealed class AdventureSim
             return "adv.skill_spec";
         if (Rank(role, s.Id) >= s.MaxRank)
             return "adv.skill_max";
+        if (Level(role) < s.MinLevel)
+            return "adv.skill_level";
         if (s.Tier > 0 && SkillCatalog.Branch(s.Branch, role, Spec(role)).Where(o => o.Tier == s.Tier - 1).Sum(o => Rank(role, o.Id)) <= 0)
             return "adv.skill_prev";
         if (Points(role) <= 0)
@@ -598,6 +831,8 @@ public sealed class AdventureSim
             return "adv.why_asleep";
         if (pet.Sick)
             return "adv.why_sick";
+        if (Data.Injury >= InjuryBlock)
+            return "adv.why_injured";
         if (pet.Energy < AdventureCatalog.MinNeed)
             return "adv.why_tired";
         if (pet.Hunger < AdventureCatalog.MinNeed)
@@ -669,7 +904,12 @@ public sealed class AdventureSim
             else if (roll < 0.58 + Math.Min(0.3, 0.17 * lootMult))
             {
                 ev.Kind = AdvEventKind.Find;
-                if (rng.NextDouble() < 0.55)
+                var fr = rng.NextDouble();
+                if (FurnitureOf(place, adv) is { } furn && rng.NextDouble() < AdventureCatalog.FurnitureChance * rareBoost)
+                    ev.Furniture = furn;
+                else if (fr < AdventureCatalog.SeedChance * rareBoost)
+                    ev.Seed = RollSeed(place);
+                else if (fr < 0.55)
                     ev.Treasure = RollTreasure(place, luck);
                 else
                     ev.Loot = RollLoot(place, luck);
@@ -705,7 +945,7 @@ public sealed class AdventureSim
         var lastAt = adv.Events.FirstOrDefault(e => e.Kind == AdvEventKind.Retreat)?.At ?? (adv.EndUtc - adv.StartUtc).TotalHours;
         var asks = hours switch { <= 1 => 1, <= 2 => 2, <= 4 => 3, _ => 4 };
         // Las del sitio salen antes que las generales.
-        var pool = QuestionCatalog.All.Where(x => x.Place == null || x.Place == place.Id).OrderBy(x => rng.NextDouble() * (x.Place != null ? 0.4 : 1)).ToList();
+        var pool = QuestionCatalog.All.Where(x => x.Place == null || x.Place == place.Id || x.Place == place.SceneId).OrderBy(x => rng.NextDouble() * (x.Place != null ? 0.4 : 1)).ToList();
         for (var q = 0; q < asks; q++)
         {
             var qAt = lastAt * (0.12 + (0.7 * (q + (rng.NextDouble() * 0.8)) / asks));
@@ -733,9 +973,13 @@ public sealed class AdventureSim
         var rare = (25 + (luck * 0.2)) * rareBoost;
         var rarity = r < epic ? Rarity.Epic : r < epic + rare ? Rarity.Rare : Rarity.Common;
 
-        // Las armas salen sobre todo del rol con el que va (así su equipo le sirve).
-        var pool = AdventureCatalog.Bases.Where(b => b.Role == null || b.Role == Data.Role || rng.NextDouble() < 0.25).ToArray();
-        var b = pool[rng.Next(pool.Length)];
+        // Primero el tipo de pieza (las armas, sobre todo del rol con el que va) y luego una de sus versiones.
+        var spec = Spec(Data.Role);
+        var pool = AdventureCatalog.Bases.Where(b => b.Family == null
+            && (b.Spec == null ? b.Role == null || b.Role == Data.Role || rng.NextDouble() < 0.25 : b.Role == Data.Role && b.Spec == spec)).ToArray();
+        var family = pool[rng.Next(pool.Length)].Id;
+        var looks = AdventureCatalog.Bases.Where(x => x.FamilyId == family).ToArray();
+        var b = looks[rng.Next(looks.Length)];
         var level = Math.Clamp(place.Level + rng.Next(0, 5), 1, AdventureCatalog.MaxLevel);
         return AdventureCatalog.MakeGear(rng, b, level, rarity);
     }
@@ -827,6 +1071,164 @@ public sealed class AdventureSim
         a.EndUtc = sim.Now;
         return CheckReturn();
     }
+
+
+    // ---------------- Heridas ----------------
+
+    /// <summary>Con esta herida o más no puede irse de aventura.</summary>
+    public const int InjuryBlock = 2;
+
+    /// <summary>Cuidados que hacen falta para curar un nivel de herida (una ensalada da 10).</summary>
+    public const float CarePerLevel = 20;
+
+    /// <summary>Cuida sus heridas: comida sana (puntos = la salud que da) y descanso en casa.</summary>
+    public void CareInjury(float points)
+    {
+        if (Data.Injury <= 0 || points <= 0 || Away)
+            return;
+        Data.InjuryCare += points;
+        var before = Data.Injury;
+        while (Data.Injury > 0 && Data.InjuryCare >= CarePerLevel)
+        {
+            Data.InjuryCare -= CarePerLevel;
+            Data.Injury--;
+        }
+
+        if (Data.Injury == 0)
+            Data.InjuryCare = 0;
+
+        // Solo avisa cuando mejora de nivel (el descanso suma un poquito en cada momento).
+        if (Data.Injury != before)
+            sim.Touch();
+    }
+
+    /// <summary>En casa y con buena salud, las heridas se curan solas poco a poco (1,5 puntos por hora).</summary>
+    public void HealOverTime(double hours)
+    {
+        if (Data.Injury > 0 && !Away && sim.Pet.Health >= 60)
+            CareInjury((float)(hours * 1.5));
+    }
+
+
+    /// <summary>Mueble único del sitio que aún no tiene (y que no ha encontrado ya en este viaje).</summary>
+    private string? FurnitureOf(PlaceDef place, ActiveAdventure trip)
+    {
+        // El mueble del sitio o, si lo tiene, su árbol frutal (algunos sitios tienen árbol).
+        var item = Catalog.Furniture.Concat(Catalog.GardenTrees).FirstOrDefault(f => f.AdvPlace == place.Id && !sim.Has(f.Id) && !trip.Events.Any(e => e.Furniture == f.Id));
+        return item?.Id;
+    }
+    // ---------------- Semillas raras ----------------
+
+    /// <summary>Semilla rara del sitio: casi siempre la suya; a veces cualquier otra.</summary>
+    private string RollSeed(PlaceDef place)
+    {
+        var rare = GardenCatalog.Crops.Where(c => c.Rare).ToArray();
+        if (AdventureCatalog.PlaceSeeds.TryGetValue(place.Id, out var fav) && rng.NextDouble() < 0.7)
+            return fav;
+        return rare[rng.Next(rare.Length)].Id;
+    }
+
+    /// <summary>Semillas raras que tiene guardadas (en el huerto).</summary>
+    public int SeedCount(string cropId) => sim.Garden.Data.Seeds.TryGetValue(cropId, out var n) ? n : 0;
+
+    /// <summary>Vende una semilla rara por su precio (son caras). Devuelve las nueces (0 si no se pudo).</summary>
+    public int SellSeed(string cropId)
+    {
+        if (GardenCatalog.Get(cropId) is not { Rare: true } crop || SeedCount(cropId) <= 0)
+            return 0;
+        var seeds = sim.Garden.Data.Seeds;
+        seeds[cropId] = seeds[cropId] - 1;
+        if (seeds[cropId] <= 0)
+            seeds.Remove(cropId);
+        sim.AddNuts(crop.SeedPrice, quiet: true);
+        sim.Touch();
+        return crop.SeedPrice;
+    }
+
+    /// <summary>Lo que da comerse la cosecha de una semilla rara (48 h; más con mejor calidad).</summary>
+    public static float CropBuffValue(SkillEffect effect, CropQuality quality)
+    {
+        var q = quality switch { CropQuality.Gold => 1.6f, CropQuality.Silver => 1.25f, _ => 1f };
+        var baseValue = effect switch
+        {
+            SkillEffect.Win => 10f,
+            SkillEffect.Heal => 20f,
+            _ => 40f,
+        };
+        return MathF.Round(baseValue * q);
+    }
+
+    /// <summary>Horas que dura el efecto de una cosecha rara.</summary>
+    public const double CropBuffHours = 48;
+
+    /// <summary>Añade un efecto temporal. Si ya tenía uno igual, se queda el mejor y dura lo que dure el más largo.</summary>
+    public void AddBuff(SkillEffect effect, float value, double hours, string source)
+    {
+        Data.Buffs.RemoveAll(b => b.UntilUtc <= sim.Now);
+        var old = Data.Buffs.FirstOrDefault(b => b.Effect == effect);
+        var until = sim.Now.AddHours(hours);
+        if (old != null)
+        {
+            if (value >= old.Value)
+                old.Source = source;
+            old.Value = Math.Max(old.Value, value);
+            old.UntilUtc = old.UntilUtc > until ? old.UntilUtc : until;
+        }
+        else
+        {
+            Data.Buffs.Add(new AdvBuff { Effect = effect, Value = value, UntilUtc = until, Source = source });
+        }
+
+        sim.Touch();
+    }
+    // ---------------- Comida de aventura ----------------
+
+    /// <summary>Efectos de comida que siguen activos.</summary>
+    public IEnumerable<AdvBuff> ActiveBuffs => Data.Buffs.Where(b => b.UntilUtc > sim.Now);
+
+    /// <summary>Lo que da comerse un tesoro: hambre, felicidad, salud, y un efecto durante unas horas (más cuanto más raro).</summary>
+    public static (float Hunger, float Happy, float Health, float Value, double Hours) EatValues(TreasureDef t)
+    {
+        var k = t.Rarity switch { Rarity.Epic => 2, Rarity.Rare => 1, _ => 0 };
+        var mult = new[] { 1f, 1.8f, 3f }[k];
+        var baseValue = t.Eat switch
+        {
+            SkillEffect.Win => 4f,
+            SkillEffect.Atk or SkillEffect.Mag or SkillEffect.Def or SkillEffect.Hp => 6f,
+            SkillEffect.Luck => 10f,
+            SkillEffect.Heal or SkillEffect.Rescue => 6f,
+            SkillEffect.Grit => 1f,
+            _ => 15f,
+        };
+        var value = t.Eat == SkillEffect.Grit ? 1 : MathF.Round(baseValue * mult);
+        return (new[] { 12f, 22f, 35f }[k], new[] { 4f, 8f, 15f }[k], new[] { 3f, 6f, 12f }[k], value, new[] { 6d, 12d, 24d }[k]);
+    }
+
+    /// <summary>Se come un tesoro de comida. Devuelve el motivo si no puede (null = se lo ha comido).</summary>
+    public string? EatTreasure(string id)
+    {
+        if (AdventureCatalog.Treasure(id) is not { Eat: { } effect } t || TreasureCount(id) <= 0)
+            return "adv.eat_cant";
+        var pet = sim.Pet;
+        if (Away)
+            return "adv.eat_away";
+        if (pet.Sleeping)
+            return "adv.eat_asleep";
+        if (pet.Hunger >= 97)
+            return "adv.eat_full";
+
+        var (hunger, happy, health, value, hours) = EatValues(t);
+        Data.Treasures[id] = TreasureCount(id) - 1;
+        if (Data.Treasures[id] <= 0)
+            Data.Treasures.Remove(id);
+        pet.Hunger = Math.Min(100, pet.Hunger + hunger);
+        pet.Happiness = Math.Min(100, pet.Happiness + happy);
+        pet.Health = Math.Min(pet.Sick ? 60 : 100, pet.Health + health);
+        CareInjury(health);
+
+        AddBuff(effect, value, hours, id);
+        return null;
+    }
     // ---------------- Preguntas ----------------
 
     /// <summary>La pregunta que te está haciendo ahora mismo (null si ninguna).</summary>
@@ -849,6 +1251,7 @@ public sealed class AdventureSim
     {
         if (Data.Active is not { } a || OpenQuestion is not { } q)
             return null;
+        Data.Answered++;
         return Resolve(a, q, option, false, Elapsed);
     }
 
@@ -893,7 +1296,12 @@ public sealed class AdventureSim
             case ChoiceKind.Explore:
             {
                 var r = rng.NextDouble();
-                if (r < 0.45)
+                if (r < AdventureCatalog.SeedChance * 1.5 * rareBoost)
+                {
+                    ev.Seed = RollSeed(place);
+                    ev.Result = "found";
+                }
+                else if (r < 0.45)
                 {
                     ev.Loot = RollLoot(place, luck);
                     ev.Result = "found";
@@ -961,11 +1369,25 @@ public sealed class AdventureSim
         var treasures = a.Outcome == AdvOutcome.Fail ? new List<string>() : a.Events.Where(e => e.Treasure != null).Select(e => e.Treasure!).ToList();
         foreach (var t in treasures)
             Data.Treasures[t] = TreasureCount(t) + 1;
+        var seedsFound = a.Outcome == AdvOutcome.Fail ? new List<string>() : a.Events.Where(e => e.Seed != null).Select(e => e.Seed!).ToList();
+        foreach (var sd in seedsFound)
+            sim.Garden.Data.Seeds[sd] = SeedCount(sd) + 1;
+        var furnFound = a.Outcome == AdvOutcome.Fail ? null : a.Events.Select(e => e.Furniture).FirstOrDefault(x => x != null);
+        if (furnFound != null)
+            sim.Profile.Owned.Add(furnFound);
         var xp = a.Outcome == AdvOutcome.Fail ? a.Xp / 3 : a.Xp;
         Data.Xp[a.Role] = Math.Min(AdventureCatalog.XpFor(AdventureCatalog.MaxLevel), Data.Xp.GetValueOrDefault(a.Role) + xp);
         Data.Count++;
         if (a.Outcome == AdvOutcome.Success)
+        {
             Data.Successes++;
+            Data.PlacesDone.Add(a.Place);
+        }
+
+        Data.WinsTotal += a.Events.Count(e => e.Kind == AdvEventKind.Win);
+        Data.TreasuresFound += treasures.Count;
+        foreach (var t in treasures)
+            Data.TreasuresSeen.Add(t);
 
         // Vuelve cansado, con hambre, algo sucio y, si le ha ido mal, herido.
         var pet = sim.Pet;
@@ -982,6 +1404,18 @@ public sealed class AdventureSim
         pet.Energy = Math.Max(5, pet.Energy - (((10 + (8 * h)) * stamina) + (recalled ? AdventureCatalog.RecallTired : 0)));
         pet.Hygiene = Math.Max(5, pet.Hygiene - (5 + (4 * h)));
         pet.Health = Math.Max(10, pet.Health - (a.Wounds * 12 * mend));
+
+        // Heridas: cuantas más derrotas (menos con las habilidades de curar), peor vuelve. Si fracasa, siempre vuelve algo herido.
+        var hurt = a.Wounds * mend;
+        var injured = hurt >= 3.5f ? 2 : hurt >= 1.5f ? 1 : 0;
+        if (a.Outcome == AdvOutcome.Fail)
+            injured = Math.Max(injured, 1);
+        injured = Math.Min(injured, 3 - Data.Injury);
+        if (injured > 0)
+        {
+            Data.Injury += injured;
+            Data.InjuryCare = 0;
+        }
         pet.Happiness = Math.Clamp(pet.Happiness + a.Outcome switch { AdvOutcome.Success => 8, AdvOutcome.Partial => 0, AdvOutcome.Recalled => -AdventureCatalog.RecallSad, _ => -8 }, 0, 100);
 
         // Te ha echado de menos: vuelva como vuelva, se alegra de verte (más cuanto más tiempo y mejor le haya ido).
@@ -1001,7 +1435,10 @@ public sealed class AdventureSim
             Losses = a.Events.Count(e => e.Kind == AdvEventKind.Lose),
             Loot = loot,
             Treasures = treasures,
+            Seeds = seedsFound,
+            Furniture = furnFound,
             Love = pet.Affection - before,
+            Injured = injured,
         };
         Data.Active = null;
         sim.Touch();

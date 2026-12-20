@@ -9,7 +9,7 @@ namespace PocketMog.UI;
 /// Dibuja el huerto: la tierra de cada parcela, las plantas en cada etapa (sanas, secas, enfermas o muertas),
 /// la cosecha, las herramientas del moogle y los adornos. Todo en unidades de la escena (330 de alto).
 /// </summary>
-public static class GardenPainter
+public static partial class GardenPainter
 {
     private static readonly uint Ink = MogPainter.Line;
     private static readonly uint Wood = Vg.Col(150, 105, 65);
@@ -32,6 +32,21 @@ public static class GardenPainter
         "mirror_apple" => (Vg.Col(220, 60, 80), Vg.Col(70, 140, 70)),
         "mandrake" => (Vg.Col(225, 190, 140), Vg.Col(80, 160, 70)),
         "thavnairian_onion" => (Vg.Col(175, 70, 145), Vg.Col(110, 170, 90)),
+        "moon_berry" => (Vg.Col(150, 170, 255), Vg.Col(70, 120, 150)),
+        "star_shroom" => (Vg.Col(255, 215, 90), Vg.Col(120, 150, 90)),
+        "cloud_melon" => (Vg.Col(235, 245, 255), Vg.Col(120, 190, 210)),
+        "crystal_bloom" => (Vg.Col(140, 230, 255), Vg.Col(90, 170, 170)),
+        "gold_pumpkin" => (Vg.Col(250, 190, 50), Vg.Col(90, 140, 60)),
+        "dragon_pepper" => (Vg.Col(235, 45, 40), Vg.Col(60, 130, 60)),
+        "garlean_garlic" => (Vg.Col(245, 240, 225), Vg.Col(110, 170, 90)),
+        "honey_strawberry" => (Vg.Col(235, 60, 75), Vg.Col(80, 160, 80)),
+        "frost_turnip" => (Vg.Col(225, 235, 250), Vg.Col(90, 160, 150)),
+        "sylkis_bud" => (Vg.Col(240, 215, 90), Vg.Col(110, 185, 90)),
+        "la_noscean_orange" => (Vg.Col(250, 150, 40), Vg.Col(60, 140, 70)),
+        "royal_grape" => (Vg.Col(140, 70, 170), Vg.Col(80, 150, 80)),
+        "cieldalaes_pineapple" => (Vg.Col(240, 190, 60), Vg.Col(70, 150, 80)),
+        "allagan_melon" => (Vg.Col(110, 210, 200), Vg.Col(70, 120, 130)),
+        "starlight_cherry" => (Vg.Col(225, 40, 90), Vg.Col(70, 140, 115)),
         _ => (Vg.Col(200, 200, 200), Vg.Col(90, 160, 80)),
     };
 
@@ -358,6 +373,9 @@ public static class GardenPainter
                 v.Line(-3.5f, y - 3.5f, 3.5f, y + 3.5f, Vg.Col(130, 100, 80), 2);
                 v.Line(3.5f, y - 3.5f, -3.5f, y + 3.5f, Vg.Col(130, 100, 80), 2);
                 break;
+            case "pests":
+                Bug(At(v, 0, y + 2.5f, 0.75f), 0, t, 0, 1);
+                break;
             default:
                 v.Star(0, y, 5, Vg.Col(250, 200, 60), t * 0.5f);
                 break;
@@ -369,6 +387,8 @@ public static class GardenPainter
     /// <summary>La cosecha de un cultivo, en un cuadro de -16 a 16.</summary>
     public static void Produce(Vg v, string id, float t)
     {
+        if (MoreProduce(v, id, t))
+            return;
         var (fruit, leaf) = ColorsOf(id);
         var dark = Vg.Darken(fruit, 0.4f);
         var shine = Vg.Col(255, 255, 255, 170);
@@ -449,6 +469,50 @@ public static class GardenPainter
                 v.Curve(-4, 0, -2, 5, -4, 10, Vg.Lighten(fruit, 0.35f), 1);
                 v.Star(7, -5, 2.5f + MathF.Sin(t * 4), Vg.Col(255, 240, 180), t);
                 break;
+            case "moon_berry":
+                Leaf(v, 0, -8, 7, -MathF.PI * 0.4f, leaf);
+                v.Circle(-4, 2, 6, fruit, dark, 1.2f);
+                v.Circle(4, 3, 6, fruit, dark, 1.2f);
+                v.Circle(0, -3, 6, fruit, dark, 1.2f);
+                v.Arc(0, -3, 3, 3, MathF.PI, MathF.Tau, Vg.Col(255, 255, 255, 200), 1.2f);
+                v.Star(8, -8, 2.5f + MathF.Sin(t * 4), Vg.Col(220, 230, 255), t);
+                break;
+            case "star_shroom":
+                v.Rect(-3, 0, 3, 12, Vg.Col(245, 235, 210), Vg.Col(150, 130, 100), 1.1f);
+                v.Ellipse(0, -1, 12, 8, fruit, dark, 1.3f);
+                v.Star(0, -3, 4.5f, Vg.Col(255, 255, 230), t * 0.5f);
+                v.Star(8, -10, 2.2f + MathF.Sin(t * 5), Vg.Col(255, 240, 160), t);
+                break;
+            case "cloud_melon":
+                v.Circle(0, 3, 11, fruit, Vg.Col(150, 190, 220), 1.3f);
+                v.Circle(-7, 0, 6, fruit);
+                v.Circle(7, 0, 6, fruit);
+                v.Curve(-6, 6, 0, 10, 6, 6, Vg.Col(150, 200, 230), 1.2f);
+                v.Line(0, -8, 0, -12, leaf, 2);
+                break;
+            case "crystal_bloom":
+                for (var i = 0; i < 5; i++)
+                {
+                    var a = (i / 5f * MathF.Tau) - (MathF.PI / 2);
+                    v.Tri(0, 0, MathF.Cos(a - 0.35f) * 12, MathF.Sin(a - 0.35f) * 12, MathF.Cos(a + 0.35f) * 12, MathF.Sin(a + 0.35f) * 12, Vg.WithAlpha(fruit, 0.85f), Vg.Col(80, 150, 190), 1);
+                }
+
+                v.Circle(0, 0, 3.5f, Vg.Col(255, 255, 255));
+                v.Star(9, -9, 2.4f + MathF.Sin(t * 4), Vg.Col(200, 245, 255), t);
+                break;
+            case "gold_pumpkin":
+                v.Ellipse(-5, 3, 6, 9, fruit, dark, 1.2f);
+                v.Ellipse(5, 3, 6, 9, fruit, dark, 1.2f);
+                v.Ellipse(0, 3, 6, 10, Vg.Lighten(fruit, 0.1f), dark, 1.2f);
+                v.Rect(-1.5f, -10, 1.5f, -5, Vg.Col(110, 80, 40));
+                v.Star(8, -6, 2.5f + MathF.Sin(t * 4), Vg.Col(255, 245, 180), t);
+                break;
+            case "dragon_pepper":
+                v.Curve(-6, -6, 4, -2, 2, 12, fruit, 7);
+                v.Curve(-6, -6, 4, -2, 2, 12, Vg.Lighten(fruit, 0.25f), 2);
+                v.Line(-7, -7, -9, -11, leaf, 2.5f);
+                v.Circle(5, -9, 2 + MathF.Abs(MathF.Sin(t * 6)), Vg.Col(255, 160, 60, 200));
+                break;
             default:
                 v.Circle(0, 0, 10, fruit, dark, 1.3f);
                 break;
@@ -517,6 +581,12 @@ public static class GardenPainter
     /// <summary>La valla de atrás, de <paramref name="x0"/> a <paramref name="x1"/> con la base en <paramref name="y"/>.</summary>
     public static void Fence(Vg v, string? id, float x0, float x1, float y, float t, bool glow = true)
     {
+        if (id == "gdec_fence_bamboo")
+        {
+            BambooFence(v, x0, x1, y, t);
+            return;
+        }
+
         switch (id)
         {
             case "gdec_fence_white":
@@ -583,6 +653,12 @@ public static class GardenPainter
     /// <summary>El camino entre las dos filas de parcelas.</summary>
     public static void Path(Vg v, string? id, float x0, float x1, float y0, float y1, float t)
     {
+        if (id == "gdec_path_wood")
+        {
+            WoodPath(v, x0, x1, y0, y1);
+            return;
+        }
+
         var mid = (y0 + y1) / 2;
         switch (id)
         {
@@ -647,6 +723,9 @@ public static class GardenPainter
             Found(v, found, t);
             return;
         }
+
+        if (MoreObject(v, id, t, glow))
+            return;
 
         switch (id)
         {

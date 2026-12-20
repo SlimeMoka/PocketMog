@@ -89,7 +89,7 @@
     "garden.each": "{0} c/u",
     "garden.sell1": "Vender 1",
     "garden.sell_n": "Vender {0}",
-    "garden.decor_hint": "Pulsa un adorno tuyo para ponerlo o quitarlo. Los que no tienes puedes probarlos gratis en la escena antes de comprarlos. Hay adornos en la tienda, con logros y escondidos en los mapas.",
+    "garden.decor_hint": "Pulsa un adorno tuyo para ponerlo o quitarlo. Puedes poner todos los que quieras, pero solo 3 dan bono: elige cuáles con Activar bono. Los que no tienes puedes probarlos gratis en la escena antes de comprarlos.",
     "garden.slot_fence": "Valla",
     "garden.slot_path": "Camino",
     "garden.slot_left": "Esquina izquierda",

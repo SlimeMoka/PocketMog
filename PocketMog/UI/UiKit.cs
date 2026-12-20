@@ -43,7 +43,8 @@ public static class UiKit
     /// Fila de pestañas tipo «píldora» con icono y texto, separadas y que saltan de línea si no caben.
     /// Devuelve el índice elegido.
     /// </summary>
-    public static int PillTabs(string id, IReadOnlyList<(FontAwesomeIcon Icon, string Label)> tabs, int selected)
+    /// <param name="glow">Pestaña que brilla y parpadea para llamar la atención (por ejemplo, premios sin recoger); -1 ninguna.</param>
+    public static int PillTabs(string id, IReadOnlyList<(FontAwesomeIcon Icon, string Label)> tabs, int selected, int glow = -1)
     {
         var dl = ImGui.GetWindowDrawList();
         var padX = 12 * S;
@@ -80,12 +81,37 @@ public static class UiKit
             var on = selected == i;
             var bg = on ? Vg.Col(235, 180, 70, 235) : hovered ? Vg.Col(255, 255, 255, 38) : Vg.Col(255, 255, 255, 16);
             dl.AddRectFilled(pos, pos + new Vector2(w, h), bg, h / 2);
-            if (!on)
+            var shining = glow == i && !on;
+            if (shining)
+            {
+                // Brillo dorado que late: halo por fuera, relleno que parpadea y un borde fuerte.
+                var pulse = 0.5f + (0.5f * MathF.Sin((float)ImGui.GetTime() * 5));
+                for (var g = 3; g >= 1; g--)
+                {
+                    var e = new Vector2(g * 2.2f * S);
+                    dl.AddRect(pos - e, pos + new Vector2(w, h) + e, Vg.Col(255, 200, 70, (int)((40 + (70 * pulse)) / g)), (h / 2) + e.X, ImDrawFlags.None, 2.2f * S);
+                }
+
+                dl.AddRectFilled(pos, pos + new Vector2(w, h), Vg.Col(255, 190, 60, (int)(40 + (110 * pulse))), h / 2);
+                dl.AddRect(pos, pos + new Vector2(w, h), Vg.Col(255, 220, 110, (int)(150 + (105 * pulse))), h / 2, ImDrawFlags.None, 2 * S);
+            }
+            else if (!on)
+            {
                 dl.AddRect(pos, pos + new Vector2(w, h), Vg.Col(255, 255, 255, 30), h / 2, ImDrawFlags.None, 1);
+            }
             var col = on ? Vg.Col(50, 35, 20) : Vg.Col(235, 230, 220);
             using (ImRaii.PushFont(UiBuilder.IconFont))
                 dl.AddText(pos + new Vector2(padX, padY + 1), on ? col : Vg.Col(240, 200, 110), glyph);
             dl.AddText(pos + new Vector2(padX + iconW + (6 * S), padY), col, label);
+            if (glow == i)
+            {
+                // Puntito de aviso en la esquina, también con la pestaña abierta.
+                var dot = pos + new Vector2(w - (5 * S), 4 * S);
+                var r = (4 + MathF.Sin((float)ImGui.GetTime() * 5)) * S;
+                dl.AddCircleFilled(dot, r + (1.5f * S), Vg.Col(60, 20, 20, 220));
+                dl.AddCircleFilled(dot, r, Vg.Col(255, 90, 80));
+            }
+
             if (clicked)
                 selected = i;
             x += w + gap;
@@ -162,6 +188,16 @@ public static class UiKit
 
 
     /// <summary>Los bonos pequeños de un mueble o adorno, uno por línea (vacío si no tiene).</summary>
+    /// <summary>Ventanita de ayuda con el texto partido en varias líneas (no una sola línea larguísima).</summary>
+    public static void WrapTip(string text, float width = 340)
+    {
+        ImGui.BeginTooltip();
+        ImGui.PushTextWrapPos(width * ImGuiHelpers.GlobalScale);
+        ImGui.TextUnformatted(text);
+        ImGui.PopTextWrapPos();
+        ImGui.EndTooltip();
+    }
+
     public static string BonusText(ItemDef item)
     {
         var parts = new List<string>();
@@ -182,6 +218,9 @@ public static class UiKit
         Add(item.WaterSave, "bonus.water");
         Add(item.SickSave, "bonus.sick");
         Add(item.SellBoost, "bonus.sell");
+        Add(item.QualityBoost, "bonus.quality");
+        Add(item.YieldBoost, "bonus.yield");
+        Add(item.PestSave, "bonus.pests");
         return string.Join("\n", parts);
     }
 

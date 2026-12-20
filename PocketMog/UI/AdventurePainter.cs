@@ -32,7 +32,11 @@ public static class AdventurePainter
         var w = (max.X - min.X) / s;
         var v = new Vg(dl, min, s);
         var (day, dusk) = ScenePainter.LightAt(hour);
-        switch (place)
+        var def = AdventureCatalog.Place(place);
+        var scene = def?.SceneId ?? place;
+        if (scene == "starfall")
+            (day, dusk) = (0, 0);
+        switch (scene)
         {
             case "forest":
                 Sky(dl, min, max, s, day, dusk, t, hour, Vg.Col(140, 200, 235), Vg.Col(210, 235, 220));
@@ -177,6 +181,153 @@ public static class AdventurePainter
 
                 break;
 
+            case "swamp":
+                Sky(dl, min, max, s, day, dusk, t, hour, Vg.Col(150, 175, 160), Vg.Col(200, 215, 190));
+                for (var x = 0f; x < w + 260; x += 120)
+                {
+                    var px = Loop(x, scroll, 0.2f, w + 240, w);
+                    v.Rect(px - 5, 140, px + 5, 215, Vg.Col(80, 70, 60));
+                    v.Curve(px, 150, px - 30, 160, px - 40, 200, Vg.Col(90, 120, 80), 3);
+                    v.Curve(px, 150, px + 30, 160, px + 38, 196, Vg.Col(90, 120, 80), 3);
+                    v.Circle(px, 140, 26, Vg.Col(70, 100, 70));
+                }
+
+                v.Rect(0, 205, w, Ground, Vg.Col(70, 100, 85));
+                for (var x = 0f; x < w + 200; x += 100)
+                {
+                    var px = Loop(x + 20, scroll, 0.6f, w + 200, w);
+                    v.Ellipse(px, 238, 30, 6, Vg.Col(80, 120, 110, 200));
+                    v.Ellipse(px + 10, 236, 7, 3, Vg.Col(90, 160, 80));
+                    v.Rect(px - 18, 214, px - 16, 236, Vg.Col(120, 100, 60));
+                    v.Ellipse(px - 17, 212, 3, 7, Vg.Col(130, 90, 60));
+                }
+
+                GroundBand(v, w, Vg.Col(85, 115, 80), Vg.Col(110, 95, 70));
+                for (var i = 0; i < 12; i++)
+                {
+                    var fx = ((i * 71) + (MathF.Sin((t * 0.7f) + i) * 20)) % w;
+                    var fy = 150 + (MathF.Sin((t * 1.3f) + (i * 2)) * 40);
+                    v.Circle(fx, fy, 1.6f, Vg.Col(220, 255, 120, (int)(120 + (100 * MathF.Sin((t * 3) + i)))));
+                }
+
+                break;
+
+            case "desert":
+                Sky(dl, min, max, s, day, dusk, t, hour, Vg.Col(120, 180, 235), Vg.Col(250, 225, 180));
+                for (var x = 0f; x < w + 400; x += 200)
+                {
+                    var px = Loop(x, scroll, 0.12f, w + 400, w);
+                    v.Ellipse(px, 225, 150, 45, Vg.Col(225, 185, 120));
+                }
+
+                for (var x = 0f; x < w + 300; x += 150)
+                {
+                    var px = Loop(x + 60, scroll, 0.5f, w + 300, w);
+                    v.Rect(px - 6, 180, px + 6, Ground, Vg.Col(90, 150, 80), Vg.Col(60, 110, 60), 1.2f);
+                    v.Rect(px - 18, 196, px - 12, 214, Vg.Col(90, 150, 80), Vg.Col(60, 110, 60), 1);
+                    v.Rect(px - 18, 212, px - 6, 218, Vg.Col(90, 150, 80));
+                    v.Rect(px + 12, 190, px + 18, 206, Vg.Col(90, 150, 80), Vg.Col(60, 110, 60), 1);
+                    v.Rect(px + 6, 204, px + 18, 210, Vg.Col(90, 150, 80));
+                }
+
+                GroundBand(v, w, Vg.Col(240, 205, 140), Vg.Col(220, 180, 115));
+                for (var x = 0f; x < w + 120; x += 60)
+                {
+                    var px = Loop(x + 15, scroll, 1, w + 120, w);
+                    v.Arc(px, Ground + 14, 10, 3, MathF.PI, MathF.Tau, Vg.Col(210, 170, 110), 1.2f);
+                }
+
+                break;
+
+            case "volcano":
+                Sky(dl, min, max, s, day * 0.6f, dusk, t, hour, Vg.Col(150, 110, 110), Vg.Col(240, 150, 100));
+                for (var x = 0f; x < w + 500; x += 260)
+                {
+                    var px = Loop(x, scroll, 0.1f, w + 500, w);
+                    v.Poly(new Vector2[] { new(px - 140, 225), new(px - 30, 80), new(px + 30, 80), new(px + 140, 225) }, Vg.Col(90, 60, 60));
+                    v.Ellipse(px, 82, 30, 6, Vg.Col(255, 140, 50));
+                    var puff = (t * 10) % 60;
+                    v.Circle(px + (puff * 0.3f), 70 - puff, 10 + (puff * 0.3f), Vg.Col(120, 110, 110, (int)(150 - (puff * 2))));
+                    v.Line(px - 10, 84, px - 30, 150, Vg.Col(255, 110, 40), 3);
+                    v.Line(px + 12, 84, px + 24, 140, Vg.Col(255, 110, 40), 2.5f);
+                }
+
+                v.Rect(0, 210, w, Ground, Vg.Col(70, 50, 50));
+                GroundBand(v, w, Vg.Col(80, 60, 55), Vg.Col(60, 45, 42));
+                for (var x = 0f; x < w + 180; x += 90)
+                {
+                    var px = Loop(x + 25, scroll, 1, w + 180, w);
+                    var glow = 0.6f + (0.4f * MathF.Sin((t * 2) + x));
+                    v.Line(px - 14, Ground + 10, px + 6, Ground + 16, Vg.Col(255, 120, 40, (int)(200 * glow)), 2);
+                    v.Line(px + 6, Ground + 16, px + 16, Ground + 12, Vg.Col(255, 120, 40, (int)(200 * glow)), 2);
+                }
+
+                for (var i = 0; i < 18; i++)
+                {
+                    var y = H - (((t * (14 + (i % 4 * 4))) + (i * 41)) % H);
+                    var x = ((i * 67) + (MathF.Sin(t + i) * 10)) % w;
+                    v.Circle(x, y, 1.4f, Vg.Col(255, 160, 60, 200));
+                }
+
+                break;
+
+            case "sky":
+                Sky(dl, min, max, s, day, dusk, t, hour, Vg.Col(110, 170, 250), Vg.Col(220, 240, 255));
+                for (var x = 0f; x < w + 300; x += 150)
+                {
+                    var px = Loop(x, scroll + (t * 6), 0.15f, w + 300, w);
+                    var py = 60 + ((x * 7) % 80);
+                    v.Ellipse(px, py, 40, 12, Vg.Col(255, 255, 255, 200));
+                    v.Ellipse(px + 20, py - 6, 22, 10, Vg.Col(255, 255, 255, 200));
+                }
+
+                for (var x = 0f; x < w + 360; x += 180)
+                {
+                    var px = Loop(x + 70, scroll, 0.45f, w + 360, w);
+                    var py = 160 + ((x * 3) % 30) + (MathF.Sin((t * 0.8f) + x) * 4);
+                    v.Ellipse(px, py, 40, 8, Vg.Col(120, 190, 100));
+                    v.Tri(px - 36, py + 2, px + 36, py + 2, px, py + 40, Vg.Col(150, 120, 90));
+                    v.Circle(px - 10, py - 12, 10, Vg.Col(90, 165, 85));
+                }
+
+                v.Rect(0, 236, w, Ground, Vg.Col(240, 248, 255, 230));
+                GroundBand(v, w, Vg.Col(245, 250, 255), Vg.Col(220, 232, 250));
+                for (var x = 0f; x < w + 100; x += 50)
+                {
+                    var px = Loop(x, scroll, 1, w + 100, w);
+                    v.Circle(px, Ground + 4, 14, Vg.Col(255, 255, 255));
+                }
+
+                break;
+
+            case "starfall":
+                Sky(dl, min, max, s, day, dusk, t, hour, Vg.Col(40, 50, 110), Vg.Col(90, 80, 150));
+                for (var i = 0; i < 4; i++)
+                {
+                    var k = ((t * 0.35f) + (i * 0.27f)) % 1;
+                    var sx = (Rand(i, 7) * w) + (k * 160);
+                    var sy = 20 + (Rand(i, 8) * 80) + (k * 90);
+                    var a = (int)(255 * MathF.Sin(k * MathF.PI));
+                    v.Line(sx - 30, sy - 17, sx, sy, Vg.Col(255, 250, 220, a / 2), 2);
+                    v.Circle(sx, sy, 2.2f, Vg.Col(255, 255, 240, a));
+                }
+
+                for (var x = 0f; x < w + 300; x += 150)
+                {
+                    var px = Loop(x, scroll, 0.15f, w + 300, w);
+                    v.Ellipse(px, 228, 110, 50, Vg.Col(60, 70, 120));
+                }
+
+                GroundBand(v, w, Vg.Col(70, 85, 130), Vg.Col(95, 100, 150));
+                for (var x = 0f; x < w + 160; x += 80)
+                {
+                    var px = Loop(x + 30, scroll, 1, w + 160, w);
+                    var glow = 0.5f + (0.5f * MathF.Sin((t * 3) + x));
+                    v.Star(px, Ground + 12, 3 + glow, Vg.Col(255, 240, 160, (int)(150 + (100 * glow))), t);
+                }
+
+                break;
+
             default: // meadow
                 Sky(dl, min, max, s, day, dusk, t, hour, Vg.Col(130, 195, 245), Vg.Col(215, 240, 250));
                 for (var x = 0f; x < w + 300; x += 150)
@@ -204,8 +355,11 @@ public static class AdventurePainter
                 break;
         }
 
-        // Luz de la hora (en la cueva siempre hay penumbra y la luz de las antorchas).
-        var underground = place == "cave";
+        // Los sitios que reutilizan el dibujo de otro se tiñen de su color.
+        Tint(dl, min, max, def?.Tint ?? SceneTint.None);
+
+        // Luz de la hora (bajo tierra siempre hay penumbra y la luz de las antorchas; en la lluvia de estrellas, siempre es de noche).
+        var underground = def?.Underground ?? place == "cave";
         var night = underground ? 0.35f : 1 - day;
         if (!underground && dusk > 0.01f)
             dl.AddRectFilled(min, max, Vg.Col(255, 120, 60, (int)(dusk * 45)));
@@ -213,6 +367,24 @@ public static class AdventurePainter
             dl.AddRectFilled(min, max, Vg.Col(14, 18, 56, (int)(night * 130)));
     }
 
+
+    /// <summary>Tiñe la escena (para los sitios que usan el dibujo de otro).</summary>
+    private static void Tint(ImDrawListPtr dl, Vector2 min, Vector2 max, SceneTint tint)
+    {
+        var col = tint switch
+        {
+            SceneTint.Gold => Vg.Col(255, 210, 90, 40),
+            SceneTint.Dark => Vg.Col(20, 30, 40, 90),
+            SceneTint.Purple => Vg.Col(170, 90, 220, 50),
+            SceneTint.Teal => Vg.Col(40, 200, 190, 45),
+            SceneTint.Orange => Vg.Col(255, 130, 40, 55),
+            SceneTint.Sunset => Vg.Col(255, 110, 80, 60),
+            SceneTint.Blue => Vg.Col(90, 160, 255, 55),
+            _ => 0u,
+        };
+        if (col != 0)
+            dl.AddRectFilled(min, max, col);
+    }
     /// <summary>Cielo con su color según la hora, estrellas de noche y sol o luna.</summary>
     private static void Sky(ImDrawListPtr dl, Vector2 min, Vector2 max, float s, float day, float dusk, float t, float hour, uint dayTop, uint dayBottom)
     {
@@ -379,6 +551,71 @@ public static class AdventurePainter
                 v.Ellipse(-5, gy - 10, 2.5f, 3.5f, eye);
                 v.Ellipse(5, gy - 10, 2.5f, 3.5f, eye);
                 break;
+            case "frog":
+            {
+                var jy = -hop * 1.5f;
+                v.Ellipse(0, -14 + jy, 18, 13, Vg.Col(110, 190, 90, A(255)), line, 1.4f);
+                v.Circle(-8, -26 + jy, 6, Vg.Col(110, 190, 90, A(255)), line, 1.2f);
+                v.Circle(8, -26 + jy, 6, Vg.Col(110, 190, 90, A(255)), line, 1.2f);
+                v.Circle(-8, -26 + jy, 2.4f, eye);
+                v.Circle(8, -26 + jy, 2.4f, eye);
+                v.Arc(0, -14 + jy, 8, 4, 0.2f, MathF.PI - 0.2f, line, 1.2f);
+                v.Ellipse(-14, -2 + jy, 7, 3, Vg.Col(90, 170, 80, A(255)), line, 1);
+                v.Ellipse(14, -2 + jy, 7, 3, Vg.Col(90, 170, 80, A(255)), line, 1);
+                break;
+            }
+
+            case "scorpion":
+            {
+                var body = Vg.Col(190, 120, 60, A(255));
+                v.Ellipse(0, -10, 18, 8, body, line, 1.3f);
+                for (var i = -1; i <= 1; i++)
+                {
+                    v.Line(i * 8, -6, (i * 8) - 6, 0, line, 1.4f);
+                    v.Line(i * 8, -6, (i * 8) + 6, 0, line, 1.4f);
+                }
+
+                var sting = MathF.Sin(t * 4) * 3;
+                v.Curve(14, -12, 30, -24, 18 + sting, -40, body, 5);
+                v.Tri(18 + sting, -40, 12 + sting, -46, 22 + sting, -46, Vg.Col(90, 50, 30, A(255)));
+                v.Circle(-22, -12, 5, body, line, 1.1f);
+                v.Line(-26, -16, -30, -12, line, 1.4f);
+                v.Circle(-8, -12, 1.6f, eye);
+                v.Circle(-3, -12, 1.6f, eye);
+                break;
+            }
+
+            case "salamander":
+            {
+                var wig = MathF.Sin(t * 6) * 3;
+                var body = Vg.Col(240, 110, 60, A(255));
+                v.Curve(14, -8, 28, -4 + wig, 36, -14 - wig, body, 6);
+                v.Ellipse(0, -10, 16, 8, body, line, 1.3f);
+                v.Circle(-16, -14, 8, body, line, 1.2f);
+                v.Circle(-18, -16, 1.8f, eye);
+                v.Circle(-4, -14, 2, Vg.Col(255, 220, 80, A(255)));
+                v.Circle(6, -12, 2, Vg.Col(255, 220, 80, A(255)));
+                var f = 0.8f + (0.2f * MathF.Sin(t * 10));
+                v.Ellipse(36, -20 - wig, 4 * f, 7 * f, Vg.Col(255, 200, 60, A(220)));
+                break;
+            }
+
+            case "drake":
+            {
+                var wing = MathF.Sin(t * 5) * 8;
+                var dy = -36 + (MathF.Sin(t * 2.5f) * 4);
+                var body = Vg.Col(110, 90, 200, A(255));
+                v.Tri(-4, dy - 6, -26, dy - 26 - wing, -16, dy + 2, Vg.Col(160, 140, 230, A(230)), line, 1.1f);
+                v.Tri(4, dy - 6, 26, dy - 26 - wing, 16, dy + 2, Vg.Col(160, 140, 230, A(230)), line, 1.1f);
+                v.Ellipse(0, dy, 14, 11, body, line, 1.4f);
+                v.Curve(10, dy + 6, 22, dy + 14, 30, dy + 6, body, 4);
+                v.Circle(-12, dy - 10, 8, body, line, 1.2f);
+                v.Tri(-16, dy - 16, -14, dy - 24, -10, dy - 17, Vg.Col(250, 230, 160, A(255)));
+                v.Circle(-14, dy - 11, 1.8f, eye);
+                v.Ellipse(0, dy + 4, 7, 5, Vg.Col(230, 210, 160, A(255)));
+                break;
+            }
+
             default: // yeti
                 v.Ellipse(0, -30, 22, 28, Vg.Col(245, 248, 255, A(255)), Vg.Col(150, 160, 190, A(255)), 1.5f);
                 v.Ellipse(0, -40, 12, 10, Vg.Col(170, 190, 220, A(255)));

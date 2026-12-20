@@ -15,7 +15,10 @@ namespace PocketMog.UI;
 public sealed partial class MainWindow
 {
     private const int GardenTab = 3;
-    private static readonly GardenSlot[] DecorSlots = { GardenSlot.Fence, GardenSlot.Path, GardenSlot.Left, GardenSlot.Right, GardenSlot.Scarecrow, GardenSlot.Lights };
+    private static readonly GardenSlot[] DecorSlots = { GardenSlot.Compost, GardenSlot.Fence, GardenSlot.Path, GardenSlot.Left, GardenSlot.Right, GardenSlot.Scarecrow, GardenSlot.Corner, GardenSlot.Pots, GardenSlot.Lights };
+
+    /// <summary>Modo «mover adornos» del huerto (solo en la pestaña Adornos).</summary>
+    private bool gardenArranging;
 
     private GardenView? gardenView;
     private int gardenSub;
@@ -33,8 +36,26 @@ public sealed partial class MainWindow
     {
         if (tab != GardenTab || gardenSub != 3)
             gardenTry = null;
-        var clicked = GardenScene.Draw(size, gardenTry);
-        if (clicked >= 0)
+
+        // Mover adornos y árboles: desde Decorar o desde Árboles; al salir de esas pestañas se apaga.
+        if (tab != GardenTab || (gardenSub != 3 && gardenSub != OrchardSub))
+            gardenArranging = false;
+
+        GardenScene.Arranging = gardenArranging;
+        var clicked = GardenScene.Draw(size, gardenArranging ? null : gardenTry);
+        if (GardenScene.CompostClicked)
+        {
+            CollectCompost();
+        }
+        else if (GardenScene.TreeClicked is >= 0 and var treeSlot)
+        {
+            // Árbol con fruta: se recoge; si no, se abre la pestaña Árboles.
+            if (Garden.Orchard[treeSlot].Ready > 0)
+                CollectTree(treeSlot);
+            else
+                gardenSub = OrchardSub;
+        }
+        else if (clicked >= 0)
             SmartPlot(clicked);
         else if (GardenScene.RightClicked >= 0)
         {
@@ -90,6 +111,8 @@ public sealed partial class MainWindow
             ShowGarden(Garden.Fertilize(index), Loc.T("garden.ok_fertilize"));
         if (p.Sick && Item(Loc.T("garden.cure", Garden.Data.Remedy), Garden.CureEnergy, Garden.Data.Remedy > 0))
             ShowGarden(Garden.Cure(index), Loc.T("garden.ok_cure"));
+        if (p.Pests > 0 && Item(Loc.T("pest.start_short"), GardenSim.PestGameCost, !GardenScene.GameActive))
+            StartPestGame();
 
         ImGui.Separator();
         using var uproot = ImRaii.Menu(Loc.T("garden.uproot"));
@@ -132,6 +155,10 @@ public sealed partial class MainWindow
         else if (Garden.IsRipe(index))
         {
             ShowGarden(Garden.Harvest(index), Loc.T("garden.ok_harvest"));
+        }
+        else if (p.Pests > 0)
+        {
+            StartPestGame();
         }
         else if (GardenSim.CanWater(p))
         {
@@ -185,7 +212,7 @@ public sealed partial class MainWindow
         var energy = (int)Sim.Pet.Energy;
         ImGui.TextColored(energy < 15 ? Bad : Dim, Loc.T("garden.energy_now", Sim.Pet.Name, energy));
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(Loc.T("garden.costs_tip", Garden.PlantEnergy, Garden.WaterEnergy, Garden.HarvestEnergy, Garden.CureEnergy, Garden.ClearEnergy, Garden.FertilizeEnergy));
+            UiKit.WrapTip(Loc.T("garden.costs_tip", Garden.PlantEnergy, Garden.WaterEnergy, Garden.HarvestEnergy, Garden.CureEnergy, Garden.ClearEnergy, Garden.FertilizeEnergy));
         var weather = GameWeather.NameOf(Service.Weather);
         if (weather.Length > 0)
             ImGui.TextColored(Service.Raining ? new Vector4(0.65f, 0.82f, 1, 1) : Dim, Loc.T(Service.Raining ? "garden.weather_rain" : "garden.weather", weather));
@@ -197,6 +224,7 @@ public sealed partial class MainWindow
             (FontAwesomeIcon.BoxOpen, Loc.T("garden.tab_basket")),
             (FontAwesomeIcon.PaintBrush, Loc.T("garden.tab_decor")),
             (FontAwesomeIcon.ProjectDiagram, SkillsTabLabel()),
+            (FontAwesomeIcon.Tree, OrchardTabLabel()),
         };
         gardenSub = PillTabs("gardentabs", sub, gardenSub);
         ImGui.Separator();
@@ -221,6 +249,9 @@ public sealed partial class MainWindow
             case 3:
                 DrawDecor();
                 break;
+            case OrchardSub:
+                DrawOrchard();
+                break;
             default:
                 DrawSkills();
                 break;
@@ -241,12 +272,97 @@ public sealed partial class MainWindow
             ShowGarden(GardenResult.Ok, okText);
     }
 
+    /// <summary>Coge el martillo: empieza «Aplasta bichos» en la escena.</summary>
+    private void StartPestGame()
+    {
+        if (GardenScene.GameActive)
+            return;
+        var r = Garden.StartPestGame();
+        if (r == GardenResult.Nothing)
+        {
+            message = Loc.T("pest.none");
+            messageUntil = DateTime.UtcNow.AddSeconds(3);
+            return;
+        }
+
+        ShowGarden(r, Loc.T("pest.go"));
+        if (r == GardenResult.Ok)
+            GardenScene.StartPestGame();
+    }
+
+    /// <summary>Empieza «Sacude el árbol».</summary>
+    private void StartTreeGame()
+    {
+        if (GardenScene.GameActive)
+            return;
+        var r = Garden.StartTreeGame(DateTime.UtcNow);
+        if (r == GardenResult.Cooldown)
+        {
+            message = Loc.T("tree.wait", GardenView.GardenTime(Garden.TreeWait(DateTime.UtcNow).TotalHours));
+            messageUntil = DateTime.UtcNow.AddSeconds(4);
+            return;
+        }
+
+        ShowGarden(r, Loc.T("tree.go"));
+        if (r == GardenResult.Ok)
+            GardenScene.StartTreeGame();
+    }
+
+    private void CollectCompost()
+    {
+        var n = Garden.CollectCompost();
+        message = n > 0 ? Loc.T("garden.compost_got", n, Garden.Data.Fertilizer) : Garden.CompostBin != null ? Loc.T("garden.compost_none", GardenView.GardenTime(Garden.CompostLeft)) : Loc.T("garden.compost_nobin");
+        messageUntil = DateTime.UtcNow.AddSeconds(4);
+    }
+
+    /// <summary>Minijuegos del huerto y abonera, encima de la lista de parcelas.</summary>
+    private void DrawGardenExtras()
+    {
+        var pests = Garden.PestPlots;
+        var playing = GardenScene.GameActive;
+        using (ImRaii.Disabled(pests == 0 || playing))
+        {
+            if (IconButton(FontAwesomeIcon.Hammer, pests > 0 ? Loc.T("pest.start", pests, GardenSim.PestGameCost) : Loc.T("pest.start_none")))
+                StartPestGame();
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            UiKit.WrapTip(Loc.T("pest.tip", (int)Garden.PestGameSeconds));
+        ImGui.SameLine();
+        var wait = Garden.TreeWait(DateTime.UtcNow);
+        using (ImRaii.Disabled(wait > TimeSpan.Zero || playing))
+        {
+            var label = wait > TimeSpan.Zero ? Loc.T("tree.start_wait", GardenView.GardenTime(wait.TotalHours)) : Loc.T("tree.start", GardenSim.TreeGameCost);
+            if (IconButton(FontAwesomeIcon.Tree, label))
+                StartTreeGame();
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            UiKit.WrapTip(Loc.T("tree.tip", (int)GardenSim.TreeCooldownHours));
+
+        if (Garden.CompostBin is { } bin)
+        {
+            ImGui.SameLine();
+            var ready = Garden.Data.CompostReady;
+            using (ImRaii.Disabled(ready == 0))
+            {
+                var label = ready > 0 ? Loc.T("garden.compost_collect", ready) : Loc.T("garden.compost_next_short", GardenView.GardenTime(Garden.CompostLeft));
+                if (IconButton(FontAwesomeIcon.Recycle, label))
+                    CollectCompost();
+            }
+
+            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                UiKit.WrapTip(Loc.T("garden.compost_tip", GardenView.GardenTime(bin.Hours), bin.Cap));
+        }
+    }
+
     private void DrawPlots()
     {
         var open = Garden.OpenPlots;
         var plots = Garden.Data.Plots;
         var thirsty = Enumerable.Range(0, open).Count(i => GardenSim.CanWater(plots[i]));
         var ripe = Enumerable.Range(0, open).Count(Garden.IsRipe);
+        DrawGardenExtras();
 
         using (ImRaii.Disabled(thirsty == 0))
         {
@@ -356,6 +472,14 @@ public sealed partial class MainWindow
             ImGui.SameLine();
         }
 
+        if (p.Pests > 0)
+        {
+            ImGui.TextColored(Bad, Loc.T("garden.pests_short", p.Pests));
+            if (ImGui.IsItemHovered())
+                UiKit.WrapTip(Loc.T("garden.pests_hint"));
+            ImGui.SameLine();
+        }
+
         if (p.Health < 100)
         {
             ImGui.TextColored(p.Health < 40 ? Bad : Dim, Loc.T("garden.health", (int)p.Health));
@@ -366,7 +490,7 @@ public sealed partial class MainWindow
         {
             ImGui.TextColored(Good, Loc.T("garden.fertilized_short"));
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(Loc.T("garden.fertilized"));
+                UiKit.WrapTip(Loc.T("garden.fertilized"));
             ImGui.SameLine();
         }
 
@@ -413,7 +537,7 @@ public sealed partial class MainWindow
         ImGui.Separator();
 
         var level = Garden.Level;
-        foreach (var crop in GardenCatalog.Crops)
+        foreach (var crop in GardenCatalog.Crops.Where(c => !c.Rare))
         {
             using var id = ImRaii.PushId(crop.Id);
             var locked = crop.Level > level;
@@ -561,7 +685,7 @@ public sealed partial class MainWindow
                 if (SmallButton(Loc.T("garden.eat")))
                     Show(Sim.EatCrop(key), Loc.T("garden.ok_eat", Sim.Pet.Name, Loc.T("crop." + crop)));
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip(CropMealTip(eatable, quality));
+                    UiKit.WrapTip(CropMealTip(eatable, quality));
             }
 
             ImGui.EndGroup();
@@ -574,7 +698,10 @@ public sealed partial class MainWindow
     private static string CropMealTip(CropDef crop, CropQuality quality)
     {
         var (hunger, happy, health) = PetSim.CropFood(crop, quality);
-        return Loc.T("garden.eat_tip", hunger, happy, health);
+        var tip = Loc.T("garden.eat_tip", hunger, happy, health);
+        if (crop.Buff is { } buff)
+            tip += "\n" + Loc.T("adv.crop_buff", EffectText(buff, AdventureSim.CropBuffValue(buff, quality)), (int)AdventureSim.CropBuffHours);
+        return tip;
     }
 
     /// <summary>En «Cuidar»: lo que hay en la cesta del huerto, para dárselo de comer.</summary>
@@ -605,18 +732,95 @@ public sealed partial class MainWindow
             if (hovered)
             {
                 var qText = quality == CropQuality.Normal ? string.Empty : $" ({Loc.T("garden.q" + (int)quality)})";
-                ImGui.SetTooltip($"{Loc.T(crop.NameKey)}{qText} x{Garden.BasketCount(key)}\n{CropMealTip(crop, quality)}");
+                UiKit.WrapTip($"{Loc.T(crop.NameKey)}{qText} x{Garden.BasketCount(key)}\n{CropMealTip(crop, quality)}");
             }
 
             if (clicked)
                 Show(Sim.EatCrop(key));
         }
     }
+    /// <summary>Lo que hace un adorno: sus bonos, o el abono que da si es una abonera.</summary>
+    private static string DecorEffect(ItemDef item)
+    {
+        if (GardenCatalog.Compost(item.Id) is { } c)
+            return Loc.T("garden.compost_effect", GardenView.GardenTime(c.Hours), c.Cap);
+        return item.HasBonus ? BonusText(item) : Loc.T("bonus.decor_only");
+    }
+
+    /// <summary>Cuántos bonos de adornos hay activos (de tres) y cuánto baja cada uno.</summary>
+    private void GardenBonusCount()
+    {
+        var active = BonusRules.Active(Garden.Data.Decor.Values.Where(Garden.IsBoosted));
+        var text = Loc.T("garden.boost_count", active.Count, BonusRules.MaxItems);
+        if (active.Count >= 2)
+            text += " · " + Loc.T("bonus.pair", $"{BonusRules.Loss(active.Count) * 100:0}");
+        ImGui.TextColored(BonusColor, text);
+        if (ImGui.IsItemHovered())
+            UiKit.WrapTip(Loc.T("garden.boost_tip", BonusRules.MaxItems));
+
+        // El total que dan ahora los bonos activos, ya con la rebaja y el máximo aplicados.
+        var lines = new System.Collections.Generic.List<string>();
+        void Add(System.Func<ItemDef, float> pick, string key)
+        {
+            var v = Garden.DecorBonus(pick);
+            if (v > 0.0005f)
+                lines.Add("- " + Loc.T(key, $"{v * 100:0.#}"));
+        }
+
+        Add(d => d.GrowBoost, "bonus.grow");
+        Add(d => d.WaterSave, "bonus.water");
+        Add(d => d.SickSave, "bonus.sick");
+        Add(d => d.SellBoost, "bonus.sell");
+        Add(d => d.QualityBoost, "bonus.quality");
+        Add(d => d.YieldBoost, "bonus.yield");
+        Add(d => d.PestSave, "bonus.pests");
+        if (lines.Count == 0)
+        {
+            ImGui.TextColored(Dim, Loc.T("garden.boost_total_none"));
+            return;
+        }
+
+        ImGui.TextUnformatted(Loc.T("garden.boost_total"));
+        foreach (var line in lines)
+            ImGui.TextColored(Good, line);
+    }
+
+    /// <summary>Activa o quita el bono de un adorno puesto, y avisa si ya hay tres.</summary>
+    private void ToggleGardenBoost(string id)
+    {
+        if (Garden.ToggleBoost(id))
+            return;
+        message = Loc.T("garden.boost_full", BonusRules.MaxItems);
+        messageUntil = DateTime.UtcNow.AddSeconds(5);
+    }
+
     private void DrawDecor()
     {
         using (ImRaii.PushColor(ImGuiCol.Text, Dim))
             ImGui.TextWrapped(Loc.T("garden.decor_hint"));
-        BonusCount(Garden.Data.Decor.Values);
+        GardenBonusCount();
+
+        // Mover adornos por la escena, como los muebles de la casa.
+        if (IconButton(gardenArranging ? FontAwesomeIcon.Check : FontAwesomeIcon.ArrowsAlt, Loc.T(gardenArranging ? "decor.done" : "garden.arrange")))
+        {
+            gardenArranging = !gardenArranging;
+            gardenTry = null;
+        }
+
+        if (ImGui.IsItemHovered())
+            UiKit.WrapTip(Loc.T("garden.arrange_tip"));
+        if (Garden.Data.Moved.Count > 0)
+        {
+            ImGui.SameLine();
+            if (IconButton(FontAwesomeIcon.Undo, Loc.T("decor.reset")))
+            {
+                Garden.Data.Moved.Clear();
+                Sim.Touch();
+            }
+        }
+
+        if (gardenArranging)
+            ImGui.TextColored(Gold, Loc.T("garden.arrange_hint"));
         var decor = Garden.Data.Decor;
         var found = Sim.Profile.Owned.Where(FindCatalog.IsFind).Select(Catalog.Get).OfType<ItemDef>().Where(i => i.Kind == ItemKind.GardenDecor).ToList();
         if (gardenTry != null)
@@ -661,11 +865,18 @@ public sealed partial class MainWindow
                 }
 
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip($"{Loc.T("item." + item.Id)}\n{(item.HasBonus ? BonusText(item) : Loc.T("bonus.decor_only"))}\n\n{Loc.T(owned ? (inUse ? "garden.tip_remove" : "garden.tip_place") : "garden.tip_try")}");
+                    UiKit.WrapTip($"{Loc.T("item." + item.Id)}\n{DecorEffect(item)}\n\n{Loc.T(owned ? (inUse ? "garden.tip_remove" : "garden.tip_place") : "garden.tip_try")}");
                 var dl = ImGui.GetWindowDrawList();
                 GardenPainter.DecorIcon(dl, pos, pos + size, item.Id, Time);
+                var boosted = inUse && Garden.IsBoosted(item.Id);
                 if (inUse)
                     dl.AddRect(pos, pos + size, Vg.Col(255, 210, 80), 3, ImDrawFlags.None, 2.5f * S);
+                if (boosted)
+                {
+                    // Estrellita en la esquina: este adorno da su bono.
+                    var star = new Vg(dl, pos + new Vector2(size.X - (8 * S), 8 * S), S);
+                    star.Star(0, 0, 6, Vg.Col(255, 215, 90), 0);
+                }
                 else if (trying)
                     dl.AddRect(pos, pos + size, Vg.Col(150, 210, 255), 3, ImDrawFlags.None, 2.5f * S);
                 else if (!owned)
@@ -674,8 +885,10 @@ public sealed partial class MainWindow
                 ImGui.SameLine();
                 ImGui.BeginGroup();
                 ImGui.TextUnformatted(Loc.T("item." + item.Id));
-                if (item.HasBonus)
-                    ImGui.TextColored(BonusColor, BonusText(item));
+                if (inUse && item.HasBonus && !boosted)
+                    ImGui.TextColored(Dim, DecorEffect(item) + " " + Loc.T("garden.boost_idle"));
+                else if (item.HasBonus || GardenCatalog.Compost(item.Id) != null)
+                    ImGui.TextColored(BonusColor, DecorEffect(item));
                 else if (item.Kind == ItemKind.GardenDecor)
                     ImGui.TextColored(Dim, Loc.T("bonus.decor_only"));
                 if (item.Found)
@@ -688,6 +901,14 @@ public sealed partial class MainWindow
                         ImGui.SameLine();
                         if (SmallButton(Loc.T("garden.remove")))
                             PlaceResult(Garden.ToggleDecor(item.Id), true);
+                        if (item.HasBonus)
+                        {
+                            ImGui.SameLine();
+                            if (SmallButton(Loc.T(boosted ? "garden.boost_off" : "garden.boost_on")))
+                                ToggleGardenBoost(item.Id);
+                            if (ImGui.IsItemHovered())
+                                UiKit.WrapTip(Loc.T("garden.boost_tip", BonusRules.MaxItems));
+                        }
                     }
                     else if (SmallButton(Loc.T("garden.place")))
                     {

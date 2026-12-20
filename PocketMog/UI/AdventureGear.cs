@@ -9,7 +9,7 @@ namespace PocketMog.UI;
 /// detalles: las raras con adornos azules y las épicas en morado y con brillo.
 /// Coordenadas del moogle a su escala (las da <see cref="MogPainter"/>), así siguen sus saltos y balanceos.
 /// </summary>
-public static class AdventureGear
+public static partial class AdventureGear
 {
     private static uint Trim(Rarity r, uint common) => r switch
     {
@@ -60,6 +60,12 @@ public static class AdventureGear
 
     public static void Head(Vg vg, string id, Rarity rarity, float hy, float rx, float ry, uint line, float time)
     {
+        if (HeadMore(vg, id, rarity, hy, rx, ry, line, time))
+        {
+            Sparkle(vg, rarity, 0, hy - (ry * 0.6f), rx * 0.95f, ry * 0.45f, time);
+            return;
+        }
+
         var top = hy - ry;
         switch (id)
         {
@@ -80,14 +86,12 @@ public static class AdventureGear
 
             case "hood":
             {
-                // Capucha de tela que cae por los lados, con el borde marcado.
+                // Capucha de tela que cae por los lados y deja la cara al aire (se rellena por tramos, porque es hueca).
                 var cloth = rarity switch { Rarity.Epic => Vg.Col(110, 70, 150), Rarity.Rare => Vg.Col(60, 90, 140), _ => Vg.Col(90, 120, 80) };
-                var pts = Dome(hy + 4, rx, ry, -0.25f, 1.1f, 20);
-                vg.Poly(pts, cloth, line, 1.8f);
-                vg.Ellipse(0, hy + 3, rx * 0.78f, ry * 0.66f, Vg.Col(0, 0, 0, 0), Vg.Darken(cloth, 0.3f), 2.2f);
                 vg.Tri(-4, top - 2, 6, top - 12, 6, top + 2, cloth, line, 1.2f);
+                HoodRing(vg, hy, rx, ry, cloth, line);
                 if (rarity != Rarity.Common)
-                    vg.Arc(0, hy + 3, rx * 0.8f, ry * 0.68f, MathF.PI + 0.3f, MathF.Tau - 0.3f, Trim(rarity, cloth), 1.6f);
+                    vg.Arc(0, hy + 5, rx * 0.9f, ry * 0.77f, MathF.PI + 0.2f, MathF.Tau - 0.2f, Trim(rarity, cloth), 1.6f);
                 Sparkle(vg, rarity, 0, hy - 4, rx * 1.05f, ry * 0.8f, time);
                 break;
             }
@@ -121,8 +125,20 @@ public static class AdventureGear
         }
     }
 
-    public static void Body(Vg vg, string id, Rarity rarity, float y, float rx, float ry, uint line, float time)
+    /// <summary>Pieza de cuerpo. La forma cubre el cuerpo entero (y, ry), pero los adornos van en la parte que se ve por
+    /// debajo de la barbilla (<paramref name="chin"/>), porque la cabeza tapa la de arriba.</summary>
+    public static void Body(Vg vg, string id, Rarity rarity, float y, float rx, float ry, uint line, float time, float chin = float.MinValue)
     {
+        var (by, bry) = (y, ry);
+        var shown = Math.Max(y - ry, chin);
+        y = (shown + by + bry) / 2;
+        ry = (by + bry - shown) / 2;
+        if (BodyMore(vg, id, rarity, y, rx, ry, by, bry, line, time))
+        {
+            Sparkle(vg, rarity, 0, y, rx * 1.2f, ry * 0.9f, time + 1);
+            return;
+        }
+
         // Parte del cuerpo desde el cuello hacia abajo, en el color de la pieza.
         void Cover(uint col, float from)
         {
@@ -130,7 +146,7 @@ public static class AdventureGear
             for (var i = 0; i < pts.Length; i++)
             {
                 var a = ((from - 0.5f) * MathF.PI) + (i * (MathF.PI * (2 - (2 * from))) / (pts.Length - 1));
-                pts[i] = new Vector2(MathF.Cos(a) * rx * 1.03f, y + (MathF.Sin(a) * ry * 1.03f));
+                pts[i] = new Vector2(MathF.Cos(a) * rx * 1.03f, by + (MathF.Sin(a) * bry * 1.03f));
             }
 
             vg.Poly(pts, col, line, 1.6f);

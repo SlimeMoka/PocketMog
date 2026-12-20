@@ -356,6 +356,15 @@ public sealed partial class MainWindow : Window, IDisposable
 
         ImGui.TextColored(Dim, Loc.T("ui.affection"));
 
+        // Heridas de aventura.
+        if (Sim.Adventure.Data.Injury > 0)
+        {
+            var inj = Sim.Adventure.Data;
+            ImGui.TextColored(new Vector4(1f, 0.55f, 0.45f, 1), Loc.T("adv.injury_line", Loc.T("adv.injury." + inj.Injury)));
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip(Loc.T("adv.injury_tip", Sim.Pet.Name, (int)inj.InjuryCare, (int)AdventureSim.CarePerLevel));
+        }
+
         // Etapa siguiente.
         var next = (int)p.Stage;
         if (next < PetSim.StageHours.Length)
@@ -373,7 +382,9 @@ public sealed partial class MainWindow : Window, IDisposable
         var labels = new (FontAwesomeIcon, string)[Tabs.Length];
         for (var i = 0; i < Tabs.Length; i++)
             labels[i] = (Tabs[i].Icon, Loc.T(Tabs[i].Key));
-        tab = PillTabs("maintabs", labels, tab);
+        // Diarias brilla y parpadea si hay premios por recoger.
+        var dailyTab = Array.FindIndex(Tabs, x => x.Key == "tab.daily");
+        tab = PillTabs("maintabs", labels, tab, Sim.Dailies.AnyToClaim ? dailyTab : -1);
         ImGui.Separator();
         ImGui.Spacing();
 
@@ -540,6 +551,11 @@ public sealed partial class MainWindow : Window, IDisposable
             {
                 var got = Sim.Has(item.Id);
                 ImGui.TextColored(got ? Good : Collector, got ? Loc.T("shop.owned") : Loc.T("shop.collector"));
+            }
+            else if (item.AdvPlace != null)
+            {
+                var got = Sim.Has(item.Id);
+                ImGui.TextColored(got ? Good : Dim, got ? Loc.T("shop.owned") : Loc.T("adv.furn_only", Loc.T("adv.place." + item.AdvPlace)));
             }
             else if (item.Kind != ItemKind.Food && Sim.Has(item.Id))
             {

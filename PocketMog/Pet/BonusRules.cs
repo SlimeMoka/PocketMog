@@ -18,7 +18,7 @@ public static class BonusRules
 
     /// <summary>Cuánto da un objeto en total, para quedarse con los mejores si hubiera más de la cuenta.</summary>
     private static float Strength(ItemDef d)
-        => d.HappySave + d.HungerSave + d.HygieneSave + d.HealthBoost + d.LoveBoost + d.GrowBoost + d.WaterSave + d.SickSave + d.SellBoost;
+        => d.HappySave + d.HungerSave + d.HygieneSave + d.HealthBoost + d.LoveBoost + d.GrowBoost + d.WaterSave + d.SickSave + d.SellBoost + d.QualityBoost + d.YieldBoost + d.PestSave;
 
     /// <summary>Los objetos con bono que cuentan de los puestos: como mucho tres, los que más dan.</summary>
     public static List<ItemDef> Active(IEnumerable<string> placed)

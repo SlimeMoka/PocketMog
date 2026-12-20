@@ -52,6 +52,9 @@ public sealed record MogLook(Stage Stage, Form Form, string Fur, string Pom, str
     /// <summary>Pieza de cuerpo de aventura que lleva puesta (solo de aventura; tapa la ropa).</summary>
     public (string Base, Rarity Rarity)? AdvBody { get; init; }
 
+    /// <summary>Heridas de aventura (0-3): tiritas y vendas.</summary>
+    public int Injury { get; init; }
+
     public static MogLook Default => new(Stage.Adult, Form.Classic, "fur_white", "pom_red", "wing_purple", "hat_none", "acc_none");
 }
 
@@ -101,6 +104,15 @@ public static class MogPainter
     {
         var g = ShapeFor(GeoFor(look.Stage == Stage.Egg ? Stage.Child : look.Stage), look.Body);
         return (g.HeadY * g.Size, g.HeadRx * g.Size, g.HeadRy * g.Size);
+    }
+
+    /// <summary>Dónde quedan las manos (centro de cada brazo) a escala 1, con el salto de la postura; radio de la mano.</summary>
+    public static (Vector2 Left, Vector2 Right, float R) HandsOf(MogLook look, MogPose pose)
+    {
+        var g = ShapeFor(GeoFor(look.Stage == Stage.Egg ? Stage.Child : look.Stage), look.Body);
+        var lift = pose.Bob - pose.Jump;
+        Vector2 At(float side, float arm) => new(side * (g.BodyRx + 1) * g.Size, ((g.BodyY - 2 - arm) * g.Size) + lift);
+        return (At(-1, pose.ArmL), At(1, pose.ArmR), 6 * g.Size);
     }
 
     /// <summary>Altura aproximada del moogle (sin pompón) a escala 1, para colocar bocadillos.</summary>
@@ -237,12 +249,12 @@ public static class MogPainter
         vg.Ellipse(0, g.BodyY + (g.BodyRy * 0.35f), g.BodyRx * 0.6f, g.BodyRy * 0.45f, Vg.Mix(fur, Vg.Col(255, 255, 255), 0.4f));
 
         if (look.AdvBody is { } advBody)
-            AdventureGear.Body(vg, advBody.Base, advBody.Rarity, g.BodyY, g.BodyRx, g.BodyRy, line, time);
+            AdventureGear.Body(vg, advBody.Base, advBody.Rarity, g.BodyY, g.BodyRx, g.BodyRy, line, time, g.HeadY + g.HeadRy - 3);
         else
             DrawOutfit(vg, look.Outfit, g, line, time);
 
         // Cuello: bufanda, pañuelo, campanilla...
-        DrawNeckwear(vg, look, g, line, time);
+        DrawNeckwear(vg, look, g, line, time, front: false);
 
         // Brazos.
         vg.Ellipse(-g.BodyRx - 1, g.BodyY - 2 - pose.ArmL, 6, 8, fur, line);
@@ -281,16 +293,53 @@ public static class MogPainter
         if (!tall)
             DrawAntenna(vg, look, g, pose, line, time);
 
+        DrawNeckwear(vg, look, g, line, time, front: true);
+
+        if (look.Injury > 0)
+            DrawBandages(vg, look.Injury, g, hy, line);
+
         if (look.Accessory == "acc_ribbon")
         {
-            var rx = -22f;
-            var ry = hy - g.HeadRy + 4;
+            var rx = -g.HeadRx * 0.7f;
+            var ry = hy - (g.HeadRy * 0.78f);
             vg.Tri(rx, ry, rx - 9, ry - 6, rx - 8, ry + 6, Vg.Col(240, 110, 160), line, 1.2f);
             vg.Tri(rx, ry, rx + 9, ry - 6, rx + 8, ry + 6, Vg.Col(240, 110, 160), line, 1.2f);
             vg.Circle(rx, ry, 2.5f, Vg.Col(220, 80, 130), line, 1f);
         }
     }
 
+
+    /// <summary>Heridas de aventura: una tirita (leve), dos en cruz (moderada) y una venda en la cabeza (grave).</summary>
+    private static void DrawBandages(Vg vg, int level, Geo g, float hy, uint line)
+    {
+        var tape = Vg.Col(240, 205, 160);
+        var pad = Vg.Col(225, 180, 135);
+        void Plaster(float x, float y, bool vertical)
+        {
+            var (w, h) = vertical ? (3.5f, 8f) : (8f, 3.5f);
+            vg.Rect(x - w, y - h, x + w, y + h, tape, line, 1f);
+            vg.Rect(x - (vertical ? w : 2.5f), y - (vertical ? 2.5f : h), x + (vertical ? w : 2.5f), y + (vertical ? 2.5f : h), pad);
+        }
+
+        // Tirita en la mejilla.
+        Plaster(g.HeadRx * 0.58f, hy + (g.HeadRy * 0.3f), false);
+        if (level >= 2)
+        {
+            // Dos más en cruz, en la frente.
+            Plaster(-g.HeadRx * 0.45f, hy - (g.HeadRy * 0.45f), false);
+            Plaster(-g.HeadRx * 0.45f, hy - (g.HeadRy * 0.45f), true);
+        }
+
+        if (level >= 3)
+        {
+            // Venda alrededor de la cabeza, con el nudo a un lado.
+            var y = hy - (g.HeadRy * 0.62f);
+            vg.Rect(-g.HeadRx * 0.8f, y - 3.5f, g.HeadRx * 0.8f, y + 3.5f, Vg.Col(250, 250, 248), line, 1f);
+            var kx = g.HeadRx * 0.8f;
+            vg.Tri(kx, y, kx + 9, y - 6, kx + 7, y + 2, Vg.Col(250, 250, 248), line, 1f);
+            vg.Tri(kx, y, kx + 8, y + 7, kx + 3, y + 8, Vg.Col(250, 250, 248), line, 1f);
+        }
+    }
     private static void DrawAntenna(Vg vg, MogLook look, Geo g, MogPose pose, uint line, float time)
     {
         var baseY = g.HeadY - g.HeadRy + 2;
@@ -343,9 +392,14 @@ public static class MogPainter
     {
         if (outfit == "outfit_none")
             return;
-        var y = g.BodyY;
         var rx = g.BodyRx;
-        var ry = g.BodyRy;
+
+        // Los adornos van en la parte del cuerpo que se ve (la cabeza tapa la de arriba): y y ry son el centro y la
+        // media altura de esa parte, no del cuerpo entero.
+        var bottom = g.BodyY + g.BodyRy;
+        var shown = Math.Max(g.BodyY - g.BodyRy, g.HeadY + g.HeadRy - 3);
+        var y = (shown + bottom) / 2;
+        var ry = (bottom - shown) / 2;
 
         // Parte de abajo del cuerpo (desde el cuello hacia abajo) en el color de la prenda.
         void Body(uint col, float from)
@@ -354,7 +408,7 @@ public static class MogPainter
             for (var i = 0; i < pts.Length; i++)
             {
                 var a = ((from - 0.5f) * MathF.PI) + (i * (MathF.PI * (2 - (2 * from))) / (pts.Length - 1));
-                pts[i] = new Vector2(MathF.Cos(a) * rx, y + (MathF.Sin(a) * ry));
+                pts[i] = new Vector2(MathF.Cos(a) * rx, g.BodyY + (MathF.Sin(a) * g.BodyRy));
             }
 
             vg.Poly(pts, col, line, 1.6f);
@@ -1037,22 +1091,24 @@ public static class MogPainter
         }
     }
 
-    private static void DrawNeckwear(Vg vg, MogLook look, Geo g, uint line, float time)
+    /// <summary>Accesorios. Los del cuello van delante (front), a la altura de la barbilla, porque la cabeza tapa el cuello;
+    /// los que se cuelgan del cuerpo (bolsa, laúd, mochila...) van detrás de la cabeza.</summary>
+    private static void DrawNeckwear(Vg vg, MogLook look, Geo g, uint line, float time, bool front)
     {
-        var ny = g.BodyY - g.BodyRy + 4;
+        var ny = front ? g.HeadY + g.HeadRy - 3 : g.BodyY - g.BodyRy + 4;
         var form = look.Form;
         uint? scarf = look.Accessory == "acc_scarf" ? Vg.Col(220, 60, 60)
             : form == Form.Scholar ? Vg.Col(70, 110, 190)
             : form == Form.Chef ? Vg.Col(225, 70, 60)
             : form == Form.Adventurer ? Vg.Col(90, 140, 70)
             : null;
-        if (scarf is { } sc)
+        if (front && scarf is { } sc)
         {
             vg.Ellipse(0, ny, g.BodyRx * 0.85f, 4.5f, sc, line, 1.4f);
             vg.Poly(new Vector2[] { new(6, ny), new(13, ny), new(15, ny + 13), new(9, ny + 12) }, sc, line, 1.2f);
         }
 
-        if (look.Accessory == "acc_bowtie")
+        if (front && look.Accessory == "acc_bowtie")
         {
             var c = Vg.Col(60, 80, 160);
             vg.Tri(0, ny + 1, -9, ny - 4, -9, ny + 6, c, line, 1.2f);
@@ -1060,7 +1116,7 @@ public static class MogPainter
             vg.Circle(0, ny + 1, 2.2f, Vg.Darken(c, 0.2f), line, 1f);
         }
 
-        if (look.Accessory == "acc_bell")
+        if (front && look.Accessory == "acc_bell")
         {
             vg.Ellipse(0, ny, g.BodyRx * 0.8f, 3, Vg.Col(200, 50, 60), line, 1.2f);
             var swing = MathF.Sin(time * 4) * 1.2f;
@@ -1072,13 +1128,13 @@ public static class MogPainter
         if (acc == "acc_none")
             acc = form == Form.Courier ? "acc_satchel" : form == Form.Bard ? "acc_lute" : acc;
 
-        if (acc == "acc_pearls")
+        if (front && acc == "acc_pearls")
         {
             for (var i = -4; i <= 4; i++)
                 vg.Circle(i * g.BodyRx * 0.17f, ny + 2 + (MathF.Abs(i) * -0.4f) + 1.6f, 2, Vg.Col(250, 248, 240), Vg.Col(200, 190, 180), 0.8f);
         }
 
-        if (acc == "acc_satchel")
+        if (!front && acc == "acc_satchel")
         {
             vg.Line(-g.BodyRx * 0.7f, ny, g.BodyRx * 0.8f, g.BodyY + 6, Vg.Col(120, 80, 45), 2.4f);
             vg.Rect(g.BodyRx * 0.35f, g.BodyY + 2, g.BodyRx * 1.15f, g.BodyY + 13, Vg.Col(170, 115, 65), line, 1.2f);
@@ -1086,7 +1142,7 @@ public static class MogPainter
             vg.Heart(g.BodyRx * 0.75f, g.BodyY + 9, 2.2f, Vg.Col(220, 60, 70));
         }
 
-        if (acc == "acc_lute")
+        if (!front && acc == "acc_lute")
         {
             var lx = -g.BodyRx - 4;
             vg.Line(lx + 2, g.BodyY - 4, lx + 12, g.BodyY - 22, Vg.Col(120, 75, 40), 2.6f);
@@ -1094,10 +1150,10 @@ public static class MogPainter
             vg.Circle(lx, g.BodyY + 1, 2.2f, Vg.Col(90, 55, 30));
         }
 
-        if (acc == "acc_flower")
+        if (front && acc == "acc_flower")
         {
-            var fx = -20f;
-            var fy = g.HeadY - g.HeadRy + 9;
+            var fx = -g.HeadRx * 0.62f;
+            var fy = g.HeadY - (g.HeadRy * 0.62f);
             for (var p = 0; p < 5; p++)
             {
                 var a = p * MathF.Tau / 5;
@@ -1107,14 +1163,14 @@ public static class MogPainter
             vg.Circle(fx, fy, 2.2f, Vg.Col(250, 200, 60));
         }
 
-        if (acc == "acc_crystal")
+        if (front && acc == "acc_crystal")
         {
             vg.Arc(0, ny - 2, g.BodyRx * 0.55f, 7, 0.2f, MathF.PI - 0.2f, Vg.Col(220, 200, 120), 1);
             var pulse = 0.7f + (0.3f * MathF.Sin(time * 2.5f));
             vg.Poly(new Vector2[] { new(0, ny + 2), new(3.5f, ny + 6), new(0, ny + 12), new(-3.5f, ny + 6) }, Vg.Col(120, 200, 255, (int)(255 * pulse)), Vg.Col(60, 120, 200), 1);
         }
 
-        if (acc == "acc_bandana")
+        if (front && acc == "acc_bandana")
         {
             var c = Vg.Col(230, 110, 50);
             vg.Ellipse(0, ny, g.BodyRx * 0.8f, 3.5f, c, line, 1.2f);
@@ -1123,7 +1179,7 @@ public static class MogPainter
             vg.Circle(2, ny + 7, 1, Vg.Col(255, 240, 220));
         }
 
-        if (acc == "acc_backpack")
+        if (!front && acc == "acc_backpack")
         {
             var c = Vg.Col(90, 140, 110);
             vg.Rect(-g.BodyRx - 7, g.BodyY - 10, -g.BodyRx + 3, g.BodyY + 10, c, line, 1.2f);
@@ -1132,7 +1188,7 @@ public static class MogPainter
             vg.Line(g.BodyRx * 0.55f, ny, g.BodyRx * 0.5f, g.BodyY + 8, Vg.Darken(c, 0.25f), 2.4f);
         }
 
-        if (acc == "acc_umbrella")
+        if (!front && acc == "acc_umbrella")
         {
             var hx = g.BodyRx + 3;
             var sway = MathF.Sin(time * 1.5f) * 0.6f;
@@ -1143,7 +1199,7 @@ public static class MogPainter
             vg.Line(top.X, top.Y - 4, top.X, top.Y - 8, line, 1.4f);
         }
 
-        if (acc == "acc_leafscarf")
+        if (front && acc == "acc_leafscarf")
         {
             var c = Vg.Col(80, 160, 90);
             vg.Ellipse(0, ny, g.BodyRx * 0.85f, 4.5f, c, line, 1.4f);
@@ -1152,7 +1208,7 @@ public static class MogPainter
                 vg.Ellipse(i * g.BodyRx * 0.3f, ny, 2.2f, 1.2f, Vg.Col(170, 220, 120));
         }
 
-        if (acc == "acc_wateringcan")
+        if (!front && acc == "acc_wateringcan")
         {
             var can = vg;
             can.Origin = vg.P(-g.BodyRx - 6, g.BodyY + 6);
@@ -1161,7 +1217,7 @@ public static class MogPainter
             GardenPainter.WateringCan(can, 0.2f);
         }
 
-        if (acc == "acc_medal")
+        if (front && acc == "acc_medal")
         {
             vg.Line(-5, ny - 2, 0, ny + 6, Vg.Col(60, 90, 200), 2.4f);
             vg.Line(5, ny - 2, 0, ny + 6, Vg.Col(200, 50, 60), 2.4f);
@@ -1169,7 +1225,7 @@ public static class MogPainter
             vg.Star(0, ny + 10, 2.6f, Vg.Col(255, 245, 190), MathF.Sin(time) * 0.2f);
         }
 
-        if (acc == "acc_dice")
+        if (front && acc == "acc_dice")
         {
             vg.Arc(0, ny - 2, g.BodyRx * 0.55f, 7, 0.2f, MathF.PI - 0.2f, Vg.Col(200, 200, 210), 1);
             var spin = MathF.Sin(time * 1.5f) * 0.25f;
@@ -1195,6 +1251,19 @@ public static class MogPainter
         }
     }
 
+    /// <summary>Media elipse rellenable (la parte de arriba), para gorros y cascos.</summary>
+    private static Vector2[] HalfDome(float cx, float cy, float rx, float ry)
+    {
+        var pts = new Vector2[15];
+        for (var i = 0; i < pts.Length; i++)
+        {
+            var a = MathF.PI + (i * MathF.PI / (pts.Length - 1));
+            pts[i] = new Vector2(cx + (MathF.Cos(a) * rx), cy + (MathF.Sin(a) * ry));
+        }
+
+        return pts;
+    }
+
     private static void DrawHat(Vg vg, MogLook look, Geo g, uint line, float time)
     {
         var top = g.HeadY - g.HeadRy + 3;
@@ -1213,6 +1282,16 @@ public static class MogPainter
                 Form.Mage => "form_mage",
                 _ => "hat_none",
             };
+        }
+
+        // Los sombreros dibujados a tamaño fijo se agrandan con la cabeza (las cabezas anchas los dejaban diminutos).
+        // Los que ya siguen el contorno de la cabeza se quedan como están.
+        if (hat is not ("hat_cat" or "hat_headband" or "hat_chocobo" or "form_band" or "form_bandana"))
+        {
+            var k = 1.25f * g.HeadRx / 31f;
+            var anchor = vg.P(0, top + 2);
+            vg.Origin += (anchor - vg.Origin) * (1 - k);
+            vg.Scale *= k;
         }
 
         switch (hat)
@@ -1285,10 +1364,15 @@ public static class MogPainter
 
             case "hat_beanie":
             {
+                // Gorro de lana con canalé, vuelta y pompón.
                 var c = Vg.Col(80, 150, 200);
-                vg.Arc(0, top + 6, 19, 14, MathF.PI, MathF.Tau, c, 9);
-                vg.Rect(-19, top + 1, 19, top + 6, Vg.Darken(c, 0.15f), line, 1.2f);
-                vg.Circle(0, top - 11, 4, Vg.Col(250, 250, 250), line, 1.1f);
+                vg.Poly(HalfDome(0, top + 5, 19, 17), c, line, 1.4f);
+                for (var i = -2; i <= 2; i++)
+                    vg.Line(i * 6.5f, top + 2, i * 4.5f, top - 9 + (MathF.Abs(i) * 2.5f), Vg.Darken(c, 0.18f), 1.3f);
+                vg.Rect(-20, top, 20, top + 7, Vg.Darken(c, 0.15f), line, 1.2f);
+                for (var i = -3; i <= 3; i++)
+                    vg.Line(i * 5.5f, top + 1, i * 5.5f, top + 6, Vg.Darken(c, 0.3f), 1);
+                vg.Circle(0, top - 13, 4.5f, Vg.Col(250, 250, 250), line, 1.1f);
                 break;
             }
 
@@ -1326,10 +1410,15 @@ public static class MogPainter
 
             case "hat_pirate":
             {
+                // Tricornio con ribete dorado y calavera.
                 var c = Vg.Col(40, 36, 44);
-                vg.Poly(new Vector2[] { new(-24, top + 2), new(24, top + 2), new(14, top - 12), new(-14, top - 12) }, c, line, 1.4f);
-                vg.Circle(0, top - 5, 3.2f, Vg.Col(250, 250, 250));
-                vg.Line(-2, top - 2, 2, top - 2, Vg.Col(250, 250, 250), 1.3f);
+                vg.Poly(new Vector2[] { new(-26, top + 3), new(-19, top - 8), new(-8, top - 14), new(8, top - 14), new(19, top - 8), new(26, top + 3) }, c, line, 1.4f);
+                vg.Line(-24, top + 2, 24, top + 2, Gold, 1.8f);
+                vg.Circle(0, top - 6, 3.6f, Vg.Col(250, 250, 250));
+                vg.Circle(-1.3f, top - 6.5f, 0.9f, c);
+                vg.Circle(1.3f, top - 6.5f, 0.9f, c);
+                vg.Line(-4, top - 1, 4, top + 0.5f, Vg.Col(250, 250, 250), 1.3f);
+                vg.Line(4, top - 1, -4, top + 0.5f, Vg.Col(250, 250, 250), 1.3f);
                 break;
             }
 
@@ -1396,12 +1485,19 @@ public static class MogPainter
 
             case "hat_viking":
             {
+                // Casco vikingo de metal con cuernos.
                 var metal = Vg.Col(170, 175, 185);
                 foreach (var side in new[] { -1, 1 })
+                {
+                    vg.Curve(side * 14, top - 2, side * 28, top - 6, side * 26, top - 22, line, 7);
                     vg.Curve(side * 14, top - 2, side * 28, top - 6, side * 26, top - 22, Vg.Col(245, 235, 210), 5);
-                vg.Arc(0, top + 6, 18, 15, MathF.PI, MathF.Tau, metal, 10);
+                }
+
+                vg.Poly(HalfDome(0, top + 5, 18, 16), metal, line, 1.4f);
+                vg.Line(0, top - 10, 0, top + 1, Vg.Darken(metal, 0.2f), 2);
                 vg.Rect(-19, top + 1, 19, top + 6, Vg.Col(140, 110, 70), line, 1.2f);
-                vg.Line(0, top - 9, 0, top + 1, Vg.Darken(metal, 0.2f), 2);
+                for (var i = -2; i <= 2; i++)
+                    vg.Circle(i * 7, top + 3.5f, 1, Vg.Col(230, 220, 190));
                 break;
             }
 

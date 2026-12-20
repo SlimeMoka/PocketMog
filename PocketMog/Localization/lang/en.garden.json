@@ -89,7 +89,7 @@
     "garden.each": "{0} each",
     "garden.sell1": "Sell 1",
     "garden.sell_n": "Sell {0}",
-    "garden.decor_hint": "Click one of your decorations to place or remove it. You can try the ones you do not own in the scene for free before buying. Find them in the shop, from achievements and hidden around the maps.",
+    "garden.decor_hint": "Click one of your decorations to place or remove it. You can place as many as you like, but only 3 give a bonus: choose which with Activate bonus. You can try the ones you don't own in the scene for free before buying them.",
     "garden.slot_fence": "Fence",
     "garden.slot_path": "Path",
     "garden.slot_left": "Left corner",

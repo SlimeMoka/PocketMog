@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Las tres ramas del árbol de habilidades del huerto.</summary>
+/// <summary>Las cuatro ramas del árbol de habilidades del huerto.</summary>
 public enum SkillBranch
 {
     /// <summary>Mano verde: que las plantas crezcan mejor.</summary>
@@ -15,6 +15,9 @@ public enum SkillBranch
 
     /// <summary>Incansable: gastar menos energía.</summary>
     Stamina,
+
+    /// <summary>Guardián: plagas, minijuegos del huerto y abonera.</summary>
+    Guard,
 }
 
 /// <summary>Una habilidad: su rama, su piso (1-6, hay que tener el de abajo) y lo que cuesta en puntos.</summary>
@@ -45,7 +48,7 @@ public enum SkillResult
 /// </summary>
 public static class GardenSkills
 {
-    public const int MaxLevel = 25;
+    public const int MaxLevel = 30;
     public const int Tiers = 6;
 
     /// <summary>Nueces que cuesta olvidar todas las habilidades y recuperar los puntos.</summary>
@@ -72,6 +75,7 @@ public static class GardenSkills
             (SkillBranch.Green, new[] { "g_roots", "g_soil", "g_healthy", "g_sunmoon", "g_compost", "g_nophica" }),
             (SkillBranch.Trade, new[] { "m_haggle", "m_seeds", "m_eye", "m_abundant", "m_brand", "m_king" }),
             (SkillBranch.Stamina, new[] { "e_hands", "e_can", "e_light", "e_learn", "e_happy", "e_breath" }),
+            (SkillBranch.Guard, new[] { "p_hammer", "p_ladybug", "p_worms", "p_calm", "p_hunter", "p_guardian" }),
         };
         return ids.SelectMany(b => b.Ids.Select((id, i) => new SkillDef(id, b.Branch, i + 1, TierCost[i]))).ToArray();
     }

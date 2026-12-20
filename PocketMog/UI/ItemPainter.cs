@@ -1042,6 +1042,117 @@ public static class ItemPainter
                 }
 
                 break;
+            // ---- Muebles únicos de aventura ----
+            case "furn_adv_flowerpot":
+            {
+                // Maceta de barro con flores silvestres de la pradera.
+                v.Poly(new Vector2[] { new(-16, -22), new(16, -22), new(12, 0), new(-12, 0) }, Vg.Col(190, 120, 80), L);
+                v.Rect(-18, -27, 18, -21, Vg.Col(170, 105, 70), L, 1);
+                var sway = MathF.Sin(time * 1.5f) * 1.5f;
+                var cols = new[] { Vg.Col(250, 120, 150), Vg.Col(250, 215, 90), Vg.Col(160, 140, 240), Vg.Col(255, 255, 255) };
+                for (var i = 0; i < 4; i++)
+                {
+                    var x = -12 + (i * 8) + sway;
+                    var y = -44 - ((i % 2) * 8);
+                    v.Line(-12 + (i * 8), -27, x, y, Vg.Col(80, 150, 70), 1.6f);
+                    for (var k = 0; k < 5; k++)
+                    {
+                        var a = k / 5f * MathF.Tau;
+                        v.Circle(x + (MathF.Cos(a) * 3.5f), y + (MathF.Sin(a) * 3.5f), 2.6f, cols[i]);
+                    }
+
+                    v.Circle(x, y, 1.8f, Vg.Col(240, 180, 60));
+                }
+
+                break;
+            }
+
+            case "furn_adv_lantern":
+            {
+                // Farol del bosque con luciérnagas dentro.
+                var sway = MathF.Sin(time * 1.1f) * 2;
+                v.Line(0, 0, sway, 20, Vg.Col(80, 70, 60), 1.2f);
+                v.Rect(sway - 10, 20, sway + 10, 46, Vg.Col(255, 240, 170, 90), Vg.Col(90, 70, 50), 1.6f);
+                v.Tri(sway - 13, 20, sway + 13, 20, sway, 12, Vg.Col(110, 85, 55), L, 1);
+                v.Rect(sway - 12, 46, sway + 12, 50, Vg.Col(110, 85, 55), L, 1);
+                for (var i = 0; i < 4; i++)
+                {
+                    var t = (time * 1.7f) + (i * 1.9f);
+                    var fx = sway + (MathF.Sin(t) * 6);
+                    var fy = 33 + (MathF.Cos(t * 1.3f) * 8);
+                    v.Circle(fx, fy, 1.6f, Vg.Col(220, 255, 120, (int)(150 + (100 * MathF.Abs(MathF.Sin(t * 2))))));
+                }
+
+                if (!icon)
+                    ScenePainter.AddLight(v.P(sway, 33), 6 * v.Scale, Vg.Col(220, 255, 140));
+                break;
+            }
+
+            case "furn_adv_shell":
+            {
+                // Caracola gigante de la costa, con una perla.
+                v.Ellipse(0, -2, 30, 5, Vg.Col(0, 0, 0, 40));
+                v.Poly(new Vector2[] { new(-30, -4), new(-20, -30), new(0, -40), new(20, -30), new(30, -4) }, Vg.Col(250, 205, 200), L, 1.4f);
+                for (var i = -2; i <= 2; i++)
+                    v.Line(0, -4, i * 12, -32 + (Math.Abs(i) * 6), Vg.Col(220, 150, 150), 1.2f);
+                v.Circle(0, -8, 5, Vg.Col(250, 250, 255), L, 1);
+                v.Circle(-1.5f, -9.5f, 1.4f, Vg.Col(255, 255, 255));
+                break;
+            }
+
+            case "furn_adv_geode":
+            {
+                // Geoda de la cueva: brilla y cura un poco.
+                v.Ellipse(0, -16, 22, 17, Vg.Col(120, 105, 120), L, 1.6f);
+                v.Ellipse(0, -16, 16, 12, Vg.Col(70, 50, 100));
+                var glow = 0.6f + (0.4f * MathF.Sin(time * 2));
+                for (var i = 0; i < 6; i++)
+                {
+                    var a = i / 6f * MathF.Tau;
+                    var x = MathF.Cos(a) * 8;
+                    var y = -16 + (MathF.Sin(a) * 6);
+                    v.Tri(x - 3, y + 3, x + 3, y + 3, x * 0.4f, y - 4, Vg.Col(180, 140, 250, (int)(160 + (90 * glow))));
+                }
+
+                v.Star(0, -16, 4, Vg.Col(240, 220, 255), time);
+                if (!icon)
+                    ScenePainter.AddLight(v.P(0, -16), 6 * v.Scale * glow, Vg.Col(190, 150, 255));
+                break;
+            }
+
+            case "furn_adv_statue":
+            {
+                // Estatua de un moogle antiguo de las ruinas.
+                var stone = Vg.Col(190, 185, 170);
+                var dark = Vg.Col(140, 135, 120);
+                v.Rect(-20, -12, 20, 0, dark, L, 1.4f);
+                v.Ellipse(0, -30, 13, 16, stone, L, 1.4f);
+                v.Ellipse(0, -56, 17, 14, stone, L, 1.4f);
+                v.Tri(-14, -36, -26, -28, -14, -26, dark, L, 1);
+                v.Tri(14, -36, 26, -28, 14, -26, dark, L, 1);
+                v.Line(0, -70, 0, -80, L, 1.4f);
+                v.Circle(0, -83, 4, dark, L, 1);
+                v.Line(-7, -58, -3, -58, L, 1.4f);
+                v.Line(3, -58, 7, -58, L, 1.4f);
+                v.Line(-12, -50, -4, -64, Vg.Col(120, 160, 90, 160), 1);
+                v.Circle(10, -4, 3, Vg.Col(110, 160, 90, 180));
+                break;
+            }
+
+            case "furn_adv_banner":
+            {
+                // Estandarte de la cumbre de la montaña.
+                v.Line(-24, -58, 24, -58, woodD, 3);
+                var wave = MathF.Sin(time * 1.6f) * 2;
+                v.Poly(new Vector2[] { new(-20, -58), new(20, -58), new(20 + wave, -8), new(0, -16), new(-20 + wave, -8) }, Vg.Col(70, 110, 190), L, 1.4f);
+                v.Rect(-20, -54, 20, -50, Vg.Col(240, 210, 90));
+                v.Tri(-10, -24, 10, -24, 0, -44, Vg.Col(250, 250, 250), L, 1);
+                v.Tri(-4, -38, 4, -38, 0, -44, Vg.Col(200, 230, 255));
+                v.Circle(-24, -58, 3, Vg.Col(240, 210, 90), L, 1);
+                v.Circle(24, -58, 3, Vg.Col(240, 210, 90), L, 1);
+                break;
+            }
+
             case "furn_stampbook":
                 v.Line(-10, 0, 0, -30, woodD, 2.4f);
                 v.Line(10, 0, 0, -30, woodD, 2.4f);

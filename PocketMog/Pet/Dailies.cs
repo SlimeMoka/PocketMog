@@ -21,7 +21,11 @@ public enum DutyKind
 /// <summary>Una tarea diaria sencilla del moogle: hacer algo N veces hoy.</summary>
 /// <remarks>Las tareas <c>Rare</c> solo entran en el sorteo algunos días (ver <see cref="DailyCatalog.RareChance"/>).</remarks>
 /// <remarks>Las tareas <c>Retired</c> ya no salen en el sorteo; siguen aquí para que las de hoy de quien actualiza se puedan terminar.</remarks>
-public sealed record DailyTaskDef(string Id, Func<SaveData, double> Counter, int Goal, int Nuts, int Stamps = 1, bool Rare = false, bool Retired = false);
+public sealed record DailyTaskDef(string Id, Func<SaveData, double> Counter, int Goal, int Nuts, int Stamps = 1, bool Rare = false, bool Retired = false)
+{
+    /// <summary>Solo sale en el sorteo si se cumple (por ejemplo, las de aventura cuando ya puede irse de aventura).</summary>
+    public Func<SaveData, bool>? Needs { get; init; }
+}
 
 /// <summary>Las tareas de hoy y su progreso (se reinician con el reinicio diario del juego).</summary>
 public sealed class DailyData
@@ -65,6 +69,12 @@ public static class DailyCatalog
     /// <summary>Diarias de contenido: solo sale una de ellas cada día.</summary>
     public static readonly HashSet<string> ContentTasks = new() { "dungeon", "trial", "raid" };
 
+    /// <summary>Diarias de aventura: como mucho una al día.</summary>
+    public static readonly HashSet<string> AdventureTasks = new() { "adv_trip", "adv_wins", "adv_answer" };
+
+    /// <summary>Ya puede irse de aventura (desde niño).</summary>
+    private static bool CanAdventure(SaveData d) => d.Pet.Created && d.Pet.Stage is not (Stage.Egg or Stage.Baby);
+
     /// <summary>Premio extra por terminar todas las de hoy.</summary>
     public const int BonusNuts = 60;
 
@@ -93,6 +103,9 @@ public static class DailyCatalog
         new("playtime", d => d.Profile.TotalHours * 60, 30, 30),
         new("dailyquest", d => d.Profile.TotalDailyQuests, 1, 30),
         new("frontline", d => d.Profile.TotalFrontlines, 1, 45, 2, Rare: true),
+        new("adv_trip", d => d.Profile.Adventure.Count, 1, 30) { Needs = CanAdventure },
+        new("adv_wins", d => d.Profile.Adventure.WinsTotal, 6, 30) { Needs = CanAdventure },
+        new("adv_answer", d => d.Profile.Adventure.Answered, 2, 25) { Needs = CanAdventure },
     };
 
     public static DailyTaskDef? Get(string id) => Tasks.FirstOrDefault(t => t.Id == id);
@@ -144,7 +157,7 @@ public sealed class DailySim
         Data.BonusClaimed = false;
         Data.DutiesToday.Clear();
         var rng = new Random(day.GetHashCode() ^ sim.Pet.Name.Length);
-        var pool = DailyCatalog.Tasks.Where(t => !t.Retired && (!t.Rare || rng.NextDouble() < DailyCatalog.RareChance)).ToList();
+        var pool = DailyCatalog.Tasks.Where(t => !t.Retired && (t.Needs?.Invoke(sim.Data) ?? true) && (!t.Rare || rng.NextDouble() < DailyCatalog.RareChance)).ToList();
         // Como mucho una de contenido (mazmorra, trial o raid) al día, para que no se lleven el día entero.
         var picked = new List<string>();
         foreach (var t in pool.OrderBy(_ => rng.Next()))
@@ -152,6 +165,8 @@ public sealed class DailySim
             if (picked.Count >= DailyCatalog.PerDay)
                 break;
             if (DailyCatalog.ContentTasks.Contains(t.Id) && picked.Any(DailyCatalog.ContentTasks.Contains))
+                continue;
+            if (DailyCatalog.AdventureTasks.Contains(t.Id) && picked.Any(DailyCatalog.AdventureTasks.Contains))
                 continue;
             picked.Add(t.Id);
         }
@@ -167,6 +182,9 @@ public sealed class DailySim
     public bool Done(DailyTaskDef task) => Progress(task) >= task.Goal;
 
     public bool CanClaim(DailyTaskDef task) => Done(task) && !Data.Claimed.Contains(task.Id);
+
+    /// <summary>Hay alguna tarea hecha con el premio sin recoger (la pestaña Diarias brilla).</summary>
+    public bool AnyToClaim => Data.Tasks.Select(DailyCatalog.Get).OfType<DailyTaskDef>().Any(CanClaim);
 
     public bool AllClaimed => Data.Tasks.Count > 0 && Data.Tasks.All(Data.Claimed.Contains);
 
