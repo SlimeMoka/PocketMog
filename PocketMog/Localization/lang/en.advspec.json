@@ -114,21 +114,21 @@
     "adv.eff.Def": "+{0}% defense",
     "adv.eff.Hp": "+{0}% health",
     "adv.eff.Luck": "+{0}% luck",
-    "adv.eff.Win": "+{0}% to win fights",
-    "adv.eff.Grit": "Takes {0} more hit",
-    "adv.eff.Rescue": "{0}% to save a lost fight",
-    "adv.eff.Loot": "+{0}% to find things",
-    "adv.eff.Rare": "+{0}% rare finds",
+    "adv.eff.Win": "+{0}% chance to win each fight",
+    "adv.eff.Grit": "Takes {0} more loss before retreating",
+    "adv.eff.Rescue": "{0}% to win a fight it was about to lose",
+    "adv.eff.Loot": "+{0}% to find gear and treasures",
+    "adv.eff.Rare": "+{0}% for finds to be rare or epic",
     "adv.eff.Xp": "+{0}% experience",
-    "adv.eff.Food": "−{0}% hunger on return",
-    "adv.eff.Stamina": "−{0}% tiredness on return",
-    "adv.eff.Mend": "−{0}% wound damage",
-    "adv.eff.Heal": "{0}% to heal after losing",
+    "adv.eff.Food": "Comes back {0}% less hungry",
+    "adv.eff.Stamina": "Comes back {0}% less tired",
+    "adv.eff.Mend": "Loses {0}% less health from lost fights on return",
+    "adv.eff.Heal": "{0}% to heal right away after losing a fight",
     "adv.ev_rescued": "(at the last moment!)",
     "adv.ev_healed": "(but it healed!)",
 
     "guide.advskills.title": "Specializations and skills",
-    "guide.advskills.body": "In Adventure → Skills.\n- Each role level gives one skill point. Each role has its own points and its own tree.\n- The tree has three branches: Traveler (for every role: more experience, less hunger and tiredness on return, finding more things), the role's branch and the specialization's branch. To raise a skill you first need a point in the one above it.\n- At level 5 of a role you choose its specialization: tank (paladin or warrior), healer (white mage or astrologian), melee (monk or ninja), ranged (bard or machinist) and caster (black mage or summoner). Each gives a fixed bonus, opens its skill branch and changes the weapon it carries on adventures.\n- The paladin and the white mage can heal mid-adventure: after losing a fight they have a chance to recover right away (you will see a green sparkle). That loss doesn't count towards retreating and leaves no wound. It goes up with \"Self-heal\" and \"Regen\".\n- You can switch specialization any time: it refunds the points of its branch.\n- If you want to spend your points differently, you can reset them for a few golden nuts.\n- They can't be changed while it is on an adventure."
+    "guide.advskills.body": "In Adventure > Skills.\n- Each role level gives one skill point. Each role has its own points and its own tree.\n- The tree has three branches: Traveler (for every role: more experience, less hunger and tiredness on return, finding more things), the role's branch and the specialization's branch. To raise a skill you first need a point in the one above it.\n- At level 5 of a role you choose its specialization: tank (paladin or warrior), healer (white mage or astrologian), melee (monk or ninja), ranged (bard or machinist) and caster (black mage or summoner). Each gives a fixed bonus, opens its skill branch and changes the weapon it carries on adventures.\n- The paladin and the white mage can heal mid-adventure: after losing a fight they have a chance to recover right away (you will see a green sparkle). That loss doesn't count towards retreating and leaves no wound. It goes up with \"Self-heal\" and \"Regen\".\n- You can switch specialization any time: it refunds the points of its branch.\n- If you want to spend your points differently, you can reset them for a few golden nuts.\n- They can't be changed while it is on an adventure."
   },
   "Phrases": {
     "adv_role_Tank": [
@@ -238,7 +238,7 @@
       "A ninja leaves no tracks. Except this one. And that one, kupo."
     ],
     "adv_spec_bard": [
-      "♪ A moogle went on a journey, la la la, kupo ♪",
+      "A moogle went on a journey, la la la, kupo",
       "My song cheers up anyone who hears it.",
       "A bard never travels in silence, kupo.",
       "I'll compose a ballad about this adventure.",

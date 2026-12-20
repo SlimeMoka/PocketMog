@@ -1,12 +1,12 @@
 {
   "Strings": {
     "garden.hint": "Click a plot in the scene and the moogle does what it needs: plant, water, harvest, cure or clear dead plants. Each job costs a little energy; in-game rain waters for free.",
-    "garden.water_all": "Water all ({0}) · −{1} energy",
-    "garden.harvest_all": "Harvest all ({0}) · −{1} energy",
-    "garden.cost": "Energy: −{0}",
-    "garden.cost_cure": "Cure: −{0} energy",
+    "garden.water_all": "Water all ({0}) · -{1} energy",
+    "garden.harvest_all": "Harvest all ({0}) · -{1} energy",
+    "garden.cost": "Energy: -{0}",
+    "garden.cost_cure": "Cure: -{0} energy",
     "garden.energy_now": "{0}'s energy: {1}/100",
-    "garden.costs_tip": "Energy each job on a plot costs:\nPlant −{0} · Water −{1} · Harvest −{2}\nCure −{3} · Clear −{4} · Fertilize −{5}\nBelow 5 energy it can't work. Rain waters without tiring it.",
+    "garden.costs_tip": "Energy each job on a plot costs:\nPlant -{0} · Water -{1} · Harvest -{2}\nCure -{3} · Clear -{4} · Fertilize -{5}\nBelow 5 energy it can't work. Rain waters without tiring it.",
     "garden.tired_partial": "{0} did {1} of {2} and ran out of energy. Let it rest a bit, kupo."
   },
   "Phrases": {}

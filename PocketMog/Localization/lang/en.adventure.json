@@ -60,7 +60,7 @@
     "adv.recall": "Call it back now",
     "adv.recall_tip": "Ends the adventure now. It brings what it has found so far.",
     "adv.recall_title": "Call {0} back early?",
-    "adv.recall_warn": "It will bring everything it has found so far and the experience for what it has done, but without the reward for finishing the adventure. Also, rushing back will tire it more (−{0} energy) and it will come back sad for not finishing it (−{1} happiness).",
+    "adv.recall_warn": "It will bring everything it has found so far and the experience for what it has done, but without the reward for finishing the adventure. Also, rushing back will tire it more (-{0} energy) and it will come back sad for not finishing it (-{1} happiness).",
     "adv.recall_yes": "Yes, call it back",
     "adv.recall_no": "No, let it continue",
 
@@ -184,7 +184,7 @@
     "adv_walk": [
       "One step, another step... everything is so far, kupo!",
       "Which way was it? Ah yes, this way, kupo.",
-      "Whistling down the road... ♪",
+      "Whistling down the road...",
       "I wonder what's behind that hill, kupo.",
       "Adventures are tiring, but so cool, kupo.",
       "If you can see me from home, hi, kupo!"

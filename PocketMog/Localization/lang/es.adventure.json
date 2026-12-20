@@ -60,7 +60,7 @@
     "adv.recall": "Hacerle volver ya",
     "adv.recall_tip": "Termina la aventura ahora. Trae lo que ha conseguido hasta el momento.",
     "adv.recall_title": "¿Hacer volver a {0} antes de tiempo?",
-    "adv.recall_warn": "Traerá todo lo que ha encontrado hasta ahora y la experiencia de lo que ha hecho, pero sin el premio por terminar la aventura. Además, el viaje de vuelta a toda prisa le cansará más (−{0} de energía) y volverá triste por no haberla terminado (−{1} de felicidad).",
+    "adv.recall_warn": "Traerá todo lo que ha encontrado hasta ahora y la experiencia de lo que ha hecho, pero sin el premio por terminar la aventura. Además, el viaje de vuelta a toda prisa le cansará más (-{0} de energía) y volverá triste por no haberla terminado (-{1} de felicidad).",
     "adv.recall_yes": "Sí, que vuelva",
     "adv.recall_no": "No, que siga",
 
@@ -184,7 +184,7 @@
     "adv_walk": [
       "Un paso, otro paso... ¡qué lejos está todo, kupo!",
       "¿Por dónde era? Ah, sí, por aquí, kupo.",
-      "Silbando por el camino... ♪",
+      "Silbando por el camino...",
       "Me pregunto qué habrá detrás de esa colina, kupo.",
       "Las aventuras cansan, pero molan mucho, kupo.",
       "Si me ves desde casa, ¡hola, kupo!"

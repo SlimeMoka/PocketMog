@@ -1,12 +1,12 @@
 {
   "Strings": {
     "garden.hint": "Pulsa una parcela en la escena y el moogle hará lo que toque: plantar, regar, cosechar, curar o quitar lo muerto. Cada trabajo le gasta un poco de energía; la lluvia del juego riega gratis.",
-    "garden.water_all": "Regar todo ({0}) · −{1} energía",
-    "garden.harvest_all": "Cosechar todo ({0}) · −{1} energía",
-    "garden.cost": "Energía: −{0}",
-    "garden.cost_cure": "Curar: −{0} de energía",
+    "garden.water_all": "Regar todo ({0}) · -{1} energía",
+    "garden.harvest_all": "Cosechar todo ({0}) · -{1} energía",
+    "garden.cost": "Energía: -{0}",
+    "garden.cost_cure": "Curar: -{0} de energía",
     "garden.energy_now": "Energía de {0}: {1}/100",
-    "garden.costs_tip": "Lo que cansa cada trabajo en una parcela:\nPlantar −{0} · Regar −{1} · Cosechar −{2}\nCurar −{3} · Quitar −{4} · Abonar −{5}\nCon menos de 5 de energía no puede trabajar. La lluvia riega sin cansarle.",
+    "garden.costs_tip": "Lo que cansa cada trabajo en una parcela:\nPlantar -{0} · Regar -{1} · Cosechar -{2}\nCurar -{3} · Quitar -{4} · Abonar -{5}\nCon menos de 5 de energía no puede trabajar. La lluvia riega sin cansarle.",
     "garden.tired_partial": "{0} ha hecho {1} de {2} y se ha quedado sin energía. Que descanse un poco, kupo."
   },
   "Phrases": {}
