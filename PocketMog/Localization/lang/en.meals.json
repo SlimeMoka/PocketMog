@@ -1,0 +1,9 @@
+{
+  "Strings": {
+    "garden.eat": "Eat",
+    "garden.ok_eat": "{0} ate: {1}. Yummy, kupo!",
+    "garden.eat_tip": "Hunger +{0} · Joy +{1} · Health +{2}\nYou can sell what you grow or feed it to your moogle.",
+    "care.from_garden": "From the garden (click to feed):"
+  },
+  "Phrases": {}
+}

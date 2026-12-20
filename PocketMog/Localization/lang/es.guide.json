@@ -1,0 +1,63 @@
+{
+  "Strings": {
+    "guide.window": "Guía",
+    "guide.button": "Guía: cómo cuidar a tu moogle",
+    "guide.button_new": "¿Primera vez? Abre la guía para saber cómo cuidar a tu moogle, kupo",
+    "guide.intro_title": "Cómo cuidar a tu moogle",
+    "guide.intro": "Despliega el apartado que te interese. Puedes volver aquí cuando quieras con el icono de información o con /pmog guia.",
+    "guide.open_all": "Desplegar todo",
+    "guide.close_all": "Plegar todo",
+
+    "guide.start.title": "Primeros pasos",
+    "guide.start.body": "Tu moogle vive en la ventana grande (/pmog) y también puede quedarse contigo en la ventana pequeña (/pmog mini) mientras juegas.\n- Al crearlo empieza siendo un pompón: en unos 5 minutos se convierte en un bebé.\n- Las cinco barras de la izquierda son sus necesidades: Hambre, Felicidad, Energía, Higiene y Salud. Bajan solas con el tiempo y tú las subes cuidándolo.\n- Casi todo se hace en la pestaña Cuidar: dar de comer, jugar, bañarlo, acariciarlo y apagar la luz para que duerma.\n- Si una necesidad está muy baja, te avisa por el chat (se puede quitar en Ajustes).\n- Con el juego cerrado sigue viviendo, pero todo baja a una cuarta parte de velocidad y nunca por debajo de 30: nunca lo encontrarás en las últimas.\n- Ventana pequeña: para moverla, arrástrala cogiéndola por la parte de abajo (debajo del moogle), porque al pulsar sobre la escena lo acaricias. En Ajustes puedes fijar su posición para no moverla sin querer, o hacer que los clics la atraviesen.",
+
+    "guide.needs.title": "Las necesidades",
+    "guide.needs.body": "- Hambre: baja unos 14 puntos por hora despierto (los bebés comen más). Se llena dándole de comer.\n- Felicidad: baja unos 9 por hora despierto, y más si está enfermo o hay cacas. Sube jugando, con minijuegos, caricias y su comida favorita.\n- Energía: baja unos 7 por hora despierto, y también al jugar. Se recupera durmiendo o con comidas de energía.\n- Higiene: baja con el tiempo y mucho más con cada caca. Se recupera bañándolo.\n- Salud: baja si alguna necesidad está muy baja (Hambre o Higiene por debajo de 20, Energía por debajo de 10 o Felicidad por debajo de 15) o si hay dos cacas o más. Sube poco a poco cuando todo está bien.\nDormido casi no gasta: solo pierde un poco de Hambre e Higiene.\nCada personalidad cambia un poco estos ritmos: un dormilón se cansa antes, un glotón tiene hambre antes, uno juguetón se aburre antes, uno alegre se pone triste más despacio, a un ordenado le molesta mucho la suciedad y a un tímido le cuesta más cogerte cariño.",
+
+    "guide.food.title": "Darle de comer",
+    "guide.food.body": "- Compra comida en la Tienda con nueces de oro; se guarda en la despensa.\n- En Cuidar, pulsa una comida para dársela. Pasa el ratón por encima para ver lo que da.\n- Si está lleno (Hambre casi al máximo), no quiere más.\n- Tiene una comida favorita que descubrirás dándole de todo: le da más felicidad y cariño.\n- Cuidado con los dulces: tres en menos de una hora le dan dolor de tripa y le bajan la salud.\n- Las bebidas y tentempiés de energía le devuelven energía al momento, pero después hay que esperar antes de darle otra (cuanto más dan, más hay que esperar).\n- Lo que cultivas en el Huerto puedes venderlo o dárselo de comer: botón Comer en la cesta, o la fila Del huerto en Cuidar.",
+
+    "guide.rest.title": "Descanso, camas y sofás",
+    "guide.rest.body": "- Pulsa Apagar la luz en Cuidar para que se duerma. Dormido recupera unos 30 puntos de energía por hora y se despierta solo al llegar al máximo.\n- Si la energía llega a cero, se queda dormido donde esté.\n- Para jugar a los minijuegos necesita al menos 15 de energía, y jugar cansa.\n# Muebles que ayudan a descansar\nLas camas hacen que recupere energía más rápido mientras duerme. Los sofás hacen que gaste menos energía estando despierto (y algunos también ayudan un poco a dormir).\n- Se compran en la Tienda y solo cuentan si están puestos en la Casa.\n- La cama de paja y la cama nube van en la esquina de abajo, así que puedes ponerlas a la vez que otra cama.\n- Si pones varios, los bonos se suman.\n- Con el juego cerrado también recupera más rápido si tiene buena cama.",
+    "guide.rest_table": "Camas y sofás (en verde, los que tienes puestos):",
+    "guide.col_item": "Mueble",
+    "guide.col_sleep": "Dormir",
+    "guide.col_awake": "Despierto",
+    "guide.col_price": "Precio",
+    "guide.placed": "Lo tienes puesto en la Casa.",
+    "guide.owned": "Lo tienes, pero no está puesto en la Casa.",
+    "guide.not_owned": "Aún no lo tienes: está en la Tienda.",
+    "guide.rest_now": "Ahora mismo, dormido recupera unos {0} de energía por hora y despierto gasta un {1}% menos.",
+
+    "guide.happy.title": "Que esté feliz",
+    "guide.happy.body": "- Juega con él usando los juguetes de Cuidar (cansan un poco y dan algo de hambre).\n- Los minijuegos de la pestaña Juegos le encantan y además dan nueces de oro.\n- Acarícialo (cada 20 segundos como mucho).\n- Dale su comida favorita.\n- Mantén la casa limpia: las cacas lo ponen triste, sobre todo si es ordenado.\n- Algunos muebles hacen que la felicidad baje más despacio: el orquestrión, la estantería y el cuadro.\n- Si haces gestos en el juego (bailar, saludar, animar, abrazar...), tu moogle reacciona.\nCuanto más lo cuidas, más cariño te tiene, y eso cuenta para su evolución.",
+
+    "guide.clean.title": "Limpieza y salud",
+    "guide.clean.body": "- Cada hora u hora y media despierto hace caca (como mucho tres a la vez). Cada caca le baja la higiene.\n- Pulsa Bañar y limpiar en Cuidar: limpia las cacas y deja la higiene al máximo.\n- Si la salud baja de 30, se pone enfermo: está más triste y su salud no pasa de 60. Dale una Medicina (de la Tienda) para curarlo.\n- La chimenea de la Casa hace que recupere la salud más deprisa.",
+
+    "guide.grow.title": "Crecer y evolucionar",
+    "guide.grow.body": "Solo crece mientras tienes el juego abierto. Las etapas llegan con estas horas de vida:\n- Bebé: a los 5 minutos.\n- Niño: a la hora y media.\n- Joven: a las 5 horas. Si lo has cuidado bien (media de sus necesidades de 55 o más) será un joven alegre; si no, un joven rebelde.\n- Adulto: a las 12 horas. Su forma final depende de cómo lo hayas cuidado y de lo que más hayáis hecho juntos.\n# Formas adultas\n- Gruñón: si la media de sus cuidados es menor de 50.\n- Real: con cuidados casi perfectos (88 o más) y mucho cariño (85 o más).\n- Chef: dándole muchas comidas distintas.\n- Juguetón: jugando con juguetes y minijuegos.\n- Sabio: durmiendo y bañándolo a menudo, mejor con una estantería.\n- Aventurero: haciendo contenidos y subiendo de nivel en el juego.\n- Bardo: jugando con el tambor o con un orquestrión puesto en la Casa.\n- Soñador: durmiendo mucho, mejor con buena cama o si es dormilón.\n- Cartero: pasando muchos días distintos con él.\n- Mago: jugando a los minijuegos en difícil.\n- Clásico: si no destaca en nada.\nCon una Poción de fantasía puedes cambiarle el aspecto más adelante.",
+    "guide.grow_now": "Tu moogle ahora:",
+    "guide.grow_stage": "Etapa: {0}. Falta para la siguiente: {1}.",
+    "guide.grow_quality": "Media de cuidados: {0} · Cariño: {1}",
+
+    "guide.nuts.title": "Nueces de oro y sellos",
+    "guide.nuts.body": "Las nueces de oro son el dinero del plugin (no las confundas con la nuez kupo, que es comida). Se ganan:\n- Una cada 3 minutos con tu personaje en el juego.\n- Haciendo contenidos (el primero de cada tipo al día da el doble), ruletas y misiones diarias del juego.\n- Al subir de nivel tu personaje.\n- Con los minijuegos y las diarias del plugin.\n- Vendiendo lo que cultivas en el Huerto.\nSe gastan en la Tienda: comida, juguetes, muebles, fondos y ropa.\nLos sellos kupo se consiguen con las diarias y se gastan en el Bazar Kupo (en la pestaña Diarias), que tiene cosas especiales.",
+
+    "guide.garden.title": "El huerto",
+    "guide.garden.body": "- Compra semillas, planta en una parcela vacía, riega cuando tenga sed y cosecha cuando esté madura.\n- Cada tarea cansa a tu moogle: plantar 3 de energía, regar 2, cosechar 3, curar una planta 2, abonar 1 y limpiar una parcela 2.\n- Si llueve en el juego, el huerto se riega solo.\n- Regando a tiempo, sin enfermedades y con abono la cosecha sale de plata o de oro, y vale más.\n- La cosecha va a la cesta: puedes venderla o dársela de comer a tu moogle.\n- Ganas experiencia de granjero: al subir de nivel se desbloquean cultivos nuevos y puntos para el árbol de habilidades.",
+
+    "guide.games.title": "Minijuegos y diarias",
+    "guide.games.body": "- En Juegos hay minijuegos para jugar solo: dan nueces de oro y felicidad, pero cansan. Necesitas al menos 15 de energía.\n- En difícil se gana más.\n- En Diarias tienes cuatro tareas cada día (dar de comer, regar, jugar... y algunos días, completar una Frontline). Dan nueces y sellos kupo, y si las haces todas hay premio extra. Se reinician cada día; la cuenta atrás está en la pestaña.\n- En Logros verás todo lo que puedes conseguir; muchos dan títulos y objetos.",
+
+    "guide.finds.title": "Hallazgos por los mapas",
+    "guide.finds.body": "Mientras viajas, tu moogle a veces encuentra algo en el mapa donde estás. Cada mapa tiene seis hallazgos con colores propios de ese lugar: un pelaje, un pompón, unas alas, un juguete, un mueble y un adorno del huerto.\n- No se venden en la Tienda: solo se encuentran.\n- Los ves todos en Colección.",
+
+    "guide.party.title": "Jugar con tu party",
+    "guide.party.body": "Si alguien de tu party también tiene Pocket Mog, podéis sincronizaros con el botón de amigos de la cabecera.\n- Solo se sincroniza si los dos pulsáis Sincronizar; nunca es automático.\n- Los mensajes van por privado y el plugin los oculta: quien no lo tiene no ve nada.\n- Vuestros moogles se visitan en casa y charlan entre ellos.\n- Podéis jugar al tenis o al ahorcado. Si uno tiene el plugin en inglés, las palabras del ahorcado salen en inglés.\n- También puedes jugar contra un bot con un moogle al azar.",
+
+    "guide.commands.title": "Comandos",
+    "guide.commands.body": "- /pmog: abre o cierra la ventana grande.\n- /pmog mini: enseña u oculta la ventana pequeña.\n- /pmog config: abre los ajustes.\n- /pmog guia: abre esta guía.\n- /pmog novedades: abre las novedades de las últimas versiones.\nEn Ajustes puedes cambiar el idioma, la voz y los sonidos, lo que dice por el chat, la ventana pequeña y mucho más."
+  },
+  "Phrases": {}
+}

@@ -1,0 +1,12 @@
+{
+  "Strings": {
+    "decor.start": "Mover muebles",
+    "decor.done": "Listo",
+    "decor.tip": "Decora a tu gusto: arrastra los muebles por la escena y se quedan donde los sueltes.",
+    "decor.reset": "Colocar todo como al principio",
+    "decor.reset_tip": "Devuelve todos los muebles a su sitio de siempre.",
+    "decor.hint": "Arrastra los muebles con el ratón. Clic derecho en uno: vuelve a su sitio. Pulsa Listo al terminar.",
+    "decor.item_tip": "Arrastra para moverlo · Clic derecho: a su sitio de siempre"
+  },
+  "Phrases": {}
+}

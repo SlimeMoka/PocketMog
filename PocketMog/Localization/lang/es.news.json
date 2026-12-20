@@ -1,0 +1,45 @@
+{
+  "Strings": {
+    "news.window": "Novedades",
+    "news.button": "Novedades: qué ha cambiado en las últimas versiones",
+    "news.button_new": "¡Novedades! Mira qué ha cambiado en esta versión",
+    "news.installed": "Tienes instalada la versión {0}.",
+    "news.version": "Versión {0}",
+    "news.yours": "(la tuya)",
+    "news.new": "Novedades:",
+    "news.nerf": "Ajustes y nerfeos:",
+    "news.update_ready": "¡Hay una versión nueva de Pocket Mog: {0}!",
+    "news.update_button": "Actualizar",
+    "news.update_tip": "Abre el instalador de plugins de Dalamud en «Se puede actualizar»: pulsa ahí Actualizar en Pocket Mog.",
+    "news.update_chat": "Hay una versión nueva ({0}). Pulsa el botón verde de descarga de la ventana grande (/pmog) para actualizar.",
+    "set.check_updates": "Avisar cuando haya una versión nueva",
+
+    "news.0.1.2.0.new": "¡Aventuras! Desde que es niño, tu moogle puede irse de aventura en la nueva pestaña Aventura: elige un sitio (pradera, bosque, costa, cueva, ruinas o pico nevado) y cuánto tiempo (de 30 min a 8 h). Sigue avanzando con el juego cerrado.\n- Mientras está fuera, en lugar de la casa ves el sitio con la luz de la hora: camina, pelea con criaturas, abre cofres y lo va comentando.\n- Cinco roles (tanque, sanador, cuerpo a cuerpo, a distancia y mago), cada uno con su nivel. De adulto, su forma da un bonus a un rol.\n- El casco y la armadura se ven puestos en el moogle durante la aventura, distintos según la pieza y su rareza.\n- Puedes hacerle volver antes de tiempo: trae lo que lleva, pero vuelve más cansado y triste.\n- Especializaciones: al nivel 5 de cada rol eliges una (paladín o guerrero, mago blanco o astrólogo, monje o ninja, bardo o maquinista, mago negro o invocador). Cada una da un bonus, su propia arma y su rama de habilidades. El paladín y el mago blanco pueden curarse en mitad de la aventura.\n- Árbol de habilidades: cada nivel da un punto para repartir en tres ramas (Viajero, la del rol y la de la especialización). Se pueden reiniciar por unas pocas nueces.\n- Cientos de frases nuevas: unas 50 por cada sitio, y otras según su rol y su especialización.\n- Trae equipo (cabeza, arma y cuerpo; común, raro o épico) y tesoros que se venden en la Bolsa por nueces de oro según su rareza.\n- Vuelve cansado y con hambre, y herido si pierde combates; si le va muy mal, con las manos vacías. Eso sí, siempre vuelve con más cariño: te ha echado de menos.\n- La guía tiene un apartado nuevo, Aventuras, y explica cómo mover la ventana pequeña.",
+    "news.0.1.2.0.nerf": "Mientras está de aventura no se le puede cuidar ni trabaja en el huerto (sus necesidades no bajan hasta que vuelve).",
+    "news.0.1.1.5.new": "Arreglado: en la cesta del huerto, con una sola unidad salían dos botones «Vender 1» y el segundo no hacía nada. Ahora solo sale uno, y «Vender N» aparece cuando tienes más de una.",
+
+    "news.0.1.1.4.new": "Menú del botón derecho en las parcelas, en la escena del huerto o en el dibujo de la lista: regar, abonar, cosechar (si está madura), curar (si está enferma) y arrancar, con lo que gasta de energía cada cosa. Arrancar pide confirmación. En una parcela vacía ofrece plantar y en una planta seca, quitarla.",
+
+    "news.0.1.1.3.new": "Al pasar el ratón por una parcela, dice si tiene abono o no (y cuánto abono te queda). En la lista de parcelas sale «Abonada» y el mismo recuadro al pasar el ratón por el dibujo.",
+
+    "news.0.1.1.2.new": "Decora la casa a tu gusto: en la pestaña Casa, pulsa «Mover muebles» y arrastra los muebles por la escena. Clic derecho en uno lo devuelve a su sitio, y «Colocar todo como al principio» los recoloca todos.\nLas camas, los sofás y los cojines enseñan en azul lo que dan (dormir más rápido y gastar menos energía), como los demás muebles.",
+
+    "news.0.1.1.1.new": "El moogle tiene frases nuevas en las que a veces dice el nombre de tu personaje (al hablar solo, al acariciarlo y al despertarse). Se puede quitar en Ajustes → Habla y avisos.\nArreglado: el icono de ajustes desaparecía de la cabecera al añadir el botón de novedades.",
+
+    "news.0.1.1.0.new": "Botón de novedades (el periódico de la cabecera, o /pmog novedades) con lo que ha cambiado en cada versión.\nAviso de versión nueva: sale un botón verde en la cabecera y un mensaje en el chat; al pulsarlo se abre el instalador de Dalamud listo para actualizar. Se puede quitar en Ajustes.",
+
+    "news.0.1.0.9.new": "El orquestrión, la estantería, el cuadro, la planta y la chimenea ahora enseñan su bono en la tienda, como los demás muebles.",
+    "news.0.1.0.9.nerf": "Mandrágora: se vende a 190 (antes 270).\nCebolla thavnairiana: se vende a 250 (antes 390).\nRey del mercado: la calidad oro se vende a ×1,8 (antes ×2).\nTé: ahora tiene media hora de espera, como el té verde.\nSueño: los bonos de camas, sofás y cojines se suman en vez de multiplicarse. Con lo mejor de todo duerme unas 3,4 veces más rápido (antes, hasta 5,7).\nOrquestrión: felicidad 6 % (antes 20 %). Estantería: 4 % (antes 10 %). Cuadro: 3 % (antes 5 %). Planta: higiene 4 % (antes 15 %). Chimenea: salud 6 % (antes 67 %). Ahora cuentan para el límite de objetos con bono.",
+
+    "news.0.1.0.8.new": "Contador «Objetos con bono puestos: X de 3» en la Casa y en los adornos del Huerto.",
+    "news.0.1.0.8.nerf": "Como mucho 3 objetos con bono en la Casa y 3 en el Huerto.\nCon 2 puestos, el bono de cada uno baja un 10 %; con 3, baja un tercio.",
+
+    "news.0.1.0.7.new": "El dinero se llama ahora «nueces de oro», para no confundirlo con la nuez kupo, que es comida.\nAlgunos muebles y adornos del huerto dan bonos pequeños (del 2 al 6 %). Se ven en la tienda, en el Bazar, en el Huerto y en la guía.\nNuevo hueco en la esquina de abajo de la casa: la cama de paja y la cama nube van ahí y se pueden poner a la vez que otra cama.\nLa «Nuez kupo dorada» del Bazar se llama ahora «Nuez kupo de lujo».",
+
+    "news.0.1.0.6.new": "Diarias nuevas: terminar una mazmorra, un trial o una raid normal. Sale como mucho una de ellas cada día.",
+    "news.0.1.0.6.nerf": "Se quita la diaria genérica de «terminar un contenido».",
+
+    "news.0.1.0.5.new": "Diaria poco frecuente: completar una Frontline (sale algunos días)."
+  },
+  "Phrases": {}
+}

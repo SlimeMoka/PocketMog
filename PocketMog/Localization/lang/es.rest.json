@@ -1,0 +1,46 @@
+{
+  "Strings": {
+    "item.furn_bed_straw": "Jergón de paja",
+    "item.furn_bed_hammock": "Hamaca de playa",
+    "item.furn_bed_bunk": "Litera de madera",
+    "item.furn_bed_cloud": "Cama nube",
+    "item.furn_bed_canopy": "Cama con dosel",
+    "item.furn_bed_royal": "Cama real moguera",
+    "item.furn_sofa_bench": "Banco acolchado",
+    "item.furn_sofa_armchair": "Sillón de lectura",
+    "item.furn_sofa_chester": "Sofá chester",
+    "item.furn_sofa_corner": "Sofá rinconera",
+    "item.furn_sofa_chaise": "Diván de terciopelo",
+    "item.furn_sofa_cloud": "Sofá nube kupo",
+
+    "furn.furn_bed_straw": "Cama sencilla: duerme un 20% más rápido.",
+    "furn.furn_bed_hammock": "Se mece al dormir: duerme un 35% más rápido.",
+    "furn.furn_bed_bunk": "Dos camas en una: duerme un 60% más rápido.",
+    "furn.furn_bed_cloud": "Blandita como una nube: duerme un 75% más rápido.",
+    "furn.furn_bed_canopy": "Con cortinas para soñar: duerme un 90% más rápido.",
+    "furn.furn_bed_royal": "Digna de un rey moogle: duerme un 110% más rápido.",
+    "furn.furn_sofa_bench": "Gasta un 8% menos de energía despierto y duerme un 5% mejor.",
+    "furn.furn_sofa_armchair": "Gasta un 12% menos de energía despierto y duerme un 10% mejor.",
+    "furn.furn_sofa_chester": "Gasta un 18% menos de energía despierto y duerme un 15% mejor.",
+    "furn.furn_sofa_corner": "Gasta un 22% menos de energía despierto y duerme un 20% mejor.",
+    "furn.furn_sofa_chaise": "Gasta un 28% menos de energía despierto y duerme un 25% mejor.",
+    "furn.furn_sofa_cloud": "Gasta un 35% menos de energía despierto y duerme un 30% mejor.",
+
+    "rest.summary": "Descanso de tu casa: duerme +{0}% más rápido · despierto gasta -{1}% de energía",
+    "rest.none": "Pon una cama, un sofá o un cojín para que recupere energía más rápido.",
+    "rest.tip": "Las camas van a la izquierda, salvo la de paja y la nube, que van en la esquina de abajo. Los sofás van al fondo y los cojines en la alfombra. Puedes combinar uno de cada sitio: los bonus se suman.",
+
+    "furn.furn_primal": "Una figura de primal domado. Da un poco de miedo… y mucho orgullo.",
+    "furn.furn_roulette": "Un recuerdo de tantas ruletas. ¿Qué tocará hoy, kupo?",
+    "furn.furn_calendar": "Marca cada día de diarias completadas. ¡Una semana perfecta!",
+    "furn.furn_banner": "El estandarte de un moogle que ha vencido en raids.",
+    "furn.furn_stampbook": "Un álbum lleno de sellos kupo bien ordenados.",
+    "furn.furn_rug_pom": "Una alfombra con forma de pompón, blandita para las patitas.",
+    "furn.furn_starwindow": "Una ventana por la que siempre se ven estrellas.",
+    "furn.furn_musicbox": "Una caja de música que toca nanas kupo.",
+    "furn.furn_pomfountain": "Una fuente que salpica burbujas de pompón.",
+    "furn.furn_aurora": "Una aurora mágica que ondea en el techo.",
+    "furn.furn_mogthrone": "Un trono digno del moogle más importante de Eorzea."
+  },
+  "Phrases": {}
+}

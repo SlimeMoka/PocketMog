@@ -1,0 +1,9 @@
+{
+  "Strings": {
+    "garden.eat": "Comer",
+    "garden.ok_eat": "{0} se ha comido: {1}. ¡Qué rico, kupo!",
+    "garden.eat_tip": "Hambre +{0} · Alegría +{1} · Salud +{2}\nLo que cultivas puedes venderlo o dárselo de comer.",
+    "care.from_garden": "Del huerto (pulsa para dárselo):"
+  },
+  "Phrases": {}
+}

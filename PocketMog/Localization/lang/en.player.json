@@ -1,0 +1,46 @@
+{
+  "Strings": {
+    "set.say_name": "The moogle sometimes says your character's name"
+  },
+  "Phrases": {
+    "player": [
+      "{player}! I just wanted to say your name, kupo.",
+      "{player}, where are we going today, kupo?",
+      "Hey, {player}, did you miss me? I missed you, kupo.",
+      "{player} is the best name in all of Eorzea, kupo.",
+      "You can do it, {player}! Kupo!",
+      "{player}, did I tell you today that I'm happy to see you?",
+      "Kupo, kupo... {player}! Hehe, there.",
+      "If moogles wrote letters, they'd all be for {player}.",
+      "{player}, when you're done, can we play for a bit?",
+      "Look, {player}, I practised my cutest pose, kupo!",
+      "{player}, don't forget to drink some water, kupo.",
+      "You know what, {player}? Today smells like adventure, kupo.",
+      "{player}, you're my favourite adventurer... I mean, my favourite person, kupo.",
+      "My pompom is glowing because {player} is here!",
+      "{player}, if you ever get lost, I'll find you, kupo."
+    ],
+    "player_love": [
+      "I really like being with you, {player}, kupo.",
+      "{player}, thank you for taking such good care of me.",
+      "When you say my name, {player}, my pompom wiggles with joy.",
+      "{player}, you're the best thing that ever happened to this moogle.",
+      "I promise to look after you too, {player}, kupo.",
+      "A pompom hug just for {player}, kupo.",
+      "You know, {player}? Anywhere with you feels like home."
+    ],
+    "r_pet_player": [
+      "Hehe, {player}, that tickles!",
+      "More cuddles, {player}, kupo~",
+      "{player} knows exactly where to scratch, kupo.",
+      "Your hands are so gentle, {player}!",
+      "Kupooo~ thank you, {player}."
+    ],
+    "r_wake_player": [
+      "*yawn* Good morning, {player}, kupo.",
+      "{player}! I dreamt about you, kupo.",
+      "I'm awake, {player}. What are we doing today?",
+      "Mmm... {player}? Hi, kupo!"
+    ]
+  }
+}

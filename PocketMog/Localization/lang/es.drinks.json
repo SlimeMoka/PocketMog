@@ -1,0 +1,29 @@
+{
+  "Strings": {
+    "item.coffee": "Café",
+    "item.energy_drink": "Bebida energética",
+    "item.ether": "Éter",
+    "item.tea_green": "Té verde",
+    "item.energy_bar": "Barrita energética",
+    "item.trail_mix": "Puñado de frutos secos",
+    "item.choco_bar": "Chocolatina kupo",
+    "item.ginseng_tea": "Infusión de ginseng",
+    "item.berry_smoothie": "Batido de bayas",
+    "item.mega_bar": "Megabarrita de aventurero",
+    "item.hi_ether": "Hi-éter",
+    "shop.boost": "Energía rápida: después hay que esperar {0} para tomar otra",
+    "res.BoostCooldown": "{0} ya ha tomado algo de energía hace poco. Podrá tomar otra cosa energética dentro de {1} h.",
+    "food.boost_wait": "Energía rápida: podrá tomar otra en {0} h",
+    "food.boost_ready": "Energía rápida: lista para tomar",
+    "achv.boost_10": "Moogle con cafeína",
+    "achv.boost_10.desc": "Dale 10 cosas de energía rápida (café, barritas, tés, éteres…).",
+    "achv.boost_rescue": "Al rescate",
+    "achv.boost_rescue.desc": "Dale una bebida de energía cuando está a punto de caerse de sueño.",
+    "set.redeem_ok": "¡Código canjeado! {0}, kupo.",
+    "redeem.nuts": "+{0} nueces de oro",
+    "redeem.stamps": "+{0} sellos kupo",
+    "redeem.farm": "granjero nivel {0}",
+    "redeem.energy": "energía al 100%"
+  },
+  "Phrases": {}
+}

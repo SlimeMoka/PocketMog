@@ -1,0 +1,262 @@
+{
+  "Strings": {
+    "tab.adventure": "Aventura",
+    "res.Away": "{0} está de aventura. Vuelve cuando termine, kupo.",
+    "gres.Away": "{0} está de aventura y no puede trabajar en el huerto.",
+    "redeem.adventure": "aventura terminada al momento",
+    "redeem.adv_level": "{0} sube a nivel {1}",
+    "set.redeem_nothing": "Código correcto, pero ahora no hace nada, kupo.",
+
+    "adv.sub_go": "Salir",
+    "adv.sub_trip": "Viaje",
+    "adv.sub_sheet": "Ficha",
+    "adv.sub_bag": "Bolsa",
+
+    "adv.where": "¿A dónde vamos?",
+    "adv.rec_level": "(nivel {0})",
+    "adv.easy": "Fácil",
+    "adv.fair": "Justo",
+    "adv.hard": "Difícil",
+    "adv.deadly": "Peligroso",
+    "adv.win_tip": "Probabilidad de ganar cada combate: {0}%",
+    "adv.creatures": "Criaturas: {0}",
+    "adv.loot_here": "Tesoros:",
+    "adv.too_easy": "Este sitio ya se le queda pequeño: ganará poca experiencia.",
+    "adv.how_long": "¿Cuánto tiempo?",
+    "adv.cost_hint": "Cuanto más dure, más encuentra y más experiencia gana, pero vuelve más cansado y con más hambre.",
+    "adv.go": "¡A la aventura! ({0})",
+    "adv.why_away": "Ya está de aventura.",
+    "adv.why_baby": "{0} todavía es muy pequeño: podrá ir de aventura cuando sea niño.",
+    "adv.why_asleep": "{0} está durmiendo. Despiértalo primero.",
+    "adv.why_sick": "{0} está enfermo. Cúralo antes de salir.",
+    "adv.why_tired": "{0} está cansado: necesita al menos {1} de energía.",
+    "adv.why_hungry": "{0} tiene hambre: necesita al menos {1} de hambre llena.",
+    "adv.why_hurt": "{0} está herido: necesita al menos {1} de salud.",
+
+    "adv.away_at": "{0} está en {1} como {2}.",
+    "adv.left": "Vuelve en {0}",
+    "adv.banner": "Vuelve en {0}. Mientras tanto no se le puede cuidar, pero sus necesidades no bajan.",
+    "adv.banner_go": "Ver la aventura",
+    "adv.away_hint": "Sigue avanzando aunque cierres el juego. Mientras está fuera no se le puede cuidar y sus necesidades no bajan.",
+    "adv.log": "Lo que ha pasado",
+    "adv.log_empty": "Acaba de salir. Todavía no ha pasado nada.",
+    "adv.ev_win": "Ha vencido a: {0}",
+    "adv.ev_lose": "Ha perdido contra: {0}",
+    "adv.ev_find": "Ha encontrado algo",
+    "adv.ev_rest": "Ha descansado junto a una hoguera",
+    "adv.ev_walk": "Ha seguido caminando",
+    "adv.ev_retreat": "Demasiados golpes: se vuelve a casa",
+
+    "adv.back_success": "¡{0} ha vuelto de {1} con todo lo que encontró!",
+    "adv.back_partial": "{0} se retiró de {1} a mitad de camino, pero conserva lo que encontró.",
+    "adv.back_fail": "A {0} le fue mal en {1} y vuelve con las manos vacías.",
+    "adv.back_stats": "Combates: {0} ganados, {1} perdidos · +{2} de experiencia de {3}",
+    "adv.back_level": "¡Ha subido de nivel de {0}! Ahora es nivel {1}.",
+    "adv.back_empty": "No trae nada esta vez.",
+    "adv.back_tired": "Vuelve cansado, con hambre y algo sucio. Si perdió combates, también herido.",
+    "adv.back_recalled": "Has hecho volver a {0} de {1} antes de tiempo. Trae lo que había encontrado, pero no ha podido terminar su aventura.",
+    "adv.back_love": "{0} te ha echado de menos: +{1} de cariño.",
+    "adv.back_ok": "Entendido",
+    "adv.recall": "Hacerle volver ya",
+    "adv.recall_tip": "Termina la aventura ahora. Trae lo que ha conseguido hasta el momento.",
+    "adv.recall_title": "¿Hacer volver a {0} antes de tiempo?",
+    "adv.recall_warn": "Traerá todo lo que ha encontrado hasta ahora y la experiencia de lo que ha hecho, pero sin el premio por terminar la aventura. Además, el viaje de vuelta a toda prisa le cansará más (−{0} de energía) y volverá triste por no haberla terminado (−{1} de felicidad).",
+    "adv.recall_yes": "Sí, que vuelva",
+    "adv.recall_no": "No, que siga",
+
+    "adv.roles": "Rol",
+    "adv.role.Tank": "Tanque",
+    "adv.role.Healer": "Sanador",
+    "adv.role.Melee": "Cuerpo a cuerpo",
+    "adv.role.Ranged": "A distancia",
+    "adv.role.Caster": "Mago",
+    "adv.role_tip.Tank": "Mucha defensa y vida. Aguanta más golpes antes de retirarse.",
+    "adv.role_tip.Healer": "Magia y vida. Se cura entre combates: aguanta más antes de retirarse.",
+    "adv.role_tip.Melee": "El que más ataque tiene. Gana rápido, pero aguanta menos.",
+    "adv.role_tip.Ranged": "Buen ataque y la mejor suerte: encuentra cosas más raras.",
+    "adv.role_tip.Caster": "Mucha magia. Muy fuerte, pero frágil.",
+    "adv.level": "Nivel {0}",
+    "adv.xp_tip": "Experiencia: {0} / {1} para el siguiente nivel",
+    "adv.xp_max": "¡Nivel máximo!",
+    "adv.role_locked": "No se puede cambiar de rol mientras está de aventura.",
+    "adv.form_bonus": "Bonus de su forma adulta ({1}): +{0}% de fuerza con este rol.",
+    "adv.form_hint": "De adulto, cada forma da un bonus de fuerza a un rol (el aventurero, un poco a todos).",
+    "adv.stats": "Estadísticas",
+    "adv.stats_line": "Ataque {0} · Magia {1} · Defensa {2} · Vida {3} · Suerte {4}",
+    "adv.power": "Fuerza: {0}",
+    "adv.power_tip": "Suma de todo con el equipo y el bonus de su forma. Cuanta más fuerza, más combates gana.",
+    "adv.gear": "Equipo",
+    "adv.slot.Head": "Cabeza",
+    "adv.slot.Weapon": "Arma",
+    "adv.slot.Body": "Cuerpo",
+    "adv.empty_slot": "(nada)",
+    "adv.unequip": "Quitar",
+    "adv.equip": "Poner",
+    "adv.wearing": "Lleva puesto",
+    "adv.trying": "Probándose",
+    "adv.try_hint": "Pasa el ratón por una pieza para ver cómo le queda.",
+    "adv.wrong_role": "(no sirve con este rol)",
+    "adv.gear_hint": "El equipo se encuentra en las aventuras y se pone en la Bolsa. Cada arma es de un rol.",
+    "adv.record": "Aventuras: {0} · Con éxito: {1}",
+
+    "adv.treasures": "Tesoros para vender",
+    "adv.no_treasures": "Aún no tienes tesoros. Se encuentran en las aventuras.",
+    "adv.price_each": "{0} nueces de oro cada uno",
+    "adv.sell_one": "Vender 1 ({0})",
+    "adv.sell_all": "Vender {0} ({1})",
+    "adv.bag": "Equipo ({0}/{1})",
+    "adv.bag_empty": "Aún no tienes equipo. Se encuentra en las aventuras.",
+    "adv.sell_gear": "Vender ({0})",
+    "adv.only_role": "solo {0}",
+    "adv.sold": "Vendido por {0} nueces de oro.",
+    "adv.rarity.Common": "Común",
+    "adv.rarity.Rare": "Rara",
+    "adv.rarity.Epic": "Épica",
+
+    "adv.place.meadow": "la Pradera",
+    "adv.place.forest": "el Bosque Musgoso",
+    "adv.place.coast": "la Costa Brillante",
+    "adv.place.cave": "la Cueva de Cristal",
+    "adv.place.ruins": "las Ruinas Olvidadas",
+    "adv.place.mountain": "el Pico Nevado",
+    "adv.desc.meadow": "Hierba suave, flores y bichitos inofensivos. Ideal para su primera aventura.",
+    "adv.desc.forest": "Árboles enormes, setas que caminan y lobos curiosos.",
+    "adv.desc.coast": "Arena, palmeras y cangrejos con mal genio.",
+    "adv.desc.cave": "Cristales que brillan en la oscuridad. Cuidado con los gólems.",
+    "adv.desc.ruins": "Arcos antiguos llenos de fantasmas y de tesoros.",
+    "adv.desc.mountain": "Frío, nieve y un yeti muy grande. Solo para expertos.",
+
+    "adv.enemy.slime": "un limo",
+    "adv.enemy.bunny": "un conejo saltarín",
+    "adv.enemy.bee": "una abeja gruñona",
+    "adv.enemy.shroom": "una seta andante",
+    "adv.enemy.wolf": "un lobo gris",
+    "adv.enemy.crab": "un cangrejo",
+    "adv.enemy.bird": "una gaviota",
+    "adv.enemy.bat": "un murciélago",
+    "adv.enemy.golem": "un gólem de piedra",
+    "adv.enemy.ghost": "un fantasma",
+    "adv.enemy.yeti": "un yeti",
+
+    "adv.tr.tr_clover": "Trébol de cuatro hojas",
+    "adv.tr.tr_honey": "Tarro de miel dorada",
+    "adv.tr.tr_sunstone": "Piedra del sol",
+    "adv.tr.tr_acorn": "Bellota tallada",
+    "adv.tr.tr_amber": "Ámbar del bosque",
+    "adv.tr.tr_fairylamp": "Farolillo de hada",
+    "adv.tr.tr_shell": "Caracola rosa",
+    "adv.tr.tr_pearl": "Perla azul",
+    "adv.tr.tr_bottle": "Botella con mensaje",
+    "adv.tr.tr_crystal": "Cristal de cueva",
+    "adv.tr.tr_geode": "Geoda",
+    "adv.tr.tr_glowstone": "Piedra que brilla",
+    "adv.tr.tr_coin": "Moneda antigua",
+    "adv.tr.tr_idol": "Ídolo de piedra",
+    "adv.tr.tr_crown": "Corona olvidada",
+    "adv.tr.tr_feather": "Pluma de las nubes",
+    "adv.tr.tr_icelily": "Lirio de hielo",
+    "adv.tr.tr_skyshard": "Esquirla del cielo",
+
+    "gear.cap": "Gorrito de viaje",
+    "gear.helm": "Yelmo",
+    "gear.hood": "Capucha",
+    "gear.circlet": "Diadema",
+    "gear.tunic": "Túnica",
+    "gear.plate": "Armadura de placas",
+    "gear.leather": "Chaleco de cuero",
+    "gear.robe": "Toga de mago",
+    "gear.sword": "Espada y escudo",
+    "gear.staff": "Bastón de sanador",
+    "gear.axe": "Hacha",
+    "gear.bow": "Arco",
+    "gear.rod": "Vara mágica",
+
+    "guide.adventure.title": "Aventuras",
+    "guide.adventure.body": "Desde que es niño, tu moogle puede irse de aventura, como los empleados del juego. Se hace en la pestaña Aventura.\n- Salir: elige un sitio y cuánto tiempo (30 min, 1 h, 2 h, 4 h u 8 h). Cada sitio tiene un nivel recomendado; al lado ves si será fácil, justo, difícil o peligroso para él.\n- Para salir necesita al menos 40 de energía, de hambre y de salud, estar despierto y no estar enfermo.\n- Sigue avanzando aunque cierres el juego. Mientras está fuera no se le puede cuidar, no trabaja en el huerto y sus necesidades no bajan.\n- En lugar de la casa (también en la ventana pequeña) verás el sitio donde está, con la luz de la hora: camina, pelea, abre cofres y descansa. Lo va comentando en su bocadillo.\n- En Viaje ves cuánto le falta y todo lo que le ha pasado. Si no quieres esperar, puedes hacerle volver ya: trae lo que lleva encontrado, pero sin el premio por terminar, y vuelve más cansado y triste.\n- Roles: tanque, sanador, cuerpo a cuerpo, a distancia y mago. Cada uno tiene su propio nivel (hasta el 30) y lo conserva si cambias de rol. El tanque y el sanador aguantan más; el de cuerpo a cuerpo y el mago pegan más; el de distancia tiene más suerte.\n- De adulto, su forma da un bonus de fuerza a un rol (lo ves en Ficha).\n- Equipo: cabeza, arma y cuerpo. La primera vez que abres la pestaña te regala un equipo de principiante (con un arma para cada rol). El resto se encuentra en las aventuras (común, raro o épico) y se pone en Bolsa. Cada arma es de un rol. El casco y la armadura se ven puestos durante la aventura (y en la Ficha), cada pieza con su dibujo: las raras con detalles azules y las épicas en morado y con brillo.\n- Al volver trae experiencia, equipo y tesoros. Los tesoros se venden en Bolsa por nueces de oro: los raros y épicos, y los de sitios difíciles, valen mucho más. Nunca trae nueces de oro directamente.\n- Siempre vuelve con más cariño, porque te ha echado de menos: más cuanto más larga sea la aventura y mejor le haya ido.\n- Vuelve cansado, con hambre y algo sucio. Si pierde combates vuelve herido, y si pierde demasiados se retira: si es pronto, vuelve con las manos vacías.\n- Ir a un sitio muy por debajo de su nivel da poca experiencia."
+  },
+  "Phrases": {
+    "adv_leave": [
+      "¡Me voy de aventura, kupo! Volveré con tesoros.",
+      "¡Mochila lista! Hasta luego, kupo.",
+      "¡Allá voy! No te olvides de mí, kupo.",
+      "¡A la aventura! Te traeré algo bonito, kupo."
+    ],
+    "adv_walk": [
+      "Un paso, otro paso... ¡qué lejos está todo, kupo!",
+      "¿Por dónde era? Ah, sí, por aquí, kupo.",
+      "Silbando por el camino... ♪",
+      "Me pregunto qué habrá detrás de esa colina, kupo.",
+      "Las aventuras cansan, pero molan mucho, kupo.",
+      "Si me ves desde casa, ¡hola, kupo!"
+    ],
+    "adv_place_meadow": [
+      "¡Qué bien huelen las flores, kupo!",
+      "Aquí hay más mariposas que en toda la casa, kupo."
+    ],
+    "adv_place_forest": [
+      "Estos árboles son enoooormes, kupo.",
+      "Shhh... algo se mueve entre las setas, kupo."
+    ],
+    "adv_place_coast": [
+      "¡El mar! Se me mete arena en el pompón, kupo.",
+      "Las olas hacen fsss... fsss... qué relajante, kupo."
+    ],
+    "adv_place_cave": [
+      "Qué oscuro... menos mal que brillan los cristales, kupo.",
+      "¡Eco! Eco... eco... kupo... kupo..."
+    ],
+    "adv_place_ruins": [
+      "Aquí vivía alguien hace muuuucho tiempo, kupo.",
+      "¿Eso ha sido un fantasma? No tengo miedo... un poquito, kupo."
+    ],
+    "adv_place_mountain": [
+      "¡Brrr! Se me congelan las alas, kupo.",
+      "Desde aquí arriba se ve todo el mundo, kupo."
+    ],
+    "adv_win": [
+      "¡Toma ya! ¡Victoria, kupo!",
+      "¡Ja! No ha podido conmigo, kupo.",
+      "¡Otro más! Soy un moogle de cuidado, kupo.",
+      "¡Kupopó! Ese combate ha sido fácil."
+    ],
+    "adv_lose": [
+      "¡Ay! Eso ha dolido, kupo...",
+      "Me ha ganado... la próxima vez no, kupo.",
+      "Ouch, ouch... necesito una tirita, kupo."
+    ],
+    "adv_find": [
+      "¡Un cofre! Veamos qué hay dentro, kupo.",
+      "¡Mira lo que he encontrado! Me lo pongo luego, kupo."
+    ],
+    "adv_treasure": [
+      "¡Un tesoro! Esto vale un montón de nueces, kupo.",
+      "¡Ooooh, qué brillante! Para la colección... o para venderlo, kupo."
+    ],
+    "adv_rest": [
+      "Un descansito junto al fuego, kupo...",
+      "Me como un bocadillo y sigo, kupo."
+    ],
+    "adv_retreat": [
+      "Demasiados golpes... me vuelvo a casa, kupo.",
+      "Retirada estratégica, kupo. ¡No es huir!"
+    ],
+    "adv_back_success": [
+      "¡Ya estoy en casa! Mira todo lo que traigo, kupo.",
+      "¡He vuelto! Qué aventura más buena, kupo. Tengo un hambre...",
+      "¡Hogar, dulce hogar! Estoy molido, pero feliz, kupo."
+    ],
+    "adv_back_partial": [
+      "He vuelto antes de tiempo... pero algo traigo, kupo.",
+      "Uf, me tuve que retirar. Al menos no vengo con las manos vacías, kupo."
+    ],
+    "adv_back_fail": [
+      "He vuelto... no traigo nada y me duele todo, kupo.",
+      "Esta vez no ha salido bien. Necesito mimos, kupo..."
+    ],
+    "adv_back_recalled": [
+      "Ya estoy aquí... jo, me faltaba poquito para terminar, kupo.",
+      "He vuelto corriendo y estoy agotado. ¡Con lo bien que iba, kupo!",
+      "Vale, vale, ya vuelvo... pero la próxima vez déjame acabar, kupo."
+    ]
+  }
+}

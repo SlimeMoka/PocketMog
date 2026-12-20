@@ -1,0 +1,8 @@
+{
+  "Strings": {
+    "daily.task.dungeon": "Termina {0} mazmorra",
+    "daily.task.trial": "Termina {0} trial (normal o extremo)",
+    "daily.task.raid": "Termina {0} raid (normal o de alianza)"
+  },
+  "Phrases": {}
+}

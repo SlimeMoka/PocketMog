@@ -1,0 +1,45 @@
+{
+  "Strings": {
+    "news.window": "What's new",
+    "news.button": "What's new: what changed in the latest versions",
+    "news.button_new": "What's new! See what changed in this version",
+    "news.installed": "You have version {0} installed.",
+    "news.version": "Version {0}",
+    "news.yours": "(yours)",
+    "news.new": "New:",
+    "news.nerf": "Tweaks and nerfs:",
+    "news.update_ready": "A new version of Pocket Mog is out: {0}!",
+    "news.update_button": "Update",
+    "news.update_tip": "Opens the Dalamud plugin installer on \"Can be updated\": press Update on Pocket Mog there.",
+    "news.update_chat": "A new version is out ({0}). Press the green download button in the big window (/pmog) to update.",
+    "set.check_updates": "Tell me when a new version is out",
+
+    "news.0.1.2.0.new": "Adventures! From the child stage on, your moogle can go on adventures in the new Adventure tab: pick a place (meadow, forest, coast, cave, ruins or snowy peak) and how long (30 min to 8 h). It keeps going with the game closed.\n- While it is away, instead of the house you see the place lit by the time of day: it walks, fights creatures, opens chests and talks about it.\n- Five roles (tank, healer, melee, ranged and caster), each with its own level. As an adult, its form gives a bonus to one role.\n- The helmet and armor are shown on the moogle during the adventure, different for each piece and rarity.\n- You can call it back early: it brings what it has, but comes back more tired and sad.\n- Specializations: at level 5 of each role you pick one (paladin or warrior, white mage or astrologian, monk or ninja, bard or machinist, black mage or summoner). Each gives a bonus, its own weapon and its own skill branch. The paladin and the white mage can heal themselves mid-adventure.\n- Skill tree: each level gives a point to spend across three branches (Traveler, the role and the specialization). They can be reset for a few golden nuts.\n- Hundreds of new lines: about 50 for each place, plus more depending on its role and specialization.\n- It brings gear (head, weapon and body; common, rare or epic) and treasures you can sell in the Bag for golden nuts depending on rarity.\n- It comes back tired and hungry, hurt if it loses fights, and empty-handed if it goes very badly. But it always comes back with more affection: it missed you.\n- The guide has a new Adventures section and explains how to move the small window.",
+    "news.0.1.2.0.nerf": "While it is on an adventure you cannot care for it and it does not work in the garden (its needs do not drop until it is back).",
+    "news.0.1.1.5.new": "Fixed: in the garden basket, with only one unit there were two \"Sell 1\" buttons and the second did nothing. Now only one shows, and \"Sell N\" appears when you have more than one.",
+
+    "news.0.1.1.4.new": "Right-click menu on plots, in the garden scene or on the picture in the plot list: water, fertilize, harvest (if ripe), cure (if sick) and uproot, with the energy each one costs. Uprooting asks first. An empty plot offers planting and a withered plant offers clearing.",
+
+    "news.0.1.1.3.new": "Hovering a plot now says whether it is fertilized or not (and how much fertilizer you have left). The plot list shows \"Fertilized\" and the same box when you hover the picture.",
+
+    "news.0.1.1.2.new": "Decorate your house your way: in the Home tab, press \"Move furniture\" and drag furniture around the scene. Right-click one to send it back to its spot, and \"Put everything back\" resets them all.\nBeds, sofas and cushions show what they give in blue (faster sleep and less energy used), like the other furniture.",
+
+    "news.0.1.1.1.new": "The moogle has new lines where it sometimes says your character's name (when chatting on its own, when petted and when it wakes up). You can turn it off in Settings.\nFixed: the settings icon vanished from the header after the What's new button was added.",
+
+    "news.0.1.1.0.new": "What's new button (the newspaper in the header, or /pmog news) with what changed in each version.\nNew version alert: a green button shows in the header plus a chat message; pressing it opens the Dalamud installer ready to update. You can turn it off in Settings.",
+
+    "news.0.1.0.9.new": "The orchestrion, bookshelf, painting, plant and fireplace now show their bonus in the shop, like the other furniture.",
+    "news.0.1.0.9.nerf": "Mandrake: sells for 190 (was 270).\nThavnairian onion: sells for 250 (was 390).\nMarket king: gold quality sells for ×1.8 (was ×2).\nTea: now has a 30-minute cooldown, like green tea.\nSleep: bed, sofa and cushion bonuses now add up instead of multiplying. With the best of everything it sleeps about 3.4 times faster (was up to 5.7).\nOrchestrion: happiness 6% (was 20%). Bookshelf: 4% (was 10%). Painting: 3% (was 5%). Plant: hygiene 4% (was 15%). Fireplace: health 6% (was 67%). They now count toward the bonus item limit.",
+
+    "news.0.1.0.8.new": "\"Bonus items placed: X of 3\" counter in the Home and in the Garden decor list.",
+    "news.0.1.0.8.nerf": "At most 3 bonus items in the Home and 3 in the Garden.\nWith 2 placed, each bonus drops by 10%; with 3, by a third.",
+
+    "news.0.1.0.7.new": "The money is now called \"golden nuts\", so it is not confused with the kupo nut, which is food.\nSome furniture and garden decor give small bonuses (2 to 6%). They show in the shop, the Bazaar, the Garden and the guide.\nNew bottom corner spot in the house: the straw bed and the cloud bed go there and can be placed together with another bed.\nThe Bazaar's \"Golden kupo nut\" is now the \"Deluxe kupo nut\".",
+
+    "news.0.1.0.6.new": "New dailies: finish a dungeon, a trial or a normal raid. At most one of them shows up each day.",
+    "news.0.1.0.6.nerf": "The generic \"finish any duty\" daily is gone.",
+
+    "news.0.1.0.5.new": "Rare daily: complete a Frontline (shows up on some days)."
+  },
+  "Phrases": {}
+}

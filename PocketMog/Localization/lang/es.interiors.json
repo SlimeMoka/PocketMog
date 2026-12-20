@@ -1,0 +1,22 @@
+{
+  "Strings": {
+    "item.bg_in_attic": "Desván humilde",
+    "item.bg_in_cabin": "Cabaña de troncos",
+    "item.bg_in_cottage": "Casita de campo",
+    "item.bg_in_inn": "Habitación de posada",
+    "item.bg_in_kitchen": "Cocina rústica",
+    "item.bg_in_workshop": "Taller del artesano",
+    "item.bg_in_nursery": "Cuarto de los peques",
+    "item.bg_in_library": "Biblioteca",
+    "item.bg_in_tea": "Salón de té de Kugane",
+    "item.bg_in_greenhouse": "Invernadero",
+    "item.bg_in_observatory": "Observatorio",
+    "item.bg_in_ballroom": "Salón de baile",
+    "item.bg_in_throne": "Sala del trono",
+    "item.bg_in_crystal": "Palacio de cristal",
+    "item.bg_in_royal": "Suite real",
+    "item.bg_marble": "Mansión de mármol del paladín",
+    "shop.collector": "Se desbloquea con la Edición Coleccionista"
+  },
+  "Phrases": {}
+}

@@ -1,0 +1,262 @@
+{
+  "Strings": {
+    "tab.adventure": "Adventure",
+    "res.Away": "{0} is on an adventure. It'll be back when it's done, kupo.",
+    "gres.Away": "{0} is on an adventure and can't work in the garden.",
+    "redeem.adventure": "adventure finished instantly",
+    "redeem.adv_level": "{0} raised to level {1}",
+    "set.redeem_nothing": "Valid code, but it does nothing right now, kupo.",
+
+    "adv.sub_go": "Set out",
+    "adv.sub_trip": "Trip",
+    "adv.sub_sheet": "Sheet",
+    "adv.sub_bag": "Bag",
+
+    "adv.where": "Where are we going?",
+    "adv.rec_level": "(level {0})",
+    "adv.easy": "Easy",
+    "adv.fair": "Fair",
+    "adv.hard": "Hard",
+    "adv.deadly": "Dangerous",
+    "adv.win_tip": "Chance to win each fight: {0}%",
+    "adv.creatures": "Creatures: {0}",
+    "adv.loot_here": "Treasures:",
+    "adv.too_easy": "This place is too easy now: it will earn little experience.",
+    "adv.how_long": "How long?",
+    "adv.cost_hint": "Longer trips find more and give more experience, but it comes back more tired and hungrier.",
+    "adv.go": "Off on an adventure! ({0})",
+    "adv.why_away": "It's already on an adventure.",
+    "adv.why_baby": "{0} is still too little: it can go on adventures once it's a child.",
+    "adv.why_asleep": "{0} is sleeping. Wake it up first.",
+    "adv.why_sick": "{0} is sick. Cure it before setting out.",
+    "adv.why_tired": "{0} is tired: it needs at least {1} energy.",
+    "adv.why_hungry": "{0} is hungry: it needs at least {1} fullness.",
+    "adv.why_hurt": "{0} is hurt: it needs at least {1} health.",
+
+    "adv.away_at": "{0} is in {1} as {2}.",
+    "adv.left": "Back in {0}",
+    "adv.banner": "Back in {0}. You can't care for it meanwhile, but its needs don't drop.",
+    "adv.banner_go": "See the adventure",
+    "adv.away_hint": "It keeps going even if you close the game. While it's away you can't care for it and its needs don't drop.",
+    "adv.log": "What has happened",
+    "adv.log_empty": "It just left. Nothing has happened yet.",
+    "adv.ev_win": "Defeated: {0}",
+    "adv.ev_lose": "Lost against: {0}",
+    "adv.ev_find": "Found something",
+    "adv.ev_rest": "Rested by a campfire",
+    "adv.ev_walk": "Kept walking",
+    "adv.ev_retreat": "Too many hits: heading home",
+
+    "adv.back_success": "{0} is back from {1} with everything it found!",
+    "adv.back_partial": "{0} retreated from {1} halfway, but keeps what it found.",
+    "adv.back_fail": "{0} had a bad time in {1} and comes back empty-handed.",
+    "adv.back_stats": "Fights: {0} won, {1} lost · +{2} {3} experience",
+    "adv.back_level": "{0} level up! It's now level {1}.",
+    "adv.back_empty": "It brings nothing this time.",
+    "adv.back_tired": "It comes back tired, hungry and a bit dirty. If it lost fights, hurt too.",
+    "adv.back_recalled": "You called {0} back from {1} early. It brings what it had found, but couldn't finish its adventure.",
+    "adv.back_love": "{0} missed you: +{1} affection.",
+    "adv.back_ok": "Got it",
+    "adv.recall": "Call it back now",
+    "adv.recall_tip": "Ends the adventure now. It brings what it has found so far.",
+    "adv.recall_title": "Call {0} back early?",
+    "adv.recall_warn": "It will bring everything it has found so far and the experience for what it has done, but without the reward for finishing the adventure. Also, rushing back will tire it more (−{0} energy) and it will come back sad for not finishing it (−{1} happiness).",
+    "adv.recall_yes": "Yes, call it back",
+    "adv.recall_no": "No, let it continue",
+
+    "adv.roles": "Role",
+    "adv.role.Tank": "Tank",
+    "adv.role.Healer": "Healer",
+    "adv.role.Melee": "Melee",
+    "adv.role.Ranged": "Ranged",
+    "adv.role.Caster": "Caster",
+    "adv.role_tip.Tank": "Lots of defense and health. Takes more hits before retreating.",
+    "adv.role_tip.Healer": "Magic and health. Heals between fights: lasts longer before retreating.",
+    "adv.role_tip.Melee": "The highest attack. Wins fast, but lasts less.",
+    "adv.role_tip.Ranged": "Good attack and the best luck: finds rarer things.",
+    "adv.role_tip.Caster": "Lots of magic. Very strong, but fragile.",
+    "adv.level": "Level {0}",
+    "adv.xp_tip": "Experience: {0} / {1} to the next level",
+    "adv.xp_max": "Max level!",
+    "adv.role_locked": "You can't change roles while it is on an adventure.",
+    "adv.form_bonus": "Adult form bonus ({1}): +{0}% power with this role.",
+    "adv.form_hint": "As an adult, each form gives a power bonus to one role (the adventurer, a little to all).",
+    "adv.stats": "Stats",
+    "adv.stats_line": "Attack {0} · Magic {1} · Defense {2} · Health {3} · Luck {4}",
+    "adv.power": "Power: {0}",
+    "adv.power_tip": "Everything added up with gear and its form bonus. More power wins more fights.",
+    "adv.gear": "Gear",
+    "adv.slot.Head": "Head",
+    "adv.slot.Weapon": "Weapon",
+    "adv.slot.Body": "Body",
+    "adv.empty_slot": "(nothing)",
+    "adv.unequip": "Remove",
+    "adv.equip": "Equip",
+    "adv.wearing": "Wearing",
+    "adv.trying": "Trying on",
+    "adv.try_hint": "Hover over a piece to see how it looks.",
+    "adv.wrong_role": "(not for this role)",
+    "adv.gear_hint": "Gear is found on adventures and equipped from the Bag. Each weapon belongs to one role.",
+    "adv.record": "Adventures: {0} · Successful: {1}",
+
+    "adv.treasures": "Treasures to sell",
+    "adv.no_treasures": "No treasures yet. They're found on adventures.",
+    "adv.price_each": "{0} golden nuts each",
+    "adv.sell_one": "Sell 1 ({0})",
+    "adv.sell_all": "Sell {0} ({1})",
+    "adv.bag": "Gear ({0}/{1})",
+    "adv.bag_empty": "No gear yet. It's found on adventures.",
+    "adv.sell_gear": "Sell ({0})",
+    "adv.only_role": "{0} only",
+    "adv.sold": "Sold for {0} golden nuts.",
+    "adv.rarity.Common": "Common",
+    "adv.rarity.Rare": "Rare",
+    "adv.rarity.Epic": "Epic",
+
+    "adv.place.meadow": "the Meadow",
+    "adv.place.forest": "the Mossy Forest",
+    "adv.place.coast": "the Shining Coast",
+    "adv.place.cave": "the Crystal Cave",
+    "adv.place.ruins": "the Forgotten Ruins",
+    "adv.place.mountain": "the Snowy Peak",
+    "adv.desc.meadow": "Soft grass, flowers and harmless critters. Perfect for a first adventure.",
+    "adv.desc.forest": "Huge trees, walking mushrooms and curious wolves.",
+    "adv.desc.coast": "Sand, palm trees and grumpy crabs.",
+    "adv.desc.cave": "Crystals glowing in the dark. Watch out for golems.",
+    "adv.desc.ruins": "Ancient arches full of ghosts and treasure.",
+    "adv.desc.mountain": "Cold, snow and a very big yeti. Experts only.",
+
+    "adv.enemy.slime": "a slime",
+    "adv.enemy.bunny": "a hopping bunny",
+    "adv.enemy.bee": "a grumpy bee",
+    "adv.enemy.shroom": "a walking mushroom",
+    "adv.enemy.wolf": "a grey wolf",
+    "adv.enemy.crab": "a crab",
+    "adv.enemy.bird": "a seagull",
+    "adv.enemy.bat": "a bat",
+    "adv.enemy.golem": "a stone golem",
+    "adv.enemy.ghost": "a ghost",
+    "adv.enemy.yeti": "a yeti",
+
+    "adv.tr.tr_clover": "Four-leaf clover",
+    "adv.tr.tr_honey": "Jar of golden honey",
+    "adv.tr.tr_sunstone": "Sunstone",
+    "adv.tr.tr_acorn": "Carved acorn",
+    "adv.tr.tr_amber": "Forest amber",
+    "adv.tr.tr_fairylamp": "Fairy lantern",
+    "adv.tr.tr_shell": "Pink seashell",
+    "adv.tr.tr_pearl": "Blue pearl",
+    "adv.tr.tr_bottle": "Message in a bottle",
+    "adv.tr.tr_crystal": "Cave crystal",
+    "adv.tr.tr_geode": "Geode",
+    "adv.tr.tr_glowstone": "Glowstone",
+    "adv.tr.tr_coin": "Ancient coin",
+    "adv.tr.tr_idol": "Stone idol",
+    "adv.tr.tr_crown": "Forgotten crown",
+    "adv.tr.tr_feather": "Cloud feather",
+    "adv.tr.tr_icelily": "Ice lily",
+    "adv.tr.tr_skyshard": "Sky shard",
+
+    "gear.cap": "Travel cap",
+    "gear.helm": "Helm",
+    "gear.hood": "Hood",
+    "gear.circlet": "Circlet",
+    "gear.tunic": "Tunic",
+    "gear.plate": "Plate armor",
+    "gear.leather": "Leather vest",
+    "gear.robe": "Mage robe",
+    "gear.sword": "Sword and shield",
+    "gear.staff": "Healer's staff",
+    "gear.axe": "Axe",
+    "gear.bow": "Bow",
+    "gear.rod": "Magic rod",
+
+    "guide.adventure.title": "Adventures",
+    "guide.adventure.body": "From the child stage on, your moogle can go on adventures, like the game's retainers. Use the Adventure tab.\n- Set out: pick a place and a duration (30 min, 1 h, 2 h, 4 h or 8 h). Each place has a recommended level; next to it you see whether it will be easy, fair, hard or dangerous for it.\n- To set out it needs at least 40 energy, fullness and health, must be awake and not sick.\n- It keeps going even if you close the game. While it's away you can't care for it, it doesn't work in the garden and its needs don't drop.\n- Instead of the house (also in the small window) you see where it is, lit by the time of day: it walks, fights, opens chests and rests, and comments on it in its speech bubble.\n- In Trip you see how long is left and everything that has happened. If you don't want to wait you can call it back now: it brings what it has found, but without the reward for finishing, and comes back more tired and sad.\n- Roles: tank, healer, melee, ranged and caster. Each one has its own level (up to 30) and keeps it if you switch roles. Tank and healer last longer; melee and caster hit harder; ranged has more luck.\n- As an adult, its form gives a power bonus to one role (see Sheet).\n- Gear: head, weapon and body. The first time you open the tab you get a starter set (with a weapon for each role). The rest is found on adventures (common, rare or epic) and equipped from the Bag. Each weapon belongs to one role. The helmet and armor are shown on your moogle during the adventure (and in the Sheet), each piece with its own look: rare ones with blue details and epic ones in purple with a sparkle.\n- It comes back with experience, gear and treasures. Treasures are sold in the Bag for golden nuts: rare and epic ones, and those from hard places, are worth much more. It never brings golden nuts directly.\n- It always comes back with more affection, because it missed you: more the longer the adventure and the better it went.\n- It comes back tired, hungry and a bit dirty. If it loses fights it comes back hurt, and if it loses too many it retreats: if that happens early, it comes back empty-handed.\n- Going somewhere far below its level gives little experience."
+  },
+  "Phrases": {
+    "adv_leave": [
+      "I'm off on an adventure, kupo! I'll bring back treasure.",
+      "Backpack ready! See you later, kupo.",
+      "Here I go! Don't forget about me, kupo.",
+      "Adventure time! I'll bring you something pretty, kupo."
+    ],
+    "adv_walk": [
+      "One step, another step... everything is so far, kupo!",
+      "Which way was it? Ah yes, this way, kupo.",
+      "Whistling down the road... ♪",
+      "I wonder what's behind that hill, kupo.",
+      "Adventures are tiring, but so cool, kupo.",
+      "If you can see me from home, hi, kupo!"
+    ],
+    "adv_place_meadow": [
+      "The flowers smell so nice, kupo!",
+      "There are more butterflies here than in the whole house, kupo."
+    ],
+    "adv_place_forest": [
+      "These trees are huuuuge, kupo.",
+      "Shhh... something is moving among the mushrooms, kupo."
+    ],
+    "adv_place_coast": [
+      "The sea! I'm getting sand in my pompom, kupo.",
+      "The waves go fsss... fsss... so relaxing, kupo."
+    ],
+    "adv_place_cave": [
+      "So dark... good thing the crystals glow, kupo.",
+      "Echo! Echo... echo... kupo... kupo..."
+    ],
+    "adv_place_ruins": [
+      "Someone lived here a looong time ago, kupo.",
+      "Was that a ghost? I'm not scared... a tiny bit, kupo."
+    ],
+    "adv_place_mountain": [
+      "Brrr! My wings are freezing, kupo.",
+      "You can see the whole world from up here, kupo."
+    ],
+    "adv_win": [
+      "Take that! Victory, kupo!",
+      "Ha! It couldn't beat me, kupo.",
+      "Another one! I'm a moogle to be reckoned with, kupo.",
+      "Kupopo! That fight was easy."
+    ],
+    "adv_lose": [
+      "Ow! That hurt, kupo...",
+      "It beat me... not next time, kupo.",
+      "Ouch, ouch... I need a bandage, kupo."
+    ],
+    "adv_find": [
+      "A chest! Let's see what's inside, kupo.",
+      "Look what I found! I'll try it on later, kupo."
+    ],
+    "adv_treasure": [
+      "A treasure! This is worth a lot of nuts, kupo.",
+      "Ooooh, so shiny! For the collection... or for selling, kupo."
+    ],
+    "adv_rest": [
+      "A little rest by the fire, kupo...",
+      "A quick snack and I'll keep going, kupo."
+    ],
+    "adv_retreat": [
+      "Too many hits... I'm heading home, kupo.",
+      "Strategic retreat, kupo. It's not running away!"
+    ],
+    "adv_back_success": [
+      "I'm home! Look at everything I brought, kupo.",
+      "I'm back! What a great adventure, kupo. I'm so hungry...",
+      "Home sweet home! I'm worn out, but happy, kupo."
+    ],
+    "adv_back_partial": [
+      "I came back early... but I brought something, kupo.",
+      "Phew, I had to retreat. At least I'm not empty-handed, kupo."
+    ],
+    "adv_back_fail": [
+      "I'm back... I brought nothing and everything hurts, kupo.",
+      "It didn't go well this time. I need cuddles, kupo..."
+    ],
+    "adv_back_recalled": [
+      "I'm here... aww, I was so close to finishing, kupo.",
+      "I ran all the way back and I'm exhausted. It was going so well, kupo!",
+      "Okay, okay, I'm back... but next time let me finish, kupo."
+    ]
+  }
+}

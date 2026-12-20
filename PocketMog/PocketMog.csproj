@@ -1,0 +1,19 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.2.0</Version>
+    <Description>A pocket moogle to raise: feed it, play with it and watch it grow, kupo!</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Icono: Dalamud lo busca en images/icon.png junto a la DLL (en plugins dev). -->
+    <Content Include="Assets\icon.png" Link="images\icon.png" CopyToOutputDirectory="PreserveNewest" Condition="Exists('Assets\icon.png')" />
+    <None Remove="Assets\**" />
+  </ItemGroup>
+
+  <!-- Textos y frases de cada idioma. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Localization\lang\*.json" LogicalName="PocketMog.lang.%(Filename).json" />
+  </ItemGroup>
+</Project>

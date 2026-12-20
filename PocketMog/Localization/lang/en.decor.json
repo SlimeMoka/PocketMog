@@ -1,0 +1,12 @@
+{
+  "Strings": {
+    "decor.start": "Move furniture",
+    "decor.done": "Done",
+    "decor.tip": "Decorate your way: drag furniture around the scene and it stays where you drop it.",
+    "decor.reset": "Put everything back",
+    "decor.reset_tip": "Returns all furniture to its usual spot.",
+    "decor.hint": "Drag furniture with the mouse. Right-click one: back to its spot. Press Done when finished.",
+    "decor.item_tip": "Drag to move · Right-click: back to its usual spot"
+  },
+  "Phrases": {}
+}

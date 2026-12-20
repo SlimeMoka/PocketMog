@@ -1,0 +1,46 @@
+{
+  "Strings": {
+    "item.furn_bed_straw": "Straw mattress",
+    "item.furn_bed_hammock": "Beach hammock",
+    "item.furn_bed_bunk": "Wooden bunk bed",
+    "item.furn_bed_cloud": "Cloud bed",
+    "item.furn_bed_canopy": "Canopy bed",
+    "item.furn_bed_royal": "Royal moogle bed",
+    "item.furn_sofa_bench": "Padded bench",
+    "item.furn_sofa_armchair": "Reading armchair",
+    "item.furn_sofa_chester": "Chesterfield sofa",
+    "item.furn_sofa_corner": "Corner sofa",
+    "item.furn_sofa_chaise": "Velvet chaise",
+    "item.furn_sofa_cloud": "Kupo cloud sofa",
+
+    "furn.furn_bed_straw": "A simple bed: sleeps 20% faster.",
+    "furn.furn_bed_hammock": "Rocks while sleeping: sleeps 35% faster.",
+    "furn.furn_bed_bunk": "Two beds in one: sleeps 60% faster.",
+    "furn.furn_bed_cloud": "Soft as a cloud: sleeps 75% faster.",
+    "furn.furn_bed_canopy": "Curtains for sweet dreams: sleeps 90% faster.",
+    "furn.furn_bed_royal": "Fit for a moogle king: sleeps 110% faster.",
+    "furn.furn_sofa_bench": "Uses 8% less energy while awake and sleeps 5% better.",
+    "furn.furn_sofa_armchair": "Uses 12% less energy while awake and sleeps 10% better.",
+    "furn.furn_sofa_chester": "Uses 18% less energy while awake and sleeps 15% better.",
+    "furn.furn_sofa_corner": "Uses 22% less energy while awake and sleeps 20% better.",
+    "furn.furn_sofa_chaise": "Uses 28% less energy while awake and sleeps 25% better.",
+    "furn.furn_sofa_cloud": "Uses 35% less energy while awake and sleeps 30% better.",
+
+    "rest.summary": "Home comfort: sleeps +{0}% faster · uses -{1}% energy while awake",
+    "rest.none": "Place a bed, a sofa or a cushion so it recovers energy faster.",
+    "rest.tip": "Beds go on the left, except the straw bed and the cloud bed, which go in the bottom corner. Sofas go at the back and cushions on the rug. You can combine one of each spot: the bonuses stack.",
+
+    "furn.furn_primal": "A tamed primal figure. A little scary… and very proud.",
+    "furn.furn_roulette": "A souvenir from so many roulettes. What will it be today, kupo?",
+    "furn.furn_calendar": "Marks every day of completed dailies. A perfect week!",
+    "furn.furn_banner": "The banner of a moogle who has conquered raids.",
+    "furn.furn_stampbook": "An album full of neatly arranged kupo stamps.",
+    "furn.furn_rug_pom": "A pompom shaped rug, soft for little paws.",
+    "furn.furn_starwindow": "A window that always shows the stars.",
+    "furn.furn_musicbox": "A music box that plays kupo lullabies.",
+    "furn.furn_pomfountain": "A fountain that splashes pompom bubbles.",
+    "furn.furn_aurora": "A magical aurora rippling across the ceiling.",
+    "furn.furn_mogthrone": "A throne fit for the most important moogle in Eorzea."
+  },
+  "Phrases": {}
+}

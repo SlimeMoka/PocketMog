@@ -1,0 +1,46 @@
+{
+  "Strings": {
+    "set.say_name": "El moogle dice a veces el nombre de tu personaje"
+  },
+  "Phrases": {
+    "player": [
+      "¡{player}! Solo quería decir tu nombre, kupo.",
+      "{player}, ¿a dónde vamos hoy, kupo?",
+      "Oye, {player}, ¿me has echado de menos? Yo a ti sí, kupo.",
+      "{player} es el mejor nombre de toda Eorzea, kupo.",
+      "¡Ánimo, {player}! Tú puedes con todo, kupo.",
+      "{player}, ¿te he dicho hoy que me alegro de verte?",
+      "Kupo, kupo... ¡{player}! Jijiji, ya está.",
+      "Si los moogles escribieran cartas, todas serían para {player}.",
+      "{player}, cuando acabes, ¿jugamos un ratito?",
+      "Mira, {player}, ¡he practicado mi pose más mona, kupo!",
+      "{player}, no te olvides de beber agua, kupo.",
+      "¿Sabes qué, {player}? Hoy huele a aventura, kupo.",
+      "{player}, eres mi aventurero favorito... digo, mi persona favorita, kupo.",
+      "¡Ese pompón brilla porque {player} está aquí!",
+      "{player}, si te pierdes, yo te encuentro, kupo."
+    ],
+    "player_love": [
+      "Me gusta mucho estar contigo, {player}, kupo.",
+      "{player}, gracias por cuidarme tan bien.",
+      "Cuando dices mi nombre, {player}, me tiembla el pompón de alegría.",
+      "{player}, eres lo mejor que le ha pasado a este moogle.",
+      "Prometo cuidarte yo a ti también, {player}, kupo.",
+      "Un abrazo de pompón solo para {player}, kupo.",
+      "¿Sabes, {player}? Contigo cualquier sitio es mi casa."
+    ],
+    "r_pet_player": [
+      "¡Jijiji, {player}, me haces cosquillas!",
+      "Más mimos, {player}, kupo~",
+      "{player} sabe justo dónde rascar, kupo.",
+      "¡Qué manos más suaves tienes, {player}!",
+      "Kupooo~ gracias, {player}."
+    ],
+    "r_wake_player": [
+      "*bosteza* Buenos días, {player}, kupo.",
+      "¡{player}! He soñado contigo, kupo.",
+      "Ya estoy despierto, {player}. ¿Qué hacemos hoy?",
+      "Mmm... ¿{player}? ¡Hola, kupo!"
+    ]
+  }
+}

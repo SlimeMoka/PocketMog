@@ -1,0 +1,7 @@
+{
+  "Strings": {
+    "hang.lang_mixed": "One of you has the plugin in Spanish and the other in English: hangman words will be in English.",
+    "hang.lang_invite": "Note: {0} has the plugin in Spanish, so hangman words will be in English."
+  },
+  "Phrases": {}
+}

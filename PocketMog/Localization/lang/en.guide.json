@@ -1,0 +1,63 @@
+{
+  "Strings": {
+    "guide.window": "Guide",
+    "guide.button": "Guide: how to care for your moogle",
+    "guide.button_new": "First time? Open the guide to learn how to care for your moogle, kupo",
+    "guide.intro_title": "How to care for your moogle",
+    "guide.intro": "Open whichever section you need. Come back any time with the info icon or with /pmog guide.",
+    "guide.open_all": "Expand all",
+    "guide.close_all": "Collapse all",
+
+    "guide.start.title": "Getting started",
+    "guide.start.body": "Your moogle lives in the big window (/pmog) and can also keep you company in the small window (/pmog mini) while you play.\n- It starts out as a pom: after about 5 minutes it becomes a baby.\n- The five bars on the left are its needs: Food, Happiness, Energy, Hygiene and Health. They go down over time and you fill them by looking after it.\n- Almost everything happens in the Care tab: feed it, play, bathe it, pet it and turn the lights out so it sleeps.\n- When a need gets very low you get a chat warning (you can turn this off in Settings).\n- With the game closed it keeps living, but everything drops at a quarter of the speed and never below 30, so you will never find it in a bad way.\n- Small window: to move it, drag it by its bottom edge (below the moogle), because clicking the scene pets your moogle. In Settings you can lock its position so it does not move by accident, or make clicks pass through it.",
+
+    "guide.needs.title": "Its needs",
+    "guide.needs.body": "- Food: drops about 14 points per hour while awake (babies eat more). Fill it by feeding it.\n- Happiness: drops about 9 per hour while awake, and faster when it is sick or there are droppings around. Goes up with play, minigames, petting and its favorite food.\n- Energy: drops about 7 per hour while awake, and also when playing. Comes back by sleeping or with energy snacks.\n- Hygiene: drops over time and much faster with each dropping. Bathing restores it.\n- Health: drops when a need is very low (Food or Hygiene under 20, Energy under 10 or Happiness under 15) or when there are two or more droppings. It slowly recovers when everything is fine.\nWhile asleep it barely uses anything: it only loses a little Food and Hygiene.\nEach personality changes these rates a bit: a sleepy one tires faster, a glutton gets hungry sooner, a playful one gets bored sooner, a cheerful one gets sad more slowly, a tidy one really hates mess and a shy one takes longer to grow fond of you.",
+
+    "guide.food.title": "Feeding it",
+    "guide.food.body": "- Buy food in the Shop with golden nuts; it goes to your pantry.\n- In Care, click a food to give it. Hover it to see what it does.\n- When it is full (Food almost maxed) it will not eat more.\n- It has a favorite food that you discover by trying everything: it gives extra happiness and affection.\n- Careful with sweets: three in under an hour give it a tummy ache and lower its health.\n- Energy drinks and snacks restore energy right away, but then you have to wait before giving another (the stronger ones have a longer wait).\n- What you grow in the Garden can be sold or fed to your moogle: the Eat button in the basket, or the From the garden row in Care.",
+
+    "guide.rest.title": "Rest, beds and sofas",
+    "guide.rest.body": "- Click Lights out in Care to put it to sleep. Asleep it recovers about 30 energy per hour and wakes up on its own when full.\n- If energy reaches zero, it falls asleep wherever it is.\n- Minigames need at least 15 energy, and playing is tiring.\n# Furniture that helps it rest\nBeds make it recover energy faster while asleep. Sofas make it use less energy while awake (and some also help a little with sleep).\n- Buy them in the Shop; they only count when placed in your Home.\n- The straw bed and the cloud bed go in the bottom corner, so you can place them together with another bed.\n- If you place several, the bonuses add up.\n- With the game closed it also recovers faster with a good bed.",
+    "guide.rest_table": "Beds and sofas (the ones you have placed are in green):",
+    "guide.col_item": "Furniture",
+    "guide.col_sleep": "Sleeping",
+    "guide.col_awake": "Awake",
+    "guide.col_price": "Price",
+    "guide.placed": "Placed in your Home.",
+    "guide.owned": "You own it, but it is not placed in your Home.",
+    "guide.not_owned": "You do not have it yet: it is in the Shop.",
+    "guide.rest_now": "Right now it recovers about {0} energy per hour asleep and uses {1}% less while awake.",
+
+    "guide.happy.title": "Keeping it happy",
+    "guide.happy.body": "- Play with it using the toys in Care (they tire it a bit and make it a little hungry).\n- It loves the minigames in the Games tab, and they also give golden nuts.\n- Pet it (at most every 20 seconds).\n- Give it its favorite food.\n- Keep the house clean: droppings make it sad, especially if it is tidy.\n- Some furniture makes happiness drop more slowly: the orchestrion, the bookshelf and the painting.\n- If you use emotes in the game (dance, wave, cheer, hug...), your moogle reacts.\nThe better you care for it, the fonder it grows of you, and that counts for its evolution.",
+
+    "guide.clean.title": "Cleaning and health",
+    "guide.clean.body": "- Every hour or hour and a half awake it leaves a dropping (up to three at once). Each one lowers its hygiene.\n- Click Bathe and clean in Care: it removes the droppings and fills hygiene.\n- If health drops below 30 it gets sick: it is sadder and its health cannot go above 60. Give it Medicine (from the Shop) to cure it.\n- The fireplace in your Home makes it recover health faster.",
+
+    "guide.grow.title": "Growing and evolving",
+    "guide.grow.body": "It only grows while the game is open. The stages come at these ages:\n- Baby: at 5 minutes.\n- Child: at an hour and a half.\n- Teen: at 5 hours. If you cared for it well (average needs of 55 or more) it becomes a cheerful teen; otherwise a rebel teen.\n- Adult: at 12 hours. Its final form depends on how well you cared for it and what you did together the most.\n# Adult forms\n- Grumpy: if its average care is below 50.\n- Royal: with near-perfect care (88 or more) and lots of affection (85 or more).\n- Chef: by feeding it many different foods.\n- Playful: by playing with toys and minigames.\n- Scholar: by putting it to sleep and bathing it often, better with a bookshelf.\n- Adventurer: by doing duties and levelling up in the game.\n- Bard: by playing with the drum or with an orchestrion placed in your Home.\n- Dreamer: by sleeping a lot, better with a good bed or if it is sleepy.\n- Courier: by spending many different days with it.\n- Mage: by playing minigames on hard.\n- Classic: if nothing stands out.\nA Fantasia Potion lets you change its look later on.",
+    "guide.grow_now": "Your moogle right now:",
+    "guide.grow_stage": "Stage: {0}. Time to the next one: {1}.",
+    "guide.grow_quality": "Average care: {0} · Affection: {1}",
+
+    "guide.nuts.title": "Golden nuts and stamps",
+    "guide.nuts.body": "Golden nuts are the plugin's money (do not mix them up with the kupo nut, which is food). You earn them:\n- One every 3 minutes with your character logged in.\n- From duties (the first of each kind per day pays double), roulettes and the game's daily quests.\n- When your character levels up.\n- From the plugin's minigames and dailies.\n- By selling what you grow in the Garden.\nSpend them in the Shop: food, toys, furniture, backgrounds and outfits.\nKupo stamps come from the dailies and are spent in the Kupo Bazaar (in the Dailies tab), which has special items.",
+
+    "guide.garden.title": "The garden",
+    "guide.garden.body": "- Buy seeds, plant them in an empty plot, water them when thirsty and harvest them when ripe.\n- Each task tires your moogle: planting costs 3 energy, watering 2, harvesting 3, curing a plant 2, fertilizing 1 and clearing a plot 2.\n- When it rains in the game, the garden waters itself.\n- Water on time, avoid sickness and use fertilizer to get silver or gold crops, which are worth more.\n- The harvest goes to the basket: you can sell it or feed it to your moogle.\n- You earn farmer experience: levelling up unlocks new crops and points for the skill tree.",
+
+    "guide.games.title": "Minigames and dailies",
+    "guide.games.body": "- The Games tab has solo minigames: they give golden nuts and happiness, but they are tiring. You need at least 15 energy.\n- Hard mode pays more.\n- The Dailies tab has four tasks every day (feed, water, play... and on some days, complete a Frontline match). They give nuts and kupo stamps, with a bonus if you finish them all. They reset every day; the countdown is in that tab.\n- The Achievements tab shows everything you can unlock; many give titles and items.",
+
+    "guide.finds.title": "Finds around the world",
+    "guide.finds.body": "While you travel, your moogle sometimes finds something on the map you are in. Each map has six finds in colors of its own: a fur, a pom, wings, a toy, a piece of furniture and a garden decoration.\n- They are not sold in the Shop: you can only find them.\n- See them all in Collection.",
+
+    "guide.party.title": "Playing with your party",
+    "guide.party.body": "If someone in your party also has Pocket Mog, you can sync with the friends button in the header.\n- You only sync if both of you click Sync; it is never automatic.\n- Messages go by private tell and the plugin hides them: people without it see nothing.\n- Your moogles visit each other at home and chat.\n- You can play tennis or hangman. If one of you has the plugin in Spanish and the other in English, hangman words are in English.\n- You can also play against a bot with a random moogle.",
+
+    "guide.commands.title": "Commands",
+    "guide.commands.body": "- /pmog: open or close the big window.\n- /pmog mini: show or hide the small window.\n- /pmog config: open the settings.\n- /pmog guide: open this guide.\n- /pmog news: open what changed in the latest versions.\nIn Settings you can change the language, voice and sounds, what it says in chat, the small window and much more."
+  },
+  "Phrases": {}
+}

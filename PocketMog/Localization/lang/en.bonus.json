@@ -1,0 +1,32 @@
+{
+  "Strings": {
+    "bonus.happy": "Happiness drops {0}% slower",
+    "bonus.hunger": "Food drops {0}% slower",
+    "bonus.hygiene": "Hygiene drops {0}% slower",
+    "bonus.health": "Recovers health {0}% faster",
+    "bonus.love": "Grows fond of you {0}% faster",
+    "bonus.grow": "Crops grow {0}% faster",
+    "bonus.water": "Soil dries {0}% slower",
+    "bonus.sick": "Plants get sick {0}% less",
+    "bonus.sell": "Crops sell for {0}% more",
+    "bonus.sleep": "Sleeps {0}% faster",
+    "bonus.awake": "Uses {0}% less energy while awake",
+    "bonus.decor_only": "Decoration only",
+    "bonus.limit_home": "You already have {0} furniture items with bonuses placed in your Home. Remove one to place this.",
+    "bonus.limit_garden": "You already have {0} garden decorations with bonuses placed. Remove one to place this.",
+    "bonus.count": "Bonus items placed: {0} of {1}",
+    "bonus.pair": "each gives {0}% less",
+    "bonus.count_tip": "You can have at most {0} bonus items in your Home and another {0} in the Garden. With two, each bonus drops by 10%; with three, by a third. Beds and sofas do not count.",
+
+    "guide.bonus.title": "Furniture and decor with bonuses",
+    "guide.bonus.body": "Besides beds and sofas, some Home furniture and some Garden decorations give small bonuses (2 to 6%). The rest are just decoration.\n- They only count when placed.\n- You can have at most three bonus items in your Home and another three in the Garden. To place a fourth, remove one first.\n- The more you place, the less each one gives: with two, each bonus drops by 10%; with three, by a third. For example, the piano (6%) and the aquarium (5%) together give 5.4% and 4.5%; add the aurora (6%) and they give 4%, 3.3% and 4%.\n- Beds, sofas and cushions do not count for this limit.\n- In the Shop and the Garden you can see each bonus under the item name.\n- In the Home tab, \"Move furniture\" lets you place them wherever you like. They give the same wherever they are.",
+    "guide.bonus_home": "Home furniture:",
+    "guide.bonus_garden": "Garden decor:",
+    "guide.col_bonus": "Bonus",
+    "guide.bonus_now": "What the ones you have placed add up to right now:",
+    "guide.bonus_none": "None yet.",
+    "guide.placed_any": "You have it placed.",
+    "guide.owned_any": "You own it, but it is not placed."
+  },
+  "Phrases": {}
+}

@@ -1,0 +1,172 @@
+{
+  "Strings": {},
+  "Phrases": {
+    "duo_hello": [
+      "Hi, {b}! I came to see you, kupo!|{a}! What a treat! Come in, come in.",
+      "Knock, knock… may I come in, kupo?|Of course, {a}! My home is your home.",
+      "Kupooo! Long time no see, {b}!|{a}! I missed you, kupo.",
+      "I brushed my wings for the visit, kupo.|And I swept the floor just for you, {a}!",
+      "Surprise, {b}! A moogle visit!|How lovely! Make yourself at home, kupo.",
+      "Is this where the famous {b} lives?|The very same! Welcome, {a}, kupo.",
+      "I heard there was a moogle meeting today…|And you made it just in time, {a}!",
+      "Hello, hello! Am I late, kupo?|A moogle is never late, {a}."
+    ],
+    "duo_generic": [
+      "Do you know my favourite word, {b}?|Kupo? … Kupo!",
+      "My pompom is itchy, kupo.|That means someone is thinking of you, {a}.",
+      "Wanna race? Flapping only!|Deal! No cheating though, kupo.",
+      "I dreamt it was raining nuts, kupo.|What a lovely dream! Did you keep any?",
+      "Do you also get dizzy flying backwards?|Only on Tuesdays, kupo.",
+      "Look at my wings, {b}, I brushed them!|They shine like a crystal, {a}.",
+      "Do you think chocobos are jealous of us?|Surely. They have no pompom, kupo!",
+      "I feel extra fluffy today.|It shows, {a}. You look like a cloud, kupo.",
+      "Hide and seek?|Sure… but your pompom always gives you away!",
+      "Kupo, kupo, kupo…|Is that a new song, {a}?",
+      "I love hanging out with you, {b}.|Me too, kupo. You are my best friend.",
+      "How many nuts fit in a moogle?|Depends on the moogle, kupo… in me, lots.",
+      "If I were an adventurer, I would be Sir Kupo.|And I would be your loyal squire, {a}.",
+      "Have you ever seen a giant moogle?|Only in stories… or in the mirror after dinner!",
+      "Psst, {b}… can you keep a secret?|Of course! … What was it again, kupo?",
+      "I think I left something in the oven.|Run, {a}, it smells like burnt cake!",
+      "Do you know the feather dance?|Sure! A little step, a flap and a twirl, kupo.",
+      "Sometimes I count clouds to fall asleep.|I count pompoms, {a}. Works better.",
+      "What would you do with a giant crystal?|Make a lamp out of it, kupo!",
+      "A little bird told me today is a good day.|Little birds are always right, kupo!",
+      "Can you imagine a world without kupos?|What a sad, quiet world, {a}.",
+      "My pompom is glowing brighter than ever.|You must be happy, {a}, kupo.",
+      "I challenge you to a funny face contest!|Accepted! … Haha, you lost, kupo!",
+      "Why do moogles have such tiny wings?|So our hearts can be bigger, kupo.",
+      "I learned to whistle, listen… fweee.|Beautiful! Like a breeze in Gridania.",
+      "What is your favourite cloud, {b}?|The one shaped like a cake, kupo.",
+      "One day I will fly all the way to the moon.|Take me with you, {a}, I will bring snacks!",
+      "Shall we build a cushion fort?|Yes! And nobody gets in without saying kupo.",
+      "I am hungry for adventure… and cookies.|Cookies first, {a}, kupo.",
+      "Have I told you you are a great moogle?|Not today… but I am glad to hear it, kupo!"
+    ],
+    "duo_myitem": [
+      "What a pretty {x} you have, {b}!|Thanks! I put it there just so, kupo.",
+      "Hey, where did you get that {x}?|A moogle secret, {a}… kupo!",
+      "I love your {x}, kupo.|I could lend it to you someday, {a}!",
+      "That {x} makes the house look so elegant.|Right? It cost me a lot of golden nuts.",
+      "Can I touch the {x}? Can I, can I?|Gently, {a}, it is my favourite!",
+      "I want a {x} like yours, kupo.|Better start saving golden nuts, {a}.",
+      "That {x} looks perfect right there.|I thought about it for ages, kupo.",
+      "Oh! Is that a {x}?|The very one. Best thing in the house!",
+      "My home has no {x} this cool…|Next time I will help you decorate, {a}!",
+      "I am in love with your {x}, kupo.|Haha! Just do not take it home, okay?"
+    ],
+    "duo_theiritem": [
+      "I miss seeing your {x}, {b}.|Next visit is at my place, kupo!",
+      "Do you still have that cool {x}?|Of course! I would never trade it, {a}.",
+      "I remember your {x}… so jealous, kupo!|Haha, someday I will let you use it.",
+      "Your {x} is the best part of your home, {b}.|I know! I dust it every day, kupo.",
+      "Will you let me sit by your {x}?|Any time, {a}!",
+      "I want a {x} just like yours.|We would be decor twins, kupo!"
+    ],
+    "duo_home_lux": [
+      "What a palace, {b}! Are you royalty?|Just a moogle who saved a lot of golden nuts, kupo.",
+      "Everything shines here… I am scared to touch anything.|Relax, {a}! Touch whatever you like.",
+      "How many golden nuts did {x} cost?|Better not ask, kupo…",
+      "I feel like I am at a grand ball.|Then let us dance, {a}! One, two, kupo.",
+      "Your home is fancier than a king's.|Shhh, do not let the king hear, kupo!",
+      "So much luxury, I feel like bowing.|Haha! No need for that here, {a}."
+    ],
+    "duo_home_cozy": [
+      "Your home is so cosy, {b}.|Thank you! It is nice and warm in here, kupo.",
+      "It smells like wood and cookies… I love it!|I just baked, {a}. Want one?",
+      "{x} has so much charm, kupo.|It is small, but it is my favourite spot.",
+      "I could take a nap right here.|There is room on the cushion for two, kupo!",
+      "You really take care of your home.|A little prettier every day, {a}.",
+      "I love how peaceful it is here.|Yes… you can only hear kupos, {a}."
+    ],
+    "duo_home_out": [
+      "The air is so fresh here, kupo!|Right? I love living outdoors.",
+      "Living in {x} must be an adventure.|Every day is different, {a}!",
+      "You can see the clouds up close here.|And all the stars at night, kupo!",
+      "Do you not get cold living outside?|My fur is very warm, {a}.",
+      "Look, a butterfly! Does it live with you?|She is my neighbour, kupo. Her name is Flutter.",
+      "I love your home with no walls, {b}.|That way I never miss the view, kupo!"
+    ],
+    "duo_marble": [
+      "Is that paladin armour real?|Shhh! It belongs to a very brave lalafell, kupo.",
+      "This marble mansion is amazing.|It has history, {a}… lots of history.",
+      "So much marble my steps echo.|Kupo… kupo… kupo! Hear that?",
+      "I feel safe next to that armour.|No monster gets in here, {a}."
+    ],
+    "duo_theirhome": [
+      "I heard you live in {x}, {b}.|Yes! Come over for tea someday, kupo.",
+      "How is life in {x}?|Wonderful, {a}! You would love it.",
+      "Someday I will visit your {x}.|I will have the table ready, kupo!",
+      "Have you decorated your {x} some more?|A little… you will see, {a}!",
+      "I dream of a home like {x}.|We could share it someday, kupo!",
+      "Your {x} must be lovely.|It is, but today I prefer being here with you."
+    ],
+    "duo_hat": [
+      "What a cool {x}, {b}!|You like it? I wore it to see you, kupo!",
+      "That {x} looks great on you.|Thanks, {a}! I feel so elegant.",
+      "Can I try on your {x}?|Just for a bit… it is my favourite, kupo!",
+      "With that {x} you look like an adventurer.|Because I am one, {a}! Well… almost.",
+      "Your {x} matches your pompom.|I picked it on purpose, kupo!",
+      "I did not know you had a {x}.|It is new! First time wearing it, {a}.",
+      "That {x} is the latest fashion in Eorzea.|Of course! Always in style, kupo.",
+      "I want a {x} just like yours.|We would be the most stylish duo, {a}!"
+    ],
+    "duo_outfit": [
+      "What a lovely {x}!|Thanks, {a}! It is my special occasion outfit.",
+      "In that {x} I barely recognise you, {b}.|In a good way, kupo? … Tell me it is good!",
+      "I love your {x}, kupo.|I picked it for this visit, {a}.",
+      "That {x} suits you perfectly.|I know! I checked the mirror twenty times, kupo.",
+      "Is that {x} new?|Brand new, {a}!",
+      "You look like a storybook hero in that {x}.|Once upon a time, a very elegant moogle, kupo!"
+    ],
+    "duo_p_Sleepy": [
+      "Yaaawn… how about a nap together?|You just woke up, {a}!",
+      "My eyes keep closing, kupo…|Wake up, {a}, we have not played yet!",
+      "The best part of the day is nap time.|For you every part is nap time, kupo."
+    ],
+    "duo_p_Glutton": [
+      "Did you bring anything to eat, {b}?|Just two nuts… and you already ate one, {a}!",
+      "I smell cake. Where is the cake?|There is no cake, {a}… or is there? Kupo.",
+      "My tummy roars like a behemoth.|Then let us feed it, kupo!"
+    ],
+    "duo_p_Playful": [
+      "Tag! You are it!|Hey, I was not playing, {a}! … Now I am!",
+      "Shall we jump on the sofa? Come on!|If we get caught, it is your fault, kupo.",
+      "I am bored! Let us play something!|Tennis or hangman, {a}? Pick one!"
+    ],
+    "duo_p_Shy": [
+      "Um… hi, {b}… kupo.|Do not hide, {a}, we are friends here!",
+      "I feel a bit shy talking…|Then I will talk for both of us, kupo.",
+      "Do you really like me visiting?|Of course, {a}! You make me so happy."
+    ],
+    "duo_p_Tidy": [
+      "Oops, there is fluff on your wing, {b}.|Thanks, {a}! You notice everything.",
+      "Shall we tidy up a little before playing?|Always so neat, kupo.",
+      "I brought a feather duster just in case.|Hahaha! You are one of a kind, {a}."
+    ],
+    "duo_p_Cheerful": [
+      "Today is the best day ever, kupo!|Every day is, with you, {a}.",
+      "Smile, {b}! Life is beautiful!|Impossible not to smile with you, kupo.",
+      "I feel like dancing! Kupo, kupo!|Wait for me, {a}!"
+    ],
+    "duo_night": [
+      "Look how many stars there are tonight.|That one looks like a pompom, kupo.",
+      "Should we not be sleeping, {b}?|Just a bit longer, {a}… the night is young.",
+      "Everything is so quiet at night…|It is time for moogle secrets, kupo.",
+      "Shall we count stars until we fall asleep?|One, two… zzz… kupo!"
+    ],
+    "duo_morning": [
+      "Good morning, {b}! Had breakfast yet?|Not yet… share some nuts, kupo?",
+      "Mornings are hard for my eyes.|Some juice and you will feel great, {a}.",
+      "The sun is up, kupo!|Let us make the most of the day, {a}!",
+      "It smells like fresh bread.|Breakfast! Will you stay, {a}?"
+    ],
+    "duo_garden": [
+      "I saw your garden, {b}. So pretty!|Thanks! I water it every day, kupo.",
+      "What are you growing now?|It is a surprise, {a}… but it is delicious!",
+      "Your plants are so green, kupo.|I talk to them kindly, {a}. It works!",
+      "Any tips for my garden?|Lots of water, sun and a little kupo.",
+      "If you harvest something tasty, will you share?|Promise, {a}! The first one is yours."
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "Strings": {
+    "bonus.happy": "La felicidad baja un {0}% más despacio",
+    "bonus.hunger": "El hambre baja un {0}% más despacio",
+    "bonus.hygiene": "La higiene baja un {0}% más despacio",
+    "bonus.health": "Recupera salud un {0}% más deprisa",
+    "bonus.love": "Te coge cariño un {0}% más deprisa",
+    "bonus.grow": "Los cultivos crecen un {0}% más deprisa",
+    "bonus.water": "La tierra se seca un {0}% más despacio",
+    "bonus.sick": "Las plantas enferman un {0}% menos",
+    "bonus.sell": "La cosecha se vende un {0}% más cara",
+    "bonus.sleep": "Duerme un {0}% más rápido",
+    "bonus.awake": "Gasta un {0}% menos de energía despierto",
+    "bonus.decor_only": "Solo decoración",
+    "bonus.limit_home": "Ya tienes {0} muebles con bono puestos en la casa. Quita uno para poner este.",
+    "bonus.limit_garden": "Ya tienes {0} adornos con bono puestos en el huerto. Quita uno para poner este.",
+    "bonus.count": "Objetos con bono puestos: {0} de {1}",
+    "bonus.pair": "cada uno da un {0}% menos",
+    "bonus.count_tip": "Puedes tener como mucho {0} objetos con bono en la casa y otros {0} en el huerto. Con dos, el bono de cada uno baja un 10 %; con tres, baja un tercio. Las camas y los sofás no cuentan.",
+
+    "guide.bonus.title": "Muebles y adornos con bonos",
+    "guide.bonus.body": "Además de las camas y los sofás, algunos muebles de la Casa y algunos adornos del Huerto dan bonos pequeños (del 2 al 6 %). Los demás son solo decoración.\n- Solo cuentan si están puestos.\n- Puedes tener como mucho tres objetos con bono en la casa y otros tres en el huerto. Para poner un cuarto, quita antes uno.\n- Cuantos más pongas, menos da cada uno: con dos, el bono de cada uno baja un 10 %; con tres, baja un tercio. Por ejemplo, el piano (6 %) y el acuario (5 %) juntos dan 5,4 % y 4,5 %; si añades la aurora (6 %), dan 4 %, 3,3 % y 4 %.\n- Las camas, los sofás y los cojines no cuentan para este límite.\n- En la Tienda y en el Huerto verás el bono de cada uno debajo de su nombre.\n- En la pestaña Casa, «Mover muebles» te deja colocarlos donde quieras. Dan lo mismo estén donde estén.",
+    "guide.bonus_home": "Muebles de la Casa:",
+    "guide.bonus_garden": "Adornos del Huerto:",
+    "guide.col_bonus": "Bono",
+    "guide.bonus_now": "Lo que suman ahora los que tienes puestos:",
+    "guide.bonus_none": "Ninguno todavía.",
+    "guide.placed_any": "Lo tienes puesto.",
+    "guide.owned_any": "Lo tienes, pero no está puesto."
+  },
+  "Phrases": {}
+}

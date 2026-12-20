@@ -1,0 +1,595 @@
+using System.Collections.Generic;
+using System;
+using System.Linq;
+using System.Numerics;
+using Dalamud.Bindings.ImGui;
+using Dalamud.Interface;
+using Dalamud.Interface.Utility.Raii;
+using PocketMog.Localization;
+using PocketMog.Pet;
+using static PocketMog.UI.UiKit;
+
+namespace PocketMog.UI;
+
+/// <summary>La pestaña Aventura: salir de viaje, ver cómo va, la ficha del moogle y su bolsa.</summary>
+public sealed partial class MainWindow
+{
+    private const int AdventureTab = 4;
+
+    private static readonly Vector4 RareColor = new(0.45f, 0.7f, 1f, 1f);
+    private static readonly Vector4 EpicColor = new(0.8f, 0.55f, 1f, 1f);
+
+    private int advSub;
+    private string advPlace = "meadow";
+    private int advHours = 1;
+
+    /// <summary>Pieza de la Bolsa sobre la que está el ratón: el moogle de la vista previa se la prueba.</summary>
+    private GearItem? gearTry;
+    private GearItem? gearTryNext;
+
+    /// <summary>Se ha pulsado «Hacerle volver» y falta confirmarlo.</summary>
+    private bool recallAsk;
+
+    private AdventureSim Adv => Sim.Adventure;
+
+    private static Vector4 RarityColor(Rarity r) => r switch { Rarity.Epic => EpicColor, Rarity.Rare => RareColor, _ => new Vector4(0.92f, 0.92f, 0.92f, 1) };
+
+    private static FontAwesomeIcon RoleIcon(Role r) => r switch
+    {
+        Role.Tank => FontAwesomeIcon.ShieldAlt,
+        Role.Healer => FontAwesomeIcon.HandHoldingHeart,
+        Role.Melee => FontAwesomeIcon.FistRaised,
+        Role.Ranged => FontAwesomeIcon.Crosshairs,
+        _ => FontAwesomeIcon.HatWizard,
+    };
+
+    private void DrawAdventure()
+    {
+        Adv.EnsureStarter();
+        DrawMessage();
+        if (Adv.HasNews && Adv.Data.Last is { } last)
+            AdventureResultBox(last);
+
+        var sub = new (FontAwesomeIcon, string)[]
+        {
+            (FontAwesomeIcon.Compass, Loc.T(Adv.Away ? "adv.sub_trip" : "adv.sub_go")),
+            (FontAwesomeIcon.IdCard, Loc.T("adv.sub_sheet")),
+            (FontAwesomeIcon.ProjectDiagram, Loc.T("adv.sub_skills")),
+            (FontAwesomeIcon.Briefcase, Loc.T("adv.sub_bag")),
+        };
+        advSub = PillTabs("advtabs", sub, advSub);
+        ImGui.Spacing();
+        switch (advSub)
+        {
+            case 0:
+                if (Adv.Away)
+                    AdventureProgress();
+                else
+                    AdventureDeparture();
+                break;
+            case 1:
+                AdventureSheet();
+                break;
+            case 2:
+                AdventureSkills();
+                break;
+            default:
+                AdventureBag();
+                break;
+        }
+    }
+
+    /// <summary>Aviso en Cuidar mientras está de aventura: dónde está, cuánto le falta y un botón para ir a verlo.</summary>
+    private void AwayBanner()
+    {
+        if (Adv.Data.Active is not { } a)
+            return;
+        var left = Math.Max(0, (a.EndUtc - Sim.Now).TotalHours);
+        using (ImRaii.PushColor(ImGuiCol.ChildBg, new Vector4(0.16f, 0.2f, 0.32f, 0.9f)))
+        using (var box = ImRaii.Child("##awaybanner", Vector2.Zero, true, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoScrollbar))
+        {
+            if (!box)
+                return;
+            ImGui.TextColored(Gold, Loc.T("adv.away_at", Sim.Pet.Name, Loc.T("adv.place." + a.Place), Loc.T("adv.role." + a.Role)));
+            ImGui.TextColored(Dim, Loc.T("adv.banner", GardenView.GardenTime(left)));
+            if (IconButton(FontAwesomeIcon.Compass, Loc.T("adv.banner_go")))
+            {
+                tab = AdventureTab;
+                advSub = 0;
+            }
+        }
+
+        ImGui.Spacing();
+    }
+
+    // ---------------- Vuelta ----------------
+
+    private void AdventureResultBox(AdventureResult r)
+    {
+        using (ImRaii.PushColor(ImGuiCol.ChildBg, new Vector4(0.2f, 0.17f, 0.26f, 0.9f)))
+        using (var box = ImRaii.Child("##advresult", new Vector2(0, 0), true, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoScrollbar))
+        {
+            if (box)
+            {
+                var col = r.Outcome switch { AdvOutcome.Success => Good, AdvOutcome.Partial => Gold, AdvOutcome.Recalled => new Vector4(1f, 0.7f, 0.4f, 1), _ => Bad };
+                ImGui.TextColored(col, Loc.T("adv.back_" + r.Outcome.ToString().ToLowerInvariant(), Sim.Pet.Name, Loc.T("adv.place." + r.Place)));
+                ImGui.TextUnformatted(Loc.T("adv.back_stats", r.Wins, r.Losses, r.Xp, Loc.T("adv.role." + r.Role)));
+                if (r.Love >= 0.5f)
+                    ImGui.TextColored(new Vector4(1f, 0.6f, 0.75f, 1), Loc.T("adv.back_love", Sim.Pet.Name, (int)MathF.Round(r.Love)));
+                if (r.LevelsGained > 0)
+                    ImGui.TextColored(Gold, Loc.T("adv.back_level", Loc.T("adv.role." + r.Role), Adv.Level(r.Role)));
+                if (r.Loot.Count == 0 && r.Treasures.Count == 0)
+                    ImGui.TextColored(Dim, Loc.T("adv.back_empty"));
+                foreach (var g in r.Loot)
+                    ImGui.TextColored(RarityColor(g.Rarity), "• " + GearName(g));
+                foreach (var grp in r.Treasures.GroupBy(x => x))
+                {
+                    if (AdventureCatalog.Treasure(grp.Key) is { } t)
+                        ImGui.TextColored(RarityColor(t.Rarity), $"• {Loc.T("adv.tr." + t.Id)}" + (grp.Count() > 1 ? $" x{grp.Count()}" : string.Empty));
+                }
+
+                ImGui.TextColored(Dim, Loc.T("adv.back_tired"));
+                if (ImGui.Button(Loc.T("adv.back_ok")))
+                    Adv.MarkSeen();
+            }
+        }
+
+        ImGui.Spacing();
+    }
+
+    // ---------------- Salida ----------------
+
+    private void AdventureDeparture()
+    {
+        var why = Adv.CantGo();
+        Section(Loc.T("adv.where"), FontAwesomeIcon.MapMarkedAlt);
+        var level = Adv.Level();
+        foreach (var place in AdventureCatalog.Places)
+        {
+            var ratio = Adv.Ratio(place);
+            var hint = ratio >= 1.25f ? ("adv.easy", Good) : ratio >= 0.95f ? ("adv.fair", Gold) : ratio >= 0.75f ? ("adv.hard", new Vector4(1f, 0.7f, 0.4f, 1)) : ("adv.deadly", Bad);
+            if (ImGui.RadioButton($"{Loc.T("adv.place." + place.Id)}##pl{place.Id}", advPlace == place.Id))
+                advPlace = place.Id;
+            ImGui.SameLine();
+            ImGui.TextColored(Dim, Loc.T("adv.rec_level", place.Level));
+            ImGui.SameLine();
+            ImGui.TextColored(hint.Item2, Loc.T(hint.Item1));
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip(Loc.T("adv.win_tip", (int)(Adv.WinChance(place) * 100)));
+        }
+
+        if (AdventureCatalog.Place(advPlace) is { } chosen)
+        {
+            ImGui.Spacing();
+            ImGui.TextWrapped(Loc.T("adv.desc." + chosen.Id));
+            ImGui.TextColored(Dim, Loc.T("adv.creatures", string.Join(", ", chosen.Enemies.Select(e => Loc.T("adv.enemy." + e)))));
+            var treasures = AdventureCatalog.Treasures.Where(t => t.Place == chosen.Id).ToList();
+            ImGui.TextColored(Dim, Loc.T("adv.loot_here"));
+            foreach (var t in treasures)
+            {
+                ImGui.SameLine();
+                ImGui.TextColored(RarityColor(t.Rarity), Loc.T("adv.tr." + t.Id));
+            }
+
+            if (level > chosen.Level + 10)
+                ImGui.TextColored(Gold, Loc.T("adv.too_easy"));
+        }
+
+        ImGui.Spacing();
+        Section(Loc.T("adv.how_long"), FontAwesomeIcon.Hourglass);
+        for (var i = 0; i < AdventureCatalog.Durations.Length; i++)
+        {
+            if (i > 0)
+                ImGui.SameLine();
+            if (ImGui.RadioButton($"{GardenView.GardenTime(AdventureCatalog.Durations[i])}##dur{i}", advHours == i))
+                advHours = i;
+        }
+
+        ImGui.TextColored(Dim, Loc.T("adv.cost_hint"));
+        ImGui.Spacing();
+        using (ImRaii.Disabled(why != null))
+        {
+            if (IconButton(FontAwesomeIcon.Walking, Loc.T("adv.go", Loc.T("adv.role." + Adv.Data.Role))))
+            {
+                if (Adv.Start(advPlace, AdventureCatalog.Durations[advHours]))
+                {
+                    plugin.Service.Speech.Say("adv_leave", Sim.Pet, plugin.Service.Now);
+                    plugin.Service.Sounds.Play(Game.SoundCue.Play);
+                }
+            }
+        }
+
+        if (why != null)
+            ImGui.TextColored(Bad, Loc.T(why, Sim.Pet.Name, (int)AdventureCatalog.MinNeed));
+    }
+
+    // ---------------- En viaje ----------------
+
+    private void AdventureProgress()
+    {
+        if (Adv.Data.Active is not { } a)
+            return;
+        var total = Math.Max(0.01, (a.EndUtc - a.StartUtc).TotalHours);
+        var left = Math.Max(0, (a.EndUtc - Sim.Now).TotalHours);
+        ImGui.TextColored(Gold, Loc.T("adv.away_at", Sim.Pet.Name, Loc.T("adv.place." + a.Place), Loc.T("adv.role." + a.Role)));
+        Bars.Progress((float)(1 - (left / total)), new Vector2(ImGui.GetContentRegionAvail().X, 14 * S), Vg.Col(120, 170, 240), Loc.T("adv.left", GardenView.GardenTime(left)));
+        ImGui.TextColored(Dim, Loc.T("adv.away_hint"));
+        RecallButton();
+
+        ImGui.Spacing();
+        Section(Loc.T("adv.log"), FontAwesomeIcon.Scroll);
+        var events = Adv.SoFar.Reverse().ToList();
+        if (events.Count == 0)
+            ImGui.TextColored(Dim, Loc.T("adv.log_empty"));
+        foreach (var e in events)
+        {
+            var when = GardenView.GardenTime(e.At);
+            var (text, col) = e.Kind switch
+            {
+                AdvEventKind.Win => (Loc.T("adv.ev_win", Loc.T("adv.enemy." + e.Enemy)), Good),
+                AdvEventKind.Lose => (Loc.T("adv.ev_lose", Loc.T("adv.enemy." + e.Enemy)), Bad),
+                AdvEventKind.Find => (Loc.T("adv.ev_find"), Gold),
+                AdvEventKind.Rest => (Loc.T("adv.ev_rest"), Dim),
+                AdvEventKind.Retreat => (Loc.T("adv.ev_retreat"), Bad),
+                _ => (Loc.T("adv.ev_walk"), Dim),
+            };
+            ImGui.TextColored(Dim, when);
+            ImGui.SameLine();
+            ImGui.TextColored(col, text);
+            if (e.Rescued)
+            {
+                ImGui.SameLine();
+                ImGui.TextColored(Gold, Loc.T("adv.ev_rescued"));
+            }
+            else if (e.Healed)
+            {
+                ImGui.SameLine();
+                ImGui.TextColored(Good, Loc.T("adv.ev_healed"));
+            }
+
+            if (e.Loot is { } g)
+            {
+                ImGui.SameLine();
+                ImGui.TextColored(RarityColor(g.Rarity), "→ " + GearName(g));
+            }
+            else if (e.Treasure is { } tid && AdventureCatalog.Treasure(tid) is { } t)
+            {
+                ImGui.SameLine();
+                ImGui.TextColored(RarityColor(t.Rarity), "→ " + Loc.T("adv.tr." + t.Id));
+            }
+        }
+    }
+
+    /// <summary>Hacerle volver antes de tiempo, con aviso de lo que cuesta.</summary>
+    private void RecallButton()
+    {
+        ImGui.Spacing();
+        if (!recallAsk)
+        {
+            if (IconButton(FontAwesomeIcon.Home, Loc.T("adv.recall")))
+                recallAsk = true;
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip(Loc.T("adv.recall_tip"));
+            return;
+        }
+
+        using (ImRaii.PushColor(ImGuiCol.ChildBg, new Vector4(0.3f, 0.16f, 0.12f, 0.85f)))
+        using (var box = ImRaii.Child("##recallask", Vector2.Zero, true, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoScrollbar))
+        {
+            if (!box)
+                return;
+            ImGui.TextColored(new Vector4(1f, 0.75f, 0.45f, 1), Loc.T("adv.recall_title", Sim.Pet.Name));
+            ImGui.TextWrapped(Loc.T("adv.recall_warn", (int)AdventureCatalog.RecallTired, (int)AdventureCatalog.RecallSad));
+            using (ImRaii.PushColor(ImGuiCol.Button, new Vector4(0.6f, 0.3f, 0.2f, 1)))
+            {
+                if (ImGui.Button(Loc.T("adv.recall_yes")))
+                {
+                    recallAsk = false;
+                    Adv.Recall();
+                }
+            }
+
+            ImGui.SameLine();
+            if (ImGui.Button(Loc.T("adv.recall_no")))
+                recallAsk = false;
+        }
+    }
+
+    // ---------------- Ficha ----------------
+
+    private void AdventureSheet()
+    {
+        Section(Loc.T("adv.roles"), FontAwesomeIcon.UserShield);
+        RoleCards();
+        if (Adv.Away)
+            ImGui.TextColored(Dim, Loc.T("adv.role_locked"));
+
+        if (Adv.FormBonus(Adv.Data.Role) > 0)
+            ImGui.TextColored(BonusColor, Loc.T("adv.form_bonus", (int)(Adv.FormBonus(Adv.Data.Role) * 100), Loc.T("form." + Sim.Pet.Form)));
+        else
+            ImGui.TextColored(Dim, Loc.T("adv.form_hint"));
+
+        ImGui.Spacing();
+        Section(Loc.T("adv.stats"), FontAwesomeIcon.ChartBar);
+        var s = Adv.Stats();
+        ImGui.TextUnformatted(Loc.T("adv.stats_line", s.Atk, s.Mag, s.Def, s.Hp, s.Luck));
+        ImGui.TextColored(Gold, Loc.T("adv.power", (int)s.Power));
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip(Loc.T("adv.power_tip"));
+
+        ImGui.Spacing();
+        Section(Loc.T("adv.gear"), FontAwesomeIcon.Tshirt);
+        GearPreview();
+        ImGui.SameLine();
+        ImGui.BeginGroup();
+        var col0 = ImGui.GetCursorPosX();
+        foreach (var slot in Enum.GetValues<GearSlot>())
+        {
+            ImGui.TextColored(Dim, Loc.T("adv.slot." + slot));
+            ImGui.SameLine(col0 + (80 * S));
+            if (Adv.Equipped(slot) is { } g)
+            {
+                ImGui.TextColored(RarityColor(g.Rarity), GearName(g));
+                if (ImGui.IsItemHovered())
+                    ImGui.SetTooltip(GearTip(g));
+                if (g.Role != null && g.Role != Adv.Data.Role)
+                {
+                    ImGui.SameLine();
+                    ImGui.TextColored(Bad, Loc.T("adv.wrong_role"));
+                }
+
+                ImGui.SameLine();
+                using (ImRaii.Disabled(Adv.Away))
+                {
+                    if (ImGui.SmallButton($"{Loc.T("adv.unequip")}##un{slot}"))
+                        Adv.Unequip(slot);
+                }
+            }
+            else
+            {
+                ImGui.TextColored(Dim, Loc.T("adv.empty_slot"));
+            }
+        }
+
+        ImGui.Spacing();
+        ImGui.PushTextWrapPos(0);
+        ImGui.TextColored(Dim, Loc.T("adv.gear_hint"));
+        ImGui.PopTextWrapPos();
+        ImGui.EndGroup();
+        ImGui.Spacing();
+        ImGui.TextColored(Dim, Loc.T("adv.record", Adv.Data.Count, Adv.Data.Successes));
+    }
+
+    private static uint RoleColor(Role r) => r switch
+    {
+        Role.Tank => Vg.Col(110, 160, 240),
+        Role.Healer => Vg.Col(120, 220, 150),
+        Role.Melee => Vg.Col(240, 120, 110),
+        Role.Ranged => Vg.Col(240, 190, 90),
+        _ => Vg.Col(190, 140, 250),
+    };
+
+    /// <summary>Las cinco tarjetas de rol: icono, nombre, nivel y experiencia. La elegida va resaltada; pulsar una la elige.</summary>
+    private void RoleCards()
+    {
+        var roles = Enum.GetValues<Role>();
+        var avail = ImGui.GetContentRegionAvail().X;
+        var gap = 6 * S;
+        var perRow = avail >= 5 * 96 * S ? 5 : 3;
+        var w = (avail - (gap * (perRow - 1))) / perRow;
+        var h = 92 * S;
+        var dl = ImGui.GetWindowDrawList();
+        var font = ImGui.GetFont();
+        var fs = ImGui.GetFontSize();
+        var round = 8 * S;
+
+        for (var i = 0; i < roles.Length; i++)
+        {
+            var role = roles[i];
+            if (i % perRow != 0)
+                ImGui.SameLine(0, gap);
+            var pos = ImGui.GetCursorScreenPos();
+            var clicked = ImGui.InvisibleButton($"##rolecard{role}", new Vector2(w, h));
+            var hovered = ImGui.IsItemHovered();
+            var selected = Adv.Data.Role == role;
+            var col = RoleColor(role);
+            var max = pos + new Vector2(w, h);
+
+            // Fondo y borde.
+            var bg = selected ? Vg.WithAlpha(col, 0.22f) : hovered && !Adv.Away ? Vg.Col(255, 255, 255, 26) : Vg.Col(255, 255, 255, 12);
+            dl.AddRectFilled(pos, max, bg, round);
+            dl.AddRect(pos, max, selected ? col : Vg.Col(255, 255, 255, 30), round, ImDrawFlags.None, selected ? 2 * S : 1);
+
+            // Icono.
+            string glyph;
+            using (ImRaii.PushFont(UiBuilder.IconFont))
+            {
+                glyph = RoleIcon(role).ToIconString();
+                var gs = ImGui.CalcTextSize(glyph) * 1.3f;
+                dl.AddText(UiBuilder.IconFont, ImGui.GetFontSize() * 1.3f, new Vector2(pos.X + ((w - gs.X) / 2), pos.Y + (8 * S)), col, glyph);
+            }
+
+            // Nombre (más pequeño si no cabe).
+            var name = Loc.T("adv.role." + role);
+            var nfs = fs;
+            var ns = ImGui.CalcTextSize(name);
+            if (ns.X > w - (10 * S))
+            {
+                nfs = fs * (w - (10 * S)) / ns.X;
+                ns *= nfs / fs;
+            }
+
+            var y = pos.Y + (36 * S);
+            dl.AddText(font, nfs, new Vector2(pos.X + ((w - ns.X) / 2), y + ((fs - ns.Y) / 2)), selected ? Vg.Col(255, 255, 255) : Vg.Col(225, 225, 230), name);
+
+            // Nivel y barra de experiencia.
+            var lv = Adv.Level(role);
+            var xp = Adv.Data.Xp.GetValueOrDefault(role);
+            var from = AdventureCatalog.XpFor(lv);
+            var to = AdventureCatalog.XpFor(lv + 1);
+            var frac = lv >= AdventureCatalog.MaxLevel ? 1 : Math.Clamp((float)(xp - from) / Math.Max(1, to - from), 0, 1);
+            var level = Loc.T("adv.level", lv);
+            var lfs = fs * 0.9f;
+            var ls = ImGui.CalcTextSize(level) * 0.9f;
+            dl.AddText(font, lfs, new Vector2(pos.X + ((w - ls.X) / 2), y + fs + (3 * S)), Vg.Col(246, 210, 110), level);
+            var bar0 = new Vector2(pos.X + (10 * S), max.Y - (12 * S));
+            var bar1 = new Vector2(max.X - (10 * S), max.Y - (7 * S));
+            dl.AddRectFilled(bar0, bar1, Vg.Col(20, 18, 25, 220), 3 * S);
+            if (frac > 0)
+                dl.AddRectFilled(bar0, new Vector2(bar0.X + ((bar1.X - bar0.X) * frac), bar1.Y), col, 3 * S);
+
+            if (hovered)
+            {
+                ImGui.SetTooltip($"{name} · {level}\n{Loc.T("adv.role_tip." + role)}\n{(lv >= AdventureCatalog.MaxLevel ? Loc.T("adv.xp_max") : Loc.T("adv.xp_tip", xp - from, to - from))}");
+                if (!Adv.Away)
+                    ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+            }
+
+            if (clicked && !Adv.Away)
+                Adv.SetRole(role);
+        }
+    }
+
+    /// <summary>El moogle con el equipo puesto, en un recuadro (así ves cómo le queda antes de salir).</summary>
+    private void GearPreview(GearItem? tryOn = null)
+    {
+        var size = new Vector2(110 * S, 150 * S);
+        var pos = ImGui.GetCursorScreenPos();
+        ImGui.Dummy(size);
+        var dl = ImGui.GetWindowDrawList();
+        var max = pos + size;
+        var col = RoleColor(Adv.Data.Role);
+        dl.AddRectFilled(pos, max, Vg.WithAlpha(col, 0.12f), 8 * S);
+        dl.AddRect(pos, max, Vg.WithAlpha(col, 0.6f), 8 * S);
+        dl.PushClipRect(pos, max, true);
+        var t = Time;
+        var pose = MogPose.Neutral;
+        pose.LookX = 1;
+        pose.Bob = MathF.Sin(t * 2) * 1.5f;
+        pose.Wing = MathF.Sin(t * 3) * 0.2f;
+        var feet = new Vector2(pos.X + (size.X / 2), max.Y - (12 * S));
+        var scale = 1.05f * S * (Sim.Pet.Stage == Stage.Adult ? 1f : 1.1f);
+        new Vg(dl, feet, scale).Ellipse(0, 0, 30, 5, Vg.Col(0, 0, 0, 50));
+        // Con una pieza «en prueba», se ve puesta en lugar de la que lleva (un arma enseña el arma de su rol).
+        var look = AdventureView.Dressed(Sim, plugin.Service.Look());
+        var role = Adv.Data.Role;
+        if (tryOn != null)
+        {
+            look = tryOn.Slot switch
+            {
+                GearSlot.Head => look with { AdvHead = (tryOn.Base, tryOn.Rarity) },
+                GearSlot.Body => look with { AdvBody = (tryOn.Base, tryOn.Rarity) },
+                _ => look,
+            };
+            if (tryOn.Role is { } r)
+                role = r;
+        }
+
+        MogPainter.Draw(new Vg(dl, feet, scale), look, pose, t);
+        AdventureView.HeldItem(new Vg(dl, feet, scale), role, Adv.Spec(role), pose, Sim.Pet.Stage);
+        dl.PopClipRect();
+
+        var label = tryOn != null ? Loc.T("adv.trying") : Loc.T("adv.wearing");
+        var ls = ImGui.CalcTextSize(label) * 0.85f;
+        dl.AddText(ImGui.GetFont(), ImGui.GetFontSize() * 0.85f, new Vector2(pos.X + ((size.X - ls.X) / 2), pos.Y + (4 * S)), tryOn != null ? Vg.Col(246, 210, 110) : Vg.Col(200, 200, 210), label);
+    }
+
+    // ---------------- Bolsa ----------------
+
+    private void AdventureBag()
+    {
+        var data = Adv.Data;
+        Section(Loc.T("adv.treasures"), FontAwesomeIcon.Gem);
+        if (data.Treasures.Count == 0)
+            ImGui.TextColored(Dim, Loc.T("adv.no_treasures"));
+        foreach (var t in AdventureCatalog.Treasures)
+        {
+            var n = Adv.TreasureCount(t.Id);
+            if (n <= 0)
+                continue;
+            ImGui.TextColored(RarityColor(t.Rarity), $"{Loc.T("adv.tr." + t.Id)} x{n}");
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip($"{Loc.T("adv.rarity." + t.Rarity)} · {Loc.T("adv.place." + t.Place)}\n{Loc.T("adv.price_each", t.Price)}");
+            ImGui.SameLine();
+            if (ImGui.SmallButton($"{Loc.T("adv.sell_one", t.Price)}##s1{t.Id}"))
+                SoldMessage(Adv.SellTreasure(t.Id, 1));
+            if (n > 1)
+            {
+                ImGui.SameLine();
+                if (ImGui.SmallButton($"{Loc.T("adv.sell_all", n, t.Price * n)}##sa{t.Id}"))
+                    SoldMessage(Adv.SellTreasure(t.Id, n));
+            }
+        }
+
+        ImGui.Spacing();
+        Section(Loc.T("adv.bag", data.Bag.Count, AdventureCatalog.BagSize), FontAwesomeIcon.Briefcase);
+        if (data.Bag.Count == 0)
+        {
+            ImGui.TextColored(Dim, Loc.T("adv.bag_empty"));
+            return;
+        }
+
+        // A la izquierda, el moogle con su equipo (o probándose la pieza señalada); a la derecha, la lista, que se desplaza sola.
+        gearTry = gearTryNext;
+        gearTryNext = null;
+        GearPreview(gearTry);
+        ImGui.SameLine();
+        var listH = Math.Max(150 * S, ImGui.GetContentRegionAvail().Y);
+        using var list = ImRaii.Child("##baglist", new Vector2(0, listH), false);
+        if (!list)
+            return;
+        ImGui.TextColored(Dim, Loc.T("adv.try_hint"));
+        string? sell = null;
+        foreach (var g in data.Bag.OrderBy(g => g.Slot).ThenByDescending(g => g.Rarity).ThenByDescending(g => g.Level))
+        {
+            var worn = data.Equipped.TryGetValue(g.Slot, out var eq) && eq == g.Id;
+            ImGui.TextColored(RarityColor(g.Rarity), (worn ? "★ " : "  ") + GearName(g));
+            if (ImGui.IsItemHovered())
+            {
+                ImGui.SetTooltip(GearTip(g));
+                gearTryNext = g;
+            }
+            ImGui.SameLine();
+            var canWear = !Adv.Away && !worn && (g.Role == null || g.Role == data.Role);
+            using (ImRaii.Disabled(!canWear))
+            {
+                if (ImGui.SmallButton($"{Loc.T("adv.equip")}##eq{g.Id}"))
+                    Adv.Equip(g.Id);
+            }
+
+            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                gearTryNext = g;
+
+            if (g.Role != null && g.Role != data.Role && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                ImGui.SetTooltip(Loc.T("adv.only_role", Loc.T("adv.role." + g.Role)));
+            ImGui.SameLine();
+            using (ImRaii.Disabled(Adv.Away))
+            {
+                if (ImGui.SmallButton($"{Loc.T("adv.sell_gear", AdventureCatalog.GearPrice(g))}##sg{g.Id}"))
+                    sell = g.Id;
+            }
+        }
+
+        if (sell != null)
+            SoldMessage(Adv.SellGear(sell));
+    }
+
+    private void SoldMessage(int nuts)
+    {
+        if (nuts <= 0)
+            return;
+        message = Loc.T("adv.sold", nuts);
+        messageUntil = DateTime.UtcNow.AddSeconds(4);
+        plugin.Service.Sounds.Play(Game.SoundCue.Buy);
+    }
+
+    private static string GearName(GearItem g) => $"{Loc.T("gear." + g.Base)} +{g.Level}";
+
+    private static string GearTip(GearItem g)
+    {
+        var tip = $"{Loc.T("gear." + g.Base)} · {Loc.T("adv.rarity." + g.Rarity)} · {Loc.T("adv.level", g.Level)}\n{Loc.T("adv.slot." + g.Slot)}";
+        if (g.Role is { } r)
+            tip += " · " + Loc.T("adv.only_role", Loc.T("adv.role." + r));
+        return tip + "\n" + Loc.T("adv.stats_line", g.Atk, g.Mag, g.Def, g.Hp, g.Luck);
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "Strings": {
+    "item.bg_in_attic": "Humble attic",
+    "item.bg_in_cabin": "Log cabin",
+    "item.bg_in_cottage": "Country cottage",
+    "item.bg_in_inn": "Inn room",
+    "item.bg_in_kitchen": "Rustic kitchen",
+    "item.bg_in_workshop": "Crafter's workshop",
+    "item.bg_in_nursery": "Nursery",
+    "item.bg_in_library": "Library",
+    "item.bg_in_tea": "Kugane tea room",
+    "item.bg_in_greenhouse": "Greenhouse",
+    "item.bg_in_observatory": "Observatory",
+    "item.bg_in_ballroom": "Ballroom",
+    "item.bg_in_throne": "Throne room",
+    "item.bg_in_crystal": "Crystal palace",
+    "item.bg_in_royal": "Royal suite",
+    "item.bg_marble": "Paladin's marble mansion",
+    "shop.collector": "Unlocked with the Collector's Edition"
+  },
+  "Phrases": {}
+}

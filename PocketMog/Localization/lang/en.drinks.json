@@ -1,0 +1,29 @@
+{
+  "Strings": {
+    "item.coffee": "Coffee",
+    "item.energy_drink": "Energy drink",
+    "item.ether": "Ether",
+    "item.tea_green": "Green tea",
+    "item.energy_bar": "Energy bar",
+    "item.trail_mix": "Handful of trail mix",
+    "item.choco_bar": "Kupo chocolate bar",
+    "item.ginseng_tea": "Ginseng infusion",
+    "item.berry_smoothie": "Berry smoothie",
+    "item.mega_bar": "Adventurer mega bar",
+    "item.hi_ether": "Hi-Ether",
+    "shop.boost": "Quick energy: then wait {0} before another",
+    "res.BoostCooldown": "{0} had some quick energy not long ago. Another one in {1} h.",
+    "food.boost_wait": "Quick energy: next one in {0} h",
+    "food.boost_ready": "Quick energy: ready",
+    "achv.boost_10": "Caffeinated moogle",
+    "achv.boost_10.desc": "Give 10 quick energy snacks (coffee, bars, teas, ethers…).",
+    "achv.boost_rescue": "To the rescue",
+    "achv.boost_rescue.desc": "Give an energy drink when it is about to fall asleep.",
+    "set.redeem_ok": "Code redeemed! {0}, kupo.",
+    "redeem.nuts": "+{0} golden nuts",
+    "redeem.stamps": "+{0} kupo stamps",
+    "redeem.farm": "farmer level {0}",
+    "redeem.energy": "energy refilled to 100%"
+  },
+  "Phrases": {}
+}
