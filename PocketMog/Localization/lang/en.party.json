@@ -55,8 +55,10 @@
     "tennis.game_me": "Your game!",
     "tennis.game_rival": "Game to {0}",
     "tennis.serve_hint": "Serve! Click the court (best in the middle)",
-    "tennis.hit_hint": "Click when the marker is in the green zone!",
-    "tennis.rules": "Click the court to hit. The golden centre is a perfect shot.",
+    "tennis.hit_hint": "Click when the marker is in the green zone, before time runs out!",
+    "tennis.rules": "Click the court to hit. The golden centre is the perfect hit. The longer the rally, the faster the marker, the smaller the green zone and the less time you have: from 4 hits the zone moves to a new spot, and from 8 it keeps moving.",
+    "tennis.rally": "Rally: {0} hits",
+    "tennis.rally_hot": "Rally: {0} hits! Faster and faster!",
 
     "hang.mistakes": "Misses: {0}/{1}",
     "hang.used": "Missed:",

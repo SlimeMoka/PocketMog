@@ -55,8 +55,10 @@
     "tennis.game_me": "¡Juego para ti!",
     "tennis.game_rival": "Juego para {0}",
     "tennis.serve_hint": "¡Saca! Haz clic en la pista (mejor en el centro)",
-    "tennis.hit_hint": "¡Haz clic cuando la marca esté en la zona verde!",
-    "tennis.rules": "Haz clic en la pista para golpear. El centro dorado es el golpe perfecto.",
+    "tennis.hit_hint": "¡Haz clic cuando la marca esté en la zona verde, antes de que se acabe el tiempo!",
+    "tennis.rules": "Haz clic en la pista para golpear. El centro dorado es el golpe perfecto. Cuanto más dure el peloteo, más rápida va la marca, más pequeña es la zona verde y menos tiempo tienes: a partir de 4 golpes la zona cambia de sitio y a partir de 8 se mueve.",
+    "tennis.rally": "Golpes seguidos: {0}",
+    "tennis.rally_hot": "¡Golpes seguidos: {0}! ¡Cada vez más rápido!",
 
     "hang.mistakes": "Fallos: {0}/{1}",
     "hang.used": "Falladas:",

@@ -65,6 +65,10 @@ public sealed class DuoGames : IDisposable
     private float rivalSwing;
     private string? pointText;
 
+    // Dificultad que crece con el peloteo: dónde está la zona verde y si se mueve.
+    private float zoneCenter = 0.5f;
+    private float zoneVel;
+
     // Comunes.
     private float botTimer = -1;
     private float hitQuality;
@@ -460,21 +464,47 @@ public sealed class DuoGames : IDisposable
         incoming = 0.1f;
         barPos = 0;
         barDir = 1;
+        zoneCenter = 0.5f;
+        zoneVel = 0;
         if (!serverIsMe && Rival!.IsBot)
             botTimer = 1.2f;
     }
 
     private static float PowerOf(float quality, bool serve) => serve ? 0.15f + (0.5f * quality) : 0.2f + (0.75f * quality);
 
-    private float BarSpeed => 0.6f + (1.5f * incoming);
+    /// <summary>Cuánto ha durado el peloteo, de 0 a 1 (llega al máximo a los 20 golpes). Lo calculan igual los dos jugadores.</summary>
+    private float Rally => Math.Min(1f, rallyHits / 20f);
 
-    private float ZoneHalf => 0.3f - (0.19f * incoming);
+    /// <summary>La marca va más rápida cuanto más fuerte viene la pelota y cuanto más largo es el peloteo (hasta el doble).</summary>
+    private float BarSpeed => (0.6f + (1.5f * incoming)) * (1 + (1.1f * Rally));
+
+    /// <summary>La zona verde se encoge con la fuerza de la pelota y con el peloteo (hasta la mitad).</summary>
+    private float ZoneHalf => Math.Max(0.06f, (0.3f - (0.19f * incoming)) * (1 - (0.5f * Rally)));
+
+    /// <summary>La pelota vuela más rápido con el peloteo (hasta un 40 % menos de tiempo).</summary>
+    private float FlightTime => Flight * (1 - (0.4f * Rally));
+
+    /// <summary>Tiempo para devolverla: de 4 s al principio a 1,5 s en peloteos largos. Ya no se puede esperar a que pase la marca.</summary>
+    private float ReceiveLimit => Math.Max(1.5f, 4f - (2.5f * Rally));
+
+    /// <summary>Coloca la zona verde para este golpe: al centro al principio, luego en cualquier sitio y, desde el golpe 8, moviéndose.</summary>
+    private void PlaceZone()
+    {
+        zoneCenter = 0.5f;
+        zoneVel = 0;
+        if (rallyHits < 4)
+            return;
+        var spread = (0.5f - ZoneHalf - 0.03f) * Math.Min(1f, (rallyHits - 3) / 6f);
+        zoneCenter = 0.5f + (((float)rng.NextDouble() * 2) - 1) * spread;
+        if (rallyHits >= 8)
+            zoneVel = (rng.Next(2) == 0 ? -1 : 1) * (0.15f + (0.35f * Rally));
+    }
 
     /// <summary>Le has dado al botón de golpear.</summary>
     private void MyHit()
     {
-        var off = MathF.Abs(barPos - 0.5f);
         var serve = phase == TennisPhase.MyServe;
+        var off = MathF.Abs(barPos - (serve ? 0.5f : zoneCenter));
         if (!serve && off > ZoneHalf)
         {
             MyMiss();
@@ -570,18 +600,31 @@ public sealed class DuoGames : IDisposable
                     barDir = 1;
                 }
 
+                if (phase == TennisPhase.MyReceive && zoneVel != 0)
+                {
+                    zoneCenter += zoneVel * dt;
+                    var lo = ZoneHalf + 0.02f;
+                    if (zoneCenter < lo || zoneCenter > 1 - lo)
+                    {
+                        zoneCenter = Math.Clamp(zoneCenter, lo, 1 - lo);
+                        zoneVel = -zoneVel;
+                    }
+                }
+
                 if (hit)
                     MyHit();
-                else if (phase == TennisPhase.MyReceive && phaseTime > 7)
+                else if (phase == TennisPhase.MyReceive && phaseTime > ReceiveLimit)
                     MyMiss();
                 break;
             case TennisPhase.Flight:
-                if (phaseTime >= Flight)
+                if (phaseTime >= FlightTime)
                 {
                     phaseTime = 0;
                     barPos = 0;
                     barDir = 1;
                     phase = ballToMe ? TennisPhase.MyReceive : TennisPhase.RivalReceive;
+                    if (ballToMe)
+                        PlaceZone();
                     if (!ballToMe && Rival!.IsBot)
                         botTimer = 0.4f + ((float)rng.NextDouble() * 0.6f);
                 }
@@ -604,7 +647,8 @@ public sealed class DuoGames : IDisposable
 
         if (phase != TennisPhase.RivalReceive)
             return;
-        if (rng.NextDouble() < 0.93 - (0.6 * incoming))
+        // El bot también falla más cuanto más largo es el peloteo.
+        if (rng.NextDouble() < Math.Max(0.15, 0.93 - (0.6 * incoming) - (0.35 * Rally)))
             RivalHit(0.25f + ((float)rng.NextDouble() * 0.7f));
         else
             PointTo(true);
@@ -733,7 +777,7 @@ public sealed class DuoGames : IDisposable
         var rivalHand = new Vector2(min.X + (size.X * xRival) - (34 * s), ground - (52 * s));
         if (phase == TennisPhase.Flight)
         {
-            var k = Math.Clamp(phaseTime / Flight, 0, 1);
+            var k = Math.Clamp(phaseTime / FlightTime, 0, 1);
             var from = ballToMe ? rivalHand : meHand;
             var to = ballToMe ? meHand : rivalHand;
             ball = Vector2.Lerp(from, to, k) - new Vector2(0, MathF.Sin(k * MathF.PI) * (70 - (incoming * 40)) * s);
@@ -771,6 +815,15 @@ public sealed class DuoGames : IDisposable
         if (pointText != null && phase == TennisPhase.PointOver)
             Banner(dl, min, size, pointText, size.Y * 0.32f);
 
+        // Golpes seguidos: cuanto más largo el peloteo, más difícil.
+        if (rallyHits >= 2 && phase != TennisPhase.PointOver && Result == null)
+        {
+            var rt = Loc.T(rallyHits >= 8 ? "tennis.rally_hot" : "tennis.rally", rallyHits);
+            var rs = ImGui.CalcTextSize(rt);
+            var rp = new Vector2(min.X + ((size.X - rs.X) / 2), min.Y + 8 + rs.Y + 12);
+            dl.AddText(rp, rallyHits >= 8 ? Vg.Col(200, 60, 40) : Vg.Col(40, 60, 40), rt);
+        }
+
         // Barra del golpe.
         if (meActive && Result == null)
         {
@@ -780,8 +833,19 @@ public sealed class DuoGames : IDisposable
             var serve = phase == TennisPhase.MyServe;
             dl.AddRectFilled(b0, b1, Vg.Col(200, 80, 70), 7);
             var zone = serve ? 0.5f : ZoneHalf;
-            dl.AddRectFilled(new Vector2(b0.X + (bw * (0.5f - zone)), b0.Y), new Vector2(b0.X + (bw * (0.5f + zone)), b1.Y), Vg.Col(110, 200, 100), 7);
-            dl.AddRectFilled(new Vector2(b0.X + (bw * 0.47f), b0.Y), new Vector2(b0.X + (bw * 0.53f), b1.Y), Vg.Col(250, 220, 90));
+            var zc = serve ? 0.5f : zoneCenter;
+            dl.AddRectFilled(new Vector2(b0.X + (bw * (zc - zone)), b0.Y), new Vector2(b0.X + (bw * (zc + zone)), b1.Y), Vg.Col(110, 200, 100), 7);
+            var gold = Math.Min(0.03f, zone * 0.35f);
+            dl.AddRectFilled(new Vector2(b0.X + (bw * (zc - gold)), b0.Y), new Vector2(b0.X + (bw * (zc + gold)), b1.Y), Vg.Col(250, 220, 90));
+
+            // Tiempo que queda para devolverla (se acaba = punto perdido).
+            if (!serve)
+            {
+                var left = Math.Clamp(1 - (phaseTime / ReceiveLimit), 0, 1);
+                var t0 = new Vector2(b0.X, b1.Y + (4 * s));
+                dl.AddRectFilled(t0, t0 + new Vector2(bw, 4 * s), Vg.Col(40, 60, 40, 140), 2);
+                dl.AddRectFilled(t0, t0 + new Vector2(bw * left, 4 * s), left > 0.3f ? Vg.Col(240, 240, 220) : Vg.Col(240, 110, 90), 2);
+            }
             dl.AddRect(b0, b1, Vg.Col(60, 45, 35), 7, ImDrawFlags.None, 2);
             var mx = b0.X + (bw * barPos);
             dl.AddTriangleFilled(new Vector2(mx - (7 * s), b0.Y - (10 * s)), new Vector2(mx + (7 * s), b0.Y - (10 * s)), new Vector2(mx, b0.Y + (2 * s)), Vg.Col(255, 255, 255));
