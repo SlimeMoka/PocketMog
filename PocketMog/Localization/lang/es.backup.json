@@ -1,0 +1,24 @@
+{
+  "Strings": {
+    "set.backups": "Copias de seguridad",
+    "set.backups_failed": "No se pudo leer tu partida al entrar. Tu moogle está a salvo: recupéralo aquí abajo.",
+    "set.backups_hint": "Cada vez que entras se guarda una copia de tu moogle. Si algo sale mal (por ejemplo, al cambiar de versión), recupéralo desde aquí. Lo que tengas ahora no se pierde: se guarda antes como otra copia.",
+    "set.backups_none": "Aún no hay copias de este personaje.",
+    "set.backup_backup": "Copia automática",
+    "set.backup_old": "Copia antigua",
+    "set.backup_unreadable": "Partida que no se pudo leer",
+    "set.backup_before_restore": "Antes de recuperar",
+    "set.backup_empty": "sin moogle",
+    "set.backup_bad": "no se puede leer",
+    "set.backup_restore": "Recuperar",
+    "set.backup_sure": "¿Seguro? Pulsa otra vez",
+    "set.backup_tip": "Pone esta copia como tu partida.\nLa partida de ahora se guarda antes como otra copia.",
+    "set.backup_done": "¡{0} ha vuelto, kupo!",
+    "set.backup_fail": "No se pudo recuperar esa copia.",
+    "create.recover": "Hay una copia de {0} guardada el {1}.",
+    "create.recover_failed": "No se pudo leer tu partida, pero {0} está a salvo (copia del {1}).",
+    "create.recover_button": "Recuperar a {0}",
+    "create.recover_more": "Ver todas las copias"
+  },
+  "Phrases": {}
+}

@@ -159,6 +159,29 @@ public sealed class PetService : IDisposable
         Save();
     }
 
+    /// <summary>No se pudo leer la partida de este personaje al cargar (está apartada como copia en Ajustes).</summary>
+    public bool LoadFailed => store.LastLoadFailed;
+
+    /// <summary>Copias de seguridad del personaje de ahora.</summary>
+    public System.Collections.Generic.List<SaveStore.Backup> Backups() => store.Backups(Character);
+
+    /// <summary>Recupera una copia como partida de este personaje (la de ahora se guarda antes como copia).</summary>
+    public bool RestoreBackup(string path)
+    {
+        if (Character == 0 || !store.Restore(Character, path, out var data))
+            return false;
+        Sim.Load(data);
+        alerted.Clear();
+        warnedNeed = null;
+        Speech.Expire(Now);
+        Sim.Tick(false);
+        Achievements.Check();
+        PendingToasts.Clear();
+        Save();
+        CharacterChanged?.Invoke();
+        return true;
+    }
+
     public void Save()
     {
         if (Character == 0)

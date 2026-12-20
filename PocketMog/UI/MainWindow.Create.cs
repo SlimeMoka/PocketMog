@@ -78,6 +78,52 @@ public sealed partial class MainWindow
         Face = draftFace,
     };
 
+    private System.Collections.Generic.List<Game.SaveStore.Backup>? createBackups;
+    private double createBackupsAt;
+    private bool recoverSure;
+    private DateTime recoverUntil;
+
+    /// <summary>
+    /// Al crear un moogle: si hay una copia con un moogle de este personaje (por ejemplo, porque una versión
+    /// no pudo leer la partida), se ofrece recuperarlo con un botón.
+    /// </summary>
+    private void DrawRecoverNotice()
+    {
+        if (createBackups == null || ImGui.GetTime() > createBackupsAt)
+        {
+            createBackups = Service.Backups();
+            createBackupsAt = ImGui.GetTime() + 5;
+        }
+
+        var best = createBackups.FirstOrDefault(b => b.Created);
+        if (best == null)
+            return;
+        ImGui.Spacing();
+        ImGui.TextColored(Gold, Loc.T(Service.LoadFailed ? "create.recover_failed" : "create.recover", best.Name ?? "?", best.When.ToString("dd/MM/yyyy HH:mm")));
+        if (SmallButton(recoverSure && DateTime.UtcNow < recoverUntil ? Loc.T("set.backup_sure") : Loc.T("create.recover_button", best.Name ?? "?")))
+        {
+            if (recoverSure && DateTime.UtcNow < recoverUntil)
+            {
+                recoverSure = false;
+                createBackups = null;
+                if (!Service.RestoreBackup(best.Path))
+                {
+                    message = Loc.T("set.backup_fail");
+                    messageUntil = DateTime.UtcNow.AddSeconds(5);
+                }
+            }
+            else
+            {
+                recoverSure = true;
+                recoverUntil = DateTime.UtcNow.AddSeconds(5);
+            }
+        }
+
+        ImGui.SameLine();
+        if (SmallButton(Loc.T("create.recover_more")))
+            plugin.OpenSettings();
+    }
+
     private void DrawCreate()
     {
         ImGui.SetWindowFontScale(1.35f);
@@ -89,6 +135,8 @@ public sealed partial class MainWindow
         if (IconOnly(FontAwesomeIcon.Cog, "createsettings", Loc.T("tab.settings")))
             plugin.OpenSettings();
         ImGui.TextColored(Dim, fantasia ? Loc.T(Sim.Profile.FantasiaPotions > 0 ? "fantasia.intro" : "fantasia.try_intro", PetSim.FantasiaPrice) : Loc.T("create.intro"));
+        if (!fantasia)
+            DrawRecoverNotice();
         ImGui.Separator();
 
         var look = DraftLook;

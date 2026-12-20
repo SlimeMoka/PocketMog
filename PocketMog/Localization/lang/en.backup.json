@@ -1,0 +1,24 @@
+{
+  "Strings": {
+    "set.backups": "Backups",
+    "set.backups_failed": "Your save couldn't be read when you logged in. Your moogle is safe: recover it below.",
+    "set.backups_hint": "A copy of your moogle is saved every time you log in. If something goes wrong (for example, after changing versions), recover it from here. What you have now isn't lost: it's saved first as another copy.",
+    "set.backups_none": "No copies for this character yet.",
+    "set.backup_backup": "Automatic copy",
+    "set.backup_old": "Old copy",
+    "set.backup_unreadable": "Save that couldn't be read",
+    "set.backup_before_restore": "Before recovering",
+    "set.backup_empty": "no moogle",
+    "set.backup_bad": "can't be read",
+    "set.backup_restore": "Recover",
+    "set.backup_sure": "Sure? Click again",
+    "set.backup_tip": "Makes this copy your save.\nYour current save is kept first as another copy.",
+    "set.backup_done": "{0} is back, kupo!",
+    "set.backup_fail": "That copy couldn't be recovered.",
+    "create.recover": "There's a copy of {0} saved on {1}.",
+    "create.recover_failed": "Your save couldn't be read, but {0} is safe (copy from {1}).",
+    "create.recover_button": "Recover {0}",
+    "create.recover_more": "See all copies"
+  },
+  "Phrases": {}
+}

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
@@ -193,7 +194,69 @@ public sealed class SettingsWindow : Window
             ImGui.TextColored(Dim, Loc.T("set.redeem_nomog"));
         else if (redeemMessage != null)
             ImGui.TextColored(redeemOk ? Good : Bad, redeemMessage);
+
+        DrawBackups();
         return changed;
+    }
+
+    // ---------------- Copias de seguridad ----------------
+
+    private System.Collections.Generic.List<Game.SaveStore.Backup>? backups;
+    private double backupsAt;
+    private string? restorePath;
+    private DateTime restoreUntil;
+    private string? restoreMessage;
+    private bool restoreOk;
+
+    /// <summary>Copias del moogle de este personaje, para recuperarlo si algo sale mal (por ejemplo, al cambiar de versión).</summary>
+    private void DrawBackups()
+    {
+        Section(Loc.T("set.backups"), FontAwesomeIcon.LifeRing);
+        if (plugin.Service.LoadFailed)
+            ImGui.TextColored(Bad, Loc.T("set.backups_failed"));
+        using (ImRaii.PushColor(ImGuiCol.Text, Dim))
+            ImGui.TextWrapped(Loc.T("set.backups_hint"));
+        if (backups == null || ImGui.GetTime() > backupsAt)
+        {
+            backups = plugin.Service.Backups();
+            backupsAt = ImGui.GetTime() + 5;
+        }
+
+        if (backups.Count == 0)
+            ImGui.TextColored(Dim, Loc.T("set.backups_none"));
+        foreach (var b in backups.Take(10))
+        {
+            using var id = ImRaii.PushId(b.Path);
+            var who = b.Created ? b.Name ?? "?" : Loc.T(b.Readable ? "set.backup_empty" : "set.backup_bad");
+            ImGui.TextUnformatted($"{b.When:dd/MM/yyyy HH:mm} · {Loc.T("set.backup_" + b.Kind)} · {who}");
+            if (!b.Created)
+                continue;
+            ImGui.SameLine();
+            var sure = restorePath == b.Path && DateTime.UtcNow < restoreUntil;
+            if (ImGui.SmallButton(Loc.T(sure ? "set.backup_sure" : "set.backup_restore")))
+            {
+                if (sure)
+                {
+                    restoreOk = plugin.Service.RestoreBackup(b.Path);
+                    restoreMessage = restoreOk ? Loc.T("set.backup_done", b.Name ?? "?") : Loc.T("set.backup_fail");
+                    restorePath = null;
+                    backups = null;
+                    if (restoreOk)
+                        plugin.Service.Sounds.Play(Game.SoundCue.Celebrate);
+                }
+                else
+                {
+                    restorePath = b.Path;
+                    restoreUntil = DateTime.UtcNow.AddSeconds(5);
+                }
+            }
+
+            if (ImGui.IsItemHovered())
+                UiKit.WrapTip(Loc.T("set.backup_tip"));
+        }
+
+        if (restoreMessage != null)
+            ImGui.TextColored(restoreOk ? Good : Bad, restoreMessage);
     }
 
     private bool Mini()
