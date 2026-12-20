@@ -43,6 +43,7 @@ public sealed class Plugin : IDalamudPlugin
         SettingsWindow = new SettingsWindow(this);
         GuideWindow = new GuideWindow(this);
         NewsWindow = new NewsWindow(this);
+        RescueWindow = new RescueWindow(this);
         Updates.Found += v => announce = v;
         WindowSystem.AddWindow(MainWindow);
         WindowSystem.AddWindow(MiniWindow);
@@ -50,6 +51,8 @@ public sealed class Plugin : IDalamudPlugin
         WindowSystem.AddWindow(SettingsWindow);
         WindowSystem.AddWindow(GuideWindow);
         WindowSystem.AddWindow(NewsWindow);
+        WindowSystem.AddWindow(RescueWindow);
+        Service.Rescued += RescueWindow.ShowRescued;
 
         // Al entrar con un personaje que aún no tiene moogle se abre la ventana grande con la pantalla de creación.
         Service.CharacterChanged += OnCharacterChanged;
@@ -104,6 +107,9 @@ public sealed class Plugin : IDalamudPlugin
     public GuideWindow GuideWindow { get; }
 
     public NewsWindow NewsWindow { get; }
+
+    /// <summary>Avisos para no perder nunca el moogle (recuperado solo, o confirmar antes de recuperar una copia).</summary>
+    public RescueWindow RescueWindow { get; }
 
     /// <summary>Avisa cuando hay una versión nueva del plugin.</summary>
     public UpdateCheck Updates { get; } = new();

@@ -473,6 +473,7 @@ public sealed class PetSim
             Profile.FormsRaised.Add(Pet.Form);
         Profile.Generation++;
         Data.Pet = new PetData { BornUtc = Clock() };
+        Data.ResetOnPurpose = true;
         Emit(PetEventKind.NewEgg);
         Changed?.Invoke();
     }
@@ -494,6 +495,7 @@ public sealed class PetSim
         Pet.Personality = (Personality)rng.Next(Enum.GetValues<Personality>().Length);
         Pet.BornUtc = Clock();
         Pet.Created = true;
+        Data.ResetOnPurpose = false;
         Wear(fur);
         Wear(pom);
         Wear(wings);
@@ -551,7 +553,7 @@ public sealed class PetSim
     /// <summary>Lo borra todo: moogle, nueces, objetos, logros y álbum.</summary>
     public void FullReset()
     {
-        Data = new SaveData { LastUpdateUtc = Clock() };
+        Data = new SaveData { LastUpdateUtc = Clock(), ResetOnPurpose = true };
         foreach (var id in Catalog.StarterItems)
             Profile.Owned.Add(id);
         tickAccumulator = sampleAccumulator = 0;

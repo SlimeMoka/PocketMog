@@ -203,10 +203,6 @@ public sealed class SettingsWindow : Window
 
     private System.Collections.Generic.List<Game.SaveStore.Backup>? backups;
     private double backupsAt;
-    private string? restorePath;
-    private DateTime restoreUntil;
-    private string? restoreMessage;
-    private bool restoreOk;
 
     /// <summary>Copias del moogle de este personaje, para recuperarlo si algo sale mal (por ejemplo, al cambiar de versión).</summary>
     private void DrawBackups()
@@ -232,31 +228,16 @@ public sealed class SettingsWindow : Window
             if (!b.Created)
                 continue;
             ImGui.SameLine();
-            var sure = restorePath == b.Path && DateTime.UtcNow < restoreUntil;
-            if (ImGui.SmallButton(Loc.T(sure ? "set.backup_sure" : "set.backup_restore")))
+            if (ImGui.SmallButton(Loc.T("set.backup_restore")))
             {
-                if (sure)
-                {
-                    restoreOk = plugin.Service.RestoreBackup(b.Path);
-                    restoreMessage = restoreOk ? Loc.T("set.backup_done", b.Name ?? "?") : Loc.T("set.backup_fail");
-                    restorePath = null;
-                    backups = null;
-                    if (restoreOk)
-                        plugin.Service.Sounds.Play(Game.SoundCue.Celebrate);
-                }
-                else
-                {
-                    restorePath = b.Path;
-                    restoreUntil = DateTime.UtcNow.AddSeconds(5);
-                }
+                plugin.RescueWindow.AskRestore(b);
+                backups = null;
             }
 
             if (ImGui.IsItemHovered())
                 UiKit.WrapTip(Loc.T("set.backup_tip"));
         }
 
-        if (restoreMessage != null)
-            ImGui.TextColored(restoreOk ? Good : Bad, restoreMessage);
     }
 
     private bool Mini()

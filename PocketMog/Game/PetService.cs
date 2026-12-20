@@ -102,7 +102,11 @@ public sealed class PetService : IDisposable
             Save();
 
         Character = id;
-        Sim.Load(store.Load(id));
+        var data = store.Load(id);
+        var failed = store.LastLoadFailed;
+        // Si el moogle se había perdido, vuelve solo, sin que el jugador tenga que hacer nada.
+        var rescued = store.AutoRescue(id, data, out var from);
+        Sim.Load(rescued ?? data);
         alerted.Clear();
         warnedNeed = null;
         PendingToasts.Clear();
@@ -114,7 +118,17 @@ public sealed class PetService : IDisposable
         PendingToasts.Clear();
         Save();
         CharacterChanged?.Invoke();
+        if (rescued != null && from != null)
+            Rescued?.Invoke(new RescueInfo(rescued.Pet.Name, from.When, failed));
+        else if (failed)
+            Rescued?.Invoke(new RescueInfo(null, DateTime.Now, true));
     }
+
+    /// <summary>Qué pasó al recuperar solo un moogle (para el aviso): nombre (null = no había copia), fecha de la copia y si la partida no se podía leer.</summary>
+    public sealed record RescueInfo(string? Name, DateTime When, bool Unreadable);
+
+    /// <summary>El moogle se ha recuperado solo de una copia (o la partida no se pudo leer y no había copia).</summary>
+    public event Action<RescueInfo>? Rescued;
 
     public PetSim Sim { get; }
 

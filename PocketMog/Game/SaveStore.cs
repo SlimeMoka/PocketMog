@@ -159,6 +159,7 @@ public sealed class SaveStore
             var name = System.IO.Path.GetFileName(file);
             var kind = name.Contains(".unreadable-", StringComparison.Ordinal) ? "unreadable"
                 : name.Contains(".before-restore-", StringComparison.Ordinal) ? "before_restore"
+                : name.Contains(".saved-", StringComparison.Ordinal) ? "saved"
                 : name.EndsWith(".backup", StringComparison.Ordinal) ? "backup"
                 : "old";
             var ok = TryRead(file, out var data, quiet: true);
@@ -166,6 +167,69 @@ public sealed class SaveStore
         }
 
         return list.OrderByDescending(b => b.When).ToList();
+    }
+
+    /// <summary>
+    /// Recuperación automática, sin que el jugador pulse nada. Devuelve la partida recuperada, o null si no hacía falta.
+    /// <list type="bullet">
+    /// <item>La partida no se pudo leer, o el personaje está sin moogle sin haberlo dejado así a propósito
+    /// («Nuevo huevo» o «Borrar todo»): vuelve la copia más reciente que tenga moogle.</item>
+    /// <item>Hay una copia de un fallo de lectura de una versión antigua (.bak) y el moogle de ahora nació después
+    /// (el jugador tuvo que crear otro): vuelve el moogle perdido.</item>
+    /// </list>
+    /// Lo que hubiera en ese momento se guarda antes como otra copia, y las copias de fallos ya revisadas
+    /// cambian de nombre para no volver a revisarse.
+    /// </summary>
+    public SaveData? AutoRescue(ulong character, SaveData current, out Backup? from)
+    {
+        from = null;
+        if (character == 0)
+            return null;
+        List<Backup> copies;
+        try
+        {
+            copies = Backups(character).Where(b => b.Created).ToList();
+        }
+        catch (Exception ex)
+        {
+            log.Error(ex, "No se pudieron revisar las copias");
+            return null;
+        }
+
+        if (copies.Count == 0)
+            return null;
+
+        // Copias que dejó un fallo de lectura (de esta versión o de una antigua) y que ahora sí se leen.
+        var lost = copies.Where(b => b.Kind is "old" or "unreadable").ToList();
+        Backup? pick = null;
+        if (LastLoadFailed || (!current.Pet.Created && !current.ResetOnPurpose))
+            pick = copies[0];
+        else if (current.Pet.Created)
+            pick = lost.FirstOrDefault(b => current.Pet.BornUtc > b.When.ToUniversalTime());
+
+        SaveData? result = null;
+        if (pick != null && Restore(character, pick.Path, out var data))
+        {
+            log.Information("Pocket Mog: el moogle se ha recuperado solo de una copia ({Kind})", pick.Kind);
+            from = pick;
+            result = data;
+        }
+
+        // Las copias de fallos ya revisadas pasan a ser copias normales (siguen en Ajustes, pero no se revisan más).
+        var n = 0;
+        foreach (var b in lost)
+        {
+            try
+            {
+                File.Move(b.Path, Path.Combine(directory, $"{Prefix(character)}.saved-{Stamp()}-{n++}.json"), overwrite: false);
+            }
+            catch (Exception ex)
+            {
+                log.Warning(ex, "No se pudo renombrar una copia revisada");
+            }
+        }
+
+        return result;
     }
 
     /// <summary>

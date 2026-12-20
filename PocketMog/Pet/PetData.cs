@@ -349,6 +349,12 @@ public sealed class SaveData
     public ProfileData Profile { get; set; } = new();
 
     public DateTime LastUpdateUtc { get; set; } = DateTime.UtcNow;
+
+    /// <summary>
+    /// El jugador dejó al personaje sin moogle a propósito («Nuevo huevo» o «Borrar todo»):
+    /// así la recuperación automática no le devuelve el moogle de antes.
+    /// </summary>
+    public bool ResetOnPurpose { get; set; }
 }
 
 /// <summary>Posición de un mueble movido por el jugador: fracciones (0-1) del ancho y del alto de la escena.</summary>
