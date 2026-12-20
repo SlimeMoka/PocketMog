@@ -15,6 +15,9 @@
     "adv.spec_change": "Puedes cambiar cuando quieras: te devuelve los puntos de la rama de la anterior.",
     "adv.spec_done": "¡{0} ahora es {1}!",
 
+    "adv.spec_pick": "¡Elige especialización!",
+    "adv.spec_line": "Especialización: {0}",
+    "adv.spec_none": "Aún no tiene especialización: elígela en Habilidades.",
     "adv.spec.paladin": "Paladín",
     "adv.spec.warrior": "Guerrero",
     "adv.spec.whitemage": "Mago blanco",

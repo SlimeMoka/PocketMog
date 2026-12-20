@@ -363,6 +363,18 @@ public sealed partial class MainWindow
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(Loc.T("adv.power_tip"));
 
+        // Especialización del rol actual y lo que le da.
+        if (SkillCatalog.Spec(Adv.Spec(Adv.Data.Role)) is { } sp)
+        {
+            ImGui.TextColored(new Vector4(0.75f, 0.63f, 1f, 1), Loc.T("adv.spec_line", Loc.T("adv.spec." + sp.Id)));
+            ImGui.SameLine();
+            ImGui.TextColored(Dim, string.Join(" · ", sp.Passive.Select(p => EffectText(p.Item1, p.Item2))));
+        }
+        else if (Adv.Level() >= SkillCatalog.SpecLevel)
+        {
+            ImGui.TextColored(new Vector4(0.5f, 0.82f, 0.5f, 1), Loc.T("adv.spec_none"));
+        }
+
         ImGui.Spacing();
         Section(Loc.T("adv.gear"), FontAwesomeIcon.Tshirt);
         GearPreview();
@@ -423,7 +435,7 @@ public sealed partial class MainWindow
         var gap = 6 * S;
         var perRow = avail >= 5 * 96 * S ? 5 : 3;
         var w = (avail - (gap * (perRow - 1))) / perRow;
-        var h = 92 * S;
+        var h = 108 * S;
         var dl = ImGui.GetWindowDrawList();
         var font = ImGui.GetFont();
         var fs = ImGui.GetFontSize();
@@ -478,6 +490,22 @@ public sealed partial class MainWindow
             var lfs = fs * 0.9f;
             var ls = ImGui.CalcTextSize(level) * 0.9f;
             dl.AddText(font, lfs, new Vector2(pos.X + ((w - ls.X) / 2), y + fs + (3 * S)), Vg.Col(246, 210, 110), level);
+
+            // Especialización (o aviso de que ya puede elegir una).
+            var spec = Adv.Spec(role);
+            var specText = spec != null ? Loc.T("adv.spec." + spec) : lv >= SkillCatalog.SpecLevel ? Loc.T("adv.spec_pick") : null;
+            if (specText != null)
+            {
+                var sfs = fs * 0.85f;
+                var ss = ImGui.CalcTextSize(specText) * 0.85f;
+                if (ss.X > w - (8 * S))
+                {
+                    sfs *= (w - (8 * S)) / ss.X;
+                    ss *= (w - (8 * S)) / ss.X;
+                }
+
+                dl.AddText(font, sfs, new Vector2(pos.X + ((w - ss.X) / 2), y + (fs * 2) + (6 * S)), spec != null ? Vg.Col(190, 160, 255) : Vg.Col(130, 210, 130), specText);
+            }
             var bar0 = new Vector2(pos.X + (10 * S), max.Y - (12 * S));
             var bar1 = new Vector2(max.X - (10 * S), max.Y - (7 * S));
             dl.AddRectFilled(bar0, bar1, Vg.Col(20, 18, 25, 220), 3 * S);
@@ -486,7 +514,7 @@ public sealed partial class MainWindow
 
             if (hovered)
             {
-                ImGui.SetTooltip($"{name} · {level}\n{Loc.T("adv.role_tip." + role)}\n{(lv >= AdventureCatalog.MaxLevel ? Loc.T("adv.xp_max") : Loc.T("adv.xp_tip", xp - from, to - from))}");
+                ImGui.SetTooltip($"{name} · {level}{(spec != null ? " · " + Loc.T("adv.spec." + spec) : string.Empty)}\n{Loc.T("adv.role_tip." + role)}\n{(lv >= AdventureCatalog.MaxLevel ? Loc.T("adv.xp_max") : Loc.T("adv.xp_tip", xp - from, to - from))}");
                 if (!Adv.Away)
                     ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
             }
