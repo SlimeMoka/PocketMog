@@ -1,0 +1,67 @@
+{
+  "Strings": {},
+  "Phrases": {
+    "g_death": [
+      "It's okay, kupo. Even heroes bite the dust.",
+      "A healer? Kupo, kupo, we need a healer over here!",
+      "I saved you a lucky pom-pom for the next try.",
+      "Take a deep breath. Next time you dodge the orange area, kupo.",
+      "That floor looked really comfy, but get up now!",
+      "I didn't see anything, kupo. Nothing at all.",
+      "When you get back, I'll make you something warm.",
+      "Revenge, kupo! ...carefully, though."
+    ],
+    "g_combat": [
+      "Hit it hard, kupo!",
+      "Watch your back!",
+      "I'm cheering for you from here! Go, go!",
+      "Kupo... that monster looks really grumpy.",
+      "Use that cool attack of yours!",
+      "Don't forget to heal, kupo!"
+    ],
+    "g_duty": [
+      "What's the plan? Run and hit things, kupo?",
+      "Dungeons make me nervous... but I'm not scared with you!",
+      "Remember: the tank goes first, kupo.",
+      "So quiet... I bet there's a boss around the corner."
+    ],
+    "g_dutydone": [
+      "Mission complete, kupo! Is there loot?",
+      "Another one! You're unstoppable.",
+      "I wrote it in my diary: \"today {player} won again\".",
+      "High five! Well, high three... my paws are small.",
+      "That was exciting. I need to sit down, kupo.",
+      "What a great team! And you're the best, kupo."
+    ],
+    "g_done_dungeon": [
+      "Dungeon cleared! Did you get anything nice?",
+      "So many dark hallways... good thing we're out now, kupo!",
+      "That last boss didn't know who it was messing with.",
+      "One more dungeon for the collection!",
+      "I counted the chests: so many! Kupo."
+    ],
+    "g_done_trial": [
+      "You beat a primal! You're a legend, kupo!",
+      "What an epic fight. My wings are still shaking.",
+      "Take that! That primal never saw it coming.",
+      "The music in that fight was amazing, kupo."
+    ],
+    "g_done_raid": [
+      "Raid cleared! Now that's real teamwork.",
+      "Kupo... those mechanics were so hard. And you did it!",
+      "Eight heroes and one moogle cheering! We're unbeatable.",
+      "We have to celebrate this with a moogle cake."
+    ],
+    "g_levelup": [
+      "One more level! You're so strong I barely recognize you.",
+      "Kupo! Did you learn a new skill? Show me!",
+      "Leveling up makes me hungry... shall we celebrate with something tasty?",
+      "You're growing up, just like me, kupo!"
+    ],
+    "g_login": [
+      "You're back! I was waiting for you, kupo.",
+      "Hi, {player}! What adventure are we doing today?",
+      "Finally! I was so bored without you, kupo."
+    ]
+  }
+}

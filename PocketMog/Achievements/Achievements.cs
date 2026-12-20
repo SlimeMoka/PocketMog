@@ -263,6 +263,11 @@ public static class AchievementList
         Count("garden_boost_3", Tier.Bronze, Badge.Star, d => d.Profile.Garden.Boosted?.Count(d.Profile.Garden.Decor.ContainsValue) ?? 0, 3),
         Count("garden_guardian", Tier.Gold, Badge.Crown, d => d.Profile.Garden.Skills.Contains("p_guardian") ? 1 : 0, 1),
 
+        // Mayordomo Paissa.
+        Count("paissa_part_1", Tier.Bronze, Badge.Star, d => d.Profile.Garden.Butler ? 5 : d.Profile.Adventure.PaissaParts.Count, 1),
+        Count("garden_butler", Tier.Platinum, Badge.Crown, d => d.Profile.Garden.Butler ? 1 : 0, 1),
+        Count("garden_butler_100", Tier.Gold, Badge.Leaf, d => d.Profile.Garden.ButlerHarvests, 100),
+
         // Aventura y diarias.
         Flag("adv_zoom", Tier.Bronze, Badge.Sword, "adv_zoom"),
         Count("daily_tasks_500", Tier.Platinum, Badge.Crown, d => d.Profile.TotalDailyTasks, 500),

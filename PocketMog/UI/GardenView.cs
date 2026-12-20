@@ -60,6 +60,9 @@ public sealed partial class GardenView : IDisposable
                 if (e.Plot >= 0 && jobs.Count < 14)
                     jobs.Enqueue(e);
                 break;
+            case GardenEventKind.ButlerHarvested:
+                OnButlerEvent(e);
+                break;
             case GardenEventKind.Sold:
                 pops.Add(new Pop(PopKind.Text, new Vector2(mx < 0 ? 200 : mx, FeetY - 90), new Vector2(0, -24), 1.8f) { Text = $"+{e.Amount}", Col = Vg.Col(255, 215, 90) });
                 break;
@@ -167,6 +170,9 @@ public sealed partial class GardenView : IDisposable
         DrawObjects(v, objects, t, 200, FeetY);
         if (TreeActive)
             DrawTree(v, width, t);
+        // El mayordomo Paissa, en el camino detrás del moogle (no durante los minijuegos).
+        if (!playing)
+            DrawButler(v, garden, width, dt, t, mouse, hovered && !Arranging && !showingResult);
         if (!service.Sim.Away)
             DrawMoogle(v, s, service, width, t);
         DrawObjects(v, objects, t, FeetY, 282);
@@ -215,6 +221,21 @@ public sealed partial class GardenView : IDisposable
         }
 
         TreeClicked = -1;
+        if (hovered && ButlerHovered && !overControls && TreeHovered < 0 && !CompostHovered)
+        {
+            // El Paissa está delante de la parcela que tenga detrás: si se le puede acariciar, el clic es para él.
+            // Mientras descansa la voz, el clic sigue a la parcela (y solo se avisa si no hay nada detrás).
+            if (ButlerReady)
+            {
+                ButlerPetting(clicked, t);
+                RightClicked = -1;
+                return -1;
+            }
+
+            if (Hovered < 0)
+                ButlerWaitTip(t);
+        }
+
         if (hovered && TreeHovered >= 0)
         {
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);

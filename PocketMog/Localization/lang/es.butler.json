@@ -1,0 +1,78 @@
+{
+  "Strings": {
+    "butler.tab": "Mayordomo",
+    "redeem.butler_on": "los 5 objetos y el mayordomo Paissa reclutado gratis",
+    "redeem.butler_off": "mayordomo Paissa quitado: vuelve a estar por conseguir",
+    "butler.pet_tip": "Acaricia al Paissa: te cantará una canción.",
+    "butler.pet_wait": "El Paissa está descansando la voz. Podrás volver a acariciarlo en {0} s.",
+    "butler.title": "Mayordomo Paissa",
+    "butler.title_have": "Tu mayordomo Paissa",
+    "butler.intro": "Un Paissa con pajarita puede trabajar en tu huerto. Recoge solo todo lo que madura, también con el juego cerrado, sin gastar la energía de tu moogle. No planta, no riega y no abona: eso sigue siendo cosa vuestra. Cuando no hay nada que recoger, se pasea y canta.",
+    "butler.working": "Recoge solo todo lo que madura, también con el juego cerrado, y sin gastar energía.",
+    "butler.status_going": "Ahora mismo: va a recoger una cosecha.",
+    "butler.status_sing": "Ahora mismo: se pasea y canta.",
+    "butler.count": "Cosechas recogidas: {0}",
+    "butler.away": "La última vez que no estabas recogió {0} cosechas.",
+    "butler.parts": "Objetos para reclutarlo ({0}/{1})",
+    "butler.place": "{0} (nv. {1})",
+    "butler.where": "Sale en: {0} · {1}% en cada hallazgo",
+    "butler.have": "¡Ya lo tienes!",
+    "butler.hint": "Se encuentran en aventura, como hallazgo y solo en esos sitios. Cada uno sale una sola vez. Las habilidades de cosas raras ayudan.",
+    "butler.price": "Precio:",
+    "butler.recruit": "Reclutar al Paissa",
+    "butler.sure": "¿Seguro? Pulsa otra vez",
+    "butler.done": "¡El Paissa ya trabaja en tu huerto, kupo!",
+    "butler.need_parts": "Te faltan objetos: se encuentran en aventura.",
+    "butler.need_nuts": "Te faltan nueces de oro.",
+    "pp.pp_whistle": "Silbato de mayordomo",
+    "pp.pp_whistle.desc": "Un silbato plateado. Dicen que solo los Paissa lo oyen.",
+    "pp.pp_bowtie": "Pajarita de seda real",
+    "pp.pp_bowtie.desc": "La pajarita de un mayordomo de verdad. Muy elegante.",
+    "pp.pp_nest": "Nido de paja trenzada",
+    "pp.pp_nest.desc": "Un nidito calentito con un huevo moteado. A un Paissa le encantaría.",
+    "pp.pp_feather": "Pluma dorada de Paissa",
+    "pp.pp_feather.desc": "Brilla como el sol. Cayó de un Paissa muy importante.",
+    "pp.pp_score": "Partitura de la canción del Paissa",
+    "pp.pp_score.desc": "La canción que cantan los Paissa cuando son felices.",
+    "adv.paissa_word": "objeto del Paissa",
+    "adv.paissa_count": "Objetos del Paissa: {0}/{1}. Míralos en Huerto > Mayordomo.",
+    "achv.paissa_part_1": "¿Y esta pluma?",
+    "achv.paissa_part_1.desc": "Encuentra en aventura un objeto del mayordomo Paissa.",
+    "achv.garden_butler": "Mayordomo con plumas",
+    "achv.garden_butler.desc": "Recluta al mayordomo Paissa para tu huerto.",
+    "achv.garden_butler_100": "Al servicio del huerto",
+    "achv.garden_butler_100.desc": "Tu Paissa recoge 100 cosechas."
+  },
+  "Phrases": {
+    "h_paissa": [
+      "Nuestro Paissa canta mejor que yo... ¡pero yo bailo mejor, kupo!",
+      "El Paissa ha dejado el huerto impecable. ¡Qué mayordomo!",
+      "¿Has visto la pajarita del Paissa? Quiero una igual, kupo.",
+      "El Paissa no se cansa nunca. ¿Qué comerá para tener tanta energía?",
+      "Me gusta trabajar con el Paissa. Él recoge y yo... superviso, kupo.",
+      "El Paissa tararea mientras pasea. Se me ha pegado la canción, kupo.",
+      "Si acaricias al Paissa, te canta algo. ¡Pruébalo!",
+      "Creo que el Paissa y yo ya somos amigos. Me ha guardado la fruta más bonita.",
+      "Shhh... el Paissa está ensayando una canción nueva.",
+      "Un Paissa con pajarita en nuestro huerto. ¡Somos un huerto de lujo, kupo!"
+    ],
+    "h_paissa_pet": [
+      "¡Qué bien canta! Kupo, kupo...",
+      "¡Bravo, Paissa! *aplaude con las alitas*",
+      "¡Yo también quiero mimos, kupo!",
+      "Esa canción me la sé... ¡pa, pa, paaa!",
+      "Le has alegrado el día al Paissa.",
+      "¡Otra, otra! ...bueno, dentro de un ratito."
+    ],
+    "h_butler": [
+      "¡El Paissa lo ha recogido todo mientras no estabas, kupo!",
+      "Nuestro Paissa ha trabajado mucho. ¡La cesta está llena!",
+      "¡Kupo! El mayordomo ha dejado el huerto limpito."
+    ],
+    "h_butler_new": [
+      "¡Tenemos mayordomo, kupo! ¡Y canta muy bien!",
+      "¡Qué Paissa tan elegante! Bienvenido al huerto.",
+      "¡Kupopo! Ahora el Paissa recoge por nosotros."
+    ]
+  }
+}

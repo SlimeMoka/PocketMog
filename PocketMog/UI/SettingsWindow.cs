@@ -171,7 +171,7 @@ public sealed class SettingsWindow : Window
         ImGui.SameLine();
         if ((ImGui.Button(Loc.T("set.redeem_button")) || enter) && Sim.Pet.Created)
         {
-            var result = RedeemCodes.Redeem(Sim, redeemCode, out var nuts, out var stamps, out var items, out var farmLevel, out var fullEnergy, out var adventureDone, out var adventureLevel);
+            var result = RedeemCodes.Redeem(Sim, redeemCode, out var nuts, out var stamps, out var items, out var farmLevel, out var fullEnergy, out var adventureDone, out var adventureLevel, out var butler);
             var gifts = new System.Collections.Generic.List<string>();
             if (nuts > 0)
                 gifts.Add(Loc.T("redeem.nuts", nuts));
@@ -185,6 +185,10 @@ public sealed class SettingsWindow : Window
                 gifts.Add(Loc.T("redeem.energy"));
             if (adventureDone)
                 gifts.Add(Loc.T("redeem.adventure"));
+            if (butler > 0)
+                gifts.Add(Loc.T("redeem.butler_on"));
+            else if (butler < 0)
+                gifts.Add(Loc.T("redeem.butler_off"));
             if (adventureLevel)
                 gifts.Add(Loc.T("redeem.adv_level", Loc.T("adv.role." + Sim.Adventure.Data.Role), Sim.Adventure.Level()));
             redeemMessage = result switch

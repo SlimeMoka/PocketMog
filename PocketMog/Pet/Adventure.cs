@@ -111,6 +111,9 @@ public sealed class AdvEvent
     /// <summary>Mueble único de aventura encontrado (va a la casa).</summary>
     public string? Furniture { get; set; }
 
+    /// <summary>Objeto para reclutar al mayordomo Paissa encontrado.</summary>
+    public string? Paissa { get; set; }
+
     /// <summary>Pregunta respondida (Kind = Choice).</summary>
     public string? Question { get; set; }
 
@@ -189,6 +192,9 @@ public sealed class AdventureResult
     /// <summary>Mueble único que trajo (si encontró uno).</summary>
     public string? Furniture { get; set; }
 
+    /// <summary>Objeto del Paissa que trajo (si encontró uno).</summary>
+    public string? Paissa { get; set; }
+
     /// <summary>Cariño que ganó al volver.</summary>
     public float Love { get; set; }
 
@@ -248,6 +254,9 @@ public sealed class AdventureData
 
     /// <summary>Tesoros encontrados en total.</summary>
     public int TreasuresFound { get; set; }
+
+    /// <summary>Objetos del Paissa que tiene (para reclutar al mayordomo del huerto; se gastan al reclutarlo).</summary>
+    public List<string> PaissaParts { get; set; } = new();
 
     /// <summary>Tipos de tesoro distintos que ha encontrado alguna vez.</summary>
     public HashSet<string> TreasuresSeen { get; set; } = new();
@@ -512,6 +521,20 @@ public static class AdventureCatalog
 
     /// <summary>Probabilidad de que un hallazgo sea el mueble único del sitio (si aún no lo tiene).</summary>
     public const double FurnitureChance = 0.04;
+
+    /// <summary>
+    /// Los cinco objetos para reclutar al mayordomo Paissa del huerto: cada uno sale solo en sus sitios,
+    /// como hallazgo, con esa probabilidad por hallazgo (más con las habilidades de cosas raras),
+    /// y deja de salir cuando ya lo tienes o cuando el Paissa ya trabaja en el huerto.
+    /// </summary>
+    public static readonly (string Id, string[] Places, double Chance)[] PaissaParts =
+    {
+        ("pp_whistle", new[] { "reef", "oasis", "isle" }, 0.05),
+        ("pp_bowtie", new[] { "temple", "citadel" }, 0.05),
+        ("pp_nest", new[] { "crystalcave", "glacier" }, 0.05),
+        ("pp_feather", new[] { "sky", "summit" }, 0.05),
+        ("pp_score", new[] { "starfall" }, 0.03),
+    };
 
     /// <summary>Semilla rara que más sale en cada sitio (las otras también pueden salir).</summary>
     public static readonly Dictionary<string, string> PlaceSeeds = new()
@@ -905,7 +928,9 @@ public sealed class AdventureSim
             {
                 ev.Kind = AdvEventKind.Find;
                 var fr = rng.NextDouble();
-                if (FurnitureOf(place, adv) is { } furn && rng.NextDouble() < AdventureCatalog.FurnitureChance * rareBoost)
+                if (PaissaPartOf(place, adv) is { } part && rng.NextDouble() < part.Chance * rareBoost)
+                    ev.Paissa = part.Id;
+                else if (FurnitureOf(place, adv) is { } furn && rng.NextDouble() < AdventureCatalog.FurnitureChance * rareBoost)
                     ev.Furniture = furn;
                 else if (fr < AdventureCatalog.SeedChance * rareBoost)
                     ev.Seed = RollSeed(place);
@@ -1109,6 +1134,20 @@ public sealed class AdventureSim
             CareInjury((float)(hours * 1.5));
     }
 
+
+    /// <summary>Objeto del Paissa que puede salir en este sitio (si aún no lo tiene ni lo ha encontrado en este viaje).</summary>
+    private (string Id, double Chance)? PaissaPartOf(PlaceDef place, ActiveAdventure trip)
+    {
+        if (sim.Garden.Data.Butler)
+            return null;
+        foreach (var (id, places, chance) in AdventureCatalog.PaissaParts)
+        {
+            if (places.Contains(place.Id) && !Data.PaissaParts.Contains(id) && !trip.Events.Any(e => e.Paissa == id))
+                return (id, chance);
+        }
+
+        return null;
+    }
 
     /// <summary>Mueble único del sitio que aún no tiene (y que no ha encontrado ya en este viaje).</summary>
     private string? FurnitureOf(PlaceDef place, ActiveAdventure trip)
@@ -1375,6 +1414,9 @@ public sealed class AdventureSim
         var furnFound = a.Outcome == AdvOutcome.Fail ? null : a.Events.Select(e => e.Furniture).FirstOrDefault(x => x != null);
         if (furnFound != null)
             sim.Profile.Owned.Add(furnFound);
+        var paissaFound = a.Outcome == AdvOutcome.Fail ? null : a.Events.Select(e => e.Paissa).FirstOrDefault(x => x != null && !Data.PaissaParts.Contains(x));
+        if (paissaFound is { } pf && !sim.Garden.Data.Butler)
+            Data.PaissaParts.Add(pf);
         var xp = a.Outcome == AdvOutcome.Fail ? a.Xp / 3 : a.Xp;
         Data.Xp[a.Role] = Math.Min(AdventureCatalog.XpFor(AdventureCatalog.MaxLevel), Data.Xp.GetValueOrDefault(a.Role) + xp);
         Data.Count++;
@@ -1437,6 +1479,8 @@ public sealed class AdventureSim
             Treasures = treasures,
             Seeds = seedsFound,
             Furniture = furnFound,
+            // Si ya tiene al Paissa, el objeto no se guarda: tampoco se enseña.
+            Paissa = sim.Garden.Data.Butler ? null : paissaFound,
             Love = pet.Affection - before,
             Injured = injured,
         };

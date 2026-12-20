@@ -305,6 +305,15 @@ public sealed class GardenData
 
     public int TreeGolden { get; set; }
 
+    /// <summary>El mayordomo Paissa trabaja en el huerto: recoge solo lo que madura (no planta, no riega, no abona).</summary>
+    public bool Butler { get; set; }
+
+    /// <summary>Cosechas que ha recogido el Paissa en total.</summary>
+    public int ButlerHarvests { get; set; }
+
+    /// <summary>Cosechas que recogió la última vez con el juego cerrado (para contarlo al volver).</summary>
+    public int ButlerAway { get; set; }
+
     /// <summary>Semillas guardadas: cultivo → unidades.</summary>
     public Dictionary<string, int> Seeds { get; set; } = new() { ["coerthas_carrot"] = 3, ["popoto"] = 2 };
 
@@ -410,6 +419,9 @@ public enum GardenEventKind
     CompostCollected,
     TreeGrown,
     TreeFruit,
+    ButlerHarvested,
+    ButlerAway,
+    ButlerJoined,
 }
 
 public readonly record struct GardenEvent(GardenEventKind Kind, int Plot, string? Crop = null, CropQuality Quality = CropQuality.Normal, int Amount = 0);
@@ -516,6 +528,8 @@ public sealed class GardenSim
         var offline = elapsed > 0.2;
         elapsed = Math.Min(elapsed, 72);
         MakeCompost((float)elapsed);
+        var butlerHours = elapsed;
+        var butlerAway = 0;
         GrowOrchard((float)elapsed);
         Raining = raining && !offline;
         if (Raining)
@@ -528,6 +542,25 @@ public sealed class GardenSim
             elapsed -= step;
             for (var i = 0; i < OpenPlots; i++)
                 Grow(i, Data.Plots[i], step, offline, offline ? -1 : hour);
+
+            // Con el juego cerrado, el Paissa recoge cada parcela en cuanto madura (así no se estropea).
+            if (offline && Data.Butler)
+                butlerAway += ButlerHarvestRipe();
+        }
+
+        if (offline)
+        {
+            ButlerTarget = -1;
+
+            // Lo que recogió esta última vez (también 0, para que no se quede un número viejo); solo avisa si recogió algo.
+            if (Data.Butler)
+                Data.ButlerAway = butlerAway;
+            if (butlerAway > 0)
+                Event?.Invoke(new GardenEvent(GardenEventKind.ButlerAway, -1, Amount: butlerAway));
+        }
+        else
+        {
+            ButlerWork(butlerHours);
         }
 
         var growing = Data.Plots.Take(OpenPlots).All(p => !p.Empty && !p.Dead);
@@ -836,9 +869,12 @@ public sealed class GardenSim
         return count;
     }
 
-    public GardenResult Harvest(int index)
+    public GardenResult Harvest(int index) => Harvest(index, false);
+
+    /// <summary>Cosecha una parcela. La del mayordomo Paissa no gasta energía ni necesita al moogle, pero da lo mismo.</summary>
+    private GardenResult Harvest(int index, bool butler, bool quiet = false)
     {
-        if (CanWork(HarvestEnergy) is var can && can != GardenResult.Ok)
+        if (!butler && CanWork(HarvestEnergy) is var can && can != GardenResult.Ok)
             return can;
         if (Plot(index) is not { } p || GardenCatalog.Get(p.Crop) is not { } crop || p.Dead)
             return GardenResult.Nothing;
@@ -884,11 +920,152 @@ public sealed class GardenSim
             p.Fertilized = false;
         }
 
-        Work(HarvestEnergy, GardenSkills.XpHarvest);
-        Event?.Invoke(new GardenEvent(GardenEventKind.Harvested, index, crop.Id, quality, amount));
+        if (butler)
+        {
+            Data.ButlerHarvests++;
+            FarmXp(GardenSkills.XpHarvest);
+            sim.Touch();
+        }
+        else
+        {
+            Work(HarvestEnergy, GardenSkills.XpHarvest);
+        }
+
+        if (!quiet)
+            Event?.Invoke(new GardenEvent(butler ? GardenEventKind.ButlerHarvested : GardenEventKind.Harvested, index, crop.Id, quality, amount));
         if (Level > before)
             Event?.Invoke(new GardenEvent(GardenEventKind.LevelUp, -1, Amount: Level));
         return GardenResult.Ok;
+    }
+
+    // ---------------- Mayordomo Paissa ----------------
+
+    /// <summary>Lo que cuesta reclutar al Paissa (además de los cinco objetos de aventura).</summary>
+    public const int ButlerPrice = 3000;
+
+    /// <summary>Segundos que tarda en ir hasta una parcela madura antes de recogerla.</summary>
+    public const float ButlerWalkSeconds = 3.5f;
+
+    /// <summary>Parcela a la que va a recoger (-1 = ninguna: se pasea y canta).</summary>
+    public int ButlerTarget { get; private set; } = -1;
+
+    /// <summary>Segundos que le quedan para llegar a la parcela.</summary>
+    public float ButlerWalkLeft { get; private set; }
+
+    private float butlerRest;
+
+    /// <summary>Le faltan objetos o nueces para reclutarlo.</summary>
+    public bool CanRecruitButler => !Data.Butler
+        && AdventureCatalog.PaissaParts.All(p => sim.Adventure.Data.PaissaParts.Contains(p.Id))
+        && sim.Profile.Nuts >= ButlerPrice;
+
+    /// <summary>Recluta al Paissa: gasta las nueces y los cinco objetos.</summary>
+    public GardenResult RecruitButler()
+    {
+        if (Data.Butler)
+            return GardenResult.Nothing;
+        if (!AdventureCatalog.PaissaParts.All(p => sim.Adventure.Data.PaissaParts.Contains(p.Id)))
+            return GardenResult.NoItem;
+        if (sim.Profile.Nuts < ButlerPrice)
+            return GardenResult.NoNuts;
+        sim.Profile.Nuts -= ButlerPrice;
+        foreach (var (id, _, _) in AdventureCatalog.PaissaParts)
+            sim.Adventure.Data.PaissaParts.Remove(id);
+        Data.Butler = true;
+        sim.Touch();
+        Event?.Invoke(new GardenEvent(GardenEventKind.ButlerJoined, -1));
+        return GardenResult.Ok;
+    }
+
+    /// <summary>Para pruebas (código secreto): consigue los cinco objetos y recluta al Paissa sin pagar. Falso si ya lo tenía.</summary>
+    public bool GiveButler()
+    {
+        if (Data.Butler)
+            return false;
+        foreach (var (id, _, _) in AdventureCatalog.PaissaParts)
+            sim.Adventure.Data.PaissaParts.Remove(id);
+        Data.Butler = true;
+        sim.Touch();
+        Event?.Invoke(new GardenEvent(GardenEventKind.ButlerJoined, -1));
+        return true;
+    }
+
+    /// <summary>
+    /// Para pruebas (código secreto): quita el Paissa y lo deja todo como antes de conseguirlo:
+    /// sin objetos, sin cosechas suyas y con el reclutamiento por hacer. Los logros ya ganados se quedan.
+    /// Falso si no había nada que quitar.
+    /// </summary>
+    public bool TakeButler()
+    {
+        var parts = sim.Adventure.Data.PaissaParts;
+        if (!Data.Butler && parts.Count == 0)
+            return false;
+        parts.Clear();
+        Data.Butler = false;
+        Data.ButlerHarvests = 0;
+        Data.ButlerAway = 0;
+        ButlerTarget = -1;
+        ButlerWalkLeft = 0;
+        sim.Touch();
+        return true;
+    }
+
+    /// <summary>
+    /// El Paissa trabaja: con el juego abierto va a cada parcela madura (tarda un poco en llegar) y la recoge;
+    /// con el juego cerrado lo recoge todo de golpe al volver.
+    /// </summary>
+    private int ButlerHarvestRipe()
+    {
+        var n = 0;
+        for (var i = 0; i < OpenPlots; i++)
+        {
+            if (IsRipe(i) && Harvest(i, true, quiet: true) == GardenResult.Ok)
+                n++;
+        }
+
+        return n;
+    }
+
+    private void ButlerWork(double hours)
+    {
+        if (!Data.Butler)
+            return;
+
+        var seconds = (float)(hours * 3600);
+        if (ButlerTarget >= 0)
+        {
+            if (!IsRipe(ButlerTarget))
+            {
+                ButlerTarget = -1;
+                return;
+            }
+
+            ButlerWalkLeft -= seconds;
+            if (ButlerWalkLeft <= 0)
+            {
+                Harvest(ButlerTarget, true);
+                ButlerTarget = -1;
+                butlerRest = 1.5f;
+            }
+
+            return;
+        }
+
+        if (butlerRest > 0)
+        {
+            butlerRest -= seconds;
+            return;
+        }
+
+        for (var i = 0; i < OpenPlots; i++)
+        {
+            if (IsRipe(i))
+            {
+                ButlerTarget = i;
+                ButlerWalkLeft = ButlerWalkSeconds;
+                break;
+            }
+        }
     }
 
     public int HarvestAll()

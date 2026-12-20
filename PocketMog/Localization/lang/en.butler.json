@@ -1,0 +1,78 @@
+{
+  "Strings": {
+    "butler.tab": "Butler",
+    "redeem.butler_on": "all 5 items and the Paissa butler recruited for free",
+    "redeem.butler_off": "Paissa butler removed: it can be earned again",
+    "butler.pet_tip": "Pet the Paissa: it will sing you a song.",
+    "butler.pet_wait": "The Paissa is resting its voice. You can pet it again in {0} s.",
+    "butler.title": "Paissa butler",
+    "butler.title_have": "Your Paissa butler",
+    "butler.intro": "A Paissa in a bow tie can work in your garden. It collects everything that ripens on its own, even with the game closed, without using your moogle's energy. It doesn't plant, water or fertilize: that's still up to you. When there's nothing to collect, it walks around and sings.",
+    "butler.working": "It collects everything that ripens on its own, even with the game closed, without using energy.",
+    "butler.status_going": "Right now: going to collect a harvest.",
+    "butler.status_sing": "Right now: walking around and singing.",
+    "butler.count": "Harvests collected: {0}",
+    "butler.away": "Last time you were away it collected {0} harvests.",
+    "butler.parts": "Items to recruit it ({0}/{1})",
+    "butler.place": "{0} (lv. {1})",
+    "butler.where": "Found in: {0} · {1}% per find",
+    "butler.have": "You have it!",
+    "butler.hint": "They're found on adventures, as finds, and only in those places. Each one is found only once. Rare-find skills help.",
+    "butler.price": "Price:",
+    "butler.recruit": "Recruit the Paissa",
+    "butler.sure": "Sure? Click again",
+    "butler.done": "The Paissa now works in your garden, kupo!",
+    "butler.need_parts": "You're missing items: they're found on adventures.",
+    "butler.need_nuts": "You're missing golden nuts.",
+    "pp.pp_whistle": "Butler's whistle",
+    "pp.pp_whistle.desc": "A silver whistle. They say only Paissa can hear it.",
+    "pp.pp_bowtie": "Royal silk bow tie",
+    "pp.pp_bowtie.desc": "A real butler's bow tie. Very elegant.",
+    "pp.pp_nest": "Braided straw nest",
+    "pp.pp_nest.desc": "A cozy little nest with a speckled egg. A Paissa would love it.",
+    "pp.pp_feather": "Golden Paissa feather",
+    "pp.pp_feather.desc": "It shines like the sun. It fell from a very important Paissa.",
+    "pp.pp_score": "Paissa song sheet",
+    "pp.pp_score.desc": "The song Paissa sing when they're happy.",
+    "adv.paissa_word": "Paissa item",
+    "adv.paissa_count": "Paissa items: {0}/{1}. See them in Garden > Butler.",
+    "achv.paissa_part_1": "Whose feather is this?",
+    "achv.paissa_part_1.desc": "Find a Paissa butler item on an adventure.",
+    "achv.garden_butler": "Feathered butler",
+    "achv.garden_butler.desc": "Recruit the Paissa butler for your garden.",
+    "achv.garden_butler_100": "At the garden's service",
+    "achv.garden_butler_100.desc": "Your Paissa collects 100 harvests."
+  },
+  "Phrases": {
+    "h_paissa": [
+      "Our Paissa sings better than me... but I dance better, kupo!",
+      "The Paissa left the garden spotless. What a butler!",
+      "Have you seen the Paissa's bow tie? I want one just like it, kupo.",
+      "The Paissa never gets tired. What does it eat to have so much energy?",
+      "I like working with the Paissa. It harvests and I... supervise, kupo.",
+      "The Paissa hums while it walks. Now the song is stuck in my head, kupo.",
+      "If you pet the Paissa, it sings you something. Try it!",
+      "I think the Paissa and I are friends now. It saved me the prettiest fruit.",
+      "Shhh... the Paissa is rehearsing a new song.",
+      "A Paissa in a bow tie in our garden. We're a luxury garden, kupo!"
+    ],
+    "h_paissa_pet": [
+      "It sings so well! Kupo, kupo...",
+      "Bravo, Paissa! *claps with its little wings*",
+      "I want cuddles too, kupo!",
+      "I know that song... pa, pa, paaa!",
+      "You made the Paissa's day.",
+      "Again, again! ...well, in a little while."
+    ],
+    "h_butler": [
+      "The Paissa collected everything while you were away, kupo!",
+      "Our Paissa worked hard. The basket is full!",
+      "Kupo! The butler left the garden all tidy."
+    ],
+    "h_butler_new": [
+      "We have a butler, kupo! And it sings so well!",
+      "What an elegant Paissa! Welcome to the garden.",
+      "Kupopo! Now the Paissa collects for us."
+    ]
+  }
+}

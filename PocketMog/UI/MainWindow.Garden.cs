@@ -225,6 +225,7 @@ public sealed partial class MainWindow
             (FontAwesomeIcon.PaintBrush, Loc.T("garden.tab_decor")),
             (FontAwesomeIcon.ProjectDiagram, SkillsTabLabel()),
             (FontAwesomeIcon.Tree, OrchardTabLabel()),
+            (FontAwesomeIcon.Feather, ButlerTabLabel()),
         };
         gardenSub = PillTabs("gardentabs", sub, gardenSub);
         ImGui.Separator();
@@ -251,6 +252,9 @@ public sealed partial class MainWindow
                 break;
             case OrchardSub:
                 DrawOrchard();
+                break;
+            case ButlerSub:
+                DrawButler();
                 break;
             default:
                 DrawSkills();

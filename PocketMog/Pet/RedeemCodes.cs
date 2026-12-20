@@ -22,7 +22,8 @@ public static class RedeemCodes
     /// <param name="FullEnergy">Rellena la energía del moogle al 100 %.</param>
     /// <param name="FinishAdventure">Termina ya la aventura en curso (para pruebas).</param>
     /// <param name="AdventureLevel">Sube el rol de aventura actual a este nivel si está por debajo (para pruebas).</param>
-    private sealed record Reward(int Nuts = 0, int Stamps = 0, string[]? Items = null, int FarmLevel = 0, bool Reusable = false, bool FullEnergy = false, bool FinishAdventure = false, int AdventureLevel = 0);
+    /// <param name="Butler">1: da los objetos del Paissa y lo recluta gratis. -1: lo quita y lo deja todo como antes de conseguirlo (para pruebas).</param>
+    private sealed record Reward(int Nuts = 0, int Stamps = 0, string[]? Items = null, int FarmLevel = 0, bool Reusable = false, bool FullEnergy = false, bool FinishAdventure = false, int AdventureLevel = 0, int Butler = 0);
 
     private static readonly Dictionary<string, Reward> Codes = new()
     {
@@ -33,6 +34,8 @@ public static class RedeemCodes
         ["e614447aa58462a75bcb57a991a1a5ff493e3723724d03c98f40787bc98a3c1b"] = new(Nuts: 1000, Reusable: true),
         ["723535b50fa125370256927e40617dced7473da30d173f940406691a560741b2"] = new(Reusable: true, FinishAdventure: true),
         ["d64526e0b6e66c5d26d1f87065eda20c03029ec0f55c340cc06025ad63f13506"] = new(Reusable: true, AdventureLevel: 6),
+        ["ced365d6780c80ff015030cf39c37988b8401a66b642310a08aaf2642cdd48f8"] = new(Reusable: true, Butler: 1),
+        ["5395b92924a0afac50d6dcc7006024d4d032debdb4ade015bb9fc30426a278f1"] = new(Reusable: true, Butler: -1),
     };
 
     private static string Hash(string code)
@@ -64,8 +67,9 @@ public static class RedeemCodes
     }
 
     /// <summary>Canjea un código. Devuelve lo que ha dado (nueces, sellos y objetos) para el mensaje.</summary>
-    public static RedeemResult Redeem(PetSim sim, string code, out int nuts, out int stamps, out string[] items, out int farmLevel, out bool fullEnergy, out bool adventureDone, out bool adventureLevel)
+    public static RedeemResult Redeem(PetSim sim, string code, out int nuts, out int stamps, out string[] items, out int farmLevel, out bool fullEnergy, out bool adventureDone, out bool adventureLevel, out int butler)
     {
+        butler = 0;
         adventureLevel = false;
         fullEnergy = false;
         adventureDone = false;
@@ -86,6 +90,12 @@ public static class RedeemCodes
             adventureDone = sim.Adventure.FinishNow();
         if (reward.AdventureLevel > 0)
             adventureLevel = sim.Adventure.RaiseTo(reward.AdventureLevel);
+
+        // El mayordomo Paissa (para pruebas): reclutado gratis o quitado del todo.
+        if (reward.Butler > 0 && sim.Garden.GiveButler())
+            butler = 1;
+        else if (reward.Butler < 0 && sim.Garden.TakeButler())
+            butler = -1;
 
         // Energía al máximo (se despierta si estaba durmiendo).
         if (reward.FullEnergy && !sim.IsEgg)

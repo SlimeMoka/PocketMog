@@ -1,0 +1,430 @@
+{
+  "Phrases": {
+    "adv_leave": [
+      "Time to wing it! Literally, I've got wings.",
+      "*adjusts backpack* Light luggage, brave heart, double snacks.",
+      "Map, snacks and courage. Courage is the lightest thing in here, kupo.",
+      "See you later, adventurer! In a while, treasure pile, kupo!"
+    ],
+    "adv_walk": [
+      "Walking at moogle pace: short steps, big style, kupo.",
+      "All this walking is giving me adventure calluses. Callus-thenics!",
+      "This road has more twists than my blanket at night, kupo.",
+      "*hums* Step by step and nut by nut, my backpack's getting full... ish.",
+      "Lost? Me? No, I'm exploring with a flexible route. Totally different.",
+      "I've walked so far I don't know if I'm coming or going, kupo."
+    ],
+    "adv_place_meadow": [
+      "This meadow is grass-tastic, kupo! Flowers, sunshine, zero monsters.",
+      "I'm having a field day! Get it? Because it's a field."
+    ],
+    "adv_place_forest": [
+      "I can't see the forest for the trees. Or the exit, kupo.",
+      "These trees are so tall. They must be pining for the clouds."
+    ],
+    "adv_place_coast": [
+      "I waved at the sea and the sea waved back, kupo!",
+      "I'm having a whale of a time! No whales, though. Just crabs."
+    ],
+    "adv_place_cave": [
+      "I've hit rock bottom! Well, cave bottom. It's quite nice, kupo.",
+      "I'm not scared of the dark. I'm just being extra cave-ful."
+    ],
+    "adv_place_ruins": [
+      "These ruins look a bit... ruined, kupo. Fair enough, with that name.",
+      "A fallen column. It just couldn't handle the pressure."
+    ],
+    "adv_place_mountain": [
+      "Climbing this is an uphill battle. Very literally uphill, kupo.",
+      "I'm peaking! Well, almost at the peak. Nearly peaking."
+    ],
+    "adv_win": [
+      "Victory! I gave it a proper pom-pummeling, kupo!",
+      "Knocked it out! K.O. stands for Kupo Out, didn't you know?",
+      "*dusts self off* Easy as pie. Speaking of pie, I'm hungry.",
+      "Won again! I'm on a winning streak. A winning squeak, kupo."
+    ],
+    "adv_lose": [
+      "I came to dish it out and got served instead, kupo.",
+      "I bit the dust. Zero stars, would not recommend.",
+      "*rubs bump* This isn't a loss. It's a delayed win, kupo."
+    ],
+    "adv_find": [
+      "New gear! Fits like a glove... like a helm on a pompom, kupo.",
+      "Finders keepers, wearers... very fashionable."
+    ],
+    "adv_treasure": [
+      "Treasure! Now that's what I call a golden opportunity, kupo.",
+      "It's shinier than my eyes when I spot a kupo nut."
+    ],
+    "adv_rest": [
+      "Taking a short break. Short, like me, kupo.",
+      "*lies by the campfire* Just resting my eyes... and my wings... and my pompom..."
+    ],
+    "adv_retreat": [
+      "I'm retreating... with dignity. And a limp, kupo.",
+      "He who flies away lives to fly another day, kupo!"
+    ],
+    "adv_back_success": [
+      "I'm back! Loaded up like a pack chocobo on moving day, kupo.",
+      "Mission accomplished! Now for the hardest quest of all: the nap.",
+      "Home again, with a full bag and an even fuller heart, kupo."
+    ],
+    "adv_back_partial": [
+      "Half a success beats a whole lot of nothing, right, kupo?",
+      "Half-way home, half-full bag. I'm a glass-half-full moogle."
+    ],
+    "adv_back_fail": [
+      "I went out for riches and came back with bruises. Not the same, kupo...",
+      "*hangs head* Empty paws, squished pompom."
+    ],
+    "adv_back_recalled": [
+      "Coming, coming! You cut my adventure in half like a sandwich, kupo.",
+      "Well, that was an express-venture. Very express. Too express.",
+      "Missed me that much? Fine, you're forgiven. But you owe me a nut, kupo."
+    ],
+    "adv_role_Tank": [
+      "I'm a tank: full of defense, empty of fear. Well, half-empty, kupo.",
+      "I'm tougher than week-old bread, kupo.",
+      "My shield and I are inseparable. Shield-mates for life!",
+      "Hit me instead, I'm totally critter-proof, kupo.",
+      "Careful with my hugs: they're armor-plated.",
+      "I'm wearing so much metal I go clonk when I walk, kupo.",
+      "Enemies look at me and think: tough nut to crack. And they're right.",
+      "I taunt, they take the bait. The bait is my shield, kupo."
+    ],
+    "adv_role_Healer": [
+      "Prevention beats cure... but if you need a cure, I'm here, kupo.",
+      "I've got a potion for everything. Except boredom.",
+      "Healer by trade, moogle at heart, kupo.",
+      "A scratch, a bandage. A bump, a kiss. That's my method.",
+      "I keep everyone heal-thy and happy, kupo.",
+      "My staff doesn't hit, it pats. Sometimes it pats hard.",
+      "I heal so fast the wounds don't even notice, kupo.",
+      "I carry enough bandages to wrap a whole chocobo."
+    ],
+    "adv_role_Melee": [
+      "I fight body to body... even if my body is tiny, kupo.",
+      "Punch first, ask questions later. Or never.",
+      "Straight to the point. Pointy fists included, kupo.",
+      "My fists move faster than my thoughts. That explains a lot.",
+      "Up close it's scarier, but the hits land better, kupo.",
+      "A punch here, a kick there... I'm a pompom tornado!",
+      "I love going face to face. Well, face to knee, I'm short, kupo.",
+      "If my fist can't reach it, my enthusiasm will."
+    ],
+    "adv_role_Ranged": [
+      "Bullseye on the first try! Well, the third, but who's counting, kupo.",
+      "From afar, everything's clearer. Especially danger.",
+      "Eagle eyes and moogle wings. A winning combo, kupo.",
+      "I keep my distance... from critters, not from you, kupo.",
+      "I aim high: treasure, clouds and your approval.",
+      "Shoot and hide, shoot and hide. It's an art form, kupo.",
+      "Enemies never see it coming. I do: it's coming from me.",
+      "My aim is on point today. Arrow point, kupo."
+    ],
+    "adv_role_Caster": [
+      "I have a spell for every occasion. And a spare one, kupo.",
+      "Magic is my strong suit. Muscles are my weak suit, kupo.",
+      "I cast a fireball and a snowball. They cancelled out.",
+      "I'm never late. My teleport just takes the scenic route, kupo.",
+      "My wand and I are on the same wavelength. A magic one.",
+      "If I focus too hard, my pompom starts smoking, kupo.",
+      "I study so much I dream in runes.",
+      "Fragile? I'm delicate. And dangerous. Handle with care, kupo."
+    ],
+    "adv_q_good": [
+      "Risky and rewarding! Luck's on our side today, kupo.",
+      "Bingo! That hunch was spot on.",
+      "No risk, no reward... and I got the reward, kupo!",
+      "*hops around* That went wonderfully! We're a legendary team.",
+      "That went nuts! In the best way, kupo.",
+      "Your idea plus my courage: a smashing success!"
+    ],
+    "adv_q_bad": [
+      "Well, that backfired. And it fired back hard, kupo.",
+      "Took a tumble. Note to self: do NOT do that again.",
+      "*rubs bump* That plan hit a bump. On my head, kupo.",
+      "Calculated risk... badly calculated, kupo.",
+      "Nothing a hug and a bandage can't fix.",
+      "Lesson learned: not all that glitters is a good idea, kupo."
+    ],
+    "adv_q_nothing": [
+      "Much ado about nothing. Literally nothing, kupo.",
+      "I looked under every rock. Just found more rocks.",
+      "Nothing here, nothing there... and no magic trick either, kupo.",
+      "Came up empty-pawed. My pompom is disappointed.",
+      "I went all in and came out with nothing in, kupo."
+    ],
+    "adv_q_rest": [
+      "One quick nap and I'm a new moogle. Same moogle, but rested, kupo.",
+      "Batteries recharged. Moogle at a hundred percent!",
+      "Resting takes courage too, you know, kupo.",
+      "*stretches* What a restorative nap. It restored even my pompom.",
+      "Recharged and ready. Let the critters tremble... right after this yawn."
+    ],
+    "adv_q_calm": [
+      "Better a careful moogle than a bandaged one, kupo.",
+      "Slow and steady wins the race. Or at least finishes it.",
+      "Playing it safe is boring, but I'll arrive in one piece. Pompom included, kupo.",
+      "Safety first, snacks second.",
+      "No gambles today. I'm saving my luck for later, kupo."
+    ],
+    "adv_eat": [
+      "This is finger-licking good! Wing-licking, actually, kupo.",
+      "Foraged food tastes better. It tastes like 'I earned this'.",
+      "*munch munch* Full belly, happy moogle.",
+      "A full tummy makes a braver adventurer, kupo.",
+      "Snack attack! Adventure fuel acquired.",
+      "Eating this makes me strong as an oak. An acorn-sized oak, kupo."
+    ],
+    "adv_heal": [
+      "Wound healed, moogle ready. Next, kupo!",
+      "*sparkle* Whatever knocks me down, I patch right up.",
+      "A bit of white magic and the bump is history, kupo.",
+      "I put on a magic bandage. Like a normal one, but sparklier.",
+      "I'm on the mend. Mend-tally and physically, kupo.",
+      "Heal, shake, carry on. I'm a quick-fix moogle."
+    ],
+    "adv_spec_paladin": [
+      "I'm a paladin: my shield says 'no', my heart says 'I'm here', kupo.",
+      "I carry the light as my banner. And snacks in my backpack.",
+      "An oath is an oath: I'll guard your kupo nut with my life.",
+      "My sword cuts through evil... and through sandwiches, kupo.",
+      "My armor is so holy... wait, is that a hole? Kupo!",
+      "Paladin by day, plushie hugger by night, kupo."
+    ],
+    "adv_spec_warrior": [
+      "My axe and I have a cutting-edge relationship, kupo.",
+      "Got a problem? Axe me about it!",
+      "Berserk! ...which in moogle means 'very cross but very nice', kupo.",
+      "People say I have an edge. My axe has a sharper one.",
+      "I'm a rough, tough, fluffy warrior. Mostly fluffy.",
+      "When I shout, even the trees duck, kupo."
+    ],
+    "adv_spec_whitemage": [
+      "White mage: not a stain on my robe or my record, kupo.",
+      "I heal with flowers, light and a smile. The smile is free.",
+      "My staff has more life in it than a spring garden, kupo.",
+      "If you see me glowing, don't worry: I'm healing someone.",
+      "My robe is pure white. Well, except the grass stains, kupo.",
+      "I'm white-hot at healing! Well, white-warm."
+    ],
+    "adv_spec_astrologian": [
+      "Treasure today? Or a snack? Either way, it's in the cards, kupo.",
+      "My sign is Moogle, with Pompom rising.",
+      "I read the stars and they say 'keep walking'. Very helpful, kupo.",
+      "Shuffle, cut, deal... luck for everyone!",
+      "When the stars align, I align with them, kupo.",
+      "I'm truly star-struck. A tiny star fell on my head, kupo."
+    ],
+    "adv_spec_monk": [
+      "Fists of iron, heart of cotton, kupo.",
+      "I meditate so deeply I sometimes fall asleep. Advanced meditation.",
+      "I've got a lot of punch-ality, kupo.",
+      "One precise punch beats a thousand. But a thousand is fun too, kupo.",
+      "I'm at peace with myself. With the critters, less so.",
+      "Hiyaa! Flying kick... I have wings, so it's a bit of a cheat, kupo."
+    ],
+    "adv_spec_ninja": [
+      "I'm so stealthy sometimes even I can't find me, kupo.",
+      "Now you see me, now you... still see me. The pompom's a bit bright.",
+      "*vanishes* ...*reappears* Sorry, forgot my backpack.",
+      "My secret technique: pretending to be a bush. Never fails, kupo.",
+      "Ninjas make no noise. Except my pompom: boing.",
+      "A ninja never reveals secrets. But here's one: I'm nuts about kupo nuts."
+    ],
+    "adv_spec_bard": [
+      "I play my bow like a harp. The arrows come out with a tune, kupo.",
+      "Every arrow carries a note. Hit them all and you get a chord.",
+      "My audience is the trees. No applause, but no booing either, kupo.",
+      "My songs never fall flat. Sometimes sharp, but never flat.",
+      "This trip has rhythm: step, step, arrow, kupo!",
+      "I'm a high-flying bard. Literally, I have wings, kupo."
+    ],
+    "adv_spec_machinist": [
+      "I've got a screw loose. No, really, has anyone seen a screw? Kupo.",
+      "My turret and I make a great team: it shoots, I cheer.",
+      "If something breaks, I give it a little tap. Advanced engineering, kupo.",
+      "Beep, boop, kupo! That's how my machines say they're happy.",
+      "I'm all geared up! Every cog in place, kupo.",
+      "I invented a steam-powered nutcracker. My masterpiece."
+    ],
+    "adv_spec_blackmage": [
+      "My magic is on fire. Literally, mind the pompom, kupo.",
+      "I'm a black mage with a rainbow heart.",
+      "Ice for the smarty-pants, fire for the pests. For you, hugs, kupo.",
+      "My hat is pointy so the magic can come out the top.",
+      "When I cast lightning my fur stands on end. Shocking, kupo!",
+      "I'm not angry, I'm just charging a spell."
+    ],
+    "adv_spec_summoner": [
+      "I summon a buddy and it comes running. Wish kupo nuts did that.",
+      "I'm summoning my courage! And a phoenix, while I'm at it, kupo.",
+      "Why travel alone when I can summon company, kupo?",
+      "My carbuncle and I compete over who's cuter. I win, kupo.",
+      "I always say 'please' when I summon. Manners first.",
+      "Open the book, say the words and ta-da! A scaly friend."
+    ],
+    "adv_place_hills": [
+      "Up the hill, down the hill... I'm a moogle yo-yo, kupo.",
+      "The wind messed up my fur. Today is a bad pompom day.",
+      "I'm lying here watching clouds. One looks like a kupo nut.",
+      "The grass here is golden. Shame you can't sell it, kupo.",
+      "If I spread my wings, the wind carries me. Gliding!",
+      "I'm over the hill! ...no wait, I'm still young, kupo."
+    ],
+    "adv_place_flowerfield": [
+      "So much lavender I smell like fresh laundry, kupo.",
+      "The bees and I have a deal: they buzz, I don't bother them.",
+      "A sea of purple. If I fall in, I'll drown in perfume, kupo.",
+      "I'm having a real purple patch! Get it? The field is purple, kupo.",
+      "This place is the pick of the bunch.",
+      "A bee mistook me for a flower. I am pretty bee-utiful, kupo."
+    ],
+    "adv_place_deepwood": [
+      "It's so dark here even my shadow got lost, kupo.",
+      "The wolves howl at the moon. I howl at my lunchbox.",
+      "This forest is so deep it has a basement, kupo.",
+      "A tree creaked. I said 'bless you'. No reply.",
+      "Deeper and deeper... I'm not out of the woods yet, kupo.",
+      "If a tree falls and nobody's around, I hear it. And run."
+    ],
+    "adv_place_swamp": [
+      "I'm up to my neck in mud. Well, up to my pompom, kupo.",
+      "The frogs say 'ribbit', I say 'kupo'. It's a toad-ally fair trade.",
+      "I'm feeling a bit bogged down here, kupo.",
+      "The fog is so thick I could slice it with my weapon.",
+      "A frog stuck its tongue out at me. How rude, kupo.",
+      "It smells like swamp, tastes like swamp... don't ask how I know."
+    ],
+    "adv_place_mushwood": [
+      "There's not mush room in here... wait, there's loads of mushroom, kupo!",
+      "I sat on a mushroom and it said 'hey'. Sorry, kupo.",
+      "These mushrooms are real fun-gis: they glow all night!",
+      "A walking mushroom just overtook me. Speedy spore, kupo!",
+      "So many mushrooms, it's like a forest of umbrellas.",
+      "I'm a little mushroom of an adventurer: small, but I've got a cap, kupo."
+    ],
+    "adv_place_desert": [
+      "It's so hot I'm thinking about a summer pompom trim, kupo.",
+      "This place is so empty it's deserted. Well, it IS a desert.",
+      "A scorpion gave me a look. I gave it a worse one, kupo.",
+      "The dunes keep moving. Or I'm the one getting lost, kupo.",
+      "I need water... shade... a fan... a cloud.",
+      "There's no place like dune... I mean home, kupo."
+    ],
+    "adv_place_reef": [
+      "The fish look at me like I'm the weird one, kupo.",
+      "More colors here than in my crayon box.",
+      "A clownfish told me a joke. It was a bit fishy, kupo.",
+      "The coral is like a garden, just very soggy.",
+      "This reef is shore pretty. Water you waiting for, kupo?",
+      "A turtle swam by. Slow, calm and totally shell-axed."
+    ],
+    "adv_place_mine": [
+      "Dig, dig, dig... this place is a gold mine! Literally, kupo.",
+      "I hopped in a minecart. It has no brakes. No braaakes, kupo!",
+      "I'm really digging this place. Get it? Digging.",
+      "I found a nugget. I'll call it Nugget. It's mine, all mine, kupo!",
+      "A salamander offered me a light. Kind, but I didn't ask for one.",
+      "This tunnel has more bends than my handwriting, kupo."
+    ],
+    "adv_place_oasis": [
+      "This oasis is a real well of happiness, kupo.",
+      "Dipped my feet in the water... ahhh, bliss!",
+      "A wild chocobo is drinking next to me. Cheers, kupo!",
+      "I pinched myself in case it's a mirage. Ouch. It's real, kupo.",
+      "These dates are lovely. Best dates I've ever had.",
+      "If I stay any longer I'll grow roots like the palm trees, kupo."
+    ],
+    "adv_place_isle": [
+      "The sunset lasts so long it should be called a sun-sit, kupo.",
+      "I made a treasure map. X marks where I left my sandwich.",
+      "All hands on deck! ...and on that coconut palm, kupo.",
+      "I fancy wearing an eye patch. I only have bandages, though.",
+      "This isle is in the middle of nowhere, and nowhere is gorgeous. Isle be back, kupo!",
+      "I buried a kupo nut. Now I'm a pirate with my own treasure. Arrr!"
+    ],
+    "adv_place_temple": [
+      "Everything shines so much I feel like a golden moogle. Solid gold, kupo.",
+      "I dodged a trap. And another. The third one, not so much, kupo.",
+      "The statues are watching me. I'm standing up straight, just in case.",
+      "This temple is sun-believable, kupo!",
+      "If I step on the wrong tile, does a boulder drop? Jumping it, kupo.",
+      "It smells of incense and centuries. Centuries smell like dust."
+    ],
+    "adv_place_bog": [
+      "This bog is darker than the bottom of my backpack, kupo.",
+      "Something brushed my foot. I'm going to pretend it was seaweed.",
+      "I'm sinking... into despair. And into mud, kupo.",
+      "The bog goes glub, glub. I think it's hungry.",
+      "This isn't your bog-standard walk, kupo.",
+      "Brave, yes, but with my wings tucked in nice and tight."
+    ],
+    "adv_place_crystalcave": [
+      "The cave sings and I do the backing vocals. Kuuupooo!",
+      "These crystals are so clear. Very transparent about their feelings.",
+      "I look into a crystal and I come out blue. Blue suits me, kupo.",
+      "I tap a crystal: ding. Another: dong. I'm a musician, kupo!",
+      "This place is a real gem. Literally full of gems, kupo.",
+      "Careful! Break a crystal and it's seven years of bad luck, kupo!"
+    ],
+    "adv_place_glacier": [
+      "It's freezing. Good thing I'm extremely fluffy, kupo.",
+      "I tried ice skating. The ice won by a landslide.",
+      "Chill out, moogle, chill out... too late, I'm already chilled, kupo.",
+      "My nose is an icicle. It's the only bit sticking out.",
+      "A yeti made a snowball. Is that a threat or a game? Kupo...",
+      "Ice to meet you, glacier! Snow problem at all, kupo."
+    ],
+    "adv_place_volcano": [
+      "Things are really heating up here. And I mean really, kupo.",
+      "The lava bubbles like stew. Stew I'm not tasting.",
+      "A little drake puffed smoke at me. I think it was a hello, kupo.",
+      "Sparks are coming off my pompom! Fire, fire, kupo!",
+      "My feet are getting toasted, kupo.",
+      "This volcano roars a lot, but I roar louder. Kupooo!"
+    ],
+    "adv_place_citadel": [
+      "This castle fell, but it still has class. Upper class, tower class, kupo.",
+      "The suits of armor keep watch. I bow to them, just in case.",
+      "I put on the crown of... oh no, it's a bucket, kupo.",
+      "Everything has a crest here. The doors. Even the spoons.",
+      "A forgotten kingdom... but I'll remember it, kupo.",
+      "The guardians never sleep. They must be real knight owls."
+    ],
+    "adv_place_sky": [
+      "I've got my head in the clouds. And my wings, and my pompom, kupo.",
+      "The islands float. I float. We're neighbors, kupo.",
+      "The ground is way below my expectations here. And my feet.",
+      "I touched a cloud: it's like cotton candy, minus the candy.",
+      "Looking down makes me dizzy. So I look up... more sky, kupo!",
+      "Moogles belong in the sky. Here, the sky's the limit, kupo!"
+    ],
+    "adv_place_ashland": [
+      "Everything here is in ashes. I'm not, so far, kupo.",
+      "A dragon sneezed. Now there's one less tree.",
+      "Tiptoeing so I don't wake anyone with scales, kupo.",
+      "The air tastes like charcoal. And danger.",
+      "I touched an ember. Ouch. I'm totally ash-amed of myself, kupo.",
+      "Not a speck of green. I even miss the swamp mushrooms."
+    ],
+    "adv_place_summit": [
+      "I'm at the peak of my career. And the mountain, kupo.",
+      "This view is peak performance, kupo.",
+      "If I shout, can you hear me at home? HELLOOO, kupo!",
+      "I made it to the top. Now I have to go back down... ugh.",
+      "The sky is so close I tickled it.",
+      "The air up here is thin. Like my patience for climbing, kupo."
+    ],
+    "adv_place_starfall": [
+      "A star fell and made a wish on ME. Backwards, kupo!",
+      "This place is stellar. No other word for it.",
+      "I'm saving some stardust. For sneezing in style, kupo.",
+      "The stars are so close I'm naming them. That one's Nut.",
+      "If stars fall, who picks them up? Me: the celestial sweeper, kupo.",
+      "I'm the star of the show here! Well, one of many, kupo."
+    ]
+  }
+}

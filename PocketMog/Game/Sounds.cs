@@ -124,6 +124,22 @@ public sealed class Sounds : IDisposable
         }
     }
 
+    /// <summary>Uno de los cantos del mayordomo Paissa (al acariciarlo en el huerto). Corta lo que estuviera sonando.</summary>
+    public void PlayPaissa(int version)
+    {
+        if (!config.Sounds || config.SoundVolume <= 0 || !Plugin.InGame)
+            return;
+        try
+        {
+            PlayWav(PaissaSong.RenderVersion(version, config.SoundVolume / 100f));
+            lastPlayed = DateTime.UtcNow;
+        }
+        catch (Exception ex)
+        {
+            log.Warning(ex, "No se pudo reproducir el canto del Paissa");
+        }
+    }
+
     /// <summary>Efecto de sonido del chat del juego (&lt;se.1&gt; a &lt;se.16&gt;), para los logros.</summary>
     public void PlayChat(int effect)
     {

@@ -228,7 +228,7 @@
     "adv.q_hint_scene": "(double-click to answer)",
     "adv.q_left": "If you don't answer, {0} will decide in {1}.",
     "adv.q_you": "You chose: \"{1}\".",
-    "adv.q_auto": "You didn't answer and {0} chose: \"{1}\".",
+    "adv.q_auto": "You didn't answer, so {0} chose on its own: \"{1}\".",
     "adv.q_res.calm": "It went calmly (+{0} xp).",
     "adv.q_res.rest": "It rested: it will come back less tired.",
     "adv.q_res.found": "It found something!",

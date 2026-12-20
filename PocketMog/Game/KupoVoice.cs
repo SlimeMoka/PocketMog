@@ -232,7 +232,7 @@ public static class KupoVoice
         return ToWav(samples, gain);
     }
 
-    private static byte[] ToWav(float[] samples, float gain)
+    internal static byte[] ToWav(float[] samples, float gain)
     {
         using var ms = new MemoryStream(44 + (samples.Length * 2));
         using var w = new BinaryWriter(ms, Encoding.ASCII);

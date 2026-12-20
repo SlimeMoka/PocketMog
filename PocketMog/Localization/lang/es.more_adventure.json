@@ -1,0 +1,430 @@
+{
+  "Phrases": {
+    "adv_leave": [
+      "¡Me voy a correr mundo! Bueno, a volarlo, que corriendo soy un desastre.",
+      "*se ajusta la mochila* Equipaje ligero, corazón valiente y merienda doble.",
+      "Llevo mapa, merienda y valor. El valor es lo que menos pesa, kupo.",
+      "Me voy a buscar fortuna. Si la encuentro, la partimos a medias, kupo."
+    ],
+    "adv_walk": [
+      "Voy a paso de moogle: cortito, pero con mucho estilo, kupo.",
+      "Tanto andar me va a dejar callos de aventurero en las patitas.",
+      "Este camino da más vueltas que yo en la cama, kupo.",
+      "*tararea* Paso a paso, nuez a nuez, se llena la mochila otra vez.",
+      "¿Perdido? Qué va. Estoy explorando sin rumbo fijo, que es muy distinto.",
+      "Llevo tanto andado que ya no sé si voy o vengo, kupo."
+    ],
+    "adv_place_meadow": [
+      "¡Qué prado-raíso, kupo! Flores, solecito y ni un monstruo.",
+      "He deshojado una margarita: me quiere, no me quiere... ¡me quiere el que me cuida, kupo!"
+    ],
+    "adv_place_forest": [
+      "Hay tantos árboles que no veo el bosque. Ni la salida, kupo.",
+      "Las ardillas van de rama en rama. Yo voy de raíz en raíz... y tropiezo."
+    ],
+    "adv_place_coast": [
+      "He saludado al mar y me ha devuelto la ola, kupo.",
+      "El cangrejo va de lado. Yo voy de lado a lado, huyendo de él."
+    ],
+    "adv_place_cave": [
+      "¡Qué estalactitas más titánicas, kupo!",
+      "Me he metido en la boca del lobo. Bueno, de la cueva, pero igual de oscura."
+    ],
+    "adv_place_ruins": [
+      "Estas ruinas están hechas una ruina, kupo. Normal, con ese nombre.",
+      "Hay una columna caída. La pobre no tenía a nadie que la apoyara."
+    ],
+    "adv_place_mountain": [
+      "Esta cuesta me cuesta, kupo. Y cuanto más subo, más me cuesta.",
+      "Paso a paso hago cumbre. Y paso a paso se me hace cuesta arriba."
+    ],
+    "adv_win": [
+      "¡Victoria! A ese le he dado para el pelo... y para el pompón, kupo.",
+      "¡Lo he dejado KO! Kupo Out, como decimos los moogles.",
+      "*se sacude el polvo* Le he dado una lección. Y gratis, que soy muy generoso.",
+      "¡Otra victoria! Hoy estoy que me salgo... del mapa, kupo."
+    ],
+    "adv_lose": [
+      "Venía a dar una paliza y me la han dado a mí, kupo.",
+      "He mordido el polvo. Sabe fatal, no lo recomiendo.",
+      "*se frota el chichón* Esto no es una derrota, es una victoria con retraso, kupo."
+    ],
+    "adv_find": [
+      "¡Equipo nuevo! Me queda como anillo al dedo... o como yelmo al pompón, kupo.",
+      "Quien busca, encuentra. Y quien encuentra, se lo prueba enseguida."
+    ],
+    "adv_treasure": [
+      "¡Un tesoro! Ahora sí que tengo una mochila de oro, kupo.",
+      "Brilla más que mis ojitos cuando ven una nuez, kupo."
+    ],
+    "adv_rest": [
+      "Hago un alto en el camino. Bueno, un bajito, que soy pequeño, kupo.",
+      "*se tumba junto a la hoguera* Me apago un ratito, como las brasas."
+    ],
+    "adv_retreat": [
+      "Me retiro... con dignidad. Y cojeando, kupo.",
+      "Una retirada a tiempo es una victoria. Y esta va muy a tiempo, kupo."
+    ],
+    "adv_back_success": [
+      "¡De vuelta! Vengo más cargado que un chocobo de mudanza, kupo.",
+      "¡Misión cumplida! Ahora toca la misión más difícil: la siesta.",
+      "He vuelto con las alforjas llenas y el corazón contento, kupo."
+    ],
+    "adv_back_partial": [
+      "Medio éxito es mejor que medio nada, ¿no, kupo?",
+      "No la he terminado, pero algo traigo. Algo es algo, dijo el moogle."
+    ],
+    "adv_back_fail": [
+      "Salí a por tesoros y he vuelto con chichones. No es lo mismo, kupo...",
+      "*cabizbajo* Traigo las manos vacías y el pompón chafado."
+    ],
+    "adv_back_recalled": [
+      "¡Ya voy, ya voy! Me has partido la aventura por la mitad, como un bocadillo, kupo.",
+      "Pues ha sido una aventura exprés. Muy exprés. Demasiado exprés.",
+      "¿Tanto me echabas de menos? Vale, te perdono. Pero me debes una nuez, kupo."
+    ],
+    "adv_role_Tank": [
+      "Soy un tanque: lleno de defensa y vacío de miedo. Bueno, medio vacío, kupo.",
+      "Aguanto más que un pan duro, kupo.",
+      "Mi escudo y yo somos inseparables. Hasta dormimos juntos.",
+      "Que me peguen a mí, que estoy hecho a prueba de bichos, kupo.",
+      "Si me das un abrazo, cuidado con la armadura: es un abrazo blindado.",
+      "Llevo tanto metal encima que suena clonc cuando ando, kupo.",
+      "El enemigo me mira y piensa: este es duro de pelar. Y lo soy.",
+      "Yo provoco y los bichos pican. Pican mi escudo, claro, kupo."
+    ],
+    "adv_role_Healer": [
+      "Mejor prevenir que curar... pero si hay que curar, aquí estoy, kupo.",
+      "Tengo una poción para todo. Menos para el aburrimiento.",
+      "Sanador de profesión y moogle de corazón, kupo.",
+      "Un rasguño, una venda. Un chichón, un besito. Así trabajo yo.",
+      "Si te duele, sopla. Y si no se pasa, ya me encargo yo, kupo.",
+      "Mi bastón no pega, acaricia. Bueno, a veces acaricia fuerte.",
+      "Curo tan rápido que las heridas ni se enteran, kupo.",
+      "Llevo tantas vendas que podría envolver a un chocobo entero."
+    ],
+    "adv_role_Melee": [
+      "Voy al cuerpo a cuerpo... aunque mi cuerpo sea pequeñito, kupo.",
+      "Primero pego y luego pregunto. Y pregunto poco.",
+      "Directo al grano. Y si el grano es un monstruo, mejor, kupo.",
+      "Mis puños van más rápido que mis pensamientos. Eso explica muchas cosas.",
+      "De cerca se pasa más miedo, pero se pega mejor, kupo.",
+      "Un golpe aquí, otro allá... ¡soy un torbellino de pompón!",
+      "Me gusta el cara a cara. Bueno, cara a rodilla, que soy bajito, kupo.",
+      "Si no llego con el puño, llego con las ganas."
+    ],
+    "adv_role_Ranged": [
+      "¡Diana a la primera! Bueno, a la tercera, pero quién cuenta, kupo.",
+      "Desde lejos todo se ve más claro. Sobre todo el peligro.",
+      "Vista de águila y alas de moogle. Combinación ganadora, kupo.",
+      "Mantengo las distancias... con los bichos, no contigo, kupo.",
+      "Apunto alto: a los tesoros y a las nubes.",
+      "Disparo y me escondo, disparo y me escondo. Es todo un arte, kupo.",
+      "Los enemigos no saben de dónde les viene. Yo sí: de mí.",
+      "Hoy tengo la puntería muy fina. Fina como una flecha, kupo."
+    ],
+    "adv_role_Caster": [
+      "Tengo un hechizo para cada ocasión. Y uno de repuesto, kupo.",
+      "La magia es mi fuerte. Lo físico es mi flojo, kupo.",
+      "He lanzado una bola de fuego y otra de nieve. Se han anulado.",
+      "Nunca llego tarde: mi teletransporte coge la ruta bonita, kupo.",
+      "Mi varita y yo estamos en la misma onda. Mágica, claro.",
+      "Si me concentro mucho, me sale humito del pompón, kupo.",
+      "Estudio tanto que ya sueño en runas.",
+      "¿Frágil yo? Delicado, que es distinto. Y peligroso, kupo."
+    ],
+    "adv_q_good": [
+      "¡Arriesgar y ganar! Hoy la suerte va de nuestro lado, kupo.",
+      "¡Bingo! Esa corazonada ha sido de diez.",
+      "Quien no arriesga no gana... ¡y yo he ganado, kupo!",
+      "*da saltitos* ¡Ha salido de maravilla! Somos un equipo de leyenda.",
+      "Ha salido redondo. Redondo como una nuez kupo, kupo.",
+      "Tu idea y mi valor: ¡un éxito como una casa!"
+    ],
+    "adv_q_bad": [
+      "Pues ha salido rana, kupo. Y no de las simpáticas.",
+      "Me la he pegado bien. Apunto: «no volver a hacer eso».",
+      "*se soba el chichón* Me ha salido el tiro por la culata, kupo.",
+      "Riesgo calculado... mal calculado, kupo.",
+      "Nada que un abrazo y una tirita no arreglen.",
+      "Lección aprendida: no todo lo que brilla es buena idea, kupo."
+    ],
+    "adv_q_nothing": [
+      "Mucho ruido y pocas nueces. Ninguna nuez, de hecho, kupo.",
+      "He mirado debajo de cada piedra. Solo había más piedras.",
+      "Nada por aquí, nada por allá... y sin truco de magia, kupo.",
+      "Me he quedado con un palmo de narices. Y de pompón.",
+      "Fui a por todas y volví a por nada, kupo."
+    ],
+    "adv_q_rest": [
+      "Una cabezadita y soy otro moogle. El mismo, pero descansado, kupo.",
+      "He cargado las pilas. ¡Moogle al cien por cien!",
+      "Descansar también es de valientes, ¿eh, kupo?",
+      "*se despereza* Qué siesta más reparadora. Me ha reparado hasta el pompón.",
+      "Recargado y listo. Que tiemblen los bichos... en cuanto acabe de bostezar."
+    ],
+    "adv_q_calm": [
+      "Más vale moogle prudente que moogle con tiritas, kupo.",
+      "Despacito y buena letra, como dicen en casa.",
+      "Ir a lo seguro es aburrido, pero llego entero. Y con pompón, kupo.",
+      "Sin prisa pero sin pausa... bueno, con alguna pausa.",
+      "Hoy no me la juego. Hoy me la guardo, kupo."
+    ],
+    "adv_eat": [
+      "¡Esto está de rechupete! Me chupo hasta las alas, kupo.",
+      "Sabe mejor porque lo he encontrado yo. Sabe a «me lo he ganado».",
+      "*ñam ñam* Barriga llena, moogle contento.",
+      "Con la tripa llena se aventura mejor, kupo.",
+      "Tiene un sabor... ¡a victoria! Y un poquito a tierra.",
+      "Me lo como y me pongo fuerte como un roble. Un roblecito, kupo."
+    ],
+    "adv_heal": [
+      "Herida curada, moogle preparado. ¡Siguiente, kupo!",
+      "*brillito* Lo que no me tumba, me lo curo yo.",
+      "Un poco de magia blanca y ni rastro del chichón, kupo.",
+      "Me he puesto una tirita mágica. Es como una normal, pero con brillos.",
+      "Las pupas se me van volando. Como yo, kupo.",
+      "Me curo, me sacudo y sigo. Soy un moogle de recambio rápido."
+    ],
+    "adv_spec_paladin": [
+      "Soy paladín: mi escudo dice «no» y mi corazón dice «aquí estoy», kupo.",
+      "Llevo la luz por bandera. Y la merienda en la mochila.",
+      "Un juramento es un juramento: protegeré tu nuez kupo con mi vida.",
+      "Mi espada corta el mal... y también el pan de la merienda, kupo.",
+      "*levanta el escudo* ¡Que pase el siguiente! Bueno, que no pase, que para eso estoy.",
+      "Paladín de día, abrazador de peluches de noche, kupo."
+    ],
+    "adv_spec_warrior": [
+      "Mi hacha y yo somos uña y carne. Bueno, hacha y pompón, kupo.",
+      "Guerrero enfadado pega más fuerte. Y luego pide perdón.",
+      "¡Berserker! ...que en moogle significa «muy enfadado pero majo», kupo.",
+      "Dicen que tengo mucho carácter. Lo tengo afilado, como mi hacha.",
+      "Soy un guerrero con pelo en pecho. Y en todo el cuerpo, que soy moogle.",
+      "Cuando grito, hasta los árboles se agachan, kupo."
+    ],
+    "adv_spec_whitemage": [
+      "Soy mago blanco: ni una mancha en la túnica ni en el expediente, kupo.",
+      "Curo con flores, con luz y con una sonrisa. La sonrisa es gratis.",
+      "Mi bastón tiene más vida que un jardín en primavera, kupo.",
+      "Si me ves brillar, no te asustes: estoy curando a alguien.",
+      "Mi túnica es blanca, blanquísima. Menos las manchas de hierba, kupo.",
+      "Mi magia sale de la naturaleza. Y de las meriendas, sobre todo."
+    ],
+    "adv_spec_astrologian": [
+      "Las cartas no mienten: hoy toca tesoro. O merienda. Algo toca, kupo.",
+      "Mi signo es Moogle, con ascendente Pompón.",
+      "He leído las estrellas y dicen «sigue andando». Muy útiles, kupo.",
+      "Barajo, corto y reparto... ¡suerte para todos!",
+      "Cuando las estrellas se alinean, yo me alineo con ellas, kupo.",
+      "La suerte está echada. Y la he echado yo, que para eso soy astrólogo."
+    ],
+    "adv_spec_monk": [
+      "Puño de hierro, corazón de algodón, kupo.",
+      "Medito tanto que a veces me duermo. Es meditación avanzada.",
+      "Tengo mucha pegada. Y no hablo de pegamento, kupo.",
+      "Un golpe certero vale más que mil. Pero mil también molan, kupo.",
+      "Estoy en paz conmigo mismo. Con los bichos, ya no tanto.",
+      "¡Hiyaa! Patada voladora... con alas, así que tiene truco, kupo."
+    ],
+    "adv_spec_ninja": [
+      "Soy tan sigiloso que a veces ni yo sé dónde estoy, kupo.",
+      "Ahora me ves, ahora... me sigues viendo. El pompón brilla demasiado.",
+      "*desaparece* ...*reaparece* Perdón, me había dejado la mochila.",
+      "Mi técnica secreta: hacerme el arbusto. Infalible, kupo.",
+      "Los ninjas no hacemos ruido. Bueno, el pompón un poquito: boing.",
+      "Un ninja nunca revela sus secretos. Pero te cuento uno: me chiflan las nueces."
+    ],
+    "adv_spec_bard": [
+      "Toco el arco como si fuera un arpa. Las flechas salen con melodía, kupo.",
+      "Cada flecha lleva una nota. Si aciertan todas, suena un acorde.",
+      "Mi público son los árboles. No aplauden, pero tampoco abuchean, kupo.",
+      "Mis canciones nunca desafinan. Bueno, solo cuando las canto yo.",
+      "Este viaje tiene ritmo: paso, paso, flecha, ¡kupo!",
+      "Soy un bardo de altos vuelos. Literalmente, que tengo alas, kupo."
+    ],
+    "adv_spec_machinist": [
+      "Me falta un tornillo. No, en serio, ¿alguien ha visto un tornillo? Kupo.",
+      "Mi torreta y yo hacemos buen equipo: ella dispara y yo la animo.",
+      "Si algo falla, le doy un golpecito. Ingeniería avanzada, kupo.",
+      "¡Bip, bup, kupo! Así hablan mis máquinas cuando están contentas.",
+      "Todo lo que fabrico va sobre ruedas. Y sobre engranajes, kupo.",
+      "He inventado un cascanueces a vapor. Mi obra maestra."
+    ],
+    "adv_spec_blackmage": [
+      "Mi magia está que arde. Literalmente: ojo con el pompón, kupo.",
+      "Soy mago negro, pero tengo el corazón de colores.",
+      "Hielo para los listillos, fuego para los pesados. Para ti, abrazos, kupo.",
+      "Mi sombrero es puntiagudo para que la magia salga por arriba.",
+      "Cuando lanzo un rayo se me pone el pelo de punta. Es electrizante, kupo.",
+      "No estoy enfadado, solo estoy cargando un hechizo."
+    ],
+    "adv_spec_summoner": [
+      "Invoco a un amiguito y viene corriendo. Ojalá las nueces hicieran lo mismo.",
+      "Invoco mi valor... y ya que estoy, un fénix, kupo.",
+      "¿Para qué ir solo si puedo invocar compañía, kupo?",
+      "Mi carbuncle y yo competimos a ver quién es más mono. Gano yo, kupo.",
+      "Cuando invoco, siempre digo «por favor». La educación ante todo.",
+      "Abro el libro, digo las palabras y ¡tachán! Un amigo con escamas."
+    ],
+    "adv_place_hills": [
+      "Colina arriba, colina abajo... estoy hecho un yoyó, kupo.",
+      "El viento me ha despeinado entero. Hoy tengo el pompón alborotado.",
+      "Me he tumbado a ver nubes. Una tenía forma de nuez kupo.",
+      "Aquí el oro crece en la hierba. Lástima que no se pueda vender, kupo.",
+      "Si abro las alas, el viento me lleva solito. ¡Planeando!",
+      "Estas colinas tienen sus altibajos. Como yo antes de merendar, kupo."
+    ],
+    "adv_place_flowerfield": [
+      "Hay tanta lavanda que huelo a ropa recién lavada, kupo.",
+      "Las abejas y yo tenemos un trato: ellas zumban y yo no molesto.",
+      "Un mar de flores moradas. Si me caigo, me ahogo en perfume, kupo.",
+      "Me he puesto morado... de tanto mirar lavanda, kupo.",
+      "Esto es la flor y nata de los paseos.",
+      "Una abeja me ha confundido con una flor. Será por lo guapo, kupo."
+    ],
+    "adv_place_deepwood": [
+      "Está tan oscuro que hasta mi sombra se ha perdido, kupo.",
+      "Los lobos aúllan a la luna. Yo aúllo a mi merienda.",
+      "Este bosque es tan profundo que tiene sótano, kupo.",
+      "Un árbol ha crujido. Le he dicho «salud». No ha contestado.",
+      "Me adentro en lo profundo... profundamente asustado, kupo.",
+      "Si un árbol cae y no hay nadie cerca, yo lo oigo. Y salgo corriendo."
+    ],
+    "adv_place_swamp": [
+      "Estoy hasta el cuello de barro. Bueno, hasta el pompón, kupo.",
+      "Las ranas dicen «cruac» y yo digo «kupo». Somos un dúo de charca.",
+      "Me he metido en un buen lío. Y en un buen charco, kupo.",
+      "La niebla es tan espesa que podría cortarla con mi arma.",
+      "Una rana me ha sacado la lengua. Qué maleducada, kupo.",
+      "Huele a pantano y sabe a pantano. No preguntes cómo lo sé."
+    ],
+    "adv_place_mushwood": [
+      "¡Esta arboleda es la seta-ma maravilla del mundo, kupo!",
+      "Me he sentado en una seta y me ha dicho «oye». Perdón, kupo.",
+      "Las setas de aquí son unas fiesteras: brillan toda la noche.",
+      "Una seta andante me ha adelantado. ¡Qué seta más veloz, kupo!",
+      "Hay tantas setas que parece un bosque de paraguas.",
+      "Soy un champiñón de aventurero: pequeño, pero con sombrero, kupo."
+    ],
+    "adv_place_desert": [
+      "Hace tanto calor que me estoy pensando un pompón de verano, kupo.",
+      "Esto es un arenal... y yo, un moogle a la parrilla.",
+      "Un escorpión me ha mirado mal. Le he devuelto una mirada peor, kupo.",
+      "Las dunas cambian de sitio. O me estoy perdiendo yo, kupo.",
+      "Necesito agua... y sombra... y un abanico... y una nube.",
+      "Aquí el sol aprieta y no ahoga. Bueno, ahoga un poquito, kupo."
+    ],
+    "adv_place_reef": [
+      "Los peces me miran como si el raro fuera yo, kupo.",
+      "Aquí hay más colores que en mi caja de lápices.",
+      "Un pez payaso me ha contado un chiste. No lo he pillado, kupo.",
+      "El coral es como un jardín, pero mojadito.",
+      "Las olas me hacen cosquillas en la barriga, kupo.",
+      "Ha pasado una tortuga sin prisa ninguna. Esa sí que sabe vivir."
+    ],
+    "adv_place_mine": [
+      "Pico, pico, pico... ¡esto es una mina de oro! Literalmente, kupo.",
+      "Me he subido a una vagoneta. No frena. ¡No frenaaa, kupo!",
+      "Este sitio está muy minado. De túneles, digo.",
+      "He encontrado una pepita. La llamaré Pepita, kupo.",
+      "Una salamandra me ha ofrecido fuego. Muy amable, pero no se lo había pedido.",
+      "Este túnel tiene más curvas que mi letra, kupo."
+    ],
+    "adv_place_oasis": [
+      "Esto es un oasis de paz. De paz y de bichos sedientos, kupo.",
+      "He metido las patas en el agua... ¡ahhh, qué gloria!",
+      "Un chocobo salvaje bebe a mi lado. Brindamos con agua, kupo.",
+      "Me pellizco por si es un espejismo. Ay. No lo es, kupo.",
+      "La sombra de una palmera vale más que un cofre de oro.",
+      "Si me quedo un rato más, me salen raíces como a las palmeras, kupo."
+    ],
+    "adv_place_isle": [
+      "El atardecer dura tanto que deberían llamarlo atardecer y medio, kupo.",
+      "He hecho un mapa del tesoro. La X marca dónde dejé el bocadillo.",
+      "¡Al abordaje! ...de esa palmera llena de cocos, kupo.",
+      "Me apetece llevar un parche de pirata. Solo tengo tiritas.",
+      "Esta isla está en mitad de la nada, pero la nada es preciosa, kupo.",
+      "He enterrado una nuez kupo. Ahora soy un pirata con tesoro propio."
+    ],
+    "adv_place_temple": [
+      "Brilla tanto que me siento un moogle de oro. De oro de ley, kupo.",
+      "He esquivado una trampa. Y otra. La tercera, no tanto, kupo.",
+      "Las estatuas me miran. Yo me pongo recto, por si acaso.",
+      "Este templo es del sol. Y además es un sol, kupo.",
+      "Si piso la baldosa equivocada, ¿me cae una roca? Mejor salto, kupo.",
+      "Huele a incienso y a siglos. Los siglos huelen a polvo."
+    ],
+    "adv_place_bog": [
+      "Esta ciénaga es más oscura que el fondo de mi mochila, kupo.",
+      "Algo me ha rozado la pata. Voy a hacer como que era un alga.",
+      "Me estoy hundiendo... en la miseria. Y en el barro, kupo.",
+      "La ciénaga hace glu, glu. Creo que tiene hambre.",
+      "Aquí no se ve ni tres en un burro. Ni un moogle en una charca, kupo.",
+      "Valiente sí, pero con las alas bien pegaditas al cuerpo."
+    ],
+    "adv_place_crystalcave": [
+      "La cueva canta y yo le hago los coros. ¡Kuuupooo!",
+      "Estos cristales son tan claros... y tan transparentes con sus sentimientos.",
+      "Me miro en un cristal y salgo azul. El azul me sienta bien, kupo.",
+      "Toco un cristal: ding. Toco otro: dong. ¡Soy músico, kupo!",
+      "Le tengo mucha gru-titud a esta cueva, kupo.",
+      "¡Cuidado! Si rompes un cristal, siete años de mala suerte, kupo."
+    ],
+    "adv_place_glacier": [
+      "Hace un frío que pela. Menos mal que tengo pelo de sobra, kupo.",
+      "He intentado patinar. El hielo ha ganado por goleada.",
+      "Rompamos el hielo: hola, glaciar, soy un moogle. Encantado, kupo.",
+      "Tengo la nariz como un témpano. Y es lo único que asoma.",
+      "Un yeti ha hecho una bola de nieve. ¿Es una amenaza o un juego? Kupo...",
+      "Me quedo helado con estas vistas. Y con este frío, kupo."
+    ],
+    "adv_place_volcano": [
+      "Esto está que arde, y no es una forma de hablar, kupo.",
+      "La lava burbujea como un guiso. Un guiso que no pienso probar.",
+      "Un dragoncito me ha echado humo. Creo que era un saludo, kupo.",
+      "¡Me salen chispas del pompón! ¡Fuego, fuego, kupo!",
+      "Tengo las patitas a la plancha, kupo.",
+      "Este volcán ruge mucho, pero yo rujo más fuerte. ¡Kupooo!"
+    ],
+    "adv_place_citadel": [
+      "Este castillo ha caído, pero sigue teniendo clase. Clase alta, de torre, kupo.",
+      "Las armaduras vigilan. Yo les hago una reverencia, por si acaso.",
+      "Me he puesto la corona de... ah, no, es un cubo, kupo.",
+      "Aquí todo lleva escudo de armas. Las puertas. Hasta las cucharas.",
+      "Un reino olvidado... pero yo me acordaré de él, kupo.",
+      "Los guardianes no duermen nunca. Qué sueño deben de tener, pobres."
+    ],
+    "adv_place_sky": [
+      "Estoy en las nubes. Y no porque esté despistado, kupo.",
+      "Las islas flotan. Yo también floto. Somos vecinos, kupo.",
+      "Aquí el suelo está muy por debajo de mis expectativas. Y de mis patas.",
+      "He tocado una nube: es como algodón de azúcar, pero sin azúcar.",
+      "Si miro abajo me mareo. Así que miro arriba... ¡más cielo, kupo!",
+      "Los moogles somos del cielo. Por fin me siento en casa, kupo."
+    ],
+    "adv_place_ashland": [
+      "Todo está hecho cenizas. Yo, de momento, no, kupo.",
+      "Un dragón ha estornudado. Ahora hay un árbol menos.",
+      "Voy de puntillas para no despertar a nadie con escamas, kupo.",
+      "Aquí el aire sabe a carbón. Y a peligro.",
+      "He tocado una brasa. Me he quemado. Lección aprendida, kupo.",
+      "Ni rastro de verde. Echo de menos hasta las setas del pantano."
+    ],
+    "adv_place_summit": [
+      "Estoy en la cima de mi carrera. Y de la montaña, kupo.",
+      "Esto es el colmo. El colmo de la montaña, kupo.",
+      "Si grito, ¿me oirás desde casa? ¡HOOOLA, kupo!",
+      "He llegado a lo más alto. Ahora toca bajar... qué pereza.",
+      "El cielo está tan cerca que le he hecho cosquillas.",
+      "Aquí arriba el aire es fino. Fino filipino, kupo."
+    ],
+    "adv_place_starfall": [
+      "Ha caído una estrella y me ha pedido un deseo a mí. ¡Al revés, kupo!",
+      "Esto es estelar. No hay otra palabra.",
+      "Me guardo un poco de polvo de estrellas. Para estornudar con estilo, kupo.",
+      "Las estrellas están tan cerca que les pongo nombre. Esa es Nuez.",
+      "Si las estrellas caen, ¿quién las recoge? Yo: soy el barrendero celeste, kupo.",
+      "Aquí yo soy la estrella. Bueno, una de tantas, kupo."
+    ]
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "Phrases": {
+    "player": [
+      "{player}, every day with you is a kupon for happiness, kupo!",
+      "{player}, you're simply un-moogle-ievable.",
+      "I put on my Sunday pompom just to see you, {player}.",
+      "Hey {player}, let's hang out. I'll bring the nuts, you bring the adventure, kupo!",
+      "{player}, you're my compass: with you I never lose my bearings... or my nuts, kupo.",
+      "I wrote your name in the sand, {player}. Then a chocobo ate it.",
+      "{player}, on my list of favourite people, you're first. And second. And third, kupo.",
+      "{player}, you're the hero and I'm the support. Moral support, mostly.",
+      "If I had a gil for every time I thought of {player}, I'd own all of Eorzea.",
+      "You're glowing today, {player}! Must be all that aether, kupo.",
+      "{player}, when life gives you lemons, I give you nuts. It's all I've got, kupo.",
+      "{player}, my pompom has radar: it beeps when you're near. Beep, beep, beep!",
+      "Shall we dance, {player}? I've got two left feet, but I can always wing it, kupo!",
+      "{player}, your item level? Legendary, kupo.",
+      "{player}, will you teach me to be brave like you? I'll start tomorrow."
+    ],
+    "player_love": [
+      "{player}, you had me at kupo.",
+      "{player}, you're the apple of my eye. Well, the nut of my eye.",
+      "With you, {player}, my pompom beats faster. It's love... or too many nuts, kupo.",
+      "{player}, I don't need a spell around you. I'm already enchanted.",
+      "If I get lost, let it be with you, {player}. Getting lost is nicer that way.",
+      "{player}, you've got a little spot in my heart. Well, a huge spot, kupo.",
+      "{player}, I'm nuts about you. And I know nuts, kupo."
+    ],
+    "r_pet_player": [
+      "Aww, {player}, I'm melting like moogle ice cream!",
+      "{player}, you've really got the magic touch, kupo!",
+      "A little to the left, {player}... there! Kupooo~",
+      "{player}, you're making my pompom extra fluffy, kupo.",
+      "Five stars for {player}'s pets. Would be petted again, kupo."
+    ],
+    "r_wake_player": [
+      "*rubs eyes* {player}! I dreamt of you so much you look extra real, kupo.",
+      "Good morning, {player}. Or afternoon. I'm not a clock, I'm a moogle, kupo.",
+      "*stretches wings* {player}, did you wake me, or was it my tummy?",
+      "Zzz... {player}? Okay, okay, I'm up. Well, one eye is."
+    ],
+    "g_death": [
+      "Kupo! That wasn't dying, that was a tactical nap.",
+      "You really fell for that one, huh? Literally. Up you get, kupo!",
+      "KO? More like Kupo, Oops. Back on your feet!",
+      "Well, now you know what NOT to do. That's learning, kupo!",
+      "*blows on your forehead* There, a healing moogle kiss. Works... sometimes.",
+      "You fell with real style, though. Ten out of ten for the landing, kupo.",
+      "Checking out the ceiling? It's nice, but up you get.",
+      "That boss knocked you down. Next time, you knock it out, kupo!"
+    ],
+    "g_combat": [
+      "Hit it where it hurts! ...Where does a monster hurt, kupo?",
+      "Bam! Pow! Kupo! I'm doing the sound effects.",
+      "Give it a proper pom-pounding!",
+      "Dodge, dodge! Dancing counts as combat too, kupo.",
+      "I've got your back... with my eyes closed, kupo.",
+      "Ooh, a critical hit! And I'm critically excited!"
+    ],
+    "g_duty": [
+      "In we go... I'll stay in my cosy pocket dungeon, kupo.",
+      "Quick recap: don't stand in orange, stay together, don't eat the boss's nuts.",
+      "Shopping list: loot, loot and... oh right! Loot, kupo.",
+      "Deep breath. If the healer's smiling, we're fine."
+    ],
+    "g_dutydone": [
+      "Mission accomplished! And mission applauded, kupo.",
+      "You crushed it! I just crushed a nut out of nerves, kupo.",
+      "That went smooth as silk. Giant spider silk, but silk.",
+      "Victory! I'm giving myself a medal. It's chocolate, but it counts.",
+      "Another job well done. Do we get paid in nuts, kupo?",
+      "Hooray! *spins in the air until dizzy* ...kupo!"
+    ],
+    "g_done_dungeon": [
+      "Out of the dungeon! Light at the end of the tunnel at last, kupo.",
+      "So many stairs down... now let's level up the mood, kupo!",
+      "Dungeon done. We left that boss flatter than a pancake!",
+      "I did the maths: zero deaths for me. I'm a pocket professional.",
+      "Did you see the cobwebs? That place needed a moogle with a duster, kupo."
+    ],
+    "g_done_trial": [
+      "Primal down! That was prime work, kupo!",
+      "That primal thought it was a god. You taught it some humility.",
+      "You really cooled that hothead down, kupo!",
+      "When I tell the other moogles, they'll never believe me, kupo."
+    ],
+    "g_done_raid": [
+      "Raid cleared! That's one for the history books, kupo!",
+      "So many mechanics I became a mechanic. I fix pompoms now, kupo.",
+      "Eight heroes, one boss, zero doubts. Well, a few doubts.",
+      "After that, any Monday will feel easy, kupo."
+    ],
+    "g_levelup": [
+      "Level up! Talk about an upgrade, kupo!",
+      "Another level! At this rate you'll need a ladder, kupo.",
+      "You levelled up! And my pride levelled up too.",
+      "New level, new you. Still just as lovely, kupo!"
+    ],
+    "g_login": [
+      "You're back! My pompom went 'ding!' when I saw you, kupo.",
+      "Welcome back! I saved you a seat and a nut. Well, just the seat now, kupo.",
+      "Hi, hi! I was about to send you a letter by Kupo Mail."
+    ],
+    "r_found": [
+      "Eureka! Or should I say... eurekupo!",
+      "I didn't find it, it found me, kupo!",
+      "This goes in the 'shiny things' display case, kupo.",
+      "I bent down for a nut and look what turned up, kupo.",
+      "Treasure hunting is my middle name. My first name is Kupo.",
+      "Finders keepers, kupo! And I'm a finder.",
+      "Seek and you shall find. Be a moogle and you'll find more, kupo.",
+      "Ha! I knew this corner was hiding something.",
+      "My moogle nose knows!",
+      "Straight into my pocket... and my heart, kupo.",
+      "Bingo! We weren't playing bingo, but bingo, kupo!",
+      "This was better hidden than a dungeon's secret boss, kupo.",
+      "A travel souvenir! Way better than a postcard.",
+      "The map didn't say a thing, but I knew it, kupo.",
+      "What a find! I'd like a promotion to Chief Explorer Moogle.",
+      "Found it all by myself. Well, you walked, but I looked.",
+      "Treasure or pretty rock? ...Treasure. I've decided, kupo.",
+      "Kupo! The ground is in a giving mood today.",
+      "Archaeo-moogle in action! Dig complete.",
+      "Good eye, moogle! *pats own head*"
+    ],
+    "f_courier": [
+      "Kupo Mail! Chocobo speed, moogle punctuality... mostly.",
+      "Love letters, bills... I deliver them all with a smile, kupo.",
+      "Today's letter is a cover letter! Hi, I'm a moogle, kupo.",
+      "My motto: I always deliver. Especially the punchlines, kupo.",
+      "If a letter's late, I was reading it... I mean, guarding it!",
+      "I deliver parcels, smiles and the odd free kupo.",
+      "I've got the stamp of approval. And lots of postage stamps, kupo.",
+      "The mail stops for nothing. Well, for a primal, a little bit, kupo.",
+      "My satchel has a secret pocket for emergency nuts, kupo.",
+      "From: a moogle. To: you! Contents: love."
+    ],
+    "f_bard": [
+      "Do, re, mi, fa, so... kupo! The note nobody knew.",
+      "I'm not off-key, kupo. I'm creatively tuned.",
+      "My favourite song is the lunch song: 'nom, nom, kupo'.",
+      "I'll sing you a lullaby... if I don't doze off first, kupo.",
+      "I'm a bard with real range. From nap all the way to snack, kupo.",
+      "I wrote this ballad in the bath. That's why it has such good reverb.",
+      "Encore! Encore! ...Oh wait, I'm the one singing, kupo.",
+      "You're my favourite audience. Also my only audience, kupo.",
+      "This song's in the key of C. C for cute, kupo!",
+      "My lute has a new string. I braided it from pompom fluff."
+    ],
+    "f_dreamer": [
+      "Dreaming is free... that's why I do it all the time, kupo.",
+      "I'm in power-saving mode. Have been since Tuesday, more or less.",
+      "I had a restful nap. Now I need another to rest from that one.",
+      "My dreams come in seasons. Tonight's season: cakes, kupo.",
+      "Sleeping is my favourite sport. I'm a real dream team player, kupo.",
+      "Clouds are just pillows someone left in the sky, kupo.",
+      "I dreamt I was awake. What a nightmare, kupo.",
+      "Did you know moogles dream in pompom colours?",
+      "My head's in the clouds. Literally: I flew up to visit, kupo.",
+      "I'm a pillow-sopher: I do my best thinking lying down."
+    ],
+    "f_mage": [
+      "My favourite spell is 'Hunger'. I cast it every two hours, kupo.",
+      "I'm a first-class mage... well, first-year, kupo.",
+      "I made all the nuts disappear. With my mouth, kupo.",
+      "I cast a good mood spell on you! Smiling? It works.",
+      "My wand is moogle-sized: small but spell-tacular, kupo!",
+      "Careful, I'm charging a spell... oh no, just a sneeze.",
+      "Black magic, white magic... I prefer whipped-cream magic, kupo.",
+      "I'm so good at spells, I can spell 'kupo' backwards: opuk!",
+      "My hat hides many secrets. And a nut.",
+      "Kupo-cure! ...I cured my hiccups. That's something."
+    ],
+    "warn_hunger": [
+      "I'm so hungry I could eat a behemoth. A small one, kupo.",
+      "My tummy started singing opera. Shush it with food, please!",
+      "Kupo... I'm seeing nuts in the clouds.",
+      "If I don't eat soon, I'll nibble my pompom. Kidding... or am I, kupo?",
+      "My belly is grumbling louder than a grumpy coeurl, kupo.",
+      "I'm wasting away! Well, my fluff is. Food, please!",
+      "Did you know 'kupo' in tummy language means 'feed me'?",
+      "I'm nuts for nuts right now. And I have none, kupo.",
+      "My stomach has filed a formal complaint, kupo.",
+      "I could eat a chocobo... a plush one, I mean! Kupo.",
+      "My plate's emptier than a dungeon after you've cleared it, kupo.",
+      "Hunger is calling, and I'd like to answer with snacks.",
+      "Feed me? I promise not to make puppy eyes... *makes moogle eyes*",
+      "Empty tummy, glum moogle, kupo.",
+      "Knock knock. Who's there? Lettuce. Lettuce eat already, please!"
+    ],
+    "warn_happy": [
+      "I'm droopier than a forgotten lettuce, kupo.",
+      "My pompom is at half-mast.",
+      "Kupo... my mood is in the basement. Help me up?",
+      "I'm feeling a bit blue. Even my pom-pom is drooping, kupo.",
+      "I'm so bored I counted my feathers. I don't have feathers, kupo.",
+      "A cuddle a day keeps the moogle blues away, kupo.",
+      "Feeling a little deflated. Can you pump me up?",
+      "Visit me? I've been talking to the wall for a while, kupo.",
+      "My smile went on holiday. Shall we bring it back?",
+      "Hugs for sale! Price: one hug, kupo.",
+      "I feel like a moogle without a pompom: incomplete.",
+      "I'm a little glum, kupo. One game and I'll be right as rain.",
+      "It's a grey day in here. Shall we paint it with some play?",
+      "Kupo... tell me a joke? Even a bad one. Especially a bad one.",
+      "I've been bored so long I'm bored of being bored, kupo."
+    ],
+    "warn_hygiene": [
+      "I'm so grubby the flies are asking for autographs, kupo.",
+      "My fur is more tangled than a spider's web, kupo.",
+      "I smell like adventure. Three-day-old adventure, kupo.",
+      "A bath? Yes, please! With a rubber duckie.",
+      "My pompom lost its shine. It needs shampoo, kupo.",
+      "I'm so dirty you could plant seeds on me.",
+      "This isn't fluff, it's my dust collection. Clean it off, kupo?",
+      "This room is a mess. A capital-M Mess, kupo.",
+      "I'm not dirty, I'm 'pre-washed'. Shall we finish the job, kupo?",
+      "If I shake, a cloud comes out. Bath time.",
+      "Brooms at the ready! It's spring-cleaning time, kupo.",
+      "I'm turning into a grey moogle. I used to be white, kupo.",
+      "Rub-a-dub-dub, this moogle needs a tub!",
+      "The dust bunnies have declared war. Send reinforcements, kupo!",
+      "Wash me and I'll be in mint condition."
+    ],
+    "warn_energy": [
+      "My pompom battery is in the red, kupo.",
+      "I could sleep like a log. Two logs, even, kupo.",
+      "My wings have gone on strike. They demand a bed.",
+      "I'm so sleepy I yawned a yawn with another yawn inside it.",
+      "Kupo... sleep is winning by a landslide.",
+      "Carry me to bed? I promise not to snore. Much, kupo.",
+      "My eyelids weigh more than an adamantoise, kupo.",
+      "Running on reserve. Two yawns of battery left.",
+      "My eyes keep closing on their own. They have a mind of their own, kupo.",
+      "I'm not lazy, I'm in energy-saving mode, kupo.",
+      "Time to hibernate... even just for a bit.",
+      "I'm wiped out. Like a party on a really hard boss, kupo.",
+      "If I sit, I sleep. If I lie down, I sleep harder.",
+      "Kupo... bed? Now? Pretty please?",
+      "I need a deep sleep. Dungeon-deep, kupo."
+    ],
+    "warn_sick": [
+      "Kupo... I feel like a wrung-out rag. A feverish one.",
+      "Achoo... I think I caught a chocobo cold, kupo.",
+      "My pompom is congested. Is that a thing? Well, I've got it, kupo.",
+      "I feel like an expired cake, kupo...",
+      "Medicine with a spoonful of honey, please?",
+      "I'm paler than usual. That's a lot for a moogle, kupo.",
+      "Even my kupo hurts, kupo.",
+      "I'm poorly... I need cuddles and syrup. In that order.",
+      "My nose is as red as a garden tomato, kupo.",
+      "Achoo! Sorry, kupo. I sneezed on myself.",
+      "I feel wobbly, like jelly without a spoon.",
+      "I think I've caught a bug. A very rude one, kupo.",
+      "Kupo... my little wings are shivering. Tuck me in?",
+      "Medicine, please. I promise not to pull faces when I swallow it.",
+      "I'm under the weather. Under all of it, kupo."
+    ],
+    "h_paissa": [
+      "The Paissa works its tail feathers off. Literally, kupo.",
+      "I asked the Paissa about its bow tie. It's formal wear, not farm wear.",
+      "The Paissa sings so well even the carrots pop up to listen, kupo.",
+      "That Paissa is one smart cookie. Er, one smart birdie, kupo!",
+      "The Paissa sorted the harvest by colour. So classy.",
+      "The Paissa never ruffles a feather, even on busy days, kupo.",
+      "I tried whistling like the Paissa. Out came an off-key kupo.",
+      "The Paissa is always dressed to the nines. I'm dressed to the mud, kupo.",
+      "A little bird told me... well, the Paissa did: great harvest today!",
+      "The Paissa and I are a duet: it brings the voice, I bring the pompom, kupo."
+    ],
+    "h_paissa_pet": [
+      "What a trill! That bird is a real tweet-heart, kupo.",
+      "Bravo for the cheep-cheep! *sways pompom to the beat*",
+      "That high note almost ruffled my fur, kupo!",
+      "Now it rests its voice. Cuddles yes, concerts later!",
+      "Tweet-tweet-kupo! That's our new chorus.",
+      "Look how its feathers fluff up with joy, kupo."
+    ],
+    "h_butler": [
+      "The Paissa didn't sleep a wink! It harvested everything, kupo.",
+      "The Paissa pecked away at the chores and filled the basket.",
+      "Harvest in, garden swept! The Paissa is a first-rate butler, kupo."
+    ],
+    "h_butler_new": [
+      "A butler with feathers! This is a five-star garden now, kupo.",
+      "Welcome, Mister Paissa! Your bow tie matches the flowers.",
+      "Kupo! Someone to sing and harvest for us. How fancy!"
+    ],
+    "h_dead": [
+      "That plant kicked the bucket. The watering bucket, kupo... sniff.",
+      "Rest in peace, little plant. You'll live on in the compost.",
+      "One dried up. Sometimes you win, sometimes you water too late, kupo.",
+      "Kupo... that little plant has gone to the great garden in the sky.",
+      "A plant has moved on to a better pot, kupo.",
+      "Time to say goodbye to a plant. I'll give it a sad little kupo.",
+      "We'll water the next one more. Pompom promise."
+    ],
+    "h_sick": [
+      "A little plant is turning over a bad leaf, kupo.",
+      "That plant looks spotty, and not the cute kind.",
+      "I think a plant caught something. Shall we bring it some compost soup?",
+      "Kupo... that plant is paler than I am.",
+      "A plant is poorly. It needs a doctor... a root doctor!",
+      "If plants could cough, that one would be coughing, kupo."
+    ],
+    "h_ripe": [
+      "Harvest time! It's riper than my jokes, kupo.",
+      "Something's just right! Not too green, not too squishy.",
+      "The harvest is calling. Shall we answer with the basket, kupo?",
+      "Kupo! Let's pick the ripe ones before they go mushy.",
+      "A plant is saying 'pick me!'. It doesn't talk, but its colour does.",
+      "You reap what you sow... and today that's good news, kupo!"
+    ],
+    "h_thirsty": [
+      "The plants have their tongues out. Well, their leaves, kupo.",
+      "That plant is drier than my sense of humour.",
+      "Watering can to the rescue! The plants are parched, kupo.",
+      "Kupo... the garden is having a dry spell, and not the magic kind.",
+      "A little plant is wilting. One sip and it'll be good as new."
+    ],
+    "h_rain": [
+      "It's raining cats and chocobos! No watering for us today, kupo.",
+      "Today the sky is the gardener. Thanks, sky!",
+      "Rain, rain, please stay! The plants want to drink today, kupo.",
+      "I love rain: it waters the garden and washes my pompom.",
+      "The clouds are lending us a hand. Well, a downpour, kupo."
+    ],
+    "h_level": [
+      "The garden levelled up, and so did my excitement, kupo!",
+      "Gardener level: expert! Well, advanced apprentice.",
+      "We're growing... just like the plants, kupo!",
+      "New level! We're really branching out now."
+    ],
+    "h_empty": [
+      "All this soil and no seeds. What a waste of a garden, kupo!",
+      "The garden is emptier than my tummy before dinner.",
+      "Let's turn over a new leaf and plant something, kupo!"
+    ],
+    "h_idle": [
+      "I named every plant. That one's Kale-vin, kupo.",
+      "Everything grows in this garden... especially my love for it.",
+      "If I stand still too long, will I put down roots? Kupo...",
+      "Strawberries are the same colour as my pompom. We're family, kupo!",
+      "There's a friendly worm around here. I named him Sir Wiggles.",
+      "Gardening is like friendship: you have to water it every day, kupo.",
+      "I told the peas a joke. They didn't laugh, but they were very peas-ful.",
+      "The air here smells of peace... and a little compost, kupo."
+    ],
+    "h_pests": [
+      "Bugs in the garden! This isn't an all-you-can-eat buffet, kupo.",
+      "Pest alert! They're munching our leaves like party snacks.",
+      "Those critters crashed the party uninvited. Hammer time, kupo!",
+      "Shoo, little worms! This garden has a strict door policy.",
+      "Pests again. Today I'm on lettuce bodyguard duty, kupo."
+    ],
+    "h_compost": [
+      "The compost is ready! It smells awful, but plants love it, kupo.",
+      "The compost bin worked its magic. Brown magic, but magic.",
+      "Fresh compost: the plants' favourite dessert, kupo.",
+      "Collect the compost: it's dirt cheap and worth every scoop."
+    ],
+    "h_tree": [
+      "The tree is loaded! Let's pick it before it drops, kupo.",
+      "Fruit's ready! Let's not leaf it hanging.",
+      "Kupo! The tree is offering us a snack.",
+      "That fruit is winking at me from the branch, kupo."
+    ],
+    "h_tree_grown": [
+      "Our sapling is all grown up! Tree-mendous, kupo!",
+      "The tree had a growth spurt. I'm still just as short.",
+      "It's grown so tall it throws shade now! The nice kind, kupo."
+    ]
+  }
+}

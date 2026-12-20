@@ -1,0 +1,67 @@
+{
+  "Strings": {},
+  "Phrases": {
+    "g_death": [
+      "No pasa nada, kupo. Hasta los héroes muerden el polvo.",
+      "¿Un sanador? ¡Kupo, kupo, aquí hace falta un sanador!",
+      "Te he guardado un pompón de la suerte para el próximo intento.",
+      "Respira hondo. La próxima vez esquivas el área naranja, kupo.",
+      "¡Ese suelo parecía muy cómodo, pero levántate ya!",
+      "Yo no he visto nada, kupo. Nada de nada.",
+      "Cuando vuelvas, te preparo algo calentito.",
+      "¡Venganza, kupo! ...con cuidado, eso sí."
+    ],
+    "g_combat": [
+      "¡Dale fuerte, kupo!",
+      "¡Cuidado detrás de ti!",
+      "¡Yo te animo desde aquí! ¡Ánimo, ánimo!",
+      "Kupo... ese monstruo tiene cara de malas pulgas.",
+      "¡Usa ese ataque tan chulo que tienes!",
+      "¡No te olvides de curarte, kupo!"
+    ],
+    "g_duty": [
+      "¿Cuál es el plan? ¿Correr y pegar, kupo?",
+      "Me pongo nervioso en las mazmorras... ¡pero contigo no tengo miedo!",
+      "Recuerda: el tanque va delante, kupo.",
+      "Qué silencio... seguro que ahí detrás hay un jefe."
+    ],
+    "g_dutydone": [
+      "¡Misión cumplida, kupo! ¿Hay botín?",
+      "¡Otra más! Eres imparable.",
+      "Lo he apuntado en mi diario: «hoy {player} ha vuelto a ganar».",
+      "¡Choca esos cinco! Bueno, esos tres... tengo las patitas pequeñas.",
+      "Ha sido emocionante. Necesito sentarme, kupo.",
+      "¡Qué buen equipo! Y tú, el mejor, kupo."
+    ],
+    "g_done_dungeon": [
+      "¡Mazmorra limpia! ¿Te ha tocado algo bonito?",
+      "Tanto pasillo oscuro... ¡menos mal que ya hemos salido, kupo!",
+      "Ese último jefe no sabía con quién se metía.",
+      "¡Otra mazmorra más para la colección!",
+      "He contado los cofres: ¡muchísimos! Kupo."
+    ],
+    "g_done_trial": [
+      "¡Has vencido a un primal! ¡Eres una leyenda, kupo!",
+      "Qué combate más épico. Aún me tiemblan las alas.",
+      "¡Toma ya! Ese primal no se lo esperaba.",
+      "La música de ese combate era increíble, kupo."
+    ],
+    "g_done_raid": [
+      "¡Incursión superada! Eso sí que es trabajo en equipo.",
+      "Kupo... esas mecánicas eran dificilísimas. ¡Y lo has conseguido!",
+      "¡Ocho héroes y un moogle animando! Somos invencibles.",
+      "Esto hay que celebrarlo con una tarta de moogle."
+    ],
+    "g_levelup": [
+      "¡Un nivel más! Estás tan fuerte que casi no te reconozco.",
+      "¡Kupo! ¿Has aprendido alguna habilidad nueva? ¡Enséñamela!",
+      "Subir de nivel da hambre... ¿lo celebramos con algo rico?",
+      "¡Te estás haciendo mayor, como yo, kupo!"
+    ],
+    "g_login": [
+      "¡Has vuelto! Te estaba esperando, kupo.",
+      "¡Hola, {player}! ¿Qué aventura hacemos hoy?",
+      "¡Por fin! Me aburría muchísimo sin ti, kupo."
+    ]
+  }
+}

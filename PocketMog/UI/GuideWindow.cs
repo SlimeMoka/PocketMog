@@ -31,6 +31,7 @@ public sealed class GuideWindow : Window
         (FontAwesomeIcon.Seedling, "grow"),
         (FontAwesomeIcon.Coins, "nuts"),
         (FontAwesomeIcon.Leaf, "garden"),
+        (FontAwesomeIcon.Feather, "butler"),
         (FontAwesomeIcon.Compass, "adventure"),
         (FontAwesomeIcon.ProjectDiagram, "advskills"),
         (FontAwesomeIcon.Gamepad, "games"),
@@ -125,6 +126,8 @@ public sealed class GuideWindow : Window
                     BonusTable();
                 if (key == "grow")
                     GrowNow();
+                if (key == "butler")
+                    ButlerTable();
             }
 
             ImGui.Spacing();
@@ -161,6 +164,50 @@ public sealed class GuideWindow : Window
         }
     }
 
+
+    /// <summary>
+    /// Los cinco objetos del mayordomo Paissa: dónde sale cada uno y con qué probabilidad, a la vista y sin sorpresas.
+    /// Sale de AdventureCatalog.PaissaParts, así que si cambian los números la tabla cambia sola.
+    /// </summary>
+    private void ButlerTable()
+    {
+        var parts = AdventureCatalog.PaissaParts;
+        var hired = Sim.Garden.Data.Butler;
+        var have = Sim.Adventure.Data.PaissaParts;
+        ImGui.Spacing();
+        ImGui.TextColored(Gold, Loc.T("guide.butler_table", parts.Length));
+        using (var table = ImRaii.Table("##butler", 3, ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingStretchProp))
+        {
+            if (table)
+            {
+                ImGui.TableSetupColumn(Loc.T("guide.col_part"), ImGuiTableColumnFlags.WidthStretch, 1.4f);
+                ImGui.TableSetupColumn(Loc.T("guide.col_where"), ImGuiTableColumnFlags.WidthStretch, 2.2f);
+                ImGui.TableSetupColumn(Loc.T("guide.col_chance"), ImGuiTableColumnFlags.WidthStretch, 0.8f);
+                ImGui.TableHeadersRow();
+                foreach (var (id, places, chance) in parts)
+                {
+                    ImGui.TableNextRow();
+                    ImGui.TableNextColumn();
+                    var mine = hired || have.Contains(id);
+                    var name = Loc.T("pp." + id);
+                    if (mine)
+                        ImGui.TextColored(Good, name);
+                    else
+                        ImGui.TextWrapped(name);
+                    if (ImGui.IsItemHovered())
+                        UiKit.WrapTip(Loc.T("pp." + id + ".desc") + "\n" + (mine ? Loc.T("butler.have") : Loc.T("guide.butler_missing")));
+                    ImGui.TableNextColumn();
+                    // Los sitios empiezan con artículo («el Arrecife...»): en la celda va con mayúscula.
+                    var where = string.Join(", ", places.Select(p => Loc.T("butler.place", Loc.T("adv.place." + p), AdventureCatalog.Place(p)?.Level ?? 0)));
+                    ImGui.TextWrapped(where.Length > 0 ? char.ToUpperInvariant(where[0]) + where[1..] : where);
+                    ImGui.TableNextColumn();
+                    ImGui.TextWrapped(Loc.T("guide.butler_chance", $"{chance * 100:0.#}"));
+                }
+            }
+        }
+
+        ImGui.TextColored(Dim, hired ? Loc.T("guide.butler_hired") : Loc.T("guide.butler_have", hired ? parts.Length : have.Count, parts.Length));
+    }
 
     /// <summary>Muebles y adornos del huerto con bonos pequeños, y lo que suman ahora los que tienes puestos.</summary>
     private void BonusTable()

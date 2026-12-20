@@ -1,5 +1,15 @@
 {
   "Strings": {
+    "guide.butler.body": "A Paissa in a bow tie who works in your garden. Recruit it in Garden > Butler.\n- It collects everything that ripens on its own, even with the game closed, and doesn't use your moogle's energy.\n- It doesn't plant, water or fertilize: that's still up to you.\n- When there's nothing to collect, it walks along the path and sings.\n- If you pet it with the mouse in the garden, it sings you one of its songs. Then it rests its voice for 10 seconds.\n# How to recruit it\n- It costs 3000 golden nuts and the five items in the table below.\n- The items are found on adventures, as finds during the trip, and only in the places the table shows.\n- The chance is per find. An 8-hour trip has about 4 or 5 finds if your moogle doesn't lose fights: at 5% an item shows up in about 1 of every 5 trips, and at 3% in about 1 of every 10.\n- Each item is found only once and never repeats. If the trip goes wrong, the item it found is lost and you have to look for it again.\n- Adventure skills that help with rare finds also help here.\n- They can't be bought or paid for with anything else: only by playing. Everything that affects them is in this table.",
+    "guide.butler.title": "The Paissa butler",
+    "guide.butler_chance": "{0}% per find",
+    "guide.butler_have": "You have {0} of {1} items.",
+    "guide.butler_hired": "Your Paissa is already working in your garden!",
+    "guide.butler_missing": "You don't have it yet: look for it on adventures.",
+    "guide.butler_table": "The {0} items, where they're found and their chance",
+    "guide.col_chance": "Chance",
+    "guide.col_part": "Item",
+    "guide.col_where": "Found in (place level)",
     "guide.window": "Guide",
     "guide.button": "Guide: how to care for your moogle",
     "guide.button_new": "First time? Open the guide to learn how to care for your moogle, kupo",

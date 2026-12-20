@@ -228,7 +228,7 @@
     "adv.q_hint_scene": "(doble clic para responder)",
     "adv.q_left": "Si no respondes, {0} decidirá en {1}.",
     "adv.q_you": "Elegiste: «{1}».",
-    "adv.q_auto": "No respondiste y {0} eligió: «{1}».",
+    "adv.q_auto": "Como no contestaste, {0} eligió por su cuenta: «{1}».",
     "adv.q_res.calm": "Fue tranquilo (+{0} exp).",
     "adv.q_res.rest": "Descansó: volverá menos cansado.",
     "adv.q_res.found": "¡Encontró algo!",

@@ -1,5 +1,15 @@
 {
   "Strings": {
+    "guide.butler.body": "Un Paissa con pajarita que trabaja en tu huerto. Se recluta en Huerto > Mayordomo.\n- Recoge solo todo lo que madura, también con el juego cerrado, y no gasta la energía de tu moogle.\n- No planta, no riega y no abona: eso sigue siendo cosa vuestra.\n- Cuando no hay nada que recoger, se pasea por el camino y canta.\n- Si lo acaricias con el ratón en el huerto, te canta una de sus canciones. Después descansa la voz 10 segundos.\n# Cómo se recluta\n- Cuesta 3000 nueces de oro y los cinco objetos de la tabla de abajo.\n- Los objetos se encuentran en aventura, como hallazgo durante el viaje, y solo en los sitios que dice la tabla.\n- La probabilidad es la de cada hallazgo. Un viaje de 8 horas tiene unos 4 o 5 hallazgos si tu moogle no pierde combates: con un 5% sale más o menos en 1 de cada 5 viajes, y con un 3% en 1 de cada 10.\n- Cada objeto sale una sola vez y nunca se repite. Si el viaje sale mal, el objeto que encontró se pierde y hay que volver a buscarlo.\n- Las habilidades de aventura que ayudan con las cosas raras también ayudan aquí.\n- No se compran ni se pagan con nada más: solo jugando. Todo lo que influye está en esta tabla.",
+    "guide.butler.title": "El mayordomo Paissa",
+    "guide.butler_chance": "{0}% por hallazgo",
+    "guide.butler_have": "Tienes {0} de {1} objetos.",
+    "guide.butler_hired": "¡Ya tienes al Paissa trabajando en tu huerto!",
+    "guide.butler_missing": "Aún no lo tienes: búscalo en aventura.",
+    "guide.butler_table": "Los {0} objetos, dónde salen y su probabilidad",
+    "guide.col_chance": "Probabilidad",
+    "guide.col_part": "Objeto",
+    "guide.col_where": "Dónde sale (nivel del sitio)",
     "guide.window": "Guía",
     "guide.button": "Guía: cómo cuidar a tu moogle",
     "guide.button_new": "¿Primera vez? Abre la guía para saber cómo cuidar a tu moogle, kupo",

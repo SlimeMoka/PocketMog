@@ -1,0 +1,451 @@
+{
+  "Phrases": {
+    "baby": [
+      "¿Pom... pon? ¡Pompón!",
+      "Ku-ku... ¡ta-tá!",
+      "*hipo* ¡Kup! ...*hipo* ¡Kup!",
+      "¡Nu-nu! ¿Nuez? ¡Ñam!",
+      "Ba-ba-baba... ¡kupoba!",
+      "*se chupa la alita* Mmm... ¿ku?",
+      "¡Aaa-chís! ...¿ku?",
+      "Kupo-kupo-kupo... *se marea*",
+      "¡Ma-má! ...no, ¡kupo-má!",
+      "Pi-pi-pío... ¡no, kupo!"
+    ],
+    "idle": [
+      "Estoy pomponiendo en orden mis ideas, kupo.",
+      "Dicen que el tiempo es oro. Yo prefiero que sea nuez, kupo.",
+      "*se ahueca el pelaje* Esponjoso por fuera, tierno por dentro, kupo.",
+      "Dicen que no hay que dormirse en los laureles. Yo me duermo en mi pompón.",
+      "Hoy estoy de buen humor... y de buen pelo, kupo.",
+      "Tengo la cabeza en las nubes. Mi pompón llegó antes.",
+      "¿El colmo de un moogle? Tener alas y que le dé pereza volar, kupo.",
+      "Hoy no me he levantado con el pie izquierdo: me he levantado con el ala derecha.",
+      "*tararea* Kupo-dí, kupo-dá...",
+      "Aquí estoy, flotando como quien no quiere la cosa, kupo.",
+      "Mi pompón y yo hemos hecho las paces. Aunque siempre me mira por encima.",
+      "Contigo el tiempo pasa volando. Y eso que yo vuelo despacito, kupo.",
+      "Se me ha ocurrido un chiste de nueces, pero es muy duro de cascar.",
+      "¿Te cuento un secreto? No tengo secretos, kupo.",
+      "Si me aburro, aleteo. Si aleteo, me canso. ¿Y si me salto el aleteo?",
+      "Ser moogle es fácil: un kupo por aquí, un kupo por allá.",
+      "Tengo un plan perfecto: no tener plan, kupo.",
+      "*mira al infinito* ...El infinito queda lejísimos."
+    ],
+    "happy": [
+      "¡Estoy tan contento que se me pone el pompón de punta, kupo!",
+      "¡Feliz como una perdiz! Bueno, como un moogle, que es más esponjoso.",
+      "¡Kupotástico! ¡Todo va de maravilla!",
+      "Tengo tanta alegría que no me cabe en el pelaje.",
+      "*da una voltereta en el aire* ¡Ups! Ha sido la felicidad, kupo.",
+      "¡Estoy en el séptimo cielo! He subido volando, kupo.",
+      "Si la felicidad fueran nueces, hoy tendría para todo el año."
+    ],
+    "love": [
+      "Te quiero más que a una nuez kupo. Y eso es muchísimo, kupo.",
+      "Tú y yo somos como pompón y antena: inseparables.",
+      "Contigo, hasta las mazmorras parecen casitas.",
+      "*se acurruca a tu lado* Aquí se está mejor que en ningún sitio, kupo.",
+      "Eres la nuez de mis ojos, kupo.",
+      "Si algún día me pierdo, que me busquen a tu lado."
+    ],
+    "bored": [
+      "Estoy tan aburrido que cuento kupos. Kupo uno, kupo dos...",
+      "El aburrimiento me tiene el pompón por los suelos.",
+      "¿Jugamos a ver quién parpadea menos? ...He perdido, kupo.",
+      "Me aburro más que un tanque sin enemigos.",
+      "*suspira* Hasta mi sombra se ha ido a buscar algo que hacer.",
+      "Propongo una aventura. O un juego. O un bocadillo. Lo que sea, kupo."
+    ],
+    "hungry": [
+      "Mi tripa está dando un concierto. ¿Le pagamos con comida, kupo?",
+      "Tengo un hambre de lobo... bueno, de moogle, que es más mono.",
+      "¿Te puedo hacer una pregunta? ¿Qué hay para picar?",
+      "Mi estómago dice «kupo», y no precisamente de alegría.",
+      "Se me hace la boca agua solo de pensar en nueces.",
+      "Un tentempié, por favor, que mi tripa ya no se tiene en pie, kupo."
+    ],
+    "starving": [
+      "¡Tengo tanta hambre que veo nueces donde no las hay, kupo!",
+      "Me muero de hambre... bueno, me desinflo, que es peor.",
+      "¡Socorro! ¡Mi tripa se ha declarado en huelga de hambre, kupo!",
+      "Me comería un banquete entero... y la mesa, y el mantel.",
+      "¡Esto es una emergencia nuez-tricional, kupo!"
+    ],
+    "sleepy": [
+      "Tengo más sueño que un lirón en invierno, kupo.",
+      "He bostezado tan fuerte que casi me trago el pompón.",
+      "Mis alitas piden pista para aterrizar en la cama.",
+      "Modo ahorro de energía activado... zzz... kupo.",
+      "Si cierro un ojo es para que descanse el otro, kupo.",
+      "Me pesan los párpados como dos yunques de herrero."
+    ],
+    "dirty": [
+      "Tengo el pelaje hecho un ovillo, kupo.",
+      "Huelo a aventura. Y no de las buenas, kupo.",
+      "Si me sacudo, sale una nube de polvo con forma de moogle.",
+      "Estoy tan sucio que las moscas me piden autógrafos.",
+      "¿Bañito? Prometo no salpicar... mucho, kupo."
+    ],
+    "poop": [
+      "Esto... ha sido un accidente de pompón.",
+      "¡No lo pises, kupo! Es... arte moderno.",
+      "*se tapa la nariz* Yo que tú abriría la ventana, kupo.",
+      "No es lo que parece. Bueno, sí que lo es."
+    ],
+    "sick": [
+      "Tengo la nariz como un tomate y el pompón como una pasa, kupo.",
+      "Creo que he pillado un resfriado de tanto estar en las nubes...",
+      "*tose* Kof... kupo... kof...",
+      "Me siento más flojo que un ala mojada.",
+      "Necesito mimos y medicina. En ese orden, kupo."
+    ],
+    "sad": [
+      "Hoy mi pompón está nublado, kupo...",
+      "*se sienta en un rincón* Aquí estoy, haciéndole compañía a la pared.",
+      "Me siento como una nuez sin cáscara: blandito y sin defensas.",
+      "¿Un abrazo? Uno pequeñito vale, kupo...",
+      "Hasta mis alitas están cabizbajas.",
+      "Snif... ¿me cuentas algo bonito?"
+    ],
+    "morning": [
+      "¡Buenos días! Hoy me he levantado con el pompón por delante, kupo.",
+      "Ha salido el sol y he salido yo: ¡a volar!",
+      "Desayuno de campeones: una nuez kupo... y otra, por si acaso.",
+      "¡Arriba, dormilón! Que las aventuras no se hacen solas, kupo.",
+      "Por la mañana todo huele a nuevo. Y a tostadas, kupo."
+    ],
+    "afternoon": [
+      "Tarde de sol, tarde de siesta... ¡tarde de kupo!",
+      "A estas horas mi pompón pide merienda.",
+      "La tarde se pasa volando. Normal, la llevo yo en las alas, kupo.",
+      "¿Un té con pastas? Las pastas para mí y el té para ti."
+    ],
+    "evening": [
+      "El sol se va a la cama. Qué envidia, kupo.",
+      "El cielo se ha puesto del color de mi pompón.",
+      "Hora de recoger los juguetes... y los kupos sueltos.",
+      "Adiós, tarde. Hola, cenita. Así funciona el día, kupo."
+    ],
+    "night": [
+      "La luna está de guardia. Yo también, pero con sueño, kupo.",
+      "De noche todos los moogles son pardos... ¡menos yo!",
+      "¿Contamos ovejas? Yo cuento nueces: una, dos... ñam.",
+      "Es tan tarde que hasta los fantasmas bostezan, kupo.",
+      "Las estrellas parpadean. Creo que tienen sueño, como yo."
+    ],
+    "weekend": [
+      "Fin de semana: dos días enteros de pijama y pompón, kupo.",
+      "¿Lunes? No conozco a nadie con ese nombre, kupo."
+    ],
+    "p_sleepy": [
+      "Mi lema: si algo merece la pena, merece una siesta antes.",
+      "No soy vago: soy un experto en reposo, kupo.",
+      "He inventado la siesta doble: una siesta dentro de otra siesta.",
+      "Mi cama y yo tenemos una relación muy seria, kupo.",
+      "Despiértame cuando haya postre. O mañana. Lo que llegue antes."
+    ],
+    "p_glutton": [
+      "Mi plato favorito es... el siguiente, kupo.",
+      "No tengo hambre: tengo ganas de comer. Es muy distinto.",
+      "Dicen que hay que comer cinco veces al día. Yo voy por la novena, kupo.",
+      "Si la vida te da limones, pide una tarta de limón.",
+      "Mi dieta es muy equilibrada: una nuez en cada mano.",
+      "¿Has oído eso? Era mi tripa llamándote, kupo."
+    ],
+    "p_playful": [
+      "¡Al escondite! Cuento hasta tres... uno, dos... ¡te veo, kupo!",
+      "¡Soy un moogle saltarín y no me para ni un chocobo!",
+      "¿Jugamos a que el suelo es lava? Te aviso: yo vuelo.",
+      "¡Te reto a un duelo de volteretas, kupo!",
+      "Mi pompón está cargado de energía. ¡Cuidado, que rebota!"
+    ],
+    "p_shy": [
+      "*se pone colorado hasta el pompón*",
+      "E-es que... no sé qué decir... ¿kupo?",
+      "Si me miras mucho, me escondo debajo del ala.",
+      "Me da vergüenza decirlo, pero... me caes muy bien, kupo.",
+      "*susurra* hola... *se vuelve a esconder*"
+    ],
+    "p_tidy": [
+      "He barrido el suelo, el techo y el pompón, kupo.",
+      "¡Orden en la sala! Y en el armario, por favor.",
+      "El desorden me pone el pelo de punta. Literalmente, kupo.",
+      "Doblar la ropa es un arte, y yo soy un maestro del doblez.",
+      "Cada cosa en su sitio... ¡y yo en el mío, kupo!"
+    ],
+    "p_cheerful": [
+      "¡Hoy tengo el pompón en modo fiesta, kupo!",
+      "Si estás triste, te presto mi sonrisa. ¡Tengo de sobra!",
+      "¡Arriba esas alas! ¡Hoy toca ser feliz!",
+      "¡La alegría es contagiosa! ¡Achís! Perdón, estornudo de felicidad, kupo.",
+      "Cuando sonrío, el sol me copia, kupo."
+    ],
+    "child": [
+      "¿Por qué las nueces tienen cáscara? ¿Para jugar al escondite, kupo?",
+      "¡Ya sé contar hasta diez! Uno, dos, kupo, cuatro...",
+      "Cuando sea mayor quiero ser... ¡más mayor!",
+      "¿Los primales también tienen mamá, kupo?"
+    ],
+    "teen": [
+      "No estoy de mal humor: soy un incomprendido, kupo.",
+      "Mi pompón y yo necesitamos nuestro espacio.",
+      "Vale, sí, te he echado de menos. Pero no se lo digas a nadie.",
+      "¿Bañarme? ¿Otra vez? Pff, si me bañé la semana pasada.",
+      "Esto no es ir despeinado: es tendencia, kupo."
+    ],
+    "f_classic": [
+      "Lo clásico nunca falla: pompón rojo, alas moradas y un buen kupo.",
+      "Las modas vienen y van. Yo me quedo, kupo.",
+      "Soy un moogle de los de antes: de los que reparten cartas y abrazos."
+    ],
+    "f_chef": [
+      "¡Esto está para chuparse las alitas, kupo!",
+      "Mi especialidad: pompón al horno. Tranquilo, es un postre.",
+      "En mi cocina mando yo... y la sal, un poquito.",
+      "Una pizca de cariño, un puñado de nueces... ¡y a la mesa, kupo!"
+    ],
+    "f_playful": [
+      "¡El que pierda invita a nueces, kupo!",
+      "Jugar no es cosa de niños. Es cosa de moogles.",
+      "¡He batido mi récord de volteretas! Ahora la habitación da vueltas.",
+      "¿Cansado? Esa palabra no sale en mi libro de juegos."
+    ],
+    "f_scholar": [
+      "He leído tanto que me he quedado sin páginas... y sin pestañas, kupo.",
+      "Según la ciencia, un abrazo al día mantiene la tristeza a raya.",
+      "Estoy escribiendo un tratado: «De pompones y otras esferas».",
+      "El saber no ocupa lugar. Las nueces sí, kupo."
+    ],
+    "f_adventurer": [
+      "Mi mapa tiene una X. No sé si es un tesoro o una mancha de nuez, kupo.",
+      "¡Mochila lista, botas listas, pompón listo!",
+      "Las aventuras son como las nueces: hay que cascarlas.",
+      "¿Un camino sin explorar? ¡Me lo pido, kupo!"
+    ],
+    "f_grumpy": [
+      "Hoy me he levantado con el pompón cruzado.",
+      "No me hables antes del desayuno. Ni después. Bueno, un poco, kupo.",
+      "Tendré malas pulgas, pero tengo un pelaje estupendo.",
+      "Gruño, luego existo."
+    ],
+    "f_royal": [
+      "Por orden real, hoy todas las nueces son mías, kupo.",
+      "La corona pesa, pero mi pompón la sostiene con elegancia.",
+      "Puedes retirarte... no, espera, quédate. El rey se aburre.",
+      "Un rey sin súbditos no es nada. Tú eres mi súbdito favorito, kupo."
+    ],
+    "bg_house": [
+      "Como en casa, en ningún sitio. Y con pompón, menos.",
+      "Mi casa es tu casa, kupo. Pero la cama es mía."
+    ],
+    "bg_meadow": [
+      "Las flores me hacen cosquillas en las patitas. ¡Achís, kupo!",
+      "Aquí la hierba es más verde... ¡y más blandita!",
+      "Voy a deshojar una margarita: me quiere, no me quiere... ¡me quiere, kupo!"
+    ],
+    "bg_snow": [
+      "Tengo el pompón congelado. ¡Un pompón helado, sabor kupo!",
+      "¡Guerra de bolas de nieve! ...Uy, esa era mi cabeza.",
+      "Con este frío se me ponen las alas de gallina."
+    ],
+    "bg_beach": [
+      "¡Las olas me saludan! ¡Hola, olas, kupo!",
+      "Me he puesto crema solar en el pompón. Por si acaso.",
+      "Tengo arena en sitios que no sabía que tenía, kupo.",
+      "Esta concha suena a mar... y un poquito a kupo."
+    ],
+    "bg_night": [
+      "La luna está en cuarto creciente. Como yo, que también estoy creciendo, kupo.",
+      "Las estrellas son las nueces del cielo: brillantes y lejanas.",
+      "Esta noche las luciérnagas y yo vamos a juego: los dos brillamos."
+    ],
+    "bg_crystal": [
+      "Más claro que el cristal: esta cueva es una joya, kupo.",
+      "¡Cuánto cristal! Voy de puntillas, que lo mío no es la delicadeza.",
+      "Mi reflejo me sonríe en cada cristal. ¡Somos un montón de moogles!"
+    ],
+    "bg_saucer": [
+      "¡Aquí todo brilla más que una nuez de oro, kupo!",
+      "Voy a jugarme... mi mejor sonrisa. Esa nunca se pierde.",
+      "¡Qué ruido, qué luces, qué alegría! Mi pompón no se está quieto."
+    ],
+    "s_christmas": [
+      "He colgado mi calcetín. Bueno, mi pompón, que no tengo calcetines, kupo.",
+      "¡Jo, jo, jo! ...No, espera: ¡kupo, kupo, kupo!",
+      "Este año pido una nevada de nueces kupo.",
+      "El espumillón me queda divino. ¿A que parezco un abeto, kupo?"
+    ],
+    "s_newyear": [
+      "Año nuevo, pompón nuevo. Bueno, el mismo, pero bien peinado, kupo.",
+      "Me he comido las doce uvas... y doce nueces de postre."
+    ],
+    "s_valentine": [
+      "Eres mi media nuez, kupo.",
+      "Te he escrito una carta de amor. Solo pone «kupo», pero con mucho sentimiento."
+    ],
+    "s_halloween": [
+      "Me he disfrazado de fantasma: un pompón con sábana. ¡Buuu-po!",
+      "¡Dame caramelos o te hago cosquillas, kupo!"
+    ],
+    "s_winter": [
+      "Hace tanto frío que mis kupos salen echando vaho.",
+      "El invierno es la época perfecta para ser una bola de pelo, kupo."
+    ],
+    "s_summer": [
+      "Me derrito como un helado... de moogle, sabor kupo.",
+      "Con este calor, hasta mi pompón pide sombrilla."
+    ],
+    "g_duty": [
+      "¡A mazmorrear, kupo! Que se note que somos de primera.",
+      "Yo vigilo el botín. Tú vigila al jefe.",
+      "Si ves una trampa, avisa. Si ves un cofre, avisa más fuerte, kupo.",
+      "Respira, apunta y no te separes del grupo. Ni del círculo verde.",
+      "Ahí dentro huele a jefe final... y a humedad, kupo."
+    ],
+    "g_combat": [
+      "¡Pégale donde más le duele, kupo! Ahí, en el orgullo.",
+      "¡Eso es, eso es! ¡Uy, eso no es!",
+      "¡Mi pompón y yo somos tus animadores! ¡Dale, dale!",
+      "¡Golpe, golpe, combo! ¡Qué ritmo, kupo!"
+    ],
+    "g_afk": [
+      "Te has quedado más quieto que una estatua, kupo.",
+      "Mientras no estás, yo cuido de todo. Bueno, de mi pompón.",
+      "¿Toc, toc? ¿Hay alguien en casa, kupo?",
+      "Si tardas mucho, me como tu ración de nueces. Avisado quedas."
+    ],
+    "g_title": [
+      "Tantos héroes... ¡y todos guapísimos, kupo!",
+      "Elige bien. Yo animo a cualquiera que escojas."
+    ],
+    "g_login": [
+      "¡Ya estás aquí! Mi pompón ha dado un saltito, kupo.",
+      "¡Bienvenido a casa! Te he guardado el sofá calentito.",
+      "¡Llegas justo a tiempo! Estaba a punto de echarte de menos en serio.",
+      "¡Kupo-bienvenida! Es como una bienvenida, pero más esponjosa."
+    ],
+    "g_death": [
+      "Tranquilo: el suelo sabe que no querías besarlo, kupo.",
+      "Caer es de mortales. Levantarse es de héroes, kupo.",
+      "*te sopla en la cara* ¿Funciona? ¿No? Habrá que esperar al sanador.",
+      "Ese golpe no cuenta. Estabas calentando, kupo.",
+      "¿Una siestecita en pleno combate? Qué estrategia más atrevida. ¡Arriba!"
+    ],
+    "g_levelup": [
+      "¡Nivel nuevo, tú nuevo! Bueno, el mismo, pero más fuerte, kupo.",
+      "¡Subes más rápido que yo volando!",
+      "¡Ding! ¿Lo has oído? Era tu experiencia brindando, kupo.",
+      "¡Esto ya es otro nivel! Literalmente."
+    ],
+    "g_dutydone": [
+      "¡Victoria! Y yo sin despeinarme el pompón, kupo.",
+      "Eso ha sido pan comido. Por cierto, ¿hay pan?",
+      "¡Hemos dejado la mazmorra más limpia que mi pelaje recién bañado!",
+      "¡Kupo-felicidades! Te mereces una medalla... o una nuez gigante."
+    ],
+    "r_eat": [
+      "¡Esto está de rechupete, kupo!",
+      "*ñam* Un bocado para mí... *ñam* y otro para mi pompón.",
+      "¡Qué buena pinta! Y qué buen sabor, que es lo importante.",
+      "Mi tripa te da las gracias en nombre de todos mis kupos.",
+      "Comer contigo sabe el doble de bien.",
+      "Pruebo, mastico, sonrío. ¡Aprobado, kupo!"
+    ],
+    "r_favorite": [
+      "¡Mi plato favorito! ¡Me lo comería a besos, kupo!",
+      "¡Esto sí que es amor a primer bocado!",
+      "*baila de alegría* ¡Lo que más me gusta del mundo mundial!"
+    ],
+    "r_full": [
+      "Un bocado más y salgo rodando, kupo.",
+      "Estoy tan lleno que ya no floto: me hundo.",
+      "Gracias, pero mi tripa ha colgado el cartel de «completo».",
+      "Guárdalo para luego. Mi pompón vigila el táper, kupo."
+    ],
+    "r_tummy": [
+      "Mi tripa me recuerda que el azúcar no es un plato principal, kupo...",
+      "Ay, tanto dulce... y ahora estoy amargado, kupo.",
+      "*se frota la barriga* Prometo comer verdura... mañana."
+    ],
+    "r_play": [
+      "¡Juego limpio y pompón alegre, kupo!",
+      "¡Te he ganado! O me has dejado ganar. Da igual: ¡he ganado!",
+      "¡Esto es más divertido que una lluvia de nueces!",
+      "¡Jugar contigo es mi actividad favorita! Después de comer, kupo.",
+      "¡Uf, qué partidaza! Me tiembla el pompón de la emoción."
+    ],
+    "r_tired": [
+      "Tengo las pilas en rojo, kupo. Recárgame con una siesta.",
+      "Por hoy ya he jugado bastante... mis alitas sacan la bandera blanca."
+    ],
+    "r_clean": [
+      "¡Huelo a flores y a pompón recién lavado, kupo!",
+      "Limpio, limpito, limpísimo. ¡Se me acaban los diminutivos!",
+      "*se sacude y te salpica* ¡Ups! Ahora te toca a ti, kupo.",
+      "Estoy tan esponjoso que parezco una nube con patas."
+    ],
+    "r_pet": [
+      "¡Eso, eso! Tienes un don para los mimos, kupo.",
+      "*se derrite como mantequilla*",
+      "Si sigues así, me quedo dormido... y feliz.",
+      "Tus mimos son mi gasolina, kupo.",
+      "*el pompón le da vueltas de gusto*"
+    ],
+    "r_sleep": [
+      "Me voy al país de los sueños. Te mandaré una postal, kupo.",
+      "Apaga la luz, que mi pompón ya está en pijama.",
+      "Arrópame bien... hasta las orejitas, kupo."
+    ],
+    "r_wake": [
+      "He dormido como un tronco. Un tronco muy esponjoso, kupo.",
+      "¡Buenos días! Mi pompón se ha despertado antes que yo.",
+      "¡Recargado al cien por cien!"
+    ],
+    "r_cranky": [
+      "¿Quién ha encendido el sol? ¡Apágalo, kupo!",
+      "¡Me has despertado en lo mejor! Me estaba comiendo una tarta...",
+      "*gruñe con los ojos cerrados* No estoy. Vuelve más tarde."
+    ],
+    "r_medicine": [
+      "¡Bleh! Sabe a calcetín de behemoth, kupo.",
+      "Medicina amarga, pompón sano. Eso dicen...",
+      "Vale, me la tomo... pero luego quiero un premio."
+    ],
+    "r_hatch": [
+      "*parpadea* ¿Esto es el mundo? ¡Es enorme, kupo!",
+      "¡Ku! Salgo del pompón y entro en tu corazón.",
+      "¡Hola! Soy nuevo aquí. ¿Dónde está la comida?"
+    ],
+    "r_grow": [
+      "¡He pegado un estirón! Ahora mido un pompón y medio, kupo.",
+      "¡Me he hecho mayor de golpe! Bueno, de golpecito.",
+      "Crezco y crezco... ¡ya casi te llego a la rodilla!"
+    ],
+    "r_evolve": [
+      "¡Nueva forma, mismo corazón de pompón, kupo!",
+      "¿Quién es ese moogle tan guapo del espejo? ¡Ah, soy yo!",
+      "¡Me he transformado! Y sin necesidad de cristales ni primales."
+    ],
+    "r_bought": [
+      "¡Un regalo! Estoy tan contento que se me riza el pompón.",
+      "¡Gracias! Lo cuidaré como a mis nueces, kupo.",
+      "Comprar cosas bonitas es un arte. Y tú eres todo un artista."
+    ],
+    "r_poop": [
+      "Esto... ¿y si decimos que ha sido el chocobo?",
+      "*silba disimulando* Kupo, qué buen tiempo hace, ¿eh?"
+    ],
+    "r_sick": [
+      "Achís... creo que se me ha resfriado el pompón, kupo...",
+      "Me siento flojito, como una nube sin viento..."
+    ],
+    "sleeptalk": [
+      "Zzz... no, señor primal... esa nuez es mía... zzz",
+      "Mmm... más mimos... un poco a la izquierda... kupo...",
+      "Zzz... ¡vuela, pompón, vuela!... zzz",
+      "*murmura* ...una oveja... dos nueces... tres kupos...",
+      "Zzz... ¿mamá moogle? ...cinco nueces más... zzz"
+    ]
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "Phrases": {
+    "player": [
+      "{player}, cada día contigo vale por un kupón de felicidad, kupo.",
+      "{player}, ¿sabes qué rima con aventura? ¡Tú y yo! ...Vale, no rima, pero suena bien.",
+      "Me he puesto el pompón de los domingos para verte, {player}.",
+      "Oye, {player}, ¿quedamos? Yo pongo las nueces y tú la aventura, kupo.",
+      "{player}, eres mi brújula: contigo nunca pierdo el norte... ni las nueces, kupo.",
+      "He escrito tu nombre en la arena, {player}. Luego vino un chocobo y se lo comió.",
+      "{player}, en mi lista de personas favoritas vas primero. Y segundo. Y tercero, kupo.",
+      "{player}, tú eres el héroe y yo el apoyo. Apoyo moral, sobre todo.",
+      "Si me dieran un guil cada vez que pienso en {player}, me compraba Eorzea entera.",
+      "¡Hoy tienes un éter estupendo, {player}! Digo, un aspecto estupendo, kupo.",
+      "{player}, si la vida te da limones, yo te doy nueces. Es lo que tengo, kupo.",
+      "{player}, mi pompón tiene radar: pita cuando estás cerca. ¡Pi, pi, pi!",
+      "¿Bailamos, {player}? Tengo dos patas izquierdas, pero alas de sobra, kupo.",
+      "{player}, eres más épico que un objeto de nivel máximo, kupo.",
+      "{player}, ¿me enseñas a ser tan valiente como tú? Empiezo mañana."
+    ],
+    "player_love": [
+      "{player}, me tienes en el bote. Y en el bolsillo. Y en el corazón, kupo.",
+      "{player}, eres la nuez de mis ojos.",
+      "Contigo, {player}, mi pompón late más fuerte. Es amor... o demasiadas nueces, kupo.",
+      "{player}, contigo no me hace falta ningún hechizo: ya estoy encantado.",
+      "Si me pierdo, que sea contigo, {player}. Así perderse es más bonito.",
+      "{player}, tienes un huequito en mi corazón. Bueno, un huecazo, kupo.",
+      "Te quiero un montón, {player}. Un montón de nueces de alto, kupo."
+    ],
+    "r_pet_player": [
+      "¡Ay, {player}, que me derrito como un helado de moguri!",
+      "{player}, eso sí que es mano de santo... ¡digo, de aventurero, kupo!",
+      "Un poquito más a la izquierda, {player}... ¡ahí! Kupooo~",
+      "{player}, me estás dejando el pompón superesponjoso, kupo.",
+      "Cinco estrellas para las caricias de {player}. Repetiría, kupo."
+    ],
+    "r_wake_player": [
+      "*se frota los ojos* ¡{player}! Te he soñado tanto que ahora pareces de verdad, kupo.",
+      "Buenos días, {player}. O buenas tardes. No soy un reloj, soy un moogle, kupo.",
+      "*estira las alitas* {player}, ¿me has despertado tú o ha sido mi tripa?",
+      "Zzz... ¿{player}? Vale, vale, ya me levanto. Con un ojo, de momento."
+    ],
+    "g_death": [
+      "¡Kupo! Eso no ha sido morir, ha sido una siesta táctica.",
+      "Has caído en la trampa... y en el suelo. ¡Arriba, kupo!",
+      "¿KO? Más bien «Kupo, Otra vez». ¡En pie!",
+      "Bueno, ahora ya sabes qué NO hacer. ¡Eso es aprender, kupo!",
+      "*sopla en tu frente* Ya está, beso de moogle curativo. Funciona... a veces.",
+      "Has caído con mucho estilo, eso sí. Un diez en caída libre, kupo.",
+      "¿Te has tumbado para mirar el techo? Es bonito, pero arriba.",
+      "Ese jefe te ha tumbado, pero ahora le das tú la vuelta a la tortilla, kupo."
+    ],
+    "g_combat": [
+      "¡Pégale donde más le duela! ...¿Dónde le duele a un monstruo, kupo?",
+      "¡Zas! ¡Pum! ¡Kupo! Yo pongo los efectos de sonido.",
+      "¡Dale caña, que hoy estás que te sales!",
+      "¡Esquiva, esquiva! Bailar también cuenta como combate, kupo.",
+      "Yo te cubro las espaldas... con los ojos tapados, kupo.",
+      "¡Golpe crítico! Y yo, críticamente emocionado."
+    ],
+    "g_duty": [
+      "Entramos en la mazmorra... yo me quedo en la mazmorrita de tu bolsillo, kupo.",
+      "Repaso: no pisar lo naranja, no separarse y no comerse las nueces del jefe.",
+      "Lista de la compra: botín, botín y... ¡ah, sí! Botín, kupo.",
+      "Respira hondo. Si el sanador sonríe, todo va bien."
+    ],
+    "g_dutydone": [
+      "¡Misión cumplida! Y misión aplaudida, kupo.",
+      "¡Lo has petado! Yo solo he petado de nervios, kupo.",
+      "Ha ido como la seda. Seda de araña gigante, pero seda.",
+      "¡Victoria! Me pongo una medalla. Es de chocolate, pero cuenta.",
+      "Otro trabajo bien hecho. ¿Cobramos en nueces, kupo?",
+      "¡Hurra! *da vueltas en el aire hasta marearse* ...¡kupo!"
+    ],
+    "g_done_dungeon": [
+      "¡Fuera de la mazmorra! Por fin vemos la luz al final del túnel, kupo.",
+      "Tanta escalera hacia abajo... ¡ahora toca subir el ánimo, kupo!",
+      "Mazmorra superada. ¡Al jefe lo hemos dejado más plano que una tortita!",
+      "He hecho cuentas: cero caídas mías. Soy un profesional del bolsillo.",
+      "¿Has visto las telarañas? Ahí hacía falta un moogle con plumero, kupo."
+    ],
+    "g_done_trial": [
+      "¡Primal derrotado! Primero el primal y luego... ¡la merienda, kupo!",
+      "Ese primal se creía un dios. Le has dado una lección de humildad.",
+      "¡Le has bajado los humos! Y eso que echaba fuego, kupo.",
+      "Cuando se lo cuente a los otros moogles, no me van a creer, kupo."
+    ],
+    "g_done_raid": [
+      "¡Incursión superada! Esto ya es una incursión... en la historia, kupo.",
+      "Tantas mecánicas que me he vuelto mecánico. Ahora arreglo pompones, kupo.",
+      "Ocho héroes, un jefe y cero dudas. Bueno, alguna duda.",
+      "Después de esto, cualquier lunes me va a parecer fácil, kupo."
+    ],
+    "g_levelup": [
+      "¡Menudo subidón! De nivel, quiero decir, kupo.",
+      "¡Otro nivel! A este paso vas a necesitar una escalera, kupo.",
+      "¡Has subido de nivel! Y yo he subido de orgullo.",
+      "Nivel nuevo, tú nuevo. ¡Pero igual de majo, kupo!"
+    ],
+    "g_login": [
+      "¡Has vuelto! Mi pompón ha hecho «¡ding!» al verte, kupo.",
+      "¡Bienvenido! Te he guardado el sitio y una nuez. La nuez ya no está, kupo.",
+      "¡Hola, hola! Ya iba a mandarte una carta por kupo-correo."
+    ],
+    "r_found": [
+      "¡Eureka! Bueno, ¡eurekupo!",
+      "¡Lo he encontrado! O me ha encontrado él a mí, kupo.",
+      "Esto va a la vitrina de «cosas que brillan», kupo.",
+      "Me agaché a por una nuez y mira lo que ha salido, kupo.",
+      "Buscar tesoros es mi segundo nombre. El primero es Kupo.",
+      "¡Esto es un chollo! Gratis y sin hacer cola, kupo.",
+      "Quien busca, encuentra. Y quien es moogle, encuentra más, kupo.",
+      "¡Toma ya! Sabía que este rincón escondía algo.",
+      "¡Mi olfato de moogle no se toma vacaciones!",
+      "Esto va directo al bolsillo... y al corazón, kupo.",
+      "¡Bingo! No estábamos jugando al bingo, pero ¡bingo, kupo!",
+      "Estaba más escondido que el jefe secreto de una mazmorra, kupo.",
+      "¡Recuerdo de viaje! Mucho mejor que una postal.",
+      "El mapa no decía nada, pero yo lo sabía, kupo.",
+      "¡Qué hallazgo! Pido un ascenso a moogle explorador jefe.",
+      "Lo he encontrado yo solito. Bueno, tú caminabas, pero yo miraba.",
+      "¿Tesoro o piedra bonita? ...Tesoro. Lo he decidido yo, kupo.",
+      "¡Kupo! Hoy el suelo está de rebajas.",
+      "¡Arqueomoogle en acción! Excavación completada.",
+      "¡Buen ojo, moogle! *se da palmaditas en la cabeza*"
+    ],
+    "f_courier": [
+      "¡Kupo-correo! Velocidad de chocobo, puntualidad de... bueno, de moogle.",
+      "Cartas de amor, facturas... yo las llevo todas con una sonrisa, kupo.",
+      "Hoy traigo una carta... ¡de presentación! Hola, soy un moogle, kupo.",
+      "Mi lema: lo que va en el sobre, nunca sobra, kupo.",
+      "Si una carta llega tarde, es que la estaba leyendo... ¡digo, protegiendo!",
+      "Reparto paquetes, sonrisas y algún kupo de regalo.",
+      "Tengo sello de calidad. Y de correos, kupo.",
+      "El correo no se para ante nada. Ante un primal, un poquito, kupo.",
+      "Mi cartera tiene un bolsillo secreto para nueces de emergencia, kupo.",
+      "Remitente: un moogle. Destinatario: ¡tú! Contenido: cariño."
+    ],
+    "f_bard": [
+      "Do, re, mi, fa, sol... ¡kupo! La nota que nadie conocía.",
+      "No desafino, kupo. Hago variaciones creativas.",
+      "Mi canción favorita es la del almuerzo: «ñam, ñam, kupo».",
+      "Te voy a cantar una nana... si no me duermo yo antes, kupo.",
+      "Soy un bardo con muchas tablas. Y un laúd, kupo.",
+      "Esta balada la compuse en la bañera. Por eso tiene tanto eco.",
+      "¡Otra, otra! ...Ah, que el que canta soy yo, kupo.",
+      "Mi público favorito eres tú. También eres el único, kupo.",
+      "Esta canción va en clave de sol. Para los días nublados tengo otra, kupo.",
+      "Mi laúd tiene una cuerda nueva. La he trenzado con pelusa de pompón."
+    ],
+    "f_dreamer": [
+      "Soñar no cuesta nada... por eso lo hago todo el rato, kupo.",
+      "Estoy en modo ahorro de energía. Desde el martes, más o menos.",
+      "He echado una siesta reparadora. Ahora necesito otra para reparar la primera.",
+      "Mis sueños van por temporadas. Esta noche toca la de las tartas, kupo.",
+      "Dormir es mi deporte favorito. Entreno a diario, kupo.",
+      "Las nubes son almohadas que alguien se dejó en el cielo, kupo.",
+      "He soñado que estaba despierto. Qué pesadilla, kupo.",
+      "¿Sabías que los moogles soñamos en color pompón?",
+      "Estoy en las nubes. Literalmente: he subido a verlas, kupo.",
+      "Si tengo los ojos cerrados no duermo: estoy pensando muy fuerte."
+    ],
+    "f_mage": [
+      "Mi hechizo favorito es «Hambre». Lo lanzo cada dos horas, kupo.",
+      "Soy un mago de primera... de primer curso, kupo.",
+      "He hecho desaparecer todas las nueces. Con la boca, kupo.",
+      "¡Te he lanzado un hechizo de buen humor! ¿Sonríes? Funciona.",
+      "Mi varita es de tamaño moogle: pequeñita, pero matona, kupo.",
+      "Cuidado, que estoy cargando un conjuro... ah, no, era un estornudo.",
+      "Magia negra, magia blanca... yo prefiero la magia con nata, kupo.",
+      "Leo los grimorios del revés. Así salen hechizos más raros, kupo.",
+      "Mi sombrero esconde muchos secretos. Y una nuez.",
+      "¡Kupo-cura! ...Se me ha quitado el hipo. Algo es algo."
+    ],
+    "warn_hunger": [
+      "Tengo un hambre de lobo... bueno, de moogle, que es peor, kupo.",
+      "Mi tripa ha empezado a cantar ópera. ¡Que alguien la calle con comida!",
+      "Kupo... estoy viendo nueces en las nubes.",
+      "Si no como pronto, me como el pompón. Es broma... ¿o no, kupo?",
+      "Me ruge la barriga como un behemot pequeñito, kupo.",
+      "Me estoy quedando en los huesos. Bueno, en la pelusa. ¡Comida!",
+      "¿Sabías que «kupo» en idioma tripa significa «dame de comer»?",
+      "A falta de pan, buenas son nueces... pero no tengo ni eso, kupo.",
+      "Mi estómago ha mandado una carta de queja, kupo.",
+      "Me comería un chocobo... ¡de peluche, eh! Kupo.",
+      "Mi plato está más vacío que una mazmorra después de pasar tú, kupo.",
+      "El hambre aprieta y mi barriga no afloja.",
+      "¿Me das de comer? Prometo no poner ojitos... *pone ojitos*",
+      "Barriga vacía, moogle sin alegría, kupo.",
+      "Toc, toc. ¿Quién es? El hambre. ¡Ábrele la despensa, porfa!"
+    ],
+    "warn_happy": [
+      "Estoy más mustio que una lechuga olvidada, kupo.",
+      "Tengo el pompón a media asta.",
+      "Kupo... tengo el ánimo en el sótano. ¿Me subes?",
+      "Estoy de capa caída. Y eso que ni siquiera tengo capa, kupo.",
+      "Me aburro tanto que he contado mis plumas. Y no tengo plumas, kupo.",
+      "Un mimito al día, y el moogle sonreiría, kupo.",
+      "¿Jugamos al escondite? Yo me escondo debajo de mi pena.",
+      "¿Me haces una visita? Llevo un rato hablando con la pared, kupo.",
+      "Mi sonrisa se ha ido de vacaciones. ¿La traemos de vuelta?",
+      "¡Vendo abrazos! Precio: otro abrazo, kupo.",
+      "Me siento como un moogle sin pompón: incompleto.",
+      "Estoy tristón, kupo. Un juego y se me pasa en un periquete.",
+      "Tengo el día gris. ¿Lo pintamos de colores jugando?",
+      "Kupo... ¿me cuentas un chiste? Aunque sea malo. Sobre todo si es malo.",
+      "Llevo tanto rato aburrido que me he aburrido de aburrirme, kupo."
+    ],
+    "warn_hygiene": [
+      "Estoy tan sucio que las moscas me piden autógrafos, kupo.",
+      "Tengo el pelaje más enredado que una telaraña, kupo.",
+      "Huelo a aventura. Aventura de hace tres días, kupo.",
+      "¿Un baño? ¡Sí, por favor! Con patito de goma.",
+      "Mi pompón ha perdido el brillo. Necesita champú, kupo.",
+      "Tengo tanta mugre que me podrías plantar semillas encima.",
+      "Esto no es pelusa: es mi colección de polvo. ¿Me la quitas, kupo?",
+      "La habitación está hecha un cuadro. Y no de los bonitos, kupo.",
+      "No estoy sucio, estoy «prelavado». ¿Terminamos el lavado, kupo?",
+      "Si me sacudo, sale una nube. Mejor un baño.",
+      "¡Escobas a mí! Toca zafarrancho de limpieza, kupo.",
+      "Me estoy volviendo un moogle gris. Y yo era blanquito, kupo.",
+      "Rasca, rasca, frota, frota: ¡a la bañera este moogle con mota!",
+      "Las pelusas me han declarado la guerra. ¡Necesito refuerzos, kupo!",
+      "Lávame y verás: quedo como recién salido de fábrica."
+    ],
+    "warn_energy": [
+      "Tengo la batería del pompón en rojo, kupo.",
+      "Podría dormir como una marmota. Como dos marmotas, kupo.",
+      "Mis alas se han declarado en huelga. Exigen cama.",
+      "Tengo tanto sueño que he bostezado un bostezo con otro bostezo dentro.",
+      "Kupo... el sueño me está ganando por goleada.",
+      "¿Me llevas a la cama? Prometo no roncar. Mucho, kupo.",
+      "Mis párpados pesan más que un adamantoise, kupo.",
+      "Voy en reserva. Me quedan dos bostezos de autonomía.",
+      "Se me cierran los ojos solos. Tienen vida propia, kupo.",
+      "No soy vago, estoy en modo ahorro de energía, kupo.",
+      "Hora de hibernar... aunque sea un ratito.",
+      "Estoy hecho polvo. Polvo de estrellas, pero polvo, kupo.",
+      "Si me siento, me duermo. Si me tumbo, me duermo más.",
+      "Kupo... ¿cama? ¿Ya? ¿Porfa?",
+      "Necesito un sueño profundo. Profundo como una mazmorra, kupo."
+    ],
+    "warn_sick": [
+      "Kupo... estoy hecho un trapo. Un trapo con fiebre.",
+      "Achís... creo que he pillado un resfriado de chocobo, kupo.",
+      "Tengo el pompón congestionado. ¿Eso existe? Pues lo tengo, kupo.",
+      "Me siento como un pastel caducado, kupo...",
+      "¿Me das la medicina con una cucharadita de miel?",
+      "Estoy más blanco de lo normal. Y para un moogle eso es mucho, kupo.",
+      "Me duele hasta el kupo, kupo.",
+      "Estoy malito... necesito mimos y jarabe. En ese orden.",
+      "Tengo la nariz como un tomate del huerto, kupo.",
+      "¡Achús! Perdona, kupo. Me he estornudado encima.",
+      "Estoy flojito, como un flan sin cuchara.",
+      "Creo que tengo un virus. Uno muy maleducado, kupo.",
+      "Kupo... me tiritan las alitas. ¿Me tapas con una mantita?",
+      "Medicina, por favor. Prometo no poner caras raras al tragarla.",
+      "Me encuentro fatal. Bueno, al menos me encuentro, kupo."
+    ],
+    "h_paissa": [
+      "El Paissa dice que trabaja a pico y pala. Sobre todo a pico, kupo.",
+      "Le he preguntado al Paissa por su pajarita. Dice que es de gala, no de granja.",
+      "El Paissa canta tan bien que hasta las zanahorias asoman la cabeza, kupo.",
+      "Ese Paissa es todo un pájaro... ¡en el buen sentido, kupo!",
+      "El Paissa ha ordenado la cosecha por colores. Qué elegancia.",
+      "El Paissa nunca se despeina. Ni con prisas ni con viento, kupo.",
+      "He intentado silbar como el Paissa. Me ha salido un kupo desafinado.",
+      "El Paissa siempre va de punta en blanco. Yo voy de punta en tierra, kupo.",
+      "Me lo ha dicho un pajarito... bueno, el Paissa: ¡hoy hay buena cosecha!",
+      "El Paissa y yo somos un dúo: él pone la voz y yo el pompón, kupo."
+    ],
+    "h_paissa_pet": [
+      "¡Menudo gorjeo! Ese pájaro tiene un pico de oro, kupo.",
+      "¡Olé ese pío, pío! *mueve el pompón al ritmo*",
+      "Esa nota tan alta... ¡casi me despeina, kupo!",
+      "Ahora toca descansar la garganta. ¡Mimos sí, conciertos luego!",
+      "¡Pío-pío-kupo! Es nuestro estribillo nuevo.",
+      "Mira cómo se le esponjan las plumas de contento, kupo."
+    ],
+    "h_butler": [
+      "¡El Paissa no ha pegado ojo! Lo ha recogido todo, kupo.",
+      "El Paissa ha cosechado a golpe de pico y lo ha dejado todo en la cesta.",
+      "¡Cosecha recogida y huerto barrido! El Paissa es un mayordomo de diez, kupo."
+    ],
+    "h_butler_new": [
+      "¡Un mayordomo con plumas! Esto ya es un huerto de cinco estrellas, kupo.",
+      "¡Bienvenido, señor Paissa! Su pajarita va a juego con las flores.",
+      "¡Kupo! Ya tenemos quien nos cante y nos coseche. ¡Qué lujo!"
+    ],
+    "h_dead": [
+      "Esa planta ha estirado la raíz, kupo... snif.",
+      "Descansa en paz, plantita. Te recordaremos en el abono.",
+      "Se nos ha secado una. A veces se gana y a veces se riega tarde, kupo.",
+      "Kupo... esa plantita ya no está para trotes ni para brotes.",
+      "Una planta ha pasado a mejor maceta, kupo.",
+      "Hay que despedir a una planta. Le dedico un kupo triste.",
+      "A la próxima la regamos más. Palabra de pompón."
+    ],
+    "h_sick": [
+      "Una plantita tiene mala hoja. Digo, mala cara, kupo.",
+      "Esa planta está hecha un cromo... con manchas.",
+      "Creo que una planta ha pillado algo. ¿Le llevamos una sopita de abono?",
+      "Kupo... esa planta está más pálida que yo.",
+      "Una planta está pachucha. Necesita médico de cabecera... ¡de maceta!",
+      "Si las plantas tosieran, esa estaría tosiendo, kupo."
+    ],
+    "h_ripe": [
+      "¡Hay cosecha! Esto está más maduro que yo, kupo.",
+      "¡Algo está en su punto! Ni verde ni pasado.",
+      "La cosecha nos llama. ¿Le contestamos con la cesta, kupo?",
+      "¡Kupo! Hay que coger lo maduro antes de que se ponga pocho.",
+      "Una planta dice «¡cógeme!». No habla, pero lo dice con el color.",
+      "Quien siembra, recoge. ¡Y hoy toca recoger, kupo!"
+    ],
+    "h_thirsty": [
+      "Las plantas tienen la lengua fuera. Bueno, las hojas, kupo.",
+      "Esa planta está más seca que mis chistes.",
+      "¡Regadera al rescate! Hay plantas pidiendo agua, kupo.",
+      "Kupo... el huerto se ha vuelto de secano y no le gusta nada.",
+      "Una plantita se está quedando mustia. Un traguito y como nueva."
+    ],
+    "h_rain": [
+      "¡Llueve a cántaros! Las plantas se ahorran la regadera y yo el paseo, kupo.",
+      "Hoy el cielo hace de jardinero. ¡Gracias, cielo!",
+      "Lluvia fina, planta divina, kupo.",
+      "Me encanta la lluvia: riega el huerto y me lava el pompón.",
+      "Las nubes nos echan una mano. Bueno, un chaparrón, kupo."
+    ],
+    "h_level": [
+      "¡El huerto sube de nivel y yo subo de ilusión, kupo!",
+      "¡Hortelano nivel experto! Bueno, aprendiz avanzado.",
+      "Esto va creciendo... ¡como las plantas, kupo!",
+      "¡Nuevo nivel! Las semillas ya se están poniendo nerviosas."
+    ],
+    "h_empty": [
+      "Tanta tierra y ninguna semilla. ¡Qué desperdicio de huerto, kupo!",
+      "El huerto está más vacío que mi tripa antes de cenar.",
+      "Si no plantamos nada, no crece nada. Lo dice la ciencia, kupo."
+    ],
+    "h_idle": [
+      "Le he puesto nombre a cada planta. Esa es Lechuguina, kupo.",
+      "En este huerto todo crece... sobre todo mi cariño por él.",
+      "Si me quedo quieto mucho rato, ¿echaré raíces? Kupo...",
+      "Las fresas y mi pompón son del mismo color. ¡Somos familia, kupo!",
+      "Hay una lombriz muy maja por aquí. La he llamado Señor Retorcido.",
+      "Cultivar es como la amistad: hay que regarla todos los días, kupo.",
+      "Le he contado un chiste a una calabaza. Ni se ha inmutado.",
+      "Aquí se respira paz... y un poquito de abono, kupo."
+    ],
+    "h_pests": [
+      "¡Bichos en el huerto! Esto no es un bufé libre, kupo.",
+      "¡Alerta, plaga! Se comen nuestras hojas como si fueran tapas.",
+      "Esos bichitos se han colado sin invitación. ¡Martillo, kupo!",
+      "¡Fuera, gusanitos! Este huerto se reserva el derecho de admisión.",
+      "Hay plaga. Hoy me toca ser guardaespaldas de lechugas, kupo."
+    ],
+    "h_compost": [
+      "¡El abono está listo! Huele fatal, pero las plantas lo adoran, kupo.",
+      "La abonera ha hecho su magia. Magia marrón, pero magia.",
+      "Abono fresco: el postre favorito de las plantas, kupo.",
+      "Recoge el abono y tus plantas te lo abonarán con creces."
+    ],
+    "h_tree": [
+      "¡El árbol está cargadito! Cojamos la fruta antes de que se caiga, kupo.",
+      "Hay fruta madura. No te vayas por las ramas: ¡a recogerla!",
+      "¡Kupo! El árbol nos ofrece la merienda.",
+      "Esa fruta me está guiñando un ojo desde la rama, kupo."
+    ],
+    "h_tree_grown": [
+      "¡Nuestro arbolito ya es un árbol hecho y derecho, kupo!",
+      "El árbol ha pegado un estirón. Yo sigo igual de bajito.",
+      "¡Ha crecido tanto que ya me hace sombra! En el buen sentido, kupo."
+    ]
+  }
+}

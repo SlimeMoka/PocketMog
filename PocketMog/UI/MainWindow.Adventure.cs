@@ -126,8 +126,16 @@ public sealed partial class MainWindow
                     ImGui.TextColored(new Vector4(1f, 0.55f, 0.45f, 1), Loc.T("adv.back_injured", Sim.Pet.Name, Loc.T("adv.injury." + Adv.Data.Injury)));
                 if (r.LevelsGained > 0)
                     ImGui.TextColored(Gold, Loc.T("adv.back_level", Loc.T("adv.role." + r.Role), Adv.Level(r.Role)));
-                if (r.Loot.Count == 0 && r.Treasures.Count == 0 && r.Seeds.Count == 0 && r.Furniture == null)
+                if (r.Loot.Count == 0 && r.Treasures.Count == 0 && r.Seeds.Count == 0 && r.Furniture == null && r.Paissa == null)
                     ImGui.TextColored(Dim, Loc.T("adv.back_empty"));
+                if (r.Paissa != null)
+                {
+                    // Uno de los cinco objetos del mayordomo Paissa: se celebra aparte.
+                    ImGui.TextColored(Gold, $"* {Loc.T("pp." + r.Paissa)} ({Loc.T("adv.paissa_word")})");
+                    if (!Garden.Data.Butler)
+                        ImGui.TextColored(Dim, Loc.T("adv.paissa_count", Adv.Data.PaissaParts.Count, AdventureCatalog.PaissaParts.Length));
+                }
+
                 foreach (var g in r.Loot)
                     ImGui.TextColored(RarityColor(g.Rarity), "· " + GearName(g));
                 if (r.Furniture != null)
@@ -284,6 +292,10 @@ public sealed partial class MainWindow
             {
                 InlineText(RarityColor(t.Rarity), "» " + Loc.T("adv.tr." + t.Id));
             }
+            else if (e.Paissa is { } ppid)
+            {
+                InlineText(Gold, "» " + Loc.T("pp." + ppid) + " (" + Loc.T("adv.paissa_word") + ")");
+            }
             else if (e.Furniture is { } fid)
             {
                 InlineText(EpicColor, "» " + Loc.T("item." + fid) + " (" + Loc.T(fid.StartsWith("tree_", StringComparison.Ordinal) ? "adv.tree_word" : "adv.furn_word") + ")");
@@ -303,11 +315,27 @@ public sealed partial class MainWindow
         advSub = 0;
     }
 
+    /// <summary>Último fotograma en que se vio la pregunta, y desde cuándo está a la vista sin cortes.</summary>
+    private int questionFrame = -10;
+    private long questionSince;
+
+    /// <summary>
+    /// Las opciones no se pueden pulsar hasta un momento después de que la pregunta aparezca:
+    /// así un clic que iba a otra cosa (el doble clic que abre la ventana, cambiar de pestaña...)
+    /// no responde sin querer.
+    /// </summary>
+    private const int QuestionArmMs = 800;
+
     /// <summary>La pregunta que te está haciendo, con un botón por opción. Si no respondes a tiempo, decide él.</summary>
     private void QuestionBox()
     {
         if (Adv.OpenQuestion is not { } q || QuestionCatalog.Get(q.Id) is not { } def)
             return;
+        var frame = ImGui.GetFrameCount();
+        if (frame - questionFrame > 1)
+            questionSince = Environment.TickCount64;
+        questionFrame = frame;
+        var armed = Environment.TickCount64 - questionSince >= QuestionArmMs;
         ImGui.Spacing();
         var wrapIn4W = ImGui.GetContentRegionAvail().X - (2 * ImGui.GetStyle().WindowPadding.X);
         using (ImRaii.PushColor(ImGuiCol.ChildBg, new Vector4(0.34f, 0.27f, 0.1f, 0.92f)))
@@ -320,10 +348,13 @@ public sealed partial class MainWindow
             ImGui.TextWrapped(Loc.T("adv.q." + q.Id));
             ImGui.Spacing();
             var width = ImGui.GetContentRegionAvail().X;
-            for (var i = 0; i < def.Options.Length; i++)
+            using (ImRaii.Disabled(!armed))
             {
-                if (ImGui.Button($"{Loc.T($"adv.q.{q.Id}.{i}")}##qopt{i}", new Vector2(width, 0)))
-                    Service.AnswerQuestion(i);
+                for (var i = 0; i < def.Options.Length; i++)
+                {
+                    if (ImGui.Button($"{Loc.T($"adv.q.{q.Id}.{i}")}##qopt{i}", new Vector2(width, 0)) && armed)
+                        Service.AnswerQuestion(i);
+                }
             }
 
             ImGui.TextColored(Dim, Loc.T("adv.q_left", Sim.Pet.Name, GardenView.GardenTime(Adv.QuestionLeft(q))));

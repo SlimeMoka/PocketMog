@@ -1,0 +1,171 @@
+{
+  "Phrases": {
+    "duo_hello": [
+      "Hi, {b}! I flew straight here, kupo.|Then wing on in, {a}! The sofa is extra fluffy.",
+      "Knock, knock! It is {a}!|{a} who? ... Kidding! Come in, there are snacks, kupo.",
+      "Am I here at a good time, kupo?|The best, {a}! It is exactly snack o'clock.",
+      "I brought you a present: me!|Best present ever, {a}... though a nut would not hurt, kupo.",
+      "I come in peace... and in pompom.|Then welcome, both of you, {a}! Kupo.",
+      "I followed the smell of cookies to your door.|I knew it! I left them by the window as bait, kupo.",
+      "Hi, {b}! Room for one more moogle?|Always, {a}! There is a cushion with your name on it.",
+      "Greetings from every moogle in Eorzea!|All of them? Tell them to wait outside, {a}, they will not fit, kupo."
+    ],
+    "duo_generic": [
+      "Why are delivery moogles never late?|They always take the air mail route, kupo!",
+      "What does a moogle baker make?|Kupo-cakes, {a}! Like cupcakes, but fluffier.",
+      "What do you call a scared chocobo?|A chicken, {a}! ... Do not tell it I said that, kupo.",
+      "Today is a nut-standing day, {b}!|That pun was tough to crack, {a}... I love it, kupo!",
+      "Why does my pompom glow?|So we do not bump into walls at night, kupo. A built-in night-light!",
+      "I told a joke to a cloud.|That is why it is raining, {a}! It is crying with laughter, kupo.",
+      "My left wing has a mind of its own.|Let it be, {a}, it just likes to wing it, kupo.",
+      "They say I am a real high-flyer.|You barely clear the table, {a}! Kupo.",
+      "I read a book about anti-gravity.|And? ... Let me guess, you could not put it down, kupo!",
+      "I woke up on the wrong side of the cushion.|Then flap the other wing, {a}, it fixes everything!",
+      "Why do moogles never diet?|Round is a shape, {a}! And we are in great shape, kupo.",
+      "I wrote a poem: \"Kupo, kupo, kupo.\"|So deep, {a}! It touched my pompom.",
+      "If I were a mage, I would conjure nuts.|And I would make them disappear... into my tummy, kupo.",
+      "What happens to a moogle that gets wet?|It shrinks into a pocket moogle, kupo!",
+      "I have a theory: kupo is contagious.|That is silly, {a}... kupo. Oh no. Kupo! You were right!",
+      "Remember when we were little?|We are still little, {a}! Kupo.",
+      "Why do behemoths lose at hide and seek?|They never manage to keep a low profile, kupo!",
+      "Why do cactuars never give hugs?|Everyone gets a little prickly about it, kupo.",
+      "Do you know the tonberry joke?|It is slow... but the punchline always sneaks up on you, kupo.",
+      "I am on a cloud diet.|Very light, {a}! You will be floating in no time, kupo.",
+      "I started doing yoga, kupo.|Which pose is your best? Downward-fluffy moogle, {a}?",
+      "I am training to fly faster.|Careful, {a}, or you will leave your pompom behind!",
+      "Shall we start a secret club?|The Pompom Club! Members only, heads held high, kupo.",
+      "Riddle: it flies, it is fluffy and it has a lantern on its head.|Easy! A moogle? Is it me? It is me, kupo!",
+      "What did one pompom say to the other?|\"We are always on top of things,\" kupo.",
+      "Which side of the bed do you sleep on, {b}?|The fluffy side, kupo. So... every side.",
+      "I laughed so hard yesterday my pompom curled.|That is why you look so trendy today, {a}!",
+      "What music do moogles like?|Kupo-pop, of course! You dance to it with your pompom.",
+      "They say I carry a lot of weight around here.|You are a featherweight, {a}... with a heavyweight heart, kupo.",
+      "If I fall while flying, will you catch me?|You have wings, {a}! ... Fine, fine, I will catch you, kupo."
+    ],
+    "duo_myitem": [
+      "Your {x} stole my heart, {b}.|Then it had better give it back, {a}, no stealing in this house, kupo!",
+      "Is that {x} new, or did you polish it?|Both, kupo. I pamper it more than my pompom!",
+      "I cannot stop staring at your {x}.|Careful, {a}, you will wear it out with your eyes, kupo!",
+      "That {x} looks good enough to eat.|It is not a snack, {a}! ... I checked, kupo.",
+      "That {x} really ties the room together.|I know! And no string needed, kupo.",
+      "If I were a {x}, I would want to live here.|And I would give you the comfiest corner, {a}!",
+      "That {x} goes with everything.|Even with you, {a}! Stand next to it, kupo.",
+      "Your {x} is out of this world, kupo.|I found it in this one, {a}... but thank you!",
+      "I only come over to see your {x}.|And not me, {a}? ... I knew it, kupo!",
+      "Did you give your {x} a name?|Of course: \"Do-Not-Touch\", kupo."
+    ],
+    "duo_theiritem": [
+      "I still dream about your {x}, {b}.|Then wake up and come see it, {a}! It does not bite, kupo.",
+      "Does your {x} miss me?|It asks about you every day, {a}... more or less, kupo.",
+      "I have heard wonders about your {x}.|And they undersold it, {a}! Kupo.",
+      "Lend me your {x}? I will return it... someday.|\"Someday\" sounds a lot like never, {a}, kupo.",
+      "Is your {x} still in the same spot?|Yes! It is even more of a homebody than me, kupo.",
+      "Tell your {x} I said hello.|It will be thrilled, {a}! It rarely gets visitors, kupo."
+    ],
+    "duo_home_lux": [
+      "Even the dust looks like gold here, kupo.|That is glitter, {a}! I dropped it at the party.",
+      "Your home is so big I need a map.|There is one in the hall... next to the other hall, kupo.",
+      "Does {x} come with a butler?|I am the butler, {a}. May I offer you a nut, kupo?",
+      "I feel richer just standing here.|Careful, {a}, breathing in here costs extra, kupo!",
+      "I might get lost in all this luxury.|Just follow the glow of my pompom, {a}, kupo.",
+      "This must have cost an arm and a leg.|And half a pompom, {a}! But it was worth it, kupo."
+    ],
+    "duo_home_cozy": [
+      "Your home is small but mighty, kupo.|Just like me, {a}: tiny body, giant heart!",
+      "It smells of peace... and sponge cake.|My favourite perfume, {a}: Eau de Oven, kupo.",
+      "Not even a pin could fit in {x}.|But a moogle always fits, {a}! Scoot over, kupo.",
+      "What a snug little corner!|It is my thinking corner... I mostly think about naps, kupo.",
+      "I feel as snug as a bug in a rug.|As snug as a mog on a... log? I will work on it, {a}.",
+      "This blanket hugs better than a moogle.|I will not stand for that, {a}! Come here... *hug*, kupo."
+    ],
+    "duo_home_out": [
+      "What a view! Do you not get dizzy?|Only when I fly before breakfast, {a}.",
+      "Your ceiling is the sky, kupo.|And I never have to paint it, {a}! Sunrise does it for me.",
+      "What do you do when it rains?|Free shower, kupo! And the rainbow is my towel.",
+      "Living in {x} is like a never-ending picnic.|And no packing required, {a}!",
+      "The wind is messing up your pompom.|That is my hairdresser, {a}. Free, but no appointments, kupo.",
+      "You can smell the freedom here, kupo.|And the pollen, {a}... achoo! But mostly freedom."
+    ],
+    "duo_marble": [
+      "This marble is so cool, kupo.|Best spot in summer, {a}! Stone cold... because it is stone.",
+      "That armour keeps staring at me.|Relax, {a}, it is empty... I think. Kupo!",
+      "Is this real marble, or are you pulling my wing?|It is real, {a}! I only pull wings to straighten them, kupo.",
+      "I am absolutely floored by this place.|Marble-floored, {a}! Kupo."
+    ],
+    "duo_theirhome": [
+      "Is there room in your {x} for a guest moogle?|There is a cushion reserved with your name on it, {a}!",
+      "Your {x} must be home sweet home.|Very sweet, {a}! The pantry is full of cake, kupo.",
+      "I heard the snacks at your {x} are legendary.|Snack, dinner, then snack again, {a}, kupo.",
+      "Does your {x} have a garden?|It has a flowerpot... which, for a moogle, is a forest, kupo!",
+      "Tell me about your {x}.|Small, soft and smells of nuts. Just like me, {a}.",
+      "Is your {x} far from here?|Three flaps and a nap away, {a}... depending on the wind, kupo!"
+    ],
+    "duo_hat": [
+      "Your {x} is a real head-turner, {b}.|That is the idea, {a}! Turn, turn, kupo.",
+      "Are you wearing that {x} to hide your pompom?|Never! The pompom always peeks out, kupo. It is its job.",
+      "That {x} puts you at the head of fashion.|Literally, {a}! It is on my head, kupo.",
+      "That {x} makes you look taller.|Finally taller than the table, {a}! Kupo.",
+      "I tip my hat to your {x}... if I had one.|Tip your pompom, {a}! ... No, wait, keep it on, kupo.",
+      "Your {x} is the cap-tain of all hats.|Aye aye, {a}! Cap-tain Kupo reporting for duty.",
+      "How do you keep your {x} from blowing away?|Moogle trick: I hold it down with my pompom, kupo.",
+      "I barely recognised you in that {x}, {b}.|It is my secret disguise, {a}! ... Did the kupo give me away?"
+    ],
+    "duo_outfit": [
+      "That {x} fits you like a glove.|And moogles do not even wear gloves, {a}! Kupo.",
+      "You look sharp as a tack in that {x}, {b}.|Careful, {a}, do not poke yourself on my style, kupo!",
+      "Did you sew that {x} yourself?|With a needle, thread and a lot of pompom, kupo.",
+      "That {x} is pure haute couture.|Very haute! I sewed it mid-flight, {a}.",
+      "I love your {x}. Can I borrow it?|Only if I can borrow your smile, {a}, kupo.",
+      "You are dressed to the nines in that {x}.|To the tens, {a}! I added a pompom, kupo."
+    ],
+    "duo_p_Sleepy": [
+      "I brought my pillow, just in case.|Is this a visit or a nap-pointment, {a}? Kupo.",
+      "My favourite sport is napping.|You are a pro, {a}. Gold medal in snore-ing, kupo.",
+      "Zzz... huh? I was listening, kupo!|Of course, {a}... with your eyes closed and snoring."
+    ],
+    "duo_p_Glutton": [
+      "Is this a visit or a snack break?|With you, {a}, it is always a snack break, kupo.",
+      "I am so hungry I could eat a chocobo... 's dinner.|Phew! You had me worried, {a}. Here, have a nut, kupo.",
+      "I came to see you... and your pantry.|I wondered why you kept eyeing the kitchen, {a}, kupo."
+    ],
+    "duo_p_Playful": [
+      "Tag! You are it!|No fair, {a}, you did not say kupo first!",
+      "Bet you cannot catch me!|Bet I can! ... Bet I cannot! Wait up, kupo!",
+      "Shall we play cards?|Fine, {a}, but no aces up your pompom, kupo."
+    ],
+    "duo_p_Shy": [
+      "I brought you... this. It is a nut.|Thank you, {a}! The nicest nut in the world, kupo.",
+      "I am turning as red as my pompom...|Now you match, {a}! Kupo.",
+      "Can I... sit here? If it is no trouble...|You are never trouble, {a}! The cushion does not bite, kupo."
+    ],
+    "duo_p_Tidy": [
+      "Your wings are a little messy.|How do you tidy wings, {a}? Alphabetically?",
+      "Did you sweep under the cushion?|We sweep under there, {a}? ... Fine, fine, on it, kupo.",
+      "I like everything in its place, kupo.|That is why you always sit in the same one, {a}!"
+    ],
+    "duo_p_Cheerful": [
+      "I am shining brighter than a crystal today, kupo!|Stay away from the sun, {a}, you will blind us all!",
+      "My pompom is throwing a party!|Tell it to send an invite, {a}, mine wants to come, kupo!",
+      "I am so happy I could fly!|You already fly, {a}! ... Then fly higher, kupo!"
+    ],
+    "duo_night": [
+      "Why is the moon so round tonight?|It ate all the nuts in the night sky, kupo.",
+      "That star just winked at me.|Careful, {a}, shooting stars never stick around, kupo.",
+      "At this hour it is just us and the owls.|And we are much cuter, {a}. Hoot hoot... kupo.",
+      "I cannot sleep, {b}.|Count sheep... or count moogles, they are fluffier, kupo!"
+    ],
+    "duo_morning": [
+      "Why does the sun get up so early?|To steal our blankets, {a}... the cheek of it, kupo!",
+      "I woke up with a squished pompom.|That is pillow-hair, {a}! Very trendy, kupo.",
+      "Nuts or nuts for breakfast?|Tough choice, {a}... nuts, kupo!",
+      "The early moogle catches the worm, kupo.|Yuck! I will catch the late pancakes instead, {a}."
+    ],
+    "duo_garden": [
+      "Your garden looks good enough to eat, {b}.|Literally, {a}! Just wait until it ripens, kupo.",
+      "How does everything grow so fast?|I tell them jokes. They are all rooting for me, kupo!",
+      "Your plants are looking great.|They come from a very good family tree, {a}, kupo.",
+      "Can I help you water?|Sure, {a}, just not my pompom. I shrink when wet.",
+      "You really have a green thumb.|And a green pompom, {a}! Gardening is messy, kupo."
+    ]
+  }
+}

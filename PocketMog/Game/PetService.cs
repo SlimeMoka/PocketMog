@@ -288,6 +288,14 @@ public sealed class PetService : IDisposable
             case GardenEventKind.Harvested:
                 Sounds.Play(SoundCue.Coin);
                 break;
+            case GardenEventKind.ButlerHarvested:
+                // El Paissa solo hace sonar la moneda si estás mirando el huerto (y nunca corta su propio canto).
+                if (Dalamud.Bindings.ImGui.ImGui.GetFrameCount() - UI.GardenView.LastFrame <= 2 && !UI.GardenView.ButlerSinging)
+                    Sounds.Play(SoundCue.Coin);
+                break;
+            case GardenEventKind.ButlerJoined:
+                Sounds.Play(SoundCue.Celebrate);
+                break;
             case GardenEventKind.CompostCollected or GardenEventKind.PestsCleared:
                 Sounds.Play(SoundCue.Coin);
                 break;
@@ -308,13 +316,18 @@ public sealed class PetService : IDisposable
             GardenEventKind.CompostReady => "h_compost",
             GardenEventKind.TreeFruit => "h_tree",
             GardenEventKind.TreeGrown => "h_tree_grown",
-            GardenEventKind.Ripe => "h_ripe",
+            GardenEventKind.ButlerAway => "h_butler",
+            GardenEventKind.ButlerJoined => "h_butler_new",
+            // Con el Paissa, lo maduro dura segundos: no se avisa de algo que ya no estará.
+            GardenEventKind.Ripe => Sim.Garden.Data.Butler ? null : "h_ripe",
             GardenEventKind.Rain => "h_rain",
             GardenEventKind.LevelUp or GardenEventKind.FarmLevelUp => "h_level",
             _ => null,
         };
-        if (category != null && (gardenPending == null || category is "h_dead" or "h_level"))
+        if (category != null && (gardenPending == null || category is "h_dead" or "h_level" or "h_butler_new" or "h_butler"))
             gardenPending = category;
+        if (e.Kind == GardenEventKind.ButlerHarvested && gardenPending == "h_ripe")
+            gardenPending = null;
     }
 
     /// <summary>Como mucho un comentario del huerto cada N minutos (30 por defecto), y nunca encima de otra frase.</summary>
@@ -341,10 +354,12 @@ public sealed class PetService : IDisposable
                 category = "h_pests";
             else if (plots.Any(g.Thirsty))
                 category = "h_thirsty";
-            else if (Enumerable.Range(0, g.OpenPlots).Any(g.IsRipe))
+            else if (!g.Data.Butler && Enumerable.Range(0, g.OpenPlots).Any(g.IsRipe))
                 category = "h_ripe";
             else if (plots.All(p => p.Empty) && g.Data.Planted > 0)
                 category = "h_empty";
+            else if (g.Data.Butler && rng.Next(2) == 0)
+                category = "h_paissa";
             else if (g.Data.Planted > 0 && rng.Next(3) == 0)
                 category = "h_idle";
         }
@@ -642,8 +657,26 @@ public sealed class PetService : IDisposable
         var kind = dutyKinds.Of(args.ContentFinderCondition.RowId);
         var (nuts, first) = Sim.OnDutyCompleted(kind);
         ChatLine(Loc.Chat(first ? "daily.duty_first" : "daily.duty_nuts", nuts, Loc.T("duty." + kind)));
-        if (config.GameReactions)
-            Speech.Say("g_dutydone", Sim.Pet, Now);
+        if (!config.GameReactions)
+            return;
+
+        // La mitad de las veces comenta el tipo de contenido (mazmorra, primal o incursión); si no, algo general.
+        var category = kind switch
+        {
+            DutyKind.Dungeon or DutyKind.DeepDungeon => "g_done_dungeon",
+            DutyKind.Trial or DutyKind.TrialExtreme => "g_done_trial",
+            DutyKind.Raid or DutyKind.Savage or DutyKind.Ultimate => "g_done_raid",
+            _ => "g_dutydone",
+        };
+        Speech.Say(rng.Next(2) == 0 ? category : "g_dutydone", Sim.Pet, Now);
+    }
+
+    /// <summary>Has acariciado al Paissa del huerto: a veces el moogle lo comenta.</summary>
+    public void ButlerPetted()
+    {
+        if (!config.Speech || Speech.Speaking(Now) || Sim.Pet.Sleeping || rng.NextDouble() > 0.6)
+            return;
+        Speech.Say("h_paissa_pet", Sim.Pet, Now);
     }
 
     private void OnLevelChanged(uint classJobId, uint level)
