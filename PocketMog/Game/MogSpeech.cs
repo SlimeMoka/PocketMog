@@ -76,6 +76,18 @@ public sealed class MogSpeech
         return true;
     }
 
+    /// <summary>Dice un texto concreto (por ejemplo, una pregunta de la aventura) durante unos segundos.</summary>
+    public void SayText(string text, PetData pet, double now, double seconds)
+    {
+        if (Muted || pet.Stage == Stage.Egg || !pet.Created)
+            return;
+        Text = text;
+        ShownUntil = now + seconds;
+        nextAuto = Math.Max(nextAuto, now + 90);
+        LastSaid = now;
+        Spoke?.Invoke(Text);
+    }
+
     /// <summary>Reacción a algo que acaba de pasar (no siempre dice algo, para no cansar).</summary>
     public void React(PetEvent e, PetData pet, double now)
     {

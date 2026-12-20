@@ -162,6 +162,10 @@ public sealed class Plugin : IDalamudPlugin
     {
         MainWindow.IsOpen = true;
         MainWindow.BringToFront();
+
+        // Si el moogle te está preguntando algo en la aventura, abre directamente las opciones.
+        if (Service.Sim.Adventure.OpenQuestion != null)
+            MainWindow.ShowAdventureTrip();
     }
 
     private void OnCommand(string command, string args)

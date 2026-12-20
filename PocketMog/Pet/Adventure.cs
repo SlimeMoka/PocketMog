@@ -52,6 +52,9 @@ public enum AdvEventKind
     Find,
     Rest,
     Retreat,
+
+    /// <summary>Te preguntó qué hacer (o decidió él) y pasó algo.</summary>
+    Choice,
 }
 
 /// <summary>Una pieza de equipo de aventura con sus estadísticas.</summary>
@@ -101,6 +104,27 @@ public sealed class AdvEvent
 
     /// <summary>Tesoro encontrado (se vende por nueces de oro).</summary>
     public string? Treasure { get; set; }
+
+    /// <summary>Pregunta respondida (Kind = Choice).</summary>
+    public string? Question { get; set; }
+
+    /// <summary>Opción elegida.</summary>
+    public int Option { get; set; }
+
+    /// <summary>No respondiste a tiempo y decidió él.</summary>
+    public bool Auto { get; set; }
+
+    /// <summary>Cómo salió: calm, good, bad, healed, found, nothing o rest.</summary>
+    public string? Result { get; set; }
+
+    /// <summary>Se hizo daño por la decisión (cuenta como herida, salvo si se curó).</summary>
+    public bool Hurt { get; set; }
+
+    /// <summary>Descansó: vuelve menos cansado.</summary>
+    public bool Rested { get; set; }
+
+    /// <summary>Experiencia que le dio la decisión.</summary>
+    public int Xp { get; set; }
 }
 
 /// <summary>La aventura en curso. Se decide entera al salir, así avanza también con el juego cerrado.</summary>
@@ -118,6 +142,9 @@ public sealed class ActiveAdventure
     public DateTime EndUtc { get; set; }
 
     public List<AdvEvent> Events { get; set; } = new();
+
+    /// <summary>Preguntas que te hará (se quitan al responderlas).</summary>
+    public List<AdvQuestion> Questions { get; set; } = new();
 
     public AdvOutcome Outcome { get; set; }
 
@@ -674,6 +701,19 @@ public sealed class AdventureSim
             adv.Xp += (int)(xpWin * hours);
         }
 
+        // Preguntas: te pregunta qué hacer de vez en cuando; si no respondes en 15 minutos, decide él.
+        var lastAt = adv.Events.FirstOrDefault(e => e.Kind == AdvEventKind.Retreat)?.At ?? (adv.EndUtc - adv.StartUtc).TotalHours;
+        var asks = hours switch { <= 1 => 1, <= 2 => 2, <= 4 => 3, _ => 4 };
+        // Las del sitio salen antes que las generales.
+        var pool = QuestionCatalog.All.Where(x => x.Place == null || x.Place == place.Id).OrderBy(x => rng.NextDouble() * (x.Place != null ? 0.4 : 1)).ToList();
+        for (var q = 0; q < asks; q++)
+        {
+            var qAt = lastAt * (0.12 + (0.7 * (q + (rng.NextDouble() * 0.8)) / asks));
+            var window = Math.Min(QuestionCatalog.Window, (lastAt - qAt) * 0.8);
+            if (window >= 0.03)
+                adv.Questions.Add(new AdvQuestion { At = qAt, Deadline = qAt + window, Id = pool[q % pool.Count].Id });
+        }
+
         // Ir a un sitio muy por debajo de su nivel apenas enseña nada.
         if (level > place.Level + 10)
             adv.Xp = Math.Max(1, adv.Xp / 3);
@@ -748,17 +788,19 @@ public sealed class AdventureSim
     {
         if (Data.Active is not { } a || AdventureCatalog.Place(a.Place) is not { } place)
             return false;
+        DecideExpired();
+        a.Questions.Clear();
         var done = SoFar.ToList();
         if (done.Any(e => e.Kind == AdvEventKind.Retreat))
             return FinishNow();
 
         var xpWin = 6 + (place.Level * 2);
-        var xp = done.Sum(e => e.Kind switch { AdvEventKind.Win => xpWin, AdvEventKind.Find => 3, AdvEventKind.Lose => 0, _ => 2 });
+        var xp = done.Sum(e => e.Kind switch { AdvEventKind.Win => xpWin, AdvEventKind.Find => 3, AdvEventKind.Lose => 0, AdvEventKind.Choice => e.Xp, _ => 2 });
         if (Level(a.Role) > place.Level + 10)
             xp = Math.Max(done.Count > 0 ? 1 : 0, xp / 3);
         a.Xp = (int)(xp * (1 + FormBonus(a.Role) + (Effect(a.Role, SkillEffect.Xp) / 100)));
         a.Events = done;
-        a.Wounds = done.Count(e => e.Kind == AdvEventKind.Lose && !e.Healed);
+        a.Wounds = done.Count(e => (e.Kind == AdvEventKind.Lose || e.Hurt) && !e.Healed);
         a.Outcome = AdvOutcome.Recalled;
         a.Hours = Elapsed;
         a.EndUtc = sim.Now;
@@ -785,6 +827,119 @@ public sealed class AdventureSim
         a.EndUtc = sim.Now;
         return CheckReturn();
     }
+    // ---------------- Preguntas ----------------
+
+    /// <summary>La pregunta que te está haciendo ahora mismo (null si ninguna).</summary>
+    public AdvQuestion? OpenQuestion
+    {
+        get
+        {
+            if (Data.Active is not { } a)
+                return null;
+            var e = Elapsed;
+            return a.Questions.FirstOrDefault(q => q.At <= e && e < q.Deadline);
+        }
+    }
+
+    /// <summary>Horas que le quedan a la pregunta antes de que decida él.</summary>
+    public double QuestionLeft(AdvQuestion q) => Math.Max(0, q.Deadline - Elapsed);
+
+    /// <summary>Respondes a la pregunta abierta. Devuelve lo que pasó (null si ya no había pregunta).</summary>
+    public AdvEvent? Answer(int option)
+    {
+        if (Data.Active is not { } a || OpenQuestion is not { } q)
+            return null;
+        return Resolve(a, q, option, false, Elapsed);
+    }
+
+    /// <summary>Las preguntas que no respondiste a tiempo: decide él (al azar entre las opciones).</summary>
+    public void DecideExpired()
+    {
+        if (Data.Active is not { } a)
+            return;
+        var e = Elapsed;
+        foreach (var q in a.Questions.Where(q => q.Deadline <= e).OrderBy(q => q.At).ToList())
+        {
+            var n = QuestionCatalog.Get(q.Id)?.Options.Length ?? 2;
+            Resolve(a, q, rng.Next(n), true, q.Deadline);
+        }
+    }
+
+    private AdvEvent Resolve(ActiveAdventure a, AdvQuestion q, int option, bool auto, double at)
+    {
+        a.Questions.Remove(q);
+        var def = QuestionCatalog.Get(q.Id);
+        var options = def?.Options ?? new[] { ChoiceKind.Safe };
+        option = Math.Clamp(option, 0, options.Length - 1);
+        var ev = new AdvEvent { At = at, Kind = AdvEventKind.Choice, Question = q.Id, Option = option, Auto = auto };
+        if (AdventureCatalog.Place(a.Place) is not { } place)
+            return ev;
+
+        var luck = Stats(a.Role).Luck;
+        var mult = 1 + FormBonus(a.Role) + (Effect(a.Role, SkillEffect.Xp) / 100);
+        var xpWin = 6 + (place.Level * 2);
+        rareBoost = 1 + (Effect(a.Role, SkillEffect.Rare) / 100);
+        switch (options[option])
+        {
+            case ChoiceKind.Safe:
+                ev.Result = "calm";
+                ev.Xp = (int)(xpWin * mult);
+                break;
+            case ChoiceKind.Rest:
+                ev.Result = "rest";
+                ev.Rested = true;
+                ev.Xp = (int)(2 * mult);
+                break;
+            case ChoiceKind.Explore:
+            {
+                var r = rng.NextDouble();
+                if (r < 0.45)
+                {
+                    ev.Loot = RollLoot(place, luck);
+                    ev.Result = "found";
+                }
+                else if (r < 0.75)
+                {
+                    ev.Treasure = RollTreasure(place, luck);
+                    ev.Result = "found";
+                }
+                else
+                {
+                    ev.Result = "nothing";
+                }
+
+                ev.Xp = (int)(3 * mult);
+                break;
+            }
+
+            default:
+                // Arriesgado: más de la mitad de las veces sale bien y el tesoro suele ser mejor; si no, se hace daño.
+                if (rng.NextDouble() < 0.55 + (luck * 0.002))
+                {
+                    rareBoost *= 1.8f;
+                    ev.Treasure = RollTreasure(place, luck);
+                    ev.Result = "good";
+                    ev.Xp = (int)(xpWin * mult);
+                }
+                else
+                {
+                    ev.Hurt = true;
+                    ev.Healed = rng.NextDouble() < Math.Min(0.6f, Effect(a.Role, SkillEffect.Heal) / 100);
+                    ev.Result = ev.Healed ? "healed" : "bad";
+                    if (!ev.Healed)
+                        a.Wounds++;
+                }
+
+                break;
+        }
+
+        a.Xp += ev.Xp;
+        var index = a.Events.FindIndex(x => x.At > at);
+        a.Events.Insert(index < 0 ? a.Events.Count : index, ev);
+        sim.Touch();
+        return ev;
+    }
+
     /// <summary>Horas que lleva fuera.</summary>
     public double Elapsed => Data.Active is { } a ? Math.Max(0, (sim.Now - a.StartUtc).TotalHours) : 0;
 
@@ -797,6 +952,8 @@ public sealed class AdventureSim
         if (Data.Active is not { } a || sim.Now < a.EndUtc)
             return false;
 
+        DecideExpired();
+        a.Questions.Clear();
         var level0 = Level(a.Role);
         var loot = a.Outcome == AdvOutcome.Fail ? new List<GearItem>() : a.Events.Where(e => e.Loot != null).Select(e => e.Loot!).ToList();
         var space = Math.Max(0, AdventureCatalog.BagSize - Data.Bag.Count);
@@ -816,6 +973,8 @@ public sealed class AdventureSim
         // Habilidades de viaje: menos hambre, menos cansancio y heridas más leves (como mucho un 60 % y un 80 % menos).
         var food = 1 - Math.Min(0.6f, Effect(a.Role, SkillEffect.Food) / 100);
         var stamina = 1 - Math.Min(0.6f, Effect(a.Role, SkillEffect.Stamina) / 100);
+        if (a.Events.Any(e => e.Rested))
+            stamina *= 0.7f;
         var mend = 1 - Math.Min(0.8f, Effect(a.Role, SkillEffect.Mend) / 100);
         pet.Hunger = Math.Max(5, pet.Hunger - ((8 + (7 * h)) * food));
         // Si le haces volver antes de tiempo, el viaje de vuelta a toda prisa le cansa más.

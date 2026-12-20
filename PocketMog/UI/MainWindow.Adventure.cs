@@ -92,6 +92,8 @@ public sealed partial class MainWindow
                 return;
             ImGui.TextColored(Gold, Loc.T("adv.away_at", Sim.Pet.Name, Loc.T("adv.place." + a.Place), Loc.T("adv.role." + a.Role)));
             ImGui.TextColored(Dim, Loc.T("adv.banner", GardenView.GardenTime(left)));
+            if (Adv.OpenQuestion != null)
+                ImGui.TextColored(new Vector4(1f, 0.85f, 0.35f, 1), Loc.T("adv.banner_ask", Sim.Pet.Name));
             if (IconButton(FontAwesomeIcon.Compass, Loc.T("adv.banner_go")))
             {
                 tab = AdventureTab;
@@ -121,11 +123,11 @@ public sealed partial class MainWindow
                 if (r.Loot.Count == 0 && r.Treasures.Count == 0)
                     ImGui.TextColored(Dim, Loc.T("adv.back_empty"));
                 foreach (var g in r.Loot)
-                    ImGui.TextColored(RarityColor(g.Rarity), "• " + GearName(g));
+                    ImGui.TextColored(RarityColor(g.Rarity), "· " + GearName(g));
                 foreach (var grp in r.Treasures.GroupBy(x => x))
                 {
                     if (AdventureCatalog.Treasure(grp.Key) is { } t)
-                        ImGui.TextColored(RarityColor(t.Rarity), $"• {Loc.T("adv.tr." + t.Id)}" + (grp.Count() > 1 ? $" x{grp.Count()}" : string.Empty));
+                        ImGui.TextColored(RarityColor(t.Rarity), $"· {Loc.T("adv.tr." + t.Id)}" + (grp.Count() > 1 ? $" x{grp.Count()}" : string.Empty));
                 }
 
                 ImGui.TextColored(Dim, Loc.T("adv.back_tired"));
@@ -214,6 +216,7 @@ public sealed partial class MainWindow
         ImGui.TextColored(Gold, Loc.T("adv.away_at", Sim.Pet.Name, Loc.T("adv.place." + a.Place), Loc.T("adv.role." + a.Role)));
         Bars.Progress((float)(1 - (left / total)), new Vector2(ImGui.GetContentRegionAvail().X, 14 * S), Vg.Col(120, 170, 240), Loc.T("adv.left", GardenView.GardenTime(left)));
         ImGui.TextColored(Dim, Loc.T("adv.away_hint"));
+        QuestionBox();
         RecallButton();
 
         ImGui.Spacing();
@@ -231,6 +234,7 @@ public sealed partial class MainWindow
                 AdvEventKind.Find => (Loc.T("adv.ev_find"), Gold),
                 AdvEventKind.Rest => (Loc.T("adv.ev_rest"), Dim),
                 AdvEventKind.Retreat => (Loc.T("adv.ev_retreat"), Bad),
+                AdvEventKind.Choice => ChoiceLine(e),
                 _ => (Loc.T("adv.ev_walk"), Dim),
             };
             ImGui.TextColored(Dim, when);
@@ -250,16 +254,58 @@ public sealed partial class MainWindow
             if (e.Loot is { } g)
             {
                 ImGui.SameLine();
-                ImGui.TextColored(RarityColor(g.Rarity), "→ " + GearName(g));
+                ImGui.TextColored(RarityColor(g.Rarity), "» " + GearName(g));
             }
             else if (e.Treasure is { } tid && AdventureCatalog.Treasure(tid) is { } t)
             {
                 ImGui.SameLine();
-                ImGui.TextColored(RarityColor(t.Rarity), "→ " + Loc.T("adv.tr." + t.Id));
+                ImGui.TextColored(RarityColor(t.Rarity), "» " + Loc.T("adv.tr." + t.Id));
             }
         }
     }
 
+
+    /// <summary>Abre la pestaña Aventura en el viaje (donde salen las opciones de la pregunta).</summary>
+    public void ShowAdventureTrip()
+    {
+        tab = AdventureTab;
+        advSub = 0;
+    }
+
+    /// <summary>La pregunta que te está haciendo, con un botón por opción. Si no respondes a tiempo, decide él.</summary>
+    private void QuestionBox()
+    {
+        if (Adv.OpenQuestion is not { } q || QuestionCatalog.Get(q.Id) is not { } def)
+            return;
+        ImGui.Spacing();
+        using (ImRaii.PushColor(ImGuiCol.ChildBg, new Vector4(0.34f, 0.27f, 0.1f, 0.92f)))
+        using (var box = ImRaii.Child("##advquestion", Vector2.Zero, true, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoScrollbar))
+        {
+            if (!box)
+                return;
+            ImGui.TextColored(Gold, Loc.T("adv.q_title", Sim.Pet.Name));
+            ImGui.TextWrapped(Loc.T("adv.q." + q.Id));
+            ImGui.Spacing();
+            var width = ImGui.GetContentRegionAvail().X;
+            for (var i = 0; i < def.Options.Length; i++)
+            {
+                if (ImGui.Button($"{Loc.T($"adv.q.{q.Id}.{i}")}##qopt{i}", new Vector2(width, 0)))
+                    Service.AnswerQuestion(i);
+            }
+
+            ImGui.TextColored(Dim, Loc.T("adv.q_left", Sim.Pet.Name, GardenView.GardenTime(Adv.QuestionLeft(q))));
+        }
+    }
+
+    /// <summary>Texto del registro para una pregunta ya respondida.</summary>
+    private (string Text, Vector4 Col) ChoiceLine(AdvEvent e)
+    {
+        var option = Loc.T($"adv.q.{e.Question}.{e.Option}");
+        var who = Loc.T(e.Auto ? "adv.q_auto" : "adv.q_you", Sim.Pet.Name, option);
+        var result = Loc.T("adv.q_res." + (e.Result ?? "calm"), e.Xp);
+        var col = e.Result switch { "good" or "found" => Gold, "bad" => Bad, "healed" or "rest" => Good, _ => Dim };
+        return ($"{who} {result}", col);
+    }
     /// <summary>Hacerle volver antes de tiempo, con aviso de lo que cuesta.</summary>
     private void RecallButton()
     {
@@ -543,7 +589,7 @@ public sealed partial class MainWindow
         foreach (var g in data.Bag.OrderBy(g => g.Slot).ThenByDescending(g => g.Rarity).ThenByDescending(g => g.Level))
         {
             var worn = data.Equipped.TryGetValue(g.Slot, out var eq) && eq == g.Id;
-            ImGui.TextColored(RarityColor(g.Rarity), (worn ? "★ " : "  ") + GearName(g));
+            ImGui.TextColored(RarityColor(g.Rarity), (worn ? "* " : "  ") + GearName(g));
             if (ImGui.IsItemHovered())
             {
                 ImGui.SetTooltip(GearTip(g));

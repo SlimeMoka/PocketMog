@@ -3,8 +3,8 @@
     "Author":  "SlimeMoka",
     "Name":  "Pocket Mog",
     "InternalName":  "PocketMog",
-    "AssemblyVersion":  "0.1.2.2",
-    "Changelog":  "Party tennis now gets harder the longer the rally: faster marker, smaller green zone that changes place and then moves, faster ball and a time limit to return it. / El tenis en party ahora es más difícil cuanto más dura el peloteo: marca más rápida, zona verde más pequeña que cambia de sitio y luego se mueve, pelota más rápida y tiempo límite para devolverla.",
+    "AssemblyVersion":  "0.1.2.3",
+    "Changelog":  "Your moogle now asks you what to do on adventures: 52 different questions with 2 or 3 options. Double-click it to answer; if you don't answer in 15 minutes, it decides. / Ahora el moogle te pregunta qué hacer en la aventura: 52 preguntas distintas con 2 o 3 opciones. Haz doble clic en él para responder; si no respondes en 15 minutos, decide él.",
     "Description":  "A virtual pet moogle that lives on your screen. Feed it, play with it, bathe it and tuck it into bed, and it grows from an egg into one of several adult forms depending on how you care for it. Earn golden nuts by playing (duties, dailies, minigames) and spend them on food, toys, furniture, backgrounds and outfits. Grow a garden with a farmer skill tree, find hidden items on each map, complete dailies for kupo stamps and unlock lots of achievements. Send it on adventures with five roles, specializations and skill trees, and it comes back with gear and treasures. Sync with party members who also have the plugin: your moogles visit and chat with each other, and you can play tennis or hangman together (or against a bot).\n\nIN DEVELOPMENT: it may have bugs. Type /pmog to open it.\n\n---\n\nUn moogle mascota que vive en tu pantalla. Dale de comer, juega con él, báñalo y acuéstalo, y crecerá de huevo a una de varias formas adultas según cómo lo cuides. Gana nueces de oro jugando (contenidos, diarias, minijuegos) y gástalas en comida, juguetes, muebles, fondos y ropa. Cultiva un huerto con árbol de habilidades de granjero, encuentra objetos ocultos en cada mapa, completa diarias para conseguir sellos kupo y desbloquea muchísimos logros. Mándalo de aventura con cinco roles, especializaciones y árboles de habilidades, y volverá con equipo y tesoros. Sincronízate con compañeros de party que también lo tengan: vuestros moogles se visitan y charlan, y podéis jugar al tenis o al ahorcado juntos (o contra un bot).\n\nEN DESARROLLO: puede tener fallos. Escribe /pmog para abrirlo.",
     "ApplicableVersion":  "any",
     "RepoUrl":  "https://github.com/SlimeMoka/PocketMog",
@@ -24,9 +24,9 @@
     "IconUrl":  "https://raw.githubusercontent.com/SlimeMoka/PocketMog/main/PocketMog/Assets/icon.png",
     "Punchline":  "Raise your own pocket moogle while you play, kupo!",
     "AcceptsFeedback":  true,
-    "DownloadLinkInstall":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.2.2/latest.zip",
-    "DownloadLinkUpdate":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.2.2/latest.zip",
-    "DownloadLinkTesting":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.2.2/latest.zip",
-    "LastUpdate":  1797784525
+    "DownloadLinkInstall":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.2.3/latest.zip",
+    "DownloadLinkUpdate":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.2.3/latest.zip",
+    "DownloadLinkTesting":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.2.3/latest.zip",
+    "LastUpdate":  1797785202
 }
 ]

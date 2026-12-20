@@ -81,6 +81,10 @@ public static class AdventureView
         var healGlow = 0f;
         var scale = moogleScale * 0.9f;
         var ev2Kind = ev2?.Kind ?? AdvEventKind.Walk;
+
+        // Las preguntas respondidas se ven como un hallazgo, un descanso o un paseo según cómo salieron.
+        if (ev2Kind == AdvEventKind.Choice)
+            ev2Kind = ev2!.Result switch { "good" or "found" => AdvEventKind.Find, "rest" => AdvEventKind.Rest, _ => AdvEventKind.Walk };
         switch (ev2Kind)
         {
             case AdvEventKind.Win:
@@ -190,8 +194,25 @@ public static class AdventureView
 
         var speech = service.Speech;
         var headTop = feet.Y - ((MogPainter.HeightOf(sim.Pet.Stage) + 26) * scale);
+        var question = sim.Adventure.OpenQuestion;
+        var bubbleAt = Vector2.Max(new Vector2(mogX, headTop), min + new Vector2(0, 40));
         if (speech.Speaking(service.Now) && speech.Text is { } text)
-            RoomView.SpeechBubble(dl, Vector2.Max(new Vector2(mogX, headTop), min + new Vector2(0, 40)), text, min, max, Math.Max(0.85f, Math.Min(1f, moogleScale)));
+            RoomView.SpeechBubble(dl, bubbleAt, text, min, max, Math.Max(0.85f, Math.Min(1f, moogleScale)));
+        else if (question != null)
+            RoomView.SpeechBubble(dl, bubbleAt, Loc.T("adv.q." + question.Id) + " " + Loc.T("adv.q_hint_scene"), min, max, Math.Max(0.85f, Math.Min(1f, moogleScale)));
+
+        // Te está preguntando algo: un signo de interrogación que bota sobre su cabeza, y doble clic para ir a las opciones.
+        if (question != null)
+        {
+            var qp = new Vector2(mogX + (22 * scale), headTop - (6 * scale) - (MathF.Abs(MathF.Sin(t * 4)) * 5 * scale));
+            dl.AddCircleFilled(qp, 9 * scale, Vg.Col(250, 215, 80));
+            dl.AddCircle(qp, 9 * scale, Vg.Col(90, 60, 20), 0, 1.5f);
+            var qs = ImGui.CalcTextSize("?");
+            dl.AddText(qp - (qs / 2), Vg.Col(90, 60, 20), "?");
+            var mouse = ImGui.GetMousePos();
+            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem) && ImGui.IsMouseDoubleClicked(ImGuiMouseButton.Left) && mouse.X >= min.X && mouse.Y >= min.Y && mouse.X <= max.X && mouse.Y <= max.Y)
+                plugin.ShowMain();
+        }
         dl.PopClipRect();
         return false;
     }

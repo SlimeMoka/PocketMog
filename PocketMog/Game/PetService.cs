@@ -656,9 +656,37 @@ public sealed class PetService : IDisposable
 
     /// <summary>Lo que ya ha pasado de la aventura en curso (para comentar lo nuevo) y si estaba fuera.</summary>
     private int advSeen = -1;
+
+    /// <summary>La última pregunta de la aventura que ha dicho en voz alta.</summary>
+    private string? advAsked;
     private bool wasAway;
 
     /// <summary>El moogle comenta lo que le pasa en la aventura y, al volver, cómo le ha ido (en su bocadillo, nunca en el chat del juego).</summary>
+
+    /// <summary>Respondes a la pregunta de la aventura: el moogle reacciona al momento.</summary>
+    public AdvEvent? AnswerQuestion(int option)
+    {
+        if (Sim.Adventure.Answer(option) is not { } ev)
+            return null;
+        advSeen = Sim.Adventure.SoFar.Count();
+        Speech.Clear();
+        if (config.Speech)
+            Speech.Say(ChoiceCategory(ev), Sim.Pet, Now);
+        Sounds.Play(ev.Result is "bad" ? SoundCue.Sad : SoundCue.Coin);
+        Save();
+        return ev;
+    }
+
+    private static string ChoiceCategory(AdvEvent e) => e.Result switch
+    {
+        "good" => "adv_q_good",
+        "bad" => "adv_q_bad",
+        "healed" => "adv_heal",
+        "found" => "adv_treasure",
+        "nothing" => "adv_q_nothing",
+        "rest" => "adv_q_rest",
+        _ => "adv_q_calm",
+    };
     private void AdventureTalk()
     {
         var adv = Sim.Adventure;
@@ -673,6 +701,18 @@ public sealed class PetService : IDisposable
         {
             advSeen = -1;
             return;
+        }
+
+        // Preguntas: las que caducaron las decide él; la nueva la dice en voz alta una vez.
+        adv.DecideExpired();
+        if (adv.OpenQuestion is { } q && q.Id + q.At != advAsked)
+        {
+            advAsked = q.Id + q.At;
+            if (config.Speech)
+            {
+                Speech.SayText(Loc.T("adv.q." + q.Id) + " " + Loc.T("adv.q_hint"), Sim.Pet, Now, 12);
+                Sounds.Play(SoundCue.Click);
+            }
         }
 
         var events = adv.SoFar.ToList();
@@ -691,6 +731,7 @@ public sealed class PetService : IDisposable
             AdvEventKind.Find => e.Treasure != null ? "adv_treasure" : "adv_find",
             AdvEventKind.Retreat => "adv_retreat",
             AdvEventKind.Rest => "adv_rest",
+            AdvEventKind.Choice => ChoiceCategory(e),
             _ => "adv_walk",
         };
         Speech.Say(category, Sim.Pet, Now);
