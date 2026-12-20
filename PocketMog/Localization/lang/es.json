@@ -216,6 +216,11 @@
     "pomshape.Double": "Doble",
 
     "mini.tip": "Clic: acariciar · Doble clic: ampliar · Clic derecho: menú",
+    "mini.move_title": "Cómo mover esta ventana",
+    "mini.move_hint": "Arrástrala cogiéndola por la parte de abajo, la franja marcada debajo del moogle. Si pulsas sobre el moogle, lo acaricias en vez de moverla.",
+    "mini.move_locked": "Ahora está fijada y no se mueve: desmarca Fijar posición en el menú del clic derecho.",
+    "mini.move_ok": "Entendido",
+    "mini.move_through": "Ahora los clics la atraviesan y no se puede coger: quítalo en Ajustes, en el apartado de la ventana pequeña.",
     "mini.expand": "Ampliar",
     "mini.show_room": "Mostrar habitación",
     "mini.lock": "Fijar posición",

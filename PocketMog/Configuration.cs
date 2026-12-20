@@ -40,6 +40,9 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>La ventana pequeña no se mueve.</summary>
     public bool MiniLocked { get; set; }
 
+    /// <summary>Ya ha visto el aviso de cómo se mueve la ventana pequeña (sale la primera vez que se minimiza).</summary>
+    public bool MiniHintSeen { get; set; }
+
     /// <summary>Los clics atraviesan la ventana pequeña (no se puede tocar al moogle).</summary>
     public bool MiniClickThrough { get; set; }
 

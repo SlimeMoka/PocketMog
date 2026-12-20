@@ -3,6 +3,7 @@ using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Game.ClientState.Conditions;
+using Dalamud.Interface;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 using PocketMog.Localization;
@@ -101,6 +102,65 @@ public sealed class MiniWindow : Window
             MiniBars(avail.X, 12 * scale);
 
         DrawMenu();
+
+        if (!Config.MiniHintSeen)
+            MoveHint(scale);
+    }
+
+    /// <summary>
+    /// La primera vez que se ve la ventana pequeña: un cartel pegado a ella que explica que se mueve
+    /// arrastrándola por la parte de abajo (al pulsar sobre el moogle se le acaricia), con la franja marcada.
+    /// </summary>
+    private void MoveHint(float scale)
+    {
+        var pos = ImGui.GetWindowPos();
+        var size = ImGui.GetWindowSize();
+        var gs = ImGuiHelpers.GlobalScale;
+        var gold = new Vector4(1f, 0.85f, 0.4f, 1f);
+
+        // Marca la franja de abajo, por donde se coge la ventana.
+        var strip = (Config.MiniShowBars ? 16 * scale : 0) + (4 * scale);
+        var pulse = 0.55f + (0.45f * MathF.Sin((float)ImGui.GetTime() * 4));
+        ImGui.GetWindowDrawList().AddRect(
+            new Vector2(pos.X + 1, pos.Y + size.Y - strip - 3),
+            new Vector2(pos.X + size.X - 1, pos.Y + size.Y - 1),
+            ImGui.GetColorU32(gold with { W = pulse }), 6 * scale, ImDrawFlags.None, 2 * gs);
+
+        // El cartel va debajo de la ventana; si no cabe, encima.
+        var width = Math.Max(size.X, 230 * gs);
+        var below = pos.Y + size.Y + (6 * gs);
+        var fitsBelow = below + (130 * gs) < ImGui.GetIO().DisplaySize.Y;
+        ImGui.SetNextWindowPos(fitsBelow ? new Vector2(pos.X, below) : new Vector2(pos.X, pos.Y - (6 * gs)), ImGuiCond.Always, new Vector2(0, fitsBelow ? 0 : 1));
+        ImGui.SetNextWindowSize(new Vector2(width, 0), ImGuiCond.Always);
+        ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(10 * gs, 8 * gs));
+        ImGui.PushStyleColor(ImGuiCol.Border, gold);
+        var flags = ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoSavedSettings
+            | ImGuiWindowFlags.NoFocusOnAppearing | ImGuiWindowFlags.NoNav | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoDocking;
+        if (ImGui.Begin("##pmogminihint", flags))
+        {
+            ImGui.PushTextWrapPos(width - (10 * gs));
+            ImGui.PushFont(UiBuilder.IconFont);
+            ImGui.TextColored(gold, FontAwesomeIcon.ArrowsAlt.ToIconString());
+            ImGui.PopFont();
+            ImGui.SameLine();
+            ImGui.TextColored(gold, Loc.T("mini.move_title"));
+            ImGui.TextWrapped(Loc.T("mini.move_hint"));
+            if (Config.MiniLocked)
+                ImGui.TextColored(new Vector4(1f, 0.65f, 0.3f, 1f), Loc.T("mini.move_locked"));
+            if (Config.MiniClickThrough)
+                ImGui.TextColored(new Vector4(1f, 0.65f, 0.3f, 1f), Loc.T("mini.move_through"));
+            ImGui.TextDisabled(Loc.T("mini.tip"));
+            ImGui.PopTextWrapPos();
+            if (ImGui.Button(Loc.T("mini.move_ok")))
+            {
+                Config.MiniHintSeen = true;
+                Config.Save();
+            }
+        }
+
+        ImGui.End();
+        ImGui.PopStyleColor();
+        ImGui.PopStyleVar();
     }
 
     private void MiniBars(float width, float height)

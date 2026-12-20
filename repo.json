@@ -3,8 +3,8 @@
     "Author":  "SlimeMoka",
     "Name":  "Pocket Mog",
     "InternalName":  "PocketMog",
-    "AssemblyVersion":  "0.1.4.0",
-    "Changelog":  "The Paissa butler: recruit it with 3000 golden nuts and 5 adventure items, and it collects your ripe crops on its own (even with the game closed), walks around and sings when you pet it. Your moogle now has twice as many lines, with puns and new reactions to dungeons, primals and raids. / El mayordomo Paissa: se recluta con 3000 nueces de oro y 5 objetos de aventura, y recoge solo tus cosechas maduras (también con el juego cerrado), se pasea y canta si lo acaricias. Tu moogle tiene el doble de frases, con juegos de palabras y reacciones nuevas a mazmorras, primales e incursiones.",
+    "AssemblyVersion":  "0.1.4.1",
+    "Changelog":  "The small window now explains how to move it the first time you minimize, and the guide covers pests, fruit trees, the compost bin, moving garden decorations and a new Home and wardrobe section. Also includes 0.1.4.0: the Paissa butler (recruit it with 3000 golden nuts and 5 adventure items; it collects your ripe crops on its own and sings when you pet it) and twice as many moogle lines. / La ventana pequeña explica cómo moverla la primera vez que minimizas, y la guía explica las plagas, los árboles frutales, la abonera, cómo mover los adornos del huerto y un apartado nuevo de la casa y el armario. Incluye también la 0.1.4.0: el mayordomo Paissa (se recluta con 3000 nueces de oro y 5 objetos de aventura; recoge solo tus cosechas maduras y canta si lo acaricias) y el doble de frases del moogle.",
     "Description":  "A virtual pet moogle that lives on your screen. Feed it, play with it, bathe it and tuck it into bed, and it grows from an egg into one of several adult forms depending on how you care for it. Earn golden nuts by playing (duties, dailies, minigames) and spend them on food, toys, furniture, backgrounds and outfits. Grow a garden with fruit trees, pests to squash, minigames and a farmer skill tree, find hidden items on each map, complete dailies for kupo stamps and unlock lots of achievements. Send it on adventures with five roles, specializations and skill trees, and it comes back with gear and treasures. Sync with party members who also have the plugin: your moogles visit and chat with each other, and you can play tennis or hangman together (or against a bot).\n\nIN DEVELOPMENT: it may have bugs. Type /pmog to open it.\n\n---\n\nUn moogle mascota que vive en tu pantalla. Dale de comer, juega con él, báñalo y acuéstalo, y crecerá de huevo a una de varias formas adultas según cómo lo cuides. Gana nueces de oro jugando (contenidos, diarias, minijuegos) y gástalas en comida, juguetes, muebles, fondos y ropa. Cultiva un huerto con árboles frutales, plagas que aplastar, minijuegos y árbol de habilidades de granjero, encuentra objetos ocultos en cada mapa, completa diarias para conseguir sellos kupo y desbloquea muchísimos logros. Mándalo de aventura con cinco roles, especializaciones y árboles de habilidades, y volverá con equipo y tesoros. Sincronízate con compañeros de party que también lo tengan: vuestros moogles se visitan y charlan, y podéis jugar al tenis o al ahorcado juntos (o contra un bot).\n\nEN DESARROLLO: puede tener fallos. Escribe /pmog para abrirlo.",
     "ApplicableVersion":  "any",
     "RepoUrl":  "https://github.com/SlimeMoka/PocketMog",
@@ -24,9 +24,9 @@
     "IconUrl":  "https://raw.githubusercontent.com/SlimeMoka/PocketMog/main/PocketMog/Assets/icon.png",
     "Punchline":  "Raise your own pocket moogle while you play, kupo!",
     "AcceptsFeedback":  true,
-    "DownloadLinkInstall":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.4.0/latest.zip",
-    "DownloadLinkUpdate":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.4.0/latest.zip",
-    "DownloadLinkTesting":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.4.0/latest.zip",
-    "LastUpdate":  1797810273
+    "DownloadLinkInstall":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.4.1/latest.zip",
+    "DownloadLinkUpdate":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.4.1/latest.zip",
+    "DownloadLinkTesting":  "https://github.com/SlimeMoka/PocketMog/releases/download/v0.1.4.1/latest.zip",
+    "LastUpdate":  1797811058
 }
 ]

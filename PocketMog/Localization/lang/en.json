@@ -216,6 +216,11 @@
     "pomshape.Double": "Double",
 
     "mini.tip": "Click: pet · Double-click: expand · Right-click: menu",
+    "mini.move_title": "How to move this window",
+    "mini.move_hint": "Drag it by the bottom part, the highlighted strip below the moogle. Clicking on the moogle pets it instead of moving the window.",
+    "mini.move_locked": "It is locked right now and won't move: turn off Lock position in the right-click menu.",
+    "mini.move_ok": "Got it",
+    "mini.move_through": "Clicks go through it right now, so it can't be grabbed: turn that off in Settings, in the small window section.",
     "mini.expand": "Expand",
     "mini.show_room": "Show room",
     "mini.lock": "Lock position",

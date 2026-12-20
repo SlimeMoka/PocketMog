@@ -25,6 +25,7 @@ public sealed class GuideWindow : Window
         (FontAwesomeIcon.Heartbeat, "needs"),
         (FontAwesomeIcon.Utensils, "food"),
         (FontAwesomeIcon.Moon, "rest"),
+        (FontAwesomeIcon.Home, "home"),
         (FontAwesomeIcon.Gift, "bonus"),
         (FontAwesomeIcon.Smile, "happy"),
         (FontAwesomeIcon.Bath, "clean"),
