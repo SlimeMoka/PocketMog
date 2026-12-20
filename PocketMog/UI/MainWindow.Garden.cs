@@ -616,8 +616,7 @@ public sealed partial class MainWindow
         ImGui.BeginGroup();
         ImGui.TextUnformatted($"{Loc.T("garden." + key)}  ×{have}");
         ImGui.TextColored(Dim, Loc.T("garden." + key + "_desc"));
-        ImGui.EndGroup();
-        ImGui.SameLine();
+        // Precio y botones debajo de la descripción, para que nunca se salgan por la derecha.
         NutIcon();
         ImGui.SameLine();
         ImGui.TextColored(Sim.Profile.Nuts >= price ? Gold : Bad, price.ToString());
@@ -627,6 +626,7 @@ public sealed partial class MainWindow
         ImGui.SameLine();
         if (SmallButton(Loc.T("shop.buy5")))
             ShowGarden(buy(5), Loc.T("shop.bought", Loc.T("garden." + key)));
+        ImGui.EndGroup();
     }
 
     private void DrawBasket()

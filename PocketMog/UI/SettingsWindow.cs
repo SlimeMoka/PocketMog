@@ -93,12 +93,12 @@ public sealed class SettingsWindow : Window
             ImGui.TextColored(Config.Sounds ? Good : Dim, (Config.Sounds ? FontAwesomeIcon.VolumeUp : FontAwesomeIcon.VolumeMute).ToIconString());
         ImGui.SameLine();
         changed |= Check("set.quick_sound", Config.Sounds, v => Config.Sounds = v);
-        ImGui.SameLine(0, 24 * S);
+        NextToggle("set.quick_speech");
         using (ImRaii.PushFont(UiBuilder.IconFont))
             ImGui.TextColored(Config.Speech ? Good : Dim, (Config.Speech ? FontAwesomeIcon.CommentDots : FontAwesomeIcon.CommentSlash).ToIconString());
         ImGui.SameLine();
         changed |= Check("set.quick_speech", Config.Speech, v => Config.Speech = v);
-        ImGui.SameLine(0, 24 * S);
+        NextToggle("set.quick_chat");
         using (ImRaii.PushFont(UiBuilder.IconFont))
             ImGui.TextColored(Config.ChatAlerts ? Good : Dim, FontAwesomeIcon.Comments.ToIconString());
         ImGui.SameLine();
@@ -106,6 +106,17 @@ public sealed class SettingsWindow : Window
         if (changed)
             Config.Save();
         ImGui.Spacing();
+    }
+
+    /// <summary>Siguiente interruptor rápido en la misma línea, o en la de abajo si no cabe.</summary>
+    private static void NextToggle(string key)
+    {
+        ImGui.SameLine(0, 24 * S);
+        float icon;
+        using (ImRaii.PushFont(UiBuilder.IconFont))
+            icon = ImGui.CalcTextSize(FontAwesomeIcon.CommentDots.ToIconString()).X;
+        var style = ImGui.GetStyle();
+        WrapIfNeeded(icon + style.ItemSpacing.X + ImGui.GetFrameHeight() + style.ItemInnerSpacing.X + ImGui.CalcTextSize(Loc.T(key)).X);
     }
     private bool General()
     {
@@ -228,7 +239,7 @@ public sealed class SettingsWindow : Window
             if (!b.Created)
                 continue;
             ImGui.SameLine();
-            if (ImGui.SmallButton(Loc.T("set.backup_restore")))
+            if (SmallButton(Loc.T("set.backup_restore")))
             {
                 plugin.RescueWindow.AskRestore(b);
                 backups = null;
@@ -323,6 +334,7 @@ public sealed class SettingsWindow : Window
         }
 
         ImGui.SameLine();
+        WrapIfNeeded(ImGui.GetFrameHeight());
         if (IconOnly(FontAwesomeIcon.Play, "achvsound"))
             Service.Sounds.PlayChat(Config.AchievementSound);
         return changed;

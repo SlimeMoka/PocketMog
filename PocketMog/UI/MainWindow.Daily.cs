@@ -119,16 +119,27 @@ public sealed partial class MainWindow
         Section(Loc.T("daily.duty_title"), FontAwesomeIcon.Dungeon);
         using (ImRaii.PushColor(ImGuiCol.Text, Dim))
             ImGui.TextWrapped(Loc.T("daily.duty_intro", DailyCatalog.QuestNuts));
-        foreach (var kind in new[] { DutyKind.Guildhest, DutyKind.Dungeon, DutyKind.DeepDungeon, DutyKind.Trial, DutyKind.TrialExtreme, DutyKind.Raid, DutyKind.Savage, DutyKind.Ultimate })
+        var kinds = new[] { DutyKind.Guildhest, DutyKind.Dungeon, DutyKind.DeepDungeon, DutyKind.Trial, DutyKind.TrialExtreme, DutyKind.Raid, DutyKind.Savage, DutyKind.Ultimate };
+        // La columna de las nueces empieza tras el nombre más largo (en cualquier idioma).
+        var nameCol = ImGui.GetCursorPosX() + kinds.Max(k => ImGui.CalcTextSize("  " + Loc.T("duty." + k)).X) + (12 * S);
+        foreach (var kind in kinds)
         {
             var today = dailies.Data.DutiesToday.Contains(kind);
             ImGui.TextUnformatted("  " + Loc.T("duty." + kind));
-            ImGui.SameLine(220 * S);
+            ImGui.SameLine(nameCol);
             NutIcon();
             ImGui.SameLine();
             ImGui.TextColored(Gold, DailyCatalog.DutyNuts(kind).ToString());
             ImGui.SameLine();
-            ImGui.TextColored(today ? Dim : Good, Loc.T(today ? "daily.double_used" : "daily.double_ready", DailyCatalog.DutyNuts(kind) * 2));
+            var status = Loc.T(today ? "daily.double_used" : "daily.double_ready", DailyCatalog.DutyNuts(kind) * 2);
+            // Si no cabe al lado, va debajo, alineado con la columna de las nueces.
+            if (ImGui.GetContentRegionAvail().X < ImGui.CalcTextSize(status).X)
+            {
+                ImGui.NewLine();
+                ImGui.SetCursorPosX(nameCol);
+            }
+
+            ImGui.TextColored(today ? Dim : Good, status);
         }
     }
 

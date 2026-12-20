@@ -89,6 +89,7 @@ public sealed class GuideWindow : Window
         ImGui.Separator();
 
         using var child = ImRaii.Child("##guide", Vector2.Zero, false);
+        using var wrapIn1 = ImRaii.TextWrapPos(0);
         if (!child)
             return;
 
@@ -191,7 +192,7 @@ public sealed class GuideWindow : Window
                 else
                     ImGui.TextColored(Dim, name);
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip(mine ? Loc.T("guide.placed_any") : owned ? Loc.T("guide.owned_any") : Loc.T("guide.not_owned"));
+                    UiKit.WrapTip(mine ? Loc.T("guide.placed_any") : owned ? Loc.T("guide.owned_any") : Loc.T("guide.not_owned"));
                 ImGui.TableNextColumn();
                 ImGui.TextWrapped(BonusText(item));
             }
@@ -264,7 +265,7 @@ public sealed class GuideWindow : Window
             else
                 ImGui.TextColored(Dim, name);
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(mine ? Loc.T("guide.placed") : owned ? Loc.T("guide.owned") : Loc.T("guide.not_owned"));
+                UiKit.WrapTip(mine ? Loc.T("guide.placed") : owned ? Loc.T("guide.owned") : Loc.T("guide.not_owned"));
             ImGui.TableNextColumn();
             ImGui.TextUnformatted(item.SleepBonus > 0 ? $"+{item.SleepBonus * 100:0}%" : "-");
             ImGui.TableNextColumn();

@@ -850,9 +850,15 @@ public sealed class DuoGames : IDisposable
             var mx = b0.X + (bw * barPos);
             dl.AddTriangleFilled(new Vector2(mx - (7 * s), b0.Y - (10 * s)), new Vector2(mx + (7 * s), b0.Y - (10 * s)), new Vector2(mx, b0.Y + (2 * s)), Vg.Col(255, 255, 255));
             dl.AddLine(new Vector2(mx, b0.Y), new Vector2(mx, b1.Y), Vg.Col(255, 255, 255), 3);
-            var hint = Loc.T(serve ? "tennis.serve_hint" : "tennis.hit_hint");
-            var hs = ImGui.CalcTextSize(hint);
-            dl.AddText(new Vector2(min.X + ((size.X - hs.X) / 2), b0.Y - hs.Y - (14 * s)), Vg.Col(30, 50, 30), hint);
+            // La pista, partida en líneas centradas encima de la barra.
+            var hint = UiKit.WrapToWidth(Loc.T(serve ? "tennis.serve_hint" : "tennis.hit_hint"), size.X - (24 * s));
+            var lh = ImGui.GetTextLineHeight();
+            var hy = b0.Y - (hint.Count * lh) - (14 * s);
+            foreach (var line in hint)
+            {
+                dl.AddText(new Vector2(min.X + ((size.X - ImGui.CalcTextSize(line).X) / 2), hy), Vg.Col(30, 50, 30), line);
+                hy += lh;
+            }
         }
         else if (rivalActive && Result == null && Rival?.Peer != null)
         {
@@ -1009,7 +1015,7 @@ public sealed class DuoGames : IDisposable
         }
 
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(Loc.T("hang.solve_tip"));
+            UiKit.WrapTip(Loc.T("hang.solve_tip"));
     }
 
     private static float ImGuiHelpersScale => Dalamud.Interface.Utility.ImGuiHelpers.GlobalScale;

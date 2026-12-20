@@ -16,7 +16,7 @@ namespace PocketMog.UI;
 public sealed class NewsWindow : Window
 {
     /// <summary>Versiones con notas, de la más nueva a la más antigua (news.{versión}.new / news.{versión}.nerf).</summary>
-    public static readonly string[] Versions = { "0.1.3.2", "0.1.3.1", "0.1.3.0", "0.1.2.4", "0.1.2.3", "0.1.2.2", "0.1.2.1", "0.1.2.0", "0.1.1.5", "0.1.1.4", "0.1.1.3", "0.1.1.2", "0.1.1.1", "0.1.1.0", "0.1.0.9", "0.1.0.8", "0.1.0.7", "0.1.0.6", "0.1.0.5" };
+    public static readonly string[] Versions = { "0.1.3.3", "0.1.3.2", "0.1.3.1", "0.1.3.0", "0.1.2.4", "0.1.2.3", "0.1.2.2", "0.1.2.1", "0.1.2.0", "0.1.1.5", "0.1.1.4", "0.1.1.3", "0.1.1.2", "0.1.1.1", "0.1.1.0", "0.1.0.9", "0.1.0.8", "0.1.0.7", "0.1.0.6", "0.1.0.5" };
 
     private static readonly Vector4 Nerf = new(1f, 0.65f, 0.3f, 1f);
 
@@ -99,7 +99,7 @@ public sealed class NewsWindow : Window
         if (IconButton(FontAwesomeIcon.Download, Loc.T("news.update_button")))
             Plugin.PluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.UpdateablePlugins, "Pocket Mog");
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(Loc.T("news.update_tip"));
+            UiKit.WrapTip(Loc.T("news.update_tip"));
         ImGui.Separator();
     }
 }

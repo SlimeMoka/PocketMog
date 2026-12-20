@@ -33,7 +33,7 @@ public sealed partial class MainWindow
         }
 
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(Loc.T("decor.tip"));
+            UiKit.WrapTip(Loc.T("decor.tip"));
         if (Sim.Profile.Moved.Count > 0)
         {
             ImGui.SameLine();
@@ -44,7 +44,7 @@ public sealed partial class MainWindow
             }
 
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(Loc.T("decor.reset_tip"));
+                UiKit.WrapTip(Loc.T("decor.reset_tip"));
         }
 
         if (decorating)
@@ -83,7 +83,7 @@ public sealed partial class MainWindow
         if (hover != null && dragId == null)
         {
             ImGui.SetMouseCursor(ImGuiMouseCursor.ResizeAll);
-            ImGui.SetTooltip(Loc.T("item." + hover) + "\n" + Loc.T("decor.item_tip"));
+            UiKit.WrapTip(Loc.T("item." + hover) + "\n" + Loc.T("decor.item_tip"));
             if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
             {
                 dragId = hover;

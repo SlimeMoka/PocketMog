@@ -137,7 +137,7 @@ public sealed unsafe class SceneZoom
 
             if (!over)
                 continue;
-            ImGui.SetTooltip(Loc.T(tips[i]));
+            UiKit.WrapTip(Loc.T(tips[i]));
             if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
             {
                 target = i switch

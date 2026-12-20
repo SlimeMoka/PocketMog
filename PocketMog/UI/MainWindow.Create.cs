@@ -119,9 +119,12 @@ public sealed partial class MainWindow
         ImGui.SameLine();
         if (IconOnly(FontAwesomeIcon.Cog, "createsettings", Loc.T("tab.settings")))
             plugin.OpenSettings();
-        ImGui.TextColored(Dim, fantasia ? Loc.T(Sim.Profile.FantasiaPotions > 0 ? "fantasia.intro" : "fantasia.try_intro", PetSim.FantasiaPrice) : Loc.T("create.intro"));
-        if (!fantasia)
-            DrawRecoverNotice();
+        using (ImRaii.TextWrapPos(0))
+        {
+            ImGui.TextColored(Dim, fantasia ? Loc.T(Sim.Profile.FantasiaPotions > 0 ? "fantasia.intro" : "fantasia.try_intro", PetSim.FantasiaPrice) : Loc.T("create.intro"));
+            if (!fantasia)
+                DrawRecoverNotice();
+        }
         ImGui.Separator();
 
         var look = DraftLook;
@@ -181,7 +184,7 @@ public sealed partial class MainWindow
             if (PomTile(p, tile, draftPom == p))
                 draftPom = p;
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(Loc.T("pomshape." + p));
+                UiKit.WrapTip(Loc.T("pomshape." + p));
         }
 
         Section(Loc.T("part.Fur"), FontAwesomeIcon.Palette);
@@ -450,7 +453,7 @@ public sealed partial class MainWindow
             }
 
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(owned ? Loc.T(skin.NameKey) : $"{Loc.T(skin.NameKey)}\n{HowToGet(skin)}\n{Loc.T("create.try_tip")}");
+                UiKit.WrapTip(owned ? Loc.T(skin.NameKey) : $"{Loc.T(skin.NameKey)}\n{HowToGet(skin)}\n{Loc.T("create.try_tip")}");
         }
 
         return current;

@@ -193,13 +193,13 @@ public sealed partial class MainWindow : Window, IDisposable
             using (ImRaii.PushFont(UiBuilder.IconFont))
                 ImGui.TextColored(day > 0.5f ? Gold : new Vector4(0.7f, 0.75f, 1f, 1), (day > 0.5f ? FontAwesomeIcon.Sun : FontAwesomeIcon.Moon).ToIconString());
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(compactClocks ? clocks + "\n" + Loc.T("ui.clocks_tip") : Loc.T("ui.clocks_tip"));
+                UiKit.WrapTip(compactClocks ? clocks + "\n" + Loc.T("ui.clocks_tip") : Loc.T("ui.clocks_tip"));
             if (!compactClocks)
             {
                 ImGui.SameLine();
                 ImGui.TextColored(Dim, clocks);
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip(Loc.T("ui.clocks_tip"));
+                    UiKit.WrapTip(Loc.T("ui.clocks_tip"));
             }
 
             ImGui.SameLine(0, 16 * S);
@@ -211,7 +211,7 @@ public sealed partial class MainWindow : Window, IDisposable
         if (ImGui.IsItemHovered())
         {
             var left = TimeSpan.FromSeconds(Math.Max(0, PetSim.NutSeconds - Sim.Profile.NutProgress));
-            ImGui.SetTooltip(Loc.T("ui.nuts") + "\n" + Loc.T("ui.next_nut", $"{(int)left.TotalMinutes}:{left.Seconds:00}"));
+            UiKit.WrapTip(Loc.T("ui.nuts") + "\n" + Loc.T("ui.next_nut", $"{(int)left.TotalMinutes}:{left.Seconds:00}"));
         }
 
         // Sellos kupo, la moneda del Bazar Kupo.
@@ -222,7 +222,7 @@ public sealed partial class MainWindow : Window, IDisposable
         if (ImGui.IsItemHovered())
         {
             var reset = DailyCatalog.UntilReset(DateTime.UtcNow);
-            ImGui.SetTooltip(Loc.T("ui.stamps_tip") + "\n" + Loc.T("daily.reset_in", ResetText(reset)));
+            UiKit.WrapTip(Loc.T("ui.stamps_tip") + "\n" + Loc.T("daily.reset_in", ResetText(reset)));
         }
 
         ImGui.SameLine(0, 12 * S);
@@ -245,7 +245,7 @@ public sealed partial class MainWindow : Window, IDisposable
         }
 
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(Loc.T("ui.lang_tip"));
+            UiKit.WrapTip(Loc.T("ui.lang_tip"));
         ImGui.SameLine();
         if (IconOnly(FontAwesomeIcon.Cog, "settings", Loc.T("tab.settings")))
             plugin.OpenSettings();
@@ -362,7 +362,7 @@ public sealed partial class MainWindow : Window, IDisposable
             var inj = Sim.Adventure.Data;
             ImGui.TextColored(new Vector4(1f, 0.55f, 0.45f, 1), Loc.T("adv.injury_line", Loc.T("adv.injury." + inj.Injury)));
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(Loc.T("adv.injury_tip", Sim.Pet.Name, (int)inj.InjuryCare, (int)AdventureSim.CarePerLevel));
+                UiKit.WrapTip(Loc.T("adv.injury_tip", Sim.Pet.Name, (int)inj.InjuryCare, (int)AdventureSim.CarePerLevel));
         }
 
         // Etapa siguiente.
@@ -628,7 +628,7 @@ public sealed partial class MainWindow : Window, IDisposable
         ImGui.SameLine();
         ImGui.TextColored(new Vector4(0.6f, 0.7f, 1f, 1), sleepBonus > 0 || awakeSave > 0 ? Loc.T("rest.summary", sleepBonus, awakeSave) : Loc.T("rest.none"));
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(Loc.T("rest.tip"));
+            UiKit.WrapTip(Loc.T("rest.tip"));
         BonusCount(Sim.Profile.Placed.Values);
         DecorControls();
 
@@ -647,7 +647,7 @@ public sealed partial class MainWindow : Window, IDisposable
             if (Sim.Profile.Background == bg.Id)
                 dl.AddRect(pos - new Vector2(2), pos + size + new Vector2(2), Vg.Col(255, 210, 80), 4, ImDrawFlags.None, 2.5f);
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(Loc.T(bg.NameKey));
+                UiKit.WrapTip(Loc.T(bg.NameKey));
         }
 
         ImGui.TextColored(Dim, Loc.T("home.bg_tip"));
@@ -703,12 +703,16 @@ public sealed partial class MainWindow : Window, IDisposable
                 {
                     using (ImRaii.PushColor(ImGuiCol.Text, Dim))
                     {
-                        if (ImGui.Selectable($"{label}  ·  {Loc.T("shop.locked", AchievementName(title.Achievement!))}##" + title.Id, false))
+                        if (ImGui.Selectable($"{label}##" + title.Id, false))
                             PreviewItem(title.Id);
                     }
 
                     if (ImGui.IsItemHovered())
-                        ImGui.SetTooltip(Loc.T("prev.tip_locked"));
+                        UiKit.WrapTip(Loc.T("prev.tip_locked"));
+                    // Cómo se consigue, debajo y partido en líneas (un Selectable no parte el texto).
+                    ImGui.Indent(12 * S);
+                    ImGui.TextColored(new Vector4(Dim.X, Dim.Y, Dim.Z, 0.8f), Loc.T("shop.locked", AchievementName(title.Achievement!)));
+                    ImGui.Unindent(12 * S);
                     continue;
                 }
 
@@ -767,7 +771,7 @@ public sealed partial class MainWindow : Window, IDisposable
                     tip += "\n" + (skin.Achievement != null ? Loc.T("shop.locked", AchievementName(skin.Achievement)) : Loc.T("wardrobe.in_shop", skin.Price));
                 if (CanPreview(skin))
                     tip += "\n" + Loc.T(has ? "prev.tip_owned" : "prev.tip_locked");
-                ImGui.SetTooltip(tip);
+                UiKit.WrapTip(tip);
             }
         }
     }
@@ -874,7 +878,7 @@ public sealed partial class MainWindow : Window, IDisposable
                 {
                     Bars.ItemIcon(itemId, size, Time, buttonId: "##f" + i, look: look);
                     if (ImGui.IsItemHovered())
-                        ImGui.SetTooltip(Loc.T("item." + itemId));
+                        UiKit.WrapTip(Loc.T("item." + itemId));
                 }
                 else
                 {
@@ -886,7 +890,7 @@ public sealed partial class MainWindow : Window, IDisposable
                     var q = ImGui.CalcTextSize("?");
                     dl.AddText(pos + ((new Vector2(size) - q) / 2), Vg.Col(255, 255, 255, 90), "?");
                     if (ImGui.IsItemHovered())
-                        ImGui.SetTooltip(Loc.T("find.missing_" + ((FindKind)i).ToString().ToLowerInvariant()));
+                        UiKit.WrapTip(Loc.T("find.missing_" + ((FindKind)i).ToString().ToLowerInvariant()));
                 }
             }
 
@@ -982,7 +986,7 @@ public sealed partial class MainWindow : Window, IDisposable
             }
 
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(got ? Loc.T("form." + form) : Loc.T("achv.album_unknown"));
+                UiKit.WrapTip(got ? Loc.T("form." + form) : Loc.T("achv.album_unknown"));
         }
     }
 
@@ -1000,7 +1004,7 @@ public sealed partial class MainWindow : Window, IDisposable
             if (Bars.ItemIcon(id, size, Time, buttonId: "##grid" + id))
                 onClick(id);
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(tooltip(id));
+                UiKit.WrapTip(tooltip(id));
             if (badge?.Invoke(id) is { } b)
                 Badge(pos, size, b);
         }
@@ -1117,7 +1121,7 @@ public sealed partial class MainWindow : Window, IDisposable
             text += " · " + Loc.T("bonus.pair", $"{BonusRules.Loss(active.Count) * 100:0}");
         ImGui.TextColored(BonusColor, text);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(Loc.T("bonus.count_tip", BonusRules.MaxItems));
+            UiKit.WrapTip(Loc.T("bonus.count_tip", BonusRules.MaxItems));
     }
     /// <summary>Si no se ha podido poner un objeto porque ya hay dos con bono, lo explica.</summary>
     private void PlaceResult(bool ok, bool garden)

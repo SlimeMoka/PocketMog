@@ -943,13 +943,21 @@ public sealed partial class GardenView : IDisposable
     /// <summary>Aviso de que lo que se ve es una prueba, no lo que tienes puesto.</summary>
     private static void DrawPreviewBadge(ImDrawListPtr dl, Vector2 min, Vector2 max, string id)
     {
-        var text = Loc.T("garden.preview_banner", Loc.T("item." + id));
-        var ts = ImGui.CalcTextSize(text);
-        var pad = new Vector2(8, 4) * ImGuiHelpers.GlobalScale;
-        var pos = new Vector2(max.X - ts.X - (pad.X * 2) - (6 * ImGuiHelpers.GlobalScale), min.Y + (6 * ImGuiHelpers.GlobalScale));
+        var gs = ImGuiHelpers.GlobalScale;
+        var pad = new Vector2(8, 4) * gs;
+        var w = max.X - min.X;
+        var lines = UiKit.WrapToWidth(Loc.T("garden.preview_banner", Loc.T("item." + id)), w - (pad.X * 2) - (12 * gs));
+        var lh = ImGui.GetTextLineHeight();
+        var ts = new Vector2(lines.Max(l => ImGui.CalcTextSize(l).X), lines.Count * lh);
+        // Arriba a la derecha; si no cabe junto al letrero del nivel (arriba a la izquierda), debajo de él.
+        var y = min.Y + (6 * gs);
+        if (ts.X + (pad.X * 2) > (w * 0.5f) - (14 * gs))
+            y += lh + (16 * gs);
+        var pos = new Vector2(max.X - ts.X - (pad.X * 2) - (6 * gs), y);
         dl.AddRectFilled(pos, pos + ts + (pad * 2), Vg.Col(40, 30, 60, 210), 6);
         dl.AddRect(pos, pos + ts + (pad * 2), Vg.Col(255, 210, 80), 6, ImDrawFlags.None, 1.5f);
-        dl.AddText(pos + pad, Vg.Col(255, 225, 140), text);
+        for (var i = 0; i < lines.Count; i++)
+            dl.AddText(pos + pad + new Vector2(0, i * lh), Vg.Col(255, 225, 140), lines[i]);
     }
     private static void DrawBadge(ImDrawListPtr dl, Vector2 min, GardenSim garden, bool raining)
     {

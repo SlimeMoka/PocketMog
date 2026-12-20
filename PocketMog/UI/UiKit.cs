@@ -121,7 +121,48 @@ public static class UiKit
         return selected;
     }
 
-    /// <summary>Botón con icono y texto en una sola pieza.</summary>
+    /// <summary>
+    /// Parte un texto en líneas que caben en <paramref name="width"/> (con la fuente actual a escala <paramref name="scale"/>),
+    /// para dibujarlo con la lista de dibujo dentro de tarjetas. Respeta los saltos de línea del texto
+    /// y corta las palabras que no caben solas.
+    /// </summary>
+    public static List<string> WrapToWidth(string text, float width, float scale = 1f)
+    {
+        var lines = new List<string>();
+        width = MathF.Max(width, 20);
+        float Measure(string s) => ImGui.CalcTextSize(s).X * scale;
+        foreach (var para in text.Split('\n'))
+        {
+            var line = string.Empty;
+            foreach (var word in para.Split(' '))
+            {
+                var candidate = line.Length == 0 ? word : line + " " + word;
+                if (Measure(candidate) <= width)
+                {
+                    line = candidate;
+                    continue;
+                }
+
+                if (line.Length > 0)
+                    lines.Add(line);
+                line = word;
+                // Palabra que no cabe ni sola: se corta por letras.
+                while (line.Length > 1 && Measure(line) > width)
+                {
+                    var cut = line.Length - 1;
+                    while (cut > 1 && Measure(line[..cut]) > width)
+                        cut--;
+                    lines.Add(line[..cut]);
+                    line = line[cut..];
+                }
+            }
+
+            lines.Add(line);
+        }
+
+        return lines;
+    }
+
     /// <summary>
     /// Si lo siguiente va en la misma línea (tras un SameLine) y no cabe en lo que queda de ancho, baja a la línea de abajo.
     /// Así las filas de botones se reparten solas cuando la ventana es estrecha.
@@ -132,6 +173,17 @@ public static class UiKit
         var sameLine = MathF.Abs(cursor.Y - ImGui.GetItemRectMin().Y) < 4 && cursor.X > ImGui.GetItemRectMin().X + 1;
         if (sameLine && ImGui.GetContentRegionAvail().X < width)
             ImGui.NewLine();
+    }
+
+    /// <summary>
+    /// Texto a continuación de lo anterior (en la misma línea). Si queda poco sitio, baja a la línea de abajo
+    /// en vez de apretarse en una columna estrecha.
+    /// </summary>
+    public static void InlineText(Vector4 color, string text)
+    {
+        ImGui.SameLine();
+        WrapIfNeeded(MathF.Min(ImGui.CalcTextSize(text).X, 160 * S));
+        ImGui.TextColored(color, text);
     }
 
     /// <summary>Botón pequeño que baja de línea si no cabe.</summary>
@@ -180,7 +232,7 @@ public static class UiKit
         using (ImRaii.PushFont(UiBuilder.IconFont))
             clicked = ImGui.Button(icon.ToIconString() + "##" + id);
         if (tooltip != null && ImGui.IsItemHovered())
-            ImGui.SetTooltip(tooltip);
+            UiKit.WrapTip(tooltip);
         return clicked;
     }
 
@@ -319,7 +371,7 @@ public static class UiKit
         else if (hovered)
             dl.AddRect(pos, max, Vg.Col(255, 255, 255, 90), round, ImDrawFlags.None, 1.2f);
         if (tooltip != null && hovered)
-            ImGui.SetTooltip(tooltip);
+            UiKit.WrapTip(tooltip);
         return clicked;
     }
 
@@ -337,7 +389,7 @@ public static class UiKit
             dl.AddLine(c + new Vector2(-r * 0.6f, r * 0.6f), c + new Vector2(r * 0.6f, -r * 0.6f), Vg.Col(230, 90, 90), 2 * S);
         dl.AddCircle(c, r, selected ? Vg.Col(255, 210, 80) : hovered ? Vg.Col(255, 255, 255, 160) : Vg.Col(0, 0, 0, 120), 24, selected ? 3 * S : 1.2f);
         if (tooltip != null && hovered)
-            ImGui.SetTooltip(tooltip);
+            UiKit.WrapTip(tooltip);
         return clicked;
     }
 }

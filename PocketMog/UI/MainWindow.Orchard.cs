@@ -128,8 +128,7 @@ public sealed partial class MainWindow
                 else
                 {
                     ImGui.TextColored(tree.Ready > 0 ? Good : Dim, Loc.T("orchard.ready", tree.Ready, def.Cap));
-                    ImGui.SameLine();
-                    ImGui.TextColored(Dim, tree.Ready < def.Cap ? Loc.T("orchard.next", GardenView.GardenTime(Garden.TreeLeft(slot))) : Loc.T("orchard.full"));
+                    InlineText(Dim, tree.Ready < def.Cap ? Loc.T("orchard.next", GardenView.GardenTime(Garden.TreeLeft(slot))) : Loc.T("orchard.full"));
                     using (ImRaii.Disabled(tree.Ready == 0))
                     {
                         if (SmallButton(Loc.T("orchard.collect")))
@@ -198,8 +197,7 @@ public sealed partial class MainWindow
             else
             {
                 NutIcon();
-                ImGui.SameLine();
-                ImGui.TextColored(Sim.Profile.Nuts >= item.Price ? Gold : Bad, item.Price.ToString());
+                InlineText(Sim.Profile.Nuts >= item.Price ? Gold : Bad, item.Price.ToString());
                 ImGui.SameLine();
                 if (SmallButton(Loc.T("shop.buy")))
                     Show(Sim.Buy(def.Id), Loc.T("orchard.bought", Loc.T("item." + def.Id)));

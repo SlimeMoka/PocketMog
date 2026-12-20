@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
@@ -877,14 +878,22 @@ public sealed partial class Minigames
         dl.AddRectFilled(b0, b0 + new Vector2(bw * k, 4), k < 0.25f ? Vg.Col(240, 110, 90) : Vg.Col(140, 220, 120), 2);
     }
 
+    /// <summary>Cartel centrado en la escena; el texto se parte en líneas para que quepa (cada línea centrada).</summary>
     private static void Banner(ImDrawListPtr dl, Vector2 min, Vector2 size, string text, bool top = false, float y = 50)
     {
-        var ts = ImGui.CalcTextSize(text);
-        var c = min + new Vector2(size.X / 2, top ? y : size.Y / 2);
+        var lines = UiKit.WrapToWidth(text, size.X - 48);
+        var lineH = ImGui.GetTextLineHeight();
+        var ts = new Vector2(lines.Max(l => ImGui.CalcTextSize(l).X), lines.Count * lineH);
+        var c = min + new Vector2(size.X / 2, top ? Math.Max(y, (ts.Y / 2) + 14) : size.Y / 2);
         var pad = new Vector2(14, 10);
         dl.AddRectFilled(c - (ts / 2) - pad, c + (ts / 2) + pad, Vg.Col(255, 250, 235, 240), 10);
         dl.AddRect(c - (ts / 2) - pad, c + (ts / 2) + pad, Vg.Col(120, 95, 70), 10, ImDrawFlags.None, 2);
-        dl.AddText(c - (ts / 2), Vg.Col(60, 45, 35), text);
+        var ly = c.Y - (ts.Y / 2);
+        foreach (var line in lines)
+        {
+            dl.AddText(new Vector2(c.X - (ImGui.CalcTextSize(line).X / 2), ly), Vg.Col(60, 45, 35), line);
+            ly += lineH;
+        }
     }
 
     private enum FallKind

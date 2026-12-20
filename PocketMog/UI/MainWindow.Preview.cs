@@ -59,7 +59,7 @@ public sealed partial class MainWindow
             EyeOverlay(ImGui.GetWindowDrawList(), pos, new Vector2(size));
         var tip = ItemTip(item);
         if (tip.Length > 0)
-            ImGui.SetTooltip(tip + (CanPreview(item) ? "\n\n" + Loc.T("bgprev.tip") : string.Empty));
+            UiKit.WrapTip(tip + (CanPreview(item) ? "\n\n" + Loc.T("bgprev.tip") : string.Empty));
     }
 
     /// <summary>Recuadro al pasar el ratón por un objeto de la tienda: nombre, qué hace y sus bonos.</summary>
@@ -86,7 +86,7 @@ public sealed partial class MainWindow
             dl.AddText(pos + ((size - ts) / 2), Vg.Col(255, 255, 255), eye);
         }
 
-        ImGui.SetTooltip(Loc.T("bgprev.tip"));
+        UiKit.WrapTip(Loc.T("bgprev.tip"));
     }
 
     /// <summary>Los objetos entre los que se pasa con las flechas: los de la misma clase (y la misma parte, si es ropa).</summary>

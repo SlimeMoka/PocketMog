@@ -463,11 +463,16 @@ public sealed partial class GardenView
             var info = pestOn
                 ? Loc.T("pest.hud", squashed, cleaned.Count, infested, (int)MathF.Ceiling(left))
                 : Loc.T("tree.hud", caught, golden, (int)MathF.Ceiling(left));
-            var text = title + "   " + info;
-            var ts = ImGui.CalcTextSize(text);
+            // En una línea si cabe; si la escena es estrecha, el título arriba y los datos debajo.
+            var room = max.X - min.X - (40 * gs);
+            var one = title + "   " + info;
+            var hudLines = ImGui.CalcTextSize(one).X <= room ? new List<string> { one } : UiKit.WrapToWidth(title + "\n" + info, room);
+            var lh = ImGui.GetTextLineHeight();
+            var ts = new Vector2(hudLines.Max(l => ImGui.CalcTextSize(l).X), hudLines.Count * lh);
             var pos = new Vector2(min.X + ((max.X - min.X - ts.X) / 2), min.Y + (34 * gs));
             dl.AddRectFilled(pos - new Vector2(10, 6) * gs, pos + ts + new Vector2(10, 14) * gs, Vg.Col(30, 30, 40, 200), 8);
-            dl.AddText(pos, Vg.Col(255, 230, 150), text);
+            for (var li = 0; li < hudLines.Count; li++)
+                dl.AddText(new Vector2(min.X + ((max.X - min.X - ImGui.CalcTextSize(hudLines[li]).X) / 2), pos.Y + (li * lh)), Vg.Col(255, 230, 150), hudLines[li]);
             var bar0 = pos + new Vector2(0, ts.Y + (3 * gs));
             dl.AddRectFilled(bar0, bar0 + new Vector2(ts.X, 5 * gs), Vg.Col(255, 255, 255, 40), 3);
             dl.AddRectFilled(bar0, bar0 + new Vector2(ts.X * (left / Math.Max(1, gameLen)), 5 * gs), left < 5 ? Vg.Col(240, 110, 90) : Vg.Col(140, 220, 120), 3);

@@ -37,7 +37,7 @@ public static class Bars
         }
 
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(label);
+            UiKit.WrapTip(label);
         ImGui.SameLine(26 * scale);
         var dl = ImGui.GetWindowDrawList();
         var pos = ImGui.GetCursorScreenPos() + new Vector2(0, 3 * scale);
@@ -53,24 +53,53 @@ public static class Bars
         ImGui.Dummy(new Vector2(size.X, 18 * scale));
     }
 
-    /// <summary>Barra de progreso sencilla (logros).</summary>
+    /// <summary>
+    /// Barra de progreso sencilla con su texto a la derecha. Se adapta al ancho que queda:
+    /// si el texto no cabe al lado, la barra se acorta; y si ni así cabe, el texto va debajo (partido en líneas).
+    /// </summary>
     public static void Progress(float fraction, Vector2 size, uint color, string? overlay = null)
     {
         var dl = ImGui.GetWindowDrawList();
         var pos = ImGui.GetCursorScreenPos();
         var ts = overlay != null ? ImGui.CalcTextSize(overlay) : Vector2.Zero;
+        var avail = MathF.Max(ImGui.GetContentRegionAvail().X, 20);
+        var space = 8 * ImGuiHelpers.GlobalScale;
+        size.X = MathF.Min(size.X, avail);
+        if (overlay != null && size.X + space + ts.X > avail)
+        {
+            var shorter = avail - space - ts.X;
+            if (shorter >= MathF.Min(size.X, 90 * ImGuiHelpers.GlobalScale))
+            {
+                size.X = shorter;
+            }
+            else
+            {
+                // No cabe al lado: barra a todo lo ancho y el texto debajo.
+                ProgressBar(dl, pos, fraction, size, color);
+                ImGui.Dummy(size);
+                using (ImRaii.TextWrapPos(0))
+                    ImGui.TextColored(new Vector4(0.92f, 0.92f, 0.94f, 1), overlay);
+                return;
+            }
+        }
+
         var rowH = Math.Max(size.Y, ts.Y);
         var bar = pos + new Vector2(0, (rowH - size.Y) / 2);
-        dl.AddRectFilled(bar, bar + size, Vg.Col(30, 25, 30, 200), size.Y / 2);
-        fraction = Math.Clamp(fraction, 0, 1);
-        if (fraction > 0)
-            dl.AddRectFilled(bar, bar + new Vector2(size.X * fraction, size.Y), color, size.Y / 2);
-        dl.AddRect(bar, bar + size, Vg.Col(255, 255, 255, 40), size.Y / 2);
+        ProgressBar(dl, bar, fraction, size, color);
         var gap = overlay != null ? 8 * ImGuiHelpers.GlobalScale : 0;
         if (overlay != null)
             dl.AddText(pos + new Vector2(size.X + gap, (rowH - ts.Y) / 2), Vg.Col(235, 235, 240), overlay);
 
         ImGui.Dummy(new Vector2(size.X + gap + ts.X, rowH));
+    }
+
+    private static void ProgressBar(ImDrawListPtr dl, Vector2 bar, float fraction, Vector2 size, uint color)
+    {
+        dl.AddRectFilled(bar, bar + size, Vg.Col(30, 25, 30, 200), size.Y / 2);
+        fraction = Math.Clamp(fraction, 0, 1);
+        if (fraction > 0)
+            dl.AddRectFilled(bar, bar + new Vector2(size.X * fraction, size.Y), color, size.Y / 2);
+        dl.AddRect(bar, bar + size, Vg.Col(255, 255, 255, 40), size.Y / 2);
     }
 
     /// <summary>Reserva un cuadro y dibuja el icono del objeto dentro (recortado al cuadro). Devuelve si se ha pulsado.</summary>

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
@@ -36,8 +37,7 @@ public sealed partial class MainWindow
         var level = Adv.Level(role);
         var points = Adv.Points(role);
         ImGui.TextColored(Gold, Loc.T("adv.skills_head", Loc.T("adv.role." + role), level));
-        ImGui.SameLine();
-        ImGui.TextColored(points > 0 ? Good : Dim, Loc.T("adv.skills_points", points));
+        InlineText(points > 0 ? Good : Dim, Loc.T("adv.skills_points", points));
         ImGui.TextColored(Dim, Loc.T("adv.skills_hint"));
         ImGui.Spacing();
 
@@ -64,7 +64,7 @@ public sealed partial class MainWindow
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            ImGui.SetTooltip(Loc.T("adv.skills_reset_tip"));
+            UiKit.WrapTip(Loc.T("adv.skills_reset_tip"));
     }
 
     /// <summary>Las dos especializaciones del rol como tarjetas. Desde el nivel 5 se elige una.</summary>
@@ -78,15 +78,33 @@ public sealed partial class MainWindow
 
         var specs = SkillCatalog.SpecsOf(role).ToArray();
         var gap = 8 * S;
-        var w = (ImGui.GetContentRegionAvail().X - gap) / 2;
-        var h = 98 * S;
+        var avail = ImGui.GetContentRegionAvail().X;
+        // Lado a lado si caben; si la ventana es estrecha, una debajo de otra.
+        var side = specs.Length > 1 && (avail - gap) / 2 >= 190 * S;
+        var w = side ? (avail - gap) / 2 : avail;
         var dl = ImGui.GetWindowDrawList();
         var fs = ImGui.GetFontSize();
         var col = RoleColor(role);
+        var textW = w - (48 * S) - (10 * S);
+
+        // Las líneas de cada tarjeta, partidas al ancho; todas las tarjetas miden lo que la más alta.
+        var titles = new List<string>[specs.Length];
+        var effects = new List<string>[specs.Length];
+        var h = 0f;
+        for (var i = 0; i < specs.Length; i++)
+        {
+            var activeW = Adv.Spec(role) == specs[i].Id ? (ImGui.CalcTextSize(Loc.T("adv.spec_active")).X * 0.85f) + (8 * S) : 0;
+            titles[i] = WrapToWidth(Loc.T("adv.spec." + specs[i].Id), textW - activeW, 1.1f);
+            effects[i] = specs[i].Passive.SelectMany(p => WrapToWidth(EffectText(p.Effect, p.Value), textW)).ToList();
+            var need = (8 * S) + (titles[i].Count * fs * 1.1f) + (2 * S) + (effects[i].Count * (fs + (1 * S))) + (10 * S);
+            h = MathF.Max(h, need);
+        }
+
+        h = MathF.Max(h, 64 * S);
         for (var i = 0; i < specs.Length; i++)
         {
             var spec = specs[i];
-            if (i > 0)
+            if (i > 0 && side)
                 ImGui.SameLine(0, gap);
             var pos = ImGui.GetCursorScreenPos();
             var clicked = ImGui.InvisibleButton($"##spec{spec.Id}", new Vector2(w, h));
@@ -100,13 +118,22 @@ public sealed partial class MainWindow
             using (ImRaii.PushFont(UiBuilder.IconFont))
                 dl.AddText(UiBuilder.IconFont, fs * 1.6f, pos + new Vector2(10 * S, 12 * S), Vg.WithAlpha(col, alpha), SpecIcon(spec.Id).ToIconString());
             var x = pos.X + (48 * S);
-            dl.AddText(ImGui.GetFont(), fs * 1.1f, new Vector2(x, pos.Y + (8 * S)), Vg.WithAlpha(chosen ? Vg.Col(255, 255, 255) : Vg.Col(230, 230, 235), alpha), Loc.T("adv.spec." + spec.Id));
-            var y = pos.Y + (10 * S) + (fs * 1.2f);
-            foreach (var (effect, value) in spec.Passive)
+            var y = pos.Y + (8 * S);
+            dl.PushClipRect(pos, max, true);
+            foreach (var line in titles[i])
             {
-                dl.AddText(new Vector2(x, y), Vg.WithAlpha(Vg.Col(140, 210, 255), alpha), EffectText(effect, value));
+                dl.AddText(ImGui.GetFont(), fs * 1.1f, new Vector2(x, y), Vg.WithAlpha(chosen ? Vg.Col(255, 255, 255) : Vg.Col(230, 230, 235), alpha), line);
+                y += fs * 1.1f;
+            }
+
+            y += 2 * S;
+            foreach (var line in effects[i])
+            {
+                dl.AddText(new Vector2(x, y), Vg.WithAlpha(Vg.Col(140, 210, 255), alpha), line);
                 y += fs + (1 * S);
             }
+
+            dl.PopClipRect();
 
             if (chosen)
                 dl.AddText(ImGui.GetFont(), fs * 0.85f, new Vector2(max.X - ImGui.CalcTextSize(Loc.T("adv.spec_active")).X * 0.85f - (10 * S), pos.Y + (8 * S)), col, Loc.T("adv.spec_active"));
@@ -118,7 +145,7 @@ public sealed partial class MainWindow
                     tip += "\n\n" + Loc.T("adv.spec_locked", SkillCatalog.SpecLevel, Loc.T("adv.role." + role));
                 else if (!chosen && Adv.Spec(role) != null)
                     tip += "\n\n" + Loc.T("adv.spec_change");
-                ImGui.SetTooltip(tip);
+                UiKit.WrapTip(tip);
                 if (unlocked && !chosen && !Adv.Away)
                     ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
             }
@@ -186,8 +213,10 @@ public sealed partial class MainWindow
                 _ => spec != null ? Loc.T("adv.spec." + spec) : Loc.T("adv.branch.spec"),
             };
             var bcol = b == 0 ? Vg.Col(200, 180, 120) : roleCol;
+            // Si el título no cabe en la columna, se dibuja un poco más pequeño.
             var ts = ImGui.CalcTextSize(title);
-            dl.AddText(new Vector2(x0 + ((colW - ts.X) / 2), start.Y), bcol, title);
+            var tk = Math.Min(1f, (colW - (4 * S)) / Math.Max(1, ts.X));
+            dl.AddText(ImGui.GetFont(), fs * tk, new Vector2(x0 + ((colW - (ts.X * tk)) / 2), start.Y + ((ts.Y * (1 - tk)) / 2)), bcol, title);
 
             var skills = branches[b];
             if (b == 2 && spec == null)
@@ -266,7 +295,7 @@ public sealed partial class MainWindow
                     if (rank > 0)
                         tip += "\n" + Loc.T("adv.skill_now", EffectText(s.Effect, s.PerRank * rank));
                     tip += "\n\n" + (why == null ? Loc.T("adv.skill_click") : Loc.T(why, s.MinLevel));
-                    ImGui.SetTooltip(tip);
+                    UiKit.WrapTip(tip);
                     if (can)
                         ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
                 }

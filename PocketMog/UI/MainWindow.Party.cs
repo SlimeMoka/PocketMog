@@ -44,7 +44,7 @@ public sealed partial class MainWindow
         if (IconButton(FontAwesomeIcon.DoorOpen, Loc.T(Duo.Result == null && Duo.Rival?.Peer != null ? "duo.forfeit" : "game.exit")))
             Duo.Quit();
         if (ImGui.IsItemHovered() && Duo.Result == null && Duo.Rival?.Peer != null)
-            ImGui.SetTooltip(Loc.T("duo.forfeit_tip"));
+            UiKit.WrapTip(Loc.T("duo.forfeit_tip"));
         if (Duo.Result != null && Sim.CanPlayMinigame)
         {
             var kind = Duo.Active;
@@ -146,7 +146,7 @@ public sealed partial class MainWindow
                 if (SmallButton(Loc.T("duo.sync") + "##sync"))
                     link.Sync(name, world);
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip(Loc.T("duo.sync_tip"));
+                    UiKit.WrapTip(Loc.T("duo.sync_tip"));
                 if (asked)
                 {
                     ImGui.SameLine();

@@ -64,6 +64,7 @@ public sealed class ListFilter
                 using (ImRaii.PushFont(UiBuilder.IconFont))
                     iconW = ImGui.CalcTextSize(iconText).X;
                 var size = new Vector2(iconW + ImGui.CalcTextSize(text).X + (22 * S), ImGui.GetFrameHeight());
+                UiKit.WrapIfNeeded(size.X);
                 var pos = ImGui.GetCursorScreenPos();
                 if (ImGui.Button("##" + show, size))
                     Show = show;

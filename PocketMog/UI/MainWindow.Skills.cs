@@ -72,7 +72,7 @@ public sealed partial class MainWindow
         var label = max ? Loc.T("skills.level_max", level) : Loc.T("skills.level", level, (int)(data.FarmXp - from), (int)(to - from));
         Bars.Progress(frac, new Vector2(Math.Min(300 * S, ImGui.GetContentRegionAvail().X * 0.55f), 13 * S), Vg.Col(150, 210, 110), label);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(Loc.T("skills.xp_tip"));
+            UiKit.WrapTip(Loc.T("skills.xp_tip"));
 
         var free = GardenSkills.PointsFree(data);
         ImGui.TextColored(free > 0 ? Gold : Dim, Loc.T("skills.points", free, GardenSkills.PointsEarned(data)));
@@ -97,7 +97,7 @@ public sealed partial class MainWindow
         }
 
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(Loc.T("skills.reset_tip"));
+            UiKit.WrapTip(Loc.T("skills.reset_tip"));
         if (confirmSkillReset && !ImGui.IsItemHovered() && ImGui.IsMouseClicked(ImGuiMouseButton.Left))
             confirmSkillReset = false;
 

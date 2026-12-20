@@ -85,9 +85,11 @@ public sealed partial class MainWindow
         if (Adv.Data.Active is not { } a)
             return;
         var left = Math.Max(0, (a.EndUtc - Sim.Now).TotalHours);
+        var wrapIn1W = ImGui.GetContentRegionAvail().X - (2 * ImGui.GetStyle().WindowPadding.X);
         using (ImRaii.PushColor(ImGuiCol.ChildBg, new Vector4(0.16f, 0.2f, 0.32f, 0.9f)))
         using (var box = ImRaii.Child("##awaybanner", Vector2.Zero, true, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoScrollbar))
         {
+            using var wrapIn1 = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + wrapIn1W);
             if (!box)
                 return;
             ImGui.TextColored(Gold, Loc.T("adv.away_at", Sim.Pet.Name, Loc.T("adv.place." + a.Place), Loc.T("adv.role." + a.Role)));
@@ -108,9 +110,11 @@ public sealed partial class MainWindow
 
     private void AdventureResultBox(AdventureResult r)
     {
+        var wrapIn2W = ImGui.GetContentRegionAvail().X - (2 * ImGui.GetStyle().WindowPadding.X);
         using (ImRaii.PushColor(ImGuiCol.ChildBg, new Vector4(0.2f, 0.17f, 0.26f, 0.9f)))
         using (var box = ImRaii.Child("##advresult", new Vector2(0, 0), true, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoScrollbar))
         {
+            using var wrapIn2 = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + wrapIn2W);
             if (box)
             {
                 var col = r.Outcome switch { AdvOutcome.Success => Good, AdvOutcome.Partial => Gold, AdvOutcome.Recalled => new Vector4(1f, 0.7f, 0.4f, 1), _ => Bad };
@@ -163,8 +167,10 @@ public sealed partial class MainWindow
         var level = Adv.Level();
 
         // 26 sitios: van en una lista con barra, ordenados por nivel. Al abrirla se ve el elegido.
+        var wrapIn3W = ImGui.GetContentRegionAvail().X - (2 * ImGui.GetStyle().WindowPadding.X) - ImGui.GetStyle().ScrollbarSize;
         using (var list = ImRaii.Child("##advplaces", new Vector2(0, ImGui.GetFrameHeightWithSpacing() * 7.5f), true))
         {
+            using var wrapIn3 = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + wrapIn3W);
             if (list)
             {
                 foreach (var place in AdventureCatalog.Places.OrderBy(p => p.Level))
@@ -175,12 +181,10 @@ public sealed partial class MainWindow
                         advPlace = place.Id;
                     if (advPlace == place.Id && ImGui.IsWindowAppearing())
                         ImGui.SetScrollHereY(0.3f);
-                    ImGui.SameLine();
-                    ImGui.TextColored(Dim, Loc.T("adv.rec_level", place.Level));
-                    ImGui.SameLine();
-                    ImGui.TextColored(hint.Item2, Loc.T(hint.Item1));
+                    InlineText(Dim, Loc.T("adv.rec_level", place.Level));
+                    InlineText(hint.Item2, Loc.T(hint.Item1));
                     if (ImGui.IsItemHovered())
-                        ImGui.SetTooltip(Loc.T("adv.win_tip", (int)(Adv.WinChance(place) * 100)));
+                        UiKit.WrapTip(Loc.T("adv.win_tip", (int)(Adv.WinChance(place) * 100)));
                 }
             }
         }
@@ -194,8 +198,7 @@ public sealed partial class MainWindow
             ImGui.TextColored(Dim, Loc.T("adv.loot_here"));
             foreach (var t in treasures)
             {
-                ImGui.SameLine();
-                ImGui.TextColored(RarityColor(t.Rarity), Loc.T("adv.tr." + t.Id));
+                InlineText(RarityColor(t.Rarity), Loc.T("adv.tr." + t.Id));
             }
 
             if (level > chosen.Level + 10)
@@ -263,38 +266,31 @@ public sealed partial class MainWindow
                 _ => (Loc.T("adv.ev_walk"), Dim),
             };
             ImGui.TextColored(Dim, when);
-            ImGui.SameLine();
-            ImGui.TextColored(col, text);
+            InlineText(col, text);
             if (e.Rescued)
             {
-                ImGui.SameLine();
-                ImGui.TextColored(Gold, Loc.T("adv.ev_rescued"));
+                InlineText(Gold, Loc.T("adv.ev_rescued"));
             }
             else if (e.Healed)
             {
-                ImGui.SameLine();
-                ImGui.TextColored(Good, Loc.T("adv.ev_healed"));
+                InlineText(Good, Loc.T("adv.ev_healed"));
             }
 
             if (e.Loot is { } g)
             {
-                ImGui.SameLine();
-                ImGui.TextColored(RarityColor(g.Rarity), "» " + GearName(g));
+                InlineText(RarityColor(g.Rarity), "» " + GearName(g));
             }
             else if (e.Treasure is { } tid && AdventureCatalog.Treasure(tid) is { } t)
             {
-                ImGui.SameLine();
-                ImGui.TextColored(RarityColor(t.Rarity), "» " + Loc.T("adv.tr." + t.Id));
+                InlineText(RarityColor(t.Rarity), "» " + Loc.T("adv.tr." + t.Id));
             }
             else if (e.Furniture is { } fid)
             {
-                ImGui.SameLine();
-                ImGui.TextColored(EpicColor, "» " + Loc.T("item." + fid) + " (" + Loc.T(fid.StartsWith("tree_", StringComparison.Ordinal) ? "adv.tree_word" : "adv.furn_word") + ")");
+                InlineText(EpicColor, "» " + Loc.T("item." + fid) + " (" + Loc.T(fid.StartsWith("tree_", StringComparison.Ordinal) ? "adv.tree_word" : "adv.furn_word") + ")");
             }
             else if (e.Seed is { } sid)
             {
-                ImGui.SameLine();
-                ImGui.TextColored(EpicColor, "» " + Loc.T("crop." + sid) + " (" + Loc.T("adv.seed_word") + ")");
+                InlineText(EpicColor, "» " + Loc.T("crop." + sid) + " (" + Loc.T("adv.seed_word") + ")");
             }
         }
     }
@@ -313,9 +309,11 @@ public sealed partial class MainWindow
         if (Adv.OpenQuestion is not { } q || QuestionCatalog.Get(q.Id) is not { } def)
             return;
         ImGui.Spacing();
+        var wrapIn4W = ImGui.GetContentRegionAvail().X - (2 * ImGui.GetStyle().WindowPadding.X);
         using (ImRaii.PushColor(ImGuiCol.ChildBg, new Vector4(0.34f, 0.27f, 0.1f, 0.92f)))
         using (var box = ImRaii.Child("##advquestion", Vector2.Zero, true, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoScrollbar))
         {
+            using var wrapIn4 = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + wrapIn4W);
             if (!box)
                 return;
             ImGui.TextColored(Gold, Loc.T("adv.q_title", Sim.Pet.Name));
@@ -363,9 +361,9 @@ public sealed partial class MainWindow
         {
             ImGui.TextColored(EpicColor, $"{Loc.T(c.NameKey)} x{Adv.SeedCount(c.Id)}");
             if (ImGui.IsItemHovered() && c.Buff is { } b)
-                ImGui.SetTooltip(Loc.T("adv.seed_tip", EffectText(b, AdventureSim.CropBuffValue(b, CropQuality.Normal)), (int)AdventureSim.CropBuffHours, (int)c.GrowHours));
+                UiKit.WrapTip(Loc.T("adv.seed_tip", EffectText(b, AdventureSim.CropBuffValue(b, CropQuality.Normal)), (int)AdventureSim.CropBuffHours, (int)c.GrowHours));
             ImGui.SameLine();
-            if (ImGui.SmallButton($"{Loc.T("adv.sell_one", c.SeedPrice)}##seed{c.Id}"))
+            if (SmallButton($"{Loc.T("adv.sell_one", c.SeedPrice)}##seed{c.Id}"))
                 SoldMessage(Adv.SellSeed(c.Id));
         }
     }
@@ -378,13 +376,15 @@ public sealed partial class MainWindow
             if (IconButton(FontAwesomeIcon.Home, Loc.T("adv.recall")))
                 recallAsk = true;
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(Loc.T("adv.recall_tip"));
+                UiKit.WrapTip(Loc.T("adv.recall_tip"));
             return;
         }
 
+        var wrapIn5W = ImGui.GetContentRegionAvail().X - (2 * ImGui.GetStyle().WindowPadding.X);
         using (ImRaii.PushColor(ImGuiCol.ChildBg, new Vector4(0.3f, 0.16f, 0.12f, 0.85f)))
         using (var box = ImRaii.Child("##recallask", Vector2.Zero, true, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoScrollbar))
         {
+            using var wrapIn5 = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + wrapIn5W);
             if (!box)
                 return;
             ImGui.TextColored(new Vector4(1f, 0.75f, 0.45f, 1), Loc.T("adv.recall_title", Sim.Pet.Name));
@@ -424,14 +424,13 @@ public sealed partial class MainWindow
         ImGui.TextUnformatted(Loc.T("adv.stats_line", s.Atk, s.Mag, s.Def, s.Hp, s.Luck));
         ImGui.TextColored(Gold, Loc.T("adv.power", (int)s.Power));
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(Loc.T("adv.power_tip"));
+            UiKit.WrapTip(Loc.T("adv.power_tip"));
 
         // Especialización del rol actual y lo que le da.
         if (SkillCatalog.Spec(Adv.Spec(Adv.Data.Role)) is { } sp)
         {
             ImGui.TextColored(new Vector4(0.75f, 0.63f, 1f, 1), Loc.T("adv.spec_line", Loc.T("adv.spec." + sp.Id)));
-            ImGui.SameLine();
-            ImGui.TextColored(Dim, string.Join(" · ", sp.Passive.Select(p => EffectText(p.Item1, p.Item2))));
+            InlineText(Dim, string.Join(" · ", sp.Passive.Select(p => EffectText(p.Item1, p.Item2))));
         }
         else if (Adv.Level() >= SkillCatalog.SpecLevel)
         {
@@ -447,7 +446,9 @@ public sealed partial class MainWindow
         ImGui.Spacing();
         Section(Loc.T("adv.gear"), FontAwesomeIcon.Tshirt);
         GearPreview();
-        ImGui.SameLine();
+        // Las ranuras van al lado del moogle si caben; si la ventana es estrecha, debajo.
+        if (ImGui.GetContentRegionAvail().X - ImGui.GetItemRectSize().X > 260 * S)
+            ImGui.SameLine();
         ImGui.BeginGroup();
         var col0 = ImGui.GetCursorPosX();
         foreach (var slot in Enum.GetValues<GearSlot>())
@@ -458,18 +459,19 @@ public sealed partial class MainWindow
             {
                 ImGui.TextColored(RarityColor(g.Rarity), GearName(g));
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip(GearTip(g));
-                if (g.Role != null && g.Role != Adv.Data.Role)
-                {
-                    ImGui.SameLine();
-                    ImGui.TextColored(Bad, Loc.T("adv.wrong_role"));
-                }
-
+                    UiKit.WrapTip(GearTip(g));
                 ImGui.SameLine();
                 using (ImRaii.Disabled(Adv.Away))
                 {
-                    if (ImGui.SmallButton($"{Loc.T("adv.unequip")}##un{slot}"))
+                    if (SmallButton($"{Loc.T("adv.unequip")}##un{slot}"))
                         Adv.Unequip(slot);
+                }
+
+                // El aviso de rol, en su propia línea bajo el nombre.
+                if (g.Role != null && g.Role != Adv.Data.Role)
+                {
+                    ImGui.SetCursorPosX(col0 + (80 * S));
+                    ImGui.TextColored(Bad, Loc.T("adv.wrong_role"));
                 }
             }
             else
@@ -583,7 +585,7 @@ public sealed partial class MainWindow
 
             if (hovered)
             {
-                ImGui.SetTooltip($"{name} · {level}{(spec != null ? " · " + Loc.T("adv.spec." + spec) : string.Empty)}\n{Loc.T("adv.role_tip." + role)}\n{(lv >= AdventureCatalog.MaxLevel ? Loc.T("adv.xp_max") : Loc.T("adv.xp_tip", xp - from, to - from))}");
+                UiKit.WrapTip($"{name} · {level}{(spec != null ? " · " + Loc.T("adv.spec." + spec) : string.Empty)}\n{Loc.T("adv.role_tip." + role)}\n{(lv >= AdventureCatalog.MaxLevel ? Loc.T("adv.xp_max") : Loc.T("adv.xp_tip", xp - from, to - from))}");
                 if (!Adv.Away)
                     ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
             }
@@ -653,12 +655,12 @@ public sealed partial class MainWindow
                 continue;
             ImGui.TextColored(RarityColor(t.Rarity), $"{Loc.T("adv.tr." + t.Id)} x{n}");
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip($"{Loc.T("adv.rarity." + t.Rarity)} · {Loc.T("adv.place." + t.Place)}\n{Loc.T("adv.price_each", t.Price)}");
+                UiKit.WrapTip($"{Loc.T("adv.rarity." + t.Rarity)} · {Loc.T("adv.place." + t.Place)}\n{Loc.T("adv.price_each", t.Price)}");
             ImGui.SameLine();
             if (t.Eat is { } eat)
             {
                 var (eh, ej, el, ev, ehours) = AdventureSim.EatValues(t);
-                if (ImGui.SmallButton($"{Loc.T("adv.eat")}##eat{t.Id}"))
+                if (SmallButton($"{Loc.T("adv.eat")}##eat{t.Id}"))
                 {
                     if (Adv.EatTreasure(t.Id) is { } why)
                     {
@@ -673,16 +675,16 @@ public sealed partial class MainWindow
                 }
 
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip(Loc.T("adv.eat_tip", (int)eh, (int)ej, (int)el, (int)ehours, EffectText(eat, ev)));
+                    UiKit.WrapTip(Loc.T("adv.eat_tip", (int)eh, (int)ej, (int)el, (int)ehours, EffectText(eat, ev)));
                 ImGui.SameLine();
             }
 
-            if (ImGui.SmallButton($"{Loc.T("adv.sell_one", t.Price)}##s1{t.Id}"))
+            if (SmallButton($"{Loc.T("adv.sell_one", t.Price)}##s1{t.Id}"))
                 SoldMessage(Adv.SellTreasure(t.Id, 1));
             if (n > 1)
             {
                 ImGui.SameLine();
-                if (ImGui.SmallButton($"{Loc.T("adv.sell_all", n, t.Price * n)}##sa{t.Id}"))
+                if (SmallButton($"{Loc.T("adv.sell_all", n, t.Price * n)}##sa{t.Id}"))
                     SoldMessage(Adv.SellTreasure(t.Id, n));
             }
         }
@@ -704,6 +706,7 @@ public sealed partial class MainWindow
         ImGui.SameLine();
         var listH = Math.Max(150 * S, ImGui.GetContentRegionAvail().Y);
         using var list = ImRaii.Child("##baglist", new Vector2(0, listH), false);
+        using var wrapIn6 = ImRaii.TextWrapPos(0);
         if (!list)
             return;
         ImGui.TextColored(Dim, Loc.T("adv.try_hint"));
@@ -714,14 +717,14 @@ public sealed partial class MainWindow
             ImGui.TextColored(RarityColor(g.Rarity), (worn ? "* " : "  ") + GearName(g));
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(GearTip(g));
+                UiKit.WrapTip(GearTip(g));
                 gearTryNext = g;
             }
             ImGui.SameLine();
             var canWear = !Adv.Away && !worn && (g.Role == null || g.Role == data.Role);
             using (ImRaii.Disabled(!canWear))
             {
-                if (ImGui.SmallButton($"{Loc.T("adv.equip")}##eq{g.Id}"))
+                if (SmallButton($"{Loc.T("adv.equip")}##eq{g.Id}"))
                     Adv.Equip(g.Id);
             }
 
@@ -729,11 +732,11 @@ public sealed partial class MainWindow
                 gearTryNext = g;
 
             if (g.Role != null && g.Role != data.Role && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                ImGui.SetTooltip(Loc.T("adv.only_role", Loc.T("adv.role." + g.Role)));
+                UiKit.WrapTip(Loc.T("adv.only_role", Loc.T("adv.role." + g.Role)));
             ImGui.SameLine();
             using (ImRaii.Disabled(Adv.Away))
             {
-                if (ImGui.SmallButton($"{Loc.T("adv.sell_gear", AdventureCatalog.GearPrice(g))}##sg{g.Id}"))
+                if (SmallButton($"{Loc.T("adv.sell_gear", AdventureCatalog.GearPrice(g))}##sg{g.Id}"))
                     sell = g.Id;
             }
         }
