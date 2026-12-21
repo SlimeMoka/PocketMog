@@ -88,6 +88,8 @@
     "diff.hard": "Hard",
     "game.again": "Again",
     "game.records": "Records:",
+    "game.pay_half": "You've played a lot today: this game pays half.",
+    "game.pay_quarter": "You've played a ton today: this game pays a quarter.",
     "game.record": "New record!",
     "game.diff_note": "Easy pays fewer golden nuts and Hard pays 60% more. Hard games count towards achievements and the Mage evolution.",
     "game.length": "Notes",

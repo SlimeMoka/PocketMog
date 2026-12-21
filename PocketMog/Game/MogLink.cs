@@ -35,7 +35,7 @@ public sealed class PeerProfile
             Clean(MogName), ((int)Look.Stage).ToString(), ((int)Look.Form).ToString(), Look.Fur, Look.Pom, Look.Wings, Look.Hat, Look.Accessory,
             ((int)Look.Body).ToString(), ((int)Look.Ears).ToString(), ((int)Look.PomShape).ToString(), Look.Outfit, ((int)(Look.WingSize * 100)).ToString(CultureInfo.InvariantCulture),
             ((int)f.Eyes).ToString(), ((int)f.Mouth).ToString(), ((int)f.Brows).ToString(), ((int)f.Mark).ToString(), ((int)f.Tuft).ToString(),
-            f.EyeColor.ToString(), f.NoseColor.ToString(), f.BlushColor.ToString(), ((int)Personality).ToString(), Background, string.Join(",", Furniture),
+            f.EyeColor.ToString(), f.NoseColor.ToString(), f.BlushColor.ToString(), ((int)Personality).ToString(), Background, string.Join(",", Furniture), Look.Ascended ? "1" : "0",
         };
         return string.Join(";", parts);
     }
@@ -73,6 +73,8 @@ public sealed class PeerProfile
                     Outfit = Item(11, "outfit_none"),
                     WingSize = Math.Clamp(I(12) / 100f, 0.5f, 2f),
                     Face = face,
+                    // Campo nuevo al final: las versiones de antes no lo mandan (y lo ignoran si les llega).
+                    Ascended = p.Length > 24 && p[24] == "1",
                 },
                 Personality = E<Personality>(21),
                 Background = Catalog.Get(p[22]) != null ? p[22] : "bg_house",
@@ -106,6 +108,9 @@ public sealed class MogLink : IDisposable
 {
     public const string Marker = "~PM1~";
     private const int MaxBytes = 480;
+
+    /// <summary>Lo que puede ocupar el perfil: el privado entero, menos «/tell nombre@mundo» y la marca.</summary>
+    private const int ProfileBytes = MaxBytes - 80;
     private const double SendGapMs = 1200;
 
     private readonly Plugin plugin;
@@ -234,7 +239,16 @@ public sealed class MogLink : IDisposable
             Background = sim.Profile.Background,
             Furniture = sim.Profile.Placed.Values.Where(id => !FindCatalog.IsFind(id)).Take(8).ToList(),
         };
-        return profile.Encode();
+
+        // Si con el nombre y los muebles no cabe en un privado, quita muebles hasta que quepa (mejor sin algún mueble que sin perfil).
+        var text = profile.Encode();
+        while (Encoding.UTF8.GetByteCount(text) > ProfileBytes && profile.Furniture.Count > 0)
+        {
+            profile.Furniture.RemoveAt(profile.Furniture.Count - 1);
+            text = profile.Encode();
+        }
+
+        return text;
     }
 
     private Peer GetOrAdd(string name, string world)
@@ -266,11 +280,13 @@ public sealed class MogLink : IDisposable
 
     private void OnUpdate(IFramework framework)
     {
-        if (!Plugin.InGame)
+        // Al salir del personaje se olvida todo; en una pantalla de carga (sin personaje un momento) solo se espera.
+        if (!Plugin.ClientState.IsLoggedIn)
         {
-            if (peers.Count > 0)
+            if (peers.Count > 0 || wanted.Count > 0 || queue.Count > 0)
             {
                 peers.Clear();
+                wanted.Clear();
                 Requests.Clear();
                 queue.Clear();
                 PeersChanged?.Invoke();
@@ -278,6 +294,9 @@ public sealed class MogLink : IDisposable
 
             return;
         }
+
+        if (!Plugin.InGame)
+            return;
 
         var now = DateTime.UtcNow;
         if (queue.Count > 0 && (now - lastSend).TotalMilliseconds >= SendGapMs)
@@ -355,10 +374,13 @@ public sealed class MogLink : IDisposable
         if (at < 0)
             return;
 
-        // Nuestros mensajes no se ven en el chat de nadie que tenga el plugin.
-        message.PreventOriginal();
+        // Nuestros mensajes no se ven en el chat de nadie que tenga el plugin. Los que llegan, solo si son de tu party
+        // (un privado de otra persona que por casualidad lleve la marca se sigue viendo).
         if (message.LogKind == XivChatType.TellOutgoing)
+        {
+            message.PreventOriginal();
             return;
+        }
 
         var player = message.Sender.Payloads.OfType<PlayerPayload>().FirstOrDefault();
         if (player == null)
@@ -367,6 +389,7 @@ public sealed class MogLink : IDisposable
         var world = player.World.ValueNullable?.Name.ExtractText() ?? string.Empty;
         if (world.Length == 0 || !InParty(name, world))
             return;
+        message.PreventOriginal();
 
         var body = text[(at + Marker.Length)..].Trim();
         var parts = body.Split('~');

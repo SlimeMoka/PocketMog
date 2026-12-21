@@ -46,6 +46,9 @@ public sealed record MogLook(Stage Stage, Form Form, string Fur, string Pom, str
 
     public FaceData? Face { get; init; }
 
+    /// <summary>Segunda evolución: un aura dorada y destellos alrededor.</summary>
+    public bool Ascended { get; init; }
+
     /// <summary>Pieza de cabeza de aventura que lleva puesta (solo de aventura; tapa el sombrero).</summary>
     public (string Base, Rarity Rarity)? AdvHead { get; init; }
 
@@ -210,6 +213,10 @@ public static class MogPainter
         vg.Origin += new Vector2(0, (pose.Bob - pose.Jump) * vg.Scale);
         vg.Rotation = pose.Tilt;
         vg.Stretch = new Vector2(1 + pose.Squash, 1 - pose.Squash);
+
+        // Segunda evolución: un halo dorado detrás que late despacio y destellos que suben (no salta con él).
+        if (look.Ascended)
+            AscendedAura(baseVg, g, time);
 
         // Sombra (no salta).
         var shadow = baseVg;
@@ -1264,6 +1271,24 @@ public static class MogPainter
         return pts;
     }
 
+    /// <summary>Aura de la segunda evolución: dos halos dorados suaves y cuatro destellos que suben y se apagan.</summary>
+    private static void AscendedAura(Vg vg, Geo g, float time)
+    {
+        var s = vg;
+        s.Scale *= g.Size;
+        var pulse = 0.5f + (MathF.Sin(time * 1.6f) * 0.5f);
+        var cy = (g.HeadY + g.BodyY) * 0.5f;
+        s.Ellipse(0, cy, g.HeadRx + 18, (g.HeadRy * 2) + 18, Vg.Col(255, 220, 120, (int)(30 + (pulse * 25))));
+        s.Ellipse(0, cy, g.HeadRx + 9, (g.HeadRy * 2) + 8, Vg.Col(255, 235, 160, (int)(35 + (pulse * 30))));
+        for (var i = 0; i < 4; i++)
+        {
+            var k = ((time * 0.35f) + (i * 0.25f)) % 1;
+            var x = MathF.Sin((i * 2.1f) + (time * 0.5f)) * (g.HeadRx + 10);
+            var y = cy + 20 - (k * 70);
+            s.Star(x, y, 2.6f * (1 - k) + 0.6f, Vg.Col(255, 240, 170, (int)(230 * (1 - k))), time + i);
+        }
+    }
+
     private static void DrawHat(Vg vg, MogLook look, Geo g, uint line, float time)
     {
         var top = g.HeadY - g.HeadRy + 3;
@@ -1280,6 +1305,8 @@ public static class MogPainter
                 Form.Bard => "form_bard",
                 Form.Dreamer => "hat_nightcap",
                 Form.Mage => "form_mage",
+                Form.Gardener => "form_gardener",
+                Form.Sweetheart => "form_heart",
                 _ => "hat_none",
             };
         }
@@ -1384,6 +1411,33 @@ public static class MogPainter
                 vg.Ellipse(11, top + 3, 13, 3.5f, Vg.Darken(c, 0.2f), line, 1.2f);
                 if (hat == "form_courier")
                     vg.Heart(-2, top - 3, 3, Vg.Col(250, 220, 90));
+                break;
+            }
+
+            case "form_gardener":
+            {
+                // Sombrero de paja con cinta verde y una flor.
+                var c = Vg.Col(236, 206, 120);
+                vg.Ellipse(0, top + 2, 25, 5.5f, c, line, 1.4f);
+                vg.Ellipse(0, top - 5, 13, 8.5f, c, line, 1.4f);
+                vg.Rect(-13, top - 3, 13, top + 1, Vg.Col(90, 160, 80));
+                for (var i = 0; i < 5; i++)
+                {
+                    var a = (i * MathF.PI * 2 / 5) + (time * 0.3f);
+                    vg.Circle(9 + (MathF.Cos(a) * 3.2f), top - 3 + (MathF.Sin(a) * 3.2f), 2.4f, Vg.Col(250, 150, 180));
+                }
+
+                vg.Circle(9, top - 3, 1.8f, Vg.Col(255, 225, 110));
+                break;
+            }
+
+            case "form_heart":
+            {
+                // Diadema rosa con un corazón que late.
+                vg.Arc(0, top + 6, 22, 12, MathF.PI * 1.08f, MathF.PI * 1.92f, Vg.Col(240, 120, 160), 3f);
+                var beat = 1 + (MathF.Max(0, MathF.Sin(time * 5)) * 0.15f);
+                vg.Heart(0, top - 7, 6.5f * beat, Vg.Col(235, 70, 110));
+                vg.Heart(-1.5f, top - 8.5f, 2f * beat, Vg.Col(255, 200, 215));
                 break;
             }
 

@@ -24,6 +24,10 @@ public sealed partial class GardenView
     /// <summary>Segundos que le quedan enseñando la cesta llena tras recoger.</summary>
     private float bBasket;
 
+    /// <summary>Segundos que le quedan regando (riego de urgencia) y qué parcela.</summary>
+    private float bWater;
+    private int bWaterPlot = -1;
+
     /// <summary>Cosechas del Paissa que faltan por enseñar (se enseñan al dibujar, que es cuando se sabe el ancho).</summary>
     private readonly Queue<GardenEvent> butlerPops = new();
 
@@ -49,7 +53,7 @@ public sealed partial class GardenView
 
     private void OnButlerEvent(GardenEvent e)
     {
-        if (e.Kind == GardenEventKind.ButlerHarvested && e.Plot >= 0 && butlerPops.Count < 12)
+        if (e.Kind is GardenEventKind.ButlerHarvested or GardenEventKind.ButlerWatered or GardenEventKind.ButlerCleaned && e.Plot >= 0 && butlerPops.Count < 12)
             butlerPops.Enqueue(e);
     }
 
@@ -91,6 +95,34 @@ public sealed partial class GardenView
         while (butlerPops.TryDequeue(out var e))
         {
             var (c, _, _, k) = PlotRect(e.Plot, width);
+            if (e.Kind == GardenEventKind.ButlerWatered)
+            {
+                // Riego de urgencia: saca la regadera un momento y avisa de que la ha salvado.
+                bWater = 1.4f;
+                bWaterPlot = e.Plot;
+                pops.Add(new Pop(PopKind.Text, new Vector2(c.X, c.Y - (50 * k)), new Vector2(0, -20), 1.6f)
+                {
+                    Text = Loc.T("butler.saved_pop"),
+                    Col = Vg.Col(150, 205, 255),
+                });
+                continue;
+            }
+
+            if (e.Kind == GardenEventKind.ButlerCleaned)
+            {
+                // Lupa: espanta los bichos de la parcela (salen volando unas chispas verdes).
+                bWater = 0.9f;
+                bWaterPlot = -1;
+                for (var i = 0; i < 6; i++)
+                    pops.Add(new Pop(PopKind.Sparkle, new Vector2(c.X + rng.Next(-20, 20), c.Y - (20 * k)), new Vector2(rng.Next(-40, 40), -50 - rng.Next(30)), 1f) { Col = Vg.Col(150, 230, 120) });
+                pops.Add(new Pop(PopKind.Text, new Vector2(c.X, c.Y - (50 * k)), new Vector2(0, -20), 1.6f)
+                {
+                    Text = Loc.T("butler.clean_pop"),
+                    Col = Vg.Col(160, 235, 130),
+                });
+                continue;
+            }
+
             for (var i = 0; i < Math.Max(1, Math.Min(3, e.Amount)); i++)
             {
                 var vel = new Vector2((bx - c.X + ((i - 1) * 10)) * 1.2f, -110 - (i * 15));
@@ -110,11 +142,26 @@ public sealed partial class GardenView
         if (Math.Abs(moved) > 0.01f)
             bFlip = moved < 0;
         bBasket = Math.Max(0, bBasket - dt);
+        bWater = Math.Max(0, bWater - dt);
 
         var pose = bBasket > 0 ? PaissaPainter.Pose.Harvest
+            : bWater > 0 ? PaissaPainter.Pose.Idle
             : Math.Abs(moved) > 0.01f ? PaissaPainter.Pose.Walk
             : PaissaPainter.Pose.Sing;
         PaissaPainter.Draw(At(v, bx, FeetY - 7, ButlerScale), pose, t, bFlip, bBasket > 0 ? 3 : 0);
+
+        // Regadera en la mano mientras riega, con gotas que caen en la parcela (al quitar bichos no hay regadera).
+        if (bWater > 0 && bWaterPlot >= 0)
+        {
+            var side = bFlip ? -1 : 1;
+            var can = new Vector2(bx + (side * 20 * ButlerScale), FeetY - 7 - (24 * ButlerScale));
+            GardenPainter.WateringCan(At(v, can.X, can.Y, 1.3f), -0.45f + (MathF.Sin(t * 4) * 0.05f));
+            if (bWaterPlot >= 0 && rng.NextDouble() < dt * 14)
+            {
+                var (c, _, _, _) = PlotRect(bWaterPlot, width);
+                pops.Add(new Pop(PopKind.Drop, can + new Vector2(-24, -8), new Vector2(-20 + rng.Next(-8, 8), 10), 0.6f) { Floor = c.Y });
+            }
+        }
 
         // Zona para acariciarlo: el cuerpo (un óvalo, sin las patas ni la punta de la cabeza).
         var body = new Vector2(bx, FeetY - 7 - (27 * ButlerScale));

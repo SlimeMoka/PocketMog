@@ -159,8 +159,15 @@ public sealed partial class MainWindow
             (FontAwesomeIcon.Seedling, Loc.T("bazaar.garden")),
             (FontAwesomeIcon.Utensils, Loc.T("bazaar.food")),
             (FontAwesomeIcon.BowlingBall, Loc.T("bazaar.toys")),
+            (FontAwesomeIcon.ShieldAlt, Loc.T("bazaar.adventure")),
         };
         bazaarKind = PillTabs("bazaartabs", pills, bazaarKind);
+        if (bazaarKind == kinds.Length)
+        {
+            DrawKupoGearShop();
+            return;
+        }
+
         var kind = kinds[Math.Clamp(bazaarKind, 0, kinds.Length - 1)];
         var items = Catalog.ById.Values.Where(i => i.Special && i.Kind == kind).OrderBy(i => i.StampPrice).ToList();
 

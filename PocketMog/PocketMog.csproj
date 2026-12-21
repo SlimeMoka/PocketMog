@@ -1,9 +1,14 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.4.1</Version>
+    <Version>0.1.5.0</Version>
     <Description>A pocket moogle to raise: feed it, play with it and watch it grow, kupo!</Description>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- Códigos de prueba: solo si existe el archivo marca (no se sube) y no es la versión que se publica (-p:PublicBuild=true). -->
+  <PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)\testcodes.local') And '$(PublicBuild)' != 'true'">
+    <DefineConstants>$(DefineConstants);TESTCODES</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>

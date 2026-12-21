@@ -575,7 +575,7 @@ public sealed class MogAnimator
                     vg.Text(x, y, "z", Vg.Col(90, 120, 200, (int)(255 * a)), 14 + (pt.Age * 4));
                     break;
                 case ParticleKind.Note:
-                    vg.Text(x, y, "♪", Vg.Col(130, 90, 180, (int)(255 * a)), 16);
+                    PaissaPainter.NoteAt(vg, x, y, Vg.Col(130, 90, 180, (int)(255 * a)), 16);
                     break;
                 case ParticleKind.Sparkle:
                     vg.Star(x, y, 4 * a + 1, Vg.Col(255, 230, 120, (int)(255 * a)), pt.Age * 4);

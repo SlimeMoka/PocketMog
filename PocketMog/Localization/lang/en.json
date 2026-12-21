@@ -177,6 +177,7 @@
     "set.alerts": "Alert me in chat when it needs something",
     "set.reactions": "React to what happens in the game",
     "set.reset": "Start over",
+    "set.newegg_away": "{0} is on an adventure. To start over with a new pompom, wait until it's back or call it back.",
     "set.newegg": "New pompom",
     "set.newegg.desc": "Say goodbye to {0} and raise another moogle from a pompom. You keep golden nuts, items, achievements and the album (if it was an adult, its form stays in the album).",
     "set.newegg.confirm": "Are you sure you want to say goodbye to {0}?",

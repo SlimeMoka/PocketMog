@@ -49,9 +49,9 @@ public sealed class MiniWindow : Window
 
     public override void PreDraw()
     {
-        var scale = ImGuiHelpers.GlobalScale * Config.MiniScale;
+        // Dalamud ya multiplica Size por la escala global: aquí solo va el tamaño elegido en Ajustes.
         var height = (Config.MiniShowRoom ? 180 : 158) + (Config.MiniShowBars ? 18 : 0);
-        Size = new Vector2((Config.MiniShowRoom ? 185 : 165) * scale, height * scale);
+        Size = new Vector2((Config.MiniShowRoom ? 185 : 165) * Config.MiniScale, height * Config.MiniScale);
         SizeCondition = ImGuiCond.Always;
         BgAlpha = Config.MiniBgAlpha;
 
@@ -72,11 +72,18 @@ public sealed class MiniWindow : Window
     /// <summary>Zoom con la rueda del ratón sobre la ventana pequeña.</summary>
     private readonly SceneZoom zoom = new() { ShowControls = false };
 
+    /// <summary>Alto de la franja de abajo por la que se arrastra la ventana (sin el margen).</summary>
+    private float GrabStrip(float scale) => (Config.MiniShowBars ? 16 : 8) * scale;
+
+    /// <summary>Alto que tuvo el cartel la última vez (para saber si cabe debajo de la ventana).</summary>
+    private float hintHeight;
+
     public override void Draw()
     {
         var scale = ImGuiHelpers.GlobalScale * Config.MiniScale;
         var avail = ImGui.GetContentRegionAvail();
-        var sceneHeight = avail.Y - (Config.MiniShowBars ? 16 * scale : 0);
+        // Debajo del moogle queda siempre una franja libre (las barritas o un hueco) por donde se coge la ventana para moverla.
+        var sceneHeight = avail.Y - GrabStrip(scale);
         var service = plugin.Service;
 
         if (RoomView.Draw(plugin, new Vector2(avail.X, sceneHeight), Config.MiniShowRoom, (Config.MiniShowRoom ? 1f : 1.1f) * scale, "##minimog", zoom))
@@ -119,18 +126,25 @@ public sealed class MiniWindow : Window
         var gold = new Vector4(1f, 0.85f, 0.4f, 1f);
 
         // Marca la franja de abajo, por donde se coge la ventana.
-        var strip = (Config.MiniShowBars ? 16 * scale : 0) + (4 * scale);
+        var strip = GrabStrip(scale) + (4 * gs);
         var pulse = 0.55f + (0.45f * MathF.Sin((float)ImGui.GetTime() * 4));
-        ImGui.GetWindowDrawList().AddRect(
-            new Vector2(pos.X + 1, pos.Y + size.Y - strip - 3),
-            new Vector2(pos.X + size.X - 1, pos.Y + size.Y - 1),
-            ImGui.GetColorU32(gold with { W = pulse }), 6 * scale, ImDrawFlags.None, 2 * gs);
+        var dl = ImGui.GetWindowDrawList();
+        dl.PushClipRect(pos, pos + size, false);
+        dl.AddRect(
+            new Vector2(pos.X + 2, pos.Y + size.Y - strip - 2),
+            new Vector2(pos.X + size.X - 2, pos.Y + size.Y - 2),
+            ImGui.GetColorU32(gold with { W = pulse }), 6 * gs, ImDrawFlags.None, 2 * gs);
+        dl.PopClipRect();
 
         // El cartel va debajo de la ventana; si no cabe, encima.
-        var width = Math.Max(size.X, 230 * gs);
+        // Sin salirse de la pantalla: de lado se corre hacia dentro, y va debajo solo si cabe entero (con su alto real).
+        var display = ImGui.GetIO().DisplaySize;
+        var width = Math.Min(Math.Max(size.X, 230 * gs), display.X);
+        var x = Math.Clamp(pos.X, 0, Math.Max(0, display.X - width));
         var below = pos.Y + size.Y + (6 * gs);
-        var fitsBelow = below + (130 * gs) < ImGui.GetIO().DisplaySize.Y;
-        ImGui.SetNextWindowPos(fitsBelow ? new Vector2(pos.X, below) : new Vector2(pos.X, pos.Y - (6 * gs)), ImGuiCond.Always, new Vector2(0, fitsBelow ? 0 : 1));
+        var tall = hintHeight > 0 ? hintHeight : 200 * gs;
+        var fitsBelow = below + tall < display.Y || pos.Y - (6 * gs) - tall < 0;
+        ImGui.SetNextWindowPos(fitsBelow ? new Vector2(x, below) : new Vector2(x, pos.Y - (6 * gs)), ImGuiCond.Always, new Vector2(0, fitsBelow ? 0 : 1));
         ImGui.SetNextWindowSize(new Vector2(width, 0), ImGuiCond.Always);
         ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(10 * gs, 8 * gs));
         ImGui.PushStyleColor(ImGuiCol.Border, gold);
@@ -156,6 +170,8 @@ public sealed class MiniWindow : Window
                 Config.MiniHintSeen = true;
                 Config.Save();
             }
+
+            hintHeight = ImGui.GetWindowHeight();
         }
 
         ImGui.End();
@@ -196,7 +212,7 @@ public sealed class MiniWindow : Window
         if (ImGui.BeginMenu(Loc.T("act.feed")))
         {
             var any = false;
-            foreach (var food in Catalog.Foods.Where(f => sim.PantryCount(f.Id) > 0))
+            foreach (var food in Catalog.PantryFoods.Where(f => sim.PantryCount(f.Id) > 0))
             {
                 any = true;
                 if (ImGui.MenuItem($"{Loc.T(food.NameKey)}  x{sim.PantryCount(food.Id)}"))

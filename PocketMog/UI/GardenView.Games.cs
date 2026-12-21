@@ -21,7 +21,7 @@ namespace PocketMog.UI;
 public sealed partial class GardenView
 {
     private const float TreeSeconds = 25;
-    private static readonly string[] TreeFruits = { "mirror_apple", "sun_lemon", "la_noscean_orange", "pixie_plum", "starlight_cherry", "ruby_tomato" };
+    private static readonly string[] TreeFruits = GardenCatalog.ShakeFruits;
 
     private bool pestOn;
     private bool treeOn;

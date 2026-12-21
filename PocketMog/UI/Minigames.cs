@@ -213,8 +213,11 @@ public sealed partial class Minigames
             GameDifficulty.Hard => Vg.Col(230, 90, 80),
             _ => Vg.Col(240, 190, 80),
         };
-        dl.AddRectFilled(new Vector2(max.X - ds.X - 20, min.Y + 6), new Vector2(max.X - 6, min.Y + 30), Vg.WithAlpha(dcol, 0.85f), 6);
-        dl.AddText(new Vector2(max.X - ds.X - 13, min.Y + 10), Vg.Col(255, 255, 255), diff);
+        // El recuadro se mide con el texto, para que no se salga con la letra grande.
+        var pad = new Vector2(7, 4) * Dalamud.Interface.Utility.ImGuiHelpers.GlobalScale;
+        var boxMin = new Vector2(max.X - 6 - ds.X - (pad.X * 2), min.Y + 6);
+        dl.AddRectFilled(boxMin, new Vector2(max.X - 6, boxMin.Y + ds.Y + (pad.Y * 2)), Vg.WithAlpha(dcol, 0.85f), 6);
+        dl.AddText(boxMin + pad, Vg.Col(255, 255, 255), diff);
         dl.PopClipRect();
     }
 
@@ -227,9 +230,12 @@ public sealed partial class Minigames
         var record = points > best;
         if (record)
             sim.Profile.GameBest[key] = points;
-        var reward = (int)MathF.Round(baseReward * RewardMult);
+        // Las primeras partidas del día pagan entero; después, menos (para que no sean lo único que da nueces).
+        var rate = sim.MinigamePayRate;
+        var reward = (int)MathF.Round(baseReward * RewardMult * rate);
         sim.OnMinigame(reward, happy, Hard);
-        Result = Loc.T(resultKey, points, reward) + (record && points > 0 ? "  " + Loc.T("game.record") : string.Empty);
+        Result = Loc.T(resultKey, points, reward) + (record && points > 0 ? "  " + Loc.T("game.record") : string.Empty)
+            + (rate < 1 ? "\n" + Loc.T(rate < 0.5f ? "game.pay_quarter" : "game.pay_half") : string.Empty);
         plugin.Service.Sounds.Play(record && points > 0 ? SoundCue.Win : SoundCue.Celebrate);
     }
 
@@ -620,7 +626,7 @@ public sealed partial class Minigames
                             {
                                 simonPhase = SimonPhase.Won;
                                 var goal = melody.Count;
-                                Finish(goal, (goal * 6) + 20, 24, "game.simon_win");
+                                Finish(goal, (goal * 3) + 10, 24, "game.simon_win");
                             }
                             else if (simonStep >= melody.Count)
                             {
@@ -633,7 +639,7 @@ public sealed partial class Minigames
                             sounds.Play(SoundCue.Lose);
                             simonPhase = SimonPhase.Over;
                             var done = melody.Count - 1;
-                            Finish(done, done * 6, 6 + Math.Min(18, done * 2), "game.simon_result");
+                            Finish(done, done * 3, 6 + Math.Min(18, done * 2), "game.simon_result");
                         }
 
                         break;
@@ -774,13 +780,13 @@ public sealed partial class Minigames
                 {
                     flyDead = true;
                     plugin.Service.Sounds.Play(SoundCue.Lose);
-                    Finish(score, score * 4, 6 + Math.Min(18, score * 1.5f), "game.flight_result");
+                    Finish(score, score * 2, 6 + Math.Min(18, score * 1.5f), "game.flight_result");
                 }
                 else if (score >= FlightGoal)
                 {
                     // Ha llegado a la meta: termina la partida (mismo premio por nube que antes).
                     flyDead = true;
-                    Finish(score, score * 4, 6 + Math.Min(18, score * 1.5f), "game.flight_win");
+                    Finish(score, score * 2, 6 + Math.Min(18, score * 1.5f), "game.flight_win");
                 }
             }
             else

@@ -172,7 +172,7 @@ public sealed partial class MainWindow
             (FontAwesomeIcon.CloudSun, Loc.T("cycle.AlwaysDusk")),
             (FontAwesomeIcon.Moon, Loc.T("cycle.AlwaysNight")),
         };
-        previewLight = PillTabs("prev_light", lights, previewLight);
+        previewLight = SmallPills("prev_light", lights, previewLight);
 
         DrawPreviewActions(item);
         ImGui.SameLine();
@@ -300,9 +300,9 @@ public sealed partial class MainWindow
         {
             ImGui.TextColored(Dim, Loc.T("shop.locked", AchievementName(item.Achievement)));
         }
-        else if (item.Collector)
+        else if (item.CodeOnly)
         {
-            ImGui.TextColored(Collector, Loc.T("shop.collector"));
+            ImGui.TextColored(Collector, Loc.T(item.Secret ? "shop.secret" : "shop.collector"));
         }
         else if (item.Special)
         {

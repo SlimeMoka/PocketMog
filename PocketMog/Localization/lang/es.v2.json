@@ -88,6 +88,8 @@
     "diff.hard": "Difícil",
     "game.again": "Otra vez",
     "game.records": "Récords:",
+    "game.pay_half": "Hoy ya has jugado mucho: esta partida paga la mitad.",
+    "game.pay_quarter": "Hoy ya has jugado muchísimo: esta partida paga la cuarta parte.",
     "game.record": "¡Nuevo récord!",
     "game.diff_note": "En fácil ganas menos nueces de oro y en difícil un 60 % más. Las partidas en difícil cuentan para logros y para la evolución de mago.",
     "game.length": "Notas",

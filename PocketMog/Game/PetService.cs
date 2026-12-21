@@ -84,6 +84,9 @@ public sealed class PetService : IDisposable
 
     private bool wasInGame;
 
+    /// <summary>Acabas de entrar al juego: saluda cuando esté cargado el moogle de este personaje (no el del anterior).</summary>
+    private bool loginGreet;
+
     /// <summary>
     /// Al entrar con un personaje se carga su moogle (y se guarda el del anterior).
     /// Al salir al menú se guarda; el moogle no vive mientras no hay personaje dentro.
@@ -97,7 +100,11 @@ public sealed class PetService : IDisposable
 
         var id = inGame ? Plugin.PlayerState.ContentId : 0;
         if (id == 0 || id == Character)
+        {
+            if (id != 0)
+                LoginGreet();
             return;
+        }
         if (Character != 0)
             Save();
 
@@ -110,7 +117,10 @@ public sealed class PetService : IDisposable
         alerted.Clear();
         warnedNeed = null;
         PendingToasts.Clear();
-        Speech.Expire(Now);
+        // El bocadillo era del moogle anterior; y lo de su aventura no vale para este.
+        Speech.Clear();
+        ResetAdventureTalk();
+        Achievements.Reload();
 
         // Lo que pasó con el juego cerrado (o con otro personaje) se aplica nada más cargar.
         Sim.Tick(false);
@@ -118,6 +128,7 @@ public sealed class PetService : IDisposable
         PendingToasts.Clear();
         Save();
         CharacterChanged?.Invoke();
+        LoginGreet();
         if (rescued != null && from != null)
             Rescued?.Invoke(new RescueInfo(rescued.Pet.Name, from.When, failed));
         else if (failed)
@@ -187,7 +198,9 @@ public sealed class PetService : IDisposable
         Sim.Load(data);
         alerted.Clear();
         warnedNeed = null;
-        Speech.Expire(Now);
+        Speech.Clear();
+        ResetAdventureTalk();
+        Achievements.Reload();
         Sim.Tick(false);
         Achievements.Check();
         PendingToasts.Clear();
@@ -221,6 +234,7 @@ public sealed class PetService : IDisposable
             Outfit = Sim.SkinOf(SkinPart.Outfit),
             WingSize = pet.WingSize,
             Face = pet.Face,
+            Ascended = pet.Ascended && pet.Stage == Stage.Adult,
         };
     }
 
@@ -293,7 +307,14 @@ public sealed class PetService : IDisposable
                 if (Dalamud.Bindings.ImGui.ImGui.GetFrameCount() - UI.GardenView.LastFrame <= 2 && !UI.GardenView.ButlerSinging)
                     Sounds.Play(SoundCue.Coin);
                 break;
-            case GardenEventKind.ButlerJoined:
+            case GardenEventKind.ButlerWatered or GardenEventKind.ButlerCleaned:
+                if (Dalamud.Bindings.ImGui.ImGui.GetFrameCount() - UI.GardenView.LastFrame <= 2 && !UI.GardenView.ButlerSinging)
+                    Sounds.Play(SoundCue.Click);
+                break;
+            case GardenEventKind.OrderDone or GardenEventKind.Cooked:
+                Sounds.Play(e.Kind == GardenEventKind.OrderDone ? SoundCue.Celebrate : SoundCue.Coin);
+                break;
+            case GardenEventKind.ButlerJoined or GardenEventKind.ButlerUpgraded:
                 Sounds.Play(SoundCue.Celebrate);
                 break;
             case GardenEventKind.CompostCollected or GardenEventKind.PestsCleared:
@@ -316,8 +337,14 @@ public sealed class PetService : IDisposable
             GardenEventKind.CompostReady => "h_compost",
             GardenEventKind.TreeFruit => "h_tree",
             GardenEventKind.TreeGrown => "h_tree_grown",
-            GardenEventKind.ButlerAway => "h_butler",
+            // Si con el juego cerrado solo regó (no había nada maduro), lo cuenta así.
+            GardenEventKind.ButlerAway => e.Amount > 0 ? "h_butler" : "h_butler_water",
+            GardenEventKind.ButlerWatered => "h_butler_water",
             GardenEventKind.ButlerJoined => "h_butler_new",
+            GardenEventKind.ButlerCleaned => "h_butler_pests",
+            GardenEventKind.ButlerUpgraded => "h_butler_up",
+            GardenEventKind.OrderDone => e.Crop != null ? "h_order_recipe" : "h_order",
+            GardenEventKind.Cooked => "h_cooked",
             // Con el Paissa, lo maduro dura segundos: no se avisa de algo que ya no estará.
             GardenEventKind.Ripe => Sim.Garden.Data.Butler ? null : "h_ripe",
             GardenEventKind.Rain => "h_rain",
@@ -686,9 +713,15 @@ public sealed class PetService : IDisposable
             Speech.Say("g_levelup", Sim.Pet, Now);
     }
 
-    private void OnLogin()
+    private void OnLogin() => loginGreet = true;
+
+    /// <summary>El saludo al entrar, ya con el moogle de este personaje cargado.</summary>
+    private void LoginGreet()
     {
-        if (config.GameReactions)
+        if (!loginGreet)
+            return;
+        loginGreet = false;
+        if (config.GameReactions && Sim.Pet.Created)
             Speech.Say("g_login", Sim.Pet, Now);
     }
 
@@ -740,6 +773,14 @@ public sealed class PetService : IDisposable
     /// <summary>La última pregunta de la aventura que ha dicho en voz alta.</summary>
     private string? advAsked;
     private bool wasAway;
+
+    /// <summary>Al cargar otro moogle: lo que sabía de la aventura del anterior no vale (si no, diría que ha vuelto sin haberse ido).</summary>
+    private void ResetAdventureTalk()
+    {
+        wasAway = Sim.Adventure.Away;
+        advSeen = -1;
+        advAsked = null;
+    }
 
     /// <summary>El moogle comenta lo que le pasa en la aventura y, al volver, cómo le ha ido (en su bocadillo, nunca en el chat del juego).</summary>
 

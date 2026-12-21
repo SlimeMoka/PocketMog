@@ -21,6 +21,9 @@ public static partial class ScenePainter
 
     private static readonly List<(Vector2 Pos, float Radius, uint Color)> Lights = new();
 
+    /// <summary>Faroles que alumbran a su alrededor (el del tomberi): dónde está la luz, dónde da en el suelo y la escala.</summary>
+    private static readonly List<(Vector2 Lamp, Vector2 Floor, float Scale)> Lanterns = new();
+
     /// <summary>Hora (0-24) con la que se ilumina el fondo. La pone el servicio cada fotograma.</summary>
     public static float Hour { get; set; } = 12;
 
@@ -88,6 +91,7 @@ public static partial class ScenePainter
     public static void Background(ImDrawListPtr dl, Vector2 min, Vector2 max, string id, float time, bool light = true)
     {
         Lights.Clear();
+        Lanterns.Clear();
         var c = new Ctx(dl, min, max, time, Hour);
         var place = PlaceOf(id, out var b);
 
@@ -95,6 +99,16 @@ public static partial class ScenePainter
             DrawPlace(c, place, b);
         else if (!DrawInterior(c, id))
             DrawClassic(c, id);
+
+        // El tomberi de la guarida: sin muebles se pinta ya; con muebles, entre ellos según lo cerca que esté cada uno.
+        tonberryPending = null;
+        if (id == TonberryBg)
+        {
+            if (light)
+                DrawTonberryWalker(dl, min, max, time);
+            else
+                tonberryPending = (min, max, time);
+        }
 
         // Si luego van muebles (light = false), lo de delante lo pinta quien llama, después de ellos.
         if (light)
@@ -189,8 +203,18 @@ public static partial class ScenePainter
         var s = h / H;
         var floorY = min.Y + (h * FloorAt);
 
+        var walker = tonberryPending;
+        tonberryPending = null;
+        var walkerY = walker is { } wk ? TonberryFeetY(wk.Min, wk.Max) : 0;
         foreach (var (slot, id, at, isMoved) in FurnitureLayout(min, max, placed, moved))
         {
+            // Lo que está más adelante que el tomberi se pinta encima de él (la alfombra va siempre debajo).
+            if (walker is { } w0 && slot != Slot.Rug && at.Y > walkerY)
+            {
+                DrawTonberryWalker(dl, w0.Min, w0.Max, w0.T);
+                walker = null;
+            }
+
             var pos = at;
 
             // Fuera de casa no hay pared ni techo: lo de pared va en un tablón con postes y lo del techo cuelga de una viga.
@@ -209,6 +233,9 @@ public static partial class ScenePainter
 
             ItemPainter.Furniture(new Vg(dl, pos, s), id, time);
         }
+
+        if (walker is { } w1)
+            DrawTonberryWalker(dl, w1.Min, w1.Max, w1.T);
     }
 
 

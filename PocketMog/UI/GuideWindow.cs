@@ -22,6 +22,7 @@ public sealed class GuideWindow : Window
     private static readonly (FontAwesomeIcon Icon, string Key)[] Sections =
     {
         (FontAwesomeIcon.Star, "start"),
+        (FontAwesomeIcon.Palette, "style"),
         (FontAwesomeIcon.Heartbeat, "needs"),
         (FontAwesomeIcon.Utensils, "food"),
         (FontAwesomeIcon.Moon, "rest"),
@@ -33,8 +34,13 @@ public sealed class GuideWindow : Window
         (FontAwesomeIcon.Coins, "nuts"),
         (FontAwesomeIcon.Leaf, "garden"),
         (FontAwesomeIcon.Feather, "butler"),
+        (FontAwesomeIcon.Fire, "cooking"),
+        (FontAwesomeIcon.ClipboardList, "orders"),
+        (FontAwesomeIcon.Snowflake, "seasons"),
         (FontAwesomeIcon.Compass, "adventure"),
         (FontAwesomeIcon.ProjectDiagram, "advskills"),
+        (FontAwesomeIcon.Paw, "bestiary"),
+        (FontAwesomeIcon.Dungeon, "tower"),
         (FontAwesomeIcon.Gamepad, "games"),
         (FontAwesomeIcon.Map, "finds"),
         (FontAwesomeIcon.UserFriends, "party"),
@@ -74,7 +80,13 @@ public sealed class GuideWindow : Window
 
     public override bool DrawConditions() => Plugin.InGame;
 
-    public override void PreDraw() => WindowName = $"Pocket Mog · {Loc.T("guide.window")}###PocketMogGuide";
+    public override void PreDraw()
+    {
+        WindowName = $"Pocket Mog · {Loc.T("guide.window")}###PocketMogGuide";
+        UiKit.PushTheme();
+    }
+
+    public override void PostDraw() => UiKit.PopTheme();
 
     public override void Draw()
     {

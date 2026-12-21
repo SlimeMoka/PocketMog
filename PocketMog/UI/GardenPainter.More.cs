@@ -20,6 +20,8 @@ public static partial class GardenPainter
 
     private static bool MoreProduce(Vg v, string id, float t)
     {
+        if (SeasonProduce(v, id, t))
+            return true;
         var (fruit, leaf) = ColorsOf(id);
         var dark = Vg.Darken(fruit, 0.4f);
         var shine = Vg.Col(255, 255, 255, 170);

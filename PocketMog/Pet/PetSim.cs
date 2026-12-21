@@ -409,8 +409,30 @@ public sealed class PetSim
 
     // ---------------- Crecimiento ----------------
 
+    /// <summary>Lo que hace falta para la segunda evolución: días juntos, cariño y cuidados.</summary>
+    public const int AscendDays = 10;
+
+    public const float AscendLove = 95;
+
+    public const double AscendQuality = 80;
+
+    /// <summary>Ya cumple lo de la segunda evolución (es adulto, con días, cariño y cuidados de sobra).</summary>
+    public bool CanAscend => Pet.Stage == Stage.Adult && !Pet.Ascended && Pet.Form is not (Form.None or Form.TeenGood or Form.TeenGrumpy)
+        && Pet.DaysWith >= AscendDays && Pet.Affection >= AscendLove && Pet.Quality >= AscendQuality;
+
     private void CheckGrowth()
     {
+        if (CanAscend)
+        {
+            Pet.Ascended = true;
+            Profile.FormsAscended ??= new();
+            Profile.FormsAscended.Add(Pet.Form);
+            Profile.Flags.Add("ascended");
+            Emit(PetEventKind.Evolved);
+            Changed?.Invoke();
+            return;
+        }
+
         var next = (int)Pet.Stage;
         if (next >= StageHours.Length || Pet.AgeHours < StageHours[next])
             return;
@@ -461,6 +483,8 @@ public sealed class PetSim
             (Form.Dreamer, (Pet.SleepCount * 1.6) + (Pet.Personality == Personality.Sleepy ? 10 : 0) + (SleepMultiplier > 1 ? 4 : 0)),
             (Form.Courier, Pet.DaysWith * 6),
             (Form.Mage, (Pet.HardGames * 4) + (Pet.MinigamesPlayed * 0.5)),
+            (Form.Gardener, Pet.GardenWork * 0.6),
+            (Form.Sweetheart, (Pet.Cuddles * 0.9) + (Pet.Affection >= 80 ? 6 : 0)),
         };
         var best = scores.OrderByDescending(s => s.Score).First();
         return best.Score < 15 ? Form.Classic : best.Form;
@@ -469,6 +493,9 @@ public sealed class PetSim
     /// <summary>Despide al moogle (si era adulto queda en el álbum) y vuelve a la pantalla de creación.</summary>
     public void NewEgg()
     {
+        // Mientras está de aventura no: el huevo heredaría el viaje (la interfaz ya no lo deja).
+        if (Adventure.Away)
+            return;
         if (Pet.Stage == Stage.Adult)
             Profile.FormsRaised.Add(Pet.Form);
         Profile.Generation++;
@@ -547,6 +574,7 @@ public sealed class PetSim
         FixPlacedSlots();
         RedeemCodes.GrantItems(this);
         tickAccumulator = sampleAccumulator = 0;
+        Garden.ResetButlerWalk();
         Changed?.Invoke();
     }
 
@@ -557,6 +585,7 @@ public sealed class PetSim
         foreach (var id in Catalog.StarterItems)
             Profile.Owned.Add(id);
         tickAccumulator = sampleAccumulator = 0;
+        Garden.ResetButlerWalk();
         Emit(PetEventKind.NewEgg);
         Changed?.Invoke();
     }
@@ -648,7 +677,7 @@ public sealed class PetSim
         Adventure.CareInjury(food.Health);
         Pet.Energy = Clamp(Pet.Energy + food.Energy);
         Pet.Hygiene = Clamp(Pet.Hygiene + food.Hygiene);
-        Love(1);
+        Love(food.Homemade ? 3 : 1);
         Pet.FeedCount++;
         Pet.FoodsEaten.Add(foodId);
         Profile.TotalFeeds++;
@@ -764,6 +793,7 @@ public sealed class PetSim
             return ActionResult.Cooldown;
         Pet.LastPetUtc = now;
         Profile.TotalPets++;
+        Pet.Cuddles++;
         if (IsEgg)
         {
             Pet.AgeHours += 20.0 / 3600;
@@ -815,6 +845,13 @@ public sealed class PetSim
     }
 
     // ---------------- Juego ----------------
+
+    /// <summary>Suma sellos kupo (y los cuenta como ganados para los logros).</summary>
+    public void AddStamps(int amount)
+    {
+        Profile.Stamps += amount;
+        Profile.StampsEarned += amount;
+    }
 
     public void AddNuts(int amount, bool quiet = false)
     {
@@ -936,8 +973,20 @@ public sealed class PetSim
 
     /// <summary>Mapas con los cinco objetos encontrados.</summary>
     public int CompletedMaps => Profile.VisitedMaps.Count(m => Missing(m) == 0);
+    /// <summary>Partidas al día que pagan entero; de ahí hasta el doble pagan la mitad, y después la cuarta parte.</summary>
+    public const int FullPayGames = 10;
+
+    /// <summary>Partidas jugadas hoy (día de juego, cambia a las 15:00 UTC).</summary>
+    public int GamesToday => Profile.Daily.GamesDay == DailyCatalog.GameDay(Clock()) ? Profile.Daily.GamesToday : 0;
+
+    /// <summary>Lo que paga la próxima partida: entero las 10 primeras del día, la mitad hasta la 20.ª y después la cuarta parte.</summary>
+    public float MinigamePayRate => GamesToday < FullPayGames ? 1f : GamesToday < FullPayGames * 2 ? 0.5f : 0.25f;
+
     public void OnMinigame(int reward, float happy, bool hard = false)
     {
+        var day = DailyCatalog.GameDay(Clock());
+        Profile.Daily.GamesToday = Profile.Daily.GamesDay == day ? Profile.Daily.GamesToday + 1 : 1;
+        Profile.Daily.GamesDay = day;
         Pet.MinigamesPlayed++;
         if (hard)
         {
@@ -963,7 +1012,7 @@ public sealed class PetSim
     {
         if (Catalog.Get(id) is not { } item)
             return ActionResult.NoItem;
-        if (item.Achievement != null || item.Collector || item.AdvPlace != null)
+        if (item.Achievement != null || item.CodeOnly || item.AdvPlace != null)
             return ActionResult.Locked;
         if (item.Special)
             return ActionResult.Special;
@@ -1062,7 +1111,7 @@ public sealed class PetSim
             Profile.Owned.Add(item.Id);
     }
 
-    private void TakeFromPantry(string id)
+    internal void TakeFromPantry(string id)
     {
         var n = PantryCount(id) - 1;
         if (n <= 0)

@@ -11,7 +11,7 @@ using PocketMog.Pet;
 namespace PocketMog.UI;
 
 /// <summary>Piezas de interfaz compartidas por las ventanas: colores, botones con icono, fichas y rejillas.</summary>
-public static class UiKit
+public static partial class UiKit
 {
     public static readonly Vector4 Gold = new(1f, 0.82f, 0.3f, 1f);
     public static readonly Vector4 Dim = new(0.7f, 0.7f, 0.75f, 1f);
@@ -21,30 +21,12 @@ public static class UiKit
 
     public static float S => ImGuiHelpers.GlobalScale;
 
-    /// <summary>Título de sección dorado con una línea fina debajo.</summary>
-    public static void Section(string text, FontAwesomeIcon? icon = null)
-    {
-        ImGui.Spacing();
-        if (icon is { } ic)
-        {
-            using (ImRaii.PushFont(UiBuilder.IconFont))
-                ImGui.TextColored(Gold, ic.ToIconString());
-            ImGui.SameLine();
-        }
-
-        ImGui.TextColored(Gold, text);
-        var dl = ImGui.GetWindowDrawList();
-        var p = ImGui.GetCursorScreenPos();
-        dl.AddLine(p - new Vector2(0, 2 * S), p + new Vector2(ImGui.GetContentRegionAvail().X, -2 * S), Vg.Col(255, 210, 80, 60), 1);
-        ImGui.Spacing();
-    }
-
     /// <summary>
     /// Fila de pestañas tipo «píldora» con icono y texto, separadas y que saltan de línea si no caben.
     /// Devuelve el índice elegido.
     /// </summary>
     /// <param name="glow">Pestaña que brilla y parpadea para llamar la atención (por ejemplo, premios sin recoger); -1 ninguna.</param>
-    public static int PillTabs(string id, IReadOnlyList<(FontAwesomeIcon Icon, string Label)> tabs, int selected, int glow = -1)
+    public static int SmallPills(string id, IReadOnlyList<(FontAwesomeIcon Icon, string Label)> tabs, int selected, int glow = -1)
     {
         var dl = ImGui.GetWindowDrawList();
         var padX = 12 * S;

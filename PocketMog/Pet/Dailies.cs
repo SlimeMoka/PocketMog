@@ -56,6 +56,12 @@ public sealed class DailyData
 
     /// <summary>Día de juego de <see cref="RoulettesToday"/>.</summary>
     public string? RouletteDay { get; set; }
+
+    /// <summary>Partidas a minijuegos (solo) jugadas hoy: a partir de la 11.ª pagan menos.</summary>
+    public int GamesToday { get; set; }
+
+    /// <summary>Día de juego de <see cref="GamesToday"/>.</summary>
+    public string? GamesDay { get; set; }
 }
 
 public static class DailyCatalog
@@ -98,7 +104,7 @@ public static class DailyCatalog
         new("trial", d => d.Profile.TotalTrials, 1, 40, 2),
         new("raid", d => d.Profile.TotalNormalRaids, 1, 45, 2),
         new("water", d => d.Profile.Garden.Watered, 3, 25),
-        new("harvest", d => d.Profile.Garden.Harvested, 2, 30),
+        new("harvest", d => d.Profile.Garden.HandHarvested, 2, 30),
         new("plant", d => d.Profile.Garden.Planted, 2, 20),
         new("playtime", d => d.Profile.TotalHours * 60, 30, 30),
         new("dailyquest", d => d.Profile.TotalDailyQuests, 1, 30),

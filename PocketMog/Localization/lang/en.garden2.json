@@ -110,7 +110,7 @@
     "tree.title": "Shake the Tree",
     "tree.start": "Shake the Tree ({0} energy)",
     "tree.start_wait": "Shake the Tree (in {0})",
-    "tree.tip": "Move the mouse to catch the fruit in the basket.\nGolden: gold quality. Rotten: you get dizzy.\nEvery 4 fruits, one harvest to the basket.\nYou can play every {0} hours.",
+    "tree.tip": "Move the mouse to catch the fruit in the basket.\nGolden: gold quality. Rotten: you get dizzy.\nEvery 4 fruits, one harvest to the basket (up to 3, plus 1 more if you catch golden ones).\nYou can play every {0} hours.",
     "tree.wait": "The tree is still recovering. Come back in {0}.",
     "tree.go": "Shake it, kupo! Catch the fruit in the basket.",
     "tree.hud": "Fruit: {0} · Golden: {1} · {2} s",

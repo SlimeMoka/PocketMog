@@ -23,19 +23,23 @@ public static class RedeemCodes
     /// <param name="FinishAdventure">Termina ya la aventura en curso (para pruebas).</param>
     /// <param name="AdventureLevel">Sube el rol de aventura actual a este nivel si está por debajo (para pruebas).</param>
     /// <param name="Butler">1: da los objetos del Paissa y lo recluta gratis. -1: lo quita y lo deja todo como antes de conseguirlo (para pruebas).</param>
-    private sealed record Reward(int Nuts = 0, int Stamps = 0, string[]? Items = null, int FarmLevel = 0, bool Reusable = false, bool FullEnergy = false, bool FinishAdventure = false, int AdventureLevel = 0, int Butler = 0);
+    private sealed record Reward(int Nuts = 0, int Stamps = 0, string[]? Items = null, int FarmLevel = 0, bool Reusable = false, bool FullEnergy = false, bool FinishAdventure = false, int AdventureLevel = 0, int Butler = 0, string? Thanks = null);
 
     private static readonly Dictionary<string, Reward> Codes = new()
     {
         ["8054aab3a443eda47c3f560ad778d5ed27419f1e180b1a7bc4d1a7bcdb2bd31b"] = new(Nuts: 1000, Items: new[] { "bg_marble" }, FarmLevel: 3),
         ["62a359a80db286f195cf12230cec7e886c0e99ce3e7967f712a47a8ca4a796b6"] = new(Nuts: 2000),
         ["970bad82b74a9ed993a3b8fe4c071bf109a7931e239e31b01686f7e661a33219"] = new(Stamps: 100),
+        ["822d83a8dd57ffca33cb2f458009affa9329c26e070c1d84c827d469dd0ca533"] = new(Nuts: 100, Stamps: 10, Items: new[] { "bg_tonberry" }, Thanks: "redeem.thanks_tonberry"),
+#if TESTCODES
+        // Solo para pruebas: no van en la versión publicada.
         ["ab70313106ab7af2e4d9f4e7f2273bcb04b137933300c11044180868b48003f7"] = new(Reusable: true, FullEnergy: true),
         ["e614447aa58462a75bcb57a991a1a5ff493e3723724d03c98f40787bc98a3c1b"] = new(Nuts: 1000, Reusable: true),
         ["723535b50fa125370256927e40617dced7473da30d173f940406691a560741b2"] = new(Reusable: true, FinishAdventure: true),
         ["d64526e0b6e66c5d26d1f87065eda20c03029ec0f55c340cc06025ad63f13506"] = new(Reusable: true, AdventureLevel: 6),
         ["ced365d6780c80ff015030cf39c37988b8401a66b642310a08aaf2642cdd48f8"] = new(Reusable: true, Butler: 1),
         ["5395b92924a0afac50d6dcc7006024d4d032debdb4ade015bb9fc30426a278f1"] = new(Reusable: true, Butler: -1),
+#endif
     };
 
     private static string Hash(string code)
@@ -68,7 +72,12 @@ public static class RedeemCodes
 
     /// <summary>Canjea un código. Devuelve lo que ha dado (nueces, sellos y objetos) para el mensaje.</summary>
     public static RedeemResult Redeem(PetSim sim, string code, out int nuts, out int stamps, out string[] items, out int farmLevel, out bool fullEnergy, out bool adventureDone, out bool adventureLevel, out int butler)
+        => Redeem(sim, code, out nuts, out stamps, out items, out farmLevel, out fullEnergy, out adventureDone, out adventureLevel, out butler, out _);
+
+    /// <summary>Igual, y además el mensaje de agradecimiento del código (clave de texto), si tiene.</summary>
+    public static RedeemResult Redeem(PetSim sim, string code, out int nuts, out int stamps, out string[] items, out int farmLevel, out bool fullEnergy, out bool adventureDone, out bool adventureLevel, out int butler, out string? thanks)
     {
+        thanks = null;
         butler = 0;
         adventureLevel = false;
         fullEnergy = false;
@@ -105,6 +114,7 @@ public static class RedeemCodes
             fullEnergy = true;
         }
 
+        thanks = reward.Thanks;
         nuts = reward.Nuts;
         stamps = reward.Stamps;
         items = reward.Items ?? Array.Empty<string>();

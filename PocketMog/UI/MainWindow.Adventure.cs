@@ -34,6 +34,8 @@ public sealed partial class MainWindow
 
     private static Vector4 RarityColor(Rarity r) => r switch { Rarity.Epic => EpicColor, Rarity.Rare => RareColor, _ => new Vector4(0.92f, 0.92f, 0.92f, 1) };
 
+    private static Vector4 GearColor(GearItem g) => g.Kupo != null ? KupoColor : RarityColor(g.Rarity);
+
     private static FontAwesomeIcon RoleIcon(Role r) => r switch
     {
         Role.Tank => FontAwesomeIcon.ShieldAlt,
@@ -56,6 +58,9 @@ public sealed partial class MainWindow
             (FontAwesomeIcon.IdCard, Loc.T("adv.sub_sheet")),
             (FontAwesomeIcon.ProjectDiagram, Loc.T("adv.sub_skills")),
             (FontAwesomeIcon.Briefcase, Loc.T("adv.sub_bag")),
+            (FontAwesomeIcon.Paw, Loc.T(Adv.AnyBestiaryToClaim ? "adv.sub_bestiary_new" : "adv.sub_bestiary")),
+            (FontAwesomeIcon.Dungeon, Loc.T(Adv.Data.Tower != null ? "tower.sub_on" : "tower.sub")),
+            (FontAwesomeIcon.History, Loc.T("adv.sub_history")),
         };
         advSub = PillTabs("advtabs", sub, advSub);
         ImGui.Spacing();
@@ -73,8 +78,17 @@ public sealed partial class MainWindow
             case 2:
                 AdventureSkills();
                 break;
-            default:
+            case 3:
                 AdventureBag();
+                break;
+            case 4:
+                AdventureBestiary();
+                break;
+            case 5:
+                AdventureTower();
+                break;
+            default:
+                AdventureHistory();
                 break;
         }
     }
@@ -126,27 +140,7 @@ public sealed partial class MainWindow
                     ImGui.TextColored(new Vector4(1f, 0.55f, 0.45f, 1), Loc.T("adv.back_injured", Sim.Pet.Name, Loc.T("adv.injury." + Adv.Data.Injury)));
                 if (r.LevelsGained > 0)
                     ImGui.TextColored(Gold, Loc.T("adv.back_level", Loc.T("adv.role." + r.Role), Adv.Level(r.Role)));
-                if (r.Loot.Count == 0 && r.Treasures.Count == 0 && r.Seeds.Count == 0 && r.Furniture == null && r.Paissa == null)
-                    ImGui.TextColored(Dim, Loc.T("adv.back_empty"));
-                if (r.Paissa != null)
-                {
-                    // Uno de los cinco objetos del mayordomo Paissa: se celebra aparte.
-                    ImGui.TextColored(Gold, $"* {Loc.T("pp." + r.Paissa)} ({Loc.T("adv.paissa_word")})");
-                    if (!Garden.Data.Butler)
-                        ImGui.TextColored(Dim, Loc.T("adv.paissa_count", Adv.Data.PaissaParts.Count, AdventureCatalog.PaissaParts.Length));
-                }
-
-                foreach (var g in r.Loot)
-                    ImGui.TextColored(RarityColor(g.Rarity), "· " + GearName(g));
-                if (r.Furniture != null)
-                    ImGui.TextColored(EpicColor, $"· {Loc.T("item." + r.Furniture)} ({Loc.T(r.Furniture.StartsWith("tree_", StringComparison.Ordinal) ? "adv.tree_word" : "adv.furn_word")})");
-                foreach (var sd in r.Seeds)
-                    ImGui.TextColored(EpicColor, $"· {Loc.T("crop." + sd)} ({Loc.T("adv.seed_word")})");
-                foreach (var grp in r.Treasures.GroupBy(x => x))
-                {
-                    if (AdventureCatalog.Treasure(grp.Key) is { } t)
-                        ImGui.TextColored(RarityColor(t.Rarity), $"· {Loc.T("adv.tr." + t.Id)}" + (grp.Count() > 1 ? $" x{grp.Count()}" : string.Empty));
-                }
+                ResultLoot(r, true);
 
                 ImGui.TextColored(Dim, Loc.T("adv.back_tired"));
                 if (ImGui.Button(Loc.T("adv.back_ok")))
@@ -164,6 +158,77 @@ public sealed partial class MainWindow
         }
 
         ImGui.Spacing();
+    }
+
+    /// <summary>Lo que trajo: objeto del Paissa, equipo (y lo que no cupo), mueble o árbol, semillas y tesoros.</summary>
+    private void ResultLoot(AdventureResult r, bool justBack)
+    {
+        if (r.Loot.Count == 0 && r.Treasures.Count == 0 && r.Seeds.Count == 0 && r.Furniture == null && r.Paissa == null && r.GearLeft == 0)
+            ImGui.TextColored(Dim, Loc.T(justBack ? "adv.back_empty" : "adv.hist_empty_loot"));
+        if (r.Paissa != null)
+        {
+            // Uno de los cinco objetos del mayordomo Paissa: se celebra aparte.
+            ImGui.TextColored(Gold, $"* {Loc.T("pp." + r.Paissa)} ({Loc.T("adv.paissa_word")})");
+            if (justBack && !Garden.Data.Butler)
+                ImGui.TextColored(Dim, Loc.T("adv.paissa_count", Adv.Data.PaissaParts.Count, AdventureCatalog.PaissaParts.Length));
+        }
+
+        foreach (var g in r.Loot)
+            ImGui.TextColored(GearColor(g), "· " + GearName(g));
+        if (r.GearLeft > 0)
+            ImGui.TextColored(Bad, Loc.T("adv.gear_left", r.GearLeft));
+        if (r.Furniture != null)
+            ImGui.TextColored(EpicColor, $"· {Loc.T("item." + r.Furniture)} ({Loc.T(r.Furniture.StartsWith("tree_", StringComparison.Ordinal) ? "adv.tree_word" : "adv.furn_word")})");
+        foreach (var sd in r.Seeds)
+            ImGui.TextColored(EpicColor, $"· {Loc.T("crop." + sd)} ({Loc.T("adv.seed_word")})");
+        foreach (var grp in r.Treasures.GroupBy(x => x))
+        {
+            if (AdventureCatalog.Treasure(grp.Key) is { } t)
+                ImGui.TextColored(RarityColor(t.Rarity), $"· {Loc.T("adv.tr." + t.Id)}" + (grp.Count() > 1 ? $" x{grp.Count()}" : string.Empty));
+        }
+    }
+
+    // ---------------- Historial ----------------
+
+    /// <summary>Las últimas aventuras (como mucho 5): dónde, con qué rol, cómo fue, cuándo volvió, qué consiguió y qué trajo.</summary>
+    private void AdventureHistory()
+    {
+        // Las partidas de antes del historial tienen al menos la última aventura.
+        var list = Adv.Data.History is { Count: > 0 } h ? h : Adv.Data.Last is { } last ? new List<AdventureResult> { last } : new List<AdventureResult>();
+        using var wrap = ImRaii.TextWrapPos(0);
+        if (list.Count == 0)
+        {
+            ImGui.TextColored(Dim, Loc.T("adv.hist_none"));
+            return;
+        }
+
+        ImGui.TextColored(Dim, Loc.T("adv.hist_intro", AdventureCatalog.HistorySize));
+        ImGui.Spacing();
+        for (var i = 0; i < list.Count; i++)
+        {
+            var r = list[i];
+            using var id = ImRaii.PushId(i);
+            if (i > 0)
+            {
+                ImGui.Spacing();
+                ImGui.Separator();
+                ImGui.Spacing();
+            }
+
+            var col = r.Outcome switch { AdvOutcome.Success => Good, AdvOutcome.Partial => Gold, AdvOutcome.Recalled => new Vector4(1f, 0.7f, 0.4f, 1), _ => Bad };
+            ImGui.TextColored(Gold, $"{i + 1}. {Loc.T("adv.place." + r.Place)}");
+            ImGui.TextColored(col, Loc.T("adv.hist_" + r.Outcome.ToString().ToLowerInvariant()) + " · " + Loc.T("adv.role." + r.Role));
+            var when = r.BackUtc is { } back ? back.ToLocalTime().ToString("dd/MM HH:mm", System.Globalization.CultureInfo.InvariantCulture) : null;
+            ImGui.TextColored(Dim, when != null ? Loc.T("adv.hist_when", when, GardenView.GardenTime(r.Hours)) : Loc.T("adv.hist_long", GardenView.GardenTime(r.Hours)));
+            ImGui.TextUnformatted(Loc.T("adv.back_stats", r.Wins, r.Losses, r.Xp, Loc.T("adv.role." + r.Role)));
+            if (r.LevelsGained > 0)
+                ImGui.TextColored(Gold, Loc.T("adv.hist_levels", Loc.T("adv.role." + r.Role), r.LevelsGained));
+            if (r.Love >= 0.5f)
+                ImGui.TextColored(new Vector4(1f, 0.6f, 0.75f, 1), Loc.T("adv.hist_love", (int)MathF.Round(r.Love)));
+            if (r.Injured > 0)
+                ImGui.TextColored(new Vector4(1f, 0.55f, 0.45f, 1), Loc.T("adv.hist_injured", Sim.Pet.Name));
+            ResultLoot(r, false);
+        }
     }
 
     // ---------------- Salida ----------------
@@ -286,7 +351,7 @@ public sealed partial class MainWindow
 
             if (e.Loot is { } g)
             {
-                InlineText(RarityColor(g.Rarity), "» " + GearName(g));
+                InlineText(GearColor(g), "» " + GearName(g));
             }
             else if (e.Treasure is { } tid && AdventureCatalog.Treasure(tid) is { } t)
             {
@@ -488,7 +553,7 @@ public sealed partial class MainWindow
             ImGui.SameLine(col0 + (80 * S));
             if (Adv.Equipped(slot) is { } g)
             {
-                ImGui.TextColored(RarityColor(g.Rarity), GearName(g));
+                ImGui.TextColored(GearColor(g), GearName(g));
                 if (ImGui.IsItemHovered())
                     UiKit.WrapTip(GearTip(g));
                 ImGui.SameLine();
@@ -745,7 +810,7 @@ public sealed partial class MainWindow
         foreach (var g in data.Bag.OrderBy(g => g.Slot).ThenByDescending(g => g.Rarity).ThenByDescending(g => g.Level))
         {
             var worn = data.Equipped.TryGetValue(g.Slot, out var eq) && eq == g.Id;
-            ImGui.TextColored(RarityColor(g.Rarity), (worn ? "* " : "  ") + GearName(g));
+            ImGui.TextColored(GearColor(g), (worn ? "* " : "  ") + GearName(g));
             if (ImGui.IsItemHovered())
             {
                 UiKit.WrapTip(GearTip(g));
@@ -785,13 +850,25 @@ public sealed partial class MainWindow
         plugin.Service.Sounds.Play(Game.SoundCue.Buy);
     }
 
-    private static string GearName(GearItem g) => $"{Loc.T("gear." + g.Base)} +{g.Level}";
+    private static string GearName(GearItem g) => $"{BaseName(g)} +{g.Level}";
+
+    /// <summary>Nombre de la pieza: las del Bazar Kupo tienen el suyo.</summary>
+    private static string BaseName(GearItem g) => g.Kupo != null ? Loc.T("kgear." + g.Kupo) : Loc.T("gear." + g.Base);
 
     private static string GearTip(GearItem g)
     {
-        var tip = $"{Loc.T("gear." + g.Base)} · {Loc.T("adv.rarity." + g.Rarity)} · {Loc.T("adv.level", g.Level)}\n{Loc.T("adv.slot." + g.Slot)}";
+        var tip = $"{BaseName(g)} · {(g.Kupo != null ? Loc.T("kgear.tag") : Loc.T("adv.rarity." + g.Rarity))} · {Loc.T("adv.level", g.Level)}\n{Loc.T("adv.slot." + g.Slot)}";
         if (g.Role is { } r)
             tip += " · " + Loc.T("adv.only_role", Loc.T("adv.role." + r));
-        return tip + "\n" + Loc.T("adv.stats_line", g.Atk, g.Mag, g.Def, g.Hp, g.Luck);
+        tip += "\n" + Loc.T("adv.stats_line", g.Atk, g.Mag, g.Def, g.Hp, g.Luck);
+        if (BazaarGearCatalog.Get(g.Kupo) is { } kd)
+        {
+            tip += "\n" + Loc.T("kgear.perk");
+            foreach (var (effect, value) in kd.Perks)
+                tip += "\n  · " + EffectText(effect, value);
+            tip += "\n" + Loc.T("kgear.grows");
+        }
+
+        return tip;
     }
 }

@@ -95,11 +95,27 @@ public static class Bars
 
     private static void ProgressBar(ImDrawListPtr dl, Vector2 bar, float fraction, Vector2 size, uint color)
     {
-        dl.AddRectFilled(bar, bar + size, Vg.Col(30, 25, 30, 200), size.Y / 2);
+        if (UiKit.Classic)
+        {
+            dl.AddRectFilled(bar, bar + size, Vg.Col(30, 25, 30, 200), size.Y / 2);
+            if (Math.Clamp(fraction, 0, 1) > 0)
+                dl.AddRectFilled(bar, bar + new Vector2(size.X * Math.Clamp(fraction, 0, 1), size.Y), color, size.Y / 2);
+            dl.AddRect(bar, bar + size, Vg.Col(255, 255, 255, 40), size.Y / 2);
+            return;
+        }
+
+        // Ranura de madera oscura, el relleno con un brillo arriba y un borde dorado suave (a juego con el tema).
+        dl.AddRectFilled(bar, bar + size, Vg.Col(38, 28, 20, 220), size.Y / 2);
         fraction = Math.Clamp(fraction, 0, 1);
         if (fraction > 0)
-            dl.AddRectFilled(bar, bar + new Vector2(size.X * fraction, size.Y), color, size.Y / 2);
-        dl.AddRect(bar, bar + size, Vg.Col(255, 255, 255, 40), size.Y / 2);
+        {
+            var fill = bar + new Vector2(Math.Max(size.Y, size.X * fraction), size.Y);
+            dl.AddRectFilled(bar, fill, color, size.Y / 2);
+            if (size.Y >= 6)
+                dl.AddRectFilled(bar + new Vector2(size.Y * 0.4f, size.Y * 0.18f), new Vector2(fill.X - (size.Y * 0.4f), bar.Y + (size.Y * 0.42f)), Vg.Col(255, 255, 255, 55), size.Y / 4);
+        }
+
+        dl.AddRect(bar, bar + size, Vg.Col(170, 128, 80, 150), size.Y / 2);
     }
 
     /// <summary>Reserva un cuadro y dibuja el icono del objeto dentro (recortado al cuadro). Devuelve si se ha pulsado.</summary>
@@ -111,7 +127,15 @@ public static class Bars
         var hovered = ImGui.IsItemHovered();
         var max = pos + new Vector2(size);
         var round = 6 * ImGuiHelpers.GlobalScale;
-        dl.AddRectFilled(pos, max, hovered ? Vg.Col(255, 255, 255, 40) : Vg.Col(255, 255, 255, 18), round);
+        if (UiKit.Classic)
+        {
+            dl.AddRectFilled(pos, max, hovered ? Vg.Col(255, 255, 255, 40) : Vg.Col(255, 255, 255, 18), round);
+        }
+        else
+        {
+            dl.AddRectFilled(pos, max, hovered ? Vg.Col(120, 90, 60, 200) : Vg.Col(72, 54, 40, 190), round);
+            dl.AddRect(pos, max, Vg.Col(140, 105, 70, 140), round);
+        }
         dl.PushClipRect(pos + Vector2.One, max - Vector2.One, true);
         var vg = new Vg(dl, pos + new Vector2(size / 2), size / 40f);
         if (Catalog.Get(id) is { Kind: ItemKind.Skin } or { Kind: ItemKind.Title })

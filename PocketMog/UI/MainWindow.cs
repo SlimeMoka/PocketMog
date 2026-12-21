@@ -36,7 +36,7 @@ public sealed partial class MainWindow : Window, IDisposable
 
     private static readonly Form[] AlbumForms =
     {
-        Form.Classic, Form.Chef, Form.Playful, Form.Scholar, Form.Adventurer, Form.Grumpy, Form.Royal, Form.Courier, Form.Bard, Form.Dreamer, Form.Mage,
+        Form.Classic, Form.Chef, Form.Playful, Form.Scholar, Form.Adventurer, Form.Grumpy, Form.Royal, Form.Courier, Form.Bard, Form.Dreamer, Form.Mage, Form.Gardener, Form.Sweetheart,
     };
 
     private readonly Plugin plugin;
@@ -68,6 +68,17 @@ public sealed partial class MainWindow : Window, IDisposable
     }
 
     private PetService Service => plugin.Service;
+
+    public override void PreDraw()
+    {
+        // Con la letra muy grande (escala de Dalamud), el tamaño mínimo no puede ser mayor que la pantalla.
+        var fit = ImGui.GetIO().DisplaySize * 0.9f / Math.Max(0.5f, Dalamud.Interface.Utility.ImGuiHelpers.GlobalScale);
+        UiKit.Classic = Config.ClassicHud;
+        SizeConstraints = new WindowSizeConstraints { MinimumSize = Vector2.Min(new Vector2(820, 600), fit), MaximumSize = new Vector2(float.MaxValue, float.MaxValue) };
+        UiKit.PushTheme();
+    }
+
+    public override void PostDraw() => UiKit.PopTheme();
 
     private PetSim Sim => Service.Sim;
 
@@ -141,7 +152,7 @@ public sealed partial class MainWindow : Window, IDisposable
         var avail = ImGui.GetContentRegionAvail().X;
 
         // Lo de la izquierda: nombre (grande) y fase · forma · personalidad · edad.
-        var form = p.Stage is Stage.Adult or Stage.Teen ? $" · {Loc.T("form." + p.Form)}" : string.Empty;
+        var form = p.Stage is Stage.Adult or Stage.Teen ? " · " + (p.Ascended && p.Stage == Stage.Adult ? Loc.T("form.ascended", Loc.T("form." + p.Form)) : Loc.T("form." + p.Form)) : string.Empty;
         var info = $"{Loc.T("stage." + p.Stage)}{form} · {Loc.T("pers." + p.Personality)} · {Loc.T("ui.age", FormatAge(p.AgeHours))}";
         ImGui.SetWindowFontScale(1.3f);
         var nameW = ImGui.CalcTextSize(Service.DisplayName).X;
@@ -161,7 +172,7 @@ public sealed partial class MainWindow : Window, IDisposable
 
         // Guía, novedades, party, reducir, idioma y ajustes (y el botón verde de actualizar si hay versión nueva).
         var update = plugin.Updates.Available != null;
-        var buttons = IconW(FontAwesomeIcon.InfoCircle) + IconW(FontAwesomeIcon.Newspaper) + IconW(FontAwesomeIcon.UserFriends) + IconW(FontAwesomeIcon.CompressAlt) + IconW(FontAwesomeIcon.Cog) + ImGui.CalcTextSize("EN").X + (style.FramePadding.X * 12) + (12 * S) + (sp * 5)
+        var buttons = IconW(FontAwesomeIcon.InfoCircle) + IconW(FontAwesomeIcon.Newspaper) + IconW(FontAwesomeIcon.UserFriends) + IconW(FontAwesomeIcon.CompressAlt) + IconW(FontAwesomeIcon.Cog) + ImGui.CalcTextSize("EN").X + (style.FramePadding.X * 12) + (12 * S) + (sp * 5) + (ImGui.GetFrameHeight() * 1.9f) + sp
             + (update ? IconW(FontAwesomeIcon.Download) + (style.FramePadding.X * 2) + sp : 0);
         var money = line + sp + ImGui.CalcTextSize(nutsText).X + (10 * S) + line + sp + ImGui.CalcTextSize(stampsText).X;
         var clockW = IconW(FontAwesomeIcon.Sun) + sp + ImGui.CalcTextSize(clocks).X + (16 * S);
@@ -181,6 +192,7 @@ public sealed partial class MainWindow : Window, IDisposable
         ImGui.SameLine();
         using (ImRaii.TextWrapPos(ownLine ? 0 : ImGui.GetCursorPosX() + Math.Max(60 * S, avail - right - nameW - (24 * S))))
             ImGui.TextColored(Dim, info);
+            AscendTip(p);
 
         if (ownLine)
             ImGui.SetCursorPosX(ImGui.GetCursorPosX() + Math.Max(0, avail - right));
@@ -234,6 +246,19 @@ public sealed partial class MainWindow : Window, IDisposable
         ImGui.SameLine();
         if (IconOnly(FontAwesomeIcon.CompressAlt, "mini", Loc.T("ui.reduce")))
             plugin.ShowMini();
+        ImGui.SameLine();
+        // Estilo de la interfaz: madera (nuevo) o clásico; cada jugador elige el suyo.
+        if (UiKit.StyleSwitch(Loc.T(Config.ClassicHud ? "ui.hud_classic" : "ui.hud_wood")))
+        {
+            Config.ClassicHud = !Config.ClassicHud;
+            UiKit.Classic = Config.ClassicHud;
+            Config.StyleHintSeen = true;
+            Config.Save();
+        }
+
+        if (!Config.StyleHintSeen)
+            StyleHint(ImGui.GetItemRectMin(), ImGui.GetItemRectMax());
+
         ImGui.SameLine();
         // Cambio de idioma de un clic, sin entrar en los ajustes.
         var other = Loc.Current == Language.Spanish ? Language.English : Language.Spanish;
@@ -385,6 +410,13 @@ public sealed partial class MainWindow : Window, IDisposable
         // Diarias brilla y parpadea si hay premios por recoger.
         var dailyTab = Array.FindIndex(Tabs, x => x.Key == "tab.daily");
         tab = PillTabs("maintabs", labels, tab, Sim.Dailies.AnyToClaim ? dailyTab : -1);
+        // Al salir del huerto se apagan «probar adorno» y «mover adornos» (si no, siguen puestos al volver).
+        if (tab != GardenTab)
+        {
+            gardenTry = null;
+            gardenArranging = false;
+        }
+
         ImGui.Separator();
         ImGui.Spacing();
 
@@ -440,7 +472,7 @@ public sealed partial class MainWindow : Window, IDisposable
         AwayBanner();
 
         Section(Loc.T("act.feed"), FontAwesomeIcon.Utensils);
-        var foods = Catalog.Foods.Where(f => Sim.PantryCount(f.Id) > 0).ToList();
+        var foods = Catalog.PantryFoods.Where(f => Sim.PantryCount(f.Id) > 0).ToList();
         if (foods.Count == 0 && Garden.Data.Basket.Count == 0)
             ImGui.TextColored(Dim, Loc.T("act.no_food"));
         IconGrid(foods.Select(f => f.Id), icon, id => Show(Sim.Feed(id)), id => FoodTip(id), id => $"x{Sim.PantryCount(id)}");
@@ -547,10 +579,10 @@ public sealed partial class MainWindow : Window, IDisposable
                 var got = Sim.Has(item.Id);
                 ImGui.TextColored(got ? Good : Dim, got ? Loc.T("shop.owned") : Loc.T("shop.locked", AchievementName(item.Achievement)));
             }
-            else if (item.Collector)
+            else if (item.CodeOnly)
             {
                 var got = Sim.Has(item.Id);
-                ImGui.TextColored(got ? Good : Collector, got ? Loc.T("shop.owned") : Loc.T("shop.collector"));
+                ImGui.TextColored(got ? Good : Collector, got ? Loc.T("shop.owned") : Loc.T(item.Secret ? "shop.secret" : "shop.collector"));
             }
             else if (item.AdvPlace != null)
             {
@@ -614,6 +646,8 @@ public sealed partial class MainWindow : Window, IDisposable
         var text = string.Join(" · ", parts);
         if (f.Boost)
             text += " · " + Loc.T("shop.boost", Hours(f.CooldownHours));
+        if (f.Homemade)
+            text += " · " + Loc.T("shop.homemade");
         return f.Sweet ? text + " · " + Loc.T("shop.sweet") : text;
     }
 
@@ -976,7 +1010,7 @@ public sealed partial class MainWindow : Window, IDisposable
                 pose.Eyes = Eyes.Happy;
                 pose.Sway = MathF.Sin(Time + (int)form) * 0.2f;
                 dl.PushClipRect(pos, pos + size, true);
-                MogPainter.Draw(new Vg(dl, pos + new Vector2(size.X / 2, size.Y - (6 * S)), 0.42f * S), MogLook.Default with { Form = form }, pose, Time);
+                MogPainter.Draw(new Vg(dl, pos + new Vector2(size.X / 2, size.Y - (6 * S)), 0.42f * S), MogLook.Default with { Form = form, Ascended = Sim.Profile.FormsAscended?.Contains(form) ?? false }, pose, Time);
                 dl.PopClipRect();
             }
             else
@@ -986,7 +1020,7 @@ public sealed partial class MainWindow : Window, IDisposable
             }
 
             if (ImGui.IsItemHovered())
-                UiKit.WrapTip(got ? Loc.T("form." + form) : Loc.T("achv.album_unknown"));
+                UiKit.WrapTip(got ? (Sim.Profile.FormsAscended?.Contains(form) ?? false) ? Loc.T("form.ascended", Loc.T("form." + form)) : Loc.T("form." + form) : Loc.T("achv.album_unknown"));
         }
     }
 

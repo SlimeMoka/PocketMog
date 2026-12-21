@@ -54,7 +54,13 @@ public sealed class SettingsWindow : Window
     /// <summary>Solo con el personaje dentro del juego.</summary>
     public override bool DrawConditions() => Plugin.InGame;
 
-    public override void PreDraw() => WindowName = $"Pocket Mog · {Loc.T("tab.settings")}###PocketMogSettings";
+    public override void PreDraw()
+    {
+        WindowName = $"Pocket Mog · {Loc.T("tab.settings")}###PocketMogSettings";
+        UiKit.PushTheme();
+    }
+
+    public override void PostDraw() => UiKit.PopTheme();
 
     public override void Draw()
     {
@@ -171,7 +177,7 @@ public sealed class SettingsWindow : Window
         ImGui.SameLine();
         if ((ImGui.Button(Loc.T("set.redeem_button")) || enter) && Sim.Pet.Created)
         {
-            var result = RedeemCodes.Redeem(Sim, redeemCode, out var nuts, out var stamps, out var items, out var farmLevel, out var fullEnergy, out var adventureDone, out var adventureLevel, out var butler);
+            var result = RedeemCodes.Redeem(Sim, redeemCode, out var nuts, out var stamps, out var items, out var farmLevel, out var fullEnergy, out var adventureDone, out var adventureLevel, out var butler, out var thanks);
             var gifts = new System.Collections.Generic.List<string>();
             if (nuts > 0)
                 gifts.Add(Loc.T("redeem.nuts", nuts));
@@ -193,7 +199,7 @@ public sealed class SettingsWindow : Window
                 gifts.Add(Loc.T("redeem.adv_level", Loc.T("adv.role." + Sim.Adventure.Data.Role), Sim.Adventure.Level()));
             redeemMessage = result switch
             {
-                RedeemResult.Ok => gifts.Count == 0 ? Loc.T("set.redeem_nothing") : Loc.T("set.redeem_ok", string.Join(", ", gifts)),
+                RedeemResult.Ok => gifts.Count == 0 ? Loc.T("set.redeem_nothing") : Loc.T("set.redeem_ok", string.Join(", ", gifts)) + (thanks != null ? "\n" + Loc.T(thanks) : string.Empty),
                 RedeemResult.Used => Loc.T("set.redeem_used"),
                 _ => Loc.T("set.redeem_bad"),
             };
@@ -208,7 +214,8 @@ public sealed class SettingsWindow : Window
         if (!Sim.Pet.Created)
             ImGui.TextColored(Dim, Loc.T("set.redeem_nomog"));
         else if (redeemMessage != null)
-            ImGui.TextColored(redeemOk ? Good : Bad, redeemMessage);
+            using (ImRaii.PushColor(ImGuiCol.Text, redeemOk ? Good : Bad))
+                ImGui.TextWrapped(redeemMessage);
 
         DrawBackups();
         return changed;
@@ -412,7 +419,13 @@ public sealed class SettingsWindow : Window
         if (Sim.Pet.Created)
         {
             ImGui.TextWrapped(Loc.T("set.newegg.desc", Sim.Pet.Name));
-            if (newEggStep == 0)
+            if (Sim.Adventure.Away)
+            {
+                // De aventura no: el huevo nuevo heredaría el viaje.
+                newEggStep = 0;
+                ImGui.TextColored(Dim, Loc.T("set.newegg_away", Sim.Pet.Name));
+            }
+            else if (newEggStep == 0)
             {
                 if (IconButton(FontAwesomeIcon.Egg, Loc.T("set.newegg")))
                     newEggStep = 1;

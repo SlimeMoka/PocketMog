@@ -177,6 +177,7 @@
     "set.alerts": "Avisar en el chat cuando necesite algo",
     "set.reactions": "Que reaccione a lo que pasa en el juego",
     "set.reset": "Empezar de nuevo",
+    "set.newegg_away": "{0} está de aventura. Para empezar con un pompón nuevo, espera a que vuelva o hazle volver.",
     "set.newegg": "Nuevo pompón",
     "set.newegg.desc": "Despide a {0} y cría otro moogle desde un pompón. Conservas nueces de oro, objetos, logros y el álbum (si era adulto, su forma queda en el álbum).",
     "set.newegg.confirm": "¿Seguro que quieres despedirte de {0}?",

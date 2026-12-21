@@ -47,7 +47,7 @@ public static partial class GardenPainter
         "cieldalaes_pineapple" => (Vg.Col(240, 190, 60), Vg.Col(70, 150, 80)),
         "allagan_melon" => (Vg.Col(110, 210, 200), Vg.Col(70, 120, 130)),
         "starlight_cherry" => (Vg.Col(225, 40, 90), Vg.Col(70, 140, 115)),
-        _ => (Vg.Col(200, 200, 200), Vg.Col(90, 160, 80)),
+        _ => SeasonColors(id),
     };
 
     public static uint QualityColor(CropQuality q) => q switch

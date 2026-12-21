@@ -18,6 +18,7 @@ public sealed class Plugin : IDalamudPlugin
     public Plugin()
     {
         Config = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
+        UI.UiKit.Classic = Config.ClassicHud;
         // Solo hay español e inglés: un idioma antiguo guardado (francés, alemán...) pasa a inglés.
         if (Config.Language is { } saved && !Enum.IsDefined(saved))
             Config.Language = Language.English;

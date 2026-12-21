@@ -1,5 +1,6 @@
 using System;
 using System.Numerics;
+using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
@@ -64,6 +65,80 @@ public static class ItemPainter
         var glint = 0.5f + (0.5f * MathF.Sin(time * 2.2f));
         v.Star(8, -10, 2.5f + (1.5f * glint), Vg.Col(255, 255, 230, (int)(140 + (115 * glint))), time * 0.8f);
     }
+    /// <summary>
+    /// Plato cocinado: cuenco, plato o vaso con el ingrediente principal encima (dibujado como en el huerto),
+    /// un toque del segundo ingrediente y vapor si es caliente.
+    /// </summary>
+    private static void Dish(Vg v, RecipeDef r, float time)
+    {
+        var main = r.Needs[0].Crop;
+        var side = r.Needs.Length > 1 ? r.Needs[1].Crop : main;
+        var hue = GardenCatalog.Get(main)?.Hue ?? 0.1f;
+        var tint = Vg.Hsv(hue, 0.55f, 0.9f);
+        switch (r.Style)
+        {
+            case DishStyle.Bowl:
+            {
+                // Cuenco con caldo del color del ingrediente y vapor.
+                v.Ellipse(0, 0, 13, 4, Vg.Darken(tint, 0.15f), L, 1.2f);
+                v.Poly(new Vector2[] { new(-14, 0), new(14, 0), new(9, 11), new(-9, 11) }, Vg.Col(245, 240, 230), L, 1.4f);
+                v.Line(-11, 4, 11, 4, Vg.Col(200, 80, 70), 1.6f);
+                var p = v;
+                p.Scale *= 0.42f;
+                p.Origin = v.P(-4, -3);
+                GardenPainter.Produce(p, main, time);
+                var q = v;
+                q.Scale *= 0.32f;
+                q.Origin = v.P(6, -2);
+                GardenPainter.Produce(q, side, time + 1);
+                Steam(v, time);
+                break;
+            }
+
+            case DishStyle.Glass:
+            {
+                // Vaso o copa con el zumo o el postre y una pajita.
+                v.Poly(new Vector2[] { new(-8, -10), new(8, -10), new(6, 12), new(-6, 12) }, Vg.Col(225, 240, 250, 150), L, 1.3f);
+                v.Poly(new Vector2[] { new(-7.4f, -4), new(7.4f, -4), new(5.8f, 11), new(-5.8f, 11) }, tint);
+                v.Ellipse(-3, -1, 1.5f, 4, Vg.Col(255, 255, 255, 120));
+                v.Line(3, -6, 8, -16, Vg.Col(230, 80, 110), 2);
+                var p = v;
+                p.Scale *= 0.36f;
+                p.Origin = v.P(-5, -9);
+                GardenPainter.Produce(p, side, time);
+                break;
+            }
+
+            default:
+            {
+                // Plato llano con el ingrediente principal y una hojita.
+                v.Ellipse(0, 7, 15, 5, Vg.Col(240, 240, 245), L, 1.3f);
+                v.Ellipse(0, 6, 10, 3, Vg.Col(225, 225, 235));
+                var p = v;
+                p.Scale *= 0.5f;
+                p.Origin = v.P(-2, 4);
+                GardenPainter.Produce(p, main, time);
+                var q = v;
+                q.Scale *= 0.34f;
+                q.Origin = v.P(8, 5);
+                GardenPainter.Produce(q, side, time + 1);
+                v.Ellipse(-10, 4, 3, 1.5f, Vg.Col(110, 190, 80));
+                break;
+            }
+        }
+    }
+
+    /// <summary>Tres hilos de vapor que suben ondulando.</summary>
+    private static void Steam(Vg v, float time)
+    {
+        for (var i = -1; i <= 1; i++)
+        {
+            var ph = (time * 1.6f) + i;
+            var a = (int)(110 + (MathF.Sin(ph) * 50));
+            v.Curve(i * 5, -6, (i * 5) + (MathF.Sin(ph * 1.3f) * 4), -12, i * 5, -18, Vg.Col(255, 255, 255, a), 1.4f);
+        }
+    }
+
     public static void Food(Vg v, string id, float time)
     {
         if (id.StartsWith("crop:", StringComparison.Ordinal))
@@ -71,6 +146,12 @@ public static class ItemPainter
             var c = v;
             c.Scale *= 0.8f;
             GardenPainter.Produce(c, id[5..], time);
+            return;
+        }
+
+        if (CookingCatalog.OfDish(id) is { } recipe)
+        {
+            Dish(v, recipe, time);
             return;
         }
 
@@ -633,7 +714,7 @@ public static class ItemPainter
                 if (!icon)
                 {
                     var f = (time * 0.4f) % 1;
-                    v.Text(14 + (f * 10), -80 - (f * 26), "♪", Vg.Col(120, 80, 160, (int)(255 * (1 - f))), 18);
+                    PaissaPainter.NoteAt(v, 14 + (f * 10), -80 - (f * 26), Vg.Col(120, 80, 160, (int)(255 * (1 - f))), 18);
                 }
 
                 break;
@@ -801,7 +882,7 @@ public static class ItemPainter
                 if (!icon)
                 {
                     var f = (time * 0.5f) % 1;
-                    v.Text(20 + (f * 8), -84 - (f * 20), "♫", Vg.Col(120, 80, 160, (int)(255 * (1 - f))), 16);
+                    PaissaPainter.NoteAt(v, 20 + (f * 8), -84 - (f * 20), Vg.Col(120, 80, 160, (int)(255 * (1 - f))), 16, twin: true);
                 }
 
                 break;

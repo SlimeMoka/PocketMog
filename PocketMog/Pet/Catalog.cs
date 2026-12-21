@@ -136,6 +136,12 @@ public sealed record ItemDef(string Id, ItemKind Kind, int Price)
     /// <summary>Solo de la Edición Coleccionista (se consigue con un código de canje): se ve en la tienda, pero no se compra.</summary>
     public bool Collector { get; init; }
 
+    /// <summary>Regalo de un código secreto: no se vende, se ve en la tienda como «solo con un código» y no cuenta para los logros.</summary>
+    public bool Secret { get; init; }
+
+    /// <summary>Solo se consigue con un código (Edición Coleccionista o código secreto).</summary>
+    public bool CodeOnly => Collector || Secret;
+
     /// <summary>Precio en sellos kupo: solo se vende en el Bazar Kupo (tienda especial), no por nueces.</summary>
     public int StampPrice { get; init; }
 
@@ -146,7 +152,10 @@ public sealed record ItemDef(string Id, ItemKind Kind, int Price)
 
     public bool Boost => CooldownHours > 0;
 
-    public bool Starter => Price == 0 && Achievement == null && !Found && !Collector && !Special && AdvPlace == null;
+    /// <summary>Plato cocinado en el huerto (no se vende en la tienda): además da un poco más de cariño.</summary>
+    public bool Homemade { get; init; }
+
+    public bool Starter => Price == 0 && Achievement == null && !Found && !CodeOnly && !Special && AdvPlace == null;
 
     public string NameKey => "item." + Id;
 }
@@ -160,7 +169,7 @@ public static class Catalog
         new("carrot", ItemKind.Food, 12) { Hunger = 16, Happy = 1, Health = 4 },
         new("bread", ItemKind.Food, 15) { Hunger = 25, Happy = 2 },
         new("milk", ItemKind.Food, 15) { Hunger = 12, Happy = 3, Health = 3, Energy = 3 },
-        new("tea", ItemKind.Food, 18) { Hunger = 5, Happy = 5, Energy = 8, CooldownHours = 0.5f },
+        new("tea", ItemKind.Food, 30) { Hunger = 5, Happy = 5, Energy = 8, CooldownHours = 0.5f },
         new("onigiri", ItemKind.Food, 20) { Hunger = 28, Happy = 3 },
         new("fish", ItemKind.Food, 25) { Hunger = 30, Happy = 4, Health = 3 },
         new("salad", ItemKind.Food, 30) { Hunger = 20, Happy = 1, Health = 10 },
@@ -176,7 +185,7 @@ public static class Catalog
         new("coffee", ItemKind.Food, 60) { Hunger = 2, Happy = 3, Energy = 30, CooldownHours = 4 },
         new("energy_drink", ItemKind.Food, 120) { Happy = 5, Health = -3, Energy = 50, CooldownHours = 8 },
         // Más energía = más espera (la espera es la misma para todas: tomar una bloquea las demás ese tiempo).
-        new("tea_green", ItemKind.Food, 25) { Happy = 2, Energy = 8, CooldownHours = 0.5f },
+        new("tea_green", ItemKind.Food, 22) { Happy = 2, Energy = 8, CooldownHours = 0.5f },
         new("energy_bar", ItemKind.Food, 35) { Hunger = 6, Energy = 12, CooldownHours = 1 },
         new("trail_mix", ItemKind.Food, 45) { Hunger = 8, Happy = 2, Energy = 16, CooldownHours = 1.5f },
         new("choco_bar", ItemKind.Food, 55) { Hunger = 4, Happy = 6, Health = -1, Energy = 20, CooldownHours = 2 },
@@ -202,7 +211,7 @@ public static class Catalog
         new("toy_bubbles", ItemKind.Toy, 160) { Happy = 18, Energy = 5 },
         new("toy_plush", ItemKind.Toy, 260) { Happy = 22, Energy = 3 },
         new("toy_drum", ItemKind.Toy, 330) { Happy = 24, Energy = 10 },
-        new("toy_kite", ItemKind.Toy, 390) { Happy = 28, Energy = 14 },
+        new("toy_kite", ItemKind.Toy, 360) { Happy = 30, Energy = 8 },
         new("toy_duck", ItemKind.Toy, 0) { Happy = 25, Energy = 4, Achievement = "clean_25" },
 
         // Bazar Kupo.
@@ -315,6 +324,7 @@ public static class Catalog
         new("bg_in_throne", ItemKind.Background, 1950),
         new("bg_in_crystal", ItemKind.Background, 2450),
         new("bg_in_royal", ItemKind.Background, 3250),
+        new("bg_tonberry", ItemKind.Background, 0) { Secret = true },
         new("bg_marble", ItemKind.Background, 0) { Collector = true },
 
         // Zonas de Eorzea: dos escenas por sitio («a» panorámica, «b» rincón).
@@ -551,6 +561,12 @@ public static class Catalog
     public static readonly ItemDef[] Titles =
     {
         new("title_none", ItemKind.Title, 0),
+        new("title_friend_pukla", ItemKind.Title, 0) { Achievement = "friend_pukla" },
+        new("title_friend_mogtaro", ItemKind.Title, 0) { Achievement = "friend_mogtaro" },
+        new("title_friend_kupalo", ItemKind.Title, 0) { Achievement = "friend_kupalo" },
+        new("title_friend_momimo", ItemKind.Title, 0) { Achievement = "friend_momimo" },
+        new("title_friend_pomkin", ItemKind.Title, 0) { Achievement = "friend_pomkin" },
+        new("title_friend_moppo", ItemKind.Title, 0) { Achievement = "friend_moppo" },
         new("title_little", ItemKind.Title, 0) { Achievement = "hatch" },
         new("title_cuddly", ItemKind.Title, 0) { Achievement = "pet_25" },
         new("title_glutton", ItemKind.Title, 0) { Achievement = "feed_500" },
@@ -618,7 +634,7 @@ public static class Catalog
     {
         new("tree_lemon", ItemKind.GardenTree, 450),
         new("tree_apple", ItemKind.GardenTree, 650),
-        new("tree_orange", ItemKind.GardenTree, 800),
+        new("tree_orange", ItemKind.GardenTree, 550),
         new("tree_plum", ItemKind.GardenTree, 0) { Achievement = "orchard_harvest_10" },
         new("tree_cherry", ItemKind.GardenTree, 0) { Achievement = "garden_tree_10" },
         new("tree_cloud", ItemKind.GardenTree, 0) { Achievement = "garden_squash_500" },
@@ -628,8 +644,30 @@ public static class Catalog
         new("tree_crystal", ItemKind.GardenTree, 0) { AdvPlace = "crystalcave" },
     };
 
+    /// <summary>Platos de la cocina del huerto: solo se consiguen cocinando (ver <see cref="CookingCatalog"/>).</summary>
+    public static readonly ItemDef[] Dishes =
+    {
+        new("dish_veggie_soup", ItemKind.Food, 0) { Homemade = true, Hunger = 45, Happy = 8, Health = 12 },
+        new("dish_tomato_salad", ItemKind.Food, 0) { Homemade = true, Hunger = 25, Happy = 6, Health = 18 },
+        new("dish_farm_stew", ItemKind.Food, 0) { Homemade = true, Hunger = 60, Happy = 12, Energy = 6 },
+        new("dish_fruit_tart", ItemKind.Food, 0) { Homemade = true, Hunger = 22, Happy = 30, Health = 2, Sweet = true },
+        new("dish_orange_juice", ItemKind.Food, 0) { Homemade = true, Hunger = 6, Happy = 8, Energy = 22, CooldownHours = 2 },
+        new("dish_eggplant_gratin", ItemKind.Food, 0) { Homemade = true, Hunger = 55, Happy = 18, Health = 8 },
+        new("dish_royal_parfait", ItemKind.Food, 0) { Homemade = true, Hunger = 18, Happy = 42, Health = 3, Sweet = true },
+        new("dish_mandrake_curry", ItemKind.Food, 0) { Homemade = true, Hunger = 75, Happy = 22, Health = 10, Energy = 12 },
+        new("dish_melon_sorbet", ItemKind.Food, 0) { Homemade = true, Hunger = 10, Happy = 35, Energy = 14, Sweet = true },
+        new("dish_pineapple_rice", ItemKind.Food, 0) { Homemade = true, Hunger = 60, Happy = 16, Health = 6 },
+        new("dish_spring_salad", ItemKind.Food, 0) { Homemade = true, Hunger = 30, Happy = 14, Health = 16 },
+        new("dish_summer_skewers", ItemKind.Food, 0) { Homemade = true, Hunger = 50, Happy = 16, Energy = 6 },
+        new("dish_pumpkin_soup", ItemKind.Food, 0) { Homemade = true, Hunger = 55, Happy = 18, Health = 8 },
+        new("dish_winter_hotpot", ItemKind.Food, 0) { Homemade = true, Hunger = 65, Happy = 16, Health = 10, Energy = 8 },
+    };
+
+    /// <summary>Todo lo que puede estar en la despensa: la comida de la tienda y los platos cocinados.</summary>
+    public static IEnumerable<ItemDef> PantryFoods => Foods.Concat(Dishes);
+
     public static readonly IReadOnlyDictionary<string, ItemDef> ById =
-        Foods.Concat(Toys).Concat(Furniture).Concat(Backgrounds).Concat(Skins).Concat(Titles).Concat(GardenDecor).Concat(GardenTrees)
+        Foods.Concat(Dishes).Concat(Toys).Concat(Furniture).Concat(Backgrounds).Concat(Skins).Concat(Titles).Concat(GardenDecor).Concat(GardenTrees)
             .GroupBy(i => i.Id).ToDictionary(g => g.Key, g => g.First()); // un id repetido no debe impedir que cargue el plugin
 
     public static ItemDef? Get(string? id) => id == null ? null : ById.TryGetValue(id, out var def) ? def : FindCatalog.Item(id);

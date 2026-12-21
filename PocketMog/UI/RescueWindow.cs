@@ -68,7 +68,10 @@ public sealed class RescueWindow : Window
         WindowName = $"Pocket Mog · {Loc.T(confirm != null ? "rescue.confirm_title" : "rescue.title")}###PocketMogRescue";
         var vp = ImGui.GetMainViewport();
         ImGui.SetNextWindowPos(vp.GetCenter(), ImGuiCond.Appearing, new Vector2(0.5f));
+        UiKit.PushTheme();
     }
+
+    public override void PostDraw() => UiKit.PopTheme();
 
     public override void Draw()
     {

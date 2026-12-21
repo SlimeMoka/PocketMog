@@ -83,6 +83,9 @@ public sealed class GearItem
     public int Hp { get; set; }
 
     public int Luck { get; set; }
+
+    /// <summary>Pieza del Bazar Kupo (su id en <see cref="BazaarGearCatalog"/>): crece con tu nivel y tiene una habilidad especial.</summary>
+    public string? Kupo { get; set; }
 }
 
 /// <summary>Algo que pasa durante la aventura, a una hora concreta desde la salida.</summary>
@@ -201,11 +204,17 @@ public sealed class AdventureResult
     /// <summary>Niveles de herida con los que volvió.</summary>
     public int Injured { get; set; }
 
+    /// <summary>Piezas de equipo que tuvo que dejar allí porque la bolsa estaba llena.</summary>
+    public int GearLeft { get; set; }
+
+    /// <summary>Cuándo volvió (para el historial).</summary>
+    public DateTime? BackUtc { get; set; }
+
     public bool Seen { get; set; }
 }
 
 /// <summary>Todo lo de las aventuras que se guarda con el moogle.</summary>
-public sealed class AdventureData
+public sealed partial class AdventureData
 {
     public Role Role { get; set; } = Role.Tank;
 
@@ -222,6 +231,9 @@ public sealed class AdventureData
     public ActiveAdventure? Active { get; set; }
 
     public AdventureResult? Last { get; set; }
+
+    /// <summary>Las últimas aventuras, de la más nueva a la más antigua (como mucho <see cref="AdventureCatalog.HistorySize"/>).</summary>
+    public List<AdventureResult> History { get; set; } = new();
 
     public int Count { get; set; }
 
@@ -329,6 +341,12 @@ public static class AdventureCatalog
 
     /// <summary>Hueco máximo de la bolsa de equipo.</summary>
     public const int BagSize = 60;
+
+    /// <summary>Aventuras que se guardan en el historial.</summary>
+    public const int HistorySize = 5;
+
+    /// <summary>Lo mínimo que tiene que durar un viaje del que le haces volver para contar como viaje (15 min).</summary>
+    public const double MinCountedHours = 0.25;
 
     /// <summary>Duraciones que se pueden elegir, en horas.</summary>
     public static readonly double[] Durations = { 0.5, 1, 2, 4, 8 };
@@ -601,6 +619,8 @@ public static class AdventureCatalog
         (Form.Grumpy or Form.Playful, Role.Melee) => 0.1f,
         (Form.Bard or Form.Courier, Role.Ranged) => 0.1f,
         (Form.Mage or Form.Dreamer, Role.Caster) => 0.1f,
+        (Form.Gardener, Role.Healer) => 0.1f,
+        (Form.Sweetheart, Role.Tank) => 0.1f,
         _ => 0f,
     };
 
@@ -628,7 +648,7 @@ public static class AdventureCatalog
 }
 
 /// <summary>Las aventuras del moogle: ficha, equipo, salida, lo que pasa y la vuelta.</summary>
-public sealed class AdventureSim
+public sealed partial class AdventureSim
 {
     private readonly PetSim sim;
     private readonly Random rng;
@@ -660,6 +680,7 @@ public sealed class AdventureSim
     /// <summary>Estadísticas del rol actual con el equipo y el bonus de la forma adulta.</summary>
     public (int Atk, int Mag, int Def, int Hp, int Luck, float Power) Stats(Role? forRole = null)
     {
+        RefreshKupoGear();
         var role = forRole ?? Data.Role;
         var (a, m, d, h, l) = AdventureCatalog.RoleStats(role, Level(role));
         foreach (var slot in Enum.GetValues<GearSlot>())
@@ -685,12 +706,12 @@ public sealed class AdventureSim
         return ((int)a, (int)m, (int)d, (int)h, (int)l, power);
     }
 
-    public float FormBonus(Role role) => sim.Pet.Stage == Stage.Adult ? AdventureCatalog.FormBonus(sim.Pet.Form, role) : 0;
+    /// <summary>Bonus de su forma adulta en ese rol; con la segunda evolución, un 5 % más en todos.</summary>
+    public float FormBonus(Role role) => sim.Pet.Stage == Stage.Adult ? AdventureCatalog.FormBonus(sim.Pet.Form, role) + (sim.Pet.Ascended ? 0.05f : 0) : 0;
 
     /// <summary>Fuerza frente a la del sitio (1 = justo para él).</summary>
     public float Ratio(PlaceDef place) => Stats().Power / AdventureCatalog.Difficulty(place.Level);
 
-    /// <summary>Probabilidad de ganar cada combate en ese sitio.</summary>
     /// <summary>Probabilidad de ganar cada combate (una herida leve la baja un poco).</summary>
     public float WinChance(PlaceDef place) => Math.Clamp(0.75f + ((Ratio(place) - 1) * 1.1f) + (Effect(Data.Role, SkillEffect.Win) / 100) - (0.05f * Data.Injury), 0.1f, 0.97f);
 
@@ -782,6 +803,9 @@ public sealed class AdventureSim
         if (SkillCatalog.Spec(Spec(role)) is { } spec)
             total += spec.Passive.Where(p => p.Effect == effect).Sum(p => p.Value);
 
+        // Habilidades especiales del equipo del Bazar Kupo.
+        total += KupoPerks(role, effect);
+
         // Comida de aventura que se ha comido hace poco.
         total += ActiveBuffs.Where(b => b.Effect == effect).Sum(b => b.Value);
         return total;
@@ -846,6 +870,8 @@ public sealed class AdventureSim
     public string? CantGo()
     {
         var pet = sim.Pet;
+        if (Data.Tower != null)
+            return "adv.why_tower";
         if (Away)
             return "adv.why_away";
         if (!pet.Created || pet.Stage is Stage.Egg or Stage.Baby)
@@ -879,7 +905,8 @@ public sealed class AdventureSim
         var rescue = Effect(role, SkillEffect.Rescue) / 100;
         var heal = Math.Min(0.6f, Effect(role, SkillEffect.Heal) / 100);
         rareBoost = 1 + (Effect(role, SkillEffect.Rare) / 100);
-        var count = Math.Clamp((int)Math.Round(3 + (hours * 3.2)), 4, 28);
+        // Los sucesos van según las horas (3,5 por hora): un viaje corto no rinde más por hora que uno largo.
+        var count = Math.Clamp((int)Math.Round(hours * 3.5, MidpointRounding.AwayFromZero), 2, 28);
         var adv = new ActiveAdventure { Place = place.Id, Hours = hours, Role = role, StartUtc = sim.Now };
         var level = Level();
         var xpWin = 6 + (place.Level * 2);
@@ -1064,10 +1091,12 @@ public sealed class AdventureSim
             return FinishNow();
 
         var xpWin = 6 + (place.Level * 2);
-        var xp = done.Sum(e => e.Kind switch { AdvEventKind.Win => xpWin, AdvEventKind.Find => 3, AdvEventKind.Lose => 0, AdvEventKind.Choice => e.Xp, _ => 2 });
+        // La experiencia de las preguntas ya lleva sus bonus: se suma aparte para no multiplicarla dos veces.
+        var xp = done.Sum(e => e.Kind switch { AdvEventKind.Win => xpWin, AdvEventKind.Find => 3, AdvEventKind.Lose => 0, AdvEventKind.Choice => 0, _ => 2 });
+        var choiceXp = done.Where(e => e.Kind == AdvEventKind.Choice).Sum(e => e.Xp);
         if (Level(a.Role) > place.Level + 10)
             xp = Math.Max(done.Count > 0 ? 1 : 0, xp / 3);
-        a.Xp = (int)(xp * (1 + FormBonus(a.Role) + (Effect(a.Role, SkillEffect.Xp) / 100)));
+        a.Xp = (int)(xp * (1 + FormBonus(a.Role) + (Effect(a.Role, SkillEffect.Xp) / 100))) + choiceXp;
         a.Events = done;
         a.Wounds = done.Count(e => (e.Kind == AdvEventKind.Lose || e.Hurt) && !e.Healed);
         a.Outcome = AdvOutcome.Recalled;
@@ -1190,9 +1219,10 @@ public sealed class AdventureSim
         var q = quality switch { CropQuality.Gold => 1.6f, CropQuality.Silver => 1.25f, _ => 1f };
         var baseValue = effect switch
         {
-            SkillEffect.Win => 10f,
-            SkillEffect.Heal => 20f,
-            _ => 40f,
+            // La mitad que antes: con calidad oro, +32 % (antes +64 %, más que cualquier habilidad).
+            SkillEffect.Win => 5f,
+            SkillEffect.Heal => 10f,
+            _ => 20f,
         };
         return MathF.Round(baseValue * q);
     }
@@ -1403,8 +1433,12 @@ public sealed class AdventureSim
         a.Questions.Clear();
         var level0 = Level(a.Role);
         var loot = a.Outcome == AdvOutcome.Fail ? new List<GearItem>() : a.Events.Where(e => e.Loot != null).Select(e => e.Loot!).ToList();
+        // Con la bolsa llena, lo que no cabe se queda allí: solo se enseña lo que ha entrado, y se avisa del resto.
         var space = Math.Max(0, AdventureCatalog.BagSize - Data.Bag.Count);
-        Data.Bag.AddRange(loot.Take(space));
+        var kept = loot.Take(space).ToList();
+        var gearLeft = loot.Count - kept.Count;
+        loot = kept;
+        Data.Bag.AddRange(loot);
         var treasures = a.Outcome == AdvOutcome.Fail ? new List<string>() : a.Events.Where(e => e.Treasure != null).Select(e => e.Treasure!).ToList();
         foreach (var t in treasures)
             Data.Treasures[t] = TreasureCount(t) + 1;
@@ -1419,7 +1453,9 @@ public sealed class AdventureSim
             Data.PaissaParts.Add(pf);
         var xp = a.Outcome == AdvOutcome.Fail ? a.Xp / 3 : a.Xp;
         Data.Xp[a.Role] = Math.Min(AdventureCatalog.XpFor(AdventureCatalog.MaxLevel), Data.Xp.GetValueOrDefault(a.Role) + xp);
-        Data.Count++;
+        // Salir y hacerle volver al momento no cuenta como viaje (para las diarias y los logros de viajes).
+        if (a.Outcome != AdvOutcome.Recalled || a.Hours >= AdventureCatalog.MinCountedHours)
+            Data.Count++;
         if (a.Outcome == AdvOutcome.Success)
         {
             Data.Successes++;
@@ -1427,6 +1463,7 @@ public sealed class AdventureSim
         }
 
         Data.WinsTotal += a.Events.Count(e => e.Kind == AdvEventKind.Win);
+        CountBestiary(a);
         Data.TreasuresFound += treasures.Count;
         foreach (var t in treasures)
             Data.TreasuresSeen.Add(t);
@@ -1481,9 +1518,15 @@ public sealed class AdventureSim
             Furniture = furnFound,
             // Si ya tiene al Paissa, el objeto no se guarda: tampoco se enseña.
             Paissa = sim.Garden.Data.Butler ? null : paissaFound,
+            GearLeft = gearLeft,
+            BackUtc = sim.Now,
             Love = pet.Affection - before,
             Injured = injured,
         };
+        Data.History ??= new();
+        Data.History.Insert(0, Data.Last);
+        if (Data.History.Count > AdventureCatalog.HistorySize)
+            Data.History.RemoveRange(AdventureCatalog.HistorySize, Data.History.Count - AdventureCatalog.HistorySize);
         Data.Active = null;
         sim.Touch();
         return true;

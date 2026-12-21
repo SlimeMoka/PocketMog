@@ -192,6 +192,28 @@ public static class PaissaPainter
     {
         switch (id)
         {
+            case "bu_shoes":
+                // Zapatillas de paseo: dos zapatillas rojas con cordones.
+                for (var s = -1; s <= 1; s += 2)
+                {
+                    var ox = s * 6f;
+                    var oy = s * -2f;
+                    v.Ellipse(ox + 1, oy + 3, 8, 4.5f, Vg.Col(220, 70, 70), Ink, 1.2f);
+                    v.Rect(ox - 6, oy + 5, ox + 9, oy + 7.5f, Vg.Col(250, 248, 240), Ink, 1f);
+                    v.Line(ox - 2, oy, ox + 2, oy + 1, Vg.Col(255, 255, 255), 1.2f);
+                }
+
+                break;
+            case "bu_lens":
+                // Lupa de jardinero con un bichito al lado.
+                v.Line(4, 4, 11, 11, Vg.Col(120, 80, 45), 3f);
+                v.Circle(-2, -2, 8, Vg.Col(190, 225, 245, 160), Vg.Col(90, 95, 110), 2f);
+                v.Ellipse(-5, -5, 2.5f, 1.5f, Vg.Col(255, 255, 255, 200));
+                v.Circle(-1, 0, 2.2f, Vg.Col(90, 160, 70));
+                break;
+            case "bu_can":
+                GardenPainter.WateringCan(new Vg(v.Dl, v.P(4, 2), v.Scale * 0.85f), -0.2f + (MathF.Sin(t * 2) * 0.05f));
+                break;
             case "pp_whistle":
                 // Silbato plateado con cordón.
                 v.Curve(-10, -4, -14, 8, -4, 10, Vg.Col(200, 60, 60), 1.6f);
@@ -256,6 +278,32 @@ public static class PaissaPainter
         v.Ellipse(x, y, 2.6f, 2, col);
         v.Line(x + 2.3f, y, x + 2.3f, y - 8, col, 1.4f);
         v.Curve(x + 2.3f, y - 8, x + 6, y - 6, x + 5, y - 3, col, 1.4f);
+    }
+
+    /// <summary>
+    /// Nota musical dibujada, para usarla donde antes había un texto «♪» o «♫» (la fuente del juego no los tiene).
+    /// (<paramref name="x"/>, <paramref name="y"/>) es la esquina de arriba a la izquierda, como la de un texto de <paramref name="size"/>.
+    /// </summary>
+    internal static void NoteAt(Vg v, float x, float y, uint col, float size, bool twin = false)
+    {
+        var k = size / 16f;
+        var hx = x + (4 * k);
+        var hy = y + (13 * k);
+        var top = y + (2 * k);
+        if (twin)
+        {
+            var hx2 = hx + (8 * k);
+            v.Ellipse(hx, hy, 3 * k, 2.3f * k, col);
+            v.Ellipse(hx2, hy - (2 * k), 3 * k, 2.3f * k, col);
+            v.Line(hx + (2.7f * k), hy, hx + (2.7f * k), top + (2 * k), col, 1.5f * k);
+            v.Line(hx2 + (2.7f * k), hy - (2 * k), hx2 + (2.7f * k), top, col, 1.5f * k);
+            v.Line(hx + (2.7f * k), top + (2 * k), hx2 + (2.7f * k), top, col, 2.4f * k);
+            return;
+        }
+
+        v.Ellipse(hx, hy, 3 * k, 2.3f * k, col);
+        v.Line(hx + (2.7f * k), hy, hx + (2.7f * k), top, col, 1.5f * k);
+        v.Curve(hx + (2.7f * k), top, hx + (7 * k), top + (2.5f * k), hx + (6 * k), top + (6 * k), col, 1.5f * k);
     }
 
     private static Vector2[] RotEllipse(Vector2 c, float rx, float ry, float rot)

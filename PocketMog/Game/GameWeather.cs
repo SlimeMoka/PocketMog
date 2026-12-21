@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Dalamud.Game;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -30,7 +31,8 @@ public static unsafe class GameWeather
                     RainIds.Add((byte)row.RowId);
             }
 
-            foreach (var row in data.GetExcelSheet<Lumina.Excel.Sheets.Weather>())
+            // Nombres en inglés: el juego no está en español, así que se traducen con los textos del plugin (Key).
+            foreach (var row in data.GetExcelSheet<Lumina.Excel.Sheets.Weather>(ClientLanguage.English))
             {
                 if (row.RowId <= byte.MaxValue)
                     Names[(byte)row.RowId] = row.Name.ExtractText();
@@ -57,6 +59,12 @@ public static unsafe class GameWeather
 
     public static bool IsRaining(byte weather) => RainIds.Contains(weather);
 
-    /// <summary>Nombre del tiempo en el idioma del juego (vacío si no hay).</summary>
-    public static string NameOf(byte weather) => Names.TryGetValue(weather, out var n) ? n : string.Empty;
+    /// <summary>Nombre del tiempo en el idioma del plugin (vacío si no hay). Si falta su traducción, sale en inglés.</summary>
+    public static string NameOf(byte weather)
+    {
+        if (!Names.TryGetValue(weather, out var en) || en.Length == 0)
+            return string.Empty;
+        var key = "wx." + new string(en.ToLowerInvariant().Where(char.IsLetter).ToArray());
+        return Localization.Loc.Has(key) ? Localization.Loc.T(key) : en;
+    }
 }

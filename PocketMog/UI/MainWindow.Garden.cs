@@ -57,7 +57,7 @@ public sealed partial class MainWindow
         }
         else if (clicked >= 0)
             SmartPlot(clicked);
-        else if (GardenScene.RightClicked >= 0)
+        else if (GardenScene.RightClicked >= 0 && GardenScene.RightClicked < Garden.OpenPlots)
         {
             plotMenu = GardenScene.RightClicked;
             ImGui.OpenPopup("##plotmenu");
@@ -213,21 +213,31 @@ public sealed partial class MainWindow
         ImGui.TextColored(energy < 15 ? Bad : Dim, Loc.T("garden.energy_now", Sim.Pet.Name, energy));
         if (ImGui.IsItemHovered())
             UiKit.WrapTip(Loc.T("garden.costs_tip", Garden.PlantEnergy, Garden.WaterEnergy, Garden.HarvestEnergy, Garden.CureEnergy, Garden.ClearEnergy, Garden.FertilizeEnergy));
+        ImGui.TextColored(new Vector4(0.6f, 0.9f, 0.6f, 1), Loc.T("season.now", Loc.T(Seasons.Key(Seasons.Now))));
         var weather = GameWeather.NameOf(Service.Weather);
         if (weather.Length > 0)
             ImGui.TextColored(Service.Raining ? new Vector4(0.65f, 0.82f, 1, 1) : Dim, Loc.T(Service.Raining ? "garden.weather_rain" : "garden.weather", weather));
 
-        var sub = new (FontAwesomeIcon, string)[]
+        // Fichas del huerto, por grupos de color: cultivo (verde), casa (rosa, azul y turquesa), cocina (naranja) y vecinos (dorado).
+        var grow = Vg.Col(110, 190, 90);
+        var ripeNow = Enumerable.Range(0, Garden.OpenPlots).Count(Garden.IsRipe);
+        var freePoints = GardenSkills.PointsFree(Garden.Data);
+        var treesReady = Garden.Orchard.Sum(o => o.Ready);
+        var ordersReady = Garden.OrdersReady;
+        var tiles = new TileTab[]
         {
-            (FontAwesomeIcon.Seedling, Loc.T("garden.tab_plots")),
-            (FontAwesomeIcon.ShoppingBasket, Loc.T("garden.tab_seeds")),
-            (FontAwesomeIcon.BoxOpen, Loc.T("garden.tab_basket")),
-            (FontAwesomeIcon.PaintBrush, Loc.T("garden.tab_decor")),
-            (FontAwesomeIcon.ProjectDiagram, SkillsTabLabel()),
-            (FontAwesomeIcon.Tree, OrchardTabLabel()),
-            (FontAwesomeIcon.Feather, ButlerTabLabel()),
+            new(FontAwesomeIcon.Seedling, Loc.T("garden.tab_plots"), grow, ripeNow, ripeNow > 0 ? Loc.T("garden.tile_ripe", ripeNow) : null),
+            new(FontAwesomeIcon.ShoppingBasket, Loc.T("garden.tab_seeds"), grow),
+            new(FontAwesomeIcon.BoxOpen, Loc.T("garden.tab_basket"), grow),
+            new(FontAwesomeIcon.PaintBrush, Loc.T("garden.tab_decor"), Vg.Col(230, 130, 175)),
+            new(FontAwesomeIcon.ProjectDiagram, Loc.T("skills.tab"), Vg.Col(115, 160, 240), freePoints, freePoints > 0 ? SkillsTabLabel() : null, Old: SkillsTabLabel()),
+            new(FontAwesomeIcon.Tree, Loc.T("orchard.tab"), grow, treesReady, treesReady > 0 ? OrchardTabLabel() : null, Old: OrchardTabLabel()),
+            new(FontAwesomeIcon.Feather, ButlerTabLabel(), Vg.Col(90, 200, 190)),
+            new(FontAwesomeIcon.Fire, Loc.T("cook.tab"), Vg.Col(240, 145, 60)),
+            new(FontAwesomeIcon.ClipboardList, Loc.T("order.tab"), Vg.Col(225, 185, 80), ordersReady, ordersReady > 0 ? OrdersTabLabel() : null, Old: OrdersTabLabel()),
+            new(FontAwesomeIcon.Home, Loc.T("town.tab"), Vg.Col(170, 130, 235)),
         };
-        gardenSub = PillTabs("gardentabs", sub, gardenSub);
+        gardenSub = TileTabs("gardentabs", tiles, gardenSub);
         ImGui.Separator();
 
         using var child = ImRaii.Child("##gardenlist", Vector2.Zero, false);
@@ -255,6 +265,15 @@ public sealed partial class MainWindow
                 break;
             case ButlerSub:
                 DrawButler();
+                break;
+            case KitchenSub:
+                DrawKitchen();
+                break;
+            case OrdersSub:
+                DrawOrders();
+                break;
+            case TownSub:
+                DrawTown();
                 break;
             default:
                 DrawSkills();
@@ -490,6 +509,14 @@ public sealed partial class MainWindow
             ImGui.SameLine();
         }
 
+        if (p.ButlerSaved)
+        {
+            ImGui.TextColored(new Vector4(0.6f, 0.8f, 1f, 1f), Loc.T("butler.saved_short"));
+            if (ImGui.IsItemHovered())
+                UiKit.WrapTip(Loc.T("butler.saved_tip"));
+            ImGui.SameLine();
+        }
+
         if (p.Fertilized)
         {
             ImGui.TextColored(Good, Loc.T("garden.fertilized_short"));
@@ -565,11 +592,14 @@ public sealed partial class MainWindow
             }
 
             ImGui.TextColored(Dim, CropInfo(crop));
+            var outOfSeason = !Seasons.InSeason(crop);
+            if (crop.Season is { } season)
+                ImGui.TextColored(outOfSeason ? Dim : new Vector4(0.6f, 0.9f, 0.6f, 1), Loc.T(outOfSeason ? "season.seed_off" : "season.seed_on", Loc.T(Seasons.Key(season))));
             if (locked)
             {
                 ImGui.TextColored(Bad, Loc.T("garden.need_level", crop.Level));
             }
-            else
+            else if (!outOfSeason)
             {
                 NutIcon();
                 ImGui.SameLine();

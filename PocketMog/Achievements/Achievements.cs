@@ -50,7 +50,7 @@ public sealed record AchievementDef(string Id, Tier Tier, Badge Badge, Func<Save
 
 public static class AchievementList
 {
-    private static readonly Form[] AdultForms = { Form.Classic, Form.Chef, Form.Playful, Form.Scholar, Form.Adventurer, Form.Grumpy, Form.Royal, Form.Courier, Form.Bard, Form.Dreamer, Form.Mage };
+    private static readonly Form[] AdultForms = { Form.Classic, Form.Chef, Form.Playful, Form.Scholar, Form.Adventurer, Form.Grumpy, Form.Royal, Form.Courier, Form.Bard, Form.Dreamer, Form.Mage, Form.Gardener, Form.Sweetheart };
 
     /// <summary>Las 9 semillas nuevas del huerto.</summary>
     private static readonly string[] ExoticCrops = { "garlean_garlic", "honey_strawberry", "frost_turnip", "sylkis_bud", "la_noscean_orange", "royal_grape", "cieldalaes_pineapple", "allagan_melon", "starlight_cherry" };
@@ -79,6 +79,10 @@ public static class AchievementList
         FormA("form_bard", Tier.Gold, Badge.Star, Form.Bard),
         FormA("form_dreamer", Tier.Gold, Badge.Moon, Form.Dreamer),
         FormA("form_mage", Tier.Gold, Badge.Medal, Form.Mage),
+        FormA("form_gardener", Tier.Gold, Badge.Leaf, Form.Gardener),
+        FormA("form_sweetheart", Tier.Gold, Badge.Heart, Form.Sweetheart),
+        Count("ascend_1", Tier.Gold, Badge.Star, d => d.Profile.FormsAscended?.Count ?? 0, 1),
+        Count("ascend_5", Tier.Platinum, Badge.Crown, d => d.Profile.FormsAscended?.Count ?? 0, 5),
         Count("forms_all", Tier.Platinum, Badge.Crown, d => AdultForms.Count(d.Profile.FormsRaised.Contains), AdultForms.Length),
 
         // Comida.
@@ -197,7 +201,20 @@ public static class AchievementList
         Count("garden_harvest_10", Tier.Bronze, Badge.Leaf, d => d.Profile.Garden.Harvested, 10),
         Count("garden_harvest_100", Tier.Silver, Badge.Leaf, d => d.Profile.Garden.Harvested, 100),
         Count("garden_harvest_500", Tier.Gold, Badge.Leaf, d => d.Profile.Garden.Harvested, 500),
-        Count("garden_crops_all", Tier.Platinum, Badge.Crown, d => d.Profile.Garden.CropsHarvested.Count(id => GardenCatalog.Get(id) is { Rare: false }), GardenCatalog.Crops.Count(c => !c.Rare)),
+        Count("cook_10", Tier.Bronze, Badge.Food, d => d.Profile.Garden.Cooked, 10),
+        Count("cook_100", Tier.Silver, Badge.Food, d => d.Profile.Garden.Cooked, 100),
+        Count("recipes_all", Tier.Gold, Badge.Food, d => d.Profile.Garden.RecipesCooked?.Count ?? 0, CookingCatalog.Recipes.Length),
+        Count("orders_10", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.OrdersDone, 10),
+        Count("orders_50", Tier.Silver, Badge.Heart, d => d.Profile.Garden.OrdersDone, 50),
+        Count("friend_pukla", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.Friendship?.GetValueOrDefault("pukla") ?? 0, OrderCatalog.BestFriend),
+        Count("friend_mogtaro", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.Friendship?.GetValueOrDefault("mogtaro") ?? 0, OrderCatalog.BestFriend),
+        Count("friend_kupalo", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.Friendship?.GetValueOrDefault("kupalo") ?? 0, OrderCatalog.BestFriend),
+        Count("friend_momimo", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.Friendship?.GetValueOrDefault("momimo") ?? 0, OrderCatalog.BestFriend),
+        Count("friend_pomkin", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.Friendship?.GetValueOrDefault("pomkin") ?? 0, OrderCatalog.BestFriend),
+        Count("friend_moppo", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.Friendship?.GetValueOrDefault("moppo") ?? 0, OrderCatalog.BestFriend),
+        Count("garden_crops_all", Tier.Platinum, Badge.Crown, d => d.Profile.Garden.CropsHarvested.Count(id => GardenCatalog.Get(id) is { Rare: false, Season: null }), GardenCatalog.Crops.Count(c => !c.Rare && c.Season == null)),
+        Count("season_first", Tier.Bronze, Badge.Leaf, d => d.Profile.Garden.SeasonsHarvested?.Count ?? 0, 1),
+        Count("season_all", Tier.Gold, Badge.Leaf, d => d.Profile.Garden.SeasonsHarvested?.Count ?? 0, 4),
         Count("garden_gold_10", Tier.Gold, Badge.Star, d => d.Profile.Garden.GoldHarvests, 10),
         Count("garden_level_5", Tier.Silver, Badge.Medal, d => GardenCatalog.LevelFor(d.Profile.Garden.Xp), 5),
         Count("garden_level_10", Tier.Platinum, Badge.Medal, d => GardenCatalog.LevelFor(d.Profile.Garden.Xp), 10),
@@ -211,6 +228,10 @@ public static class AchievementList
         Count("adv_trips_100", Tier.Gold, Badge.Sword, d => d.Profile.Adventure.Count, 100),
         Count("adv_wins_100", Tier.Silver, Badge.Sword, d => d.Profile.Adventure.WinsTotal, 100),
         Count("adv_wins_1000", Tier.Gold, Badge.Sword, d => d.Profile.Adventure.WinsTotal, 1000),
+        Count("bestiary_10", Tier.Silver, Badge.Sword, d => BestiaryCatalog.Creatures.Count(c => (d.Profile.Adventure.Bestiary?.GetValueOrDefault(c) ?? 0) >= BestiaryCatalog.Tiers[0]), 10),
+        Count("bestiary_gold", Tier.Gold, Badge.Crown, d => BestiaryCatalog.Creatures.Count(c => (d.Profile.Adventure.Bestiary?.GetValueOrDefault(c) ?? 0) >= BestiaryCatalog.Tiers[^1]), BestiaryCatalog.Creatures.Length),
+        Count("tower_10", Tier.Silver, Badge.Sword, d => d.Profile.Adventure.TowerBest, 10),
+        Count("tower_30", Tier.Gold, Badge.Crown, d => d.Profile.Adventure.TowerBest, 30),
         Count("adv_level_10", Tier.Bronze, Badge.Medal, d => AdvTopLevel(d), 10),
         Count("adv_level_30", Tier.Gold, Badge.Medal, d => AdvTopLevel(d), 30),
         Count("adv_level_50", Tier.Platinum, Badge.Medal, d => AdvTopLevel(d), AdventureCatalog.MaxLevel),
@@ -280,7 +301,7 @@ public static class AchievementList
         Count("nuts_5000", Tier.Gold, Badge.Coin, d => d.Profile.NutsEarned, 5000),
         Count("rich", Tier.Gold, Badge.Coin, d => d.Profile.Nuts, 3000),
         Count("furniture_all", Tier.Gold, Badge.Shop, d => Catalog.Furniture.Count(f => f.AdvPlace == null && d.Profile.Owned.Contains(f.Id)), Catalog.Furniture.Count(f => f.AdvPlace == null)),
-        Count("backgrounds_10", Tier.Silver, Badge.Leaf, d => Catalog.Backgrounds.Count(b => d.Profile.Owned.Contains(b.Id)), 10),
+        Count("backgrounds_10", Tier.Silver, Badge.Leaf, d => Catalog.Backgrounds.Count(b => !b.Secret && d.Profile.Owned.Contains(b.Id)), 10),
         Count("find_1", Tier.Bronze, Badge.Star, d => d.Profile.FindsTotal, 1),
         Count("find_10", Tier.Silver, Badge.Star, d => d.Profile.FindsTotal, 10),
         Count("find_50", Tier.Gold, Badge.Star, d => d.Profile.FindsTotal, 50),
@@ -288,7 +309,8 @@ public static class AchievementList
         Count("map_complete_5", Tier.Gold, Badge.Crown, CompletedMaps, 5),
         Count("maps_25", Tier.Silver, Badge.Calendar, d => d.Profile.VisitedMaps.Count, 25),
         Count("maps_100", Tier.Gold, Badge.Calendar, d => d.Profile.VisitedMaps.Count, 100),
-        Count("backgrounds_all", Tier.Gold, Badge.Leaf, d => Catalog.Backgrounds.Count(b => d.Profile.Owned.Contains(b.Id)), Catalog.Backgrounds.Length),
+        // Los fondos de coleccionista (solo con un código) no cuentan: si no, nadie más podría conseguirlo.
+        Count("backgrounds_all", Tier.Gold, Badge.Leaf, d => Catalog.Backgrounds.Count(b => !b.CodeOnly && d.Profile.Owned.Contains(b.Id)), Catalog.Backgrounds.Count(b => !b.CodeOnly)),
 
         // Constancia.
         Count("days_3", Tier.Bronze, Badge.Calendar, d => d.Profile.DaysSeen.Count, 3),
@@ -341,6 +363,9 @@ public sealed class AchievementEngine
     /// <summary>Busca logros nuevos. Repite por si conseguir uno completa otro (como «10 logros»).</summary>
     /// <summary>Ya se han repasado los premios de los logros que se tenían (por si un logro viejo da ahora un premio nuevo).</summary>
     private bool rewardsChecked;
+
+    /// <summary>Al cargar otro moogle se vuelven a repasar los premios de sus logros.</summary>
+    public void Reload() => rewardsChecked = false;
 
     public void Check()
     {

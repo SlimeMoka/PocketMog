@@ -103,6 +103,12 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>Enseñar la hora de Eorzea y la real en la ventana grande.</summary>
     public bool ShowClocks { get; set; } = true;
 
+    /// <summary>Estilo de la interfaz: false = madera y fichas (el nuevo), true = el clásico de pastillas.</summary>
+    public bool ClassicHud { get; set; }
+
+    /// <summary>Ya ha visto el cartel que explica el interruptor de estilo (sale la primera vez).</summary>
+    public bool StyleHintSeen { get; set; }
+
     /// <summary>El moogle comenta a veces lo que haces (pescar, luchar, fabricar...).</summary>
     public bool ActionComments { get; set; } = true;
 

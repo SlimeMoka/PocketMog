@@ -18,7 +18,7 @@ public static partial class ScenePainter
         "bg_in_crystal", "bg_in_royal",
     };
 
-    private static bool IsNewInterior(string id) => id.StartsWith("bg_in_", StringComparison.Ordinal) || id == "bg_marble";
+    private static bool IsNewInterior(string id) => id.StartsWith("bg_in_", StringComparison.Ordinal) || id == "bg_marble" || id == TonberryBg;
 
     /// <summary>Dibuja un interior nuevo. Falso si el fondo no es de estos.</summary>
     private static bool DrawInterior(Ctx c, string id)
@@ -339,6 +339,10 @@ public static partial class ScenePainter
 
             case "bg_marble":
                 DrawMarbleMansion(c);
+                return true;
+
+            case TonberryBg:
+                DrawTonberryDen(c);
                 return true;
         }
 

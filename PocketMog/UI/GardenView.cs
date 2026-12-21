@@ -60,7 +60,7 @@ public sealed partial class GardenView : IDisposable
                 if (e.Plot >= 0 && jobs.Count < 14)
                     jobs.Enqueue(e);
                 break;
-            case GardenEventKind.ButlerHarvested:
+            case GardenEventKind.ButlerHarvested or GardenEventKind.ButlerWatered or GardenEventKind.ButlerCleaned:
                 OnButlerEvent(e);
                 break;
             case GardenEventKind.Sold:
@@ -192,9 +192,17 @@ public sealed partial class GardenView : IDisposable
         if (raining)
             Rain(v, width, t);
         else
+        {
             Fireflies(v, width, t);
+            GardenPainter.SeasonAmbience(v, width, 340, t, Seasons.Now, ScenePainter.LightAt(ScenePainter.Hour).Item1);
+        }
 
         DrawStatus(v, garden, width, t);
+
+        // Los recuadros de mover adornos van dentro del zoom (si no, no coinciden con los adornos al acercar);
+        // y durante un minijuego no se mueve nada, para que el mismo clic no haga dos cosas.
+        if (Arranging && !playing)
+            ArrangeOverlay(v, objects, mouse, hovered && !overControls, width);
         var petH = MogPainter.HeightOf(sim.Pet.Stage);
         zoom.End(dl, v.P(mx, FeetY - (petH * 0.5f)), dt);
         DrawBadge(dl, min, garden, raining);
@@ -206,8 +214,6 @@ public sealed partial class GardenView : IDisposable
         var speech = service.Speech;
         if (speech.Speaking(service.Now) && speech.Text is { } text)
             RoomView.SpeechBubble(dl, Vector2.Max(zoom.ToScreen(headTop), min + new Vector2(0, 30)), text, min, max, 1f);
-        if (Arranging)
-            ArrangeOverlay(v, objects, mouse, hovered && !overControls, width);
         if (playing || resultUntil > t)
             DrawGameHud(dl, min, max, t);
         zoom.DrawControls(dl, hovered);
@@ -456,6 +462,7 @@ public sealed partial class GardenView : IDisposable
     private static void CompostTooltip(GardenSim garden)
     {
         ImGui.BeginTooltip();
+        ImGui.PushTextWrapPos(300 * ImGuiHelpers.GlobalScale);
         var bin = garden.CompostBin;
         ImGui.TextUnformatted(Loc.T("garden.compost_title"));
         if (bin is { } b)
@@ -468,6 +475,7 @@ public sealed partial class GardenView : IDisposable
         }
 
         ImGui.TextDisabled(Loc.T(garden.Data.CompostReady > 0 ? "garden.compost_click" : "garden.compost_wait"));
+        ImGui.PopTextWrapPos();
         ImGui.EndTooltip();
     }
 
@@ -992,10 +1000,17 @@ public sealed partial class GardenView : IDisposable
     public static void PlotTooltip(GardenSim garden, int index)
     {
         ImGui.BeginTooltip();
+        ImGui.PushTextWrapPos(300 * ImGuiHelpers.GlobalScale);
+        PlotTooltipBody(garden, index);
+        ImGui.PopTextWrapPos();
+        ImGui.EndTooltip();
+    }
+
+    private static void PlotTooltipBody(GardenSim garden, int index)
+    {
         if (index >= garden.OpenPlots)
         {
             ImGui.TextUnformatted(Loc.T("garden.plot_locked", GardenCatalog.LevelForPlot(index)));
-            ImGui.EndTooltip();
             return;
         }
 
@@ -1005,7 +1020,6 @@ public sealed partial class GardenView : IDisposable
             ImGui.TextUnformatted(Loc.T("garden.plot_empty"));
             ImGui.TextDisabled(Loc.T("garden.click_plant"));
             EnergyCost(garden.PlantEnergy);
-            ImGui.EndTooltip();
             return;
         }
 
@@ -1030,6 +1044,8 @@ public sealed partial class GardenView : IDisposable
                 ImGui.TextDisabled(Loc.T("garden.pests_hint"));
             }
 
+            if (p.ButlerSaved)
+                ImGui.TextColored(new Vector4(0.6f, 0.8f, 1f, 1f), Loc.T("butler.saved_tip"));
             if (p.Fertilized)
                 ImGui.TextColored(UiKit.Good, Loc.T("garden.fertilized"));
             else if (!ripe)
@@ -1049,7 +1065,6 @@ public sealed partial class GardenView : IDisposable
         }
 
         ImGui.TextDisabled(Loc.T("garden.right_menu"));
-        ImGui.EndTooltip();
     }
 
     /// <summary>Lo que gasta la acción, en amarillo.</summary>

@@ -29,6 +29,12 @@ public enum Form
     Bard,
     Dreamer,
     Mage,
+
+    /// <summary>Le has criado entre plantas: lleva sombrero de paja con flor.</summary>
+    Gardener,
+
+    /// <summary>Le has dado muchos mimos: lleva una diadema de corazón.</summary>
+    Sweetheart,
 }
 
 /// <summary>Tipo de cuerpo que eliges al crear el moogle.</summary>
@@ -164,6 +170,15 @@ public sealed class PetData
     /// <summary>Minijuegos jugados en difícil: llevan al mago.</summary>
     public int HardGames { get; set; }
 
+    /// <summary>Trabajos en el huerto (plantar, regar, cosechar...): llevan al jardinero.</summary>
+    public int GardenWork { get; set; }
+
+    /// <summary>Caricias: llevan al cariñoso.</summary>
+    public int Cuddles { get; set; }
+
+    /// <summary>Segunda evolución: un adulto con muchísimo cariño y tiempo juntos se convierte en «Gran ...».</summary>
+    public bool Ascended { get; set; }
+
     public DateTime LastSweetUtc { get; set; } = DateTime.MinValue;
 
     /// <summary>Cuándo podrá tomar otra bebida de energía (café, bebida energética, éter).</summary>
@@ -232,6 +247,9 @@ public sealed class ProfileData
     public int Generation { get; set; } = 1;
 
     public HashSet<Form> FormsRaised { get; set; } = new();
+
+    /// <summary>Formas que han llegado a la segunda evolución.</summary>
+    public HashSet<Form> FormsAscended { get; set; } = new();
 
     public int TotalFeeds { get; set; }
 

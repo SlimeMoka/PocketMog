@@ -140,6 +140,27 @@ public sealed class Sounds : IDisposable
         }
     }
 
+    /// <summary>El «¿mm-pi?» del tomberi de la guarida: grave, corto y con la punta hacia arriba, como una pregunta.</summary>
+    public void PlayTonberry()
+    {
+        if (!config.Sounds || config.SoundVolume <= 0 || !Plugin.InGame)
+            return;
+        try
+        {
+            var syl = new[]
+            {
+                new KupoVoice.Syllable(KupoVoice.Consonant.M, 1f, 0.9f, 0.13f, 0.3f, 0, 0.05f, 0.9f),
+                new KupoVoice.Syllable(KupoVoice.Consonant.P, 1.12f, 1.4f, 0.17f, 0.38f, 0.03f, 0.02f, 1f),
+            };
+            PlayWav(KupoVoice.Render(syl, 330 * (0.97f + ((float)rng.NextDouble() * 0.06f)), config.SoundVolume / 100f * 0.8f, rng, VoiceProfile.For(VoiceType.Bubbly)));
+            lastPlayed = DateTime.UtcNow;
+        }
+        catch (Exception ex)
+        {
+            log.Warning(ex, "No se pudo reproducir el sonido del tomberi");
+        }
+    }
+
     /// <summary>Efecto de sonido del chat del juego (&lt;se.1&gt; a &lt;se.16&gt;), para los logros.</summary>
     public void PlayChat(int effect)
     {

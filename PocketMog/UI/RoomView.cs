@@ -3,6 +3,7 @@ using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
+using PocketMog.Localization;
 using PocketMog.Pet;
 
 namespace PocketMog.UI;
@@ -78,7 +79,12 @@ public static class RoomView
 
         // Luz apagada: la habitación se oscurece.
         if (sim.Pet.Sleeping && room)
+        {
             dl.AddRectFilled(min, max, Vg.Col(10, 15, 45, 110));
+            // El farol del tomberi sigue encendido con la luz apagada.
+            if (sim.Profile.Background == ScenePainter.TonberryBg)
+                ScenePainter.LanternsInTheDark(dl, t);
+        }
 
         var body = new Vector2(x, feet.Y - (MogPainter.HeightOf(sim.Pet.Stage) * 0.5f * moogleScale));
         zoom?.End(dl, body, ImGui.GetIO().DeltaTime);
@@ -87,6 +93,21 @@ public static class RoomView
         // Bocadillos sin zoom, para que no se salgan de la escena.
         var headTop = feet.Y - ((MogPainter.HeightOf(sim.Pet.Stage) + 26) * moogleScale);
         var head = zoom?.ToScreen(new Vector2(x, headTop)) ?? new Vector2(x, headTop);
+        // El tomberi de la guarida (solo en la ventana grande; en la pequeña solo pasea).
+        if (room && id == "##room" && sim.Profile.Background == ScenePainter.TonberryBg)
+        {
+            TonberryTalk.Update(plugin);
+            if (TonberryTalk.Text is { } tonText)
+            {
+                var th = ScenePainter.TonberryHead(min, max, t);
+                RoomView.SpeechBubble(dl, Vector2.Max(zoom?.ToScreen(th) ?? th, min + new Vector2(0, 30)), tonText, min, max, 0.9f);
+            }
+        }
+        else if (id == "##room")
+        {
+            TonberryTalk.Reset();
+        }
+
         var speech = service.Speech;
         if (speech.Speaking(service.Now) && speech.Text is { } text)
             SpeechBubble(dl, Vector2.Max(head, min + new Vector2(0, 30)), text, min, max, room ? 1f : Math.Max(0.85f, moogleScale));
@@ -100,11 +121,34 @@ public static class RoomView
 
         var mouse = ImGui.GetMousePos();
         var overControls = zoom?.OverControls(mouse) ?? false;
+
+        // El tomberi de la guarida: al pulsarlo dice algo (con 10 s de espera), solo en la ventana grande.
+        var onTonberry = false;
+        if (room && id == "##room" && hovered && !overControls && sim.Profile.Background == ScenePainter.TonberryBg)
+        {
+            var (tonCenter, tonRadius) = ScenePainter.TonberryBody(min, max, t);
+            onTonberry = Vector2.Distance(zoom?.ToScene(mouse) ?? mouse, tonCenter) < tonRadius;
+            if (onTonberry && TonberryTalk.PokeWait <= 0)
+            {
+                var ring = zoom?.ToScreen(tonCenter) ?? tonCenter;
+                dl.AddCircle(ring, tonRadius * k * 1.15f, Vg.Col(255, 220, 140, 140), 32, 1.6f);
+            }
+        }
         zoom?.DrawControls(dl, hovered);
         dl.PopClipRect();
 
         // Clic sobre el cuerpo del moogle.
         var onMoogle = !overControls && Vector2.Distance(zoom?.ToScene(mouse) ?? mouse, body) < 45 * moogleScale;
+        if (onTonberry && !onMoogle)
+        {
+            ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+            var wait = TonberryTalk.PokeWait;
+            UiKit.WrapTip(wait > 0 ? Loc.T("tonberry.wait", (int)Math.Ceiling(wait)) : Loc.T("tonberry.tip"));
+            if (clicked)
+                TonberryTalk.Poke(plugin);
+            return false;
+        }
+
         if (hovered && onMoogle)
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
         return clicked && onMoogle;

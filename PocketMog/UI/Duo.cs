@@ -39,7 +39,7 @@ public sealed class Buddy
             return v[rng.Next(v.Length)];
         }
 
-        var forms = new[] { Form.Classic, Form.Chef, Form.Playful, Form.Scholar, Form.Adventurer, Form.Grumpy, Form.Royal, Form.Courier, Form.Bard, Form.Dreamer, Form.Mage };
+        var forms = new[] { Form.Classic, Form.Chef, Form.Playful, Form.Scholar, Form.Adventurer, Form.Grumpy, Form.Royal, Form.Courier, Form.Bard, Form.Dreamer, Form.Mage, Form.Gardener, Form.Sweetheart };
         var body = Any<BodyType>();
         var look = new MogLook(Stage.Adult, forms[rng.Next(forms.Length)], Pick(SkinPart.Fur, "fur_white", 25), Pick(SkinPart.Pom, "pom_red", 20), Pick(SkinPart.Wings, "wing_purple", 25), Pick(SkinPart.Hat, "hat_none", 20), Pick(SkinPart.Accessory, "acc_none", 40))
         {

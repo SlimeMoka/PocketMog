@@ -870,7 +870,8 @@ public sealed class DuoGames : IDisposable
 
     private void Racket(ImDrawListPtr dl, Vector2 at, float s, float swing, float side)
     {
-        var angle = (-0.6f + (swing > 0 ? MathF.Sin((0.35f - swing) / 0.35f * MathF.PI) * 1.8f : 0)) * side;
+        // Cada uno apunta hacia la red (side 1 = el de la izquierda, -1 = el de la derecha); al golpear, la raqueta se echa atrás y vuelve.
+        var angle = 0.6f - (swing > 0 ? MathF.Sin((0.35f - swing) / 0.35f * MathF.PI) * 1.8f : 0);
         var dir = new Vector2(MathF.Sin(angle) * side, -MathF.Cos(angle));
         var head = at + (dir * 20 * s);
         dl.AddLine(at, at + (dir * 10 * s), Vg.Col(120, 70, 40), 3 * s);

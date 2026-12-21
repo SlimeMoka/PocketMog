@@ -110,7 +110,7 @@
     "tree.title": "Sacude el árbol",
     "tree.start": "Sacude el árbol ({0} de energía)",
     "tree.start_wait": "Sacude el árbol (en {0})",
-    "tree.tip": "Mueve el ratón para coger las frutas con la cesta.\nDoradas: cosecha de oro. Podridas: te mareas.\nCada 4 frutas, una cosecha a la cesta.\nSe puede jugar cada {0} horas.",
+    "tree.tip": "Mueve el ratón para coger las frutas con la cesta.\nDoradas: cosecha de oro. Podridas: te mareas.\nCada 4 frutas, una cosecha a la cesta (como mucho 3, y 1 más si coges doradas).\nSe puede jugar cada {0} horas.",
     "tree.wait": "El árbol aún se está recuperando. Vuelve en {0}.",
     "tree.go": "¡A sacudir, kupo! Coge las frutas con la cesta.",
     "tree.hud": "Frutas: {0} · Doradas: {1} · {2} s",
