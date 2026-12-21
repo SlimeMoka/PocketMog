@@ -52,10 +52,13 @@ public static partial class ScenePainter
         return (min + (new Vector2(x, TonberryFeet - (28 * TonberryScale)) * s), 26 * TonberryScale * s);
     }
 
-    private const float TonberryScale = 0.95f;
+    private const float TonberryScale = 0.8f;
 
-    /// <summary>Por dónde anda: un poco por delante de los muebles del fondo y de los lados (que se apoyan en F + 2 y F + 18).</summary>
-    private const float TonberryFeet = F + 26;
+    /// <summary>
+    /// Por dónde anda: abajo del todo, en la parte delantera de la habitación, por delante de todos los muebles
+    /// (el de más adelante se apoya en F + 76) y por debajo de los pies del moogle (F + 40), para no taparlo.
+    /// </summary>
+    private const float TonberryFeet = H - 5;
 
     /// <summary>Si hay muebles, el tomberi se dibuja entre ellos según su profundidad (lo pone <see cref="Background"/> y lo usa <see cref="Furniture"/>).</summary>
     private static (Vector2 Min, Vector2 Max, float T)? tonberryPending;
