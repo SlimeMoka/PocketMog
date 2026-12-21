@@ -31,15 +31,13 @@ public static class RedeemCodes
         ["62a359a80db286f195cf12230cec7e886c0e99ce3e7967f712a47a8ca4a796b6"] = new(Nuts: 2000),
         ["970bad82b74a9ed993a3b8fe4c071bf109a7931e239e31b01686f7e661a33219"] = new(Stamps: 100),
         ["822d83a8dd57ffca33cb2f458009affa9329c26e070c1d84c827d469dd0ca533"] = new(Nuts: 100, Stamps: 10, Items: new[] { "bg_tonberry" }, Thanks: "redeem.thanks_tonberry"),
-#if TESTCODES
-        // Solo para pruebas: no van en la versión publicada.
+        // Reutilizables (también en la versión publicada mientras el plugin está en beta).
         ["ab70313106ab7af2e4d9f4e7f2273bcb04b137933300c11044180868b48003f7"] = new(Reusable: true, FullEnergy: true),
         ["e614447aa58462a75bcb57a991a1a5ff493e3723724d03c98f40787bc98a3c1b"] = new(Nuts: 1000, Reusable: true),
         ["723535b50fa125370256927e40617dced7473da30d173f940406691a560741b2"] = new(Reusable: true, FinishAdventure: true),
         ["d64526e0b6e66c5d26d1f87065eda20c03029ec0f55c340cc06025ad63f13506"] = new(Reusable: true, AdventureLevel: 6),
         ["ced365d6780c80ff015030cf39c37988b8401a66b642310a08aaf2642cdd48f8"] = new(Reusable: true, Butler: 1),
         ["5395b92924a0afac50d6dcc7006024d4d032debdb4ade015bb9fc30426a278f1"] = new(Reusable: true, Butler: -1),
-#endif
     };
 
     private static string Hash(string code)

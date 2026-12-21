@@ -7,8 +7,8 @@
 **Raise your own pocket moogle while you play, kupo!**
 **¡Cría tu propio moogle de bolsillo mientras juegas, kupo!**
 
-[![Release](https://img.shields.io/github/v/release/SlimeMoka/PocketMog?label=version)](https://github.com/SlimeMoka/PocketMog/releases/latest)
-![Status](https://img.shields.io/badge/status-in%20development-orange)
+[![Release](https://img.shields.io/github/v/release/SlimeMoka/PocketMog?include_prereleases&label=beta)](https://github.com/SlimeMoka/PocketMog/releases)
+![Status](https://img.shields.io/badge/status-beta-orange)
 ![Dalamud API](https://img.shields.io/badge/Dalamud%20API-15-blue)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -20,8 +20,8 @@
 </div>
 
 > [!WARNING]
-> **En desarrollo / In development.** Pocket Mog todavía está en desarrollo y **puede tener fallos**. Si encuentras alguno, abre un [issue](https://github.com/SlimeMoka/PocketMog/issues).
-> Pocket Mog is still in development and **may have bugs**. If you find one, please open an [issue](https://github.com/SlimeMoka/PocketMog/issues).
+> **Beta.** Pocket Mog todavía está en beta (en desarrollo) y **puede tener fallos**. Si encuentras alguno, abre un [issue](https://github.com/SlimeMoka/PocketMog/issues).
+> Pocket Mog is still in beta (in development) and **may have bugs**. If you find one, please open an [issue](https://github.com/SlimeMoka/PocketMog/issues).
 
 ---
 
@@ -125,7 +125,7 @@ Escribe `/xlplugins`, ve a **Installed Plugins** (Plugins instalados), despliega
 
 ### Estado
 
-Pocket Mog está **en desarrollo**: se siguen añadiendo cosas y **puede tener fallos**. Si algo no funciona bien, abre un [issue](https://github.com/SlimeMoka/PocketMog/issues) contando qué pasó.
+Pocket Mog está **en beta**: todas sus versiones son de prueba, se siguen añadiendo cosas y **puede tener fallos**. Si algo no funciona bien, abre un [issue](https://github.com/SlimeMoka/PocketMog/issues) contando qué pasó.
 
 ---
 
@@ -229,7 +229,7 @@ Type `/xlplugins`, go to **Installed Plugins**, expand **Pocket Mog** and click 
 
 ### Status
 
-Pocket Mog is **in development**: new things keep being added and it **may have bugs**. If something doesn't work right, please open an [issue](https://github.com/SlimeMoka/PocketMog/issues) describing what happened.
+Pocket Mog is **in beta**: every version is a test version, new things keep being added and it **may have bugs**. If something doesn't work right, please open an [issue](https://github.com/SlimeMoka/PocketMog/issues) describing what happened.
 
 ---
 
