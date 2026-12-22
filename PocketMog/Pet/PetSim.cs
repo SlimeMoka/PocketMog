@@ -86,6 +86,8 @@ public sealed class PetSim
         Garden = new GardenSim(this, this.rng);
         Dailies = new DailySim(this);
         Adventure = new AdventureSim(this, this.rng);
+        Lake = new LakeSim(this, this.rng);
+        Woods = new WoodsSim(this, this.rng);
         foreach (var id in Catalog.StarterItems)
             Profile.Owned.Add(id);
         FixPlacedSlots();
@@ -97,7 +99,7 @@ public sealed class PetSim
     {
         foreach (var (slot, id) in Profile.Placed.ToList())
         {
-            if (Catalog.Get(id) is not { Kind: ItemKind.Furniture } f || f.Slot == slot)
+            if (Catalog.Get(id) is not { Kind: ItemKind.Furniture } f || FurnitureSpots.Fits(f, slot))
                 continue;
             Profile.Placed.Remove(slot);
             Profile.Placed.TryAdd(f.Slot, id);
@@ -116,6 +118,12 @@ public sealed class PetSim
 
     /// <summary>Aventuras: ficha, equipo, salida y vuelta.</summary>
     public AdventureSim Adventure { get; }
+
+    /// <summary>El Lago Moguri: peces, zonas del día y álbum.</summary>
+    public LakeSim Lake { get; }
+
+    /// <summary>Los Bosques Moguris: bichos, bosques del día y álbum.</summary>
+    public WoodsSim Woods { get; }
 
     /// <summary>Está de aventura: no se le puede cuidar ni trabajar en el huerto.</summary>
     public bool Away => Adventure.Away;
@@ -144,10 +152,10 @@ public sealed class PetSim
     public bool HasPlaced(string furnitureId) => Profile.Placed.ContainsValue(furnitureId);
 
     /// <summary>Cuánto más rápido recupera energía durmiendo con los muebles que hay puestos (camas, sofás, cojines).</summary>
-    public float SleepMultiplier => 1f + Profile.Placed.Values.Select(Catalog.Get).Where(d => d != null).Sum(d => d!.SleepBonus);
+    public float SleepMultiplier => 1f + FurnitureSpots.BestPerSpot(Profile.Placed.Values, d => d.SleepBonus).Sum();
 
     /// <summary>Lo que gasta de energía despierto con los muebles puestos (1 = normal; los sofás lo bajan).</summary>
-    public float AwakeMultiplier => Profile.Placed.Values.Select(Catalog.Get).Where(d => d != null).Aggregate(1f, (m, d) => m * (1 - d!.AwakeSave));
+    public float AwakeMultiplier => FurnitureSpots.BestPerSpot(Profile.Placed.Values, d => d.AwakeSave).Aggregate(1f, (m, save) => m * (1 - save));
 
     /// <summary>Tope de los bonos pequeños de muebles y adornos, sumando todos los de un mismo tipo.</summary>
     public const float BonusCap = 0.15f;
@@ -449,6 +457,7 @@ public sealed class PetSim
                 break;
             case Stage.Teen:
                 Pet.Form = Pet.Quality >= 55 ? Form.TeenGood : Form.TeenGrumpy;
+                Profile.Flags.Add("form_" + Pet.Form);
                 Emit(PetEventKind.Evolved);
                 break;
             case Stage.Adult:
@@ -997,14 +1006,17 @@ public sealed class PetSim
         if (!IsEgg)
         {
             Pet.Happiness = Clamp(Pet.Happiness + happy);
-            Pet.Energy = Clamp(Pet.Energy - 6);
-            Pet.Hunger = Clamp(Pet.Hunger - 4);
+            Pet.Energy = Clamp(Pet.Energy - GameEnergy);
+            Pet.Hunger = Clamp(Pet.Hunger - GameHunger);
         }
 
         AddNuts(reward);
     }
 
-    public bool CanPlayMinigame => !IsEgg && !Away && !Pet.Sleeping && Pet.Energy >= 15;
+    /// <summary>Lo que gasta cada partida y la energía que hace falta para empezar.</summary>
+    public const int GameEnergy = 6, GameHunger = 4, GameMinEnergy = 15;
+
+    public bool CanPlayMinigame => !IsEgg && !Away && !Pet.Sleeping && Pet.Energy >= GameMinEnergy;
 
     // ---------------- Tienda y casa ----------------
 
@@ -1060,18 +1072,27 @@ public sealed class PetSim
         return ActionResult.Ok;
     }
 
-    /// <summary>Pone el mueble en su hueco, o lo quita si ya estaba puesto.</summary>
-    /// <summary>Pone o quita un mueble. Devuelve false si no se puede poner porque ya hay dos con bono.</summary>
+    /// <summary>
+    /// Pone un mueble en su sitio (o en uno de los de más, o al lado, si está ocupado), o lo quita si ya estaba puesto.
+    /// Devuelve false si no se puede poner porque ya hay demasiados con bono.
+    /// </summary>
     public bool TogglePlace(string id)
     {
         if (Catalog.Get(id) is not { Kind: ItemKind.Furniture } f || !Has(id))
             return true;
-        if (Profile.Placed.TryGetValue(f.Slot, out var current) && current == id)
-            Profile.Placed.Remove(f.Slot);
-        else if (BonusRules.WouldExceed(Profile.Placed, f.Slot, f))
-            return false;
+        if (HasPlaced(id))
+        {
+            foreach (var slot in Profile.Placed.Where(kv => kv.Value == id).Select(kv => kv.Key).ToList())
+                Profile.Placed.Remove(slot);
+        }
         else
-            Profile.Placed[f.Slot] = id;
+        {
+            var slot = FurnitureSpots.Choose(Profile.Placed, f);
+            if (BonusRules.WouldExceed(Profile.Placed, slot, f))
+                return false;
+            Profile.Placed[slot] = id;
+        }
+
         Changed?.Invoke();
         return true;
     }
@@ -1109,6 +1130,12 @@ public sealed class PetSim
     {
         foreach (var item in Catalog.RewardsOf(achievementId))
             Profile.Owned.Add(item.Id);
+        if (!Achievements.AchievementRewards.Coins.TryGetValue(achievementId, out var coins) || !(Profile.PaidAchievements ??= new()).Add(achievementId))
+            return;
+        Profile.Nuts += coins.Nuts;
+        Profile.NutsEarned += coins.Nuts;
+        AddStamps(coins.Stamps);
+        Touch();
     }
 
     internal void TakeFromPantry(string id)

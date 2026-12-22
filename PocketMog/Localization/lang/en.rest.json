@@ -28,7 +28,7 @@
 
     "rest.summary": "Home comfort: sleeps +{0}% faster · uses -{1}% energy while awake",
     "rest.none": "Place a bed, a sofa or a cushion so it recovers energy faster.",
-    "rest.tip": "Beds go on the left, except the straw bed and the cloud bed, which go in the bottom corner. Sofas go at the back and cushions on the rug. You can combine one of each spot: the bonuses stack.",
+    "rest.tip": "Beds go on the left, except the straw bed and the cloud bed, which go in the bottom corner. Sofas go at the back and cushions on the rug. Bonuses from different spots stack; if you place several in the same spot, only the best one counts.",
 
     "furn.furn_primal": "A tamed primal figure. A little scary… and very proud.",
     "furn.furn_roulette": "A souvenir from so many roulettes. What will it be today, kupo?",

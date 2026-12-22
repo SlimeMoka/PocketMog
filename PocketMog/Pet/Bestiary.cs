@@ -49,7 +49,7 @@ public sealed partial class AdventureSim
             if (e.Enemy == null || e.Kind is not (AdvEventKind.Win or AdvEventKind.Lose))
                 continue;
             Data.BestiarySeen.Add(e.Enemy);
-            if (e.Kind == AdvEventKind.Win)
+            if (e.Kind == AdvEventKind.Win && !e.Small)
                 Data.Bestiary[e.Enemy] = Data.Bestiary.GetValueOrDefault(e.Enemy) + 1;
         }
     }

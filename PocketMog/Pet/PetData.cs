@@ -220,6 +220,12 @@ public sealed class ProfileData
     /// <summary>El huerto: parcelas, semillas, cesta, adornos y totales.</summary>
     public GardenData Garden { get; set; } = new();
 
+    /// <summary>El Lago Moguri: peces guardados, álbum y récords.</summary>
+    public LakeData Lake { get; set; } = new();
+
+    /// <summary>Los Bosques Moguris: bichos guardados, álbum y récords.</summary>
+    public WoodsData Woods { get; set; } = new();
+
     /// <summary>Aventuras del moogle.</summary>
     public AdventureData Adventure { get; set; } = new();
 
@@ -236,6 +242,9 @@ public sealed class ProfileData
 
     /// <summary>Skin elegida en cada parte del moogle.</summary>
     public Dictionary<SkinPart, string> Skin { get; set; } = new();
+
+    /// <summary>No ponerle la ropa de su evolución (gorro, bufanda, bolsa, capa...).</summary>
+    public bool PlainForm { get; set; }
 
     /// <summary>Logros conseguidos: id → cuándo.</summary>
     public Dictionary<string, DateTime> Achievements { get; set; } = new();
@@ -307,6 +316,9 @@ public sealed class ProfileData
     public int Stamps { get; set; }
 
     public int StampsEarned { get; set; }
+
+    /// <summary>Logros cuyas nueces y sellos ya se han pagado (cada uno, una sola vez).</summary>
+    public HashSet<string>? PaidAchievements { get; set; }
 
     /// <summary>Sellos kupo gastados en el Bazar Kupo.</summary>
     public int StampsSpent { get; set; }

@@ -19,6 +19,7 @@ public sealed partial class GardenView
     private float bWander;
     private float bWanderAt;
     private float bLastX;
+    private float bIdleUntil;
     private bool bFlip;
 
     /// <summary>Segundos que le quedan enseñando la cesta llena tras recoger.</summary>
@@ -33,6 +34,12 @@ public sealed partial class GardenView
 
     /// <summary>Tamaño del Paissa en la escena: un poco más alto que un moogle adulto.</summary>
     private const float ButlerScale = 1.95f;
+
+    /// <summary>Por dónde pisa: un poco más atrás que el moogle. Los adornos que estén más adelante se pintan encima de él.</summary>
+    private const float ButlerFeetY = FeetY - 7;
+
+    /// <summary>Dónde se pone respecto a la parcela para regarla: a su derecha.</summary>
+    private const float ButlerCanSide = (20 * ButlerScale) + 34;
 
     /// <summary>Segundos que hay que esperar entre caricia y caricia (descansa la voz).</summary>
     private const float ButlerPetCooldown = 10f;
@@ -72,7 +79,12 @@ public sealed partial class GardenView
         {
             // Llega a la parcela justo cuando el huerto la recoge.
             var (c, _, _, _) = PlotRect(garden.ButlerTarget, width);
-            bx += (c.X - bx) * Math.Min(1, dt / Math.Max(0.05f, garden.ButlerWalkLeft));
+            var to = c.X + (garden.ButlerWatering ? ButlerCanSide : 0);
+            bx += (to - bx) * Math.Min(1, dt / Math.Max(0.05f, garden.ButlerWalkLeft));
+        }
+        else if (bWater > 0)
+        {
+            // Está regando: no se mueve hasta acabar.
         }
         else if (t < bSingUntil)
         {
@@ -85,6 +97,9 @@ public sealed partial class GardenView
             {
                 bWander = width * (0.15f + ((float)rng.NextDouble() * 0.7f));
                 bWanderAt = t + 7 + ((float)rng.NextDouble() * 6);
+
+                // Al llegar descansa un poco antes de ponerse a cantar.
+                bIdleUntil = t + (Math.Abs(bWander - bx) / 24) + 2 + ((float)rng.NextDouble() * 4);
             }
 
             var d = bWander - bx;
@@ -141,30 +156,31 @@ public sealed partial class GardenView
         bLastX = bx;
         if (Math.Abs(moved) > 0.01f)
             bFlip = moved < 0;
+        if (bWater > 0 && bWaterPlot >= 0)
+            bFlip = true;
         bBasket = Math.Max(0, bBasket - dt);
         bWater = Math.Max(0, bWater - dt);
 
+        // Riega hacia la izquierda, encima de la parcela (las de atrás, con la regadera en alto).
+        var watering = bWater > 0 && bWaterPlot >= 0;
+        var can = new Vector2(-24, -21);
+        if (watering && PlotRect(bWaterPlot, width).Center.Y < FeetY)
+            can.Y -= 26 / ButlerScale;
+        var tilt = -0.45f + (MathF.Sin(t * 4) * 0.05f);
         var pose = bBasket > 0 ? PaissaPainter.Pose.Harvest
-            : bWater > 0 ? PaissaPainter.Pose.Idle
+            : watering ? PaissaPainter.Pose.Water
+            : bWater > 0 ? PaissaPainter.Pose.Lens
             : Math.Abs(moved) > 0.01f ? PaissaPainter.Pose.Walk
+            : t < bSingUntil ? PaissaPainter.Pose.Love
+            : t < bIdleUntil ? PaissaPainter.Pose.Idle
             : PaissaPainter.Pose.Sing;
-        PaissaPainter.Draw(At(v, bx, FeetY - 7, ButlerScale), pose, t, bFlip, bBasket > 0 ? 3 : 0);
-
-        // Regadera en la mano mientras riega, con gotas que caen en la parcela (al quitar bichos no hay regadera).
-        if (bWater > 0 && bWaterPlot >= 0)
-        {
-            var side = bFlip ? -1 : 1;
-            var can = new Vector2(bx + (side * 20 * ButlerScale), FeetY - 7 - (24 * ButlerScale));
-            GardenPainter.WateringCan(At(v, can.X, can.Y, 1.3f), -0.45f + (MathF.Sin(t * 4) * 0.05f));
-            if (bWaterPlot >= 0 && rng.NextDouble() < dt * 14)
-            {
-                var (c, _, _, _) = PlotRect(bWaterPlot, width);
-                pops.Add(new Pop(PopKind.Drop, can + new Vector2(-24, -8), new Vector2(-20 + rng.Next(-8, 8), 10), 0.6f) { Floor = c.Y });
-            }
-        }
+        var me = At(v, bx, ButlerFeetY, ButlerScale);
+        PaissaPainter.Draw(me, pose, t, bFlip, bBasket > 0 ? 3 : 0, watering ? can : null, tilt);
+        if (bWater > 0.2f && watering && rng.NextDouble() < dt * 30)
+            WaterDrop((me.At(can, 0, 0.667f).P(GardenPainter.CanRose(tilt)) - v.Origin) / v.Scale, bWaterPlot, width);
 
         // Zona para acariciarlo: el cuerpo (un óvalo, sin las patas ni la punta de la cabeza).
-        var body = new Vector2(bx, FeetY - 7 - (27 * ButlerScale));
+        var body = new Vector2(bx, ButlerFeetY - (27 * ButlerScale));
         var rel = (mouse - body) / new Vector2(18 * ButlerScale, 24 * ButlerScale);
         ButlerHovered = canHover && rel.LengthSquared() < 1;
         if (ButlerHovered && ButlerReady)
@@ -192,7 +208,7 @@ public sealed partial class GardenView
         plugin.Service.Sounds.PlayPaissa(song);
         bSingUntil = t + PaissaSong.VersionLength(song) + 0.4f;
         bPetReady = t + ButlerPetCooldown;
-        var head = new Vector2(bx, FeetY - 7 - (52 * ButlerScale));
+        var head = new Vector2(bx, ButlerFeetY - (52 * ButlerScale));
         for (var i = 0; i < 6; i++)
             pops.Add(new Pop(PopKind.Sparkle, head + new Vector2(rng.Next(-30, 30), rng.Next(0, 30)), new Vector2(rng.Next(-15, 15), -35), 1.3f) { Col = i % 2 == 0 ? Vg.Col(255, 140, 170) : Vg.Col(255, 220, 110) });
         plugin.Service.ButlerPetted();

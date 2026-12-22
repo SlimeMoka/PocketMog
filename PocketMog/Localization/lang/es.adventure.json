@@ -13,7 +13,7 @@
     "adv.sub_bag": "Bolsa",
 
     "adv.where": "¿A dónde vamos?",
-    "adv.rec_level": "(nivel {0})",
+    "adv.rec_level": "Nivel recomendado: {0}",
     "adv.easy": "Fácil",
     "adv.fair": "Justo",
     "adv.hard": "Difícil",

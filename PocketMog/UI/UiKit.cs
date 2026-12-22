@@ -28,6 +28,15 @@ public static partial class UiKit
     /// <param name="glow">Pestaña que brilla y parpadea para llamar la atención (por ejemplo, premios sin recoger); -1 ninguna.</param>
     public static int SmallPills(string id, IReadOnlyList<(FontAwesomeIcon Icon, string Label)> tabs, int selected, int glow = -1)
     {
+        var tiles = new TileTab[tabs.Count];
+        for (var i = 0; i < tabs.Count; i++)
+            tiles[i] = new TileTab(tabs[i].Icon, tabs[i].Label, Vg.Col(240, 200, 110), Glow: i == glow);
+        return SmallPills(id, tiles, selected);
+    }
+
+    /// <summary>Las mismas píldoras a partir de fichas: el icono del color de su grupo, brillo de aviso y explicación al pasar el ratón.</summary>
+    public static int SmallPills(string id, IReadOnlyList<TileTab> tabs, int selected)
+    {
         var dl = ImGui.GetWindowDrawList();
         var padX = 12 * S;
         var padY = 7 * S;
@@ -35,9 +44,25 @@ public static partial class UiKit
         var h = ImGui.GetTextLineHeight() + (padY * 2);
         var avail = ImGui.GetContentRegionAvail().X;
         var x = 0f;
+
+        // Filas igualadas, como en el estilo rústico.
+        var widths = new float[tabs.Count];
         for (var i = 0; i < tabs.Count; i++)
         {
-            var (icon, label) = tabs[i];
+            using (ImRaii.PushFont(UiBuilder.IconFont))
+                widths[i] = ImGui.CalcTextSize(tabs[i].Icon.ToIconString()).X;
+            widths[i] += ImGui.CalcTextSize(tabs[i].Old ?? tabs[i].Label).X + (padX * 2) + (6 * S);
+        }
+
+        var starts = new HashSet<int>();
+        foreach (var row in BalancedRows(widths, gap, avail, tabs))
+            starts.Add(row.From);
+
+        for (var i = 0; i < tabs.Count; i++)
+        {
+            var icon = tabs[i].Icon;
+            var label = tabs[i].Old ?? tabs[i].Label;
+            var glows = tabs[i].Glow;
             string glyph;
             float iconW;
             using (ImRaii.PushFont(UiBuilder.IconFont))
@@ -46,9 +71,8 @@ public static partial class UiKit
                 iconW = ImGui.CalcTextSize(glyph).X;
             }
 
-            var textW = ImGui.CalcTextSize(label).X;
-            var w = padX + iconW + (6 * S) + textW + padX;
-            if (x > 0 && x + w > avail)
+            var w = widths[i];
+            if (x > 0 && starts.Contains(i))
             {
                 x = 0;
             }
@@ -61,9 +85,9 @@ public static partial class UiKit
             var clicked = ImGui.InvisibleButton($"##{id}{i}", new Vector2(w, h));
             var hovered = ImGui.IsItemHovered();
             var on = selected == i;
-            var bg = on ? Vg.Col(235, 180, 70, 235) : hovered ? Vg.Col(255, 255, 255, 38) : Vg.Col(255, 255, 255, 16);
-            dl.AddRectFilled(pos, pos + new Vector2(w, h), bg, h / 2);
-            var shining = glow == i && !on;
+            var end = pos + new Vector2(w, h);
+            Plate(dl, pos, end, on ? ChosenColor : hovered ? Vg.Col(98, 105, 119) : BeamColor, (uint)(i * 7) + LabelSeed(id), on ? ChosenEdge : 0, on ? 2 : 1.2f, 6, on ? 0.5f : 0.9f);
+            var shining = glows && !on;
             if (shining)
             {
                 // Brillo dorado que late: halo por fuera, relleno que parpadea y un borde fuerte.
@@ -71,21 +95,18 @@ public static partial class UiKit
                 for (var g = 3; g >= 1; g--)
                 {
                     var e = new Vector2(g * 2.2f * S);
-                    dl.AddRect(pos - e, pos + new Vector2(w, h) + e, Vg.Col(255, 200, 70, (int)((40 + (70 * pulse)) / g)), (h / 2) + e.X, ImDrawFlags.None, 2.2f * S);
+                    dl.AddRect(pos - e, pos + new Vector2(w, h) + e, Vg.Col(255, 200, 70, (int)((40 + (70 * pulse)) / g)), (4 * S) + e.X, ImDrawFlags.None, 2.2f * S);
                 }
 
-                dl.AddRectFilled(pos, pos + new Vector2(w, h), Vg.Col(255, 190, 60, (int)(40 + (110 * pulse))), h / 2);
-                dl.AddRect(pos, pos + new Vector2(w, h), Vg.Col(255, 220, 110, (int)(150 + (105 * pulse))), h / 2, ImDrawFlags.None, 2 * S);
+                dl.AddRectFilled(pos, pos + new Vector2(w, h), Vg.Col(255, 190, 60, (int)(40 + (110 * pulse))), 4 * S);
+                dl.AddRect(pos, pos + new Vector2(w, h), Vg.Col(255, 220, 110, (int)(150 + (105 * pulse))), 4 * S, ImDrawFlags.None, 2 * S);
             }
-            else if (!on)
-            {
-                dl.AddRect(pos, pos + new Vector2(w, h), Vg.Col(255, 255, 255, 30), h / 2, ImDrawFlags.None, 1);
-            }
-            var col = on ? Vg.Col(50, 35, 20) : Vg.Col(235, 230, 220);
+
+            var col = on ? ChosenText : Vg.Col(236, 238, 244);
             using (ImRaii.PushFont(UiBuilder.IconFont))
-                dl.AddText(pos + new Vector2(padX, padY + 1), on ? col : Vg.Col(240, 200, 110), glyph);
+                dl.AddText(pos + new Vector2(padX, padY + 1), on ? col : Vg.Lighten(tabs[i].Accent, 0.2f), glyph);
             dl.AddText(pos + new Vector2(padX + iconW + (6 * S), padY), col, label);
-            if (glow == i)
+            if (glows)
             {
                 // Puntito de aviso en la esquina, también con la pestaña abierta.
                 var dot = pos + new Vector2(w - (5 * S), 4 * S);
@@ -94,6 +115,8 @@ public static partial class UiKit
                 dl.AddCircleFilled(dot, r, Vg.Col(255, 90, 80));
             }
 
+            if (hovered && tabs[i].Tip is { } tip)
+                WrapTip(tip);
             if (clicked)
                 selected = i;
             x += w + gap;
@@ -174,13 +197,15 @@ public static partial class UiKit
         var hash = label.IndexOf("##", StringComparison.Ordinal);
         var shown = hash >= 0 ? label[..hash] : label;
         WrapIfNeeded(ImGui.CalcTextSize(shown).X + (ImGui.GetStyle().FramePadding.X * 2));
-        return ImGui.SmallButton(label);
+        // Bajito: del alto de una línea de texto.
+        return Button(label, new Vector2(ImGui.CalcTextSize(shown).X + (ImGui.GetStyle().FramePadding.X * 2), ImGui.GetTextLineHeight() + (2 * S)));
     }
 
-    public static bool IconButton(FontAwesomeIcon icon, string label, Vector2 size = default)
+    public static bool IconButton(FontAwesomeIcon icon, string label, Vector2 size = default, bool list = false)
     {
         string glyph;
         float iconW;
+        var arrowW = list ? 15 * S : 0;
         using (ImRaii.PushFont(UiBuilder.IconFont))
         {
             glyph = icon.ToIconString();
@@ -193,17 +218,21 @@ public static partial class UiKit
         var style = ImGui.GetStyle();
         var textW = ImGui.CalcTextSize(shown).X;
         if (size == default)
-            size = new Vector2(iconW + textW + (style.FramePadding.X * 2) + (6 * S), ImGui.GetFrameHeight());
+            size = new Vector2(iconW + textW + arrowW + (style.FramePadding.X * 2) + (6 * S), ImGui.GetFrameHeight());
+        if (size.Y <= 0)
+            size.Y = ImGui.GetFrameHeight();
         WrapIfNeeded(size.X);
         var pos = ImGui.GetCursorScreenPos();
-        var clicked = ImGui.Button("##" + label + glyph, size);
+        var clicked = UiKit.Button("##" + label + glyph, size);
         var dl = ImGui.GetWindowDrawList();
         var textCol = ImGui.GetColorU32(ImGuiCol.Text);
-        var start = pos.X + ((size.X - (iconW + (6 * S) + textW)) / 2);
+        var start = pos.X + ((size.X - (iconW + (6 * S) + textW + arrowW)) / 2);
         var y = pos.Y + ((size.Y - ImGui.GetTextLineHeight()) / 2);
         using (ImRaii.PushFont(UiBuilder.IconFont))
             dl.AddText(new Vector2(start, y + 1), textCol, glyph);
         dl.AddText(new Vector2(start + iconW + (6 * S), y), textCol, shown);
+        if (list)
+            CenteredIcon(dl, FontAwesomeIcon.CaretDown, new Vector2(start + iconW + (6 * S) + textW + (arrowW * 0.65f), pos.Y + (size.Y / 2) + (1.5f * S)), ImGui.GetTextLineHeight() * 0.8f, textCol);
         return clicked;
     }
 
@@ -212,7 +241,7 @@ public static partial class UiKit
     {
         bool clicked;
         using (ImRaii.PushFont(UiBuilder.IconFont))
-            clicked = ImGui.Button(icon.ToIconString() + "##" + id);
+            clicked = UiKit.Button(icon.ToIconString() + "##" + id);
         if (tooltip != null && ImGui.IsItemHovered())
             UiKit.WrapTip(tooltip);
         return clicked;
@@ -276,6 +305,60 @@ public static partial class UiKit
         return true;
     }
 
+    /// <summary>
+    /// Datos cortos (icono y texto) en etiquetas, uno al lado del otro; bajan de línea si no caben.
+    /// Si ni solo cabe en una línea, el texto se parte: nunca se corta.
+    /// </summary>
+    public struct ChipRow
+    {
+        private readonly float width;
+        private float x;
+
+        /// <summary>Crear al principio de una línea vacía.</summary>
+        public ChipRow()
+        {
+            width = ImGui.GetContentRegionAvail().X;
+            x = 0;
+        }
+
+        /// <summary>Dibuja la etiqueta. Devuelve si el ratón está encima.</summary>
+        public bool Add(FontAwesomeIcon icon, uint accent, string text, Vector4? color = null)
+        {
+            var gap = 6 * S;
+            var pad = new Vector2(9, 4) * S;
+            var side = ImGui.GetTextLineHeight();
+            var lead = pad.X + side + (5 * S);
+            var ts = ImGui.CalcTextSize(text);
+            var w = lead + ts.X + pad.X;
+            if (x > 0 && x + gap + w <= width)
+                ImGui.SameLine(0, gap);
+            else
+                x = 0;
+            var wrap = 0f;
+            if (w > width)
+            {
+                wrap = Math.Max(60 * S, width - lead - pad.X);
+                ts = ImGui.CalcTextSize(text, false, wrap);
+                w = width;
+            }
+
+            x += (x > 0 ? gap : 0) + w;
+            var dl = ImGui.GetWindowDrawList();
+            var pos = ImGui.GetCursorScreenPos();
+            var size = new Vector2(w, Math.Max(side, ts.Y) + (pad.Y * 2));
+            ImGui.Dummy(size);
+            var hovered = ImGui.IsItemHovered();
+            Plate(dl, pos, pos + size, PanelColor, LabelSeed(text), hovered ? accent : 0, 1.2f, 7, 0.7f);
+            CenteredIcon(dl, icon, pos + pad + new Vector2(side / 2), side * 0.9f, accent);
+            var col = color is { } v ? ImGui.ColorConvertFloat4ToU32(v) : Vg.Col(225, 215, 198);
+            if (wrap > 0)
+                dl.AddText(ImGui.GetFont(), ImGui.GetFontSize(), pos + new Vector2(lead, pad.Y), col, text, wrap);
+            else
+                dl.AddText(pos + new Vector2(lead, pad.Y), col, text);
+            return hovered;
+        }
+    }
+
     /// <summary>Ayuda para colocar cuadros en filas que saltan de línea solas.</summary>
     public struct Flow
     {
@@ -314,7 +397,7 @@ public static partial class UiKit
         var dl = ImGui.GetWindowDrawList();
         var max = pos + new Vector2(size);
         var round = 6 * S;
-        dl.AddRectFilled(pos, max, hovered ? Vg.Col(255, 255, 255, 40) : Vg.Col(255, 255, 255, 18), round);
+        Slot(dl, pos, max, hovered);
         dl.PushClipRect(pos + Vector2.One, max - Vector2.One, true);
         var unit = size / 40f;
         var pose = poseOverride ?? MogPose.Neutral;

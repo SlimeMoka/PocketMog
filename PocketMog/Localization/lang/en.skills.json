@@ -42,7 +42,7 @@
     "skill.g_sunmoon": "Sun and moon",
     "skill.g_sunmoon.desc": "Day and night plants no longer grow slower outside their hours.",
     "skill.g_compost": "Natural compost",
-    "skill.g_compost.desc": "Fertilizer speeds growth by 50% (was 25%). When planting, 25% of the time the plot comes fertilized for free.",
+    "skill.g_compost.desc": "All fertilizers speed growth by an extra 25%. When planting, 25% of the time the plot comes fertilized for free.",
     "skill.g_nophica": "Nophica's blessing",
     "skill.g_nophica.desc": "Plants grow 25% faster and lose half as much health from thirst, sickness or overripening.",
 

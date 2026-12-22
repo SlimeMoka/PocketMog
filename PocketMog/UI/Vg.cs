@@ -36,6 +36,17 @@ public struct Vg
         }
     }
 
+    /// <summary>El mismo lienzo, con el origen en un punto del dibujo, girado <paramref name="turn"/> más y a otra escala.</summary>
+    public readonly Vg At(Vector2 p, float turn = 0, float scale = 1)
+    {
+        var v = this;
+        v.Origin = P(p);
+        v.Scale = Scale * scale;
+        var (s, c) = MathF.SinCos(Stretch.X < 0 ? -turn : turn);
+        (v.cos, v.sin) = ((cos * c) - (sin * s), (sin * c) + (cos * s));
+        return v;
+    }
+
     /// <summary>Punto local → pantalla.</summary>
     public readonly Vector2 P(float x, float y)
     {
@@ -88,7 +99,11 @@ public struct Vg
 
     public readonly void Ellipse(float cx, float cy, float rx, float ry, uint fill, uint stroke = 0, float thick = 1.6f)
     {
-        var n = Math.Clamp((int)((rx + ry) * Scale * 0.5f), 12, 48);
+        // Lo que apenas ocupa unos píxeles se dibuja con menos puntos: no se nota y las listas de miniaturas pesan la mitad.
+        var px = (MathF.Abs(rx) + MathF.Abs(ry)) * Scale * 0.5f;
+        if (px < 0.2f)
+            return;
+        var n = px < 1.2f ? 6 : px < 2.4f ? 8 : px < 4.5f ? 10 : Math.Clamp((int)px, 12, 48);
         if ((fill >> 24) != 0)
         {
             for (var i = 0; i < n; i++)
@@ -127,14 +142,41 @@ public struct Vg
         Outline(pts, stroke, thick);
     }
 
+    /// <summary>Pasa los puntos a pantalla y se salta los que caen casi encima del anterior (en miniaturas sobran más de la mitad).</summary>
+    private readonly int Thin(ReadOnlySpan<Vector2> pts, Span<Vector2> to)
+    {
+        var n = 0;
+        for (var i = 0; i < pts.Length; i++)
+        {
+            var p = P(pts[i]);
+            if (n > 0 && i < pts.Length - 1 && Vector2.DistanceSquared(p, to[n - 1]) < 0.8f)
+                continue;
+            to[n++] = p;
+        }
+
+        return n;
+    }
+
     /// <summary>Polígono en estrella alrededor de <paramref name="center"/> (vale para formas cóncavas como las alas).</summary>
     public readonly void Fan(Vector2 center, ReadOnlySpan<Vector2> pts, uint fill, uint stroke = 0, float thick = 1.6f)
     {
         if ((fill >> 24) != 0)
         {
+            // Sin suavizar cada triángulo: si no, se ven rayitas donde se juntan. El borde se suaviza aparte.
             var c = P(center);
-            for (var i = 0; i < pts.Length; i++)
-                Dl.AddTriangleFilled(c, P(pts[i]), P(pts[(i + 1) % pts.Length]), fill);
+            var flags = Dl.Flags;
+            Dl.Flags = flags & ~ImDrawListFlags.AntiAliasedFill;
+            Span<Vector2> on = pts.Length <= 128 ? stackalloc Vector2[pts.Length] : new Vector2[pts.Length];
+            on = on[..Thin(pts, on)];
+            for (var i = 0; i < on.Length; i++)
+                Dl.AddTriangleFilled(c, on[i], on[(i + 1) % on.Length], fill);
+            Dl.Flags = flags;
+            if ((stroke >> 24) == 0 && (fill >> 24) == 255)
+            {
+                foreach (var p in on)
+                    Dl.PathLineTo(p);
+                Dl.PathStroke(fill, ImDrawFlags.Closed, 1);
+            }
         }
 
         Outline(pts, stroke, thick);
@@ -144,8 +186,9 @@ public struct Vg
     {
         if ((stroke >> 24) == 0)
             return;
-        foreach (var p in pts)
-            Dl.PathLineTo(P(p));
+        Span<Vector2> on = pts.Length <= 128 ? stackalloc Vector2[pts.Length] : new Vector2[pts.Length];
+        foreach (var p in on[..Thin(pts, on)])
+            Dl.PathLineTo(p);
         Dl.PathStroke(stroke, closed ? ImDrawFlags.Closed : ImDrawFlags.None, W(thick));
     }
 
@@ -169,7 +212,7 @@ public struct Vg
     /// <summary>Arco de elipse (ángulos en radianes, 0 = derecha, sentido horario en pantalla).</summary>
     public readonly void Arc(float cx, float cy, float rx, float ry, float a0, float a1, uint col, float thick = 1.6f)
     {
-        const int n = 16;
+        var n = Math.Clamp((int)(MathF.Abs(a1 - a0) * (rx + ry) * Scale * 0.5f / 1.5f), 5, 16 + (int)Math.Max(0, (((rx + ry) * Scale * 0.5f) - 14) * 0.6f));
         for (var i = 0; i <= n; i++)
         {
             var a = a0 + ((a1 - a0) * i / n);
@@ -203,7 +246,6 @@ public struct Vg
 
     public readonly void Text(float x, float y, string text, uint col, float size)
     {
-        var font = ImGui.GetFont();
-        Dl.AddText(font, size * Scale, P(x, y), col, text);
+        UiKit.Write(Dl, text, size * Scale, P(x, y), col);
     }
 }

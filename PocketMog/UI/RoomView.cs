@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
@@ -11,6 +12,9 @@ namespace PocketMog.UI;
 /// <summary>Dibuja la habitación con el moogle dentro de un rectángulo. La usan la ventana grande y la pequeña.</summary>
 public static class RoomView
 {
+    /// <summary>Qué trozo de la casa enseña cada ventana (borde izquierdo, en unidades de la escena).</summary>
+    private static readonly Dictionary<string, float> Views = new();
+
     private static readonly uint BubbleBg = Vg.Col(255, 253, 245, 245);
     private static readonly uint BubbleLine = Vg.Col(120, 95, 70);
     private static readonly uint BubbleText = Vg.Col(60, 45, 35);
@@ -36,18 +40,43 @@ public static class RoomView
         var hovered = ImGui.IsItemHovered();
         var clicked = ImGui.IsItemClicked(ImGuiMouseButton.Left);
 
-        dl.PushClipRect(min, max, true);
-        zoom?.Begin(dl, min, size, hovered);
+        // La casa es la misma en las dos ventanas. Si no cabe entera (la pequeña), se ve el trozo donde está el moogle.
+        var anim = service.Animator;
+        var walker = anim.Walker;
+        var (view, viewEnd) = (min, max);
+        var unit = size.Y / 330;
         if (room)
         {
-            ScenePainter.Background(dl, min, max, sim.Profile.Background, t, light: false);
-            ScenePainter.Furniture(dl, min, max, sim.Profile.Placed, t, walls: ScenePainter.IsIndoor(sim.Profile.Background), moved: sim.Profile.Moved);
+            unit = Math.Max(unit, moogleScale / 1.5f);
+            var house = new Vector2(Math.Max(size.X, unit * ScenePainter.WideW), unit * 330);
+            var spare = house.X - size.X;
+            var at = Math.Clamp((spare / 2) + (walker.X * unit), 0, spare);
+
+            // La vista le sigue con un poco de retraso, para que no vaya a tirones.
+            if (!Views.TryGetValue(id, out var seen) || MathF.Abs(seen - (at / unit)) > 330)
+                seen = at / unit;
+            seen += ((at / unit) - seen) * Math.Clamp(ImGui.GetIO().DeltaTime * 3, 0, 1);
+            Views[id] = seen;
+            min = new Vector2(view.X - Math.Clamp(seen * unit, 0, spare), viewEnd.Y - house.Y);
+            max = min + house;
+        }
+
+        var wide = room;
+        var (coreMin, coreMax) = ScenePainter.Core(min, max, wide);
+        var core = coreMax - coreMin;
+
+        dl.PushClipRect(view, viewEnd, true);
+        zoom?.Begin(dl, view, size, hovered);
+        if (room)
+        {
+            ScenePainter.Background(dl, min, max, sim.Profile.Background, t, light: false, wide: wide);
+            ScenePainter.Furniture(dl, min, max, sim.Profile.Placed, t, walls: ScenePainter.IsIndoor(sim.Profile.Background), moved: sim.Profile.Moved, wide: wide, track: true);
             ScenePainter.Foreground(dl, min, max, sim.Profile.Background, t);
             ScenePainter.Lighting(dl, min, max, sim.Profile.Background, t);
         }
 
-        var floorY = room ? min.Y + (size.Y * (ScenePainter.FloorAt + 0.12f)) : max.Y - (8 * moogleScale);
-        var anim = service.Animator;
+        var skirting = min.Y + ((max.Y - min.Y) * ScenePainter.FloorAt);
+        var floorY = room ? skirting + (walker.Y * unit) : max.Y - (8 * moogleScale);
         // Si el huerto se está viendo, él lleva al moogle.
         if (ImGui.GetFrameCount() - GardenView.LastFrame > 2)
         {
@@ -55,27 +84,43 @@ public static class RoomView
             anim.ExternalWalk = 0;
             anim.Hold = false;
         }
-        var x = min.X + (size.X / 2) + (room ? anim.X * size.X * 0.32f : 0);
+        var x = ((min.X + max.X) / 2) + (room ? walker.X * unit : 0);
         var feet = new Vector2(x, floorY);
 
         // Caquitas en el suelo.
         if (room || sim.Pet.Poops > 0)
-            DrawPoops(dl, min, size, floorY, sim.Pet.Poops, moogleScale, t, room);
+            DrawPoops(dl, coreMin, core, room ? skirting + (40 * unit) : floorY, sim.Pet.Poops, moogleScale, t, room);
 
         // Moogles de los compañeros enlazados que están de visita.
         var duo = plugin.Duo;
         if (room)
         {
-            duo.Update(ImGui.GetIO().DeltaTime, anim.X);
-            duo.DrawVisitors(dl, min, max, floorY, moogleScale, t);
+            duo.Update(ImGui.GetIO().DeltaTime, anim);
         }
 
-        var vg = new Vg(dl, feet, moogleScale);
-        var pose = anim.Pose;
-        if (room && duo.MyLookAt is { } lookAt)
-            pose.LookX = MathF.Sign(lookAt - anim.X);
-        MogPainter.Draw(vg, service.Look(), pose, t);
-        anim.DrawEffects(vg, sim.Pet);
+        var mog = service.Look() with { Busy = anim.HandsFull };
+        void Me()
+        {
+            var vg = new Vg(dl, feet, moogleScale);
+            var pose = anim.Pose;
+            if (room && duo.MyLookAt is { } lookAt)
+                pose.LookX = MathF.Sign(lookAt - walker.X);
+            MogPainter.Draw(vg, mog, pose, t);
+            anim.DrawEffects(vg, sim.Pet, mog);
+        }
+
+        if (room)
+        {
+            // Cada uno delante o detrás de lo que le toca.
+            var actors = new List<(float Y, Action Draw)> { (feet.Y, Me) };
+            duo.AddActors(actors, dl, new Vector2((min.X + max.X) / 2, skirting), unit, moogleScale, t);
+            ScenePainter.Actors(dl, min, max, sim.Profile.Background, t, actors);
+            duo.DrawOver(dl, new Vector2((min.X + max.X) / 2, skirting), unit, moogleScale, t);
+        }
+        else
+        {
+            Me();
+        }
 
         // Luz apagada: la habitación se oscurece.
         if (sim.Pet.Sleeping && room)
@@ -90,6 +135,12 @@ public static class RoomView
         zoom?.End(dl, body, ImGui.GetIO().DeltaTime);
         var k = zoom?.Factor ?? 1;
 
+        // Los bocadillos y los botones van con la ventana, no con la casa.
+        var (houseMin, houseMax) = (min, max);
+        (min, max) = (view, viewEnd);
+        if (room)
+            duo.DrawLines(dl, new Vector2((houseMin.X + houseMax.X) / 2, skirting), unit, moogleScale, min, max, zoom);
+
         // Bocadillos sin zoom, para que no se salgan de la escena.
         var headTop = feet.Y - ((MogPainter.HeightOf(sim.Pet.Stage) + 26) * moogleScale);
         var head = zoom?.ToScreen(new Vector2(x, headTop)) ?? new Vector2(x, headTop);
@@ -99,7 +150,7 @@ public static class RoomView
             TonberryTalk.Update(plugin);
             if (TonberryTalk.Text is { } tonText)
             {
-                var th = ScenePainter.TonberryHead(min, max, t);
+                var th = ScenePainter.TonberryHead(houseMin, houseMax, t);
                 RoomView.SpeechBubble(dl, Vector2.Max(zoom?.ToScreen(th) ?? th, min + new Vector2(0, 30)), tonText, min, max, 0.9f);
             }
         }
@@ -126,7 +177,7 @@ public static class RoomView
         var onTonberry = false;
         if (room && id == "##room" && hovered && !overControls && sim.Profile.Background == ScenePainter.TonberryBg)
         {
-            var (tonCenter, tonRadius) = ScenePainter.TonberryBody(min, max, t);
+            var (tonCenter, tonRadius) = ScenePainter.TonberryBody(houseMin, houseMax, t);
             onTonberry = Vector2.Distance(zoom?.ToScene(mouse) ?? mouse, tonCenter) < tonRadius;
             if (onTonberry && TonberryTalk.PokeWait <= 0)
             {

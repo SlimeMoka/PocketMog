@@ -14,8 +14,6 @@ namespace PocketMog.UI;
 /// </summary>
 public sealed partial class MainWindow
 {
-    private const int HomeTab = 2;
-
     /// <summary>Modo decorar activo (solo en la pestaña Casa).</summary>
     private bool decorating;
 
@@ -59,7 +57,7 @@ public sealed partial class MainWindow
         var dl = ImGui.GetWindowDrawList();
         var mouse = ImGui.GetMousePos();
         var inside = ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem) && ImGui.IsMouseHoveringRect(min, max);
-        var layout = ScenePainter.FurnitureLayout(min, max, Sim.Profile.Placed, Sim.Profile.Moved);
+        var layout = ScenePainter.FurnitureLayout(min, max, Sim.Profile.Placed, Sim.Profile.Moved, wide: true);
 
         // El de más arriba (el último que se dibuja) es el que se coge.
         string? hover = null;
@@ -83,7 +81,7 @@ public sealed partial class MainWindow
         if (hover != null && dragId == null)
         {
             ImGui.SetMouseCursor(ImGuiMouseCursor.ResizeAll);
-            UiKit.WrapTip(Loc.T("item." + hover) + "\n" + Loc.T("decor.item_tip"));
+            UiKit.WrapTip(Loc.T("item." + hover) + "\n" + (AchievementOrigin(Catalog.Get(hover)) is { } origin ? origin + "\n" : string.Empty) + Loc.T("decor.item_tip"));
             if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
             {
                 dragId = hover;
@@ -105,8 +103,9 @@ public sealed partial class MainWindow
             return;
         }
 
-        // Se guarda en fracciones de la escena, así sirve para cualquier tamaño de ventana.
-        var spot = (mouse - dragGrab - min) / size;
-        Sim.Profile.Moved[dragId] = new FurniturePos { X = System.Math.Clamp(spot.X, 0.03f, 0.97f), Y = System.Math.Clamp(spot.Y, 0f, 0.98f) };
+        // Se guarda en fracciones de la habitación de siempre (el centro), así sirve para cualquier tamaño de ventana.
+        var (coreMin, coreMax) = ScenePainter.Core(min, max, true);
+        var spot = (mouse - dragGrab - coreMin) / (coreMax - coreMin);
+        Sim.Profile.Moved[dragId] = new FurniturePos { X = System.Math.Clamp(spot.X, -ScenePainter.WideReach, 1 + ScenePainter.WideReach), Y = System.Math.Clamp(spot.Y, 0f, 0.98f) };
     }
 }

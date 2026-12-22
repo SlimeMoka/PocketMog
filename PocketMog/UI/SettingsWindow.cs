@@ -64,13 +64,14 @@ public sealed class SettingsWindow : Window
 
     public override void Draw()
     {
+        UiKit.WindowBack();
         using var wrapAll = ImRaii.TextWrapPos(0);
         var tabs = new (FontAwesomeIcon, string)[TabKeys.Length];
         for (var i = 0; i < tabs.Length; i++)
             tabs[i] = (TabKeys[i].Item1, Loc.T(TabKeys[i].Item2));
         QuickToggles();
-        tab = PillTabs("settabs", tabs, tab);
-        ImGui.Separator();
+        tab = PillTabs("settabs", tabs, tab, sub: false);
+        UiKit.Line();
 
         using var child = ImRaii.Child("##setbody", Vector2.Zero, false);
         if (!child)
@@ -175,9 +176,9 @@ public sealed class SettingsWindow : Window
         ImGui.SetNextItemWidth(200 * S);
         var enter = ImGui.InputTextWithHint("##redeem", Loc.T("set.redeem_hint"), ref redeemCode, 40, ImGuiInputTextFlags.EnterReturnsTrue);
         ImGui.SameLine();
-        if ((ImGui.Button(Loc.T("set.redeem_button")) || enter) && Sim.Pet.Created)
+        if ((UiKit.Button(Loc.T("set.redeem_button")) || enter) && Sim.Pet.Created)
         {
-            var result = RedeemCodes.Redeem(Sim, redeemCode, out var nuts, out var stamps, out var items, out var farmLevel, out var fullEnergy, out var adventureDone, out var adventureLevel, out var butler, out var thanks);
+            var result = RedeemCodes.Redeem(Sim, redeemCode, out var nuts, out var stamps, out var items, out var farmLevel, out var fullEnergy, out var adventureDone, out var adventureLevel, out var butler, out var thanks, out var climbs);
             var gifts = new System.Collections.Generic.List<string>();
             if (nuts > 0)
                 gifts.Add(Loc.T("redeem.nuts", nuts));
@@ -242,24 +243,38 @@ public sealed class SettingsWindow : Window
 
         if (backups.Count == 0)
             ImGui.TextColored(Dim, Loc.T("set.backups_none"));
+        var label = Loc.T("set.backup_restore");
+        using var grid = UiKit.Cards("##backups", 300, 2);
+        if (!grid.Open)
+            return;
         foreach (var b in backups.Take(10))
         {
             using var id = ImRaii.PushId(b.Path);
             var who = b.Created ? b.Name ?? "?" : Loc.T(b.Readable ? "set.backup_empty" : "set.backup_bad");
-            ImGui.TextUnformatted($"{b.When:dd/MM/yyyy HH:mm} · {Loc.T("set.backup_" + b.Kind)} · {who}");
-            if (!b.Created)
-                continue;
-            ImGui.SameLine();
-            if (SmallButton(Loc.T("set.backup_restore")))
+            using var card = grid.Next();
+            card.Body(26 * S, UiKit.SideWidth(label), () =>
             {
-                plugin.RescueWindow.AskRestore(b);
-                backups = null;
-            }
+                var pos = ImGui.GetCursorScreenPos();
+                ImGui.Dummy(new Vector2(24 * S));
+                UiKit.CenteredIcon(ImGui.GetWindowDrawList(), FontAwesomeIcon.Save, pos + new Vector2(12 * S), 18 * S, Vg.Col(255, 212, 96), 1.2f);
+            }, () =>
+            {
+                ImGui.TextUnformatted(who);
+                ImGui.TextColored(Dim, $"{b.When:dd/MM/yyyy HH:mm} · {Loc.T("set.backup_" + b.Kind)}");
+            }, !b.Created ? null : () =>
+            {
+                if (UiKit.SideButton(label))
+                {
+                    plugin.RescueWindow.AskRestore(b);
+                    backups = null;
+                }
 
-            if (ImGui.IsItemHovered())
-                UiKit.WrapTip(Loc.T("set.backup_tip"));
+                if (ImGui.IsItemHovered())
+                    UiKit.WrapTip(Loc.T("set.backup_tip"));
+            });
+            if (backups == null)
+                return;
         }
-
     }
 
     private bool Mini()
@@ -433,7 +448,7 @@ public sealed class SettingsWindow : Window
             else
             {
                 ImGui.TextColored(Bad, Loc.T("set.newegg.confirm", Sim.Pet.Name));
-                if (ImGui.Button(Loc.T("set.yes") + "##newegg"))
+                if (UiKit.Button(Loc.T("set.yes") + "##newegg"))
                 {
                     newEggStep = 0;
                     plugin.MainWindow.StopGames();
@@ -443,7 +458,7 @@ public sealed class SettingsWindow : Window
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Button(Loc.T("set.cancel") + "##newegg"))
+                if (UiKit.Button(Loc.T("set.cancel") + "##newegg"))
                     newEggStep = 0;
             }
         }
@@ -463,7 +478,7 @@ public sealed class SettingsWindow : Window
             ImGui.TextColored(Bad, Loc.T("set.confirm" + resetStep));
             using (ImRaii.PushColor(ImGuiCol.Button, new Vector4(0.55f, 0.15f, 0.15f, 1)))
             {
-                if (ImGui.Button(Loc.T("set.yes") + $" ({resetStep}/3)##reset"))
+                if (UiKit.Button(Loc.T("set.yes") + $" ({resetStep}/3)##reset"))
                 {
                     if (resetStep >= 3)
                     {
@@ -481,7 +496,7 @@ public sealed class SettingsWindow : Window
             }
 
             ImGui.SameLine();
-            if (ImGui.Button(Loc.T("set.cancel") + "##reset"))
+            if (UiKit.Button(Loc.T("set.cancel") + "##reset"))
                 resetStep = 0;
         }
 

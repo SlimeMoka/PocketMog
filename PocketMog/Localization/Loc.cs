@@ -44,6 +44,11 @@ public static class Loc
 
     public static string Chat(string key, params object[] args) => Format(ChatLanguage, key, args);
 
+    /// <summary>Texto con números: coma decimal en español y punto en inglés, tenga lo que tenga puesto Windows.</summary>
+    public static string N(FormattableString text) => text.ToString(Current == Language.Spanish ? Comma : CultureInfo.InvariantCulture);
+
+    private static readonly NumberFormatInfo Comma = new() { NumberDecimalSeparator = "," };
+
     public static bool Has(string key) => Data(Current).Strings.ContainsKey(key) || Data(Language.English).Strings.ContainsKey(key);
 
     public static string Format(Language language, string key, params object[] args)

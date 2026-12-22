@@ -66,7 +66,7 @@ public sealed class ListFilter
                 var size = new Vector2(iconW + ImGui.CalcTextSize(text).X + (22 * S), ImGui.GetFrameHeight());
                 UiKit.WrapIfNeeded(size.X);
                 var pos = ImGui.GetCursorScreenPos();
-                if (ImGui.Button("##" + show, size))
+                if (UiKit.Button("##" + show, size))
                     Show = show;
                 var dl = ImGui.GetWindowDrawList();
                 var col = ImGui.GetColorU32(ImGuiCol.Text);
@@ -82,12 +82,16 @@ public sealed class ListFilter
         // Buscador con lupa.
         ImGui.SameLine(0, 10 * S);
         var avail = ImGui.GetContentRegionAvail().X;
-        var width = Math.Clamp(avail, 120 * S, 260 * S);
-        if (avail < 120 * S)
+        if (avail < 170 * S)
+        {
             ImGui.NewLine();
+            avail = ImGui.GetContentRegionAvail().X;
+        }
+
+        var width = Math.Clamp(avail - (search.Length > 0 ? 34 * S : 0), 120 * S, 260 * S);
         var boxPos = ImGui.GetCursorScreenPos();
         var pad = ImGui.GetStyle().FramePadding;
-        using (ImRaii.PushStyle(ImGuiStyleVar.FramePadding, new Vector2(pad.X + (18 * S), pad.Y)))
+        using (ImRaii.PushStyle(ImGuiStyleVar.FramePadding, new Vector2(pad.X + (24 * S), pad.Y)))
         using (ImRaii.PushStyle(ImGuiStyleVar.FrameRounding, 12 * S))
         {
             ImGui.SetNextItemWidth(width);

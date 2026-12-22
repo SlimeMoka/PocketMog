@@ -14,20 +14,6 @@ namespace PocketMog.UI;
 /// <summary>Aventura → Habilidades: especialización del rol y árbol de habilidades con los puntos de cada nivel.</summary>
 public sealed partial class MainWindow
 {
-    private static FontAwesomeIcon SpecIcon(string id) => id switch
-    {
-        "paladin" => FontAwesomeIcon.ShieldAlt,
-        "warrior" => FontAwesomeIcon.Hammer,
-        "whitemage" => FontAwesomeIcon.Feather,
-        "astrologian" => FontAwesomeIcon.Star,
-        "monk" => FontAwesomeIcon.FistRaised,
-        "ninja" => FontAwesomeIcon.UserNinja,
-        "bard" => FontAwesomeIcon.Music,
-        "machinist" => FontAwesomeIcon.Cog,
-        "blackmage" => FontAwesomeIcon.Fire,
-        _ => FontAwesomeIcon.Dragon,
-    };
-
     /// <summary>«+5 % de defensa», «Aguanta 1 golpe más»...</summary>
     private static string EffectText(SkillEffect e, float value) => Loc.T("adv.eff." + e, value.ToString("0.#"));
 
@@ -36,18 +22,17 @@ public sealed partial class MainWindow
         var role = Adv.Data.Role;
         var level = Adv.Level(role);
         var points = Adv.Points(role);
-        ImGui.TextColored(Gold, Loc.T("adv.skills_head", Loc.T("adv.role." + role), level));
-        InlineText(points > 0 ? Good : Dim, Loc.T("adv.skills_points", points));
-        ImGui.TextColored(Dim, Loc.T("adv.skills_hint"));
+        RoleBanner(role, level, points);
         ImGui.Spacing();
 
         Section(Loc.T("adv.spec"), FontAwesomeIcon.UserGraduate);
         SpecCards(role, level);
         ImGui.Spacing();
 
-        Section(Loc.T("adv.tree"), FontAwesomeIcon.ProjectDiagram);
-        SkillTree(role);
+        Section(Loc.T("adv.tree"), FontAwesomeIcon.ProjectDiagram, Loc.T("adv.skills_points", points));
+        ImGui.TextColored(Dim, Loc.T("sktree.tip"));
         ImGui.Spacing();
+        SkillTree(role);
 
         // Reiniciar los puntos de este rol.
         var cost = SkillCatalog.ResetCost(level);
@@ -65,9 +50,52 @@ public sealed partial class MainWindow
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             UiKit.WrapTip(Loc.T("adv.skills_reset_tip"));
+        ImGui.Spacing();
+        ClassAbilitySection(role);
     }
 
-    /// <summary>Las dos especializaciones del rol como tarjetas. Desde el nivel 5 se elige una.</summary>
+    /// <summary>Todas las habilidades y hechizos de combate de la clase, con lo que hacen y cómo se consiguen.</summary>
+    private void ClassAbilitySection(Role role)
+    {
+        var tiles = ClassAbilities(role);
+        if (!Fold("adv.abilities", Loc.T("cs.section"), FontAwesomeIcon.Magic, Loc.T("cs.section_note", tiles.Count(t => t.Known), tiles.Count)))
+            return;
+        ImGui.TextColored(Dim, Loc.T("cs.section_tip"));
+        ImGui.Spacing();
+        AbilityGrid("class", tiles, 265, 3, false);
+    }
+
+    /// <summary>La clase de ahora: emblema, nivel, experiencia y puntos para repartir.</summary>
+    private void RoleBanner(Role role, int level, int points)
+    {
+        using var card = Card("rolebanner", points > 0);
+        if (!card.Visible)
+            return;
+        var size = 54 * S;
+        var pos = ImGui.GetCursorScreenPos();
+        ImGui.Dummy(new Vector2(size));
+        TreePainter.Emblem(ImGui.GetWindowDrawList(), pos, size, role, RoleColor(role), Time);
+        ImGui.SameLine(0, 10 * S);
+        ImGui.BeginGroup();
+        var w = card.Inner - size - (10 * S);
+        using (ImRaii.TextWrapPos(ImGui.GetCursorPosX() + w))
+        {
+            ImGui.TextColored(Gold, Loc.T("adv.skills_head", Loc.T("adv.role." + role), level));
+            if (Adv.Spec(role) is { } spec)
+                InlineText(new Vector4(0.78f, 0.67f, 1f, 1), Loc.T("adv.spec." + spec));
+            var xp = Adv.Data.Xp.GetValueOrDefault(role);
+            var (from, to) = (AdventureCatalog.XpFor(level), AdventureCatalog.XpFor(level + 1));
+            var top = level >= AdventureCatalog.MaxLevel;
+            Bars.Progress(top ? 1 : (float)(xp - from) / Math.Max(1, to - from), new Vector2(w, 9 * S), RoleColor(role));
+            if (ImGui.IsItemHovered())
+                WrapTip(top ? Loc.T("adv.xp_max") : Loc.T("adv.xp_tip", xp - from, to - from));
+            ImGui.TextColored(points > 0 ? Good : Dim, Loc.T("adv.skills_points", points));
+        }
+
+        ImGui.EndGroup();
+    }
+
+    /// <summary>Las dos especializaciones del rol, con su Límite. Desde el nivel 5 se elige una.</summary>
     private void SpecCards(Role role, int level)
     {
         var unlocked = level >= SkillCatalog.SpecLevel;
@@ -76,237 +104,293 @@ public sealed partial class MainWindow
         else if (Adv.Spec(role) == null)
             ImGui.TextColored(Good, Loc.T("adv.spec_choose"));
 
-        var specs = SkillCatalog.SpecsOf(role).ToArray();
-        var gap = 8 * S;
-        var avail = ImGui.GetContentRegionAvail().X;
-        // Lado a lado si caben; si la ventana es estrecha, una debajo de otra.
-        var side = specs.Length > 1 && (avail - gap) / 2 >= 190 * S;
-        var w = side ? (avail - gap) / 2 : avail;
-        var dl = ImGui.GetWindowDrawList();
-        var fs = ImGui.GetFontSize();
-        var col = RoleColor(role);
-        var textW = w - (48 * S) - (10 * S);
-
-        // Las líneas de cada tarjeta, partidas al ancho; todas las tarjetas miden lo que la más alta.
-        var titles = new List<string>[specs.Length];
-        var effects = new List<string>[specs.Length];
-        var h = 0f;
-        for (var i = 0; i < specs.Length; i++)
+        var pick = Loc.T("sktree.spec_pick");
+        using var grid = Cards("##specs" + role, 300, 2);
+        if (!grid.Open)
+            return;
+        foreach (var spec in SkillCatalog.SpecsOf(role))
         {
-            var activeW = Adv.Spec(role) == specs[i].Id ? (ImGui.CalcTextSize(Loc.T("adv.spec_active")).X * 0.85f) + (8 * S) : 0;
-            titles[i] = WrapToWidth(Loc.T("adv.spec." + specs[i].Id), textW - activeW, 1.1f);
-            effects[i] = specs[i].Passive.SelectMany(p => WrapToWidth(EffectText(p.Effect, p.Value), textW)).ToList();
-            var need = (8 * S) + (titles[i].Count * fs * 1.1f) + (2 * S) + (effects[i].Count * (fs + (1 * S))) + (10 * S);
-            h = MathF.Max(h, need);
-        }
-
-        h = MathF.Max(h, 64 * S);
-        for (var i = 0; i < specs.Length; i++)
-        {
-            var spec = specs[i];
-            if (i > 0 && side)
-                ImGui.SameLine(0, gap);
-            var pos = ImGui.GetCursorScreenPos();
-            var clicked = ImGui.InvisibleButton($"##spec{spec.Id}", new Vector2(w, h));
-            var hovered = ImGui.IsItemHovered();
             var chosen = Adv.Spec(role) == spec.Id;
-            var max = pos + new Vector2(w, h);
-            var alpha = unlocked ? 1f : 0.45f;
-            dl.AddRectFilled(pos, max, chosen ? Vg.WithAlpha(col, 0.25f) : hovered && unlocked ? Vg.Col(255, 255, 255, 26) : Vg.Col(255, 255, 255, 12), 8 * S);
-            dl.AddRect(pos, max, chosen ? col : Vg.Col(255, 255, 255, 30), 8 * S, ImDrawFlags.None, chosen ? 2 * S : 1);
-
-            using (ImRaii.PushFont(UiBuilder.IconFont))
-                dl.AddText(UiBuilder.IconFont, fs * 1.6f, pos + new Vector2(10 * S, 12 * S), Vg.WithAlpha(col, alpha), SpecIcon(spec.Id).ToIconString());
-            var x = pos.X + (48 * S);
-            var y = pos.Y + (8 * S);
-            dl.PushClipRect(pos, max, true);
-            foreach (var line in titles[i])
+            var limit = CombatSkills.LimitOf(role, spec.Id);
+            using var card = grid.Next(chosen);
+            card.Body(62 * S, SideWidth(pick), () =>
             {
-                dl.AddText(ImGui.GetFont(), fs * 1.1f, new Vector2(x, y), Vg.WithAlpha(chosen ? Vg.Col(255, 255, 255) : Vg.Col(230, 230, 235), alpha), line);
-                y += fs * 1.1f;
-            }
-
-            y += 2 * S;
-            foreach (var line in effects[i])
+                var pos = ImGui.GetCursorScreenPos();
+                var size = 58 * S;
+                ImGui.Dummy(new Vector2(size));
+                AbilityPainter.Icon(ImGui.GetWindowDrawList(), pos, size, limit, Time, unlocked);
+                if (ImGui.IsItemHovered())
+                    WrapTip(SkillText.Name(limit) + " (" + SkillText.Cost(limit) + ")\n" + SkillText.Describe(limit));
+            }, () =>
             {
-                dl.AddText(new Vector2(x, y), Vg.WithAlpha(Vg.Col(140, 210, 255), alpha), line);
-                y += fs + (1 * S);
-            }
-
-            dl.PopClipRect();
-
-            if (chosen)
-                dl.AddText(ImGui.GetFont(), fs * 0.85f, new Vector2(max.X - ImGui.CalcTextSize(Loc.T("adv.spec_active")).X * 0.85f - (10 * S), pos.Y + (8 * S)), col, Loc.T("adv.spec_active"));
-
-            if (hovered)
+                ImGui.TextColored(chosen ? Gold : new Vector4(1f, 0.95f, 0.86f, 1), Loc.T("adv.spec." + spec.Id));
+                if (chosen)
+                    InlineText(Good, Loc.T("adv.spec_active"));
+                ImGui.TextWrapped(Loc.T("adv.spec_desc." + spec.Id));
+                foreach (var (effect, value) in spec.Passive)
+                    ImGui.TextColored(new Vector4(0.6f, 0.84f, 1f, 1), EffectText(effect, value));
+                ImGui.TextColored(new Vector4(1f, 0.84f, 0.45f, 1), Loc.T("sktree.limit", SkillText.Name(limit)));
+            }, () =>
             {
-                var tip = $"{Loc.T("adv.spec." + spec.Id)}\n{Loc.T("adv.spec_desc." + spec.Id)}";
-                if (!unlocked)
-                    tip += "\n\n" + Loc.T("adv.spec_locked", SkillCatalog.SpecLevel, Loc.T("adv.role." + role));
-                else if (!chosen && Adv.Spec(role) != null)
-                    tip += "\n\n" + Loc.T("adv.spec_change");
-                UiKit.WrapTip(tip);
-                if (unlocked && !chosen && !Adv.Away)
-                    ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-            }
+                if (chosen)
+                {
+                    SideDone();
+                    return;
+                }
 
-            if (clicked && unlocked && !chosen && Adv.SetSpec(role, spec.Id))
-            {
+                var hit = SideButton(pick + "##spec" + spec.Id, unlocked && !Adv.Away, unlocked && Adv.Spec(role) == null);
+                if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                    WrapTip(!unlocked ? Loc.T("adv.spec_locked", SkillCatalog.SpecLevel, Loc.T("adv.role." + role)) : Adv.Spec(role) != null ? Loc.T("adv.spec_change") : Loc.T("adv.spec_choose"));
+                if (!hit || !Adv.SetSpec(role, spec.Id))
+                    return;
+                treePick = null;
                 message = Loc.T("adv.spec_done", Sim.Pet.Name, Loc.T("adv.spec." + spec.Id));
                 messageUntil = DateTime.UtcNow.AddSeconds(5);
                 plugin.Service.Sounds.Play(Game.SoundCue.Celebrate);
-            }
+            });
         }
     }
 
+    /// <summary>Habilidad del árbol que se está mirando (su ficha se abre debajo de su fila).</summary>
+    private string? treePick;
+    private bool treeTouched;
+    private float treeCard;
+
     /// <summary>
-    /// Tres columnas (Viajero, la del rol y la de la especialización), con las habilidades de arriba abajo.
-    /// El texto va a tamaño normal y, si no cabe, sigue en otra línea: cada fila es tan alta como su casilla más larga.
+    /// Tres ramas (Viajero, la del rol y la de la especialización) unidas con cadenas. Al pulsar una habilidad se abre,
+    /// debajo de su fila, la ficha con lo que da, lo que desbloquea para los combates y el botón de aprenderla.
     /// </summary>
     private void SkillTree(Role role)
     {
         var spec = Adv.Spec(role);
-        var gap = 8 * S;
-        var colW = (ImGui.GetContentRegionAvail().X - (gap * 2)) / 3;
-        var vgap = 14 * S;
-        var dl = ImGui.GetWindowDrawList();
-        var fs = ImGui.GetFontSize();
-        var line = fs + (2 * S);
-        var start = ImGui.GetCursorScreenPos();
-        var headH = fs + (8 * S);
-        var roleCol = RoleColor(role);
-        var wrapW = colW - (14 * S);
-
-        // Primero el texto de cada casilla, para saber lo alta que tiene que ser cada fila.
-        var branches = new System.Collections.Generic.List<AdvSkillDef>[3];
-        var texts = new System.Collections.Generic.Dictionary<string, (System.Collections.Generic.List<string> Name, System.Collections.Generic.List<string> Effect)>();
-        var rowH = new System.Collections.Generic.List<float>();
+        var branches = new List<AdvSkillDef>[3];
         for (var b = 0; b < 3; b++)
-        {
             branches[b] = b == 2 && spec == null ? new() : SkillCatalog.Branch(b, role, spec).OrderBy(s => s.Tier).ToList();
-            for (var i = 0; i < branches[b].Count; i++)
-            {
-                var s = branches[b][i];
-                var name = WrapLines(Loc.T("adv.skill." + s.Id), wrapW);
-                var eff = WrapLines(EffectText(s.Effect, s.PerRank * Math.Max(1, Adv.Rank(role, s.Id))), wrapW);
-                texts[s.Id] = (name, eff);
-                var h = (10 * S) + ((name.Count + eff.Count) * line) + (16 * S);
-                while (rowH.Count <= i)
-                    rowH.Add(58 * S);
-                rowH[i] = Math.Max(rowH[i], h);
-            }
+
+        // Mientras no elija ninguna, se ve la primera que pueda aprender.
+        if (treePick == null || !branches.Any(b => b.Any(s => s.Id == treePick)))
+        {
+            treePick = treeTouched ? null : new[] { 1, 2, 0 }.SelectMany(b => branches[b]).FirstOrDefault(s => Adv.CantLearn(role, s) == null)?.Id;
+            treeTouched = false;
         }
 
-        while (rowH.Count < 4)
-            rowH.Add(58 * S);
-        var rowY = new float[rowH.Count];
-        for (var i = 1; i < rowH.Count; i++)
-            rowY[i] = rowY[i - 1] + rowH[i - 1] + vgap;
+        var dl = ImGui.GetWindowDrawList();
+        var fs = ImGui.GetFontSize();
+        var avail = ImGui.GetContentRegionAvail().X;
+        var gap = 8 * S;
+        var colW = (avail - (gap * 2)) / 3;
+        var start = ImGui.GetCursorScreenPos();
+        var icon = MathF.Min(58 * S, colW * 0.6f);
+        var small = fs * (colW < 118 * S ? 0.88f : 1);
+        var head = (fs * 2) + (22 * S);
+        var pips = 13 * S;
+        var chain = 20 * S;
+        var rows = Math.Max(4, branches.Max(b => b.Count));
 
+        // Alto de cada fila: icono, gemas y el nombre más largo.
+        var names = new Dictionary<string, List<string>>();
+        var rowH = new float[rows];
+        for (var r = 0; r < rows; r++)
+        {
+            foreach (var b in branches.Where(b => b.Count > r))
+            {
+                names[b[r].Id] = WrapToWidth(Loc.T("adv.skill." + b[r].Id), colW - (8 * S), small / fs);
+                rowH[r] = Math.Max(rowH[r], icon + pips + (names[b[r].Id].Count * small * 1.08f) + (6 * S));
+            }
+
+            rowH[r] = Math.Max(rowH[r], icon + pips + small);
+        }
+
+        var pickRow = -1;
+        var pickCol = 0;
         for (var b = 0; b < 3; b++)
         {
-            var x0 = start.X + (b * (colW + gap));
+            var i = branches[b].FindIndex(s => s.Id == treePick);
+            if (i >= 0)
+                (pickRow, pickCol) = (i, b);
+        }
+
+        var rowY = new float[rows + 1];
+        rowY[0] = start.Y + head + (12 * S);
+        for (var r = 0; r < rows; r++)
+            rowY[r + 1] = rowY[r] + rowH[r] + chain + (r == pickRow ? treeCard + (12 * S) : 0);
+        var bottom = rowY[rows] - chain + (10 * S);
+
+        // Paneles, estandartes y cadenas.
+        for (var b = 0; b < 3; b++)
+        {
+            var x = start.X + (b * (colW + gap));
+            var col = b == 0 ? Vg.Col(206, 160, 92) : b == 1 ? RoleColor(role) : Vg.Mix(RoleColor(role), Vg.Col(170, 120, 240), 0.6f);
+            Plate(dl, new Vector2(x, start.Y), new Vector2(x + colW, bottom), Vg.Mix(PanelColor, col, 0.07f), (uint)b + 91, Vg.WithAlpha(col, 0.55f), 1.5f, 9, 0.8f, true);
             var title = b switch
             {
                 0 => Loc.T("adv.branch.travel"),
                 1 => Loc.T("adv.branch." + role),
                 _ => spec != null ? Loc.T("adv.spec." + spec) : Loc.T("adv.branch.spec"),
             };
-            var bcol = b == 0 ? Vg.Col(200, 180, 120) : roleCol;
-            // Si el título no cabe en la columna, se dibuja un poco más pequeño.
-            var ts = ImGui.CalcTextSize(title);
-            var tk = Math.Min(1f, (colW - (4 * S)) / Math.Max(1, ts.X));
-            dl.AddText(ImGui.GetFont(), fs * tk, new Vector2(x0 + ((colW - (ts.X * tk)) / 2), start.Y + ((ts.Y * (1 - tk)) / 2)), bcol, title);
+            TreePainter.Banner(dl, new Vector2(x + (12 * S), start.Y + (9 * S)), new Vector2(x + colW - (12 * S), start.Y + head + (2 * S)), Vg.Darken(col, 0.4f), S);
+            var px = Math.Min(fs * 1.15f, fs * 1.15f * (colW - (32 * S)) / Math.Max(1, Measure(title, fs * 1.15f).X));
+            WriteOutlined(dl, title, px, new Vector2(x + ((colW - Measure(title, px).X) / 2), start.Y + (15 * S)), Vg.Col(255, 244, 214), Vg.Col(40, 22, 26, 210), 1.1f * S);
+            var spent = Loc.T("sktree.spent", branches[b].Sum(s => Adv.Rank(role, s.Id)), branches[b].Sum(s => s.MaxRank));
+            dl.AddText(ImGui.GetFont(), fs * 0.88f, new Vector2(x + ((colW - (ImGui.CalcTextSize(spent).X * 0.88f)) / 2), start.Y + (16 * S) + (fs * 1.1f)), Vg.Col(244, 224, 190), spent);
 
-            var skills = branches[b];
             if (b == 2 && spec == null)
             {
                 var msg = Loc.T("adv.branch.spec_none");
-                var wrap = colW - (16 * S);
+                var wrap = colW - (18 * S);
                 var ms = ImGui.CalcTextSize(msg, false, wrap);
-                var box0 = new Vector2(x0, start.Y + headH);
-                var box1 = box0 + new Vector2(colW, Math.Max(rowH[0], ms.Y + (16 * S)));
-                dl.AddRect(box0, box1, Vg.Col(255, 255, 255, 30), 8 * S);
-                dl.AddText(ImGui.GetFont(), fs, new Vector2(x0 + ((colW - ms.X) / 2), box0.Y + ((box1.Y - box0.Y - ms.Y) / 2)), Vg.Col(170, 170, 180), msg, wrap);
+                CenteredIcon(dl, FontAwesomeIcon.Lock, new Vector2(x + (colW / 2), rowY[0] + (30 * S)), 30 * S, Vg.Col(230, 214, 190, 150));
+                dl.AddText(ImGui.GetFont(), fs, new Vector2(x + ((colW - ms.X) / 2), rowY[0] + (56 * S)), Vg.Col(206, 194, 178), msg, wrap);
                 continue;
             }
 
-            for (var i = 0; i < skills.Count; i++)
+            for (var i = 1; i < branches[b].Count; i++)
             {
-                var s = skills[i];
-                var nodeH = rowH[i];
-                var y0 = start.Y + headH + rowY[i];
-                var pos = new Vector2(x0, y0);
-                var max = pos + new Vector2(colW, nodeH);
+                var lit = Adv.Rank(role, branches[b][i - 1].Id) > 0;
+                var cx = x + (colW / 2);
+                var from = rowY[i - 1] + icon + pips + (names[branches[b][i - 1].Id].Count * small * 1.08f) + (5 * S);
+                TreePainter.Chain(dl, new Vector2(cx, from), new Vector2(cx, rowY[i] - (3 * S)), S, col, lit, Time, b + i);
+            }
+        }
 
-                // Línea que une con la de arriba.
-                if (i > 0)
-                {
-                    var lit = Adv.Rank(role, skills[i - 1].Id) > 0;
-                    dl.AddLine(new Vector2(x0 + (colW / 2), y0 - vgap), new Vector2(x0 + (colW / 2), y0), lit ? bcol : Vg.Col(255, 255, 255, 40), 3 * S);
-                }
-
-                ImGui.SetCursorScreenPos(pos);
-                var clicked = ImGui.InvisibleButton($"##skill{s.Id}", new Vector2(colW, nodeH));
-                var hovered = ImGui.IsItemHovered();
+        // Habilidades.
+        for (var b = 0; b < 3; b++)
+        {
+            var x = start.X + (b * (colW + gap));
+            var col = b == 0 ? Vg.Col(236, 186, 104) : RoleColor(role);
+            for (var i = 0; i < branches[b].Count; i++)
+            {
+                var s = branches[b][i];
                 var rank = Adv.Rank(role, s.Id);
                 var why = Adv.CantLearn(role, s);
-                var full = rank >= s.MaxRank;
                 var can = why == null;
-                var bg = full ? Vg.WithAlpha(bcol, 0.3f) : rank > 0 ? Vg.WithAlpha(bcol, 0.16f) : Vg.Col(255, 255, 255, hovered && can ? 30 : 10);
-                dl.AddRectFilled(pos, max, bg, 8 * S);
-                dl.AddRect(pos, max, can ? Vg.Col(140, 230, 140, 200) : rank > 0 ? bcol : Vg.Col(255, 255, 255, 35), 8 * S, ImDrawFlags.None, can ? 2 * S : 1);
-
-                // Nombre, efecto (en las líneas que hagan falta) y rangos.
-                var dim = rank == 0 && !can;
-                var (nameLines, effLines) = texts[s.Id];
-                var y = pos.Y + (6 * S);
-                foreach (var l in nameLines)
+                var full = rank >= s.MaxRank;
+                var open = rank > 0 || can;
+                var pos = new Vector2(x + ((colW - icon) / 2), rowY[i]);
+                ImGui.SetCursorScreenPos(new Vector2(x + (3 * S), rowY[i] - (3 * S)));
+                if (ImGui.InvisibleButton($"##skill{s.Id}", new Vector2(colW - (6 * S), rowH[i])))
                 {
-                    var w = ImGui.CalcTextSize(l).X;
-                    dl.AddText(new Vector2(pos.X + ((colW - w) / 2), y), dim ? Vg.Col(170, 170, 180) : Vg.Col(245, 245, 250), l);
-                    y += line;
+                    treeTouched = true;
+                    treePick = treePick == s.Id ? null : s.Id;
                 }
 
-                foreach (var l in effLines)
-                {
-                    var w = ImGui.CalcTextSize(l).X;
-                    dl.AddText(new Vector2(pos.X + ((colW - w) / 2), y), Vg.Col(150, 215, 255, dim ? 170 : 255), l);
-                    y += line;
-                }
-
-                var dotR = 3.5f * S;
-                var dotsW = (s.MaxRank * dotR * 2) + ((s.MaxRank - 1) * 4 * S);
-                var dx = pos.X + ((colW - dotsW) / 2) + dotR;
-                var dy = max.Y - (9 * S);
-                for (var r = 0; r < s.MaxRank; r++)
-                {
-                    var c = new Vector2(dx + (r * ((dotR * 2) + (4 * S))), dy);
-                    if (r < rank)
-                        dl.AddCircleFilled(c, dotR, Vg.Col(246, 210, 110));
-                    else
-                        dl.AddCircle(c, dotR, Vg.Col(255, 255, 255, 90), 12, 1.2f * S);
-                }
-
+                var hovered = ImGui.IsItemHovered();
+                var picked = treePick == s.Id;
                 if (hovered)
                 {
-                    var name = Loc.T("adv.skill." + s.Id);
-                    var tip = $"{name}  ({rank}/{s.MaxRank})\n{Loc.T("adv.skill_per_rank", EffectText(s.Effect, s.PerRank))}";
-                    if (rank > 0)
-                        tip += "\n" + Loc.T("adv.skill_now", EffectText(s.Effect, s.PerRank * rank));
-                    tip += "\n\n" + (why == null ? Loc.T("adv.skill_click") : Loc.T(why, s.MinLevel));
-                    UiKit.WrapTip(tip);
-                    if (can)
-                        ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+                    ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+                    if (!picked)
+                        WrapTip(NodeTip(role, s, rank, why));
                 }
 
-                if (clicked && can && Adv.Learn(role, s.Id))
-                    plugin.Service.Sounds.Play(Game.SoundCue.Buy);
+                var (a, z) = (pos, pos + new Vector2(icon));
+                var round = icon * 0.21f;
+                if (can)
+                {
+                    // Late en verde: se puede aprender ya.
+                    var k = 0.5f + (0.5f * MathF.Sin((Time * 3.6f) + i));
+                    for (var g = 4; g > 0; g--)
+                        dl.AddRect(a - new Vector2(g * 1.4f * S), z + new Vector2(g * 1.4f * S), Vg.Col(150, 240, 130, (int)(34 + (56 * k))), round + (g * S), ImDrawFlags.None, 1.8f * S);
+                }
+
+                if (rank > 0)
+                    dl.AddRectFilled(a - new Vector2(3.4f * S), z + new Vector2(3.4f * S), full ? Vg.Col(250, 208, 104) : Vg.WithAlpha(col, 0.9f), round + (3 * S));
+                if (picked || hovered)
+                    dl.AddRect(a - new Vector2(5 * S), z + new Vector2(5 * S), picked ? Vg.Col(255, 246, 210) : Vg.Col(255, 246, 210, 140), round + (5 * S), ImDrawFlags.None, 2 * S);
+                TreePainter.Node(dl, pos, icon, s, Time, open);
+
+                // Gemas de los puntos y nombre.
+                var pr = 3.9f * S;
+                var step = 12 * S;
+                for (var p = 0; p < s.MaxRank; p++)
+                    TreePainter.Pip(dl, new Vector2(x + (colW / 2) + ((p - ((s.MaxRank - 1) / 2f)) * step), z.Y + (8 * S)), pr, p < rank, col);
+                var y = z.Y + pips + (2 * S);
+                foreach (var line in names[s.Id])
+                {
+                    var lw = Measure(line, small).X;
+                    Write(dl, line, small, new Vector2(x + ((colW - lw) / 2), y), full ? Vg.Col(255, 226, 140) : rank > 0 ? Vg.Col(255, 248, 232) : can ? Vg.Col(206, 246, 190) : Vg.Col(176, 166, 158));
+                    y += small * 1.08f;
+                }
+
+                // Las de maestría enseñan el nivel que piden.
+                if (s.MinLevel > Adv.Level(role))
+                {
+                    var tag = Loc.T("sktree.level", s.MinLevel);
+                    var ts = ImGui.CalcTextSize(tag) * 0.82f;
+                    var tp = new Vector2(z.X - (ts.X * 0.62f), a.Y - (5 * S));
+                    dl.AddRectFilled(tp - new Vector2(4 * S, S), tp + ts + new Vector2(4 * S, S), Vg.Col(96, 52, 120), 5 * S);
+                    dl.AddRect(tp - new Vector2(4 * S, S), tp + ts + new Vector2(4 * S, S), Vg.Col(236, 200, 255, 200), 5 * S, ImDrawFlags.None, S);
+                    dl.AddText(ImGui.GetFont(), fs * 0.82f, tp, Vg.Col(255, 240, 255), tag);
+                }
             }
+        }
+
+        if (pickRow >= 0)
+        {
+            var y = rowY[pickRow] + rowH[pickRow] + (6 * S);
+            var cx = start.X + (pickCol * (colW + gap)) + (colW / 2);
+            ImGui.SetCursorScreenPos(new Vector2(start.X, y));
+            ImGui.BeginGroup();
+            NodeCard(role, branches[pickCol][pickRow]);
+            ImGui.EndGroup();
+            treeCard = ImGui.GetItemRectSize().Y;
+            dl.AddTriangleFilled(new Vector2(cx - (9 * S), y + S), new Vector2(cx + (9 * S), y + S), new Vector2(cx, y - (8 * S)), Vg.Col(246, 206, 112));
         }
 
         // Deja sitio para todo el árbol.
         ImGui.SetCursorScreenPos(start);
-        ImGui.Dummy(new Vector2(ImGui.GetContentRegionAvail().X, headH + rowY[^1] + rowH[^1] + vgap));
+        ImGui.Dummy(new Vector2(avail, bottom - start.Y + (4 * S)));
+    }
+
+    private string NodeTip(Role role, AdvSkillDef s, int rank, string? why)
+    {
+        var tip = $"{Loc.T("adv.skill." + s.Id)}  ({rank}/{s.MaxRank})\n{Loc.T("adv.skill_per_rank", EffectText(s.Effect, s.PerRank))}";
+        if (rank > 0)
+            tip += "\n" + Loc.T("adv.skill_now", EffectText(s.Effect, s.PerRank * rank));
+        if (CombatSkills.Get(s.Id) is { } fight)
+            tip += $"\n\n{Loc.T("sktree.in_fights")} ({SkillText.Cost(fight)})\n{SkillText.Describe(fight, 1 + (CombatSkill.PerRank * Math.Max(0, rank - 1)))}";
+        return tip + "\n\n" + (why == null ? Loc.T("sktree.can") : Loc.T(why, s.MinLevel));
+    }
+
+    /// <summary>La ficha de una habilidad del árbol: lo que da siempre, lo que desbloquea para los combates y el botón de aprenderla.</summary>
+    private void NodeCard(Role role, AdvSkillDef s)
+    {
+        var rank = Adv.Rank(role, s.Id);
+        var why = Adv.CantLearn(role, s);
+        using var card = Card("treenode", true);
+        if (!card.Visible)
+            return;
+        using var wrap = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + card.Inner);
+        ImGui.TextColored(Gold, Loc.T("adv.skill." + s.Id));
+        InlineText(Dim, Loc.T("sktree.rank", rank, s.MaxRank));
+        ImGui.TextColored(new Vector4(0.6f, 0.84f, 1f, 1), Loc.T("adv.skill_per_rank", EffectText(s.Effect, s.PerRank)));
+        if (rank > 0)
+            ImGui.TextColored(Good, Loc.T("adv.skill_now", EffectText(s.Effect, s.PerRank * rank)));
+        if (CombatSkills.Get(s.Id) is { } fight)
+        {
+            var boost = 1 + (CombatSkill.PerRank * Math.Max(0, rank - 1));
+            ImGui.Spacing();
+            ImGui.TextColored(new Vector4(1f, 0.84f, 0.45f, 1), Loc.T(rank > 0 ? "sktree.in_fights" : "sktree.unlocks"));
+            InlineText(new Vector4(0.6f, 0.76f, 1f, 1), SkillText.Cost(fight));
+            ImGui.TextWrapped(SkillText.Describe(fight, boost));
+            if (s.MaxRank > 1)
+                ImGui.TextColored(Dim, Loc.T("sktree.stronger", (int)MathF.Round(CombatSkill.PerRank * 100)));
+        }
+
+        ImGui.Spacing();
+        if (rank >= s.MaxRank)
+        {
+            ImGui.TextColored(Good, Loc.T("adv.skill_max"));
+            return;
+        }
+
+        if (GameButton("treelearn", rank > 0 ? FontAwesomeIcon.ArrowUp : FontAwesomeIcon.Plus, Loc.T(rank > 0 ? "sktree.improve" : "sktree.learn"), AgainColor, new Vector2(Math.Min(card.Inner, 260 * S), GameButtonHeight), why == null, why == null, why == null ? null : Loc.T(why, s.MinLevel)) && Adv.Learn(role, s.Id))
+        {
+            treeTouched = true;
+            plugin.Service.Sounds.Play(Game.SoundCue.Buy);
+        }
+
+        if (why != null)
+            ImGui.TextColored(new Vector4(1f, 0.72f, 0.5f, 1), Loc.T(why, s.MinLevel));
     }
 }

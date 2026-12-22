@@ -66,7 +66,7 @@
     "achv.bestiary_10": "Beast hunter",
     "achv.bestiary_10.desc": "Earn the bestiary bronze (10 wins) with 10 different creatures.",
     "achv.bestiary_gold": "Golden bestiary",
-    "achv.bestiary_gold.desc": "Earn the bestiary gold (200 wins) with every creature.",
+    "achv.bestiary_gold.desc": "Earn the bestiary gold (200 wins) with 15 different creatures.",
     "achv.adv_wins_100": "A hundred fights",
     "achv.adv_wins_100.desc": "Win 100 adventure fights.",
     "achv.adv_wins_1000": "Kupo hero",
@@ -132,7 +132,7 @@
     "adv.skill.trv_xp": "Globetrotter",
     "adv.skill.trv_food": "Full backpack",
     "adv.skill.trv_stamina": "Light step",
-    "adv.skill.trv_loot": "Keen eye",
+    "adv.skill.trv_loot": "Sharp lookout",
     "adv.skill.tank_def": "Iron skin",
     "adv.skill.tank_hp": "Steady heart",
     "adv.skill.tank_grit": "Never give up",
@@ -404,7 +404,7 @@
     "adv.q.yeti.1": "No way",
 
     "guide.advskills.title": "Specializations and skills",
-    "guide.advskills.body": "In Adventure > Skills.\n- Each role level gives one skill point. Each role has its own points and its own tree.\n- The tree has three branches: Traveler (for every role: more experience, less hunger and tiredness on return, finding more things), the role's branch and the specialization's branch. To raise a skill you first need a point in the one above it.\n- At level 5 of a role you choose its specialization: tank (paladin or warrior), healer (white mage or astrologian), melee (monk or ninja), ranged (bard or machinist) and caster (black mage or summoner). Each gives a fixed bonus, opens its skill branch and changes the weapon it carries on adventures.\n- The paladin and the white mage can heal mid-adventure: after losing a fight they have a chance to recover right away (you will see a green sparkle). That loss doesn't count towards retreating and leaves no wound. It goes up with \"Self-heal\" and \"Regen\".\n- You can switch specialization any time: it refunds the points of its branch.\n- If you want to spend your points differently, you can reset them for a few golden nuts.\n- They can't be changed while it is on an adventure.\n- Mastery: the last row of each branch (Traveler, role and specialization) can only be learned once the role reaches level 30."
+    "guide.advskills.body": "In Adventure > Skills.\n- Each role level gives one skill point. Each role has its own points and its own tree.\n- The tree has three branches: Traveler (for every role: more experience, less hunger and tiredness on return, finding more things), the role's branch and the specialization's branch. To raise a skill you first need a point in the one above it. Click an icon to open its card.\n- Those in the role and specialization branches also unlock an ability or a spell for the tower fights, stronger with every point. All the ones for its class are listed below the tree.\n- At level 5 of a role you choose its specialization: tank (paladin or warrior), healer (white mage or astrologian), melee (monk or ninja), ranged (bard or machinist) and caster (black mage or summoner). Each gives a fixed bonus, opens its skill branch and changes the weapon it carries on adventures.\n- The paladin and the white mage can heal mid-adventure: after losing a fight they have a chance to recover right away (you will see a green sparkle). That loss doesn't count towards retreating and leaves no wound. It goes up with \"Self-heal\" and \"Regen\".\n- You can switch specialization any time: it refunds the points of its branch.\n- If you want to spend your points differently, you can reset them for a few golden nuts.\n- They can't be changed while it is on an adventure.\n- Mastery: the last row of each branch (Traveler, role and specialization) can only be learned once the role reaches level 30."
   },
   "Phrases": {
     "adv_role_Tank": [

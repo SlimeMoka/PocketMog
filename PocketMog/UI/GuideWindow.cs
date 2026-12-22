@@ -16,7 +16,7 @@ namespace PocketMog.UI;
 /// Guía para quien va perdido (icono de información de la cabecera o /pmog guia):
 /// un apartado plegable por tema, con lo que sube y baja cada necesidad, cómo crece y las camas y sofás.
 /// </summary>
-public sealed class GuideWindow : Window
+public sealed partial class GuideWindow : Window
 {
     /// <summary>Apartados en orden: icono y clave (guide.{clave}.title / guide.{clave}.body).</summary>
     private static readonly (FontAwesomeIcon Icon, string Key)[] Sections =
@@ -31,11 +31,14 @@ public sealed class GuideWindow : Window
         (FontAwesomeIcon.Smile, "happy"),
         (FontAwesomeIcon.Bath, "clean"),
         (FontAwesomeIcon.Seedling, "grow"),
+        (FontAwesomeIcon.Dragon, "forms"),
         (FontAwesomeIcon.Coins, "nuts"),
         (FontAwesomeIcon.Leaf, "garden"),
         (FontAwesomeIcon.Feather, "butler"),
         (FontAwesomeIcon.Fire, "cooking"),
         (FontAwesomeIcon.ClipboardList, "orders"),
+        (FontAwesomeIcon.Fish, "lake"),
+        (FontAwesomeIcon.Tree, "woods"),
         (FontAwesomeIcon.Snowflake, "seasons"),
         (FontAwesomeIcon.Compass, "adventure"),
         (FontAwesomeIcon.ProjectDiagram, "advskills"),
@@ -90,17 +93,18 @@ public sealed class GuideWindow : Window
 
     public override void Draw()
     {
+        UiKit.WindowBack();
         using var wrapAll = ImRaii.TextWrapPos(0);
         ImGui.TextColored(Gold, Loc.T("guide.intro_title"));
         ImGui.TextColored(Dim, Loc.T("guide.intro"));
         ImGui.Spacing();
 
-        if (SmallButton(Loc.T("guide.open_all")))
+        if (IconButton(FontAwesomeIcon.AngleDoubleDown, Loc.T("guide.open_all")))
             openOnce = "*";
         ImGui.SameLine();
-        if (SmallButton(Loc.T("guide.close_all")))
+        if (IconButton(FontAwesomeIcon.AngleDoubleUp, Loc.T("guide.close_all")))
             openOnce = "-";
-        ImGui.Separator();
+        UiKit.Line();
 
         using var child = ImRaii.Child("##guide", Vector2.Zero, false);
         using var wrapIn1 = ImRaii.TextWrapPos(0);
@@ -109,24 +113,7 @@ public sealed class GuideWindow : Window
 
         foreach (var (icon, key) in Sections)
         {
-            if (openOnce == "*" || openOnce == key)
-                ImGui.SetNextItemOpen(true);
-            else if (openOnce == "-")
-                ImGui.SetNextItemOpen(false);
-
-            var title = Loc.T($"guide.{key}.title");
-            bool open;
-            using (ImRaii.PushId(key))
-            {
-                var pos = ImGui.GetCursorPos();
-                open = ImGui.CollapsingHeader("      " + title + "###h");
-                var after = ImGui.GetCursorPos();
-                ImGui.SetCursorPos(pos + new Vector2(ImGui.GetTreeNodeToLabelSpacing() * 0.85f, ImGui.GetStyle().FramePadding.Y));
-                using (ImRaii.PushFont(UiBuilder.IconFont))
-                    ImGui.TextColored(Gold, icon.ToIconString());
-                ImGui.SetCursorPos(after);
-            }
-
+            var open = UiKit.PlateHeader(key, Loc.T($"guide.{key}.title"), icon, false, openOnce == "*" || openOnce == key ? true : openOnce == "-" ? false : null);
             if (!open)
                 continue;
 
@@ -139,6 +126,8 @@ public sealed class GuideWindow : Window
                     BonusTable();
                 if (key == "grow")
                     GrowNow();
+                if (key == "forms")
+                    FormsTables();
                 if (key == "butler")
                     ButlerTable();
             }
@@ -214,7 +203,7 @@ public sealed class GuideWindow : Window
                     var where = string.Join(", ", places.Select(p => Loc.T("butler.place", Loc.T("adv.place." + p), AdventureCatalog.Place(p)?.Level ?? 0)));
                     ImGui.TextWrapped(where.Length > 0 ? char.ToUpperInvariant(where[0]) + where[1..] : where);
                     ImGui.TableNextColumn();
-                    ImGui.TextWrapped(Loc.T("guide.butler_chance", $"{chance * 100:0.#}"));
+                    ImGui.TextWrapped(Loc.T("guide.butler_chance", Loc.N($"{chance * 100:0.#}")));
                 }
             }
         }

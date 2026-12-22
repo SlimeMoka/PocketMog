@@ -103,11 +103,23 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>Enseñar la hora de Eorzea y la real en la ventana grande.</summary>
     public bool ShowClocks { get; set; } = true;
 
-    /// <summary>Estilo de la interfaz: false = madera y fichas (el nuevo), true = el clásico de pastillas.</summary>
+    /// <summary>Transparencia del fondo de las ventanas: 0 = opacas, 0,85 = casi invisibles. Se cambia arriba, junto a la hora.</summary>
+    public float WindowTransparency { get; set; } = 0.1f;
+
+    /// <summary>Velocidad de los combates de la torre: 1, 2 o 3.</summary>
+    public int TowerSpeed { get; set; } = 1;
+
+    /// <summary>Estilo de la interfaz: false = Rústico (madera), true = Simple (piedra).</summary>
     public bool ClassicHud { get; set; }
 
     /// <summary>Ya ha visto el cartel que explica el interruptor de estilo (sale la primera vez).</summary>
     public bool StyleHintSeen { get; set; }
+
+    /// <summary>Pantallas cuya explicación ya se ha visto: a partir de ahí se guarda en su botón Ayuda.</summary>
+    public HashSet<string> HelpSeen { get; set; } = new();
+
+    /// <summary>Partes de una pantalla que el jugador ha plegado; las demás salen abiertas.</summary>
+    public HashSet<string> Folded { get; set; } = new();
 
     /// <summary>El moogle comenta a veces lo que haces (pescar, luchar, fabricar...).</summary>
     public bool ActionComments { get; set; } = true;

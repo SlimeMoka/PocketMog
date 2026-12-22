@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
 using Dalamud.Game.Command;
+using Dalamud.Interface.FontIdentifier;
+using Dalamud.Interface.ManagedFontAtlas;
 using Dalamud.Interface.Windowing;
 using Dalamud.IoC;
 using Dalamud.Plugin;
@@ -15,10 +18,31 @@ public sealed class Plugin : IDalamudPlugin
     private const string CommandName = "/pmog";
     private const string LongCommandName = "/pocketmog";
 
+    private readonly List<IFontHandle> bigFonts = new();
+
+    /// <summary>Encarga una letra tantas veces mayor que la normal, con los signos de esos tramos, y la apunta en <see cref="UiKit.BigFonts"/>.</summary>
+    private Func<IDisposable?> BigFont(float times, Func<char, bool> has, params ushort[] ranges)
+    {
+        var ui = PluginInterface.UiBuilder;
+        var font = ui.FontAtlas.NewDelegateFontHandle(e => e.OnPreBuild(tk =>
+        {
+            // La letra que tenga puesta el jugador, sin los iconos que Dalamud añade a la suya (en grande ocuparían muchísimo).
+            if (ui.DefaultFontSpec is SingleFontSpec spec)
+                tk.Font = spec.FontId.AddToBuildToolkit(tk, new SafeFontConfig { SizePx = spec.SizePx * times, GlyphRanges = ranges });
+            else
+                tk.AddDalamudDefaultFont(ui.FontDefaultSizePx * times, ranges);
+        }));
+        bigFonts.Add(font);
+        IDisposable? Push() => font.Available ? font.Push() : null;
+        UiKit.BigFonts.Add(new UiKit.BigFont(times, has, Push));
+        return Push;
+    }
+
     public Plugin()
     {
         Config = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         UI.UiKit.Classic = Config.ClassicHud;
+        UI.UiKit.Transparency = Config.WindowTransparency;
         // Solo hay español e inglés: un idioma antiguo guardado (francés, alemán...) pasa a inglés.
         if (Config.Language is { } saved && !Enum.IsDefined(saved))
             Config.Language = Language.English;
@@ -34,6 +58,21 @@ public sealed class Plugin : IDalamudPlugin
             Config.Save();
         }
 
+        // Letra nítida para el cartel del nombre y los textos grandes de los minijuegos: la de Dalamud, pero hecha ya en grande.
+        // Cuanto mayor, menos signos lleva, para no gastar memoria. Si no se puede, se agranda la normal.
+        try
+        {
+            UiKit.BigFonts.Clear();
+            UiKit.TitleFont = BigFont(1.3f, c => c is >= ' ' and <= '\u024F', 0x20, 0x24F, 0);
+            BigFont(2.1f, c => c is >= ' ' and <= '\u024F', 0x20, 0x24F, 0);
+            BigFont(3.8f, c => c is >= ' ' and <= '\u00FF', 0x20, 0xFF, 0);
+            BigFont(7.5f, c => char.IsAsciiLetterOrDigit(c) || c is '!' or '¡', 0x21, 0x21, 0x30, 0x39, 0x41, 0x5A, 0x61, 0x7A, 0xA1, 0xA1, 0);
+        }
+        catch (Exception e)
+        {
+            Log.Warning(e, "No se pudieron preparar las letras grandes");
+        }
+
         Service = new PetService(Config, new SaveStore(PluginInterface.GetPluginConfigDirectory(), Log), Framework, ClientState, DutyState, Condition, ChatGui, DataManager, Log);
         Link = new MogLink(this);
         Duo = new DuoChat(this);
@@ -45,6 +84,7 @@ public sealed class Plugin : IDalamudPlugin
         GuideWindow = new GuideWindow(this);
         NewsWindow = new NewsWindow(this);
         RescueWindow = new RescueWindow(this);
+        ThanksWindow = new ThanksWindow(this);
         Updates.Found += v => announce = v;
         WindowSystem.AddWindow(MainWindow);
         WindowSystem.AddWindow(MiniWindow);
@@ -53,6 +93,7 @@ public sealed class Plugin : IDalamudPlugin
         WindowSystem.AddWindow(GuideWindow);
         WindowSystem.AddWindow(NewsWindow);
         WindowSystem.AddWindow(RescueWindow);
+        WindowSystem.AddWindow(ThanksWindow);
         Service.Rescued += RescueWindow.ShowRescued;
 
         // Al entrar con un personaje que aún no tiene moogle se abre la ventana grande con la pantalla de creación.
@@ -112,6 +153,9 @@ public sealed class Plugin : IDalamudPlugin
     /// <summary>Avisos para no perder nunca el moogle (recuperado solo, o confirmar antes de recuperar una copia).</summary>
     public RescueWindow RescueWindow { get; }
 
+    /// <summary>Mensaje de gracias con regalo (solo en una versión).</summary>
+    public ThanksWindow ThanksWindow { get; }
+
     /// <summary>Avisa cuando hay una versión nueva del plugin.</summary>
     public UpdateCheck Updates { get; } = new();
 
@@ -138,6 +182,11 @@ public sealed class Plugin : IDalamudPlugin
 
     public void Dispose()
     {
+        UiKit.TitleFont = null;
+        UiKit.BigFonts.Clear();
+        UiKit.TitleFont = null;
+        foreach (var f in bigFonts)
+            f.Dispose();
         PluginInterface.UiBuilder.Draw -= OnDraw;
         PluginInterface.UiBuilder.OpenMainUi -= ToggleMain;
         PluginInterface.UiBuilder.OpenConfigUi -= OpenSettings;

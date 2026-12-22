@@ -4,116 +4,302 @@ using System.Numerics;
 namespace PocketMog.UI;
 
 /// <summary>
-/// El mayordomo Paissa del huerto: un pájaro con forma de huevo, marrón por detrás y blanco por delante,
-/// con capucha marrón acabada en punta, cara blanca de ojos grandes, «uves» en el pecho,
-/// bracitos grises con manitas y patas finas. Lleva pajarita de mayordomo.
+/// El mayordomo Paissa del huerto: un pájaro redondo como un búho, con plumón marrón por detrás y blanco por delante,
+/// penacho en la cabeza, cara blanca de ojos enormes, plumitas en forma de «uve» en el pecho, bracitos grises
+/// con puños de camisa y patas finas. Lleva pajarita de mayordomo.
 /// El origen es el suelo entre sus patas; mide unos 58 de alto a escala 1.
 /// </summary>
 public static class PaissaPainter
 {
     public enum Pose
     {
+        /// <summary>Quieto: respira, mira a los lados, ladea la cabeza y se ahueca las plumas.</summary>
         Idle,
+
+        /// <summary>Canta y dirige su propia música con las manos.</summary>
         Sing,
+
+        /// <summary>Anda como un pato.</summary>
         Walk,
+
+        /// <summary>Lleva la cesta llena, dando saltitos.</summary>
         Harvest,
+
+        /// <summary>Le han acariciado: canta de alegría con los ojos cerrados.</summary>
+        Love,
+
+        /// <summary>Riega, con la regadera en la mano.</summary>
+        Water,
+
+        /// <summary>Busca bichos con la lupa.</summary>
+        Lens,
     }
 
-    private static readonly uint Brown = Vg.Col(176, 104, 58);
-    private static readonly uint BrownDark = Vg.Col(120, 66, 34);
-    private static readonly uint BrownLight = Vg.Col(205, 140, 85);
-    private static readonly uint Fluff = Vg.Col(240, 234, 222);
-    private static readonly uint FluffShade = Vg.Col(205, 196, 182);
-    private static readonly uint Face = Vg.Col(250, 248, 244);
-    private static readonly uint Gray = Vg.Col(72, 72, 82);
-    private static readonly uint GrayDark = Vg.Col(40, 40, 48);
-    private static readonly uint Ink = Vg.Col(45, 35, 40);
+    private static readonly uint Brown = Vg.Col(182, 112, 66);
+    private static readonly uint BrownDark = Vg.Col(142, 82, 46);
+    private static readonly uint BrownLight = Vg.Col(214, 150, 96);
+    private static readonly uint Fluff = Vg.Col(252, 246, 234);
+    private static readonly uint FluffShade = Vg.Col(222, 206, 188);
+    private static readonly uint Face = Vg.Col(255, 253, 248);
+    private static readonly uint Gray = Vg.Col(104, 102, 118);
+    private static readonly uint GrayLight = Vg.Col(148, 146, 164);
+    private static readonly uint Bow = Vg.Col(112, 78, 176);
+    private static readonly uint Gold = Vg.Col(250, 204, 92);
+    private static readonly uint Ink = Vg.Col(72, 42, 40);
 
-    /// <summary>Dibuja el Paissa. <paramref name="flip"/> lo pone mirando a la izquierda.</summary>
-    public static void Draw(Vg v, Pose pose, float t, bool flip = false, int basket = 0)
+    /// <summary>
+    /// Dibuja el Paissa. <paramref name="flip"/> lo pone mirando a la izquierda. <paramref name="can"/> y <paramref name="tilt"/>:
+    /// dónde tiene la regadera al regar (en sus medidas) y lo inclinada que está.
+    /// </summary>
+    public static void Draw(Vg v, Pose pose, float t, bool flip = false, int basket = 0, Vector2? can = null, float tilt = 0)
     {
         var f = flip ? -1f : 1f;
         var walk = pose == Pose.Walk;
-        var sing = pose == Pose.Sing;
+        var love = pose == Pose.Love;
+        var sing = pose == Pose.Sing || love;
+        var harvest = pose == Pose.Harvest;
 
-        // Al andar se balancea de lado a lado (como un pato); al cantar se mece.
-        var sway = walk ? MathF.Sin(t * 8) * 1.6f : sing ? MathF.Sin(t * 3) * 1.2f : 0;
-        var bob = walk ? MathF.Abs(MathF.Cos(t * 8)) * 1.5f : MathF.Sin(t * 2) * 0.5f;
-        var o = new Vector2(sway, -bob);
-
-        // Sombra.
-        v.Ellipse(0, 1, 15, 3.2f, Vg.Col(0, 0, 0, 45));
-
-        // Patas finas con garras: al andar se levanta una y luego la otra.
-        var step = walk ? MathF.Sin(t * 8) * 2.5f : 0;
-        Leg(v, -5.5f, -MathF.Max(0, step));
-        Leg(v, 5.5f, -MathF.Max(0, -step));
-
-        // Cuerpo: huevo marrón (la espalda y los lados) con la tripa blanca y peluda delante.
-        var cy = -26 + o.Y;
-        v.Poly(Egg(new Vector2(o.X, cy), 21.5f, 25), Brown, BrownDark, 1.4f);
-        v.Poly(Egg(new Vector2(o.X, cy + 3.5f), 19, 21.5f), Fluff);
-        v.Ellipse(o.X, cy + 19, 15, 4, FluffShade);
-        v.Poly(Egg(new Vector2(o.X, cy + 2.5f), 17.5f, 20), Fluff);
-
-        // Las «uves» marrones del pecho, en dos filas.
-        for (var row = 0; row < 2; row++)
+        // Cuánto se inclina, sube y se estira el cuerpo en cada momento.
+        var beat = t * (love ? 7.4f : 4.2f);
+        var stride = t * 9;
+        var lean = 0f;
+        var hop = 0f;
+        var squash = MathF.Sin(t * 2.1f) * 0.012f;
+        if (walk)
         {
-            var ry = cy + 4 + (row * 4.5f);
-            var n = row == 0 ? 6 : 5;
-            for (var i = 0; i < n; i++)
+            lean = (MathF.Sin(stride) * 0.09f) + (f * 0.035f);
+            hop = MathF.Abs(MathF.Cos(stride)) * 1.8f;
+            squash = (MathF.Abs(MathF.Cos(stride)) * 0.04f) - 0.02f;
+        }
+        else if (sing)
+        {
+            lean = MathF.Sin(beat / 2) * (love ? 0.1f : 0.065f);
+            hop = love ? MathF.Max(0, MathF.Sin(beat)) * 3.4f : MathF.Max(0, MathF.Sin(beat)) * 0.9f;
+            squash = MathF.Sin(beat) * (love ? 0.05f : 0.028f);
+        }
+        else if (harvest)
+        {
+            hop = MathF.Max(0, MathF.Sin(t * 8)) * 3;
+            squash = MathF.Sin(t * 8) * 0.045f;
+            lean = MathF.Sin(t * 4) * 0.03f;
+        }
+        else if (pose == Pose.Water)
+        {
+            lean = (f * 0.07f) + (MathF.Sin(t * 4) * 0.012f);
+        }
+        else if (pose == Pose.Lens)
+        {
+            lean = f * (0.1f + (MathF.Sin(t * 5) * 0.02f));
+        }
+
+        // De vez en cuando, quieto, se sacude y se ahueca todo.
+        var quiet = pose == Pose.Idle;
+        var shake = quiet ? Window(t, 11, 6.2f, 0.9f) : 0;
+        lean += MathF.Sin(t * 34) * 0.045f * shake;
+        var puff = 1 + (0.05f * shake);
+
+        // Sombra: más pequeña cuanto más arriba está.
+        v.Ellipse(0, 1.2f, 16 - hop, 3.4f - (hop * 0.2f), Vg.Col(40, 26, 50, 62));
+
+        // Patas: al andar sube una y luego la otra, adelantándola; en los saltitos se recogen.
+        var up = MathF.Sin(stride);
+        var reach = MathF.Cos(stride) * 3 * f;
+        for (var s = -1; s <= 1; s += 2)
+        {
+            var lift = walk ? MathF.Max(0, s * up) * 4 : MathF.Max(0, hop - 1) * 0.8f;
+            Leg(v, s * 6, lift, walk ? reach * -s : 0, hop);
+        }
+
+        var w = v.At(new Vector2(0, -3 - hop), lean);
+        w.Stretch = new Vector2(puff * (1 - squash), 1 + squash);
+
+        // Cola: abanico de tres plumas, por el lado contrario al que mira.
+        var wag = MathF.Sin(t * (walk ? 9 : sing ? beat / t : 2.4f)) * (walk || sing ? 1.8f : 0.7f);
+        for (var i = 0; i < 3; i++)
+        {
+            var root = new Vector2(-f * 13, -8);
+            MogPainter.Feather(w, root, new Vector2(-f * (25 + (i % 2 * 2.4f)), -13 + (i * 5) + wag), 3.6f, i == 1 ? Brown : BrownDark, Ink, 1.2f, Vg.Darken(BrownDark, 0.15f));
+        }
+
+        Body(w, t, f, sing ? 1 + (MathF.Sin(beat) * 0.05f) : 1);
+
+        // La cabeza va suelta del cuerpo: la ladea como un búho y mira a los lados.
+        var turn = quiet ? (Window(t, 9, 2.4f, 1.8f) * 0.22f) - (Window(t, 13, 8, 1.6f) * 0.2f)
+            : sing ? MathF.Sin((beat / 2) + 0.7f) * 0.1f
+            : walk ? -lean * 0.7f
+            : harvest ? MathF.Sin((t * 4) + 1) * 0.06f
+            : f * 0.05f;
+        var gaze = quiet ? new Vector2(Window(t, 7, 1, 1.6f) - Window(t, 7, 4, 1.6f), -Window(t, 10, 6, 1.4f) * 0.6f)
+            : pose is Pose.Water or Pose.Lens ? new Vector2(f, 0.6f)
+            : harvest ? new Vector2(0, 0.8f)
+            : new Vector2(f * 0.9f, 0);
+        Head(w.At(new Vector2(0, -32), turn), t, pose, gaze, beat);
+
+        // Pajarita y botones.
+        MogPainter.Ribbon(w, 0, -21.6f, 0.62f, Bow, Ink, false);
+        foreach (var s in new[] { -1, 1 })
+        {
+            w.Circle(s * 4, -22.6f, 0.55f, Vg.Col(206, 180, 244));
+            w.Circle(s * 5.2f, -20.8f, 0.45f, Vg.Col(206, 180, 244));
+        }
+
+        // Brazos.
+        switch (pose)
+        {
+            case Pose.Harvest:
+                PaintBasket(w, basket, t);
+                Arm(w, -1, new Vector2(-19, -13), new Vector2(-11.4f, -9.4f), 0.5f);
+                Arm(w, 1, new Vector2(19, -13), new Vector2(11.4f, -9.4f), -0.5f);
+                break;
+            case Pose.Water when can is { } at:
             {
-                var x = o.X + ((i - ((n - 1) / 2f)) * 4.6f);
-                v.Line(x - 1.5f, ry, x, ry + 2.2f, BrownLight, 1.1f);
-                v.Line(x, ry + 2.2f, x + 1.5f, ry, BrownLight, 1.1f);
+                // La regadera se dibuja derecha (no se inclina con el cuerpo) y la mano la coge por el asa.
+                var cv = v.At(at, 0, 0.667f);
+                GardenPainter.WateringCan(cv, tilt);
+                var (sin, cos) = MathF.SinCos(tilt);
+                var grip = at + (new Vector2((4 * cos) + (13 * sin), (4 * sin) - (13 * cos)) * 0.667f);
+                Arm(v, f, new Vector2((f * 17) + (grip.X * 0.12f), Math.Max(-26, grip.Y) + 4), grip, 0, true);
+                Arm(w, -f, new Vector2(-f * 21, -16), new Vector2(-f * 15, -10), f * 0.5f);
+                break;
+            }
+
+            case Pose.Lens:
+            {
+                var hand = new Vector2(f * 17, -20 + MathF.Sin(t * 5));
+                Loupe(w, new Vector2(f * 10.4f, -34.4f + MathF.Sin(t * 5)), hand, f, t);
+                Arm(w, f, new Vector2(f * 22, -15), hand, 0, true);
+                Arm(w, -f, new Vector2(-f * 21, -14), new Vector2(-f * 13.6f, -11), f * 0.4f);
+                break;
+            }
+
+            case Pose.Sing or Pose.Love:
+                // Dirige la orquesta: una mano marca el compás y la otra acompaña (acariciado, las dos arriba).
+                for (var s = -1; s <= 1; s += 2)
+                {
+                    var k = MathF.Sin((beat / 2) + (s * (love ? 0.3f : 0.9f)));
+                    var high = love || s == f;
+                    var hand = high ? new Vector2(s * (24.5f + (k * 1.6f)), -29 - (k * 5)) : new Vector2(s * (12 + (k * 2)), -13 - (k * 2));
+                    Arm(w, s, high ? new Vector2(s * 23, -18 - (k * 2)) : new Vector2(s * 20, -14), hand, high ? s * (0.5f + (k * 0.3f)) : -s * 0.4f, false, high);
+                }
+
+                break;
+            default:
+            {
+                // Andando los balancea; quieto los junta delante, muy formal, y a ratos saluda.
+                var hello = quiet ? Window(t, 17, 11, 2.2f) : 0;
+                for (var s = -1; s <= 1; s += 2)
+                {
+                    if (walk)
+                    {
+                        var k = MathF.Sin(stride) * s;
+                        Arm(w, s, new Vector2(s * 21, -15 + k), new Vector2(s * (22 - (k * 1.4f)), -9 - (k * 3)), s * 0.3f);
+                        continue;
+                    }
+
+                    var rest = new Vector2(s * 8.4f, -12.4f + (MathF.Sin(t * 2.1f) * 0.4f));
+                    if (s == f && hello > 0)
+                        Arm(w, s, Vector2.Lerp(new Vector2(s * 20, -13.4f), new Vector2(s * 23.4f, -19), hello), Vector2.Lerp(rest, new Vector2(s * (24 + (MathF.Sin(t * 12) * 2)), -31), hello), s * (0.2f + (MathF.Sin(t * 12) * 0.3f)) * hello, false, hello > 0.5f);
+                    else
+                        Arm(w, s, new Vector2(s * 20, -13.4f), rest, -s * 0.5f);
+                }
+
+                break;
             }
         }
 
-        // Capucha: la parte de arriba marrón, con su punta de pelo arriba (se mueve un poco).
-        var hy = cy - 10;
-        var top = cy - 25;
-        var tuft = MathF.Sin(t * (sing ? 6 : 2)) * (sing ? 1.2f : 0.5f);
-        v.Poly(new Vector2[] { new(o.X - 4.5f, top + 2.5f), new(o.X + tuft + 0.5f, top - 6), new(o.X + 4.5f, top + 2.5f) }, Brown, BrownDark, 1.1f);
-        v.Line(o.X + (tuft * 0.5f), top - 3.5f, o.X + 1.5f, top + 1.5f, BrownDark, 0.8f);
-
-        // Cara blanca en forma de corazón.
-        Mask(v, new Vector2(o.X, hy + 1));
-
-        // Ojos grandes y redondos que miran hacia donde va.
-        var look = f * 0.7f;
-        Eye(v, o.X - 6, hy + 0.5f, look, sing, t);
-        Eye(v, o.X + 6, hy + 0.5f, look, sing, t);
-
-        // Pico rosa pequeñito (abierto al cantar).
-        var open = sing ? 0.6f + (MathF.Abs(MathF.Sin(t * 6)) * 1.4f) : 0;
-        v.Tri(o.X - 1.3f, hy + 4.5f, o.X + 1.3f, hy + 4.5f, o.X, hy + 6.3f, Vg.Col(235, 150, 150), Vg.Col(180, 100, 100), 0.8f);
-        if (open > 0.2f)
-            v.Ellipse(o.X, hy + 6.8f + (open / 2), 1.3f, open / 2, Vg.Col(150, 60, 70));
-
-        // Pajarita de mayordomo bajo la cara.
-        var ty = hy + 10;
-        v.Tri(o.X, ty, o.X - 5, ty - 2.6f, o.X - 5, ty + 2.6f, Vg.Col(70, 55, 110), Ink, 0.9f);
-        v.Tri(o.X, ty, o.X + 5, ty - 2.6f, o.X + 5, ty + 2.6f, Vg.Col(70, 55, 110), Ink, 0.9f);
-        v.Circle(o.X, ty, 1.5f, Vg.Col(110, 90, 160), Ink, 0.9f);
-
-        // Bracitos grises con manitas delante; con la cesta, la sujetan.
-        var harvest = pose == Pose.Harvest;
-        var wave = sing ? MathF.Sin(t * 5) * 1.5f : walk ? MathF.Sin(t * 8) * 1 : 0;
-        Arm(v, o, -1, cy, harvest ? 0 : wave, harvest);
-        Arm(v, o, 1, cy, harvest ? 0 : -wave, harvest);
-
-        if (harvest)
-            Basket(v, o.X, cy + 13, basket, t);
-
-        // Notas musicales al cantar (dibujadas: la fuente del juego no tiene el símbolo).
+        // Notas musicales (dibujadas: la fuente del juego no tiene el símbolo) y corazones si le han acariciado.
         if (sing)
+        {
+            var n = love ? 4 : 2;
+            for (var i = 0; i < n; i++)
+            {
+                var k = ((t * 0.42f) + (i / (float)n)) % 1f;
+                var side = i % 2 == 0 ? 1 : -1;
+                var nx = (side * (17 + (k * 9))) + (MathF.Sin((k * 9) + i) * 2.6f);
+                var ny = -44 - (k * 24);
+                var a = MathF.Min(1, MathF.Min(k * 6, (1 - k) * 2.4f));
+                if (love && i % 2 == 1)
+                {
+                    v.Heart(nx, ny, 3.4f + MathF.Sin(k * 9), Vg.WithAlpha(Vg.Col(216, 70, 112), a));
+                    v.Heart(nx - 0.2f, ny - 0.3f, 2.6f + MathF.Sin(k * 9), Vg.WithAlpha(Vg.Col(255, 128, 160), a));
+                    continue;
+                }
+
+                uint[] cols = { Vg.Col(128, 92, 206), Vg.Col(232, 104, 146), Vg.Col(66, 148, 204) };
+                NoteAt(v, nx - 5 + 0.5f, ny - 8 + 0.7f, Vg.WithAlpha(Vg.Col(60, 36, 80), a * 0.5f), 12, i % 3 == 1);
+                NoteAt(v, nx - 5, ny - 8, Vg.WithAlpha(cols[i % 3], a), 12, i % 3 == 1);
+            }
+        }
+
+        // Al ahuecarse suelta un par de plumitas.
+        var fall = ((t % 11) - 6.6f) / 2.6f;
+        if (quiet && fall is > 0 and < 1)
         {
             for (var i = 0; i < 2; i++)
             {
-                var k = ((t * 0.6f) + (i * 0.5f)) % 1f;
-                var nx = (f * (14 + (k * 10))) + (i * f * 6);
-                var ny = hy - 12 - (k * 22);
-                Note(v, nx, ny, Vg.WithAlpha(Vg.Col(120, 90, 200), 1 - k));
+                var s = i == 0 ? -1 : 1;
+                var p = new Vector2((s * (19 + (fall * 6))) + (MathF.Sin((fall * 9) + i) * 3), -34 + (fall * 32));
+                var d = new Vector2(MathF.Cos((fall * 6) + i), 0.5f) * 2.6f;
+                MogPainter.Feather(v, p - d, p + d, 1.5f, Vg.WithAlpha(i == 0 ? BrownLight : Fluff, 1 - (fall * fall)), Vg.WithAlpha(Ink, 0.7f * (1 - (fall * fall))), 0.8f);
+            }
+        }
+    }
+
+    /// <summary>Sube y baja suave (de 0 a 1 y a 0) una vez cada <paramref name="every"/> segundos, desde <paramref name="at"/> y durante <paramref name="len"/>.</summary>
+    private static float Window(float t, float every, float at, float len)
+    {
+        var k = ((t % every) - at) / len;
+        if (k is <= 0 or >= 1)
+            return 0;
+        var e = Math.Min(1, Math.Min(k, 1 - k) * 5);
+        return e * e * (3 - (2 * e));
+    }
+
+    // ---------------- Cuerpo ----------------
+
+    private static void Body(Vg w, float t, float f, float chest)
+    {
+        // Plumón marrón de la espalda y los lados, con mechones por abajo.
+        for (var i = -3; i <= 3; i++)
+        {
+            var x = i * 5.4f;
+            var y = -3.4f - (MathF.Abs(i) * 1.5f);
+            MogPainter.Horn(w, new Vector2(x - 3.6f, y - 4), new Vector2(x - 3, y), new Vector2(x + (i * 0.5f), y + 3), new Vector2(x + 3, y), new Vector2(x + 3.6f, y - 4), BrownDark, Ink, 1.2f);
+        }
+
+        MogPainter.Solid(w, new Vector2(0, -23), Egg(new Vector2(0, -23), 21.8f, 24.6f), Brown, BrownDark, Ink, 1.6f, 0.93f);
+
+        // Alitas plegadas: tres hileras de plumas a cada lado.
+        for (var s = -1; s <= 1; s += 2)
+        {
+            for (var row = 0; row < 4; row++)
+            {
+                var y = -29 + (row * 5.2f);
+                var x = s * (18.6f + (MathF.Sin((row + 0.6f) / 4 * MathF.PI) * 1.4f));
+                MogPainter.Horn(w, new Vector2(x - (s * 4.6f), y - 2.4f), new Vector2(x + (s * 1.6f), y - 1), new Vector2(x + (s * 0.6f), y + 5.4f), new Vector2(x - (s * 4), y + 5), new Vector2(x - (s * 5), y + 1), row % 2 == 0 ? BrownLight : Brown, BrownDark, 1);
+            }
+        }
+
+        // Tripa blanca y peluda.
+        MogPainter.Fuzz(w, 0, -17.6f, 16 * chest, 14.4f, 20, 2, 0.1f, FluffShade, Vg.Darken(FluffShade, 0.18f), 1);
+        w.Ellipse(-0.6f, -18.8f, 15.4f * chest, 14, Fluff);
+        w.Ellipse(-4, -22, 8, 7, Vg.Col(255, 254, 250));
+
+        // Plumitas del pecho en «uve», en tres hileras.
+        for (var row = 0; row < 3; row++)
+        {
+            var n = 5 - (row / 2);
+            var gap = 5.2f - (row * 0.3f);
+            for (var i = 0; i < n; i++)
+            {
+                var x = (i - ((n - 1) / 2f) + (row == 1 ? 0 : 0)) * gap;
+                if (row == 1)
+                    x = (i - ((n - 1) / 2f) + 0.5f) * gap;
+                if (row == 1 && i == n - 1)
+                    continue;
+                var y = -14.4f + (row * 3.6f) - (x * x * 0.014f);
+                w.Curve(x - 1.7f, y - 1.3f, x - 0.9f, y + 1.1f, x, y + 1.3f, BrownLight, 1.3f);
+                w.Curve(x, y + 1.3f, x + 0.9f, y + 1.1f, x + 1.7f, y - 1.3f, Brown, 1.3f);
             }
         }
     }
@@ -121,163 +307,342 @@ public static class PaissaPainter
     /// <summary>Huevo: más estrecho arriba y más ancho abajo.</summary>
     private static Vector2[] Egg(Vector2 c, float rx, float ry)
     {
-        var pts = new Vector2[28];
+        var pts = new Vector2[36];
         for (var i = 0; i < pts.Length; i++)
         {
-            var a = i * MathF.Tau / pts.Length;
-            var s = MathF.Sin(a);
-            pts[i] = c + new Vector2(MathF.Cos(a) * rx * (0.86f + (0.16f * s)), s * ry);
+            var (s, k) = MathF.SinCos(i * MathF.Tau / pts.Length);
+            pts[i] = c + new Vector2(k * rx * (0.88f + (0.14f * s)), s * ry);
         }
 
         return pts;
     }
 
-    /// <summary>La máscara blanca de la cara: dos lóbulos arriba y una punta suave abajo.</summary>
-    private static void Mask(Vg v, Vector2 c)
+    // ---------------- Cabeza ----------------
+
+    /// <summary>La cabeza, con el origen en el centro de la cara.</summary>
+    private static void Head(Vg h, float t, Pose pose, Vector2 gaze, float beat)
     {
-        v.Ellipse(c.X - 6, c.Y - 1, 8, 7.2f, Face);
-        v.Ellipse(c.X + 6, c.Y - 1, 8, 7.2f, Face);
-        v.Tri(c.X - 12, c.Y + 1.5f, c.X + 12, c.Y + 1.5f, c.X, c.Y + 9, Face);
-        v.Arc(c.X - 6, c.Y - 1, 8, 7.2f, MathF.PI * 0.95f, MathF.PI * 1.9f, Vg.Col(200, 190, 180), 0.8f);
-        v.Arc(c.X + 6, c.Y - 1, 8, 7.2f, MathF.PI * 1.1f, MathF.PI * 2.05f, Vg.Col(200, 190, 180), 0.8f);
+        var sing = pose is Pose.Sing or Pose.Love;
+
+        // Penacho: tres plumas que se mueven con retraso.
+        var sway = MathF.Sin(t * (sing ? 5.4f : pose == Pose.Walk ? 9 : 2.2f)) * (sing || pose == Pose.Walk ? 2 : 0.8f);
+        foreach (var (dx, tall, wide) in new[] { (-6.4f, 7f, 2.4f), (6.8f, 6f, 2.2f), (0f, 11f, 3.2f) })
+            MogPainter.Horn(h, new Vector2((dx * 0.5f) - wide, -15.4f), new Vector2(dx - wide, -17 - (tall * 0.5f)), new Vector2(dx + sway + 1.6f, -16.4f - tall), new Vector2(dx + wide + 1, -17 - (tall * 0.4f)), new Vector2((dx * 0.5f) + wide, -15.4f), dx == 0 ? BrownLight : Brown, Ink, 1.3f);
+
+        // Capucha marrón con reflejo.
+        MogPainter.Solid(h, new Vector2(0, -3), Craft.Soft(new Vector2(0, -17.4f), new(9.4f, -15), new(16, -7.4f), new(18, 1.6f), new(14.6f, 8), new(0, 11), new(-14.6f, 8), new(-18, 1.6f), new(-16, -7.4f), new(-9.4f, -15)), Brown, BrownDark, Ink, 1.5f, 0.93f);
+        h.Curve(-12, -9.4f, -8, -14.4f, -1.6f, -15.4f, BrownLight, 2.2f);
+        for (var i = -1; i <= 1; i++)
+        {
+            h.Curve((i * 4.4f) - 1.5f, -13.6f + MathF.Abs(i), i * 4.4f, -11.8f + MathF.Abs(i), (i * 4.4f) + 1.5f, -13.6f + MathF.Abs(i), BrownDark, 1);
+        }
+
+        // Disco de la cara: plumón crema alrededor y máscara blanca en forma de corazón.
+        MogPainter.Fuzz(h, 0, 0, 14.2f, 9.6f, 22, 1.5f, 0, Vg.Col(238, 206, 166), BrownDark, 1);
+        Mask(h, 0.7f, 0.9f, Vg.Col(224, 206, 194));
+        Mask(h, 0, 0, Face);
+
+        // Mofletes.
+        var blush = pose == Pose.Love ? 0.75f : 0.42f;
+        for (var s = -1; s <= 1; s += 2)
+            h.Ellipse(s * 11, 5, 2.8f, 1.7f, Vg.WithAlpha(Vg.Col(255, 140, 150), blush));
+
+        // Ojos.
+        var blink = pose != Pose.Love && ((t % 4.3f) < 0.13f || (t % 12.9f) is > 0.24f and < 0.36f);
+        for (var s = -1; s <= 1; s += 2)
+            Eye(h, s * 6.1f, -0.8f, gaze, pose == Pose.Love || (pose == Pose.Sing && (t % 6) > 3.4f) || pose == Pose.Harvest, blink, pose == Pose.Water);
+
+        // Pico: abierto al cantar, con la lengua.
+        var open = sing ? 0.8f + (MathF.Abs(MathF.Sin(beat * 0.75f)) * 2.6f) : pose == Pose.Harvest ? 1.3f : 0;
+        var beak = Vg.Col(246, 158, 122);
+        if (open > 0.2f)
+        {
+            h.Poly(new Vector2[] { new(-2, 4.4f), new(2, 4.4f), new(1.5f, 5.4f + open), new(0, 6.2f + open), new(-1.5f, 5.4f + open) }, Vg.Col(140, 48, 66), Ink, 0.9f);
+            h.Ellipse(0, 5 + open, 1.1f, 0.7f, Vg.Col(246, 124, 136));
+        }
+
+        MogPainter.Horn(h, new Vector2(-2.5f, 3), new Vector2(-2.3f, 5), new Vector2(0, 7), new Vector2(2.3f, 5), new Vector2(2.5f, 3), beak, Ink, 1);
+        h.Curve(-2.5f, 3, 0, 1.6f, 2.5f, 3, Ink, 1);
+        h.Ellipse(0, 3.2f, 2, 0.9f, beak);
+        h.Ellipse(-0.8f, 3.4f, 0.7f, 0.5f, Vg.Col(255, 224, 206));
     }
 
-    private static void Eye(Vg v, float x, float y, float look, bool happy, float t)
+    /// <summary>La máscara blanca: dos lóbulos arriba y una punta suave abajo.</summary>
+    private static void Mask(Vg h, float dx, float dy, uint col)
     {
-        // Sombra gris alrededor y el ojo grande: aro claro, iris ámbar y pupila.
-        v.Circle(x, y, 4.9f, Vg.Col(215, 205, 195));
-        if (happy)
+        var p = Craft.Soft(new Vector2(0, -6), new(6.4f, -8.8f), new(12.4f, -5), new(13.2f, 1), new(8.6f, 6.4f), new(0, 9.8f), new(-8.6f, 6.4f), new(-13.2f, 1), new(-12.4f, -5), new(-6.4f, -8.8f));
+        for (var i = 0; i < p.Length; i++)
+            p[i] += new Vector2(dx, dy);
+        h.Fan(new Vector2(dx, dy), p, col);
+    }
+
+    private static void Eye(Vg h, float x, float y, Vector2 gaze, bool happy, bool blink, bool focus)
+    {
+        var s = MathF.Sign(x);
+
+        // Plumón gris alrededor del ojo.
+        h.Ellipse(x, y + 0.2f, 5.7f, 5.6f, happy || blink ? Vg.Col(246, 238, 232) : Vg.Col(232, 218, 208));
+        if (happy || blink)
         {
-            v.Arc(x, y + 0.8f, 3.4f, 2.4f, MathF.PI * 1.1f, MathF.PI * 1.9f, Ink, 1.4f);
+            if (happy)
+                h.Arc(x, y + 1.4f, 3.7f, 3.4f, MathF.PI * 1.08f, MathF.PI * 1.92f, Ink, 1.9f);
+            else
+                h.Curve(x - 4, y + 0.4f, x, y + 2.4f, x + 4, y + 0.4f, Ink, 1.6f);
+            h.Line(x + (s * 3.8f), y + 0.6f, x + (s * 5.4f), y - 0.4f, Ink, 1.2f);
             return;
         }
 
-        var blink = (t % 4.7f) < 0.12f;
-        if (blink)
+        h.Circle(x, y, 4.8f, Vg.Col(255, 250, 236), Ink, 1.3f);
+        var p = new Vector2(x, y) + (gaze * new Vector2(1.1f, 0.9f));
+        h.Circle(p.X, p.Y, 3.8f, Vg.Col(176, 104, 40));
+        h.Circle(p.X, p.Y + 0.5f, 3.2f, Vg.Col(238, 164, 66));
+        h.Ellipse(p.X, p.Y + 1.7f, 2.2f, 1.4f, Vg.Col(255, 212, 118));
+        h.Circle(p.X, p.Y, 2.3f, Vg.Col(38, 22, 28));
+        h.Ellipse(p.X - 1.2f, p.Y - 1.4f, 1.35f, 1.5f, Vg.Col(255, 255, 255));
+        h.Circle(p.X + 1.4f, p.Y + 1.3f, 0.65f, Vg.Col(255, 255, 255, 220));
+
+        // Párpado marrón con dos pestañas.
+        h.Arc(x, y, 4.8f, 4.8f, MathF.PI * 1.1f, MathF.PI * 1.9f, Ink, focus ? 2.6f : 1.9f);
+        h.Line(x + (s * 4.2f), y - 2.4f, x + (s * 6), y - 3.8f, Ink, 1.2f);
+        h.Line(x + (s * 4.8f), y - 0.8f, x + (s * 6.5f), y - 1.5f, Ink, 1.1f);
+    }
+
+    // ---------------- Brazos y patas ----------------
+
+    /// <summary>Bracito gris con puño blanco de botón dorado. <paramref name="grip"/>: cerrado, agarrando algo. <paramref name="open"/>: con los dedos abiertos.</summary>
+    private static void Arm(Vg w, float side, Vector2 elbow, Vector2 hand, float turn, bool grip = false, bool open = false)
+    {
+        var shoulder = new Vector2(side * 16.4f, -23);
+        w.Circle(elbow.X, elbow.Y, 2.6f, Ink);
+        w.Line(shoulder.X, shoulder.Y, elbow.X, elbow.Y, Ink, 5.4f);
+        w.Line(elbow.X, elbow.Y, hand.X, hand.Y, Ink, 5);
+        w.Circle(shoulder.X, shoulder.Y, 2.6f, Ink);
+        w.Circle(shoulder.X, shoulder.Y, 1.8f, Gray);
+        w.Line(shoulder.X, shoulder.Y, elbow.X, elbow.Y, Gray, 3.6f);
+        w.Circle(elbow.X, elbow.Y, 1.8f, Gray);
+        w.Line(elbow.X, elbow.Y, hand.X, hand.Y, Gray, 3.2f);
+        var a = Vector2.Lerp(shoulder, elbow, 0.25f);
+        var b = Vector2.Lerp(shoulder, elbow, 0.85f);
+        w.Line(a.X - 0.6f, a.Y - 0.5f, b.X - 0.6f, b.Y - 0.5f, GrayLight, 1);
+
+        // Mano: hacia donde apunta el antebrazo.
+        var d = hand - elbow;
+        var g = w.At(hand, MathF.Atan2(d.Y, d.X) - (MathF.PI / 2) + turn);
+        if (grip)
         {
-            v.Line(x - 3.6f, y, x + 3.6f, y, Ink, 1.3f);
-            return;
+            g.Ellipse(0, 0.6f, 3.4f, 3, Gray, Ink, 1.1f);
+            for (var i = -1; i <= 1; i++)
+                g.Line(i * 1.7f, 0.6f, i * 1.7f, 2.8f, Ink, 0.8f);
+        }
+        else
+        {
+            for (var i = -1; i <= 1; i++)
+            {
+                var k = i * (open ? 0.62f : 0.34f);
+                var tip = new Vector2(MathF.Sin(k), MathF.Cos(k)) * (open ? 5 : 4.2f);
+                g.Line(0, 0, tip.X, tip.Y, Ink, 3);
+                g.Circle(tip.X, tip.Y, 1.5f, Ink);
+                g.Line(0, 0, tip.X, tip.Y, Gray, 1.5f);
+                g.Circle(tip.X, tip.Y, 0.9f, GrayLight);
+            }
+
+            g.Ellipse(0, 0.6f, 2.8f, 2.5f, Gray, 0);
+            g.Ellipse(-0.6f, 0.2f, 1.3f, 1, GrayLight);
         }
 
-        v.Circle(x, y, 4.1f, Vg.Col(232, 214, 176), Vg.Col(150, 120, 90), 0.7f);
-        v.Circle(x + look, y, 3.1f, Vg.Col(196, 140, 70));
-        v.Circle(x + look, y, 1.9f, Vg.Col(30, 22, 20));
-        v.Circle(x + look - 1, y - 1.1f, 0.8f, Vg.Col(255, 255, 255, 230));
+        g.Poly(new Vector2[] { new(-3.2f, -3.4f), new(3.2f, -3.4f), new(3.5f, -0.6f), new(-3.5f, -0.6f) }, Vg.Col(255, 254, 250), Ink, 1);
+        g.Circle(1.7f, -2, 0.75f, Gold);
     }
 
-    /// <summary>Bracito gris doblado hacia delante con su manita de dedos gordos.</summary>
-    private static void Arm(Vg v, Vector2 o, float side, float cy, float wave, bool holding)
+    /// <summary>Pata fina con rodilla y tres garras.</summary>
+    private static void Leg(Vg v, float x, float lift, float ahead, float hop)
     {
-        var shoulder = new Vector2(o.X + (side * 15.5f), cy - 2);
-        var elbow = new Vector2(o.X + (side * 18), cy + 4 + wave);
-        var hand = holding ? new Vector2(o.X + (side * 10), cy + 10) : new Vector2(o.X + (side * 10), cy + 3 + wave);
-        v.Line(shoulder.X, shoulder.Y, elbow.X, elbow.Y, Gray, 3.4f);
-        v.Line(elbow.X, elbow.Y, hand.X, hand.Y, Gray, 3);
-        v.Ellipse(hand.X, hand.Y, 2.6f, 2.2f, GrayDark);
-        for (var i = 0; i < 3; i++)
-            v.Line(hand.X - 1.6f + (i * 1.6f), hand.Y + 0.8f, hand.X - 1.8f + (i * 1.8f), hand.Y + 2.8f, GrayDark, 1.1f);
+        var foot = new Vector2(x + ahead, -0.6f - lift);
+        var knee = new Vector2(x + (ahead * 0.4f), -5 - (lift * 0.7f) - (hop * 0.3f));
+        var hip = new Vector2(x, -8 - hop);
+        v.Line(hip.X, hip.Y, knee.X, knee.Y, Ink, 3.4f);
+        v.Line(knee.X, knee.Y, foot.X, foot.Y, Ink, 3.4f);
+        for (var i = -1; i <= 1; i++)
+        {
+            v.Line(foot.X, foot.Y - 0.6f, foot.X + (i * 3.6f), foot.Y + 1.2f - (MathF.Abs(i) * 0.3f), Ink, 3);
+            v.Circle(foot.X + (i * 3.6f), foot.Y + 1.2f - (MathF.Abs(i) * 0.3f), 1.4f, Ink);
+        }
+
+        v.Line(hip.X, hip.Y, knee.X, knee.Y, Gray, 1.8f);
+        v.Line(knee.X, knee.Y, foot.X, foot.Y, Gray, 1.8f);
+        v.Circle(knee.X, knee.Y, 1.3f, GrayLight);
+        for (var i = -1; i <= 1; i++)
+        {
+            v.Line(foot.X, foot.Y - 0.6f, foot.X + (i * 3.4f), foot.Y + 1 - (MathF.Abs(i) * 0.3f), Gray, 1.5f);
+            v.Circle(foot.X + (i * 3.6f), foot.Y + 1.2f - (MathF.Abs(i) * 0.3f), 0.7f, Fluff);
+        }
     }
 
-    /// <summary>Pata fina con tres garras.</summary>
-    private static void Leg(Vg v, float x, float lift)
+    // ---------------- Lo que lleva en las manos ----------------
+
+    /// <summary>La cesta con lo recogido, que bota al andar.</summary>
+    private static void PaintBasket(Vg w, int fruits, float t)
     {
-        v.Line(x, -4 + lift, x, -0.8f + lift, GrayDark, 1.6f);
-        v.Line(x, -0.8f + lift, x - 2.5f, 0.2f + lift, GrayDark, 1.2f);
-        v.Line(x, -0.8f + lift, x + 2.5f, 0.2f + lift, GrayDark, 1.2f);
-        v.Line(x, -0.8f + lift, x, 0.6f + lift, GrayDark, 1.2f);
+        uint[] cols = { Vg.Col(236, 82, 78), Vg.Col(252, 176, 66), Vg.Col(132, 196, 88), Vg.Col(176, 104, 206) };
+        var jump = MathF.Max(0, MathF.Sin((t * 8) - 0.8f)) * 1.8f;
+        for (var i = 0; i < Math.Min(fruits + 1, 4); i++)
+        {
+            var x = -6.6f + (i * 4.4f);
+            var y = -13.6f - (i % 2 * 2) - (jump * (i % 2 == 0 ? 1 : 0.6f));
+            w.Circle(x, y, 3.5f, Vg.Darken(cols[i], 0.2f), Ink, 1.1f);
+            w.Circle(x - 0.4f, y - 0.5f, 2.7f, cols[i]);
+            w.Circle(x - 1.2f, y - 1.4f, 0.8f, Vg.Col(255, 255, 255, 210));
+            MogPainter.Feather(w, new Vector2(x, y - 3), new Vector2(x + 2.8f, y - 5), 1.1f, Vg.Col(108, 178, 86), Ink, 0.7f);
+        }
+
+        GardenPainter.Basket(w.At(new Vector2(0, -7.4f), 0, 0.94f));
     }
 
-    /// <summary>Icono de uno de los cinco objetos para reclutarlo (centrado en el origen, unos 30 de ancho).</summary>
+    /// <summary>La lupa delante del ojo, que se ve enorme a través del cristal.</summary>
+    private static void Loupe(Vg w, Vector2 at, Vector2 hand, float f, float t)
+    {
+        w.Line(hand.X, hand.Y + 2, at.X, at.Y, Ink, 4.4f);
+        w.Line(hand.X, hand.Y + 2, at.X, at.Y, Vg.Col(188, 128, 76), 2.6f);
+        w.Circle(at.X, at.Y, 8.6f, Vg.Col(226, 240, 248), Ink, 1.2f);
+        w.Circle(at.X, at.Y, 6.3f, Vg.Col(255, 250, 236), Ink, 1.2f);
+        var p = at + new Vector2(f * (1 + MathF.Sin(t * 2.6f)), 0.8f);
+        w.Circle(p.X, p.Y, 4.7f, Vg.Col(176, 104, 40));
+        w.Circle(p.X, p.Y + 0.6f, 4, Vg.Col(238, 164, 66));
+        w.Circle(p.X, p.Y, 2.9f, Vg.Col(38, 22, 28));
+        w.Circle(p.X - 1.5f, p.Y - 1.7f, 1.6f, Vg.Col(255, 255, 255));
+        w.Arc(at.X, at.Y, 8.2f, 8.2f, 0, MathF.Tau, Ink, 3.2f);
+        w.Arc(at.X, at.Y, 8.2f, 8.2f, 0, MathF.Tau, Gold, 1.7f);
+        w.Arc(at.X, at.Y, 6.8f, 6.8f, MathF.PI * 1.05f, MathF.PI * 1.45f, Vg.Col(255, 255, 255, 230), 1.6f);
+    }
+
+    // ---------------- Iconos ----------------
+
+    /// <summary>Icono de uno de los objetos para reclutarlo o mejorarlo (centrado en el origen, unos 30 de ancho).</summary>
     public static void PartIcon(Vg v, string id, float t)
     {
         switch (id)
         {
             case "bu_shoes":
-                // Zapatillas de paseo: dos zapatillas rojas con cordones.
-                for (var s = -1; s <= 1; s += 2)
+                // Zapatillas de paseo rojas, con cordones y una alita.
+                foreach (var (ox, oy, k) in new[] { (3.4f, -4.4f, 0.86f), (-2.4f, 3.6f, 1f) })
                 {
-                    var ox = s * 6f;
-                    var oy = s * -2f;
-                    v.Ellipse(ox + 1, oy + 3, 8, 4.5f, Vg.Col(220, 70, 70), Ink, 1.2f);
-                    v.Rect(ox - 6, oy + 5, ox + 9, oy + 7.5f, Vg.Col(250, 248, 240), Ink, 1f);
-                    v.Line(ox - 2, oy, ox + 2, oy + 1, Vg.Col(255, 255, 255), 1.2f);
+                    var s = v.At(new Vector2(ox, oy), 0, k);
+                    MogPainter.Solid(s, new Vector2(0, 0), Craft.Soft(new Vector2(-9, -6), new(-3.4f, -6.4f), new(-1, -2.6f), new(6, -0.6f), new(10, 2.6f), new(9.4f, 5), new(-9, 5), new(-10, 0)), Vg.Col(232, 82, 84), Vg.Col(180, 50, 66), Ink, 1.3f, 0.9f);
+                    Craft.Round(s, -10.4f, 4, 10.6f, 7.4f, 1.6f, Vg.Col(255, 252, 244), Ink, 1.1f);
+                    s.Line(-8, 5.8f, 8.6f, 5.8f, Vg.Col(222, 210, 200), 0.9f);
+                    s.Ellipse(-6.2f, -6, 3.6f, 1.5f, Vg.Col(112, 38, 52), Ink, 1);
+                    s.Ellipse(7.6f, 2.4f, 2.2f, 1.6f, Vg.Col(255, 244, 236));
+                    for (var i = 0; i < 3; i++)
+                        s.Line(-1.4f + (i * 2.2f), -3.4f + (i * 0.7f), 0.2f + (i * 2.2f), 0.4f + (i * 0.4f), Vg.Col(255, 255, 255), 1.3f);
+                    MogPainter.Feather(s, new Vector2(-5, 0), new Vector2(-13, -5), 2, Vg.Col(255, 255, 255), Ink, 0.9f);
+                    MogPainter.Feather(s, new Vector2(-5, 1.6f), new Vector2(-12.4f, -0.4f), 1.8f, Vg.Col(255, 244, 214), Ink, 0.9f);
                 }
 
                 break;
             case "bu_lens":
-                // Lupa de jardinero con un bichito al lado.
-                v.Line(4, 4, 11, 11, Vg.Col(120, 80, 45), 3f);
-                v.Circle(-2, -2, 8, Vg.Col(190, 225, 245, 160), Vg.Col(90, 95, 110), 2f);
-                v.Ellipse(-5, -5, 2.5f, 1.5f, Vg.Col(255, 255, 255, 200));
-                v.Circle(-1, 0, 2.2f, Vg.Col(90, 160, 70));
+            {
+                // Lupa de jardinero con un bichito dentro.
+                v.Line(4, 4, 11.4f, 11.4f, Ink, 6);
+                v.Line(4.6f, 4.6f, 11, 11, Vg.Col(176, 116, 68), 3.8f);
+                v.Line(5.6f, 5, 9.6f, 9, Vg.Col(222, 168, 112), 1);
+                v.Circle(-2.6f, -2.6f, 9.6f, Vg.Col(206, 234, 246), Ink, 1.4f);
+                var b = v.At(new Vector2(-2.4f + MathF.Sin(t * 1.6f), -1.6f), 0.4f + (MathF.Sin(t * 1.6f) * 0.2f));
+                for (var i = -1; i <= 1; i++)
+                    b.Line(i * 2, -3.4f, i * 2.4f, 3.4f, Ink, 0.9f);
+                b.Ellipse(0, 0, 4.2f, 2.8f, Vg.Col(122, 190, 86), Ink, 1);
+                b.Circle(4, 0, 1.8f, Vg.Col(72, 120, 60), Ink, 0.9f);
+                b.Line(-3.6f, 0, 2.4f, 0, Vg.Col(66, 122, 58), 0.8f);
+                b.Ellipse(-0.6f, -1.2f, 1.4f, 0.7f, Vg.Col(206, 240, 160));
+                v.Arc(-2.6f, -2.6f, 8.8f, 8.8f, 0, MathF.Tau, Gold, 1.9f);
+                v.Arc(-2.6f, -2.6f, 6.8f, 6.8f, MathF.PI * 1.05f, MathF.PI * 1.5f, Vg.Col(255, 255, 255, 235), 1.7f);
                 break;
+            }
+
             case "bu_can":
-                GardenPainter.WateringCan(new Vg(v.Dl, v.P(4, 2), v.Scale * 0.85f), -0.2f + (MathF.Sin(t * 2) * 0.05f));
+                GardenPainter.WateringCan(v.At(new Vector2(4.6f, 3), 0, 0.72f), -0.14f + (MathF.Sin(t * 2) * 0.06f));
                 break;
             case "pp_whistle":
-                // Silbato plateado con cordón.
-                v.Curve(-10, -4, -14, 8, -4, 10, Vg.Col(200, 60, 60), 1.6f);
-                v.Ellipse(2, 2, 8, 6, Vg.Col(205, 210, 225), Vg.Col(110, 115, 135), 1.3f);
-                v.Rect(-8, -3, 0, 3, Vg.Col(205, 210, 225), Vg.Col(110, 115, 135), 1.3f);
-                v.Circle(3, 1, 2.2f, Vg.Col(60, 60, 75));
-                v.Ellipse(0, -1, 2.5f, 1.2f, Vg.Col(255, 255, 255, 160));
+            {
+                // Silbato de plata con cordón rojo y borla.
+                v.Curve(-9, -5, -17, 5, -9, 9, Ink, 3);
+                v.Curve(-9, -5, -17, 5, -9, 9, Vg.Col(226, 74, 78), 1.6f);
+                v.Poly(new Vector2[] { new(-10.4f, 8), new(-7, 7.6f), new(-5.6f, 13), new(-11, 13.4f) }, Vg.Col(226, 74, 78), Ink, 1);
+                v.Line(-10, 10, -6.4f, 9.6f, Gold, 1.2f);
+                MogPainter.Solid(v, new Vector2(2, 0), Craft.Soft(new Vector2(-11, -7), new(2, -7.4f), new(10, -4.6f), new(12.4f, 2), new(8.4f, 8.4f), new(1, 8.8f), new(-3.6f, 3), new(-5, -0.6f), new(-11, -0.8f)), Vg.Col(222, 228, 242), Vg.Col(156, 164, 190), Ink, 1.4f, 0.9f);
+                v.Poly(new Vector2[] { new(-5, -7.6f), new(-1, -7.6f), new(-2.4f, -2.8f), new(-4.4f, -2.8f) }, Vg.Col(72, 66, 92), Ink, 0.9f);
+                v.Circle(4.4f, 1.6f, 3.7f, Vg.Col(190, 198, 220), Vg.Col(112, 116, 146), 1);
+                v.Star(4.4f, 1.6f, 2.6f, Gold, t * 0.6f);
+                v.Curve(1.6f, -5, 7, -5, 9.6f, -1, Vg.Col(255, 255, 255), 1.6f);
                 break;
+            }
+
             case "pp_bowtie":
-                // Pajarita de seda con brillo.
-                v.Tri(0, 0, -11, -6, -11, 6, Vg.Col(110, 80, 170), Ink, 1.2f);
-                v.Tri(0, 0, 11, -6, 11, 6, Vg.Col(110, 80, 170), Ink, 1.2f);
-                v.Circle(0, 0, 3, Vg.Col(150, 120, 210), Ink, 1.2f);
-                v.Line(-8, -2, -4, -1, Vg.Col(255, 255, 255, 120), 1);
+                MogPainter.Ribbon(v, 0, 0.6f, 1.24f, Bow, Ink, false);
+                foreach (var (x, y) in new[] { (-9f, -2f), (-6f, 2.4f), (-10f, 4f), (9f, -2f), (6f, 2.4f), (10f, 4f), (-6.6f, -5.6f), (6.6f, -5.6f) })
+                    v.Circle(x, y, 0.9f, Vg.Col(212, 188, 248));
+                v.Circle(0, 0.6f, 2.4f, Gold, Ink, 1);
+                v.Circle(-0.7f, -0.2f, 0.8f, Vg.Col(255, 248, 214));
                 break;
             case "pp_nest":
-                // Nido de paja con un huevo moteado.
-                v.Ellipse(0, -2, 6, 7, Vg.Col(250, 245, 230), Vg.Col(170, 160, 140), 1.1f);
-                v.Circle(-2, -4, 1, Vg.Col(160, 140, 110));
-                v.Circle(2, 0, 1.2f, Vg.Col(160, 140, 110));
-                v.Ellipse(0, 4, 12, 5, Vg.Col(190, 145, 80), Vg.Col(130, 90, 45), 1.3f);
-                for (var i = -2; i <= 2; i++)
-                    v.Line((i * 4) - 2, 2, (i * 4) + 2, 6, Vg.Col(130, 90, 45), 1);
+            {
+                // Nido trenzado con un huevo moteado que se menea.
+                v.Ellipse(0, 4, 12.6f, 4.6f, Vg.Col(120, 78, 46), Ink, 1.2f);
+                var e = v.At(new Vector2(0, 5), MathF.Sin(t * 7) * 0.12f * Window(t, 3, 0.4f, 1.2f));
+                MogPainter.Solid(e, new Vector2(0, -8), Craft.Soft(new Vector2(0, -17.6f), new(4.6f, -14), new(6.8f, -7), new(4, -1), new(-4, -1), new(-6.8f, -7), new(-4.6f, -14)), Vg.Col(255, 248, 232), Vg.Col(224, 206, 184), Ink, 1.3f, 0.9f);
+                foreach (var (x, y, r) in new[] { (-3f, -11f, 1.3f), (2.6f, -13f, 1f), (3.4f, -7f, 1.5f), (-1f, -6.4f, 0.9f) })
+                    e.Circle(x, y, r, BrownLight);
+                MogPainter.Solid(v, new Vector2(0, 7), Craft.Soft(new Vector2(-14, 2), new(-6, 5), new(6, 5), new(14, 2), new(12, 9.4f), new(5, 12.6f), new(-5, 12.6f), new(-12, 9.4f)), Vg.Col(214, 164, 96), Vg.Col(160, 108, 60), Ink, 1.3f, 0.9f);
+                for (var i = 0; i < 9; i++)
+                {
+                    var x = -11 + (i * 2.7f);
+                    v.Line(x, 5 + (i % 2 * 1.4f), x + (i % 2 == 0 ? 4 : -3), 10.6f - (i % 3), i % 2 == 0 ? Vg.Col(150, 100, 54) : Vg.Col(244, 206, 142), 1);
+                }
+
+                v.Line(-13, 3, -16, 0.6f, Vg.Col(160, 108, 60), 1.4f);
+                v.Line(13, 4, 16, 2, Vg.Col(160, 108, 60), 1.4f);
                 break;
+            }
+
             case "pp_feather":
+            {
                 // Pluma dorada que brilla.
                 var glow = 0.5f + (MathF.Sin(t * 3) * 0.5f);
-                v.Poly(RotEllipse(new Vector2(0, -1), 12, 4.5f, -0.9f), Vg.Col(255, 210, 70), Vg.Col(200, 140, 30), 1.2f);
-                v.Line(-8, 10, 7, -10, Vg.Col(200, 140, 30), 1.2f);
-                v.Star(8, -9, 2.5f, Vg.WithAlpha(Vg.Col(255, 250, 200), glow));
+                v.Circle(0, 0, 13, Vg.WithAlpha(Vg.Col(255, 226, 120), 0.1f + (glow * 0.12f)));
+                MogPainter.Feather(v, new Vector2(-6, 8), new Vector2(10, -12), 7.4f, Vg.Col(255, 206, 74), Vg.Col(140, 82, 28), 1.4f);
+                MogPainter.Feather(v, new Vector2(-4.6f, 6), new Vector2(8, -9.6f), 4, Vg.Col(255, 232, 142), 0);
+                v.Curve(-11, 13, -2, 5, 8, -9.6f, Vg.Col(176, 110, 36), 1.6f);
+                foreach (var k in new[] { 0.3f, 0.48f, 0.66f })
+                {
+                    var p = Vector2.Lerp(new Vector2(-6, 8), new Vector2(10, -12), k);
+                    v.Line(p.X, p.Y, p.X - 3.6f, p.Y - 2.8f, Vg.Col(206, 140, 44), 1);
+                    v.Line(p.X, p.Y, p.X + 3.4f, p.Y + 0.6f, Vg.Col(206, 140, 44), 1);
+                }
+
+                v.Star(9, -9, 2 + (glow * 2), Vg.WithAlpha(Vg.Col(255, 255, 232), 0.4f + (glow * 0.6f)), t);
+                v.Star(-8, -4, 1.4f + ((1 - glow) * 1.6f), Vg.WithAlpha(Vg.Col(255, 255, 232), 1 - (glow * 0.7f)), -t);
                 break;
+            }
+
             default:
-                // Partitura con notas.
-                v.Rect(-10, -11, 10, 11, Vg.Col(250, 244, 225), Vg.Col(150, 130, 100), 1.2f);
-                for (var i = 0; i < 4; i++)
-                    v.Line(-7, -6 + (i * 4), 7, -6 + (i * 4), Vg.Col(160, 150, 140), 0.8f);
-                Note(v, -3, 2, Vg.Col(90, 70, 160));
-                Note(v, 3, -2, Vg.Col(90, 70, 160));
+            {
+                // Partitura enrollada por los bordes, con sus notas.
+                var paper = Vg.Col(255, 248, 226);
+                MogPainter.Solid(v, new Vector2(0, 0), new Vector2[] { new(-10.4f, -11), new(9.4f, -12), new(10.6f, 10.6f), new(-9.4f, 11.8f) }, paper, Vg.Col(226, 206, 170), Ink, 1.3f, 0.94f);
+                Craft.Round(v, -12, -13.6f, 11.4f, -9.8f, 1.8f, Vg.Col(240, 220, 182), Ink, 1.2f);
+                Craft.Round(v, -11.4f, 9.8f, 12, 13.6f, 1.8f, Vg.Col(240, 220, 182), Ink, 1.2f);
+                for (var j = 0; j < 2; j++)
+                {
+                    for (var i = 0; i < 4; i++)
+                        v.Line(-8, -7.6f + (j * 9.4f) + (i * 1.9f), 8.2f, -8 + (j * 9.4f) + (i * 1.9f), Vg.Col(186, 164, 138), 0.7f);
+                }
+
+                NoteAt(v, -8.6f, -10.4f, Vg.Col(112, 78, 176), 10);
+                NoteAt(v, -1.4f, -10.6f, Vg.Col(222, 92, 132), 10, true);
+                NoteAt(v, -7, -0.6f, Vg.Col(222, 92, 132), 10, true);
+                NoteAt(v, 3, -1.4f, Vg.Col(112, 78, 176), 10);
                 break;
+            }
         }
-    }
-
-
-    private static void Basket(Vg v, float x, float y, int fruits, float t)
-    {
-        var col = Vg.Col(190, 135, 70);
-        var dark = Vg.Col(130, 85, 40);
-        v.Arc(x, y - 4, 9, 9, MathF.PI, MathF.Tau, dark, 2);
-        for (var i = 0; i < Math.Min(fruits, 4); i++)
-        {
-            uint[] fc = { Vg.Col(230, 70, 70), Vg.Col(250, 170, 60), Vg.Col(120, 190, 80), Vg.Col(170, 90, 200) };
-            v.Circle(x - 6 + (i * 4), y - 2 - (i % 2 * 1.5f), 3.2f, fc[i], Vg.Darken(fc[i], 0.3f), 1);
-        }
-
-        v.Poly(new Vector2[] { new(x - 11, y - 2), new(x + 11, y - 2), new(x + 8, y + 7), new(x - 8, y + 7) }, col, dark, 1.3f);
-        v.Line(x - 9.5f, y + 1, x + 9.5f, y + 1, dark, 1);
-        v.Line(x - 9, y + 4, x + 9, y + 4, dark, 1);
-    }
-
-    private static void Note(Vg v, float x, float y, uint col)
-    {
-        v.Ellipse(x, y, 2.6f, 2, col);
-        v.Line(x + 2.3f, y, x + 2.3f, y - 8, col, 1.4f);
-        v.Curve(x + 2.3f, y - 8, x + 6, y - 6, x + 5, y - 3, col, 1.4f);
     }
 
     /// <summary>
@@ -304,21 +669,5 @@ public static class PaissaPainter
         v.Ellipse(hx, hy, 3 * k, 2.3f * k, col);
         v.Line(hx + (2.7f * k), hy, hx + (2.7f * k), top, col, 1.5f * k);
         v.Curve(hx + (2.7f * k), top, hx + (7 * k), top + (2.5f * k), hx + (6 * k), top + (6 * k), col, 1.5f * k);
-    }
-
-    private static Vector2[] RotEllipse(Vector2 c, float rx, float ry, float rot)
-    {
-        var pts = new Vector2[16];
-        var cs = MathF.Cos(rot);
-        var sn = MathF.Sin(rot);
-        for (var i = 0; i < pts.Length; i++)
-        {
-            var a = i * MathF.Tau / pts.Length;
-            var px = MathF.Cos(a) * rx;
-            var py = MathF.Sin(a) * ry;
-            pts[i] = c + new Vector2((px * cs) - (py * sn), (px * sn) + (py * cs));
-        }
-
-        return pts;
     }
 }

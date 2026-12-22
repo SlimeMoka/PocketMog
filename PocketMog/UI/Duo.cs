@@ -65,81 +65,6 @@ public sealed class Buddy
     public string Label => IsBot ? $"{MogName} ({Loc.T("duo.bot")})" : $"{MogName} ({Peer!.Name.Split(' ')[0]})";
 }
 
-/// <summary>Cómo se mueve un moogle visitante: pasea, se acerca para hablar y da saltitos.</summary>
-public sealed class BuddyMog
-{
-    private readonly Random rng = new();
-    private float target;
-    private float nextMove = 2;
-    private float hop;
-
-    public float X { get; private set; }
-
-    public float Face { get; set; } = 1;
-
-    public bool Walking { get; private set; }
-
-    public BuddyMog(float x)
-    {
-        X = x;
-        target = x;
-    }
-
-    public void GoTo(float x) => target = Math.Clamp(x, -1, 1);
-
-    public void Hop() => hop = 0.6f;
-
-    public void Update(float dt, bool free)
-    {
-        nextMove -= dt;
-        if (free && nextMove <= 0)
-        {
-            nextMove = 4 + ((float)rng.NextDouble() * 6);
-            target = ((float)rng.NextDouble() * 1.8f) - 0.9f;
-        }
-
-        var d = target - X;
-        Walking = MathF.Abs(d) > 0.02f;
-        if (Walking)
-        {
-            X += MathF.Sign(d) * MathF.Min(MathF.Abs(d), dt * 0.3f);
-            Face = MathF.Sign(d);
-        }
-
-        hop = MathF.Max(0, hop - dt);
-    }
-
-    public MogPose Pose(float t, bool talking)
-    {
-        var p = MogPose.Neutral;
-        p.Wing = MathF.Sin(t * 2) * 0.15f;
-        p.Bob = MathF.Sin(t * 2.2f) * 1.2f;
-        if (Walking)
-        {
-            p.Bob = -MathF.Abs(MathF.Sin(t * 8)) * 3;
-            p.Tilt = MathF.Sin(t * 8) * 0.06f;
-            p.Wing = MathF.Sin(t * 10) * 0.25f;
-        }
-
-        if (hop > 0)
-        {
-            p.Jump = MathF.Sin((0.6f - hop) / 0.6f * MathF.PI) * 18;
-            p.Wing = MathF.Sin(t * 22) * 0.6f;
-        }
-
-        p.LookX = Face;
-        if ((t % 4.1f) < 0.13f)
-            p.Eyes = Eyes.Closed;
-        if (talking)
-        {
-            p.Mouth = (t * 7 % 1) < 0.5f ? Mouth.Open : Mouth.Smile;
-            p.ArmR = MathF.Sin(t * 5) * 0.4f;
-        }
-
-        return p;
-    }
-}
-
 /// <summary>
 /// Los moogles de los compañeros enlazados visitan tu casa y charlan con el tuyo.
 /// Las frases van por parejas (uno dice y el otro responde) y dependen de los muebles, el fondo, la ropa,
@@ -158,6 +83,9 @@ public sealed class DuoChat
     private bool mineFirst;
     private string? talkingWith;
     private int lastFrame = -1;
+    private readonly DuoPlay play = new();
+    private MogAnimator? mineAnim;
+    private DuoPlay.Kind? lastPlay;
 
     public DuoChat(Plugin plugin) => this.plugin = plugin;
 
@@ -173,7 +101,7 @@ public sealed class DuoChat
     {
         if (!mogs.TryGetValue(peer.Address, out var mog))
         {
-            mog = new BuddyMog(mogs.Count % 2 == 0 ? 0.75f : -0.75f);
+            mog = new BuddyMog(mogs.Count % 2 == 0 ? 150 : -150);
             mogs[peer.Address] = mog;
         }
 
@@ -190,36 +118,53 @@ public sealed class DuoChat
         return lineTime < 8.6f && mineFirst ? lineB : null;
     }
 
-    public void Update(float dt, float myX)
+    private DuoPlay.Player Mine(MogAnimator anim)
+    {
+        // Si en mitad del juego le mandas otra cosa, lo deja y te hace caso.
+        var plays = anim.Plays;
+        return new DuoPlay.Player
+        {
+            Walker = anim.Walker,
+            Do = e =>
+            {
+                anim.PlayEmote(e);
+                plays = anim.Plays;
+            },
+            Stop = anim.StopEmote,
+            Interrupted = () => anim.Plays != plays || !anim.AllowWander || plugin.Service.Sim.Pet.Sleeping || plugin.Service.Sim.Pet.Sick,
+        };
+    }
+
+    private static DuoPlay.Player Theirs(BuddyMog mog) => new() { Walker = mog.Walker, Do = mog.Do, Stop = mog.Stop };
+
+    public void Update(float dt, MogAnimator anim)
     {
         // La escena se puede dibujar en dos ventanas a la vez: solo se avanza una vez por fotograma.
         if (ImGui.GetFrameCount() == lastFrame)
             return;
         lastFrame = ImGui.GetFrameCount();
-        var visitors = Visitors.ToList();
+        mineAnim = anim;
+        var visitors = Visitors.Where(v => v.Profile != null).ToList();
         MyLine = null;
         MyLookAt = null;
+        RoomFloor.Walkers.Clear();
+        RoomFloor.Walkers.Add(anim.Walker);
+        RoomFloor.Walkers.AddRange(visitors.Select(v => MogOf(v).Walker));
+        foreach (var peer in visitors)
+        {
+            var mog = MogOf(peer);
+            mog.Talking = LineOf(peer) != null;
+            mog.Update(dt, peer.Profile!.Personality);
+        }
+
         if (visitors.Count == 0 || plugin.Service.Sim.Pet.Sleeping)
         {
+            play.Cancel();
             lineA = null;
             return;
         }
 
-        foreach (var peer in visitors)
-        {
-            var mog = MogOf(peer);
-            var busy = talkingWith == peer.Address && lineA != null;
-            if (busy)
-            {
-                // Se acerca a tu moogle y le mira.
-                var side = mog.X >= myX ? 1 : -1;
-                mog.GoTo(myX + (side * 0.42f));
-                if (!mog.Walking)
-                    mog.Face = -side;
-            }
-
-            mog.Update(dt, !busy);
-        }
+        play.Update(dt);
 
         if (lineA != null)
         {
@@ -237,21 +182,44 @@ public sealed class DuoChat
             if (mineNow)
             {
                 MyLine = first ? lineA : lineB;
-                MyLookAt = MogOf(peer).X;
+                MyLookAt = MogOf(peer).Walker.X;
             }
 
             if (lineTime is > 4.2f and < 4.3f && rng.Next(3) == 0)
-                MogOf(peer).Hop();
+                MogOf(peer).Do("@hop");
             return;
         }
 
+        if (play.Active)
+            return;
         nextChat -= dt;
         if (nextChat > 0)
             return;
-        nextChat = 25 + ((float)rng.NextDouble() * 35);
+        nextChat = 14 + ((float)rng.NextDouble() * 18);
         var who = visitors[rng.Next(visitors.Count)];
-        if (who.Profile != null)
-            StartChat(who, who.Profile);
+        var free = anim.Current == Anim.Idle && !anim.Hold && !plugin.Service.Sim.Pet.Sick && plugin.Service.Sim.Pet.Stage != Stage.Egg;
+
+        // La primera vez se saludan; luego, unas veces charlan y otras juegan a algo.
+        if (!greeted.Contains(who.Address) || rng.Next(100) < 40)
+        {
+            if (free)
+                play.Start(DuoPlay.Kind.Hello, Mine(anim), Theirs(MogOf(who)));
+            StartChat(who, who.Profile!);
+            return;
+        }
+
+        DuoPlay.Kind kind;
+        do
+            kind = (DuoPlay.Kind)rng.Next(1, 6);
+        while (kind == lastPlay);
+        lastPlay = kind;
+
+        // Si hay dos visitas, a veces juegan entre ellas.
+        var other = visitors.FirstOrDefault(v => v != who);
+        if (other != null && (!free || rng.Next(3) == 0))
+            play.Start(kind, Theirs(MogOf(who)), Theirs(MogOf(other)));
+        else if (free)
+            play.Start(kind, Mine(anim), Theirs(MogOf(who)));
     }
 
     private void StartChat(Peer peer, PeerProfile them)
@@ -341,29 +309,46 @@ public sealed class DuoChat
         return Loc.Data(Language.English).Phrases.TryGetValue(category, out list) ? list : Array.Empty<string>();
     }
 
-    /// <summary>Dibuja a los visitantes en la habitación, con sus bocadillos.</summary>
-    public void DrawVisitors(ImDrawListPtr dl, Vector2 min, Vector2 max, float floorY, float scale, float t)
+    /// <summary>Los visitantes, para dibujarlos por orden de cercanía. <paramref name="floor"/>: el centro del rodapié, en pantalla.</summary>
+    public void AddActors(List<(float Y, Action Draw)> actors, ImDrawListPtr dl, Vector2 floor, float unit, float scale, float t)
     {
-        var width = max.X - min.X;
         foreach (var peer in Visitors)
         {
             if (peer.Profile is not { } profile)
                 continue;
             var mog = MogOf(peer);
-            var x = min.X + (width / 2) + (mog.X * width * 0.32f);
-            var line = LineOf(peer);
-            MogPainter.Draw(new Vg(dl, new Vector2(x, floorY), scale * 0.95f), profile.Look, mog.Pose(t + (x * 0.01f), line != null), t);
+            var at = floor + (new Vector2(mog.Walker.X, mog.Walker.Y) * unit);
+            actors.Add((at.Y, () => MogPainter.Draw(new Vg(dl, at, scale * 0.95f), profile.Look, mog.Pose, t)));
+        }
+    }
 
-            // Nombre pequeño debajo.
+    /// <summary>Lo que va por delante de todos: la pelota con la que juegan y los nombres.</summary>
+    public void DrawOver(ImDrawListPtr dl, Vector2 floor, float unit, float scale, float t)
+    {
+        play.Draw(dl, floor, unit, t);
+        foreach (var peer in Visitors)
+        {
+            if (peer.Profile is not { } profile)
+                continue;
+            var mog = MogOf(peer);
+            var at = floor + (new Vector2(mog.Walker.X, mog.Walker.Y) * unit);
             var label = profile.MogName;
             var ls = ImGui.CalcTextSize(label);
-            dl.AddText(new Vector2(x - (ls.X / 2), floorY + 2), Vg.Col(255, 250, 235, 200), label);
+            dl.AddText(at + new Vector2(1 - (ls.X / 2), 3), Vg.Col(40, 26, 20, 190), label);
+            dl.AddText(at + new Vector2(-ls.X / 2, 2), Vg.Col(255, 250, 235, 235), label);
+        }
+    }
 
-            if (line != null)
-            {
-                var head = new Vector2(x, floorY - ((MogPainter.HeightOf(profile.Look.Stage) + 26) * scale));
-                RoomView.SpeechBubble(dl, Vector2.Max(head, min + new Vector2(0, 30)), line, min, max, 1f);
-            }
+    /// <summary>Sus bocadillos, sin salirse de la ventana.</summary>
+    public void DrawLines(ImDrawListPtr dl, Vector2 floor, float unit, float scale, Vector2 min, Vector2 max, SceneZoom? zoom)
+    {
+        foreach (var peer in Visitors)
+        {
+            if (peer.Profile is not { } profile || LineOf(peer) is not { } line)
+                continue;
+            var mog = MogOf(peer);
+            var head = floor + (new Vector2(mog.Walker.X, mog.Walker.Y) * unit) - new Vector2(0, (MogPainter.HeightOf(profile.Look.Stage) + 26) * scale);
+            RoomView.SpeechBubble(dl, Vector2.Max(zoom?.ToScreen(head) ?? head, min + new Vector2(0, 30)), line, min, max, 1f);
         }
     }
 }

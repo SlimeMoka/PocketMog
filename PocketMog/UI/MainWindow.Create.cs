@@ -387,7 +387,7 @@ public sealed partial class MainWindow
         var hovered = ImGui.IsItemHovered();
         var dl = ImGui.GetWindowDrawList();
         var max = pos + new Vector2(size);
-        dl.AddRectFilled(pos, max, hovered ? Vg.Col(255, 255, 255, 40) : Vg.Col(255, 255, 255, 18), 6 * S);
+        Slot(dl, pos, max, hovered);
         dl.PushClipRect(pos, max, true);
         MogPainter.DrawPom(new Vg(dl, pos + new Vector2(size / 2), size / 40f), shape, MogPainter.PomColor(draftPomColor, Time), Vector2.Zero, 12, MogPainter.Line, Time);
         dl.PopClipRect();

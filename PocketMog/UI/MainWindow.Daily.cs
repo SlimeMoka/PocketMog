@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
@@ -17,130 +18,183 @@ public sealed partial class MainWindow
 
     private void DrawDailies()
     {
-        DrawMessage();
         DrawItemPreview();
         var dailies = Sim.Dailies;
         dailies.EnsureToday(DateTime.UtcNow);
 
-        // Sellos kupo y reinicio.
-        StampIcon();
-        ImGui.SameLine();
-        ImGui.TextColored(StampColor, Loc.T("daily.stamps", Sim.Profile.Stamps));
-        var left = DailyCatalog.UntilReset(DateTime.UtcNow);
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-            ImGui.TextColored(Gold, FontAwesomeIcon.HourglassHalf.ToIconString());
-        ImGui.SameLine();
-        ImGui.TextColored(Gold, Loc.T("daily.reset_in", ResetText(left)));
-        ImGui.TextColored(Dim, Loc.T("daily.reset_at", (DateTime.UtcNow + left).ToLocalTime().ToString("HH:mm")));
-        Bars.Progress(1 - (float)(left.TotalHours / 24), new Vector2(ImGui.GetContentRegionAvail().X, 6 * S), Vg.Col(240, 200, 90), Loc.T("daily.reset_in", ResetText(left)));
+        // En una ventana baja, los sellos y el reinicio van dentro de la lista para dejarle sitio.
+        var low = ImGui.GetContentRegionAvail().Y < 480 * S;
+        if (!low)
+            DailyStatus();
 
         var sub = new (FontAwesomeIcon, string)[]
         {
             (FontAwesomeIcon.ListUl, Loc.T("daily.tab_tasks")),
             (FontAwesomeIcon.Stamp, Loc.T("daily.tab_shop")),
         };
-        dailySub = PillTabs("dailytabs", sub, dailySub);
-        ImGui.Separator();
+        dailySub = PillTabs("dailytabs", sub, dailySub, tips: Hints("daily", sub.Length));
+        UiKit.Line();
 
         using var child = ImRaii.Child("##dailylist", Vector2.Zero, false);
         if (!child)
             return;
 
         using var wrapText = ImRaii.TextWrapPos(0);
+        if (low)
+        {
+            DailyStatus();
+            ImGui.Spacing();
+        }
+
         if (dailySub == 0)
             DrawDailyTasks(dailies);
         else
             DrawStampShop();
     }
 
+    /// <summary>Sellos kupo y cuánto falta para el reinicio.</summary>
+    private void DailyStatus()
+    {
+        var left = DailyCatalog.UntilReset(DateTime.UtcNow);
+        var chips = new ChipRow();
+        chips.Add(FontAwesomeIcon.Stamp, Vg.Col(255, 158, 190), Loc.T("daily.stamps", Sim.Profile.Stamps), StampColor);
+        chips.Add(FontAwesomeIcon.HourglassHalf, Vg.Col(240, 200, 90), Loc.T("daily.reset_in", ResetText(left)), Gold);
+        chips.Add(FontAwesomeIcon.Clock, Vg.Col(200, 190, 175), Loc.T("daily.reset_at", (DateTime.UtcNow + left).ToLocalTime().ToString("HH:mm")));
+        Bars.Progress(1 - (float)(left.TotalHours / 24), new Vector2(ImGui.GetContentRegionAvail().X, 6 * S), Vg.Col(240, 200, 90));
+    }
+
     private static readonly Vector4 StampColor = new(1f, 0.62f, 0.75f, 1);
 
-    /// <summary>Icono del sello kupo (un pompón rojo en un sello).</summary>
+    /// <summary>Icono del sello kupo (un sello de lacre con la carita de un moogle).</summary>
     private void StampIcon()
     {
         var h = ImGui.GetTextLineHeight();
         var pos = ImGui.GetCursorScreenPos();
-        var dl = ImGui.GetWindowDrawList();
-        var c = pos + new Vector2(h / 2, h / 2);
-        dl.AddCircleFilled(c, h * 0.48f, Vg.Col(245, 150, 180));
-        dl.AddCircle(c, h * 0.48f, Vg.Col(170, 70, 110), 0, 1.2f * S);
-        dl.AddCircleFilled(c, h * 0.2f, Vg.Col(230, 50, 70));
+        ItemPainter.KupoStamp(new Vg(ImGui.GetWindowDrawList(), pos + new Vector2(h / 2), h / 28f), Time);
         ImGui.Dummy(new Vector2(h, h));
     }
 
+    /// <summary>Las tareas de hoy, el premio por hacerlas todas y las nueces de cada contenido, todo en tarjetas.</summary>
     private void DrawDailyTasks(DailySim dailies)
     {
-        using (ImRaii.PushColor(ImGuiCol.Text, Dim))
-            ImGui.TextWrapped(Loc.T("daily.intro", Sim.Pet.Name));
-        ImGui.Spacing();
-
-        foreach (var id in dailies.Data.Tasks)
+        var tasks = dailies.Data.Tasks.Select(DailyCatalog.Get).OfType<DailyTaskDef>().ToList();
+        var ready = tasks.Count(t => dailies.Done(t));
+        if (Fold("daily.tasks", Loc.T("daily.today"), FontAwesomeIcon.CheckSquare, Loc.T("daily.count", ready, tasks.Count)))
         {
-            if (DailyCatalog.Get(id) is not { } task)
-                continue;
-            using var pid = ImRaii.PushId(id);
-            var progress = dailies.Progress(task);
-            var claimed = dailies.Data.Claimed.Contains(id);
-            var done = dailies.Done(task);
-
-            using (ImRaii.PushFont(UiBuilder.IconFont))
-                ImGui.TextColored(claimed ? Good : done ? Gold : Dim, (claimed ? FontAwesomeIcon.CheckCircle : done ? FontAwesomeIcon.Star : FontAwesomeIcon.Circle).ToIconString());
-            ImGui.SameLine();
-            ImGui.BeginGroup();
-            ImGui.TextUnformatted(Loc.T("daily.task." + id, task.Goal));
-            Bars.Progress((float)(progress / task.Goal), new Vector2(200 * S, 10 * S), claimed ? Vg.Col(120, 200, 120) : Vg.Col(240, 150, 190), $"{Math.Floor(progress)}/{task.Goal}");
-            ImGui.SameLine();
-            NutIcon();
-            ImGui.SameLine();
-            ImGui.TextColored(Gold, task.Nuts.ToString());
-            ImGui.SameLine();
-            StampIcon();
-            ImGui.SameLine();
-            ImGui.TextColored(StampColor, task.Stamps.ToString());
-            if (claimed)
+            using (var grid = Cards("##dailytasks", 285))
             {
-                ImGui.SameLine();
-                ImGui.TextColored(Good, Loc.T("daily.claimed"));
+                if (grid.Open)
+                {
+                    foreach (var task in tasks)
+                        TaskCard(grid, dailies, task);
+                }
             }
-            else if (done)
+
+            DailyBonusCard(dailies, ready, tasks.Count);
+        }
+
+        if (!Fold("daily.duties", Loc.T("daily.duty_title"), FontAwesomeIcon.Dungeon))
+            return;
+        using var duties = Cards("##duties", 230);
+        if (!duties.Open)
+            return;
+        foreach (var kind in DutyKinds)
+            DutyCard(duties, kind, dailies.Data.DutiesToday.Contains(kind));
+    }
+
+    private static readonly DutyKind[] DutyKinds = { DutyKind.Guildhest, DutyKind.Dungeon, DutyKind.DeepDungeon, DutyKind.Trial, DutyKind.TrialExtreme, DutyKind.Raid, DutyKind.Savage, DutyKind.Ultimate };
+
+    /// <summary>Una tarea: su dibujo, cuánto lleva, qué da y el botón de recoger.</summary>
+    private void TaskCard(CardGrid grid, DailySim dailies, DailyTaskDef task)
+    {
+        using var pid = ImRaii.PushId(task.Id);
+        var progress = dailies.Progress(task);
+        var claimed = dailies.Data.Claimed.Contains(task.Id);
+        var done = dailies.Done(task);
+        var claim = Loc.T("daily.claim");
+        using var card = grid.Next(done && !claimed);
+        card.Body(
+            52 * S,
+            SideWidth(claim),
+            () => DailyIcon(52 * S, claimed, v => DailyPainter.Task(v, task.Id, Time)),
+            () =>
             {
-                ImGui.SameLine();
-                if (SmallButton(Loc.T("daily.claim")) && dailies.Claim(id))
+                ImGui.TextColored(claimed ? Dim : new Vector4(1f, 0.96f, 0.88f, 1), Loc.T("daily.task." + task.Id, task.Goal));
+                Bars.Progress((float)(progress / task.Goal), new Vector2(ImGui.GetContentRegionAvail().X, 14 * S), done ? Vg.Col(120, 200, 120) : Vg.Col(240, 150, 190), $"{Math.Floor(progress)}/{task.Goal}");
+                PrizeLine(task.Nuts, task.Stamps);
+                if (claimed)
+                {
+                    ImGui.SameLine(0, 12 * S);
+                    ImGui.TextColored(Good, Loc.T("daily.claimed"));
+                }
+            },
+            claimed || !done ? null : () =>
+            {
+                if (SideButton(claim, gold: true) && dailies.Claim(task.Id))
                     Service.Sounds.Play(Game.SoundCue.Coin);
-            }
+            });
+    }
 
-            ImGui.EndGroup();
-            ImGui.Spacing();
-        }
-
-        ImGui.Separator();
-        ImGui.TextColored(dailies.Data.BonusClaimed ? Good : Dim, Loc.T(dailies.Data.BonusClaimed ? "daily.bonus_done" : "daily.bonus", DailyCatalog.BonusNuts, DailyCatalog.BonusStamps));
-
-        Section(Loc.T("daily.duty_title"), FontAwesomeIcon.Dungeon);
-        using (ImRaii.PushColor(ImGuiCol.Text, Dim))
-            ImGui.TextWrapped(Loc.T("daily.duty_intro", DailyCatalog.QuestNuts));
-        var kinds = new[] { DutyKind.Guildhest, DutyKind.Dungeon, DutyKind.DeepDungeon, DutyKind.Trial, DutyKind.TrialExtreme, DutyKind.Raid, DutyKind.Savage, DutyKind.Ultimate };
-        // La columna de las nueces empieza tras el nombre más largo (en cualquier idioma).
-        var nameCol = ImGui.GetCursorPosX() + kinds.Max(k => ImGui.CalcTextSize("  " + Loc.T("duty." + k)).X) + (12 * S);
-        foreach (var kind in kinds)
-        {
-            var today = dailies.Data.DutiesToday.Contains(kind);
-            ImGui.TextUnformatted("  " + Loc.T("duty." + kind));
-            ImGui.SameLine(nameCol);
-            NutIcon();
-            ImGui.SameLine();
-            ImGui.TextColored(Gold, DailyCatalog.DutyNuts(kind).ToString());
-            ImGui.SameLine();
-            var status = Loc.T(today ? "daily.double_used" : "daily.double_ready", DailyCatalog.DutyNuts(kind) * 2);
-            // Si no cabe al lado, va debajo, alineado con la columna de las nueces.
-            if (ImGui.GetContentRegionAvail().X < ImGui.CalcTextSize(status).X)
+    /// <summary>El premio extra por hacerlas todas, con su cofre: se abre al conseguirlo.</summary>
+    private void DailyBonusCard(DailySim dailies, int ready, int total)
+    {
+        var got = dailies.Data.BonusClaimed;
+        using var grid = Cards("##dailybonus", 4000);
+        if (!grid.Open)
+            return;
+        using var card = grid.Next(got);
+        card.Body(
+            60 * S,
+            0,
+            () => DailyIcon(60 * S, got, v => DailyPainter.Chest(v, got, Time)),
+            () =>
             {
-                ImGui.NewLine();
-                ImGui.SetCursorPosX(nameCol);
-            }
+                ImGui.TextColored(Gold, Loc.T("daily.bonus_title"));
+                ImGui.TextColored(got ? Good : Dim, Loc.T(got ? "daily.bonus_done" : "daily.bonus", DailyCatalog.BonusNuts, DailyCatalog.BonusStamps));
+                Bars.Progress(got ? 1 : ready / (float)Math.Max(1, total), new Vector2(ImGui.GetContentRegionAvail().X, 14 * S), Vg.Col(240, 200, 90), $"{(got ? total : ready)}/{total}");
+                PrizeLine(DailyCatalog.BonusNuts, DailyCatalog.BonusStamps);
+            });
+    }
 
-            ImGui.TextColored(today ? Dim : Good, status);
-        }
+    /// <summary>Un tipo de contenido: lo que paga cada vez y si queda el doble de hoy.</summary>
+    private void DutyCard(CardGrid grid, DutyKind kind, bool used)
+    {
+        var nuts = DailyCatalog.DutyNuts(kind);
+        using var card = grid.Next();
+        card.Body(
+            44 * S,
+            0,
+            () => DailyIcon(44 * S, used, v => DailyPainter.Duty(v, kind, Time)),
+            () =>
+            {
+                ImGui.TextUnformatted(Loc.T("duty." + kind));
+                PrizeLine(nuts, 0);
+                ImGui.TextColored(used ? Dim : Good, Loc.T(used ? "daily.double_used" : "daily.double_ready", nuts * 2));
+            });
+    }
+
+    /// <summary>Recuadro con un dibujo; con la marca verde en la esquina si ya está hecho.</summary>
+    private static void DailyIcon(float size, bool done, Action<Vg> draw)
+    {
+        var pos = ItemFrame(size, done ? Good : null, false);
+        var dl = ImGui.GetWindowDrawList();
+        draw(new Vg(dl, pos + new Vector2(size / 2), size / 40));
+        if (done)
+            DailyPainter.Check(new Vg(dl, pos + new Vector2(size - (6 * S)), S));
+    }
+
+    /// <summary>Lo que se gana: nueces y, si los hay, sellos.</summary>
+    private void PrizeLine(int nuts, int stamps)
+    {
+        NutIcon();
+        ImGui.SameLine(0, 4 * S);
+        ImGui.TextColored(Gold, nuts.ToString());
+        if (stamps == 0)
+            return;
+        ImGui.SameLine(0, 12 * S);
+        StampIcon();
+        ImGui.SameLine(0, 4 * S);
+        ImGui.TextColored(StampColor, stamps.ToString());
     }
 
     private int bazaarKind;
@@ -148,10 +202,6 @@ public sealed partial class MainWindow
     /// <summary>El Bazar Kupo: objetos especiales que solo se compran con sellos kupo.</summary>
     private void DrawStampShop()
     {
-        using (ImRaii.PushColor(ImGuiCol.Text, Dim))
-            ImGui.TextWrapped(Loc.T("daily.shop_intro"));
-        ImGui.Spacing();
-
         var kinds = new[] { ItemKind.Furniture, ItemKind.GardenDecor, ItemKind.Food, ItemKind.Toy };
         var pills = new (FontAwesomeIcon, string)[]
         {
@@ -160,11 +210,18 @@ public sealed partial class MainWindow
             (FontAwesomeIcon.Utensils, Loc.T("bazaar.food")),
             (FontAwesomeIcon.BowlingBall, Loc.T("bazaar.toys")),
             (FontAwesomeIcon.ShieldAlt, Loc.T("bazaar.adventure")),
+            (FontAwesomeIcon.Fish, Loc.T("bazaar.tackle")),
         };
-        bazaarKind = PillTabs("bazaartabs", pills, bazaarKind);
+        bazaarKind = PillTabs("bazaartabs", pills, bazaarKind, tips: Hints("bazaar", pills.Length));
         if (bazaarKind == kinds.Length)
         {
             DrawKupoGearShop();
+            return;
+        }
+
+        if (bazaarKind == kinds.Length + 1)
+        {
+            DrawKupoTackle();
             return;
         }
 
@@ -172,61 +229,81 @@ public sealed partial class MainWindow
         var items = Catalog.ById.Values.Where(i => i.Special && i.Kind == kind).OrderBy(i => i.StampPrice).ToList();
 
         var look = Service.Look();
-        foreach (var item in items)
+        var (buy, buy5, see, tryIt) = (Loc.T("shop.buy"), Loc.T("shop.buy5"), Loc.T("bgprev.view"), Loc.T("garden.try"));
+        var side = SideWidth(buy, buy5, see, kind == ItemKind.GardenDecor ? tryIt : see);
+        if (items.Count == 0 || ItemGroups.Of(items[0]) == null)
+        {
+            Grid("##bazaar" + kind, items);
+            return;
+        }
+
+        // Los muebles, en un apartado plegable por tipo, como en la Tienda.
+        foreach (var group in ItemGroups.Order)
+        {
+            var list = items.Where(i => ItemGroups.Of(i) == group).ToList();
+            if (list.Count > 0 && Fold("bazaar." + group, Loc.T("group." + group), GroupIcon(group), Loc.T("group.have", list.Count(i => Sim.Has(i.Id)), list.Count)))
+                Grid("##bazaar" + group, list);
+        }
+
+        void Grid(string name, List<ItemDef> list)
+        {
+            using var grid = Cards(name, 330);
+            if (!grid.Open)
+                return;
+            foreach (var item in list)
+                Card(grid, item);
+        }
+
+        void Card(CardGrid grid, ItemDef item)
         {
             using var id = ImRaii.PushId("bz" + item.Id);
             var owned = item.Kind != ItemKind.Food && Sim.Has(item.Id);
-            PreviewIconButton(item, 48 * S, look);
-            ImGui.SameLine();
-            ImGui.BeginGroup();
-            ImGui.TextUnformatted(Loc.T(item.NameKey));
-            if (CanPreview(item))
-            {
-                ImGui.SameLine();
-                if (SmallButton(Loc.T("bgprev.view")))
-                    PreviewItem(item.Id);
-            }
-            else if (item.Kind == ItemKind.GardenDecor && !owned)
-            {
-                ImGui.SameLine();
-                if (SmallButton(Loc.T("garden.try")))
+            using var card = grid.Next();
+            card.Body(
+                48 * S,
+                side,
+                () => PreviewIconButton(item, 48 * S, look),
+                () =>
                 {
-                    gardenTry = item.Id;
-                    gardenSub = 3;
-                    tab = GardenTab;
-                }
-            }
+                    ImGui.TextUnformatted(Loc.T(item.NameKey));
+                    ImGui.TextColored(Dim, Loc.T("bazaar.desc." + item.Id));
+                    if (item.ShowsBonus)
+                        ImGui.TextColored(BonusColor, BonusText(item));
+                    if (item.Kind == ItemKind.Food)
+                    {
+                        ImGui.TextColored(Dim, FoodStats(item));
+                        ImGui.TextColored(Dim, Loc.T("shop.pantry", Sim.PantryCount(item.Id)));
+                    }
+                    else if (item.Kind == ItemKind.Toy)
+                    {
+                        ImGui.TextColored(Dim, Loc.T("bazaar.toy_stats", item.Happy, item.Energy));
+                    }
 
-            ImGui.TextColored(Dim, Loc.T("bazaar.desc." + item.Id));
-            if (item.ShowsBonus)
-                ImGui.TextColored(BonusColor, BonusText(item));
-            if (item.Kind == ItemKind.Food)
-                ImGui.TextColored(Dim, FoodStats(item));
-            else if (item.Kind == ItemKind.Toy)
-                ImGui.TextColored(Dim, Loc.T("bazaar.toy_stats", item.Happy, item.Energy));
-
-            if (owned)
-            {
-                ImGui.TextColored(Good, Loc.T("shop.owned"));
-            }
-            else
-            {
-                StampPrice(item.StampPrice);
-                ImGui.SameLine();
-                if (SmallButton(Loc.T("shop.buy")))
-                    Show(Sim.BuySpecial(item.Id), Loc.T("shop.bought", Loc.T(item.NameKey)));
-                if (item.Kind == ItemKind.Food)
+                    if (owned)
+                        ImGui.TextColored(Good, Loc.T("shop.owned"));
+                },
+                () =>
                 {
-                    ImGui.SameLine();
-                    if (SmallButton(Loc.T("shop.buy5")))
-                        Show(Sim.BuySpecial(item.Id, 5), Loc.T("shop.bought", Loc.T(item.NameKey)));
-                    ImGui.SameLine();
-                    ImGui.TextColored(Dim, Loc.T("shop.pantry", Sim.PantryCount(item.Id)));
-                }
-            }
+                    if (!owned)
+                    {
+                        SidePrice(StampIcon, item.StampPrice.ToString(), Sim.Profile.Stamps >= item.StampPrice ? StampColor : Bad);
+                        if (SideButton(buy))
+                            Show(Sim.BuySpecial(item.Id), Loc.T("shop.bought", Loc.T(item.NameKey)));
+                        if (item.Kind == ItemKind.Food && SideButton(buy5))
+                            Show(Sim.BuySpecial(item.Id, 5), Loc.T("shop.bought", Loc.T(item.NameKey)));
+                    }
 
-            ImGui.EndGroup();
-            ImGui.Spacing();
+                    if (CanPreview(item))
+                    {
+                        if (SideButton(see))
+                            PreviewItem(item.Id);
+                    }
+                    else if (item.Kind == ItemKind.GardenDecor && !owned && SideButton(tryIt))
+                    {
+                        gardenTry = item.Id;
+                        OpenGarden(DecorSub);
+                    }
+                });
         }
     }
 

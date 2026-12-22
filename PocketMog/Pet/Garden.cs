@@ -133,32 +133,32 @@ public static class GardenCatalog
         new("kupo_bush", 1, 15, 0, 3f, 6f, 4, 2.5f, CropLight.Any, 0.8f, CropShape.Bush, 0.08f),
         new("noscean_lettuce", 2, 10, 25, 2f, 5f, 1, 0, CropLight.Any, 1f, CropShape.Leafy, 0.3f),
         new("midland_cabbage", 2, 14, 38, 3f, 6f, 1, 0, CropLight.Any, 1f, CropShape.Leafy, 0.36f),
-        new("ruby_tomato", 3, 18, 22, 4f, 5f, 3, 2.5f, CropLight.Day, 1.2f, CropShape.Vine, 0.0f),
+        new("ruby_tomato", 3, 18, 12, 4f, 5f, 3, 2.5f, CropLight.Day, 1.2f, CropShape.Vine, 0.0f),
         new("krakka_root", 3, 20, 62, 5f, 8f, 1, 0, CropLight.Night, 0.9f, CropShape.Root, 0.92f),
-        new("kukuru_bean", 4, 24, 30, 6f, 6f, 3, 3f, CropLight.Any, 1f, CropShape.Vine, 0.12f),
+        new("kukuru_bean", 4, 24, 17, 6f, 6f, 3, 3f, CropLight.Any, 1f, CropShape.Vine, 0.12f),
         new("wizard_eggplant", 5, 32, 110, 8f, 6f, 1, 0, CropLight.Night, 1.1f, CropShape.Vine, 0.78f),
-        new("pixie_plum", 6, 30, 45, 8f, 7f, 3, 4f, CropLight.Day, 1.1f, CropShape.Bush, 0.85f),
-        new("sun_lemon", 7, 40, 55, 10f, 8f, 4, 5f, CropLight.Day, 1f, CropShape.Tree, 0.15f),
-        new("mirror_apple", 8, 45, 68, 12f, 9f, 4, 6f, CropLight.Any, 1f, CropShape.Tree, 0.98f),
+        new("pixie_plum", 6, 30, 24, 8f, 7f, 3, 4f, CropLight.Day, 1.1f, CropShape.Bush, 0.85f),
+        new("sun_lemon", 7, 40, 30, 10f, 8f, 4, 5f, CropLight.Day, 1f, CropShape.Tree, 0.15f),
+        new("mirror_apple", 8, 45, 37, 12f, 9f, 4, 6f, CropLight.Any, 1f, CropShape.Tree, 0.98f),
         new("mandrake", 9, 60, 190, 18f, 10f, 1, 0, CropLight.Night, 1.5f, CropShape.Mandrake, 0.25f),
         new("thavnairian_onion", 10, 80, 250, 24f, 12f, 1, 0, CropLight.Any, 1.3f, CropShape.Bulb, 0.82f),
 
         // Semillas nuevas: algunas para los primeros niveles y dos para los niveles 11 y 12.
         new("garlean_garlic", 2, 12, 30, 2.5f, 7f, 1, 0, CropLight.Any, 0.6f, CropShape.Bulb, 0.1f),
-        new("honey_strawberry", 3, 22, 26, 4.5f, 5f, 3, 2.5f, CropLight.Day, 1.2f, CropShape.Bush, 0.98f),
+        new("honey_strawberry", 3, 22, 14, 4.5f, 5f, 3, 2.5f, CropLight.Day, 1.2f, CropShape.Bush, 0.98f),
         new("frost_turnip", 4, 26, 70, 6f, 8f, 1, 0, CropLight.Night, 0.8f, CropShape.Root, 0.6f),
         new("sylkis_bud", 5, 30, 85, 7f, 6f, 1, 0, CropLight.Any, 1f, CropShape.Leafy, 0.25f),
-        new("la_noscean_orange", 6, 42, 52, 9f, 8f, 4, 4.5f, CropLight.Day, 1f, CropShape.Tree, 0.08f),
-        new("royal_grape", 7, 48, 60, 10f, 7f, 4, 5f, CropLight.Any, 1.1f, CropShape.Vine, 0.75f),
+        new("la_noscean_orange", 6, 42, 27, 9f, 8f, 4, 4.5f, CropLight.Day, 1f, CropShape.Tree, 0.08f),
+        new("royal_grape", 7, 48, 33, 10f, 7f, 4, 5f, CropLight.Any, 1.1f, CropShape.Vine, 0.75f),
         new("cieldalaes_pineapple", 8, 55, 150, 14f, 9f, 1, 0, CropLight.Day, 1.2f, CropShape.Bulb, 0.14f),
         new("allagan_melon", 11, 95, 320, 26f, 12f, 1, 0, CropLight.Night, 1.4f, CropShape.Vine, 0.5f),
-        new("starlight_cherry", 12, 110, 95, 20f, 10f, 5, 7f, CropLight.Night, 1.2f, CropShape.Tree, 0.95f),
+        new("starlight_cherry", 12, 110, 52, 20f, 10f, 5, 7f, CropLight.Night, 1.2f, CropShape.Tree, 0.95f),
 
         // De temporada: las semillas solo se venden en su estación (y en ella crecen un 20 % más deprisa).
         new("sakura_radish", 2, 14, 36, 2.5f, 6f, 1, 0, CropLight.Any, 0.8f, CropShape.Root, 0.93f) { Season = Pet.Season.Spring },
-        new("spring_peas", 4, 24, 28, 5f, 6f, 3, 3f, CropLight.Day, 1f, CropShape.Vine, 0.3f) { Season = Pet.Season.Spring },
+        new("spring_peas", 4, 24, 16, 5f, 6f, 3, 3f, CropLight.Day, 1f, CropShape.Vine, 0.3f) { Season = Pet.Season.Spring },
         new("sun_corn", 3, 20, 54, 4.5f, 5f, 1, 0, CropLight.Day, 1f, CropShape.Bush, 0.15f) { Season = Pet.Season.Summer },
-        new("summer_zucchini", 5, 30, 34, 6f, 5f, 3, 3.5f, CropLight.Day, 1.1f, CropShape.Vine, 0.3f) { Season = Pet.Season.Summer },
+        new("summer_zucchini", 5, 30, 19, 6f, 5f, 3, 3.5f, CropLight.Day, 1.1f, CropShape.Vine, 0.3f) { Season = Pet.Season.Summer },
         new("harvest_pumpkin", 4, 28, 80, 7f, 7f, 1, 0, CropLight.Any, 1f, CropShape.Bulb, 0.07f) { Season = Pet.Season.Autumn },
         new("chestnut_shroom", 6, 36, 98, 8f, 8f, 1, 0, CropLight.Night, 1f, CropShape.Mandrake, 0.08f) { Season = Pet.Season.Autumn },
         new("snow_cabbage", 3, 18, 48, 4f, 8f, 1, 0, CropLight.Any, 0.7f, CropShape.Leafy, 0.55f) { Season = Pet.Season.Winter },
@@ -239,11 +239,11 @@ public static class GardenCatalog
         new("tree_orange", "la_noscean_orange", 42, 7, 1, 3, 0.5f),
         new("tree_plum", "pixie_plum", 40, 8, 2, 3, 0.5f),
         new("tree_cherry", "starlight_cherry", 54, 9, 1, 3, 0.4f),
-        new("tree_cloud", "cloud_melon", 72, 20, 1, 2, 0.25f),
-        new("tree_dragon", "dragon_pepper", 72, 24, 1, 2, 0.25f),
-        new("tree_moon", "moon_berry", 72, 20, 1, 2, 0.25f),
-        new("tree_shroom", "star_shroom", 72, 20, 1, 2, 0.25f),
-        new("tree_crystal", "crystal_bloom", 72, 22, 1, 2, 0.25f),
+        new("tree_cloud", "cloud_melon", 72, 30, 1, 2, 0.25f),
+        new("tree_dragon", "dragon_pepper", 72, 36, 1, 2, 0.25f),
+        new("tree_moon", "moon_berry", 72, 30, 1, 2, 0.25f),
+        new("tree_shroom", "star_shroom", 72, 30, 1, 2, 0.25f),
+        new("tree_crystal", "crystal_bloom", 72, 33, 1, 2, 0.25f),
     };
 
     public static TreeDef? Tree(string? id) => id == null ? null : Array.Find(Trees, x => x.Id == id);
@@ -274,6 +274,9 @@ public sealed class PlotData
     public bool Dead { get; set; }
 
     public bool Fertilized { get; set; }
+
+    /// <summary>Qué abono lleva (nulo: el de siempre).</summary>
+    public string? Feed { get; set; }
 
     /// <summary>Cosechas ya dadas (para las que vuelven a dar fruto).</summary>
     public int Harvests { get; set; }
@@ -364,6 +367,9 @@ public sealed partial class GardenData
     public List<string>? Boosted { get; set; }
 
     public int Fertilizer { get; set; } = 2;
+
+    /// <summary>Sacos de los demás abonos, por id.</summary>
+    public System.Collections.Generic.Dictionary<string, int>? Feeds { get; set; }
 
     public int Remedy { get; set; } = 1;
 
@@ -657,7 +663,8 @@ public sealed partial class GardenSim
         var wasRipe = IsRipe(p, crop);
 
         // Agua.
-        p.Water = Math.Max(0, p.Water - (hours * pace / crop.WaterHours * (Has("g_soil") ? 0.75f : 1f) * (1 - DecorBonus(d => d.WaterSave))));
+        var feed = FertilizerCatalog.On(p);
+        p.Water = Math.Max(0, p.Water - (hours * pace / crop.WaterHours * (feed?.Thirst ?? 1) * (Has("g_soil") ? 0.75f : 1f) * (1 - DecorBonus(d => d.WaterSave))));
         var dry = p.Water <= 0;
         if (dry)
         {
@@ -669,7 +676,7 @@ public sealed partial class GardenSim
         var risk = (0.012f * crop.Fragile) + (dry ? 0.07f : 0) + (p.Health < 60 ? 0.04f : 0) + (p.RipeHours > 24 ? 0.03f : 0);
         if (Has("g_healthy"))
             risk *= 0.6f;
-        risk *= 1 - DecorBonus(d => d.SickSave);
+        risk *= (1 - DecorBonus(d => d.SickSave)) * (feed?.Risk ?? 1);
         if (!p.Sick && rng.NextDouble() < risk * hours * pace)
         {
             p.Sick = true;
@@ -678,7 +685,7 @@ public sealed partial class GardenSim
 
         // Plagas: salen bichos de vez en cuando (más si ya hay) y cada uno frena y daña un poco.
         var pestRisk = p.Pests > 0 ? 0.06f : 0.018f * crop.Fragile;
-        pestRisk *= (1 - DecorBonus(d => d.PestSave)) * (Has("p_ladybug") ? 0.7f : 1f);
+        pestRisk *= (1 - DecorBonus(d => d.PestSave)) * (Has("p_ladybug") ? 0.7f : 1f) * (feed?.Risk ?? 1);
         if (!wasRipe && p.Pests < GardenCatalog.MaxPests && rng.NextDouble() < pestRisk * hours * pace)
         {
             p.Pests++;
@@ -703,7 +710,7 @@ public sealed partial class GardenSim
             p.Health = Math.Min(100, p.Health + ((p.Pests > 0 ? 2 : 4) * hours));
             var pests = 1 - (0.12f * p.Pests * bite);
             if (!wasRipe)
-                p.Growth += hours * LightMultiplier(crop, hour) * (p.Fertilized ? (Has("g_compost") ? 1.5f : 1.25f) : 1f) * GrowthBonus * (1 + DecorBonus(d => d.GrowBoost)) * pests * (crop.Season == Seasons.Now ? Seasons.InSeasonGrowth : 1f);
+                p.Growth += hours * LightMultiplier(crop, hour) * (feed == null ? 1f : 1 + feed.Speed + (Has("g_compost") ? 0.25f : 0)) * GrowthBonus * (1 + DecorBonus(d => d.GrowBoost)) * pests * (crop.Season == Seasons.Now ? Seasons.InSeasonGrowth : 1f);
         }
 
         if (IsRipe(p, crop))
@@ -884,6 +891,7 @@ public sealed partial class GardenSim
         p.Water = Raining ? 1 : 0.35f;
         p.Health = 100;
         p.Sick = p.Dead = p.Fertilized = p.Rained = p.ButlerSaved = false;
+        p.Feed = null;
         if (Has("g_compost") && rng.NextDouble() < 0.25)
             p.Fertilized = true;
         p.Harvests = 0;
@@ -947,6 +955,8 @@ public sealed partial class GardenSim
         // Adornos de cosecha abundante: un tanto por ciento de una unidad más.
         if (rng.NextDouble() < DecorBonus(d => d.YieldBoost) * 4)
             amount++;
+        if (FertilizerCatalog.On(p) is { Bounty: > 0 } rich && rng.NextDouble() < rich.Bounty)
+            amount++;
         if (crop.GivesNuts)
         {
             sim.Profile.Pantry["kupo_nut"] = sim.PantryCount("kupo_nut") + amount + 1;
@@ -984,6 +994,7 @@ public sealed partial class GardenSim
             p.RipeHours = 0;
             p.DryHours = p.SickHours = p.PestHours = 0;
             p.Fertilized = p.ButlerSaved = false;
+            p.Feed = null;
         }
 
         if (butler)
@@ -1333,7 +1344,7 @@ public sealed partial class GardenSim
     {
         var need = Math.Max(1, NeedHours(p, crop));
         var pests = pestsHarmless ? 0 : p.PestHours / need * 0.5f;
-        var score = (p.Health / 100f) - (p.DryHours / need * 0.6f) - (p.SickHours / need * 0.8f) - pests + (p.Fertilized ? 0.2f : 0) + (p.Rained ? 0.05f : 0) + bonus;
+        var score = (p.Health / 100f) - (p.DryHours / need * 0.6f) - (p.SickHours / need * 0.8f) - pests + (FertilizerCatalog.On(p)?.Quality ?? 0) + (p.Rained ? 0.05f : 0) + bonus;
         // La salud llena ya da 1: plata con algún bono pequeño (lluvia, adornos), oro hace falta abono o varios bonos.
         return score >= 1.15f ? CropQuality.Gold : score >= 0.95f ? CropQuality.Silver : CropQuality.Normal;
     }
@@ -1357,17 +1368,19 @@ public sealed partial class GardenSim
         return GardenResult.Ok;
     }
 
-    public GardenResult Fertilize(int index)
+    public GardenResult Fertilize(int index, FertilizerDef? with = null)
     {
+        with ??= FertilizerCatalog.Basic;
         if (CanWork(FertilizeEnergy) is var can && can != GardenResult.Ok)
             return can;
         // Ya madura no se abona: el abono no tendría tiempo de hacer nada (y subiría la calidad de golpe).
         if (Plot(index) is not { } p || p.Empty || p.Dead || p.Fertilized || (GardenCatalog.Get(p.Crop) is { } c && IsRipe(p, c)))
             return GardenResult.Nothing;
-        if (Data.Fertilizer <= 0)
+        if (FertilizerCount(with) <= 0)
             return GardenResult.NoItem;
-        Data.Fertilizer--;
+        AddFertilizer(with, -1);
         p.Fertilized = true;
+        p.Feed = with == FertilizerCatalog.Basic ? null : with.Id;
         Work(FertilizeEnergy, GardenSkills.XpFertilize);
         Event?.Invoke(new GardenEvent(GardenEventKind.Fertilized, index, p.Crop));
         return GardenResult.Ok;
@@ -1406,17 +1419,6 @@ public sealed partial class GardenSim
         sim.Profile.Nuts -= cost;
         Data.Seeds[cropId] = (Data.Seeds.TryGetValue(cropId, out var n) ? n : 0) + units;
         sim.Profile.Flags.Add("bought");
-        sim.Touch();
-        return GardenResult.Ok;
-    }
-
-    public GardenResult BuyFertilizer(int units)
-    {
-        var cost = GardenCatalog.FertilizerPrice * units;
-        if (sim.Profile.Nuts < cost)
-            return GardenResult.NoNuts;
-        sim.Profile.Nuts -= cost;
-        Data.Fertilizer += units;
         sim.Touch();
         return GardenResult.Ok;
     }
@@ -1818,16 +1820,16 @@ public sealed partial class GardenSim
     }
 
     /// <summary>
-    /// Fin de «Sacude el árbol»: cada 4 frutas buenas, una cosecha a la cesta (como mucho 5, más 2 de oro por las doradas) (de lo que ya sabes cultivar);
+    /// Fin de «Sacude el árbol»: cada 4 frutas buenas, una cosecha a la cesta (como mucho 3, más 1 de oro si coge doradas), de las frutas que ha cogido;
     /// las doradas salen de oro. Cazabichos da una más. Devuelve lo que ha ido a la cesta.
     /// </summary>
-    public List<(string Crop, CropQuality Quality)> FinishTreeGame(int fruits, int golden)
+    public List<(string Crop, CropQuality Quality)> FinishTreeGame(int fruits, int golden, IReadOnlyList<string>? picked = null)
     {
         Data.TreeCaught += fruits;
         Data.TreeGolden += golden;
         var got = new List<(string, CropQuality)>();
-        // El premio sale de las frutas que se ven caer, no de toda la tienda: como mucho 3 y 1 de oro.
-        var pool = GardenCatalog.ShakeFruits.Select(GardenCatalog.Get).OfType<CropDef>().ToList();
+        // El premio sale de lo que ha cogido, no de toda la tienda: como mucho 3 y 1 de oro.
+        var pool = (picked is { Count: > 0 } ? picked : GardenCatalog.ShakeFruits).Select(GardenCatalog.Get).OfType<CropDef>().ToList();
         if (pool.Count == 0)
             return got;
         var units = Math.Min(3, (fruits / 4) + (Has("p_hunter") && fruits > 0 ? 1 : 0));

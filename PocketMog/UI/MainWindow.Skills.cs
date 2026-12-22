@@ -25,35 +25,6 @@ public sealed partial class MainWindow
         _ => Vg.Col(100, 170, 250, alpha),
     };
 
-    private static FontAwesomeIcon SkillIcon(string id) => id switch
-    {
-        "g_roots" => FontAwesomeIcon.Seedling,
-        "g_soil" => FontAwesomeIcon.Tint,
-        "g_healthy" => FontAwesomeIcon.ShieldAlt,
-        "g_sunmoon" => FontAwesomeIcon.Sun,
-        "g_compost" => FontAwesomeIcon.Leaf,
-        "g_nophica" => FontAwesomeIcon.Star,
-        "m_haggle" => FontAwesomeIcon.Coins,
-        "m_seeds" => FontAwesomeIcon.Tags,
-        "m_eye" => FontAwesomeIcon.Eye,
-        "m_abundant" => FontAwesomeIcon.ShoppingBasket,
-        "m_brand" => FontAwesomeIcon.Award,
-        "m_king" => FontAwesomeIcon.Crown,
-        "e_hands" => FontAwesomeIcon.HandPaper,
-        "e_can" => FontAwesomeIcon.Shower,
-        "e_light" => FontAwesomeIcon.Feather,
-        "e_learn" => FontAwesomeIcon.BookOpen,
-        "e_happy" => FontAwesomeIcon.Smile,
-        "p_hammer" => FontAwesomeIcon.Hammer,
-        "p_ladybug" => FontAwesomeIcon.Bug,
-        "p_worms" => FontAwesomeIcon.Recycle,
-        "p_calm" => FontAwesomeIcon.ShieldAlt,
-        "p_hunter" => FontAwesomeIcon.Crosshairs,
-        "p_guardian" => FontAwesomeIcon.Dragon,
-        "e_breath" => FontAwesomeIcon.Bolt,
-        _ => FontAwesomeIcon.Bolt,
-    };
-
     /// <summary>Etiqueta de la pestañita: con los puntos libres, para que se vea que hay algo que gastar.</summary>
     private string SkillsTabLabel()
     {
@@ -70,17 +41,40 @@ public sealed partial class MainWindow
         var max = level >= GardenSkills.MaxLevel;
         var frac = max ? 1f : (float)((data.FarmXp - from) / Math.Max(1, to - from));
         var label = max ? Loc.T("skills.level_max", level) : Loc.T("skills.level", level, (int)(data.FarmXp - from), (int)(to - from));
-        Bars.Progress(frac, new Vector2(Math.Min(300 * S, ImGui.GetContentRegionAvail().X * 0.55f), 13 * S), Vg.Col(150, 210, 110), label);
-        if (ImGui.IsItemHovered())
-            UiKit.WrapTip(Loc.T("skills.xp_tip"));
-
         var free = GardenSkills.PointsFree(data);
-        ImGui.TextColored(free > 0 ? Gold : Dim, Loc.T("skills.points", free, GardenSkills.PointsEarned(data)));
-        ImGui.SameLine(0, 16 * S);
+        using (var card = Card("farmlevel", free > 0))
+        {
+            if (card.Visible)
+            {
+                var size = 54 * S;
+                var pos = ImGui.GetCursorScreenPos();
+                ImGui.Dummy(new Vector2(size));
+                var dl = ImGui.GetWindowDrawList();
+                AbilityPainter.Tile(dl, pos, size, Vg.Col(120, 190, 96), Vg.Col(246, 206, 108));
+                GardenPainter.WateringCan(new Vg(dl, pos + new Vector2(size * 0.57f, size * 0.52f), size / 52), -0.12f);
+                ImGui.SameLine(0, 10 * S);
+                ImGui.BeginGroup();
+                var w = card.Inner - size - (10 * S);
+                using (ImRaii.TextWrapPos(ImGui.GetCursorPosX() + w))
+                {
+                    ImGui.TextColored(Gold, label);
+                    Bars.Progress(frac, new Vector2(w, 9 * S), Vg.Col(150, 210, 110));
+                    if (ImGui.IsItemHovered())
+                        UiKit.WrapTip(Loc.T("skills.xp_tip"));
+                    ImGui.TextColored(free > 0 ? Good : Dim, Loc.T("skills.points", free, GardenSkills.PointsEarned(data)));
+                }
+
+                ImGui.EndGroup();
+            }
+        }
+
+        ImGui.Spacing();
+
+        DrawSkillTree(data);
         using (ImRaii.Disabled(data.Skills.Count == 0))
         {
             var text = confirmSkillReset ? Loc.T("skills.reset_confirm") : Loc.T("skills.reset", GardenSkills.ResetPrice);
-            if (SmallButton(text + "##skillreset"))
+            if (IconButton(FontAwesomeIcon.Undo, text + "##skillreset"))
             {
                 if (!confirmSkillReset)
                 {
@@ -96,16 +90,10 @@ public sealed partial class MainWindow
             }
         }
 
-        if (ImGui.IsItemHovered())
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             UiKit.WrapTip(Loc.T("skills.reset_tip"));
         if (confirmSkillReset && !ImGui.IsItemHovered() && ImGui.IsMouseClicked(ImGuiMouseButton.Left))
             confirmSkillReset = false;
-
-        using (ImRaii.PushColor(ImGuiCol.Text, Dim))
-            ImGui.TextWrapped(Loc.T("skills.intro"));
-        ImGui.Spacing();
-
-        DrawSkillTree(data);
     }
 
     private void DrawSkillTree(GardenData data)
@@ -120,8 +108,6 @@ public sealed partial class MainWindow
         {
             DrawSkillRow(data, Branches[..2], avail);
             ImGui.Spacing();
-            ImGui.Separator();
-            ImGui.Spacing();
             DrawSkillRow(data, Branches[2..], avail);
         }
         else
@@ -134,105 +120,103 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Unas cuantas ramas lado a lado. Cada piso es tan alto como el texto más largo de ese piso.</summary>
+    /// <summary>Unas cuantas ramas lado a lado, cada una en su tablón. Cada piso es tan alto como el texto más largo de ese piso.</summary>
     private void DrawSkillRow(GardenData data, SkillBranch[] branches, float avail)
     {
         var dl = ImGui.GetWindowDrawList();
-        var colW = avail / branches.Length;
-        var r = 19 * S;
+        var gap = 8 * S;
+        var colW = (avail - (gap * (branches.Length - 1))) / branches.Length;
+        var pad = 11 * S;
+        var icon = 46 * S;
+        var fs = ImGui.GetFontSize();
         var lineH = ImGui.GetTextLineHeight();
-        var textW = Math.Max(60 * S, colW - (r * 2) - (26 * S));
+        var chain = 15 * S;
+        var textW = Math.Max(60 * S, colW - (pad * 2) - icon - (9 * S));
         var origin = ImGui.GetCursorScreenPos();
 
-        // Cabeceras (con salto de línea si hace falta).
-        var titleH = 0f;
-        var titles = branches.Select(b => (Title: WrapLines(Loc.T("skills.branch." + b), colW - 10 * S), Sub: WrapLines(Loc.T("skills.branch." + b + ".sub"), colW - 10 * S))).ToArray();
-        foreach (var t in titles)
-            titleH = Math.Max(titleH, (t.Title.Count + t.Sub.Count) * lineH);
+        // Textos de cada piso, ya partidos en líneas, para saber lo que mide todo antes de dibujar.
+        var tiers = Enumerable.Range(1, GardenSkills.Tiers).Select(tier => branches.Select(b =>
+        {
+            var skill = GardenSkills.Branch(b).First(s => s.Tier == tier);
+            var owned = data.Skills.Contains(skill.Id);
+            var sub = owned ? Loc.T("skills.owned") : Loc.T(skill.Cost == 1 ? "skills.cost1" : "skills.cost", skill.Cost);
+            if (skill.Capstone && !owned)
+                sub += " · " + Loc.T("skills.final");
+            return (Skill: skill, Owned: owned, Name: WrapLines(Loc.T(skill.NameKey), textW), Desc: WrapLines(Loc.T(skill.DescKey), textW), Sub: WrapLines(sub, textW));
+        }).ToArray()).ToArray();
+        var rowH = tiers.Select(cells => Math.Max(icon, cells.Max(c => (c.Name.Count + c.Desc.Count + c.Sub.Count) * lineH))).ToArray();
+        var subs = branches.Select(b => WrapLines(Loc.T("skills.branch." + b + ".sub"), colW - (40 * S))).ToArray();
+        var head = (fs * 1.2f) + (subs.Max(s => s.Count) * lineH * 0.92f) + (24 * S);
+        var rowY = new float[tiers.Length + 1];
+        rowY[0] = origin.Y + head + (12 * S);
+        for (var i = 0; i < tiers.Length; i++)
+            rowY[i + 1] = rowY[i] + rowH[i] + chain;
+        var bottom = rowY[^1] - chain + pad;
+
         for (var b = 0; b < branches.Length; b++)
         {
-            var y = origin.Y;
-            foreach (var l in titles[b].Title)
+            var x = origin.X + (b * (colW + gap));
+            var col = BranchColor(branches[b]);
+            var mid = x + (colW / 2);
+
+            // Tablón, estandarte y título.
+            Plate(dl, new Vector2(x, origin.Y), new Vector2(x + colW, bottom), Vg.Mix(PanelColor, col, 0.07f), (uint)branches[b] + 61, Vg.WithAlpha(col, 0.55f), 1.5f, 9, 0.8f, true);
+            TreePainter.Banner(dl, new Vector2(x + (12 * S), origin.Y + (9 * S)), new Vector2(x + colW - (12 * S), origin.Y + head + (2 * S)), Vg.Darken(col, 0.45f), S);
+            var title = Loc.T("skills.branch." + branches[b]);
+            var px = Math.Min(fs * 1.15f, fs * 1.15f * (colW - (34 * S)) / Math.Max(1, Measure(title, fs * 1.15f).X));
+            WriteOutlined(dl, title, px, new Vector2(mid - (Measure(title, px).X / 2), origin.Y + (15 * S)), Vg.Col(255, 244, 214), Vg.Col(40, 22, 26, 210), 1.1f * S);
+            var y = origin.Y + (17 * S) + (fs * 1.15f);
+            foreach (var l in subs[b])
             {
-                dl.AddText(new Vector2(origin.X + (b * colW) + 6 * S, y), BranchColor(branches[b]), l);
-                y += lineH;
+                Write(dl, l, fs * 0.92f, new Vector2(mid - (Measure(l, fs * 0.92f).X / 2), y), Vg.Col(246, 230, 200));
+                y += lineH * 0.92f;
             }
 
-            foreach (var l in titles[b].Sub)
+            for (var i = 0; i < tiers.Length; i++)
             {
-                dl.AddText(new Vector2(origin.X + (b * colW) + 6 * S, y), Vg.Col(170, 170, 185), l);
-                y += lineH;
-            }
-        }
-
-        var y0 = origin.Y + titleH + (12 * S);
-        var prev = new Vector2?[branches.Length];
-        var prevOwned = new bool[branches.Length];
-        for (var tier = 1; tier <= GardenSkills.Tiers; tier++)
-        {
-            // Textos de este piso en cada rama, ya partidos en líneas.
-            var cells = branches.Select(b =>
-            {
-                var skill = GardenSkills.Branch(b).First(s => s.Tier == tier);
-                var owned = data.Skills.Contains(skill.Id);
-                var sub = owned ? Loc.T("skills.owned") : Loc.T(skill.Cost == 1 ? "skills.cost1" : "skills.cost", skill.Cost);
-                if (skill.Capstone && !owned)
-                    sub += " · " + Loc.T("skills.final");
-                return (Skill: skill, Owned: owned, Name: WrapLines(Loc.T(skill.NameKey), textW), Desc: WrapLines(Loc.T(skill.DescKey), textW), Sub: WrapLines(sub, textW));
-            }).ToArray();
-            var rowH = Math.Max(r * 2, cells.Max(c => (c.Name.Count + c.Desc.Count + c.Sub.Count) * lineH));
-
-            for (var b = 0; b < branches.Length; b++)
-            {
-                var (skill, owned, name, desc, sub) = cells[b];
-                var col = BranchColor(skill.Branch);
+                var (skill, owned, name, desc, sub) = tiers[i][b];
                 var state = GardenSkills.Check(data, skill.Id);
-                var x0 = origin.X + (b * colW);
-                var center = new Vector2(x0 + (10 * S) + r, y0 + (rowH / 2));
-
-                if (prev[b] is { } p)
-                    dl.AddLine(p + new Vector2(0, r), center - new Vector2(0, r), owned && prevOwned[b] ? col : Vg.Col(90, 90, 105), (owned && prevOwned[b] ? 3.5f : 2f) * S);
-
-                DrawSkillNode(dl, center, r, skill, owned, state);
-
-                var nameCol = owned ? col : state == SkillResult.Ok ? Vg.Col(235, 235, 240) : Vg.Col(150, 150, 165);
-                var subCol = owned ? Vg.Col(150, 230, 140) : Vg.Col(160, 160, 175);
-                var textX = center.X + r + (10 * S);
-                var ty = center.Y - ((name.Count + desc.Count + sub.Count) * lineH / 2);
-                foreach (var l in name)
+                var can = state == SkillResult.Ok;
+                var pos = new Vector2(x + pad, rowY[i] + ((rowH[i] - icon) / 2));
+                var center = pos + new Vector2(icon / 2);
+                if (i + 1 < tiers.Length)
                 {
-                    dl.AddText(new Vector2(textX, ty), nameCol, l);
-                    ty += lineH;
+                    var next = rowY[i + 1] + ((rowH[i + 1] - icon) / 2);
+                    TreePainter.Chain(dl, new Vector2(center.X, pos.Y + icon + (3 * S)), new Vector2(center.X, next - (3 * S)), S, col, owned, Time, b + i);
                 }
 
-                foreach (var l in desc)
-                {
-                    dl.AddText(new Vector2(textX, ty), owned ? Vg.Col(205, 225, 205) : Vg.Col(190, 200, 215), l);
-                    ty += lineH;
-                }
-
-                foreach (var l in sub)
-                {
-                    dl.AddText(new Vector2(textX, ty), subCol, l);
-                    ty += lineH;
-                }
-
-                // Zona de clic: el círculo y el texto.
-                ImGui.SetCursorScreenPos(new Vector2(x0 + 6 * S, y0));
-                if (ImGui.InvisibleButton("##skill" + skill.Id, new Vector2(colW - 12 * S, rowH)))
+                // Zona de clic: el icono y el texto.
+                ImGui.SetCursorScreenPos(new Vector2(x + (4 * S), rowY[i] - (3 * S)));
+                if (ImGui.InvisibleButton("##skill" + skill.Id, new Vector2(colW - (8 * S), rowH[i] + (6 * S))))
                     TryLearn(skill);
-                if (ImGui.IsItemHovered())
+                var hovered = ImGui.IsItemHovered();
+                if (hovered)
+                {
+                    if (can)
+                        ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+                    dl.AddRectFilled(ImGui.GetItemRectMin(), ImGui.GetItemRectMax(), Vg.Col(255, 240, 210, 20), 7 * S);
                     SkillTooltip(skill, owned, state);
+                }
 
-                prev[b] = center;
-                prevOwned[b] = owned;
+                DrawSkillNode(dl, pos, icon, skill, col, owned, can);
+
+                var nameCol = owned ? Vg.Lighten(col, 0.25f) : can ? Vg.Col(255, 248, 232) : Vg.Col(188, 176, 166);
+                var subCol = owned ? Vg.Col(150, 230, 140) : can ? Vg.Col(255, 214, 120) : Vg.Col(176, 166, 158);
+                var textX = pos.X + icon + (9 * S);
+                var ty = rowY[i] + ((rowH[i] - ((name.Count + desc.Count + sub.Count) * lineH)) / 2);
+                foreach (var (lines, color) in new[] { (name, nameCol), (desc, owned || can ? Vg.Col(224, 214, 200) : Vg.Col(186, 178, 172)), (sub, subCol) })
+                {
+                    foreach (var l in lines)
+                    {
+                        dl.AddText(new Vector2(textX, ty), color, l);
+                        ty += lineH;
+                    }
+                }
             }
-
-            y0 += rowH + (18 * S);
         }
 
-        ImGui.SetCursorScreenPos(new Vector2(origin.X, y0));
-        ImGui.Dummy(new Vector2(avail, 2 * S));
+        ImGui.SetCursorScreenPos(origin);
+        ImGui.Dummy(new Vector2(avail, bottom - origin.Y + (3 * S)));
     }
 
     /// <summary>Parte un texto en líneas que quepan en <paramref name="width"/> píxeles (por palabras).</summary>
@@ -240,8 +224,10 @@ public sealed partial class MainWindow
     {
         var lines = new System.Collections.Generic.List<string>();
         var current = string.Empty;
-        foreach (var word in text.Split(' '))
+        foreach (var part in text.Replace(" %", "\u0001%").Split(' '))
         {
+            // «25 %» no se separa en dos líneas.
+            var word = part.Replace('\u0001', ' ');
             var test = current.Length == 0 ? word : current + " " + word;
             if (current.Length > 0 && ImGui.CalcTextSize(test).X > width)
             {
@@ -259,49 +245,31 @@ public sealed partial class MainWindow
         return lines;
     }
 
-    /// <summary>El icono de la habilidad: círculo del color de la rama, más vivo si la tienes y con brillo si puedes aprenderla.</summary>
-    private void DrawSkillNode(ImDrawListPtr dl, Vector2 center, float r, SkillDef skill, bool owned, SkillResult state)
+    /// <summary>El icono de la habilidad: con marco si la tienes, latiendo en verde si puedes aprenderla y con candado si aún no.</summary>
+    private void DrawSkillNode(ImDrawListPtr dl, Vector2 pos, float size, SkillDef skill, uint col, bool owned, bool can)
     {
-        var col = BranchColor(skill.Branch);
-        var can = state == SkillResult.Ok;
+        var end = pos + new Vector2(size);
+        var round = size * 0.21f;
         if (can)
         {
-            var pulse = 0.5f + (0.5f * MathF.Sin(Time * 4));
-            dl.AddCircleFilled(center, r + (4 + (3 * pulse)) * S, BranchColor(skill.Branch, (int)(40 + (50 * pulse))), 32);
+            var k = 0.5f + (0.5f * MathF.Sin(Time * 3.6f));
+            for (var g = 4; g > 0; g--)
+                dl.AddRect(pos - new Vector2(g * 1.3f * S), end + new Vector2(g * 1.3f * S), Vg.Col(150, 240, 130, (int)(34 + (56 * k))), round + (g * S), ImDrawFlags.None, 1.8f * S);
         }
 
-        if (skill.Capstone)
-        {
-            // Las finales llevan un aro dorado con puntas.
-            for (var i = 0; i < 8; i++)
-            {
-                var a = (i * MathF.Tau / 8) + (Time * 0.3f);
-                var tip = center + (new Vector2(MathF.Cos(a), MathF.Sin(a)) * (r + 7 * S));
-                dl.AddCircleFilled(tip, 2.2f * S, owned ? Vg.Col(255, 220, 110) : Vg.Col(120, 110, 90), 8);
-            }
-        }
+        if (owned)
+            dl.AddRectFilled(pos - new Vector2(3 * S), end + new Vector2(3 * S), skill.Capstone ? Vg.Col(250, 208, 104) : Vg.WithAlpha(col, 0.9f), round + (3 * S));
+        FarmPainter.Icon(dl, pos, size, skill, col, Time, owned || can);
 
-        var fill = owned ? Vg.Mix(col, Vg.Col(255, 255, 255), 0.15f) : can ? Vg.Col(45, 45, 60) : Vg.Col(32, 32, 42);
-        dl.AddCircleFilled(center, r, fill, 32);
-        dl.AddCircle(center, r, owned ? Vg.Col(255, 255, 255, 220) : can ? col : Vg.Col(85, 85, 100), 32, (owned || can ? 2.4f : 1.5f) * S);
-
-        var icon = SkillIcon(skill.Id).ToIconString();
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-        {
-            var size = ImGui.CalcTextSize(icon);
-            var iconCol = owned ? Vg.Col(40, 35, 50) : can ? col : Vg.Col(100, 100, 115);
-            dl.AddText(center - (size / 2), iconCol, icon);
-        }
-
-        // Coste en una bolita arriba a la derecha.
-        if (!owned)
-        {
-            var badge = center + new Vector2(r * 0.75f, -r * 0.75f);
-            dl.AddCircleFilled(badge, 7.5f * S, can ? Vg.Col(255, 210, 90) : Vg.Col(70, 70, 85), 16);
-            var cost = skill.Cost.ToString();
-            var ts = ImGui.CalcTextSize(cost);
-            dl.AddText(badge - (ts / 2), can ? Vg.Col(40, 30, 20) : Vg.Col(190, 190, 200), cost);
-        }
+        // Lo que cuesta, en una moneda arriba a la derecha.
+        if (owned)
+            return;
+        var c = new Vector2(end.X - (2 * S), pos.Y + (2 * S));
+        dl.AddCircleFilled(c, 9 * S, Vg.Col(60, 34, 34), 20);
+        dl.AddCircleFilled(c, 7.6f * S, can ? Vg.Col(255, 212, 96) : Vg.Col(150, 138, 132), 20);
+        var cost = skill.Cost.ToString();
+        var px = ImGui.GetFontSize() * 0.86f;
+        Write(dl, cost, px, c - (Measure(cost, px) / 2), Vg.Col(58, 34, 26));
     }
 
     private void SkillTooltip(SkillDef skill, bool owned, SkillResult state)
@@ -311,7 +279,7 @@ public sealed partial class MainWindow
         using (ImRaii.PushColor(ImGuiCol.Text, ImGui.ColorConvertU32ToFloat4(BranchColor(skill.Branch))))
             ImGui.TextUnformatted(Loc.T(skill.NameKey));
         ImGui.TextColored(Dim, Loc.T("skills.tier", Loc.T("skills.branch." + skill.Branch), skill.Tier));
-        ImGui.Separator();
+        UiKit.Line();
         ImGui.TextWrapped(Loc.T(skill.DescKey));
         if (skill.Capstone)
             ImGui.TextColored(Gold, Loc.T("skills.final_tip"));

@@ -19,18 +19,16 @@ public sealed partial class MainWindow
     private void AdventureBestiary()
     {
         var creatures = BestiaryCatalog.Creatures;
+        var seen = creatures.Count(Adv.Seen);
+        Section(Loc.T("best.title"), FontAwesomeIcon.Paw, Loc.T("best.note", seen, creatures.Length));
         using (ImRaii.TextWrapPos(0))
-        {
-            ImGui.TextColored(Dim, Loc.T("adv.best_intro", BestiaryCatalog.Tiers[0], BestiaryCatalog.Tiers[1], BestiaryCatalog.Tiers[2]));
-            ImGui.TextColored(Gold, Loc.T("adv.best_count", creatures.Count(Adv.Seen), Adv.BestiaryBronze, Adv.BestiaryGold, creatures.Length));
-        }
-
+            ImGui.TextColored(Gold, Loc.T("adv.best_count", seen, Adv.BestiaryBronze, Adv.BestiaryGold, creatures.Length));
         ImGui.Spacing();
 
         // Fichas en rejilla: tantas columnas como quepan (al menos una).
         var style = ImGui.GetStyle();
         var cardW = 168 * S;
-        var cardH = 196 * S;
+        var cardH = 218 * S;
         var avail = ImGui.GetContentRegionAvail().X;
         var cols = Math.Max(1, (int)((avail + style.ItemSpacing.X) / (cardW + style.ItemSpacing.X)));
         cardW = Math.Max(cardW, ((avail + style.ItemSpacing.X) / cols) - style.ItemSpacing.X);
@@ -53,39 +51,63 @@ public sealed partial class MainWindow
         var dl = ImGui.GetWindowDrawList();
         var pos = ImGui.GetCursorScreenPos();
         var border = tier >= 3 ? Vg.Col(255, 210, 90) : tier == 2 ? Vg.Col(200, 205, 220) : tier == 1 ? Vg.Col(205, 140, 80) : Vg.Col(255, 255, 255, 40);
-        dl.AddRectFilled(pos, pos + size, Vg.Col(255, 255, 255, 12), 8 * S);
+        Plate(dl, pos, pos + size, BoardColor, LabelSeed(id), 0, 1.2f, 8, 0.8f);
         dl.AddRect(pos, pos + size, border, 8 * S, ImDrawFlags.None, (tier > 0 ? 2f : 1f) * S);
+        if (!ImGui.IsRectVisible(pos, pos + size))
+        {
+            ImGui.Dummy(size);
+            return;
+        }
 
-        // Dibujo: la criatura si ya la ha visto; si no, una interrogación.
-        var art = new Vector2(size.X, 82 * S);
-        var feet = pos + new Vector2(size.X / 2, art.Y - (6 * S));
-        dl.PushClipRect(pos, pos + art, true);
-        if (seen)
-            AdventurePainter.Enemy(new Vg(dl, feet, 1.15f * S), id, t);
-        else
-            dl.AddText(ImGui.GetFont(), ImGui.GetFontSize() * 2.2f, pos + new Vector2((size.X - (ImGui.CalcTextSize("?").X * 2.2f)) / 2, 18 * S), Vg.Col(170, 170, 180, 160), "?");
+        // Dibujo: la criatura en el sitio donde vive; si aún no la ha visto, solo su sombra.
+        var art = new Vector2(size.X, 104 * S);
+        var (a, b) = (pos + new Vector2(6 * S), pos + new Vector2(size.X - (6 * S), art.Y - (3 * S)));
+        var home = BestiaryCatalog.PlacesOf(id).First().Id;
+        SceneThumbs.Draw(dl, a, b, home, (p, q) => AdventurePainter.Place(dl, p, q, home, 2, 0, 13));
+        dl.AddRectFilled(a, b, seen ? Vg.Col(255, 250, 235, 46) : Vg.Col(20, 16, 34, 150));
+        dl.PushClipRect(a, b, true);
+        var from = dl.VtxBuffer.Size;
+        AdventurePainter.EnemyIn(dl, a, b - a, id, seen ? t : 0.4f, 1.2f * S);
+        if (!seen)
+        {
+            Shade(dl, from, Vg.Col(16, 12, 28));
+            WriteOutlined(dl, "?", ImGui.GetFontSize() * 2.2f, ((a + b) / 2) - (Measure("?", ImGui.GetFontSize() * 2.2f) / 2), Vg.Col(255, 240, 206), Vg.Col(20, 14, 30, 230), 1.6f * S);
+        }
+
         dl.PopClipRect();
+        PictureFrame(dl, a - new Vector2(S), b + new Vector2(S));
+
+        // Las tres medallas: las que le faltan, en gris.
+        for (var i = 0; i < BestiaryCatalog.Tiers.Length; i++)
+        {
+            var c = new Vector2(b.X - ((57 - (i * 21)) * S), a.Y + (13 * S));
+            from = dl.VtxBuffer.Size;
+            FishPainter.Medal(new Vg(dl, c, 0.92f * S), (FishQuality)i, t);
+            if (tier <= i)
+                Shade(dl, from, Vg.Col(96, 88, 96), 0.75f);
+        }
 
         ImGui.SetCursorScreenPos(pos + new Vector2(8 * S, art.Y + (2 * S)));
         var inner = size.X - (16 * S);
         ImGui.BeginGroup();
         using (ImRaii.TextWrapPos(ImGui.GetCursorPosX() + inner))
         {
-            ImGui.TextColored(seen ? Gold : Dim, seen ? Loc.T("adv.enemy." + id) : "???");
+            ImGui.TextColored(seen ? Gold : Dim, seen ? SkillText.Foe(id) : "???");
             ImGui.TextUnformatted(Loc.T("adv.best_wins", wins));
 
             // Barra hasta el siguiente nivel.
             var next = tier < BestiaryCatalog.Tiers.Length ? BestiaryCatalog.Tiers[tier] : BestiaryCatalog.Tiers[^1];
             var prev = tier == 0 ? 0 : BestiaryCatalog.Tiers[tier - 1];
             var frac = tier >= BestiaryCatalog.Tiers.Length ? 1f : Math.Clamp((wins - prev) / (float)(next - prev), 0, 1);
-            using (ImRaii.PushColor(ImGuiCol.PlotHistogram, tier >= 3 ? new Vector4(1f, 0.82f, 0.35f, 1) : new Vector4(0.55f, 0.8f, 0.5f, 1)))
-                ImGui.ProgressBar(frac, new Vector2(inner, 8 * S), string.Empty);
+            var bar = ImGui.GetCursorScreenPos();
+            ImGui.Dummy(new Vector2(inner, 9 * S));
+            NeedPainter.Tube(dl, bar, bar + new Vector2(inner, 9 * S), tier >= 3 ? Vg.Col(250, 206, 92) : Vg.Col(140, 204, 128), frac, 0, t, (int)(LabelSeed(id) % 50));
             ImGui.TextColored(Dim, tier >= BestiaryCatalog.Tiers.Length ? Loc.T("adv.best_done") : Loc.T("adv.best_next", Loc.T("adv.best_tier" + (tier + 1)), next));
 
             if (claimed < tier)
             {
                 var (nuts, stamps) = BestiaryCatalog.Rewards[claimed];
-                if (IconButton(FontAwesomeIcon.Gift, Loc.T("adv.best_claim", Loc.T("adv.best_tier" + (claimed + 1)))))
+                if (GameButton("claim" + id, FontAwesomeIcon.Gift, Loc.T("adv.best_claim", Loc.T("adv.best_tier" + (claimed + 1))), AgainColor, new Vector2(inner, 30 * S), true, true, Loc.T("adv.best_reward", nuts, stamps)))
                 {
                     var got = Adv.ClaimBestiary(id);
                     if (got.Nuts > 0)
@@ -95,9 +117,6 @@ public sealed partial class MainWindow
                         Service.Sounds.Play(Game.SoundCue.Coin);
                     }
                 }
-
-                if (ImGui.IsItemHovered())
-                    WrapTip(Loc.T("adv.best_reward", nuts, stamps));
             }
         }
 
@@ -110,6 +129,17 @@ public sealed partial class MainWindow
         {
             var places = string.Join(", ", BestiaryCatalog.PlacesOf(id).Select(p => Loc.T("butler.place", Loc.T("adv.place." + p.Id), p.Level)));
             WrapTip(seen ? Loc.T("adv.best_where", places) : Loc.T("adv.best_unseen", places));
+        }
+    }
+
+    /// <summary>Tiñe lo que se ha dibujado desde <paramref name="from"/>, sin tocar su transparencia.</summary>
+    private static unsafe void Shade(ImDrawListPtr dl, int from, uint col, float strength = 1)
+    {
+        var p = (ImDrawVert*)dl.VtxBuffer.Data;
+        for (var i = from; i < dl.VtxBuffer.Size; i++)
+        {
+            var c = p[i].Col;
+            p[i].Col = (Vg.Mix(c | 0xFF000000, col, strength) & 0x00FFFFFF) | (c & 0xFF000000);
         }
     }
 }

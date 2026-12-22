@@ -75,13 +75,14 @@ public sealed class RescueWindow : Window
 
     public override void Draw()
     {
+        UiKit.WindowBack();
         using var wrap = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + (420 * S));
 
         if (done != null)
         {
             ImGui.TextColored(doneOk ? Good : Bad, done);
             ImGui.Spacing();
-            if (ImGui.Button(Loc.T("rescue.close")))
+            if (UiKit.Button(Loc.T("rescue.close")))
                 IsOpen = false;
             return;
         }
@@ -110,7 +111,7 @@ public sealed class RescueWindow : Window
 
         using (ImRaii.PushColor(ImGuiCol.Button, new Vector4(0.2f, 0.5f, 0.25f, 1f)))
         {
-            if (ImGui.Button(Loc.T("rescue.yes", b.Name ?? "?")))
+            if (UiKit.Button(Loc.T("rescue.yes", b.Name ?? "?")))
             {
                 doneOk = Service.RestoreBackup(b.Path);
                 done = doneOk ? Loc.T("set.backup_done", b.Name ?? "?") : Loc.T("set.backup_fail");
@@ -121,7 +122,7 @@ public sealed class RescueWindow : Window
         }
 
         ImGui.SameLine();
-        if (ImGui.Button(Loc.T("rescue.no")))
+        if (UiKit.Button(Loc.T("rescue.no")))
         {
             confirm = null;
             IsOpen = false;
@@ -148,14 +149,14 @@ public sealed class RescueWindow : Window
         }
 
         ImGui.Spacing();
-        if (ImGui.Button(Loc.T("rescue.ok")))
+        if (UiKit.Button(Loc.T("rescue.ok")))
         {
             rescued = null;
             IsOpen = false;
         }
 
         ImGui.SameLine();
-        if (ImGui.Button(Loc.T("create.recover_more")))
+        if (UiKit.Button(Loc.T("create.recover_more")))
         {
             rescued = null;
             IsOpen = false;

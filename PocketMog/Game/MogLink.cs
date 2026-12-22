@@ -35,7 +35,7 @@ public sealed class PeerProfile
             Clean(MogName), ((int)Look.Stage).ToString(), ((int)Look.Form).ToString(), Look.Fur, Look.Pom, Look.Wings, Look.Hat, Look.Accessory,
             ((int)Look.Body).ToString(), ((int)Look.Ears).ToString(), ((int)Look.PomShape).ToString(), Look.Outfit, ((int)(Look.WingSize * 100)).ToString(CultureInfo.InvariantCulture),
             ((int)f.Eyes).ToString(), ((int)f.Mouth).ToString(), ((int)f.Brows).ToString(), ((int)f.Mark).ToString(), ((int)f.Tuft).ToString(),
-            f.EyeColor.ToString(), f.NoseColor.ToString(), f.BlushColor.ToString(), ((int)Personality).ToString(), Background, string.Join(",", Furniture), Look.Ascended ? "1" : "0",
+            f.EyeColor.ToString(), f.NoseColor.ToString(), f.BlushColor.ToString(), ((int)Personality).ToString(), Background, string.Join(",", Furniture), Look.Ascended ? "1" : "0", Look.PlainForm ? "1" : "0",
         };
         return string.Join(";", parts);
     }
@@ -75,6 +75,7 @@ public sealed class PeerProfile
                     Face = face,
                     // Campo nuevo al final: las versiones de antes no lo mandan (y lo ignoran si les llega).
                     Ascended = p.Length > 24 && p[24] == "1",
+                    PlainForm = p.Length > 25 && p[25] == "1",
                 },
                 Personality = E<Personality>(21),
                 Background = Catalog.Get(p[22]) != null ? p[22] : "bg_house",

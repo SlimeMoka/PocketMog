@@ -235,6 +235,7 @@ public sealed class PetService : IDisposable
             WingSize = pet.WingSize,
             Face = pet.Face,
             Ascended = pet.Ascended && pet.Stage == Stage.Adult,
+            PlainForm = Sim.Profile.PlainForm,
         };
     }
 
@@ -288,6 +289,8 @@ public sealed class PetService : IDisposable
         gardenTimer = 0;
         Weather = clientState.IsLoggedIn ? GameWeather.Current() : (byte)0;
         Sim.Garden.Update(DateTime.UtcNow, Raining, UI.ScenePainter.Hour);
+        Sim.Lake.Sky = GameWeather.SkyOf(Weather);
+        Sim.Lake.Hour = (float)GameClock.EorzeaHour;
     }
 
     private double gardenSaidAt = -99999;
@@ -408,24 +411,51 @@ public sealed class PetService : IDisposable
     private void UpdateEmotes()
     {
         if (!config.MimicEmotes || !clientState.IsLoggedIn)
+        {
+            if (mimicking)
+                Animator.StopEmote();
+            mimicking = false;
             return;
-        var id = emotes!.Poll(Now);
-        if (id == 0)
-            return;
+        }
+
+        var started = emotes!.Poll();
         var pet = Sim.Pet;
         if (!pet.Created || pet.Stage == Stage.Egg || pet.Sleeping || Busy)
+        {
+            if (mimicking)
+                Animator.StopEmote();
+            mimicking = false;
             return;
-        if (emotes.ReactionFor(id) is not { } r)
+        }
+
+        if (mimicking && Animator.Current != Anim.Emote)
+            mimicking = false;
+        if (emotes.Released && mimicking && Animator.Looping)
+        {
+            Animator.StopEmote();
+            mimicking = false;
+        }
+
+        // Si le han acariciado o dado de comer a medio baile, luego sigue con el emote.
+        var resume = !started && !mimicking && emotes.Holding && Animator.Current == Anim.Idle;
+        if (emotes.Current is not { } cmd || (!started && !resume))
             return;
-        Animator.Play(r.Anim, r.Seconds);
-        if (r.Anim is Anim.Dance or Anim.Celebrate or Anim.Laugh or Anim.Wave)
-            Sounds.Play(SoundCue.Play);
-        else if (r.Anim is Anim.Cry)
+        mimicking = Animator.PlayEmote(EmoteWatcher.MoveFor(cmd));
+        if (!started)
+            return;
+        var dance = EmoteWatcher.IsDance(cmd);
+        if (cmd is "cry" or "upset" or "sulk" or "disappointed" or "slump" or "sad")
             Sounds.Play(SoundCue.Sad);
+        else if (dance || cmd.Contains("cheer") || cmd is "wave" or "goodbye" or "laugh" or "joy" or "happy" or "clap" or "hurray" or "victorypose" or "greet" or "welcome" or "laliho")
+            Sounds.Play(SoundCue.Play);
         Sim.Profile.Flags.Add("mimic");
-        if (r.Anim == Anim.Dance)
+        if (dance)
             Sim.Profile.Flags.Add("mimic_dance");
     }
+
+    /// <summary>El moogle está imitando un emote de tu personaje.</summary>
+    private bool mimicking;
+
     private void OnUpdate(IFramework fw)
     {
         var now = DateTime.UtcNow;

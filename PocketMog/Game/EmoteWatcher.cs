@@ -9,14 +9,14 @@ using PocketMog.UI;
 namespace PocketMog.Game;
 
 /// <summary>
-/// Mira qué emote hace tu personaje y el moogle lo imita: si bailas, baila; si saludas, saluda; si lloras, llora...
+/// Mira qué emote hace tu personaje para que el moogle lo imite con el mismo gesto (ver <see cref="EmoteMoves"/>).
 /// Los emotes se reconocen por su comando en inglés (/dance, /wave...), sea cual sea el idioma del juego.
 /// </summary>
 public sealed unsafe class EmoteWatcher
 {
     private readonly Dictionary<ushort, string> commands = new();
     private ushort last;
-    private double lastAt = -999;
+    private bool looped;
 
     public EmoteWatcher(IDataManager data)
     {
@@ -33,71 +33,98 @@ public sealed unsafe class EmoteWatcher
         {
             // Sin la hoja de emotes, el moogle simplemente no imita.
         }
+
+        // Los que comparten comando o no tienen: cada saludo de Gran Compañía es distinto.
+        foreach (var (id, name) in new (ushort, string)[]
+                 {
+                     (55, "gcsalute55"), (56, "gcsalute56"), (57, "gcsalute57"), (61, "visor"), (86, "throw"), (87, "throw"), (88, "sleep"),
+                     (147, "dote"), (218, "changepose"), (219, "changepose"), (268, "allsaintscharm"),
+                 })
+            commands[id] = name;
+        commands.Remove(51);
+        commands.Remove(53);
     }
 
-    /// <summary>Emote nuevo que acaba de empezar tu personaje (0 = ninguno). Se llama cada fotograma.</summary>
-    public ushort Poll(double now)
+    /// <summary>El emote que está haciendo ahora, o null.</summary>
+    public string? Current { get; private set; }
+
+    /// <summary>Es de los que se repiten y tu personaje sigue con él.</summary>
+    public bool Holding { get; private set; }
+
+    /// <summary>Era de los que se repiten y tu personaje acaba de dejarlo.</summary>
+    public bool Released { get; private set; }
+
+    /// <summary>Se llama cada fotograma. Verdadero si acaba de empezar un emote.</summary>
+    public bool Poll()
     {
+        Released = false;
         var player = Plugin.ObjectTable.LocalPlayer;
-        if (player == null)
-            return 0;
-        var chara = (Character*)player.Address;
+        var chara = player == null ? null : (Character*)player.Address;
         if (chara == null)
-            return 0;
-        var id = chara->EmoteController.EmoteId;
-        if (id == last)
-            return 0;
-        last = id;
-        if (id == 0 || now - lastAt < 1.5)
-            return 0;
-        lastAt = now;
-        return id;
-    }
-
-    /// <summary>La animación del moogle para un emote (o null si no tiene una parecida).</summary>
-    public (Anim Anim, float Seconds)? ReactionFor(ushort emote)
-    {
-        if (!commands.TryGetValue(emote, out var cmd))
-            return null;
-        bool Has(params string[] words)
         {
-            foreach (var w in words)
-            {
-                if (cmd.Contains(w, StringComparison.Ordinal))
-                    return true;
-            }
-
+            Stop();
+            last = 0;
             return false;
         }
 
-        if (Has("dance", "step", "boogie", "moonwalk", "jig", "sway", "shuffle", "harvest", "thavdance", "lali"))
-            return (Anim.Dance, 5f);
-        if (Has("wave", "bow", "beckon", "salute", "greet", "welcome", "wink", "nod"))
-            return (Anim.Wave, 2.2f);
-        if (Has("cheer", "clap", "victory", "joy", "fist", "flex", "celebrate", "yes", "huzzah", "applaud"))
-            return (Anim.Celebrate, 2.5f);
-        if (Has("laugh", "smile", "giggle", "chuckle", "grin", "happy"))
-            return (Anim.Laugh, 2.4f);
-        if (Has("cry", "sob", "sulk", "upset", "disappoint", "despair", "slump", "wail"))
-            return (Anim.Cry, 3f);
-        if (Has("angry", "furious", "fume", "rage", "huff", "scold"))
-            return (Anim.Cranky, 1.8f);
-        if (Has("surprise", "shock", "gasp", "startle", "panic", "scream"))
-            return (Anim.Surprised, 1.6f);
-        if (Has("sit", "lounge", "kneel", "sleep", "doze", "lie", "relax"))
-            return cmd.Contains("doze", StringComparison.Ordinal) || cmd.Contains("sleep", StringComparison.Ordinal) ? (Anim.Yawn, 2.5f) : (Anim.Sit, 4f);
-        if (Has("blush", "shy", "embarrass", "hide"))
-            return (Anim.Shy, 2f);
-        if (cmd is "no" or "deny" || Has("headshake", "refuse"))
-            return (Anim.Refuse, 1.4f);
-        if (Has("think", "doubt", "ponder", "examine", "look", "confused", "shrug"))
-            return (Anim.LookAround, 2.5f);
-        if (Has("hug", "embrace", "comfort", "pet", "kiss", "love", "heart"))
-            return (Anim.Pet, 2f);
-        if (Has("eat", "tea", "drink", "toast", "snack"))
-            return (Anim.Hop, 0.8f);
-        if (Has("jump", "hop", "flutter", "fly", "spin"))
-            return (Anim.Flutter, 2f);
-        return (Anim.Hop, 0.8f);
+        var id = chara->EmoteController.EmoteId;
+        Holding = id != 0 && chara->Mode is CharacterModes.EmoteLoop or CharacterModes.InPositionLoop;
+        looped |= Holding;
+        if (id == last)
+        {
+            if (!Holding && looped)
+                Stop();
+            return false;
+        }
+
+        Stop();
+        last = id;
+        Current = id == 0 ? null : commands.GetValueOrDefault(id);
+        return Current != null;
     }
+
+    private void Stop()
+    {
+        Released = looped && !Holding;
+        looped = Holding;
+        if (Released)
+            Current = null;
+    }
+
+    /// <summary>El gesto para un comando: el suyo o, si es un emote que aún no conoce, el que más se le parezca.</summary>
+    public static string MoveFor(string cmd)
+    {
+        if (EmoteMoves.Find(cmd) != null)
+            return cmd;
+        foreach (var (word, move) in Alike)
+        {
+            if (cmd.Contains(word, StringComparison.Ordinal))
+                return move;
+        }
+
+        return "happy";
+    }
+
+    /// <summary>Bailes: tienen su propio logro.</summary>
+    public static bool IsDance(string cmd)
+    {
+        foreach (var w in new[] { "dance", "step", "mambo", "moonlift", "goobbuedo", "fantasy", "heeltoe", "beesknees", "lalihop", "lophop", "simulation", "boogie", "jig", "shuffle" })
+        {
+            if (cmd.Contains(w, StringComparison.Ordinal))
+                return true;
+        }
+
+        return false;
+    }
+
+    private static readonly (string Word, string Move)[] Alike =
+    {
+        ("dance", "dance"), ("step", "stepdance"), ("cheer", "cheer"), ("clap", "clap"), ("wave", "wave"), ("bow", "bow"), ("salute", "salute"),
+        ("laugh", "laugh"), ("cry", "cry"), ("sob", "cry"), ("angry", "angry"), ("surprise", "surprised"), ("sit", "groundsit"), ("sleep", "sleep"),
+        ("eat", "eatriceball"), ("gulp", "gridaniangulp"), ("sip", "gridaniansip"), ("drink", "tea"), ("tea", "tea"), ("read", "read"), ("sing", "songbird"),
+        ("hug", "hug"), ("kiss", "blowkiss"), ("love", "loveheart"), ("heart", "loveheart"), ("think", "think"), ("look", "lookout"), ("point", "point"),
+        ("jump", "jumpforjoy1"), ("hop", "jumpforjoy3"), ("spin", "twirl"), ("flip", "backflip"), ("pose", "pose"), ("ranger", "rangerpose1r"),
+        ("pray", "pray"), ("throw", "throw"), ("paint", "paintred"), ("photo", "photograph"), ("shy", "blush"), ("sweep", "sweep"), ("stretch", "stretch"),
+        ("smile", "smile"), ("sad", "sad"), ("fire", "crimsonlotus"), ("ice", "iceheart"), ("divine", "divinearm"),
+    };
 }

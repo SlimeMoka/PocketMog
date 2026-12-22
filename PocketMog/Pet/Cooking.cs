@@ -13,13 +13,16 @@ public enum DishStyle
 }
 
 /// <summary>
-/// Una receta: lo que hace falta de la cesta (cualquier calidad) y el plato que sale.
+/// Una receta: lo que hace falta de la cesta o del lago (cualquier calidad, menos los peces de platino) y el plato que sale.
 /// <paramref name="Secret"/>: no se sabe al empezar; la enseñan los vecinos en sus encargos.
 /// </summary>
 public sealed record RecipeDef(string Id, (string Crop, int Count)[] Needs, DishStyle Style, bool Secret = false, Season? Season = null)
 {
     /// <summary>El plato que sale (un objeto de comida de la despensa).</summary>
     public string Dish => "dish_" + Id;
+
+    /// <summary>Lleva pescado del lago.</summary>
+    public bool HasFish => Needs.Any(n => LakeCatalog.IsFishItem(n.Crop));
 }
 
 public static class CookingCatalog
@@ -39,6 +42,14 @@ public static class CookingCatalog
         new("farm_stew", new[] { ("midland_cabbage", 1), ("krakka_root", 1), ("popoto", 2) }, DishStyle.Bowl),
         new("fruit_tart", new[] { ("honey_strawberry", 2), ("mirror_apple", 1), ("sun_lemon", 1) }, DishStyle.Plate),
         new("orange_juice", new[] { ("la_noscean_orange", 3) }, DishStyle.Glass),
+
+        // Con pescado del Lago Moguri («fish_any»: cualquiera de los que valen para cocinar).
+        new("fish_skewers", new[] { ("fish_any", 2), ("ruby_tomato", 1) }, DishStyle.Plate),
+        new("kupo_rolls", new[] { ("fish_any", 2), ("midland_cabbage", 1) }, DishStyle.Plate),
+        new("lake_soup", new[] { ("fish_any", 2), ("popoto", 2), ("garlean_garlic", 1) }, DishStyle.Bowl),
+        new("lemon_trout", new[] { ("fish_spray_trout", 1), ("sun_lemon", 1) }, DishStyle.Plate),
+        new("salmon_pie", new[] { ("fish_foam_salmon", 1), ("popoto", 2), ("noscean_lettuce", 1) }, DishStyle.Plate),
+        new("captain_stew", new[] { ("fish_sauna_crab", 1), ("fish_salt_sardine", 2), ("ruby_tomato", 2) }, DishStyle.Bowl),
 
         // Secretas: las enseñan los vecinos.
         new("eggplant_gratin", new[] { ("wizard_eggplant", 2), ("garlean_garlic", 1), ("frost_turnip", 1) }, DishStyle.Plate, Secret: true),
@@ -87,8 +98,15 @@ public sealed partial class GardenSim
     public int CropCount(string crop) =>
         Enum.GetValues<CropQuality>().Sum(q => BasketCount(GardenCatalog.BasketKey(crop, q)));
 
-    /// <summary>Cuántas veces se puede cocinar ahora con lo que hay en la cesta.</summary>
-    public int Portions(RecipeDef r) => r.Needs.Min(n => CropCount(n.Crop) / n.Count);
+    /// <summary>Cuánto tiene de un ingrediente: cosechas de la cesta o peces del lago.</summary>
+    public int NeedCount(string item) => LakeCatalog.IsFishItem(item) ? sim.Lake.Have(item) : CropCount(item);
+
+    /// <summary>Lo que vale en la tienda un ingrediente (para calcular lo que pagan los vecinos).</summary>
+    private static int NeedValue(string item) => item == LakeCatalog.AnyCook ? 10 : LakeCatalog.OfItem(item)?.Price ?? GardenCatalog.Get(item)?.SellPrice ?? 10;
+
+    /// <summary>Cuántas veces se puede cocinar ahora con lo que hay en la cesta y en la nevera del lago.</summary>
+    public int Portions(RecipeDef r) => r.Needs.Min(n => NeedCount(n.Crop) / n.Count);
+
 
     /// <summary>Enseña una receta secreta. Falso si ya la sabía (o no existe).</summary>
     public bool LearnRecipe(string id)
@@ -130,8 +148,16 @@ public sealed partial class GardenSim
         var extra = 0.0;
         foreach (var (crop, count) in r.Needs)
         {
+            if (LakeCatalog.IsFishItem(crop))
+            {
+                var used = sim.Lake.Use(crop, count);
+                extra += (used.GetValueOrDefault(FishQuality.Gold) * CookingCatalog.GoldExtra) + (used.GetValueOrDefault(FishQuality.Silver) * CookingCatalog.SilverExtra);
+                continue;
+            }
+
             var left = count;
             foreach (var q in Enum.GetValues<CropQuality>())
+
             {
                 var key = GardenCatalog.BasketKey(crop, q);
                 var take = Math.Min(left, BasketCount(key));

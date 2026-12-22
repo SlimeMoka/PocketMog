@@ -12,16 +12,10 @@ namespace PocketMog.UI;
 
 public sealed partial class MainWindow
 {
-    private const int GamesTab = 5;
-
-    private bool scrollGamesTop;
-
-    private DuoGames Duo => plugin.DuoGames;
-
-    /// <summary>Botón de la cabecera: lleva a «Juegos para dos» (sincronizar con la party). Brilla si alguien te pide algo.</summary>
+    /// <summary>Botón de la cabecera: lleva a los juegos contra rivales, donde se sincroniza con la party. Brilla si alguien te pide algo.</summary>
     private void PartyButton()
     {
-        var pending = plugin.Link.Requests.Count + Duo.Invites.Count;
+        var pending = plugin.Link.Requests.Count;
         var linked = plugin.Link.Linked.Count();
         var col = pending > 0 ? new Vector4(0.45f, 0.95f, 0.45f, 0.55f + (0.45f * MathF.Abs(MathF.Sin(Time * 4)))) : linked > 0 ? Good : ImGui.GetStyle().Colors[(int)ImGuiCol.Text];
         bool clicked;
@@ -30,158 +24,82 @@ public sealed partial class MainWindow
         if (clicked)
         {
             tab = GamesTab;
-            scrollGamesTop = true;
+            gamesSub = RivalSub;
         }
     }
 
-    /// <summary>La partida a dos en la escena, con sus botones debajo.</summary>
-    private void DrawDuoScene(Vector2 sceneSize, float dt)
+    /// <summary>Sincronizar con la party, para que los moogles se visiten.</summary>
+    private void DrawPartySection()
     {
-        if (Duo.Result == null)
-            Service.MarkBusy();
-        Duo.Draw(sceneSize, dt);
-        Duo.DrawControls();
-        if (IconButton(FontAwesomeIcon.DoorOpen, Loc.T(Duo.Result == null && Duo.Rival?.Peer != null ? "duo.forfeit" : "game.exit")))
-            Duo.Quit();
-        if (ImGui.IsItemHovered() && Duo.Result == null && Duo.Rival?.Peer != null)
-            UiKit.WrapTip(Loc.T("duo.forfeit_tip"));
-        if (Duo.Result != null && Sim.CanPlayMinigame)
-        {
-            var kind = Duo.Active;
-            if (Duo.Rival is { IsBot: true })
-            {
-                ImGui.SameLine();
-                if (IconButton(FontAwesomeIcon.Redo, Loc.T("game.again")))
-                    Duo.StartBot(kind);
-            }
-            else if (Duo.Rival?.Peer is { Linked: true } peer)
-            {
-                ImGui.SameLine();
-                if (IconButton(FontAwesomeIcon.Redo, Loc.T("duo.rematch")))
-                {
-                    Duo.Quit();
-                    Duo.Invite(peer, kind);
-                }
-            }
-        }
-    }
-
-    /// <summary>Juegos para dos y sincronizar con la party (al principio de la pestaña de juegos).</summary>
-    private void DrawDuoSection()
-    {
-        Section(Loc.T("duo.title"), FontAwesomeIcon.UserFriends);
+        Section(Loc.T("duo.party"), FontAwesomeIcon.UserFriends);
         ImGui.TextWrapped(Loc.T("duo.intro"));
-        var busy = Duo.Active != DuoKind.None && Duo.Result == null;
         var link = plugin.Link;
-
-        // Retos recibidos.
-        foreach (var invite in Duo.Invites.ToList())
-        {
-            using var id = ImRaii.PushId("inv" + invite.Peer.Address);
-            ImGui.TextColored(Good, Loc.T("duo.invite_row", invite.Peer.Name, Loc.T("duo." + invite.Kind)));
-            if (invite.Kind == DuoKind.Hangman && Duo.MixedWith(invite.Peer))
-                ImGui.TextColored(Gold, Loc.T("hang.lang_invite", invite.Peer.Name));
-            using (ImRaii.Disabled(!Sim.CanPlayMinigame || busy))
-            {
-                if (IconButton(FontAwesomeIcon.Check, Loc.T("duo.accept")))
-                    Duo.Accept(invite);
-            }
-
-            ImGui.SameLine();
-            if (IconButton(FontAwesomeIcon.Times, Loc.T("duo.decline")))
-                Duo.Decline(invite);
-        }
-
-        if (Duo.Outgoing is { } outgoing)
-        {
-            ImGui.TextColored(Dim, Loc.T("duo.waiting_answer", outgoing.Peer.Name, Loc.T("duo." + outgoing.Kind)));
-            ImGui.SameLine();
-            if (SmallButton(Loc.T("duo.cancel") + "##cancelinv"))
-                Duo.CancelInvite();
-        }
-
-        // Los dos juegos.
-        DuoCard(DuoKind.Tennis, FontAwesomeIcon.TableTennis, busy);
-        DuoCard(DuoKind.Hangman, FontAwesomeIcon.Font, busy);
-
-        // La party.
-        ImGui.Spacing();
-        ImGui.TextColored(Gold, Loc.T("duo.party"));
         var members = MogLink.PartyMembers();
         if (members.Count == 0)
         {
             ImGui.TextColored(Dim, Loc.T("duo.no_party"));
         }
 
-        foreach (var (name, world) in members)
+        ImGui.Spacing();
+        using (var grid = Cards("##party", 300, 2))
         {
-            using var id = ImRaii.PushId("pm" + name + world);
-            var peer = link.Find($"{name}@{world}");
-            ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted(name);
-            ImGui.SameLine();
-            if (peer is { Linked: true })
+            if (grid.Open)
             {
-                ImGui.TextColored(Good, peer.Profile != null ? Loc.T("duo.synced", peer.Profile.MogName) : Loc.T("duo.synced_wait"));
-                ImGui.SameLine();
-                if (SmallButton(Loc.T("duo.unsync") + "##unsync"))
-                    link.Unlink(peer);
-            }
-            else if (peer != null && link.Waiting(peer))
-            {
-                ImGui.TextColored(Dim, Loc.T("duo.waiting_sync"));
-                ImGui.SameLine();
-                if (SmallButton(Loc.T("duo.cancel") + "##cancelsync"))
-                    link.Cancel(peer);
-            }
-            else
-            {
-                var asked = peer != null && link.Requests.Contains(peer);
-                if (asked)
-                {
-                    ImGui.TextColored(Good, Loc.T("duo.wants_sync"));
-                    ImGui.SameLine();
-                }
-
-                if (SmallButton(Loc.T("duo.sync") + "##sync"))
-                    link.Sync(name, world);
-                if (ImGui.IsItemHovered())
-                    UiKit.WrapTip(Loc.T("duo.sync_tip"));
-                if (asked)
-                {
-                    ImGui.SameLine();
-                    if (SmallButton(Loc.T("duo.decline") + "##nosync"))
-                        link.Cancel(peer!);
-                }
+                foreach (var (name, world) in members)
+                    PartyCard(grid, name, world);
             }
         }
 
+        ImGui.Spacing();
         ImGui.TextColored(Dim, Loc.T("duo.privacy"));
-        ImGui.Separator();
+        UiKit.Line();
     }
 
-    private void DuoCard(DuoKind kind, FontAwesomeIcon icon, bool busy)
+    /// <summary>Alguien de la party: si su moogle está sincronizado, y los botones para pedirlo, aceptarlo o quitarlo.</summary>
+    private void PartyCard(CardGrid grid, string name, string world)
     {
-        using var id = ImRaii.PushId("duo" + kind);
-        ImGui.Spacing();
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-            ImGui.TextColored(Gold, icon.ToIconString());
-        ImGui.SameLine();
-        ImGui.TextColored(Gold, Loc.T("duo." + kind));
-        ImGui.TextWrapped(Loc.T("duo." + kind + ".desc"));
-        using var disabled = ImRaii.Disabled(!Sim.CanPlayMinigame || busy || games.Active != MinigameKind.None);
-        if (IconButton(FontAwesomeIcon.Robot, Loc.T("duo.vs_bot")))
+        using var id = ImRaii.PushId("pm" + name + world);
+        var link = plugin.Link;
+        var peer = link.Find($"{name}@{world}");
+        var linked = peer is { Linked: true };
+        var waiting = !linked && peer != null && link.Waiting(peer);
+        var asked = !linked && !waiting && peer != null && link.Requests.Contains(peer);
+        var sync = Loc.T(linked ? "duo.unsync" : waiting ? "duo.cancel" : "duo.sync");
+        var decline = Loc.T("duo.decline");
+        using var card = grid.Next(asked);
+        card.Body(40 * S, asked ? SideWidth(sync, decline) : SideWidth(sync), () =>
         {
-            Duo.StartBot(kind);
-            Service.Sounds.Play(Game.SoundCue.Click);
-        }
+            var pos = ImGui.GetCursorScreenPos();
+            var size = 38 * S;
+            ImGui.Dummy(new Vector2(size));
+            var dl = ImGui.GetWindowDrawList();
+            AbilityPainter.Tile(dl, pos, size, linked ? Vg.Col(120, 196, 104) : Vg.Col(170, 138, 200), Vg.Col(200, 164, 120), linked);
+            CenteredIcon(dl, linked ? FontAwesomeIcon.UserCheck : FontAwesomeIcon.User, pos + new Vector2(size / 2), size * 0.44f, Vg.Col(255, 250, 236), 1.3f);
+        }, () =>
+        {
+            ImGui.TextUnformatted(name);
+            if (linked)
+                ImGui.TextColored(Good, peer!.Profile != null ? Loc.T("duo.synced", peer.Profile.MogName) : Loc.T("duo.synced_wait"));
+            else if (waiting)
+                ImGui.TextColored(Dim, Loc.T("duo.waiting_sync"));
+            else if (asked)
+                ImGui.TextColored(Good, Loc.T("duo.wants_sync"));
+        }, () =>
+        {
+            if (SideButton(sync + "##sync", true, asked))
+            {
+                if (linked)
+                    link.Unlink(peer!);
+                else if (waiting)
+                    link.Cancel(peer!);
+                else
+                    link.Sync(name, world);
+            }
 
-        foreach (var peer in plugin.Link.Linked)
-        {
-            using var pid = ImRaii.PushId(peer.Address);
-            using var waiting = ImRaii.Disabled(Duo.Outgoing != null);
-            if (IconButton(FontAwesomeIcon.UserFriends, Loc.T("duo.challenge", peer.Profile?.MogName ?? peer.Name)))
-                Duo.Invite(peer, kind);
-        }
+            if (!linked && !waiting && ImGui.IsItemHovered())
+                UiKit.WrapTip(Loc.T("duo.sync_tip"));
+            if (asked && SideButton(decline + "##nosync"))
+                link.Cancel(peer!);
+        });
     }
 }

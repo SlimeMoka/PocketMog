@@ -105,6 +105,12 @@ public sealed class AdvEvent
 
     public GearItem? Loot { get; set; }
 
+    /// <summary>Encuentro pequeño, de los que llenan el camino: no da experiencia ni cuenta como victoria.</summary>
+    public bool Small { get; set; }
+
+    /// <summary>Cebo de pescar que hay en el cofrecito (solo en los encuentros pequeños).</summary>
+    public string? Bait { get; set; }
+
     /// <summary>Tesoro encontrado (se vende por nueces de oro).</summary>
     public string? Treasure { get; set; }
 
@@ -198,6 +204,15 @@ public sealed class AdventureResult
     /// <summary>Objeto del Paissa que trajo (si encontró uno).</summary>
     public string? Paissa { get; set; }
 
+    /// <summary>Cebos para el Lago Moguri que trajo.</summary>
+    public Dictionary<string, int>? Baits { get; set; }
+
+    /// <summary>Caña que encontró.</summary>
+    public string? Rod { get; set; }
+
+    /// <summary>Red que encontró.</summary>
+    public string? Net { get; set; }
+
     /// <summary>Cariño que ganó al volver.</summary>
     public float Love { get; set; }
 
@@ -277,28 +292,13 @@ public sealed partial class AdventureData
     public HashSet<string> PlacesDone { get; set; } = new();
 }
 
-/// <summary>Color con el que se tiñe la escena de un sitio que reutiliza el dibujo de otro.</summary>
-public enum SceneTint
-{
-    None,
-    Gold,
-    Dark,
-    Purple,
-    Teal,
-    Orange,
-    Sunset,
-    Blue,
-}
-
 /// <summary>
 /// Un sitio de aventura. <paramref name="Level"/>: nivel recomendado.
-/// <see cref="Scene"/>: dibujo que usa (si es otro sitio, se tiñe con <see cref="Tint"/>).
+/// <see cref="Scene"/>: familia de paisaje a la que pertenece (pradera, bosque, costa...).
 /// </summary>
 public sealed record PlaceDef(string Id, int Level, string[] Enemies)
 {
     public string? Scene { get; init; }
-
-    public SceneTint Tint { get; init; }
 
     /// <summary>El dibujo de fondo (el suyo o el de otro sitio).</summary>
     public string SceneId => Scene ?? Id;
@@ -362,34 +362,34 @@ public static class AdventureCatalog
 
     public static readonly PlaceDef[] Places =
     {
-        new("meadow", 1, new[] { "slime", "bunny", "bee" }),
-        new("forest", 5, new[] { "shroom", "wolf", "bee" }),
-        new("coast", 10, new[] { "crab", "slime", "bird" }),
-        new("cave", 15, new[] { "bat", "slime", "golem" }),
-        new("ruins", 20, new[] { "ghost", "golem", "bat" }),
-        new("mountain", 25, new[] { "yeti", "bird", "wolf" }),
+        new("meadow", 1, new[] { "slime", "bunny", "bee", "ladybug" }),
+        new("forest", 5, new[] { "shroom", "wolf", "bee", "boar", "spider" }),
+        new("coast", 10, new[] { "crab", "slime", "bird", "turtle", "jelly" }),
+        new("cave", 15, new[] { "bat", "slime", "golem", "spider", "mole" }),
+        new("ruins", 20, new[] { "ghost", "golem", "bat", "mummy", "armor" }),
+        new("mountain", 25, new[] { "yeti", "bird", "wolf", "penguin", "griffin" }),
 
         // Mundo ampliado: 20 sitios más, hasta el nivel 50.
-        new("hills", 3, new[] { "bunny", "bee", "slime" }) { Scene = "meadow", Tint = SceneTint.Gold },
-        new("flowerfield", 7, new[] { "bee", "bunny", "shroom" }) { Scene = "meadow", Tint = SceneTint.Purple },
-        new("deepwood", 12, new[] { "wolf", "shroom", "ghost" }) { Scene = "forest", Tint = SceneTint.Dark },
-        new("swamp", 14, new[] { "frog", "slime", "bat" }),
-        new("mushwood", 17, new[] { "shroom", "slime", "bat" }) { Scene = "forest", Tint = SceneTint.Purple },
-        new("desert", 18, new[] { "scorpion", "bird", "golem" }),
-        new("reef", 22, new[] { "crab", "frog", "bird" }) { Scene = "coast", Tint = SceneTint.Teal },
-        new("mine", 27, new[] { "golem", "bat", "salamander" }) { Scene = "cave", Tint = SceneTint.Orange },
-        new("oasis", 28, new[] { "scorpion", "frog", "bird" }) { Scene = "desert", Tint = SceneTint.Teal },
-        new("isle", 30, new[] { "crab", "bird", "ghost" }) { Scene = "coast", Tint = SceneTint.Sunset },
-        new("temple", 32, new[] { "ghost", "golem", "scorpion" }) { Scene = "ruins", Tint = SceneTint.Gold },
-        new("bog", 33, new[] { "frog", "ghost", "slime" }) { Scene = "swamp", Tint = SceneTint.Dark },
-        new("crystalcave", 35, new[] { "golem", "bat", "ghost" }) { Scene = "cave", Tint = SceneTint.Blue },
-        new("glacier", 37, new[] { "yeti", "wolf", "bird" }) { Scene = "mountain", Tint = SceneTint.Blue },
-        new("volcano", 38, new[] { "salamander", "golem", "drake" }),
-        new("citadel", 40, new[] { "ghost", "golem", "drake" }) { Scene = "ruins", Tint = SceneTint.Dark },
-        new("sky", 42, new[] { "bird", "drake", "ghost" }),
-        new("ashland", 43, new[] { "salamander", "drake", "golem" }) { Scene = "volcano", Tint = SceneTint.Dark },
-        new("summit", 45, new[] { "yeti", "drake", "bird" }) { Scene = "mountain", Tint = SceneTint.Purple },
-        new("starfall", 50, new[] { "ghost", "drake", "golem" }),
+        new("hills", 3, new[] { "bunny", "bee", "slime", "snail", "ladybug" }) { Scene = "meadow" },
+        new("flowerfield", 7, new[] { "bee", "bunny", "shroom", "butterfly", "ladybug" }) { Scene = "meadow" },
+        new("deepwood", 12, new[] { "wolf", "shroom", "ghost", "boar", "treant" }) { Scene = "forest" },
+        new("swamp", 14, new[] { "frog", "slime", "bat", "snail", "wisp" }),
+        new("mushwood", 17, new[] { "shroom", "slime", "bat", "treant", "butterfly" }) { Scene = "forest" },
+        new("desert", 18, new[] { "scorpion", "bird", "golem", "cactus", "snake" }),
+        new("reef", 22, new[] { "crab", "frog", "bird", "jelly", "octopus" }) { Scene = "coast" },
+        new("mine", 27, new[] { "golem", "bat", "salamander", "mole", "crystal" }) { Scene = "cave" },
+        new("oasis", 28, new[] { "scorpion", "frog", "bird", "cactus", "snake" }) { Scene = "desert" },
+        new("isle", 30, new[] { "crab", "bird", "ghost", "turtle", "octopus" }) { Scene = "coast" },
+        new("temple", 32, new[] { "ghost", "golem", "scorpion", "mummy", "snake" }) { Scene = "ruins" },
+        new("bog", 33, new[] { "frog", "ghost", "slime", "wisp", "snail" }) { Scene = "swamp" },
+        new("crystalcave", 35, new[] { "golem", "bat", "ghost", "crystal", "spider" }) { Scene = "cave" },
+        new("glacier", 37, new[] { "yeti", "wolf", "bird", "penguin" }) { Scene = "mountain" },
+        new("volcano", 38, new[] { "salamander", "golem", "drake", "bomb" }),
+        new("citadel", 40, new[] { "ghost", "golem", "drake", "armor", "mummy" }) { Scene = "ruins" },
+        new("sky", 42, new[] { "bird", "drake", "ghost", "griffin", "star" }),
+        new("ashland", 43, new[] { "salamander", "drake", "golem", "bomb" }) { Scene = "volcano" },
+        new("summit", 45, new[] { "yeti", "drake", "bird", "griffin" }) { Scene = "mountain" },
+        new("starfall", 50, new[] { "ghost", "drake", "golem", "star", "crystal" }),
     };
 
     /// <summary>Las piezas básicas de cada tipo. Cada una tiene además sus versiones (mismas estadísticas, otro aspecto).</summary>
@@ -450,86 +450,86 @@ public static class AdventureCatalog
     /// <summary>Tesoros de cada sitio. Se venden por nueces de oro según su rareza (más en los sitios difíciles).</summary>
     public static readonly TreasureDef[] Treasures =
     {
-        new("tr_clover", "meadow", Rarity.Common, 30),
+        new("tr_clover", "meadow", Rarity.Common, 29),
         new("tr_honey", "meadow", Rarity.Rare, 110, SkillEffect.Xp),
-        new("tr_sunstone", "meadow", Rarity.Epic, 320),
-        new("tr_acorn", "forest", Rarity.Common, 45, SkillEffect.Stamina),
-        new("tr_amber", "forest", Rarity.Rare, 150),
-        new("tr_fairylamp", "forest", Rarity.Epic, 420),
-        new("tr_shell", "coast", Rarity.Common, 60),
-        new("tr_pearl", "coast", Rarity.Rare, 190),
-        new("tr_bottle", "coast", Rarity.Epic, 520),
-        new("tr_crystal", "cave", Rarity.Common, 75),
-        new("tr_geode", "cave", Rarity.Rare, 230),
-        new("tr_glowstone", "cave", Rarity.Epic, 620),
-        new("tr_coin", "ruins", Rarity.Common, 90),
-        new("tr_idol", "ruins", Rarity.Rare, 270),
-        new("tr_crown", "ruins", Rarity.Epic, 720),
-        new("tr_feather", "mountain", Rarity.Common, 105),
-        new("tr_icelily", "mountain", Rarity.Rare, 310),
-        new("tr_skyshard", "mountain", Rarity.Epic, 820),
+        new("tr_sunstone", "meadow", Rarity.Epic, 310),
+        new("tr_acorn", "forest", Rarity.Common, 34, SkillEffect.Stamina),
+        new("tr_amber", "forest", Rarity.Rare, 120),
+        new("tr_fairylamp", "forest", Rarity.Epic, 340),
+        new("tr_shell", "coast", Rarity.Common, 40),
+        new("tr_pearl", "coast", Rarity.Rare, 135),
+        new("tr_bottle", "coast", Rarity.Epic, 380),
+        new("tr_crystal", "cave", Rarity.Common, 46),
+        new("tr_geode", "cave", Rarity.Rare, 155),
+        new("tr_glowstone", "cave", Rarity.Epic, 420),
+        new("tr_coin", "ruins", Rarity.Common, 52),
+        new("tr_idol", "ruins", Rarity.Rare, 170),
+        new("tr_crown", "ruins", Rarity.Epic, 460),
+        new("tr_feather", "mountain", Rarity.Common, 58),
+        new("tr_icelily", "mountain", Rarity.Rare, 185),
+        new("tr_skyshard", "mountain", Rarity.Epic, 500),
 
         // Mundo ampliado (precio ~ común 30 + nivel x 3, rara 110 + nivel x 8, épica 320 + nivel x 20).
-        new("tr_dandelion", "hills", Rarity.Common, 39),
-        new("tr_kite", "hills", Rarity.Rare, 134),
-        new("tr_windchime", "hills", Rarity.Epic, 380),
-        new("tr_nectar", "flowerfield", Rarity.Common, 51, SkillEffect.Food),
-        new("tr_rainbowpetal", "flowerfield", Rarity.Rare, 166),
-        new("tr_fairycrown", "flowerfield", Rarity.Epic, 460),
-        new("tr_owlfeather", "deepwood", Rarity.Common, 66),
-        new("tr_oldmap", "deepwood", Rarity.Rare, 206, SkillEffect.Loot),
-        new("tr_heartwood", "deepwood", Rarity.Epic, 560),
-        new("tr_lilypad", "swamp", Rarity.Common, 72),
-        new("tr_swampberry", "swamp", Rarity.Rare, 222, SkillEffect.Heal),
-        new("tr_froggem", "swamp", Rarity.Epic, 600),
-        new("tr_sporecap", "mushwood", Rarity.Common, 81, SkillEffect.Stamina),
-        new("tr_glowshroom", "mushwood", Rarity.Rare, 246),
-        new("tr_mushkingcrown", "mushwood", Rarity.Epic, 680),
-        new("tr_sandglass", "desert", Rarity.Common, 84),
-        new("tr_cactusfruit", "desert", Rarity.Rare, 254, SkillEffect.Grit),
-        new("tr_sunscarab", "desert", Rarity.Epic, 680),
-        new("tr_coral", "reef", Rarity.Common, 96),
-        new("tr_seastar", "reef", Rarity.Rare, 286),
-        new("tr_mermaidcomb", "reef", Rarity.Epic, 760),
-        new("tr_ore", "mine", Rarity.Common, 111),
-        new("tr_minerlamp", "mine", Rarity.Rare, 326),
-        new("tr_goldnugget", "mine", Rarity.Epic, 860),
-        new("tr_date", "oasis", Rarity.Common, 114, SkillEffect.Hp),
-        new("tr_oasiswater", "oasis", Rarity.Rare, 334, SkillEffect.Heal),
-        new("tr_mirage", "oasis", Rarity.Epic, 880),
-        new("tr_coconut", "isle", Rarity.Common, 120, SkillEffect.Stamina),
-        new("tr_pirategold", "isle", Rarity.Rare, 350),
-        new("tr_treasuremap", "isle", Rarity.Epic, 920, SkillEffect.Rare),
-        new("tr_incense", "temple", Rarity.Common, 126),
-        new("tr_goldenmask", "temple", Rarity.Rare, 366),
-        new("tr_sunorb", "temple", Rarity.Epic, 960),
-        new("tr_bogpearl", "bog", Rarity.Common, 129),
-        new("tr_witchbrew", "bog", Rarity.Rare, 374, SkillEffect.Mag),
-        new("tr_shadowstone", "bog", Rarity.Epic, 980),
-        new("tr_prism", "crystalcave", Rarity.Common, 135),
-        new("tr_starcrystal", "crystalcave", Rarity.Rare, 390),
-        new("tr_heartcrystal", "crystalcave", Rarity.Epic, 1020),
-        new("tr_frostberry", "glacier", Rarity.Common, 141, SkillEffect.Def),
-        new("tr_mammothtusk", "glacier", Rarity.Rare, 406),
-        new("tr_eternalice", "glacier", Rarity.Epic, 1060),
-        new("tr_obsidian", "volcano", Rarity.Common, 144),
-        new("tr_firepepper", "volcano", Rarity.Rare, 414, SkillEffect.Atk),
-        new("tr_phoenixfeather", "volcano", Rarity.Epic, 1080),
-        new("tr_banner", "citadel", Rarity.Common, 150),
-        new("tr_knightcrest", "citadel", Rarity.Rare, 430),
-        new("tr_royalsceptre", "citadel", Rarity.Epic, 1120),
-        new("tr_cloudcotton", "sky", Rarity.Common, 156),
-        new("tr_skyapple", "sky", Rarity.Rare, 446, SkillEffect.Luck),
-        new("tr_windharp", "sky", Rarity.Epic, 1160),
-        new("tr_ember", "ashland", Rarity.Common, 159),
-        new("tr_dragonscale", "ashland", Rarity.Rare, 454),
-        new("tr_dragonegg", "ashland", Rarity.Epic, 1180),
-        new("tr_snowcrown", "summit", Rarity.Common, 165),
-        new("tr_auroraveil", "summit", Rarity.Rare, 470),
-        new("tr_skythrone", "summit", Rarity.Epic, 1220),
-        new("tr_stardust", "starfall", Rarity.Common, 180),
-        new("tr_cometcake", "starfall", Rarity.Rare, 510, SkillEffect.Xp),
-        new("tr_fallenstar", "starfall", Rarity.Epic, 1320),
+        new("tr_dandelion", "hills", Rarity.Common, 32),
+        new("tr_kite", "hills", Rarity.Rare, 115),
+        new("tr_windchime", "hills", Rarity.Epic, 330),
+        new("tr_nectar", "flowerfield", Rarity.Common, 36, SkillEffect.Food),
+        new("tr_rainbowpetal", "flowerfield", Rarity.Rare, 125),
+        new("tr_fairycrown", "flowerfield", Rarity.Epic, 360),
+        new("tr_owlfeather", "deepwood", Rarity.Common, 42),
+        new("tr_oldmap", "deepwood", Rarity.Rare, 145, SkillEffect.Loot),
+        new("tr_heartwood", "deepwood", Rarity.Epic, 400),
+        new("tr_lilypad", "swamp", Rarity.Common, 45),
+        new("tr_swampberry", "swamp", Rarity.Rare, 150, SkillEffect.Heal),
+        new("tr_froggem", "swamp", Rarity.Epic, 410),
+        new("tr_sporecap", "mushwood", Rarity.Common, 48, SkillEffect.Stamina),
+        new("tr_glowshroom", "mushwood", Rarity.Rare, 160),
+        new("tr_mushkingcrown", "mushwood", Rarity.Epic, 430),
+        new("tr_sandglass", "desert", Rarity.Common, 50),
+        new("tr_cactusfruit", "desert", Rarity.Rare, 165, SkillEffect.Grit),
+        new("tr_sunscarab", "desert", Rarity.Epic, 440),
+        new("tr_coral", "reef", Rarity.Common, 54),
+        new("tr_seastar", "reef", Rarity.Rare, 175),
+        new("tr_mermaidcomb", "reef", Rarity.Epic, 470),
+        new("tr_ore", "mine", Rarity.Common, 60),
+        new("tr_minerlamp", "mine", Rarity.Rare, 190),
+        new("tr_goldnugget", "mine", Rarity.Epic, 510),
+        new("tr_date", "oasis", Rarity.Common, 62, SkillEffect.Hp),
+        new("tr_oasiswater", "oasis", Rarity.Rare, 195, SkillEffect.Heal),
+        new("tr_mirage", "oasis", Rarity.Epic, 520),
+        new("tr_coconut", "isle", Rarity.Common, 64, SkillEffect.Stamina),
+        new("tr_pirategold", "isle", Rarity.Rare, 200),
+        new("tr_treasuremap", "isle", Rarity.Epic, 530, SkillEffect.Rare),
+        new("tr_incense", "temple", Rarity.Common, 66),
+        new("tr_goldenmask", "temple", Rarity.Rare, 205),
+        new("tr_sunorb", "temple", Rarity.Epic, 550),
+        new("tr_bogpearl", "bog", Rarity.Common, 68),
+        new("tr_witchbrew", "bog", Rarity.Rare, 210, SkillEffect.Mag),
+        new("tr_shadowstone", "bog", Rarity.Epic, 560),
+        new("tr_prism", "crystalcave", Rarity.Common, 70),
+        new("tr_starcrystal", "crystalcave", Rarity.Rare, 215),
+        new("tr_heartcrystal", "crystalcave", Rarity.Epic, 570),
+        new("tr_frostberry", "glacier", Rarity.Common, 72, SkillEffect.Def),
+        new("tr_mammothtusk", "glacier", Rarity.Rare, 225),
+        new("tr_eternalice", "glacier", Rarity.Epic, 590),
+        new("tr_obsidian", "volcano", Rarity.Common, 74),
+        new("tr_firepepper", "volcano", Rarity.Rare, 225, SkillEffect.Atk),
+        new("tr_phoenixfeather", "volcano", Rarity.Epic, 590),
+        new("tr_banner", "citadel", Rarity.Common, 76),
+        new("tr_knightcrest", "citadel", Rarity.Rare, 235),
+        new("tr_royalsceptre", "citadel", Rarity.Epic, 610),
+        new("tr_cloudcotton", "sky", Rarity.Common, 78),
+        new("tr_skyapple", "sky", Rarity.Rare, 240, SkillEffect.Luck),
+        new("tr_windharp", "sky", Rarity.Epic, 620),
+        new("tr_ember", "ashland", Rarity.Common, 80),
+        new("tr_dragonscale", "ashland", Rarity.Rare, 245),
+        new("tr_dragonegg", "ashland", Rarity.Epic, 630),
+        new("tr_snowcrown", "summit", Rarity.Common, 82),
+        new("tr_auroraveil", "summit", Rarity.Rare, 250),
+        new("tr_skythrone", "summit", Rarity.Epic, 650),
+        new("tr_stardust", "starfall", Rarity.Common, 88),
+        new("tr_cometcake", "starfall", Rarity.Rare, 265, SkillEffect.Xp),
+        new("tr_fallenstar", "starfall", Rarity.Epic, 690),
     };
 
     public static TreasureDef? Treasure(string? id) => Treasures.FirstOrDefault(t => t.Id == id);
@@ -566,7 +566,7 @@ public static class AdventureCatalog
     };
 
     /// <summary>Lo que te dan por una pieza de equipo que ya no quieres.</summary>
-    public static int GearPrice(GearItem g) => (int)((10 + (g.Level * 2)) * (g.Rarity switch { Rarity.Epic => 3f, Rarity.Rare => 1.8f, _ => 1f }));
+    public static int GearPrice(GearItem g) => (int)((10 + (g.Level * 1.1f)) * (g.Rarity switch { Rarity.Epic => 3f, Rarity.Rare => 1.8f, _ => 1f }));
     public static PlaceDef? Place(string? id) => Places.FirstOrDefault(p => p.Id == id);
 
     public static GearBase? Base(string id) => Bases.FirstOrDefault(b => b.Id == id);
@@ -717,7 +717,7 @@ public sealed partial class AdventureSim
 
     public void SetRole(Role role)
     {
-        if (Away)
+        if (Away || Data.Tower != null)
             return;
         Data.Role = role;
         sim.Touch();
@@ -995,16 +995,20 @@ public sealed partial class AdventureSim
 
         // Preguntas: te pregunta qué hacer de vez en cuando; si no respondes en 15 minutos, decide él.
         var lastAt = adv.Events.FirstOrDefault(e => e.Kind == AdvEventKind.Retreat)?.At ?? (adv.EndUtc - adv.StartUtc).TotalHours;
-        var asks = hours switch { <= 1 => 1, <= 2 => 2, <= 4 => 3, _ => 4 };
+        var asks = hours switch { < 1 => 1, <= 1 => 2, <= 2 => 3, <= 4 => 4, _ => 6 };
         // Las del sitio salen antes que las generales.
         var pool = QuestionCatalog.All.Where(x => x.Place == null || x.Place == place.Id || x.Place == place.SceneId).OrderBy(x => rng.NextDouble() * (x.Place != null ? 0.4 : 1)).ToList();
         for (var q = 0; q < asks; q++)
         {
-            var qAt = lastAt * (0.12 + (0.7 * (q + (rng.NextDouble() * 0.8)) / asks));
-            var window = Math.Min(QuestionCatalog.Window, (lastAt - qAt) * 0.8);
+            var qAt = lastAt * (0.12 + (0.7 * (q + (rng.NextDouble() * 0.3)) / asks));
+
+            // Nunca dos a la vez: cada una acaba antes de que empiece la siguiente.
+            var window = Math.Min(QuestionCatalog.Window, Math.Min(lastAt * 0.45 / asks, (lastAt - qAt) * 0.8));
             if (window >= 0.03)
                 adv.Questions.Add(new AdvQuestion { At = qAt, Deadline = qAt + window, Id = pool[q % pool.Count].Id });
         }
+
+        FillTheWay(adv, place, lastAt);
 
         // Ir a un sitio muy por debajo de su nivel apenas enseña nada.
         if (level > place.Level + 10)
@@ -1015,6 +1019,51 @@ public sealed partial class AdventureSim
         sim.Pet.Sleeping = false;
         sim.Touch();
         return true;
+    }
+
+    /// <summary>
+    /// Rellena los ratos vacíos del camino con encuentros pequeños: criaturas que se asustan, cofrecitos con un par de nueces y descansos.
+    /// El primero llega nada más salir. No dan experiencia, ni tesoros, ni cuentan como victorias.
+    /// </summary>
+    private void FillTheWay(ActiveAdventure adv, PlaceDef place, double end)
+    {
+        // Horas entre una cosa y otra: en un viaje corto se mira más a menudo.
+        var step = adv.Hours switch { < 1 => 0.065, <= 1 => 0.085, <= 2 => 0.12, <= 4 => 0.16, _ => 0.2 };
+        var small = new List<AdvEvent> { new() { At = Math.Min(end * 0.5, 0.02 + (rng.NextDouble() * 0.015)) } };
+        var from = small[0].At;
+        foreach (var to in adv.Events.Select(e => e.At).Append(end).ToList())
+        {
+            var gap = to - from;
+            var n = (int)Math.Round(gap / step) - 1;
+            for (var i = 1; i <= n; i++)
+                small.Add(new AdvEvent { At = from + (gap * (i + ((rng.NextDouble() - 0.5) * 0.5)) / (n + 1)) });
+            from = Math.Max(from, to);
+        }
+
+        // Lo primero que se ve es siempre una criatura; luego, de todo un poco. Y en cada viaje, al menos un cofre.
+        var chest = adv.Events.Any(e => e.Kind == AdvEventKind.Find) ? -1 : small.Count > 1 ? 1 + rng.Next(small.Count - 1) : -1;
+        for (var i = 0; i < small.Count; i++)
+        {
+            var ev = small[i];
+            ev.Small = true;
+            var roll = i == 0 ? 0 : i == chest ? 0.7 : rng.NextDouble();
+            if (roll < 0.6)
+            {
+                ev.Kind = AdvEventKind.Win;
+                ev.Enemy = place.Enemies[rng.Next(place.Enemies.Length)];
+            }
+            else if (roll < 0.85)
+            {
+                ev.Kind = AdvEventKind.Find;
+                ev.Bait = rng.NextDouble() < 0.7 ? "worm" : "dough";
+            }
+            else
+            {
+                ev.Kind = AdvEventKind.Rest;
+            }
+        }
+
+        adv.Events = adv.Events.Concat(small).OrderBy(e => e.At).ToList();
     }
 
     /// <summary>Equipo encontrado: del nivel del sitio, más raro con suerte.</summary>
@@ -1092,10 +1141,10 @@ public sealed partial class AdventureSim
 
         var xpWin = 6 + (place.Level * 2);
         // La experiencia de las preguntas ya lleva sus bonus: se suma aparte para no multiplicarla dos veces.
-        var xp = done.Sum(e => e.Kind switch { AdvEventKind.Win => xpWin, AdvEventKind.Find => 3, AdvEventKind.Lose => 0, AdvEventKind.Choice => 0, _ => 2 });
+        var xp = done.Where(e => !e.Small).Sum(e => e.Kind switch { AdvEventKind.Win => xpWin, AdvEventKind.Find => 3, AdvEventKind.Lose => 0, AdvEventKind.Choice => 0, _ => 2 });
         var choiceXp = done.Where(e => e.Kind == AdvEventKind.Choice).Sum(e => e.Xp);
         if (Level(a.Role) > place.Level + 10)
-            xp = Math.Max(done.Count > 0 ? 1 : 0, xp / 3);
+            xp = Math.Max(done.Any(e => !e.Small) ? 1 : 0, xp / 3);
         a.Xp = (int)(xp * (1 + FormBonus(a.Role) + (Effect(a.Role, SkillEffect.Xp) / 100))) + choiceXp;
         a.Events = done;
         a.Wounds = done.Count(e => (e.Kind == AdvEventKind.Lose || e.Hurt) && !e.Healed);
@@ -1451,6 +1500,18 @@ public sealed partial class AdventureSim
         var paissaFound = a.Outcome == AdvOutcome.Fail ? null : a.Events.Select(e => e.Paissa).FirstOrDefault(x => x != null && !Data.PaissaParts.Contains(x));
         if (paissaFound is { } pf && !sim.Garden.Data.Butler)
             Data.PaissaParts.Add(pf);
+        var tackle = (Baits: (Dictionary<string, int>?)null, Rod: (string?)null);
+        string? netFound = null;
+        if (a.Outcome != AdvOutcome.Fail && (a.Outcome != AdvOutcome.Recalled || a.Hours >= AdventureCatalog.MinCountedHours))
+        {
+            var (level, won) = (AdventureCatalog.Place(a.Place)?.Level ?? 1, a.Outcome == AdvOutcome.Success);
+            tackle = sim.Lake.FindTackle(level, a.Hours, won, rng);
+
+            // Como mucho, una de las dos por viaje.
+            if (tackle.Rod == null)
+                netFound = sim.Woods.FindNet(level, a.Hours, won, rng);
+        }
+
         var xp = a.Outcome == AdvOutcome.Fail ? a.Xp / 3 : a.Xp;
         Data.Xp[a.Role] = Math.Min(AdventureCatalog.XpFor(AdventureCatalog.MaxLevel), Data.Xp.GetValueOrDefault(a.Role) + xp);
         // Salir y hacerle volver al momento no cuenta como viaje (para las diarias y los logros de viajes).
@@ -1462,7 +1523,19 @@ public sealed partial class AdventureSim
             Data.PlacesDone.Add(a.Place);
         }
 
-        Data.WinsTotal += a.Events.Count(e => e.Kind == AdvEventKind.Win);
+        // Los cofrecitos del camino traen cebo sencillo para pescar, nunca nueces.
+        if (a.Outcome != AdvOutcome.Fail)
+        {
+            foreach (var bait in a.Events.Where(e => e.Bait != null).Select(e => e.Bait!))
+            {
+                var baits = tackle.Baits ?? new();
+                baits[bait] = baits.GetValueOrDefault(bait) + 1;
+                sim.Lake.AddBait(bait, 1);
+                tackle.Baits = baits;
+            }
+        }
+
+        Data.WinsTotal += a.Events.Count(e => e.Kind == AdvEventKind.Win && !e.Small);
         CountBestiary(a);
         Data.TreasuresFound += treasures.Count;
         foreach (var t in treasures)
@@ -1510,7 +1583,7 @@ public sealed partial class AdventureSim
             Outcome = a.Outcome,
             Xp = xp,
             LevelsGained = Level(a.Role) - level0,
-            Wins = a.Events.Count(e => e.Kind == AdvEventKind.Win),
+            Wins = a.Events.Count(e => e.Kind == AdvEventKind.Win && !e.Small),
             Losses = a.Events.Count(e => e.Kind == AdvEventKind.Lose),
             Loot = loot,
             Treasures = treasures,
@@ -1518,6 +1591,9 @@ public sealed partial class AdventureSim
             Furniture = furnFound,
             // Si ya tiene al Paissa, el objeto no se guarda: tampoco se enseña.
             Paissa = sim.Garden.Data.Butler ? null : paissaFound,
+            Baits = tackle.Baits is { Count: > 0 } ? tackle.Baits : null,
+            Rod = tackle.Rod,
+            Net = netFound,
             GearLeft = gearLeft,
             BackUtc = sim.Now,
             Love = pet.Affection - before,

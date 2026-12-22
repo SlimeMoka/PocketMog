@@ -16,7 +16,7 @@ namespace PocketMog.UI;
 public sealed class NewsWindow : Window
 {
     /// <summary>Versiones con notas, de la más nueva a la más antigua (news.{versión}.new / news.{versión}.nerf).</summary>
-    public static readonly string[] Versions = { "0.1.5.2", "0.1.5.1", "0.1.5.0", "0.1.4.1", "0.1.4.0", "0.1.3.3", "0.1.3.2", "0.1.3.1", "0.1.3.0", "0.1.2.4", "0.1.2.3", "0.1.2.2", "0.1.2.1", "0.1.2.0", "0.1.1.5", "0.1.1.4", "0.1.1.3", "0.1.1.2", "0.1.1.1", "0.1.1.0", "0.1.0.9", "0.1.0.8", "0.1.0.7", "0.1.0.6", "0.1.0.5" };
+    public static readonly string[] Versions = { "0.1.5.3", "0.1.5.2", "0.1.5.1", "0.1.5.0", "0.1.4.1", "0.1.4.0", "0.1.3.3", "0.1.3.2", "0.1.3.1", "0.1.3.0", "0.1.2.4", "0.1.2.3", "0.1.2.2", "0.1.2.1", "0.1.2.0", "0.1.1.5", "0.1.1.4", "0.1.1.3", "0.1.1.2", "0.1.1.1", "0.1.1.0", "0.1.0.9", "0.1.0.8", "0.1.0.7", "0.1.0.6", "0.1.0.5" };
 
     private static readonly Vector4 Nerf = new(1f, 0.65f, 0.3f, 1f);
 
@@ -64,6 +64,7 @@ public sealed class NewsWindow : Window
 
     public override void Draw()
     {
+        UiKit.WindowBack();
         using var wrapAll = ImRaii.TextWrapPos(0);
         UpdateBanner(plugin);
         ImGui.TextColored(Dim, Loc.T("news.installed", Installed));
@@ -74,7 +75,7 @@ public sealed class NewsWindow : Window
             if (!Loc.Has($"news.{v}.new") && !Loc.Has($"news.{v}.nerf"))
                 continue;
             var title = Loc.T("news.version", v) + (v == Installed ? "  " + Loc.T("news.yours") : string.Empty);
-            if (!ImGui.CollapsingHeader(title + "##" + v, i == 0 || v == Installed ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None))
+            if (!UiKit.PlateHeader("news" + v, title, FontAwesomeIcon.Newspaper, i == 0 || v == Installed))
                 continue;
             using var indent = ImRaii.PushIndent();
             Lines($"news.{v}.new", "news.new", Good);
@@ -113,6 +114,6 @@ public sealed class NewsWindow : Window
             Plugin.PluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.UpdateablePlugins, "Pocket Mog");
         if (ImGui.IsItemHovered())
             UiKit.WrapTip(Loc.T("news.update_tip"));
-        ImGui.Separator();
+        UiKit.Line();
     }
 }

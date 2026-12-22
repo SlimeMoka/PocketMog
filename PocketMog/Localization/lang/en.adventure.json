@@ -13,7 +13,7 @@
     "adv.sub_bag": "Bag",
 
     "adv.where": "Where are we going?",
-    "adv.rec_level": "(level {0})",
+    "adv.rec_level": "Recommended level: {0}",
     "adv.easy": "Easy",
     "adv.fair": "Fair",
     "adv.hard": "Hard",

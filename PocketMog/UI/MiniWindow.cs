@@ -86,7 +86,7 @@ public sealed class MiniWindow : Window
         var sceneHeight = avail.Y - GrabStrip(scale);
         var service = plugin.Service;
 
-        if (RoomView.Draw(plugin, new Vector2(avail.X, sceneHeight), Config.MiniShowRoom, (Config.MiniShowRoom ? 1f : 1.1f) * scale, "##minimog", zoom))
+        if (RoomView.Draw(plugin, new Vector2(avail.X, sceneHeight), Config.MiniShowRoom, (Config.MiniShowRoom ? 0.9f : 1.1f) * scale, "##minimog", zoom))
             service.Sim.Caress();
 
         // La escena es un botón: mientras se pulsa, la ventana no cuenta como «señalada» sin este permiso.
@@ -165,7 +165,7 @@ public sealed class MiniWindow : Window
                 ImGui.TextColored(new Vector4(1f, 0.65f, 0.3f, 1f), Loc.T("mini.move_through"));
             ImGui.TextDisabled(Loc.T("mini.tip"));
             ImGui.PopTextWrapPos();
-            if (ImGui.Button(Loc.T("mini.move_ok")))
+            if (UiKit.Button(Loc.T("mini.move_ok")))
             {
                 Config.MiniHintSeen = true;
                 Config.Save();
@@ -193,9 +193,7 @@ public sealed class MiniWindow : Window
         {
             var a = pos + new Vector2(i * (w + gap), 0);
             var b = a + new Vector2(w, height * 0.55f);
-            dl.AddRectFilled(a, b, Vg.Col(40, 30, 30, 160), 3);
-            var fill = a + new Vector2(w * Math.Clamp(values[i] / 100f, 0, 1), height * 0.55f);
-            dl.AddRectFilled(a, fill, Bars.ColorFor(i, values[i]), 3);
+            NeedPainter.Tube(dl, a, b, Bars.ColorFor(i, values[i]), values[i] / 100f, 0, (float)ImGui.GetTime(), i);
         }
 
         ImGui.Dummy(new Vector2(width, height));

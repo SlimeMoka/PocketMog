@@ -73,11 +73,11 @@ public sealed class AchievementToast : Window
         if (current is not { } a)
             return;
         var scale = ImGuiHelpers.GlobalScale;
-        var size = 64 * scale;
+        var size = 78 * scale;
         var pos = ImGui.GetCursorScreenPos();
         ImGui.Dummy(new Vector2(size));
         var pop = (float)Math.Min(1, (DateTime.UtcNow - shownUtc).TotalSeconds * 4);
-        Medal(ImGui.GetWindowDrawList(), pos + new Vector2(size / 2), size * 0.45f * (0.6f + (0.4f * pop)), a, false);
+        AchievementPainter.Medal(ImGui.GetWindowDrawList(), pos + new Vector2(size / 2), size * 0.45f * (0.6f + (0.4f * pop)), a, false, (float)ImGui.GetTime());
 
         ImGui.SameLine();
         ImGui.BeginGroup();
@@ -87,7 +87,7 @@ public sealed class AchievementToast : Window
         ImGui.SetWindowFontScale(1f);
         ImGui.TextColored(TierColor(a.Tier), Loc.T($"achv.tier{(int)a.Tier}"));
         var name = plugin.Service.Sim.Pet.Name;
-        var rewards = Catalog.RewardsOf(a.Id).Select(r => r.Kind == ItemKind.Title ? Loc.T(r.NameKey, name) : Loc.T(r.NameKey)).ToList();
+        var rewards = AchievementRewards.Names(a.Id, name);
         if (rewards.Count > 0)
             ImGui.TextColored(new Vector4(0.6f, 0.95f, 0.6f, 1), Loc.T("achv.reward", string.Join(", ", rewards)));
         ImGui.EndGroup();
@@ -99,47 +99,5 @@ public sealed class AchievementToast : Window
         Tier.Silver => new Vector4(0.78f, 0.82f, 0.88f, 1f),
         Tier.Gold => new Vector4(1f, 0.82f, 0.3f, 1f),
         _ => new Vector4(0.72f, 0.9f, 1f, 1f),
-    };
-
-    /// <summary>Medalla redonda del color del nivel con el símbolo del logro.</summary>
-    public static void Medal(ImDrawListPtr dl, Vector2 center, float radius, AchievementDef a, bool locked)
-    {
-        var tier = Vg.Col(TierColor(a.Tier));
-        var fill = locked ? Vg.Col(70, 65, 80) : tier;
-        var ring = locked ? Vg.Col(110, 105, 120) : Vg.Darken(tier, 0.35f);
-        dl.AddCircleFilled(center, radius, fill, 32);
-        dl.AddCircle(center, radius, ring, 32, Math.Max(1.5f, radius * 0.12f));
-        dl.AddCircle(center, radius * 0.78f, Vg.WithAlpha(Vg.Col(255, 255, 255), locked ? 0.15f : 0.45f), 32, 1);
-
-        var icon = locked && a.Hidden ? FontAwesomeIcon.Question : IconFor(a.Badge);
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-        {
-            var s = icon.ToIconString();
-            var fontSize = radius * 0.95f;
-            var ts = ImGui.CalcTextSize(s) * (fontSize / ImGui.GetFontSize());
-            dl.AddText(ImGui.GetFont(), fontSize, center - (ts / 2), locked ? Vg.Col(150, 145, 160) : Vg.Col(70, 45, 25), s);
-        }
-    }
-
-    private static FontAwesomeIcon IconFor(Badge badge) => badge switch
-    {
-        Badge.Egg => FontAwesomeIcon.Egg,
-        Badge.Food => FontAwesomeIcon.Utensils,
-        Badge.Play => FontAwesomeIcon.Smile,
-        Badge.Clean => FontAwesomeIcon.Bath,
-        Badge.Heart => FontAwesomeIcon.Heart,
-        Badge.Moon => FontAwesomeIcon.Moon,
-        Badge.Shop => FontAwesomeIcon.ShoppingCart,
-        Badge.Star => FontAwesomeIcon.Star,
-        Badge.Sword => FontAwesomeIcon.Shield,
-        Badge.Coin => FontAwesomeIcon.Coins,
-        Badge.Calendar => FontAwesomeIcon.CalendarAlt,
-        Badge.Medal => FontAwesomeIcon.Medal,
-        Badge.Crown => FontAwesomeIcon.Crown,
-        Badge.Game => FontAwesomeIcon.Gamepad,
-        Badge.Leaf => FontAwesomeIcon.Leaf,
-        Badge.Skull => FontAwesomeIcon.Skull,
-        Badge.Medicine => FontAwesomeIcon.Pills,
-        _ => FontAwesomeIcon.Trophy,
     };
 }

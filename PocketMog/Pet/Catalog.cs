@@ -31,6 +31,15 @@ public enum Slot
 
     /// <summary>Esquina de abajo a la derecha, delante de todo (algunas camas bajas).</summary>
     FloorFront,
+
+    // Sitios de más de la casa ancha (ver FurnitureSpots). Siempre al final: se guardan en la partida.
+    WallFarLeft,
+    WallFarRight,
+    CeilingLeft,
+    CeilingRight,
+    FloorFarLeft,
+    FloorFarRight,
+    FloorBackRight,
 }
 
 /// <summary>Parte del moogle que cambia una skin.</summary>
@@ -210,14 +219,14 @@ public static class Catalog
         new("toy_yarn", ItemKind.Toy, 100) { Happy = 16, Energy = 6 },
         new("toy_bubbles", ItemKind.Toy, 160) { Happy = 18, Energy = 5 },
         new("toy_plush", ItemKind.Toy, 260) { Happy = 22, Energy = 3 },
-        new("toy_drum", ItemKind.Toy, 330) { Happy = 24, Energy = 10 },
+        new("toy_drum", ItemKind.Toy, 330) { Happy = 26, Energy = 6 },
         new("toy_kite", ItemKind.Toy, 360) { Happy = 30, Energy = 8 },
         new("toy_duck", ItemKind.Toy, 0) { Happy = 25, Energy = 4, Achievement = "clean_25" },
 
         // Bazar Kupo.
         new("toy_balloon", ItemKind.Toy, 0) { StampPrice = 12, Happy = 26, Energy = 3 },
         new("toy_wand", ItemKind.Toy, 0) { StampPrice = 15, Happy = 30, Energy = 5 },
-        new("toy_rocket", ItemKind.Toy, 0) { StampPrice = 20, Happy = 34, Energy = 12 },
+        new("toy_rocket", ItemKind.Toy, 0) { StampPrice = 20, Happy = 36, Energy = 7 },
     };
 
     public static readonly ItemDef[] Furniture =
@@ -251,6 +260,14 @@ public static class Catalog
         new("furn_poster", ItemKind.Furniture, 180) { Slot = Slot.WallRight },
         new("furn_plantshelf", ItemKind.Furniture, 230) { Slot = Slot.WallRight, HealthBoost = 0.02f },
         new("furn_trophy", ItemKind.Furniture, 0) { Slot = Slot.WallRight, Achievement = "fish_20" },
+        new("furn_lake_tank", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, Achievement = "lake_species_36" },
+        new("furn_platinum_fish", ItemKind.Furniture, 0) { Slot = Slot.WallRight, Achievement = "lake_platinum" },
+        new("furn_bug_case", ItemKind.Furniture, 0) { Slot = Slot.WallLeft, Achievement = "woods_species_40" },
+        new("furn_firefly_jar", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "woods_platinum" },
+        new("furn_stove", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "cook_100" },
+        new("furn_beast_case", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, Achievement = "bestiary_gold" },
+        new("furn_tower_model", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "tower_30" },
+        new("furn_treasure", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, Achievement = "adv_treasures_all" },
         new("furn_banner", ItemKind.Furniture, 0) { Slot = Slot.WallRight, Achievement = "raid_10" },
         new("furn_rug_round", ItemKind.Furniture, 160) { Slot = Slot.Rug },
         new("furn_rug_star", ItemKind.Furniture, 260) { Slot = Slot.Rug, HappySave = 0.02f },
@@ -416,6 +433,8 @@ public static class Catalog
         new("wing_ice", ItemKind.Skin, 520) { Part = SkinPart.Wings },
         new("wing_dragon", ItemKind.Skin, 0) { Part = SkinPart.Wings, Achievement = "form_mage" },
         new("wing_crystal", ItemKind.Skin, 0) { Part = SkinPart.Wings, Achievement = "backgrounds_10" },
+        new("wing_leaf", ItemKind.Skin, 0) { Part = SkinPart.Wings, Achievement = "form_gardener" },
+        new("wing_heart", ItemKind.Skin, 0) { Part = SkinPart.Wings, Achievement = "form_sweetheart" },
         new("wing_fire", ItemKind.Skin, 0) { Part = SkinPart.Wings, Achievement = "flight_15" },
 
         new("hat_none", ItemKind.Skin, 0) { Part = SkinPart.Hat },
@@ -447,6 +466,11 @@ public static class Catalog
         new("hat_sprout", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "garden_plant_1" },
         new("hat_gardener", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "garden_harvest_10" },
         new("hat_graduation", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "memory_hard" },
+        new("hat_jester", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "form_playful" },
+        new("hat_bucket", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "lake_zones" },
+        new("hat_explorer", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "woods_zones" },
+        new("hat_feather", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "adv_trips_25" },
+        new("hat_seasons", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "season_all" },
         new("hat_headband", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "whack_40" },
 
         new("acc_none", ItemKind.Skin, 0) { Part = SkinPart.Accessory },
@@ -468,6 +492,10 @@ public static class Catalog
         new("acc_backpack", ItemKind.Skin, 360) { Part = SkinPart.Accessory },
         new("acc_umbrella", ItemKind.Skin, 340) { Part = SkinPart.Accessory },
         new("acc_leafscarf", ItemKind.Skin, 0) { Part = SkinPart.Accessory, Achievement = "garden_cure_10" },
+        new("acc_plush", ItemKind.Skin, 0) { Part = SkinPart.Accessory, Achievement = "form_classic" },
+        new("acc_sword", ItemKind.Skin, 0) { Part = SkinPart.Accessory, Achievement = "form_adventurer" },
+        new("acc_basket", ItemKind.Skin, 0) { Part = SkinPart.Accessory, Achievement = "orders_50" },
+        new("acc_cape", ItemKind.Skin, 0) { Part = SkinPart.Accessory, Achievement = "adv_wins_1000" },
         new("acc_wateringcan", ItemKind.Skin, 0) { Part = SkinPart.Accessory, Achievement = "garden_water_100" },
 
         new("outfit_none", ItemKind.Skin, 0) { Part = SkinPart.Outfit },
@@ -497,6 +525,7 @@ public static class Catalog
         new("outfit_ninja", ItemKind.Skin, 600) { Part = SkinPart.Outfit },
         new("outfit_royal", ItemKind.Skin, 1150) { Part = SkinPart.Outfit },
         new("outfit_gardener", ItemKind.Skin, 0) { Part = SkinPart.Outfit, Achievement = "garden_plant_50" },
+        new("outfit_fruit", ItemKind.Skin, 0) { Part = SkinPart.Outfit, Achievement = "orchard_kinds_5" },
         new("outfit_angler", ItemKind.Skin, 0) { Part = SkinPart.Outfit, Achievement = "fish_20" },
     };
 
@@ -567,6 +596,14 @@ public static class Catalog
         new("title_friend_momimo", ItemKind.Title, 0) { Achievement = "friend_momimo" },
         new("title_friend_pomkin", ItemKind.Title, 0) { Achievement = "friend_pomkin" },
         new("title_friend_moppo", ItemKind.Title, 0) { Achievement = "friend_moppo" },
+        new("title_friend_mogferro", ItemKind.Title, 0) { Achievement = "friend_mogferro" },
+        new("title_friend_relikupo", ItemKind.Title, 0) { Achievement = "friend_relikupo" },
+        new("title_lake", ItemKind.Title, 0) { Achievement = "lake_100" },
+        new("title_fishlegend", ItemKind.Title, 0) { Achievement = "lake_species_all" },
+        new("title_woods", ItemKind.Title, 0) { Achievement = "woods_100" },
+        new("title_buglegend", ItemKind.Title, 0) { Achievement = "woods_species_all" },
+        new("title_skyward", ItemKind.Title, 0) { Achievement = "tower_50" },
+        new("title_starkeeper", ItemKind.Title, 0) { Achievement = "tower_100" },
         new("title_little", ItemKind.Title, 0) { Achievement = "hatch" },
         new("title_cuddly", ItemKind.Title, 0) { Achievement = "pet_25" },
         new("title_glutton", ItemKind.Title, 0) { Achievement = "feed_500" },
@@ -593,6 +630,11 @@ public static class Catalog
         new("title_bard", ItemKind.Title, 0) { Achievement = "form_bard" },
         new("title_sleepyhead", ItemKind.Title, 0) { Achievement = "form_dreamer" },
         new("title_archmage", ItemKind.Title, 0) { Achievement = "form_mage" },
+        new("title_timeless", ItemKind.Title, 0) { Achievement = "form_classic" },
+        new("title_mischief", ItemKind.Title, 0) { Achievement = "form_playful" },
+        new("title_intrepid", ItemKind.Title, 0) { Achievement = "form_adventurer" },
+        new("title_orchard", ItemKind.Title, 0) { Achievement = "form_gardener" },
+        new("title_sweetheart", ItemKind.Title, 0) { Achievement = "form_sweetheart" },
         new("title_pilot", ItemKind.Title, 0) { Achievement = "flight_15" },
         new("title_maestro", ItemKind.Title, 0) { Achievement = "simon_8" },
         new("title_hardcore", ItemKind.Title, 0) { Achievement = "games_hard_10" },
@@ -650,16 +692,22 @@ public static class Catalog
         new("dish_veggie_soup", ItemKind.Food, 0) { Homemade = true, Hunger = 45, Happy = 8, Health = 12 },
         new("dish_tomato_salad", ItemKind.Food, 0) { Homemade = true, Hunger = 25, Happy = 6, Health = 18 },
         new("dish_farm_stew", ItemKind.Food, 0) { Homemade = true, Hunger = 60, Happy = 12, Energy = 6 },
-        new("dish_fruit_tart", ItemKind.Food, 0) { Homemade = true, Hunger = 22, Happy = 30, Health = 2, Sweet = true },
+        new("dish_fruit_tart", ItemKind.Food, 0) { Homemade = true, Hunger = 30, Happy = 34, Health = 3, Sweet = true },
         new("dish_orange_juice", ItemKind.Food, 0) { Homemade = true, Hunger = 6, Happy = 8, Energy = 22, CooldownHours = 2 },
-        new("dish_eggplant_gratin", ItemKind.Food, 0) { Homemade = true, Hunger = 55, Happy = 18, Health = 8 },
-        new("dish_royal_parfait", ItemKind.Food, 0) { Homemade = true, Hunger = 18, Happy = 42, Health = 3, Sweet = true },
-        new("dish_mandrake_curry", ItemKind.Food, 0) { Homemade = true, Hunger = 75, Happy = 22, Health = 10, Energy = 12 },
-        new("dish_melon_sorbet", ItemKind.Food, 0) { Homemade = true, Hunger = 10, Happy = 35, Energy = 14, Sweet = true },
-        new("dish_pineapple_rice", ItemKind.Food, 0) { Homemade = true, Hunger = 60, Happy = 16, Health = 6 },
+        new("dish_fish_skewers", ItemKind.Food, 0) { Homemade = true, Hunger = 48, Happy = 14, Energy = 8 },
+        new("dish_kupo_rolls", ItemKind.Food, 0) { Homemade = true, Hunger = 38, Happy = 22, Health = 6 },
+        new("dish_lake_soup", ItemKind.Food, 0) { Homemade = true, Hunger = 62, Happy = 14, Health = 12 },
+        new("dish_lemon_trout", ItemKind.Food, 0) { Homemade = true, Hunger = 45, Happy = 20, Health = 14 },
+        new("dish_salmon_pie", ItemKind.Food, 0) { Homemade = true, Hunger = 70, Happy = 22, Health = 4 },
+        new("dish_captain_stew", ItemKind.Food, 0) { Homemade = true, Hunger = 80, Happy = 28, Health = 10, Energy = 10 },
+        new("dish_eggplant_gratin", ItemKind.Food, 0) { Homemade = true, Hunger = 60, Happy = 22, Health = 14, Energy = 8 },
+        new("dish_royal_parfait", ItemKind.Food, 0) { Homemade = true, Hunger = 25, Happy = 45, Health = 5, Energy = 8, Sweet = true },
+        new("dish_mandrake_curry", ItemKind.Food, 0) { Homemade = true, Hunger = 85, Happy = 30, Health = 18, Energy = 45, CooldownHours = 6 },
+        new("dish_melon_sorbet", ItemKind.Food, 0) { Homemade = true, Hunger = 12, Happy = 40, Energy = 35, CooldownHours = 5, Sweet = true },
+        new("dish_pineapple_rice", ItemKind.Food, 0) { Homemade = true, Hunger = 65, Happy = 24, Health = 10, Energy = 10 },
         new("dish_spring_salad", ItemKind.Food, 0) { Homemade = true, Hunger = 30, Happy = 14, Health = 16 },
         new("dish_summer_skewers", ItemKind.Food, 0) { Homemade = true, Hunger = 50, Happy = 16, Energy = 6 },
-        new("dish_pumpkin_soup", ItemKind.Food, 0) { Homemade = true, Hunger = 55, Happy = 18, Health = 8 },
+        new("dish_pumpkin_soup", ItemKind.Food, 0) { Homemade = true, Hunger = 62, Happy = 24, Health = 14 },
         new("dish_winter_hotpot", ItemKind.Food, 0) { Homemade = true, Hunger = 65, Happy = 16, Health = 10, Energy = 8 },
     };
 

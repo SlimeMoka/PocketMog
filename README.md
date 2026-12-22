@@ -47,25 +47,32 @@
 - **Casa**: coloca muebles. Algunos tienen efectos: las camas y los sofás le ayudan a recuperar energía más rápido.
 - **Diarias**: tareas que se renuevan con el reinicio diario de FFXIV y dan **sellos kupo** para el **Bazar Kupo**, con objetos especiales.
 - **Hallazgos por mapa**: cada mapa esconde objetos que solo se consiguen encontrándolos.
-- **Logros**: unos 150, en bronce, plata, oro y platino (algunos ocultos), que desbloquean ropa, muebles, fondos y títulos.
+- **Logros**: 244, en bronce, plata, oro y platino (algunos ocultos), que desbloquean ropa, muebles, fondos y títulos.
 
 #### Huerto
 
-Planta, riega (la lluvia del juego lo riega sola), cura las plagas, abona, cosecha y vende tus cultivos. Cada acción gasta energía del moogle. Al trabajar sube tu **nivel de granjero** y ganas puntos para un **árbol de habilidades** con tres ramas (cultivo, comercio y resistencia): elige tu estilo, porque no se puede tener todo.
+Planta, riega (la lluvia del juego lo riega sola), cura las plagas, abona, cosecha y vende tus cultivos. Cada acción gasta energía del moogle. Al trabajar sube tu **nivel de granjero** y ganas puntos para un **árbol de habilidades** con cuatro ramas (cultivo, comercio, resistencia y protección): elige tu estilo, porque no se puede tener todo.
 
 #### Aventuras
 
-Desde que es niño, tu moogle puede irse de aventura como los empleados del juego, y sigue avanzando con el juego cerrado. Elige uno de los 6 sitios y cuánto tiempo (de 30 minutos a 8 horas). Mientras está fuera lo ves en el sitio con la luz de la hora: camina, pelea con criaturas, abre cofres y te lo va contando. Tiene **5 roles** (tanque, sanador, cuerpo a cuerpo, a distancia y mago), cada uno con su propio nivel, una **especialización** a elegir entre dos y un **árbol de habilidades**. Vuelve con experiencia, **equipo** que se ve puesto en la aventura y **tesoros** para vender, pero también cansado y con hambre (y herido si le ha ido mal).
+Desde que es niño, tu moogle puede irse de aventura como los empleados del juego, y sigue avanzando con el juego cerrado. Elige uno de los 26 sitios y cuánto tiempo (de 30 minutos a 8 horas). Mientras está fuera lo ves en el sitio con la luz de la hora: camina, pelea con criaturas, abre cofres y te lo va contando. Tiene **5 roles** (tanque, sanador, cuerpo a cuerpo, a distancia y mago), cada uno con su propio nivel, una **especialización** a elegir entre dos y un **árbol de habilidades**. Vuelve con experiencia, **equipo** que se ve puesto en la aventura y **tesoros** para vender, pero también cansado y con hambre (y herido si le ha ido mal).
 
 #### Minijuegos
 
-Siete minijuegos con tres dificultades: atrapa nueces, trile de pompones, melodía kupo, vuelo kupo, pesca, memoria y aplasta topos.
+Siete minijuegos con tres dificultades y tres estrellas: atrapa nueces, trile de pompones, melodía kupo, vuelo kupo, la tarta gigante, parejas y escondite kupo. Además, **tenis moguero** y **ahorcado** contra un **bot** con un moogle inventado.
 
-#### Juegos con tu party
+#### Pueblo y torre
+
+- **Lago Moguri**: pesca 108 peces en 12 zonas, con cañas y cebos.
+- **Bosques Moguris**: caza 120 bichos en 12 bosques con tu red.
+- **Encargos**: tus vecinos te piden cosechas, platos y peces, y premian vuestra amistad.
+- **Torre del Pompón**: cien pisos con combates por turnos, jefes y cofres.
+
+#### Con tu party
 
 - **Sincroniza** tu moogle con un compañero de party que también tenga Pocket Mog. Solo se enlaza cuando **los dos** pulsáis «Sincronizar».
 - Su moogle **visita tu casa**: pasean juntos y charlan con frases que cambian según vuestros muebles, casas, ropa, personalidad y la hora.
-- **Tenis moguero** y **ahorcado a dos**, por turnos, contra tu compañero o contra un **bot** con un moogle inventado.
+- Las partidas entre jugadores están apagadas en esta versión.
 
 #### Privacidad
 
@@ -151,25 +158,32 @@ Pocket Mog está **en beta**: todas sus versiones son de prueba, se siguen añad
 - **Home**: place furniture. Some pieces have effects: beds and sofas help it recover energy faster.
 - **Dailies**: tasks that reset with the FFXIV daily reset and give **kupo stamps** for the **Kupo Bazaar**, which sells special items.
 - **Map finds**: every map hides items you can only get by finding them.
-- **Achievements**: about 150, in bronze, silver, gold and platinum (some hidden), unlocking outfits, furniture, backgrounds and titles.
+- **Achievements**: 244, in bronze, silver, gold and platinum (some hidden), unlocking outfits, furniture, backgrounds and titles.
 
 #### Garden
 
-Plant, water (in-game rain waters it for you), cure pests, fertilise, harvest and sell your crops. Every action uses your moogle's energy. Working raises your **farmer level** and earns points for a **skill tree** with three branches (growing, trading and stamina): pick your build, because you cannot have everything.
+Plant, water (in-game rain waters it for you), cure pests, fertilise, harvest and sell your crops. Every action uses your moogle's energy. Working raises your **farmer level** and earns points for a **skill tree** with four branches (growing, trading, stamina and protection): pick your build, because you cannot have everything.
 
 #### Adventures
 
-From the child stage on, your moogle can go on adventures like the game's retainers, and they keep going with the game closed. Pick one of 6 places and how long (30 minutes to 8 hours). While it is away you see it there, lit by the time of day: it walks, fights creatures, opens chests and tells you about it. It has **5 roles** (tank, healer, melee, ranged and caster), each with its own level, a **specialization** to pick from two and a **skill tree**. It comes back with experience, **gear** you can see on it during adventures and **treasures** to sell, but also tired and hungry (and hurt if it went badly).
+From the child stage on, your moogle can go on adventures like the game's retainers, and they keep going with the game closed. Pick one of 26 places and how long (30 minutes to 8 hours). While it is away you see it there, lit by the time of day: it walks, fights creatures, opens chests and tells you about it. It has **5 roles** (tank, healer, melee, ranged and caster), each with its own level, a **specialization** to pick from two and a **skill tree**. It comes back with experience, **gear** you can see on it during adventures and **treasures** to sell, but also tired and hungry (and hurt if it went badly).
 
 #### Minigames
 
-Seven minigames with three difficulties: nut catch, pompom cups, kupo melody, kupo flight, fishing, memory and whack-a-mole.
+Seven minigames with three difficulties and three stars: nut catch, pompom cups, kupo melody, kupo flight, the giant cake, pairs and kupo hide-and-seek. Plus **moogle tennis** and **hangman** against a **bot** with a made-up moogle.
 
-#### Party games
+#### Village and tower
+
+- **Lake Moguri**: catch 108 fish in 12 spots, with rods and baits.
+- **Moguri Woods**: hunt 120 bugs in 12 woods with your net.
+- **Orders**: your neighbors ask for crops, dishes and fish, and reward your friendship.
+- **The Pompom Tower**: a hundred floors with turn-based fights, bosses and chests.
+
+#### With your party
 
 - **Sync** your moogle with a party member who also has Pocket Mog. It only links when **both** of you press "Sync".
 - Their moogle **visits your home**: they wander together and chat with lines that change with your furniture, homes, outfits, personalities and the time of day.
-- **Moogle tennis** and **two-player hangman**, turn based, against your party member or against a **bot** with a made-up moogle.
+- Games between players are off in this version.
 
 #### Privacy
 

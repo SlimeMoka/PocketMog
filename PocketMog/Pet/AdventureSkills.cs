@@ -77,13 +77,13 @@ public static class SkillCatalog
     public static readonly SpecDef[] Specs =
     {
         new("paladin", Role.Tank, new[] { (SkillEffect.Def, 8f), (SkillEffect.Mend, 20f), (SkillEffect.Heal, 15f) }),
-        new("warrior", Role.Tank, new[] { (SkillEffect.Hp, 8f), (SkillEffect.Atk, 6f) }),
+        new("warrior", Role.Tank, new[] { (SkillEffect.Hp, 8f), (SkillEffect.Atk, 6f), (SkillEffect.Loot, 8f) }),
         new("whitemage", Role.Healer, new[] { (SkillEffect.Mag, 8f), (SkillEffect.Mend, 15f), (SkillEffect.Heal, 15f) }),
         new("astrologian", Role.Healer, new[] { (SkillEffect.Luck, 12f), (SkillEffect.Rare, 6f) }),
         new("monk", Role.Melee, new[] { (SkillEffect.Atk, 8f), (SkillEffect.Win, 2f) }),
         new("ninja", Role.Melee, new[] { (SkillEffect.Luck, 8f), (SkillEffect.Loot, 8f) }),
-        new("bard", Role.Ranged, new[] { (SkillEffect.Luck, 8f), (SkillEffect.Xp, 6f) }),
-        new("machinist", Role.Ranged, new[] { (SkillEffect.Atk, 10f), (SkillEffect.Win, 1f) }),
+        new("bard", Role.Ranged, new[] { (SkillEffect.Luck, 8f), (SkillEffect.Xp, 6f), (SkillEffect.Win, 7f) }),
+        new("machinist", Role.Ranged, new[] { (SkillEffect.Atk, 10f), (SkillEffect.Win, 4f) }),
         new("blackmage", Role.Caster, new[] { (SkillEffect.Mag, 12f) }),
         new("summoner", Role.Caster, new[] { (SkillEffect.Mag, 6f), (SkillEffect.Win, 2f) }),
     };
@@ -102,7 +102,7 @@ public static class SkillCatalog
         new("tank_hp", Role.Tank, null, 1, 1, 3, SkillEffect.Hp, 5),
         new("tank_grit", Role.Tank, null, 1, 2, 1, SkillEffect.Grit, 1),
         new("tank_mend", Role.Tank, null, 1, 3, 2, SkillEffect.Mend, 15),
-        new("tank_wind", Role.Tank, null, 1, 4, 2, SkillEffect.Heal, 8) { MinLevel = MasteryLevel },
+        new("tank_wind", Role.Tank, null, 1, 4, 2, SkillEffect.Loot, 12) { MinLevel = MasteryLevel },
 
         new("heal_mag", Role.Healer, null, 1, 0, 3, SkillEffect.Mag, 5),
         new("heal_mend", Role.Healer, null, 1, 1, 3, SkillEffect.Mend, 15),
@@ -118,7 +118,7 @@ public static class SkillCatalog
 
         new("rng_atk", Role.Ranged, null, 1, 0, 3, SkillEffect.Atk, 4),
         new("rng_luck", Role.Ranged, null, 1, 1, 3, SkillEffect.Luck, 8),
-        new("rng_rare", Role.Ranged, null, 1, 2, 3, SkillEffect.Rare, 8),
+        new("rng_rare", Role.Ranged, null, 1, 2, 3, SkillEffect.Rare, 6),
         new("rng_win", Role.Ranged, null, 1, 3, 2, SkillEffect.Win, 2),
         new("rng_hawk", Role.Ranged, null, 1, 4, 3, SkillEffect.Win, 2) { MinLevel = MasteryLevel },
 
@@ -142,7 +142,7 @@ public static class SkillCatalog
         new("whm_holy", Role.Healer, "whitemage", 2, 0, 3, SkillEffect.Mag, 5),
         new("whm_regen", Role.Healer, "whitemage", 2, 1, 3, SkillEffect.Heal, 10),
         new("whm_bene", Role.Healer, "whitemage", 2, 2, 1, SkillEffect.Grit, 1),
-        new("whm_asylum", Role.Healer, "whitemage", 2, 3, 2, SkillEffect.Mend, 15) { MinLevel = MasteryLevel },
+        new("whm_asylum", Role.Healer, "whitemage", 2, 3, 2, SkillEffect.Loot, 10) { MinLevel = MasteryLevel },
 
         new("ast_card", Role.Healer, "astrologian", 2, 0, 3, SkillEffect.Luck, 8),
         new("ast_stars", Role.Healer, "astrologian", 2, 1, 2, SkillEffect.Rare, 8),
@@ -152,21 +152,21 @@ public static class SkillCatalog
         new("mnk_fists", Role.Melee, "monk", 2, 0, 3, SkillEffect.Atk, 5),
         new("mnk_chakra", Role.Melee, "monk", 2, 1, 2, SkillEffect.Stamina, 10),
         new("mnk_gates", Role.Melee, "monk", 2, 2, 2, SkillEffect.Rescue, 6),
-        new("mnk_wind", Role.Melee, "monk", 2, 3, 2, SkillEffect.Win, 2) { MinLevel = MasteryLevel },
+        new("mnk_wind", Role.Melee, "monk", 2, 3, 2, SkillEffect.Loot, 10) { MinLevel = MasteryLevel },
 
         new("nin_stealth", Role.Melee, "ninja", 2, 0, 3, SkillEffect.Win, 2),
-        new("nin_steal", Role.Melee, "ninja", 2, 1, 3, SkillEffect.Loot, 8),
+        new("nin_steal", Role.Melee, "ninja", 2, 1, 3, SkillEffect.Loot, 6),
         new("nin_smoke", Role.Melee, "ninja", 2, 2, 2, SkillEffect.Rescue, 6),
         new("nin_shadow", Role.Melee, "ninja", 2, 3, 2, SkillEffect.Rare, 8) { MinLevel = MasteryLevel },
 
-        new("brd_ballad", Role.Ranged, "bard", 2, 0, 3, SkillEffect.Xp, 5),
-        new("brd_arrow", Role.Ranged, "bard", 2, 1, 3, SkillEffect.Atk, 5),
+        new("brd_ballad", Role.Ranged, "bard", 2, 0, 3, SkillEffect.Xp, 4),
+        new("brd_arrow", Role.Ranged, "bard", 2, 1, 3, SkillEffect.Atk, 6),
         new("brd_song", Role.Ranged, "bard", 2, 2, 2, SkillEffect.Stamina, 10),
         new("brd_minuet", Role.Ranged, "bard", 2, 3, 2, SkillEffect.Win, 2) { MinLevel = MasteryLevel },
 
         new("mch_turret", Role.Ranged, "machinist", 2, 0, 3, SkillEffect.Win, 2),
         new("mch_overheat", Role.Ranged, "machinist", 2, 1, 3, SkillEffect.Atk, 5),
-        new("mch_scrap", Role.Ranged, "machinist", 2, 2, 2, SkillEffect.Loot, 8),
+        new("mch_scrap", Role.Ranged, "machinist", 2, 2, 2, SkillEffect.Loot, 6),
         new("mch_drill", Role.Ranged, "machinist", 2, 3, 3, SkillEffect.Atk, 6) { MinLevel = MasteryLevel },
 
         new("blm_fire", Role.Caster, "blackmage", 2, 0, 3, SkillEffect.Mag, 6),

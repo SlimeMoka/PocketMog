@@ -5,6 +5,7 @@ using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
+using PocketMog.Achievements;
 using PocketMog.Game;
 using PocketMog.Localization;
 using PocketMog.Pet;
@@ -24,10 +25,17 @@ public sealed partial class MainWindow
     private bool openPreview;
     private int previewLight;
 
+    /// <summary>Logro del que se mira el premio (null: se mira un objeto suelto).</summary>
+    private string? previewAchv;
+
+    /// <summary>Dónde está la ventana principal, para centrar la vista previa y oscurecer lo de detrás.</summary>
+    private (Vector2 A, Vector2 B) mainRect;
+
     /// <summary>Pide abrir la vista previa de un objeto (se abre en el siguiente <see cref="DrawItemPreview"/>).</summary>
-    private void PreviewItem(string id)
+    private void PreviewItem(string id, string? achievement = null)
     {
         previewId = id;
+        previewAchv = achievement;
         openPreview = true;
     }
 
@@ -63,7 +71,7 @@ public sealed partial class MainWindow
     }
 
     /// <summary>Recuadro al pasar el ratón por un objeto de la tienda: nombre, qué hace y sus bonos.</summary>
-    private static string ItemTip(ItemDef item)
+    private string ItemTip(ItemDef item)
     {
         var lines = new List<string> { Loc.T(item.NameKey) };
         if (item.Kind == ItemKind.Food)
@@ -72,6 +80,8 @@ public sealed partial class MainWindow
             lines.Add(Loc.T("furn." + item.Id));
         if (item.ShowsBonus)
             lines.Add(BonusText(item));
+        if (AchievementOrigin(item) is { } origin)
+            lines.Add(origin);
         return lines.Count > 1 ? string.Join("\n", lines) : string.Empty;
     }
 
@@ -106,12 +116,14 @@ public sealed partial class MainWindow
         return list.Where(CanPreview).ToArray();
     }
 
+    /// <summary>Tu moogle como va ahora (si aún es un huevo, un moogle niño).</summary>
+    private MogLook PreviewBase()
+        => Service.Look() is var look && look.Stage == Stage.Egg ? look with { Stage = Stage.Child } : look;
+
     /// <summary>Tu moogle con la prenda puesta (si el objeto es ropa).</summary>
     private MogLook PreviewLook(ItemDef item)
     {
-        var look = Service.Look();
-        if (look.Stage == Stage.Egg)
-            look = look with { Stage = Stage.Child };
+        var look = PreviewBase();
         if (item.Kind != ItemKind.Skin)
             return look;
         return item.Part switch
@@ -126,7 +138,10 @@ public sealed partial class MainWindow
         };
     }
 
-    /// <summary>Dibuja la ventanita de vista previa si está abierta. Llamar una vez por frame, fuera de los PushId de las filas.</summary>
+    /// <summary>
+    /// Dibuja la ventanita de vista previa si está abierta. Llamar una vez por frame, fuera de los PushId de las filas.
+    /// Arriba, qué es; en medio, cómo queda (la ropa, comparada con la de ahora); debajo, qué hace y qué se puede hacer con ello.
+    /// </summary>
     private void DrawItemPreview()
     {
         if (openPreview)
@@ -135,65 +150,247 @@ public sealed partial class MainWindow
             openPreview = false;
         }
 
-        ImGui.SetNextWindowPos(ImGui.GetWindowPos() + (ImGui.GetWindowSize() / 2), ImGuiCond.Appearing, new Vector2(0.5f));
-        using var popup = ImRaii.Popup(PreviewPopup, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoMove);
+        if (!ImGui.IsPopupOpen(PreviewPopup))
+            return;
+        var (a, b) = mainRect;
+        ImGui.SetNextWindowPos((a + b) / 2, ImGuiCond.Always, new Vector2(0.5f));
+        var pad = new Vector2(16, 14) * S;
+        var width = Math.Clamp(b.X - a.X - (70 * S), 300 * S, 620 * S);
+        ImGui.SetNextWindowSize(new Vector2(width + (pad.X * 2), 0));
+        using var nopad = ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, pad);
+        using var clear = ImRaii.PushColor(ImGuiCol.PopupBg, 0u).Push(ImGuiCol.Border, 0u);
+        using var popup = ImRaii.Popup(PreviewPopup, ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse);
         if (!popup || previewId == null || Catalog.Get(previewId) is not { } item)
             return;
 
-        var all = PreviewList(item);
-        var index = Math.Max(0, Array.FindIndex(all, b => b.Id == item.Id));
+        // Lo de detrás se oscurece: así se ve que esto va encima.
+        var dl = ImGui.GetWindowDrawList();
+        var (wa, wb) = (ImGui.GetWindowPos(), ImGui.GetWindowPos() + ImGui.GetWindowSize());
+        dl.PushClipRectFullScreen();
+        dl.AddRectFilled(a, b, Vg.Col(8, 5, 8, 150));
+        Board(dl, wa, wb);
+        dl.PopClipRect();
 
-        // Cabecera: anterior / nombre / siguiente.
-        using (ImRaii.Disabled(all.Length < 2))
+        PreviewHeader(item);
+        var all = previewAchv == null ? PreviewList(item) : Catalog.RewardsOf(previewAchv).Where(CanPreview).ToArray();
+        var room = b.Y - a.Y - (330 * S);
+        DrawPreviewScene(item, new Vector2(width, Math.Clamp(width * 0.5f, 150 * S, Math.Max(150 * S, room))));
+        PreviewArrows(item, all, width);
+
+        // La luz solo importa en lo que va en la casa.
+        if (item.Kind is ItemKind.Background or ItemKind.Furniture)
         {
-            if (IconOnly(FontAwesomeIcon.ChevronLeft, "prev_prev", Loc.T("bgprev.prev")))
-                previewId = all[(index + all.Length - 1) % all.Length].Id;
+            var lights = new (FontAwesomeIcon, string)[]
+            {
+                (FontAwesomeIcon.Clock, Loc.T("bgprev.now")),
+                (FontAwesomeIcon.Sun, Loc.T("cycle.AlwaysDay")),
+                (FontAwesomeIcon.CloudSun, Loc.T("cycle.AlwaysDusk")),
+                (FontAwesomeIcon.Moon, Loc.T("cycle.AlwaysNight")),
+            };
+            previewLight = SmallPills("prev_light", lights, previewLight);
         }
 
-        ImGui.SameLine();
-        var name = item.Kind == ItemKind.Title ? Loc.T(item.NameKey, Sim.Pet.Name) : Loc.T(item.NameKey);
-        ImGui.TextColored(Gold, name);
-        ImGui.SameLine();
-        ImGui.TextColored(Dim, $"{index + 1}/{all.Length}");
-        ImGui.SameLine();
-        using (ImRaii.Disabled(all.Length < 2))
+        using (ImRaii.TextWrapPos(ImGui.GetCursorPosX() + width))
         {
-            if (IconOnly(FontAwesomeIcon.ChevronRight, "prev_next", Loc.T("bgprev.next")))
-                previewId = all[(index + 1) % all.Length].Id;
+            foreach (var (text, color) in PreviewFacts(item))
+                ImGui.TextColored(color, text);
         }
 
-        DrawPreviewScene(item);
-
-        // Luz: la de ahora o fija.
-        var lights = new (FontAwesomeIcon, string)[]
-        {
-            (FontAwesomeIcon.Clock, Loc.T("bgprev.now")),
-            (FontAwesomeIcon.Sun, Loc.T("cycle.AlwaysDay")),
-            (FontAwesomeIcon.CloudSun, Loc.T("cycle.AlwaysDusk")),
-            (FontAwesomeIcon.Moon, Loc.T("cycle.AlwaysNight")),
-        };
-        previewLight = SmallPills("prev_light", lights, previewLight);
-
+        UiKit.Line();
         DrawPreviewActions(item);
-        ImGui.SameLine();
-        ImGui.Dummy(new Vector2(12 * S, 0));
-        ImGui.SameLine();
-        if (IconButton(FontAwesomeIcon.Times, Loc.T("bgprev.close")))
-            ImGui.CloseCurrentPopup();
     }
 
-    /// <summary>La habitación (o el fondo a probar) con el moogle, los muebles y el objeto.</summary>
-    private void DrawPreviewScene(ItemDef item)
+    /// <summary>Qué se está mirando: su dibujo, de qué tipo es y su nombre; si es un premio, de qué logro. A la derecha, cerrar.</summary>
+    private void PreviewHeader(ItemDef item)
     {
-        var size = new Vector2(560, 330) * S;
+        var width = ImGui.GetContentRegionAvail().X;
+        var left = ImGui.GetCursorPosX();
+        var size = 52 * S;
+        if (item.Kind == ItemKind.Background)
+        {
+            var pos = ItemFrame(size, null, false);
+            ScenePainter.Thumbnail(ImGui.GetWindowDrawList(), pos + new Vector2(2 * S), pos + new Vector2(size - (2 * S)), item.Id, Time);
+        }
+        else
+        {
+            Bars.ItemIcon(item.Id, size, Time, buttonId: "##previewicon", look: Service.Look());
+        }
+
+        ImGui.SameLine(0, 10 * S);
+        var close = ImGui.GetFrameHeight() + (10 * S);
+        ImGui.BeginGroup();
+        using (ImRaii.TextWrapPos(left + width - close))
+        {
+            var kind = item.Kind switch
+            {
+                ItemKind.Skin => Loc.T("part." + item.Part),
+                ItemKind.Title => Loc.T("prev.title_kind"),
+                _ => ShopCategory(item.Kind),
+            };
+            ImGui.TextColored(Dim, kind);
+            ImGui.TextColored(Gold, item.Kind == ItemKind.Title ? Loc.T(item.NameKey, Sim.Pet.Name) : Loc.T(item.NameKey));
+            if (previewAchv != null)
+                ImGui.TextColored(Service.Achievements.IsUnlocked(previewAchv) ? Good : new Vector4(0.85f, 0.75f, 0.5f, 1), Loc.T("prev.prize_of", Loc.T("achv." + previewAchv)));
+        }
+
+        ImGui.EndGroup();
+        var bottom = Math.Max(ImGui.GetWindowContentRegionMin().Y + size, ImGui.GetItemRectMax().Y - ImGui.GetWindowPos().Y);
+        ImGui.SameLine(left + width - ImGui.GetFrameHeight());
+        ImGui.SetCursorPosY(ImGui.GetWindowContentRegionMin().Y);
+        if (IconOnly(FontAwesomeIcon.Times, "prev_x", Loc.T("bgprev.close")))
+            ImGui.CloseCurrentPopup();
+        ImGui.SetCursorPosY(bottom + (8 * S));
+    }
+
+    /// <summary>Flechas para pasar al anterior o al siguiente de su clase (o a otro premio del mismo logro), con el puesto en medio.</summary>
+    private void PreviewArrows(ItemDef item, ItemDef[] all, float width)
+    {
+        if (all.Length < 2)
+            return;
+        var index = Math.Max(0, Array.FindIndex(all, x => x.Id == item.Id));
+        var text = previewAchv != null ? Loc.T("prev.prize_n", index + 1, all.Length) : Loc.T("prev.nth", index + 1, all.Length);
+        var (prev, next) = (Loc.T("bgprev.prev"), Loc.T("bgprev.next"));
+        var left = ImGui.GetCursorPosX();
+        if (IconButton(FontAwesomeIcon.ChevronLeft, prev))
+            previewId = all[(index + all.Length - 1) % all.Length].Id;
+        ImGui.SameLine(left + ((width - ImGui.CalcTextSize(text).X) / 2));
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextColored(Dim, text);
+        ImGui.SameLine(left + width - previewNext);
+        if (IconButton(FontAwesomeIcon.ChevronRight, next))
+            previewId = all[(index + 1) % all.Length].Id;
+        previewNext = ImGui.GetItemRectSize().X;
+    }
+
+    /// <summary>Lo que ocupa el botón «Siguiente», para pegarlo a la derecha.</summary>
+    private float previewNext = 100;
+
+    /// <summary>Qué hace el objeto y cómo se consigue o si ya es tuyo.</summary>
+    private IEnumerable<(string Text, Vector4 Color)> PreviewFacts(ItemDef item)
+    {
+        var white = new Vector4(0.94f, 0.92f, 0.9f, 1);
+        if (item.Special && Loc.Has("bazaar.desc." + item.Id))
+            yield return (Loc.T("bazaar.desc." + item.Id), white);
+        else if (item.Kind == ItemKind.Furniture && Loc.Has("furn." + item.Id))
+            yield return (Loc.T("furn." + item.Id), white);
+        if (item.Kind == ItemKind.Food)
+            yield return (FoodStats(item), white);
+        if (item.ShowsBonus)
+            yield return (BonusText(item), BonusColor);
+
+        // Todo lo que da el logro, por si además trae nueces o sellos.
+        if (previewAchv != null && AchievementRewards.Names(previewAchv, Sim.Pet.Name) is { Count: > 1 } names)
+            yield return (Loc.T("achv.reward", string.Join(", ", names)), Dim);
+
+        var owned = item.Kind != ItemKind.Food && Sim.Has(item.Id);
+        if (owned)
+        {
+            yield return (Loc.T("shop.owned"), Good);
+            if (previewAchv == null && AchievementOrigin(item) is { } origin)
+                yield return (origin, Dim);
+        }
+        else if (item.Found)
+            yield return (Loc.T("find.only", FindCatalog.MapName(FindCatalog.Parse(item.Id)?.Map ?? 0)), Dim);
+        else if (previewAchv != null)
+            yield return (Loc.T("prev.how", Loc.T("achv." + previewAchv + ".desc")), Dim);
+        else if (item.Achievement != null)
+            yield return (AchievementOrigin(item)!, Dim);
+        else if (item.CodeOnly)
+            yield return (Loc.T(item.Secret ? "shop.secret" : "shop.collector"), Collector);
+        else if (item.AdvPlace != null)
+            yield return (Loc.T("adv.furn_only", Loc.T("adv.place." + item.AdvPlace)), Dim);
+        else if (!item.Special && item.Price <= 0)
+            yield return (Loc.T("prev.free"), Dim);
+    }
+
+    /// <summary>Lo que se prueba: la ropa, en el probador; lo de la casa, en tu habitación.</summary>
+    private void DrawPreviewScene(ItemDef item, Vector2 size)
+    {
         var pos = ImGui.GetCursorScreenPos();
         ImGui.Dummy(size);
         var dl = ImGui.GetWindowDrawList();
-        var background = item.Kind == ItemKind.Background ? item.Id : Sim.Profile.Background;
-        var placed = Sim.Profile.Placed;
-        if (item.Kind == ItemKind.Furniture)
-            placed = new Dictionary<Slot, string>(placed) { [item.Slot] = item.Id };
+        dl.PushClipRect(pos, pos + size, true);
+        if (item.Kind is ItemKind.Background or ItemKind.Furniture)
+            PreviewRoom(dl, item, pos, size);
+        else
+            PreviewStage(dl, item, pos, size);
+        dl.PopClipRect();
+        PictureFrame(dl, pos, pos + size);
+    }
 
+    private MogPose PreviewPose(float phase, bool happy)
+    {
+        var pose = MogPose.Neutral;
+        var t = Time + phase;
+        pose.Bob = MathF.Sin(t * 2) * 1.5f;
+        pose.Wing = MathF.Sin(t * 3) * 0.2f;
+        pose.Sway = MathF.Sin(t * 1.6f) * 0.25f;
+        pose.Eyes = (t % 3.7f) < 0.13f ? Eyes.Closed : happy ? Eyes.Happy : Eyes.Open;
+        return pose;
+    }
+
+    /// <summary>El probador: a un lado tu moogle como va ahora y al otro, más grande, con la prenda puesta. La comida y los juguetes, en su tarima.</summary>
+    private void PreviewStage(ImDrawListPtr dl, ItemDef item, Vector2 pos, Vector2 size)
+    {
+        var u = size.Y / 330f;
+        var v = new Vg(dl, new Vector2(pos.X + (size.X / 2), pos.Y + size.Y), u);
+        var half = size.X / 2 / u;
+        FittingRoom.Draw(v, half, Time);
+        var now = PreviewBase();
+
+        void Spot(float x, float scale, float r, string label, MogLook look, bool happy, bool gold)
+        {
+            FittingRoom.Podium(v, x, r, gold);
+            MogPainter.Draw(v.At(new Vector2(x, -62), 0, scale), look, PreviewPose(x, happy), Time);
+            Tag(x, label, gold);
+        }
+
+        void Tag(float x, string label, bool gold)
+        {
+            var ts = ImGui.CalcTextSize(label);
+            var mid = v.P(x, -20);
+            mid.Y = Math.Min(mid.Y, pos.Y + size.Y - (ts.Y / 2) - (9 * S));
+            var (p, q) = (mid - (ts / 2) - (new Vector2(11, 4) * S), mid + (ts / 2) + (new Vector2(11, 4) * S));
+            dl.AddRectFilled(p, q, gold ? Vg.Col(255, 226, 140) : Vg.Col(255, 247, 230), 7 * S);
+            dl.AddRect(p, q, Vg.Col(84, 56, 40), 7 * S, ImDrawFlags.None, 1.6f * S);
+            dl.AddText(mid - (ts / 2), Vg.Col(76, 48, 34), label);
+        }
+
+        if (item.Kind is ItemKind.Toy or ItemKind.Food)
+        {
+            Spot(-half * 0.36f, 1.5f, 74, Sim.Pet.Name, now, true, false);
+            var x = half * 0.4f;
+            FittingRoom.Podium(v, x, 80, true);
+            var bob = MathF.Sin(Time * 2.4f) * 4;
+            if (item.Kind == ItemKind.Toy)
+                ItemPainter.Toy(v.At(new Vector2(x, -108 + bob), 0, 3.1f), item.Id, Time);
+            else
+                ItemPainter.Food(v.At(new Vector2(x, -108 + bob), 0, 3.1f), item.Id, Time);
+            Tag(x, Loc.T(item.NameKey), true);
+            return;
+        }
+
+        if (item.Kind == ItemKind.Title)
+        {
+            Spot(0, 1.6f, 88, Loc.T(item.NameKey, Sim.Pet.Name), now, true, true);
+            return;
+        }
+
+        if (Sim.SkinOf(item.Part) == item.Id)
+        {
+            Spot(0, 1.8f, 92, Loc.T("prev.worn"), now, true, true);
+            return;
+        }
+
+        Spot(-half * 0.5f, 1.2f, 66, Loc.T("bgprev.now"), now, false, false);
+        Spot(half * 0.36f, 1.75f, 92, Loc.T("prev.with"), PreviewLook(item), true, true);
+        FittingRoom.Arrow(v, -half * 0.13f, -118, Time);
+    }
+
+    /// <summary>Tu habitación con el fondo a probar, o con el mueble nuevo iluminado y lo demás en penumbra.</summary>
+    private void PreviewRoom(ImDrawListPtr dl, ItemDef item, Vector2 pos, Vector2 size)
+    {
+        var background = item.Kind == ItemKind.Background ? item.Id : Sim.Profile.Background;
         var savedHour = ScenePainter.Hour;
         ScenePainter.Hour = previewLight switch
         {
@@ -202,55 +399,34 @@ public sealed partial class MainWindow
             3 => GameClock.SceneHour(DayCycle.AlwaysNight),
             _ => savedHour,
         };
-        dl.PushClipRect(pos, pos + size, true);
         ScenePainter.Background(dl, pos, pos + size, background, Time, light: false);
-        ScenePainter.Furniture(dl, pos, pos + size, placed, Time, walls: ScenePainter.IsIndoor(background) || item.Kind == ItemKind.Furniture, moved: Sim.Profile.Moved);
-        ScenePainter.Foreground(dl, pos, pos + size, background, Time);
-
-        // Moogle: un poco más grande si lo que se prueba es ropa.
-        var dressing = item.Kind is ItemKind.Skin or ItemKind.Title;
-        var unit = size.Y / 330f;
-        var pose = MogPose.Neutral;
-        pose.Bob = MathF.Sin(Time * 2) * 1.5f;
-        pose.Wing = MathF.Sin(Time * 3) * 0.2f;
-        pose.Sway = MathF.Sin(Time * 1.6f) * 0.25f;
-        pose.Eyes = (Time % 3.7f) < 0.13f ? Eyes.Closed : item.Kind is ItemKind.Toy or ItemKind.Food ? Eyes.Happy : Eyes.Open;
-        var feet = new Vector2(pos.X + (size.X / 2), pos.Y + (size.Y * (ScenePainter.FloorAt + 0.12f)));
-        var mogScale = unit * (dressing ? 1.75f : 1.3f);
-        MogPainter.Draw(new Vg(dl, feet, mogScale), PreviewLook(item), pose, Time);
-
-        // Juguete o comida al lado.
-        if (item.Kind == ItemKind.Toy)
-            ItemPainter.Toy(new Vg(dl, feet + (new Vector2(70, -14) * unit), unit * 1.3f), item.Id, Time);
-        else if (item.Kind == ItemKind.Food)
-            ItemPainter.Food(new Vg(dl, feet + (new Vector2(62, -40 - (MathF.Sin(Time * 3) * 4)) * unit), unit * 1.5f), item.Id, Time);
-
-        ScenePainter.Lighting(dl, pos, pos + size, background, Time);
-        ScenePainter.Hour = savedHour;
-
-        // Título: el nombre como se vería.
-        if (item.Kind == ItemKind.Title)
+        if (item.Kind == ItemKind.Furniture)
         {
-            var text = Loc.T(item.NameKey, Sim.Pet.Name);
-            var ts = ImGui.CalcTextSize(text);
-            var at = new Vector2(pos.X + ((size.X - ts.X) / 2), pos.Y + (14 * S));
-            dl.AddRectFilled(at - new Vector2(10, 6), at + ts + new Vector2(10, 6), Vg.Col(255, 250, 235, 240), 8);
-            dl.AddRect(at - new Vector2(10, 6), at + ts + new Vector2(10, 6), Vg.Col(120, 95, 70), 8, ImDrawFlags.None, 2);
-            dl.AddText(at, Vg.Col(60, 45, 35), text);
+            var rest = Sim.Profile.Placed.Where(p => p.Key != item.Slot && p.Value != item.Id).ToDictionary(p => p.Key, p => p.Value);
+            ScenePainter.Furniture(dl, pos, pos + size, rest, Time, walls: true, moved: Sim.Profile.Moved);
+            ScenePainter.Foreground(dl, pos, pos + size, background, Time);
+            dl.AddRectFilled(pos, pos + size, Vg.Col(22, 14, 34, 172));
+            ScenePainter.Furniture(dl, pos, pos + size, new Dictionary<Slot, string> { [item.Slot] = item.Id }, Time, walls: true, moved: Sim.Profile.Moved);
         }
 
-        dl.PopClipRect();
-        dl.AddRect(pos, pos + size, Vg.Col(0, 0, 0, 140), 4, ImDrawFlags.None, 1);
+        else
+        {
+            ScenePainter.Foreground(dl, pos, pos + size, background, Time);
+        }
+
+        var unit = size.Y / 330f;
+        var feet = new Vector2(pos.X + (size.X / 2), pos.Y + (size.Y * (ScenePainter.FloorAt + 0.12f)));
+        MogPainter.Draw(new Vg(dl, feet, unit * 1.2f), PreviewLook(item), PreviewPose(0, false), Time);
+        ScenePainter.Lighting(dl, pos, pos + size, background, Time);
+        ScenePainter.Hour = savedHour;
     }
 
-    /// <summary>Precio y comprar, logro que lo da, o usarlo si ya es tuyo.</summary>
+    /// <summary>Los botones: usarlo si ya es tuyo, o comprarlo con su precio al lado. Al final, cerrar.</summary>
     private void DrawPreviewActions(ItemDef item)
     {
         var owned = item.Kind != ItemKind.Food && Sim.Has(item.Id);
         if (owned)
         {
-            ImGui.TextColored(Good, Loc.T("shop.owned"));
-            ImGui.SameLine();
             switch (item.Kind)
             {
                 case ItemKind.Background:
@@ -258,18 +434,20 @@ public sealed partial class MainWindow
                     var inUse = Sim.Profile.Background == item.Id;
                     using (ImRaii.Disabled(inUse))
                     {
-                        if (IconButton(FontAwesomeIcon.Check, inUse ? Loc.T("bgprev.in_use") : Loc.T("bgprev.use")))
+                        if (ActionButton(FontAwesomeIcon.Check, inUse ? Loc.T("bgprev.in_use") : Loc.T("bgprev.use"), !inUse))
                             Sim.SetBackground(item.Id);
                     }
 
+                    ImGui.SameLine();
                     break;
                 }
 
                 case ItemKind.Furniture:
                 {
                     var placed = Sim.HasPlaced(item.Id);
-                    if (IconButton(placed ? FontAwesomeIcon.Undo : FontAwesomeIcon.Check, placed ? Loc.T("prev.remove") : Loc.T("prev.place")))
+                    if (ActionButton(placed ? FontAwesomeIcon.Undo : FontAwesomeIcon.Check, placed ? Loc.T("prev.remove") : Loc.T("prev.place"), !placed))
                         PlaceResult(Sim.TogglePlace(item.Id), false);
+                    ImGui.SameLine();
                     break;
                 }
 
@@ -279,50 +457,42 @@ public sealed partial class MainWindow
                     var worn = item.Kind == ItemKind.Title ? Sim.TitleId == item.Id : Sim.SkinOf(item.Part) == item.Id;
                     using (ImRaii.Disabled(worn))
                     {
-                        if (IconButton(FontAwesomeIcon.Check, worn ? Loc.T("prev.worn") : Loc.T("prev.wear")))
+                        if (ActionButton(FontAwesomeIcon.Check, worn ? Loc.T("prev.worn") : Loc.T("prev.wear"), !worn))
                             Sim.Wear(item.Id);
                     }
 
+                    ImGui.SameLine();
                     break;
                 }
 
                 case ItemKind.Toy:
-                    if (IconButton(FontAwesomeIcon.BowlingBall, Loc.T("act.play")))
+                    if (ActionButton(FontAwesomeIcon.BowlingBall, Loc.T("act.play"), true))
                         Show(Sim.Play(item.Id));
+                    ImGui.SameLine();
                     break;
             }
         }
-        else if (item.Found)
+        else if (!item.Found && item.Achievement == null && !item.CodeOnly && item.AdvPlace == null && (item.Special || item.Price > 0))
         {
-            ImGui.TextColored(Dim, Loc.T("find.only", FindCatalog.MapName(FindCatalog.Parse(item.Id)?.Map ?? 0)));
-        }
-        else if (item.Achievement != null)
-        {
-            ImGui.TextColored(Dim, Loc.T("shop.locked", AchievementName(item.Achievement)));
-        }
-        else if (item.CodeOnly)
-        {
-            ImGui.TextColored(Collector, Loc.T(item.Secret ? "shop.secret" : "shop.collector"));
-        }
-        else if (item.Special)
-        {
-            StampPrice(item.StampPrice);
+            ImGui.AlignTextToFramePadding();
+            if (item.Special)
+            {
+                StampPrice(item.StampPrice);
+            }
+            else
+            {
+                NutIcon();
+                ImGui.SameLine();
+                ImGui.TextColored(Sim.Profile.Nuts >= item.Price ? Gold : Bad, item.Price.ToString());
+            }
+
+            ImGui.SameLine(0, 12 * S);
+            if (ActionButton(FontAwesomeIcon.ShoppingCart, Loc.T("shop.buy"), true))
+                Show(item.Special ? Sim.BuySpecial(item.Id) : Sim.Buy(item.Id), Loc.T("shop.bought", Loc.T(item.NameKey)));
             ImGui.SameLine();
-            if (IconButton(FontAwesomeIcon.ShoppingCart, Loc.T("shop.buy")))
-                Show(Sim.BuySpecial(item.Id), Loc.T("shop.bought", Loc.T(item.NameKey)));
         }
-        else if (item.Price > 0)
-        {
-            NutIcon();
-            ImGui.SameLine();
-            ImGui.TextColored(Sim.Profile.Nuts >= item.Price ? Gold : Bad, item.Price.ToString());
-            ImGui.SameLine();
-            if (IconButton(FontAwesomeIcon.ShoppingCart, Loc.T("shop.buy")))
-                Show(Sim.Buy(item.Id), Loc.T("shop.bought", Loc.T(item.NameKey)));
-        }
-        else
-        {
-            ImGui.TextColored(Dim, Loc.T("prev.free"));
-        }
+
+        if (IconButton(FontAwesomeIcon.Times, Loc.T("bgprev.close")))
+            ImGui.CloseCurrentPopup();
     }
 }

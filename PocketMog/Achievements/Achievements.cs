@@ -33,6 +33,8 @@ public enum Badge
     Leaf,
     Skull,
     Medicine,
+    Fish,
+    Bug,
 }
 
 /// <summary>
@@ -189,11 +191,12 @@ public static class AchievementList
         Count("catch_hard_30", Tier.Gold, Badge.Game, d => d.Profile.GameBest.GetValueOrDefault("catch_hard"), 30),
         Count("cups_hard", Tier.Gold, Badge.Game, d => d.Profile.GameBest.GetValueOrDefault("cups_hard"), 5),
         Count("games_hard_10", Tier.Platinum, Badge.Medal, d => d.Profile.HardGamesPlayed, 10),
-        Count("fish_20", Tier.Silver, Badge.Game, d => Best(d, "fish"), 20),
+        Count("fish_20", Tier.Silver, Badge.Game, d => d.Profile.Lake?.Caught ?? 0, 20),
+        Count("cake_20", Tier.Silver, Badge.Game, d => Best(d, "cake"), 20),
         Count("memory_hard", Tier.Gold, Badge.Game, d => d.Profile.GameBest.GetValueOrDefault("memory_hard") >= 100 ? 1 : 0, 1),
         Count("whack_40", Tier.Gold, Badge.Game, d => Best(d, "whack"), 40),
         Count("simon_win", Tier.Gold, Badge.Game, d => d.Profile.GameBest.GetValueOrDefault("simon_normal") >= 12 || d.Profile.GameBest.GetValueOrDefault("simon_hard") >= 15 ? 1 : 0, 1),
-        Count("games_all", Tier.Platinum, Badge.Medal, d => new[] { "catch", "cups", "simon", "flight", "fish", "memory", "whack" }.Count(g => Best(d, g) > 0), 7),
+        Count("games_all", Tier.Platinum, Badge.Medal, d => new[] { "catch", "cups", "simon", "flight", "cake", "memory", "whack" }.Count(g => Best(d, g) > 0), 7),
 
         // Huerto.
         Count("garden_plant_1", Tier.Bronze, Badge.Leaf, d => d.Profile.Garden.Planted, 1),
@@ -212,6 +215,8 @@ public static class AchievementList
         Count("friend_momimo", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.Friendship?.GetValueOrDefault("momimo") ?? 0, OrderCatalog.BestFriend),
         Count("friend_pomkin", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.Friendship?.GetValueOrDefault("pomkin") ?? 0, OrderCatalog.BestFriend),
         Count("friend_moppo", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.Friendship?.GetValueOrDefault("moppo") ?? 0, OrderCatalog.BestFriend),
+        Count("friend_mogferro", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.Friendship?.GetValueOrDefault("mogferro") ?? 0, OrderCatalog.BestFriend),
+        Count("friend_relikupo", Tier.Bronze, Badge.Heart, d => d.Profile.Garden.Friendship?.GetValueOrDefault("relikupo") ?? 0, OrderCatalog.BestFriend),
         Count("garden_crops_all", Tier.Platinum, Badge.Crown, d => d.Profile.Garden.CropsHarvested.Count(id => GardenCatalog.Get(id) is { Rare: false, Season: null }), GardenCatalog.Crops.Count(c => !c.Rare && c.Season == null)),
         Count("season_first", Tier.Bronze, Badge.Leaf, d => d.Profile.Garden.SeasonsHarvested?.Count ?? 0, 1),
         Count("season_all", Tier.Gold, Badge.Leaf, d => d.Profile.Garden.SeasonsHarvested?.Count ?? 0, 4),
@@ -222,6 +227,20 @@ public static class AchievementList
         Count("farm_level_15", Tier.Silver, Badge.Leaf, d => GardenSkills.LevelFor(d.Profile.Garden.FarmXp), 15),
         Count("farm_level_25", Tier.Platinum, Badge.Leaf, d => GardenSkills.LevelFor(d.Profile.Garden.FarmXp), GardenSkills.MaxLevel),
 
+        // Lago Moguri.
+        Count("lake_10", Tier.Bronze, Badge.Fish, d => d.Profile.Lake?.Caught ?? 0, 10),
+        Count("lake_100", Tier.Silver, Badge.Fish, d => d.Profile.Lake?.Caught ?? 0, 100),
+        Count("lake_species_36", Tier.Silver, Badge.Fish, d => d.Profile.Lake?.Album?.Count ?? 0, 36),
+        Count("lake_species_all", Tier.Platinum, Badge.Crown, d => d.Profile.Lake?.Album?.Count ?? 0, LakeCatalog.Fish.Length),
+        Count("lake_zones", Tier.Silver, Badge.Fish, d => d.Profile.Lake?.Zones?.Count ?? 0, LakeCatalog.Zones.Length),
+        Count("lake_platinum", Tier.Gold, Badge.Star, d => d.Profile.Lake?.Platinum ?? 0, 1),
+        Count("woods_10", Tier.Bronze, Badge.Bug, d => d.Profile.Woods?.Caught ?? 0, 10),
+        Count("woods_100", Tier.Silver, Badge.Bug, d => d.Profile.Woods?.Caught ?? 0, 100),
+        Count("woods_species_40", Tier.Silver, Badge.Bug, d => d.Profile.Woods?.Album?.Count ?? 0, 40),
+        Count("woods_species_all", Tier.Platinum, Badge.Crown, d => d.Profile.Woods?.Album?.Count ?? 0, WoodsCatalog.Bugs.Length),
+        Count("woods_zones", Tier.Silver, Badge.Bug, d => d.Profile.Woods?.Zones?.Count ?? 0, WoodsCatalog.Zones.Length),
+        Count("woods_platinum", Tier.Gold, Badge.Star, d => d.Profile.Woods?.Platinum ?? 0, 1),
+
         // Aventura.
         Count("adv_first", Tier.Bronze, Badge.Sword, d => d.Profile.Adventure.Count, 1),
         Count("adv_trips_25", Tier.Silver, Badge.Sword, d => d.Profile.Adventure.Count, 25),
@@ -229,9 +248,11 @@ public static class AchievementList
         Count("adv_wins_100", Tier.Silver, Badge.Sword, d => d.Profile.Adventure.WinsTotal, 100),
         Count("adv_wins_1000", Tier.Gold, Badge.Sword, d => d.Profile.Adventure.WinsTotal, 1000),
         Count("bestiary_10", Tier.Silver, Badge.Sword, d => BestiaryCatalog.Creatures.Count(c => (d.Profile.Adventure.Bestiary?.GetValueOrDefault(c) ?? 0) >= BestiaryCatalog.Tiers[0]), 10),
-        Count("bestiary_gold", Tier.Gold, Badge.Crown, d => BestiaryCatalog.Creatures.Count(c => (d.Profile.Adventure.Bestiary?.GetValueOrDefault(c) ?? 0) >= BestiaryCatalog.Tiers[^1]), BestiaryCatalog.Creatures.Length),
+        Count("bestiary_gold", Tier.Gold, Badge.Crown, d => BestiaryCatalog.Creatures.Count(c => (d.Profile.Adventure.Bestiary?.GetValueOrDefault(c) ?? 0) >= BestiaryCatalog.Tiers[^1]), 15),
         Count("tower_10", Tier.Silver, Badge.Sword, d => d.Profile.Adventure.TowerBest, 10),
         Count("tower_30", Tier.Gold, Badge.Crown, d => d.Profile.Adventure.TowerBest, 30),
+        Count("tower_50", Tier.Gold, Badge.Sword, d => d.Profile.Adventure.TowerBest, 50),
+        Count("tower_100", Tier.Platinum, Badge.Crown, d => d.Profile.Adventure.TowerBest, 100),
         Count("adv_level_10", Tier.Bronze, Badge.Medal, d => AdvTopLevel(d), 10),
         Count("adv_level_30", Tier.Gold, Badge.Medal, d => AdvTopLevel(d), 30),
         Count("adv_level_50", Tier.Platinum, Badge.Medal, d => AdvTopLevel(d), AdventureCatalog.MaxLevel),

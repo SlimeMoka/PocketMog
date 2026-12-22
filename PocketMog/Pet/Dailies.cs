@@ -109,6 +109,8 @@ public static class DailyCatalog
         new("playtime", d => d.Profile.TotalHours * 60, 30, 30),
         new("dailyquest", d => d.Profile.TotalDailyQuests, 1, 30),
         new("frontline", d => d.Profile.TotalFrontlines, 1, 45, 2, Rare: true),
+        new("fish", d => d.Profile.Lake?.Caught ?? 0, 2, 30),
+        new("hunt", d => d.Profile.Woods?.Caught ?? 0, 2, 30),
         new("adv_trip", d => d.Profile.Adventure.Count, 1, 30) { Needs = CanAdventure },
         new("adv_wins", d => d.Profile.Adventure.WinsTotal, 6, 30) { Needs = CanAdventure },
         new("adv_answer", d => d.Profile.Adventure.Answered, 2, 25) { Needs = CanAdventure },

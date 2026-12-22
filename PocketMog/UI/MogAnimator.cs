@@ -31,6 +31,9 @@ public enum Anim
     Cry,
     Laugh,
     Surprised,
+
+    /// <summary>Imita un emote del juego (ver <see cref="EmoteMoves"/>).</summary>
+    Emote,
 }
 
 /// <summary>
@@ -45,9 +48,7 @@ public sealed class MogAnimator
     private float actionStart;
     private float actionLength;
     private float nextIdle = 3;
-    private float nextBlink = 2;
     private float spawnTimer;
-    private float wanderTarget;
 
     public float Time { get; private set; }
 
@@ -56,8 +57,11 @@ public sealed class MogAnimator
     /// <summary>Comida o juguete que se dibuja durante la acción.</summary>
     public string? Item { get; private set; }
 
-    /// <summary>Posición horizontal en la habitación (-1 a 1).</summary>
-    public float X { get; private set; }
+    /// <summary>Por dónde anda en la casa.</summary>
+    public RoomWalker Walker { get; } = new();
+
+    /// <summary>Cuántas cosas ha empezado a hacer (para saber si le han interrumpido).</summary>
+    public int Plays { get; private set; }
 
     public bool Walking { get; private set; }
 
@@ -71,18 +75,83 @@ public sealed class MogAnimator
 
     public MogPose Pose;
 
+    /// <summary>El gesto que está haciendo, si es uno de los escritos.</summary>
+    private EmoteScript? script;
+
+    /// <summary>La postura desde la que pasa, sin saltos, a la nueva.</summary>
+    private MogPose from;
+    private float fromAt = -9;
+
+    /// <summary>Repite el emote mientras tu personaje lo siga haciendo.</summary>
+    public bool Looping => Current == Anim.Emote && script is { Loops: true };
+
     private float T => Time - actionStart;
 
     private float Progress => actionLength <= 0 ? 1 : Math.Clamp(T / actionLength, 0, 1);
 
     public void Play(Anim anim, float length, string? item = null)
     {
+        Plays++;
         Current = anim;
         actionStart = Time;
         actionLength = length;
         Item = item;
         Walking = false;
+        script = anim == Anim.Play ? ToyPlay.Move(item) : Script(anim);
+        Blend();
     }
+
+    /// <summary>Hace un emote del juego. Los que se repiten siguen hasta <see cref="StopEmote"/>.</summary>
+    public bool PlayEmote(string name)
+    {
+        if (EmoteMoves.Find(name) is not { } move)
+            return false;
+        Play(Anim.Emote, move.Loops ? 600 : move.Length);
+        script = move;
+        return true;
+    }
+
+    /// <summary>Tu personaje ha parado: el moogle también.</summary>
+    public void StopEmote()
+    {
+        if (Current != Anim.Emote)
+            return;
+        Current = Anim.Idle;
+        script = null;
+        Blend();
+    }
+
+    private void Blend()
+    {
+        from = Pose;
+        fromAt = Time;
+    }
+
+    private static EmoteScript? Script(Anim anim) => anim switch
+    {
+        Anim.Clean => EmoteMoves.Find("@clean"),
+        Anim.Pet => EmoteMoves.Find("@pet"),
+        Anim.Celebrate => EmoteMoves.Find("@celebrate"),
+        Anim.Comfort => EmoteMoves.Find("@comfort"),
+        Anim.Refuse => EmoteMoves.Find("@refuse"),
+        Anim.Hatch => EmoteMoves.Find("@hatch"),
+        Anim.Evolve => EmoteMoves.Find("@evolve"),
+        Anim.Cured => EmoteMoves.Find("@cured"),
+        Anim.TummyAche => EmoteMoves.Find("@tummy"),
+        Anim.Yawn => EmoteMoves.Find("@yawn"),
+        Anim.Hop => EmoteMoves.Find("@hop"),
+        Anim.LookAround => EmoteMoves.Find("@look"),
+        Anim.Flutter => EmoteMoves.Find("@flutter"),
+        Anim.Dance => EmoteMoves.Find("dance"),
+        Anim.Cranky => EmoteMoves.Find("@cranky"),
+        Anim.Shy => EmoteMoves.Find("blush"),
+        Anim.Wave => EmoteMoves.Find("wave"),
+        Anim.Sit => EmoteMoves.Find("groundsit"),
+        Anim.Cry => EmoteMoves.Find("cry"),
+        Anim.Laugh => EmoteMoves.Find("laugh"),
+        Anim.Surprised => EmoteMoves.Find("surprised"),
+        _ => null,
+    };
 
     /// <summary>Traduce lo que pasa en la simulación a una animación.</summary>
     public void OnEvent(PetEvent e)
@@ -156,7 +225,12 @@ public sealed class MogAnimator
         {
             Current = Anim.Idle;
             Item = null;
+            script = null;
+            Blend();
         }
+
+        if (Current == Anim.Emote && pet.Sleeping)
+            StopEmote();
 
         if (pet.Stage != Stage.Egg && !pet.Sleeping && Current == Anim.Idle)
             ChooseIdle(dt, pet, afk);
@@ -164,6 +238,9 @@ public sealed class MogAnimator
             Walking = false;
 
         Pose = Compute(pet, afk);
+        var ease = Math.Clamp((Time - fromAt) / 0.2f, 0, 1);
+        if (ease < 1)
+            Pose = MogPose.Mix(from, Pose, ease * ease * (3 - (2 * ease)));
 
         // Partículas continuas.
         spawnTimer -= dt;
@@ -172,21 +249,12 @@ public sealed class MogAnimator
             spawnTimer = 0.5f;
             if (pet.Sleeping && Current == Anim.Idle)
                 particles.Add(new Particle(ParticleKind.Z, new Vector2(14, -60), new Vector2(10, -16), 2.4f));
-            else if (Current is Anim.Dance or Anim.Celebrate)
+            else if (Current == Anim.Dance)
                 particles.Add(new Particle(ParticleKind.Note, new Vector2(rng.Next(-30, 30), -70), new Vector2(rng.Next(-8, 8), -22), 1.5f));
             else if (Current == Anim.Clean)
                 Burst(ParticleKind.Bubble, 3);
             else if (Current == Anim.Comfort && T > 1.8f)
                 Burst(ParticleKind.Heart, 1);
-            else if (Current == Anim.Cry)
-            {
-                particles.Add(new Particle(ParticleKind.Bubble, new Vector2(-12, -62), new Vector2(-14, 30), 0.8f));
-                particles.Add(new Particle(ParticleKind.Bubble, new Vector2(12, -62), new Vector2(14, 30), 0.8f));
-            }
-            else if (Current == Anim.Laugh)
-                particles.Add(new Particle(ParticleKind.Text, new Vector2(rng.Next(10, 30), -80), new Vector2(6, -20), 1f) { Text = PocketMog.Localization.Loc.T("emote.laugh_text") });
-            else if (Current == Anim.Surprised && T < 0.6f)
-                particles.Add(new Particle(ParticleKind.Text, new Vector2(20, -95), new Vector2(0, -12), 0.9f) { Text = "!" });
             else if (pet.Stage != Stage.Egg && pet.Happiness < 25 && !pet.Sleeping && rng.Next(4) == 0)
                 particles.Add(new Particle(ParticleKind.Gloom, new Vector2(rng.Next(-12, 12), -90), new Vector2(0, -4), 2f));
         }
@@ -197,30 +265,23 @@ public sealed class MogAnimator
         // Pasear por la habitación.
         if (AllowWander && !pet.Sick)
         {
-            var diff = wanderTarget - X;
-            if (MathF.Abs(diff) > 0.02f)
-            {
-                Walking = true;
-                X += MathF.Sign(diff) * MathF.Min(MathF.Abs(diff), 0.13f * dt);
-            }
-            else
-            {
-                Walking = false;
-            }
+            Walker.Update(dt, RoomWalker.Zeal(pet));
+            Walking = Walker.Walking;
         }
         else
         {
-            Walking = ExternalWalk != 0;
+            Walking = !AllowWander && ExternalWalk != 0;
         }
 
         nextIdle -= dt;
-        if (nextIdle > 0 || Hold)
+        if (nextIdle > 0 || Hold || (AllowWander && (Walker.Guided || !Walker.Resting)))
             return;
         nextIdle = 4 + (float)(rng.NextDouble() * 5);
 
-        if (AllowWander && rng.Next(3) == 0)
+        // Se ha parado delante de un mueble: lo mira con calma.
+        if (AllowWander && Walker.TakeCurious() && !afk && !pet.Sick && pet.Happiness >= 25 && pet.Energy >= 25)
         {
-            wanderTarget = ((float)rng.NextDouble() * 1.3f) - 0.65f;
+            PlayEmote(new[] { "think", "examineself", "lookout", "@hop" }[rng.Next(4)]);
             return;
         }
 
@@ -232,6 +293,22 @@ public sealed class MogAnimator
 
         if (pet.Sick || pet.Happiness < 25)
             return;
+
+        // La mitad de las veces, un gesto propio de su personalidad.
+        if (rng.Next(2) == 0)
+        {
+            var habits = pet.Personality switch
+            {
+                Personality.Sleepy => new[] { "doze", "stretch", "@scratch", "@groom" },
+                Personality.Glutton => new[] { "@belly", "think", "@belly", "@scratch" },
+                Personality.Playful => new[] { "backflip", "twirl", "@kick", "@sing", "jumpforjoy3" },
+                Personality.Shy => new[] { "@fidget", "@groom", "@kick", "think" },
+                Personality.Tidy => new[] { "@groom", "examineself", "stretch", "limberup" },
+                _ => new[] { "@sing", "@scratch", "stretch", "lookout", "pose" },
+            };
+            if (PlayEmote(habits[rng.Next(habits.Length)]))
+                return;
+        }
 
         // Rutinas según su personalidad: cada una tiene sus favoritas.
         var options = pet.Personality switch
@@ -246,11 +323,9 @@ public sealed class MogAnimator
         var pick = options[rng.Next(options.Length)];
         var length = pick switch
         {
-            Anim.Hop => 0.8f,
-            Anim.Dance => 3f,
-            Anim.Flutter => 2f,
-            Anim.Clean => 1.6f,
-            _ => 2.2f,
+            Anim.Dance => 3.4f,
+            Anim.Clean => 1.9f,
+            _ => Script(pick)?.Length ?? 2.2f,
         };
         Play(pick, length);
     }
@@ -258,250 +333,282 @@ public sealed class MogAnimator
     private MogPose Compute(PetData pet, bool afk)
     {
         var t = Time;
-        var p = MogPose.Neutral;
-        p.Bob = MathF.Sin(t * 2) * 1.5f;
-        p.Squash = MathF.Sin(t * 2) * 0.03f;
-        p.Wing = MathF.Sin(t * 3) * 0.15f;
-        p.Sway = MathF.Sin(t * 1.6f) * 0.25f;
-        p.Eyes = Eyes.Open;
-        p.Mouth = Mouth.Smile;
-
-        nextBlink -= 1f / 60;
-        var blinking = (t % 3.7f) < 0.13f;
-
         if (pet.Stage == Stage.Egg)
         {
-            p.Tilt = MathF.Sin(t * 1.5f) * 0.08f;
-            if (Current is Anim.Pet or Anim.Hatch)
-                p.Tilt = MathF.Sin(T * 18) * 0.2f * (1 - Progress);
-            p.Wing = MathF.Sin(t * 6) * 0.3f;
+            var egg = MogPose.Neutral;
+            egg.Bob = MathF.Sin(t * 2) * 1.5f;
+            egg.Squash = MathF.Sin(t * 2) * 0.03f;
+            egg.Tilt = Current is Anim.Pet or Anim.Hatch ? MathF.Sin(T * 18) * 0.2f * (1 - Progress) : MathF.Sin(t * 1.5f) * 0.08f;
+            egg.Wing = MathF.Sin(t * 6) * 0.3f;
+            return egg;
+        }
+
+        if (Current == Anim.Eat)
+            return Eating(pet);
+        if (Current != Anim.Idle && script != null)
+        {
+            var p = script.At(T);
+            if (p.Eyes == Eyes.Open && Blinking(t))
+                p.Eyes = Eyes.Closed;
+
+            // Con otro moogle, se vuelve hacia él.
+            if (AllowWander && Walker.Guided)
+                p.LookX = Walker.Face;
             return p;
         }
 
+        if (pet.Sleeping)
+            return Asleep(t);
         if (Walking)
+            return AllowWander ? Stride(Walker, t, pet) : Walk(t, MathF.Sign(ExternalWalk), pet);
+        var still = Standing(t, pet, afk);
+        return AllowWander ? Gaze(still, Walker.Face) : still;
+    }
+
+    /// <summary>Un parpadeo cada pocos segundos, y a veces dos seguidos.</summary>
+    private static bool Blinking(float t)
+    {
+        var k = t % 3.7f;
+        return k < 0.12f || ((int)(t / 3.7f) % 3 == 1 && k is > 0.26f and < 0.37f);
+    }
+
+    /// <summary>De pie y sin hacer nada: respira, cambia el peso de pie, ladea la cabeza y mira alrededor. Se le nota lo que le pasa.</summary>
+    internal static MogPose Standing(float t, PetData pet, bool afk)
+    {
+        var p = MogPose.Neutral;
+        var breath = MathF.Sin(t * 2);
+        var weight = MathF.Sin(t * 0.55f);
+        p.Eyes = Eyes.Open;
+        p.Mouth = Mouth.Smile;
+        p.Squash = breath * 0.025f;
+        p.HeadY = breath * 0.7f;
+        p.Tilt = weight * 0.022f;
+        p.HeadTilt = MathF.Sin((t * 0.55f) - 0.7f) * 0.045f;
+        p.ArmL = p.ArmR = 0.6f + (breath * 0.8f);
+        p.Wing = (MathF.Sin(t * 3) * 0.13f) + (t % 7 < 0.9f ? MathF.Sin(t * 26) * 0.35f : 0);
+        p.Sway = MathF.Sin(t * 1.6f) * 0.25f;
+
+        // De vez en cuando echa una mirada a un lado.
+        var look = t % 9;
+        if (look is > 5 and < 7)
         {
-            p.Bob = -MathF.Abs(MathF.Sin(t * 8)) * 3;
-            p.Tilt = MathF.Sin(t * 8) * 0.06f;
-            p.Wing = MathF.Sin(t * 10) * 0.25f;
-            p.LookX = AllowWander ? MathF.Sign(wanderTarget - X) : MathF.Sign(ExternalWalk);
+            var side = (int)(t / 9) % 2 == 0 ? 1 : -1;
+            var k = Math.Min(1, Math.Min(look - 5, 7 - look) * 5);
+            p.LookX = side * k;
+            p.HeadTilt += side * k * 0.04f;
         }
 
-        // Estados que duran.
-        if (pet.Sleeping && Current == Anim.Idle)
+        if (pet.Sick)
         {
+            p.Eyes = Eyes.Half;
+            p.Mouth = Mouth.Wavy;
+            p.Brow = -0.8f;
+            p.Dip = 2;
+            p.HeadY = 3 + (MathF.Sin(t) * 1.2f);
+            p.HeadTilt = MathF.Sin(t * 0.9f) * 0.09f;
+            p.Tilt = MathF.Sin(t * 0.9f) * 0.05f;
+            p.Sway = 0.5f;
+            p.Wing = -0.3f;
+            p.Blush = 1.5f;
+        }
+        else if (pet.Happiness < 25)
+        {
+            p.Eyes = Eyes.Sad;
+            p.Mouth = Mouth.Frown;
+            p.Brow = -0.6f;
+            p.HeadY = 4 + (breath * 0.6f);
+            p.LookY = 0.6f;
+            p.Sway = 0.7f + (MathF.Sin(t) * 0.1f);
+            p.Wing = -0.3f;
+
+            // Da pataditas al suelo.
+            if (t % 6 < 1.6f)
+                p.FootR = new Vector2(MathF.Sin(t * 8) * 2, -1);
+        }
+        else if (pet.Hunger < 30)
+        {
+            // Se agarra la tripa, que ruge cada pocos segundos.
+            p.Eyes = Eyes.Sad;
+            p.Mouth = Mouth.Open;
+            p.HandL = new Vector2(-7, -19);
+            p.HandR = new Vector2(7, -19);
+            p.ReachL = p.ReachR = 1;
+            p.HeadY = 2;
+            var phase = t % 3.2f;
+            if (phase < 0.8f)
+            {
+                p.Squash = MathF.Sin(phase * 30) * 0.03f;
+                p.LookY = 0.8f;
+                p.HeadY = 4;
+            }
+        }
+        else if (afk || pet.Energy < 20)
+        {
+            // Cabezadas: se le cae la cabeza y se despierta de golpe.
+            var nod = t % 4f;
+            var k = nod < 2.6f ? nod / 2.6f : Math.Max(0, 1 - ((nod - 2.6f) / 0.16f));
+            p.Eyes = nod is > 2.6f and < 3.1f ? Eyes.Wide : k > 0.6f ? Eyes.Closed : Eyes.Half;
+            p.Mouth = Mouth.Flat;
+            p.HeadY = k * k * 9;
+            p.LookY = k * 0.9f;
+            p.HeadTilt = k * 0.13f;
+            p.Tilt = k * 0.05f;
+            p.Sway = 0.4f;
+            p.Wing = -0.25f;
+        }
+        else if (pet.Hygiene < 35)
+        {
+            // Le pica: se rasca.
+            p.Mouth = Mouth.Wavy;
+            p.Sway = MathF.Sin(t * 5) * 0.15f;
+            if (t % 5 < 2)
+            {
+                p.HandL = new Vector2(-16 + (MathF.Sin(t * 22) * 2), -22 + (MathF.Cos(t * 22) * 2));
+                p.ReachL = 1;
+                p.Tilt = 0.05f;
+                p.Eyes = Eyes.Tight;
+            }
+        }
+
+        if (p.Eyes == Eyes.Open && Blinking(t))
             p.Eyes = Eyes.Closed;
-            p.Mouth = Mouth.None;
-            p.Squash = MathF.Sin(t * 1.2f) * 0.06f;
-            p.Bob = 0;
-            p.Wing = -0.4f;
-            p.Sway = 0.6f;
-            p.Tilt = 0.12f;
-            p.Blush = 0.9f;
+        return p;
+    }
+
+    /// <summary>Anda por la casa: el paso va con lo que avanza y, si tiene prisa, da saltitos.</summary>
+    internal static MogPose Stride(RoomWalker w, float t, PetData pet)
+    {
+        var p = Walk(w.Step / 0.9f, w.Face, pet, 0.9f);
+        p.Eyes = Blinking(t) ? Eyes.Closed : Eyes.Open;
+        p.Jump *= 1 + (w.Rush * 2.4f);
+        p.Tilt += w.Face * w.Rush * 0.09f;
+        p.FootL *= 1 + (w.Rush * 0.5f);
+        p.FootR *= 1 + (w.Rush * 0.5f);
+        p.Wing *= 1 + (w.Rush * 1.6f);
+        if (w.Rush > 0.4f && pet.Happiness >= 25)
+            p.Mouth = Mouth.Open;
+        return p;
+    }
+
+    /// <summary>De pie mirando hacia un lado: mueve los ojos y ladea un poco la cabeza.</summary>
+    internal static MogPose Gaze(MogPose p, float face)
+    {
+        if (MathF.Abs(face) < 0.02f)
+            return p;
+        p.LookX = (p.LookX * (1 - MathF.Abs(face))) + (face * 0.9f);
+        p.HeadTilt += face * 0.035f;
+        return p;
+    }
+
+    /// <summary>Anda: levanta un pie y luego el otro, y balancea los brazos al contrario.</summary>
+    private static MogPose Walk(float t, float side, PetData pet, float beat = 9)
+    {
+        var p = MogPose.Neutral;
+        var s = MathF.Sin(t * beat);
+        p.Eyes = Blinking(t) ? Eyes.Closed : Eyes.Open;
+        p.Mouth = pet.Happiness < 25 ? Mouth.Frown : Mouth.Smile;
+        p.Spin = side * 0.045f;
+        p.Jump = MathF.Abs(s) * 2.2f;
+        p.Squash = (0.5f - MathF.Abs(s)) * 0.035f;
+        p.Tilt = (side * 0.04f) + (s * 0.045f);
+        p.HeadTilt = -s * 0.03f;
+        p.HeadX = side * 1.4f;
+        p.LookX = side;
+        p.FootL = new Vector2(side * s * 4, -MathF.Max(0, MathF.Cos(t * beat)) * 5);
+        p.FootR = new Vector2(-side * s * 4, -MathF.Max(0, -MathF.Cos(t * beat)) * 5);
+        p.HandL = new Vector2(-21 - (side * s * 3.4f), -24 - (MathF.Abs(s) * 2));
+        p.HandR = new Vector2(21 + (side * s * 3.4f), -24 - (MathF.Abs(s) * 2));
+        p.ReachL = p.ReachR = 1;
+        p.Wing = MathF.Sin(t * beat) * 0.2f;
+        p.Sway = (-side * 0.25f) + (MathF.Sin((t * beat) - 1) * 0.2f);
+        return p;
+    }
+
+    /// <summary>Dormido: sentadito, con la cabeza ladeada, respirando hondo.</summary>
+    private static MogPose Asleep(float t)
+    {
+        var p = MogPose.Neutral;
+        var breath = MathF.Sin(t * 1.2f);
+        p.Eyes = Eyes.Closed;
+        p.Mouth = breath > 0.5f ? Mouth.Ooh : Mouth.None;
+        p.Sit = 1;
+        p.Dip = 1.5f;
+        p.Squash = breath * 0.045f;
+        p.HeadTilt = 0.13f + (breath * 0.02f);
+        p.HeadX = 2;
+        p.HeadY = 5 + (breath * 1.2f);
+        p.HandL = new Vector2(-9, -15);
+        p.HandR = new Vector2(9, -15);
+        p.ReachL = p.ReachR = 1;
+        p.Wing = -0.4f;
+        p.Sway = 0.6f + (breath * 0.08f);
+        p.Blush = 0.9f;
+        return p;
+    }
+
+    /// <summary>Come en tres bocados: se la acerca, muerde y mastica con gusto. <see cref="Eaten"/> dice cuánto queda.</summary>
+    private MogPose Eating(PetData pet)
+    {
+        var p = MogPose.Neutral;
+        var bite = Progress * 3.4f;
+        var k = bite % 1;
+        p.Free = true;
+        p.Blush = 1;
+        p.Sway = MathF.Sin(T * 4) * 0.3f;
+        p.Wing = MathF.Sin(T * 5) * 0.2f;
+        if (bite >= 3)
+        {
+            // Se acabó: se relame.
+            p.Eyes = Eyes.Happy;
+            p.Mouth = Mouth.Tongue;
+            p.Blush = 1.5f;
+            p.HandR = new Vector2(8, -19);
+            p.ReachR = Math.Max(0, 1 - (k * 2.5f));
             return p;
         }
 
-        if (Current == Anim.Idle)
+        var near = k < 0.3f ? k / 0.3f : Math.Max(0, 1 - ((k - 0.36f) / 0.2f));
+        near = near * near * (3 - (2 * near));
+        p.HandR = Vector2.Lerp(new Vector2(17, -28), new Vector2(9, -29), near);
+        p.HandL = new Vector2(-12, -25);
+        p.ReachL = p.ReachR = 1;
+        p.LookX = 0.7f * (1 - near);
+        p.LookY = 0.3f;
+        p.HeadY = near * 2.4f;
+        p.HeadTilt = near * 0.07f;
+        if (k < 0.34f)
         {
-            if (pet.Sick)
-            {
-                p.Eyes = Eyes.Half;
-                p.Mouth = Mouth.Frown;
-                p.Bob = MathF.Sin(t) * 1;
-                p.Sway = 0.5f;
-                p.Wing = -0.3f;
-            }
-            else if (pet.Happiness < 25)
-            {
-                p.Eyes = Eyes.Sad;
-                p.Mouth = Mouth.Frown;
-                p.Sway = 0.7f + (MathF.Sin(t) * 0.1f);
-                p.Wing = -0.3f;
-            }
-            else if (pet.Hunger < 30)
-            {
-                // Se agarra la tripa, que ruge cada pocos segundos.
-                p.Eyes = Eyes.Sad;
-                p.Mouth = Mouth.Open;
-                p.ArmL = p.ArmR = -3;
-                var phase = t % 3.2f;
-                if (phase < 0.8f)
-                    p.Squash = MathF.Sin(phase * 30) * 0.03f;
-            }
-            else if (afk || pet.Energy < 20)
-            {
-                // Cabezadas: se le cae la cabeza y se despierta de golpe.
-                p.Eyes = Eyes.Half;
-                p.Mouth = Mouth.Flat;
-                var nod = t % 4f;
-                p.Tilt = nod < 2.5f ? nod / 2.5f * 0.18f : Math.Max(0, 0.18f * (1 - ((nod - 2.5f) / 0.2f)));
-                p.Sway = 0.4f;
-                p.Wing = -0.25f;
-            }
-            else if (pet.Hygiene < 35)
-            {
-                p.Mouth = Mouth.Frown;
-                p.Sway = MathF.Sin(t * 5) * 0.15f;
-            }
-
-            if (blinking && p.Eyes == Eyes.Open)
-                p.Eyes = Eyes.Closed;
-            return p;
+            p.Eyes = Eyes.Open;
+            p.Mouth = Mouth.Shout;
         }
-
-        var k = T;
-        var prog = Progress;
-        switch (Current)
+        else
         {
-            case Anim.Eat:
-                p.Mouth = Mouth.Chew;
-                p.Chew = MathF.Abs(MathF.Sin(k * 9));
-                p.Eyes = k > 0.6f ? Eyes.Happy : Eyes.Open;
-                p.ArmL = p.ArmR = 7;
-                p.Bob = MathF.Sin(k * 9) * 0.8f;
-                break;
-            case Anim.Play:
-                p.Jump = MathF.Abs(MathF.Sin(k * 6)) * 12;
-                p.Eyes = Eyes.Happy;
-                p.Mouth = Mouth.Open;
-                p.ArmL = p.ArmR = 10;
-                p.Wing = MathF.Sin(k * 18) * 0.6f;
-                p.Sway = MathF.Sin(k * 6) * 0.5f;
-                break;
-            case Anim.Clean:
-                p.Eyes = Eyes.Closed;
-                p.Mouth = Mouth.Smile;
-                p.Squash = MathF.Sin(k * 14) * 0.06f;
-                p.Tilt = MathF.Sin(k * 7) * 0.08f;
-                p.Blush = 1.2f;
-                break;
-            case Anim.Pet:
-                p.Eyes = Eyes.Happy;
-                p.Blush = 1.6f;
-                p.Tilt = MathF.Sin(k * 5) * 0.12f;
-                p.Squash = 0.05f;
-                break;
-            case Anim.Shy:
-                p.Eyes = k % 1.2f < 0.6f ? Eyes.Closed : Eyes.Open;
-                p.Blush = 1.6f;
-                p.ArmL = p.ArmR = 9;
-                p.LookX = -0.8f;
-                p.Mouth = Mouth.Flat;
-                break;
-            case Anim.Celebrate:
-                p.Jump = MathF.Abs(MathF.Sin(k * 7)) * 16;
-                p.Eyes = Eyes.Happy;
-                p.Mouth = Mouth.Open;
-                p.ArmL = p.ArmR = 12;
-                p.Wing = MathF.Sin(k * 22) * 0.7f;
-                break;
-            case Anim.Comfort:
-                p.Eyes = k < 1.8f ? Eyes.Sad : Eyes.Happy;
-                p.Mouth = k < 1.8f ? Mouth.Frown : Mouth.Smile;
-                p.ArmR = k < 1.8f ? 0 : 8 + (MathF.Sin(k * 10) * 3);
-                p.Blush = 1.2f;
-                break;
-            case Anim.Refuse:
-            case Anim.Cranky:
-                p.Tilt = MathF.Sin(k * 20) * 0.15f * (1 - prog);
-                p.Mouth = Current == Anim.Cranky ? Mouth.Frown : Mouth.Flat;
-                p.Eyes = Eyes.Half;
-                break;
-            case Anim.Hatch:
-                p.Eyes = k < 0.8f ? Eyes.Closed : Eyes.Wide;
-                p.Mouth = Mouth.Open;
-                p.Jump = prog < 0.5f ? prog * 20 : (1 - prog) * 20;
-                p.Wing = MathF.Sin(k * 20) * 0.6f;
-                break;
-            case Anim.Evolve:
-                p.Eyes = k < 2 ? Eyes.Closed : Eyes.Wide;
-                p.Jump = MathF.Sin(prog * MathF.PI) * 22;
-                p.Squash = MathF.Sin(k * 16) * 0.08f * (1 - prog);
-                p.Wing = MathF.Sin(k * 20) * 0.6f;
-                p.ArmL = p.ArmR = 8;
-                break;
-            case Anim.Cured:
-                p.Eyes = k < 1 ? Eyes.Dizzy : Eyes.Happy;
-                p.Mouth = k < 1 ? Mouth.Frown : Mouth.Smile;
-                p.Tilt = k < 1 ? MathF.Sin(k * 15) * 0.1f : 0;
-                break;
-            case Anim.TummyAche:
-                p.Eyes = Eyes.Dizzy;
-                p.Mouth = Mouth.Frown;
-                p.Tilt = MathF.Sin(k * 6) * 0.1f;
-                p.ArmL = p.ArmR = -2;
-                break;
-            case Anim.Yawn:
-                p.Eyes = Eyes.Closed;
-                p.Mouth = prog > 0.15f && prog < 0.8f ? Mouth.Open : Mouth.Flat;
-                p.ArmL = p.ArmR = MathF.Sin(prog * MathF.PI) * 8;
-                p.Squash = -MathF.Sin(prog * MathF.PI) * 0.06f;
-                break;
-            case Anim.Hop:
-                p.Jump = MathF.Sin(prog * MathF.PI) * 14;
-                p.Squash = prog < 0.15f ? 0.08f : 0;
-                p.Eyes = Eyes.Happy;
-                break;
-            case Anim.LookAround:
-                p.LookX = MathF.Sin(k * 2.2f);
-                p.Mouth = pet.Personality == Personality.Glutton ? Mouth.Open : Mouth.Smile;
-                p.Eyes = blinking ? Eyes.Closed : Eyes.Open;
-                break;
-            case Anim.Flutter:
-                p.Jump = 8 + (MathF.Sin(k * 4) * 3);
-                p.Wing = MathF.Sin(k * 24) * 0.7f;
-                p.Eyes = Eyes.Happy;
-                break;
-            case Anim.Wave:
-                p.ArmR = 12 + (MathF.Sin(k * 14) * 4);
-                p.Tilt = MathF.Sin(k * 7) * 0.05f;
-                p.Eyes = Eyes.Happy;
-                p.Mouth = Mouth.Open;
-                break;
-            case Anim.Sit:
-                p.Squash = 0.12f * Math.Min(1, k * 4);
-                p.Bob = 4 * Math.Min(1, k * 4);
-                p.ArmL = p.ArmR = -2;
-                p.Eyes = blinking ? Eyes.Closed : Eyes.Open;
-                p.Wing = -0.2f;
-                break;
-            case Anim.Cry:
-                p.Eyes = Eyes.Sad;
-                p.Mouth = Mouth.Open;
-                p.Tilt = MathF.Sin(k * 12) * 0.04f;
-                p.ArmL = p.ArmR = 7;
-                p.Wing = -0.3f;
-                break;
-            case Anim.Laugh:
-                p.Eyes = Eyes.Happy;
-                p.Mouth = Mouth.Open;
-                p.Squash = MathF.Abs(MathF.Sin(k * 14)) * 0.06f;
-                p.Tilt = -0.12f + (MathF.Sin(k * 14) * 0.04f);
-                p.ArmL = p.ArmR = 3;
-                break;
-            case Anim.Surprised:
-                p.Eyes = Eyes.Wide;
-                p.Mouth = Mouth.Open;
-                p.Jump = k < 0.3f ? MathF.Sin(k / 0.3f * MathF.PI) * 10 : 0;
-                p.ArmL = p.ArmR = 10;
-                p.Wing = MathF.Sin(k * 26) * 0.6f;
-                break;
-            case Anim.Dance:
-                p.Tilt = MathF.Sin(k * 6) * 0.15f;
-                p.Bob = -MathF.Abs(MathF.Sin(k * 6)) * 4;
-                p.ArmL = MathF.Max(0, MathF.Sin(k * 6)) * 10;
-                p.ArmR = MathF.Max(0, -MathF.Sin(k * 6)) * 10;
-                p.Eyes = Eyes.Happy;
-                p.Mouth = Mouth.Open;
-                break;
+            p.Eyes = bite < 1 && pet.Personality != Personality.Glutton ? Eyes.Open : Eyes.Happy;
+            p.Mouth = Mouth.Chew;
+            p.Chew = MathF.Abs(MathF.Sin(T * 12));
+            p.HeadY += MathF.Sin(T * 24) * 0.6f;
         }
 
         return p;
     }
 
+    /// <summary>Lo que queda de la comida (de 1 a 0), bocado a bocado.</summary>
+    private float Eaten
+    {
+        get
+        {
+            var bite = Progress * 3.4f;
+            return bite < 0.34f ? 1 : bite < 1.34f ? 0.82f : bite < 2.34f ? 0.6f : 0;
+        }
+    }
+
     // ---------------- Efectos ----------------
 
+    /// <summary>Tiene algo en las manos (comida o un juguete): los accesorios de mano se guardan mientras tanto.</summary>
+    public bool HandsFull => Current is Anim.Eat or Anim.Play && Item != null;
+
     /// <summary>Lo que lleva en las manos y las partículas. <paramref name="vg"/> con origen en los pies del moogle.</summary>
-    public void DrawEffects(Vg vg, PetData pet)
+    public void DrawEffects(Vg vg, PetData pet, MogLook? look = null)
     {
         var height = MogPainter.HeightOf(pet.Stage);
         var size = pet.Stage switch
@@ -515,10 +622,15 @@ public sealed class MogAnimator
 
         if (Current == Anim.Eat && Item != null)
         {
-            var f = vg;
-            f.Origin = vg.P(18 * size, -(height * 0.42f) + lift);
-            f.Scale *= 0.75f * (1 - (Progress * 0.75f));
-            ItemPainter.Food(f, Item, Time);
+            // La comida, en la mano: con cada bocado queda menos.
+            var hand = look is { } l ? MogPainter.HandsAt(l, Pose) : (Left: Vector2.Zero, Right: new Vector2(24 * size, -(height * 0.42f) + lift), R: 6 * size);
+            var left = Eaten;
+            if (left > 0)
+            {
+                ItemPainter.Food(vg.At(hand.Right + new Vector2(-3 * size, -10 * size * left), -0.12f, 0.75f * left * MathF.Max(0.8f, size)), Item, Time);
+                if (look is { } mog)
+                    TacklePainter.Fist(vg, mog, hand.Right, hand.R, Time);
+            }
         }
         else if (Current == Anim.Refuse && Item != null)
         {
@@ -529,23 +641,10 @@ public sealed class MogAnimator
         }
         else if (Current == Anim.Play && Item != null)
         {
-            var k = T;
-            var f = vg;
-            var bounce = MathF.Abs(MathF.Sin(k * 6 + 1.5f));
-            var pos = Item switch
-            {
-                "toy_kite" => new Vector2(44 + (MathF.Sin(k * 2) * 8), -height - 30 + (MathF.Sin(k * 3) * 6)),
-                "toy_ball" => new Vector2(40 + (MathF.Sin(k * 3) * 10), -12 - (bounce * 30)),
-                "toy_bubbles" => new Vector2(30, -height * 0.4f),
-                _ => new Vector2(36, -14 - (bounce * 6)),
-            };
-            f.Origin = vg.P(pos.X * size, pos.Y);
-            f.Scale *= 0.8f;
-            if (Item == "toy_top")
-                f.Rotation = MathF.Sin(k * 30) * 0.15f;
-            ItemPainter.Toy(f, Item, Time);
-            if (Item is "toy_drum" or "toy_plush")
-                Burst(ParticleKind.Note, 0);
+            if (look is { } player)
+                ToyPlay.Draw(vg, player, Pose, Item, T, Time, size);
+            else
+                ItemPainter.Toy(vg.At(new Vector2(36 * size, -14), 0, 0.8f), Item, Time);
         }
 
         if (Current == Anim.Evolve)

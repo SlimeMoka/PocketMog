@@ -16,43 +16,29 @@ namespace PocketMog.UI;
 /// </summary>
 public sealed partial class MainWindow
 {
-    private const int ButlerSub = 6;
-
     /// <summary>Reclutar gasta 3000 nueces: hay que pulsar dos veces.</summary>
     private DateTime recruitUntil;
 
     /// <summary>Las mejoras también son caras: hay que pulsar dos veces.</summary>
     private DateTime upgradeUntil;
 
-    private string ButlerTabLabel() => Loc.T("butler.tab");
-
     private void DrawButler()
     {
         var g = Garden.Data;
         var parts = Sim.Adventure.Data.PaissaParts;
 
-        // El Paissa a la izquierda y el texto a la derecha (debajo si la ventana es estrecha).
-        var box = new Vector2(120 * S, 120 * S);
-        var pos = ImGui.GetCursorScreenPos();
-        ImGui.Dummy(box);
-        var dl = ImGui.GetWindowDrawList();
-        dl.AddRectFilled(pos, pos + box, Vg.Col(225, 240, 205, 255), 10 * S);
-        dl.AddRectFilled(pos + new Vector2(0, box.Y - (22 * S)), pos + box, Vg.Col(150, 200, 110), 10 * S, ImDrawFlags.RoundCornersBottom);
         var t = (float)Service.Now;
-        var pose = !g.Butler ? PaissaPainter.Pose.Idle
-            : Garden.ButlerTarget >= 0 ? PaissaPainter.Pose.Walk
-            : PaissaPainter.Pose.Sing;
-        var v = new Vg(dl, pos + new Vector2(box.X / 2, box.Y - (14 * S)), 1.65f * S);
-        PaissaPainter.Draw(v, pose, t, false, 0);
-
-        if (ImGui.GetContentRegionAvail().X > 300 * S)
-            ImGui.SameLine();
-        ImGui.BeginGroup();
-        using (ImRaii.TextWrapPos(0))
+        using (var card = Card("butler", true))
         {
-            ImGui.TextColored(Gold, Loc.T(g.Butler ? "butler.title_have" : "butler.title"));
-            if (g.Butler)
+            card.Body(126 * S, 0, () => ButlerPortrait(t), () =>
             {
+                ImGui.TextColored(Gold, Loc.T(g.Butler ? "butler.title_have" : "butler.title"));
+                if (!g.Butler)
+                {
+                    ImGui.TextWrapped(Loc.T("butler.intro"));
+                    return;
+                }
+
                 ImGui.TextWrapped(Loc.T("butler.working"));
                 var status = Garden.ButlerTarget < 0 ? "butler.status_sing" : Garden.ButlerWatering ? "butler.status_water" : Garden.ButlerCleaning ? "butler.status_pests" : "butler.status_going";
                 ImGui.TextColored(Garden.ButlerTarget >= 0 ? Good : Dim, Loc.T(status));
@@ -65,50 +51,35 @@ public sealed partial class MainWindow
                     ImGui.TextColored(Dim, Loc.T("butler.away", g.ButlerAway));
                 if (g.ButlerWaterAway > 0)
                     ImGui.TextColored(Dim, Loc.T("butler.away_water", g.ButlerWaterAway));
-            }
-            else
-            {
-                ImGui.TextWrapped(Loc.T("butler.intro"));
-            }
+            });
         }
 
-        ImGui.EndGroup();
+        ImGui.Spacing();
         if (g.Butler)
         {
-            ButlerUpgradesPanel(dl, t);
+            ButlerUpgradesPanel(t);
             return;
         }
 
         // Los cinco objetos: cuáles tiene y dónde salen.
         Section(Loc.T("butler.parts", parts.Count, AdventureCatalog.PaissaParts.Length), FontAwesomeIcon.Feather);
-        var icon = 34 * S;
-        foreach (var (id, places, chance) in AdventureCatalog.PaissaParts)
+        using (var grid = Cards("##butlerparts", 285, 2))
         {
-            using var pid = ImRaii.PushId(id);
-            var have = parts.Contains(id);
-            var ip = ImGui.GetCursorScreenPos();
-            ImGui.Dummy(new Vector2(icon));
-            dl.AddRectFilled(ip, ip + new Vector2(icon), have ? Vg.Col(255, 230, 150, 60) : Vg.Col(255, 255, 255, 14), 6 * S);
-            var iv = new Vg(dl, ip + new Vector2(icon / 2), icon / 32f);
-            if (have)
+            if (grid.Open)
             {
-                PaissaPainter.PartIcon(iv, id, t);
+                foreach (var (id, places, chance) in AdventureCatalog.PaissaParts)
+                {
+                    var have = parts.Contains(id);
+                    using var card = grid.Next(have);
+                    card.Body(48 * S, 0, () => ButlerIcon(id, have, t), () =>
+                    {
+                        ImGui.TextColored(have ? Good : NameColor, Loc.T("pp." + id));
+                        var where = string.Join(", ", places.Select(p => Loc.T("butler.place", Loc.T("adv.place." + p), AdventureCatalog.Place(p)?.Level ?? 0)));
+                        ImGui.TextColored(Dim, have ? Loc.T("butler.have") : Loc.T("butler.where", where, (int)Math.Round(chance * 100)));
+                        ImGui.TextColored(new Vector4(0.6f, 0.84f, 1f, 1), Loc.T("pp." + id + ".desc"));
+                    });
+                }
             }
-            else
-            {
-                // Sin encontrar: solo la silueta en gris.
-                using (ImRaii.PushColor(ImGuiCol.Text, Dim))
-                    dl.AddText(ip + new Vector2((icon - ImGui.CalcTextSize("?").X) / 2, (icon - ImGui.GetTextLineHeight()) / 2), Vg.Col(170, 170, 180), "?");
-            }
-
-            ImGui.SameLine();
-            ImGui.BeginGroup();
-            ImGui.TextColored(have ? Good : new Vector4(0.9f, 0.9f, 0.92f, 1), (have ? "* " : string.Empty) + Loc.T("pp." + id));
-            var where = string.Join(", ", places.Select(p => Loc.T("butler.place", Loc.T("adv.place." + p), AdventureCatalog.Place(p)?.Level ?? 0)));
-            ImGui.TextColored(Dim, have ? Loc.T("butler.have") : Loc.T("butler.where", where, (int)Math.Round(chance * 100)));
-            ImGui.EndGroup();
-            if (ImGui.IsItemHovered())
-                WrapTip(Loc.T("pp." + id + ".desc"));
         }
 
         ImGui.Spacing();
@@ -126,7 +97,7 @@ public sealed partial class MainWindow
         var sure = DateTime.UtcNow < recruitUntil;
         using (ImRaii.Disabled(!ready))
         {
-            if (IconButton(FontAwesomeIcon.Feather, Loc.T(sure ? "butler.sure" : "butler.recruit")))
+            if (ActionButton(FontAwesomeIcon.Feather, Loc.T(sure ? "butler.sure" : "butler.recruit"), ready))
             {
                 if (sure)
                 {
@@ -145,26 +116,23 @@ public sealed partial class MainWindow
     }
 
     /// <summary>Las tres mejoras del Paissa: qué hace cada una, cuáles tiene y lo que cuesta la siguiente.</summary>
-    private void ButlerUpgradesPanel(ImDrawListPtr dl, float t)
+    private void ButlerUpgradesPanel(float t)
     {
         var level = Garden.Data.ButlerLevel;
         Section(Loc.T("butler.up_title", level, GardenSim.ButlerUpgrades.Length), FontAwesomeIcon.ArrowCircleUp);
-        var icon = 34 * S;
+        using var grid = Cards("##butlerups", 4000, 1);
+        if (!grid.Open)
+            return;
         for (var i = 0; i < GardenSim.ButlerUpgrades.Length; i++)
         {
             var (id, nuts, rarity, count) = GardenSim.ButlerUpgrades[i];
             using var pid = ImRaii.PushId(id);
             var have = level > i;
             var next = level == i;
-            var ip = ImGui.GetCursorScreenPos();
-            ImGui.Dummy(new Vector2(icon));
-            dl.AddRectFilled(ip, ip + new Vector2(icon), have ? Vg.Col(255, 230, 150, 60) : Vg.Col(255, 255, 255, 14), 6 * S);
-            PaissaPainter.PartIcon(new Vg(dl, ip + new Vector2(icon / 2), icon / 32f), "bu_" + id, t);
-            ImGui.SameLine();
-            ImGui.BeginGroup();
-            using (ImRaii.TextWrapPos(0))
+            using var card = grid.Next(next);
+            card.Body(48 * S, 0, () => ButlerIcon("bu_" + id, true, t), () =>
             {
-                ImGui.TextColored(have ? Good : next ? new Vector4(0.9f, 0.9f, 0.92f, 1) : Dim, (have ? "* " : string.Empty) + Loc.T("butler.up." + id));
+                ImGui.TextColored(have ? Good : next ? NameColor : Dim, Loc.T("butler.up." + id));
                 ImGui.TextColored(Dim, Loc.T("butler.up." + id + ".desc"));
                 if (next)
                 {
@@ -200,9 +168,61 @@ public sealed partial class MainWindow
                 {
                     ImGui.TextColored(Dim, Loc.T("butler.up_locked"));
                 }
-            }
-
-            ImGui.EndGroup();
+            }, !have ? null : SideDone);
         }
     }
+
+    /// <summary>El Paissa en su rincón del huerto, con marco.</summary>
+    private void ButlerPortrait(float t)
+    {
+        var box = new Vector2(120 * S);
+        var pos = ImGui.GetCursorScreenPos();
+        ImGui.Dummy(box);
+        var dl = ImGui.GetWindowDrawList();
+        var end = pos + box;
+        dl.AddRectFilled(pos - new Vector2(2.4f * S), end + new Vector2(2.4f * S), Vg.Col(36, 20, 22), 5 * S);
+        var (sky, low) = (Vg.Col(150, 206, 240), Vg.Col(232, 244, 222));
+        dl.AddRectFilledMultiColor(pos, end - new Vector2(0, 24 * S), sky, sky, low, low);
+        var (grass, dark) = (Vg.Col(146, 204, 106), Vg.Col(104, 164, 86));
+        dl.AddRectFilledMultiColor(new Vector2(pos.X, end.Y - (26 * S)), end, grass, grass, dark, dark);
+        dl.PushClipRect(pos, end, true);
+        var v = new Vg(dl, new Vector2(pos.X + (box.X / 2), end.Y - (26 * S)), S);
+        for (var i = 0; i < 9; i++)
+        {
+            var x = -56 + (i * 14);
+            v.Line(x, 1, x - 2, -5, Vg.Col(104, 164, 86), 1.6f);
+            v.Line(x, 1, x + 2, -6, Vg.Col(128, 188, 98), 1.6f);
+        }
+
+        foreach (var (x, y) in new[] { (-46f, 12f), (44f, 8f), (-30f, 20f), (38f, 20f) })
+        {
+            for (var i = 0; i < 5; i++)
+            {
+                var (s, c) = MathF.SinCos(i * MathF.Tau / 5);
+                v.Circle(x + (c * 2.4f), y + (s * 2.4f), 1.6f, Vg.Col(255, 246, 250));
+            }
+
+            v.Circle(x, y, 1.5f, Vg.Col(255, 210, 90));
+        }
+
+        var pose = !Garden.Data.Butler ? PaissaPainter.Pose.Idle : Garden.ButlerTarget >= 0 ? PaissaPainter.Pose.Walk : PaissaPainter.Pose.Sing;
+        PaissaPainter.Draw(new Vg(dl, new Vector2(pos.X + (box.X / 2), end.Y - (13 * S)), 1.6f * S), pose, t, false, 0);
+        dl.PopClipRect();
+        dl.AddRect(pos - new Vector2(S), end + new Vector2(S), Vg.Col(236, 192, 104), 4 * S, ImDrawFlags.None, 2 * S);
+    }
+
+    /// <summary>Icono de un objeto del mayordomo; sin encontrar, solo la interrogación.</summary>
+    private static void ButlerIcon(string id, bool have, float t)
+    {
+        var size = 46 * S;
+        var pos = ImGui.GetCursorScreenPos();
+        ImGui.Dummy(new Vector2(size));
+        var dl = ImGui.GetWindowDrawList();
+        Slot(dl, pos, pos + new Vector2(size), have);
+        if (have)
+            PaissaPainter.PartIcon(new Vg(dl, pos + new Vector2(size / 2), size / 34f), id, t);
+        else
+            Unknown(dl, pos + new Vector2(size / 2), size * 0.5f);
+    }
+
 }

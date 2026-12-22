@@ -53,7 +53,7 @@ public sealed partial class MainWindow
             ImGui.TextWrapped(Loc.T("ui.hud_hint"));
             ImGui.TextDisabled(Loc.T("ui.hud_hint_guide"));
             ImGui.PopTextWrapPos();
-            if (ImGui.Button(Loc.T("mini.move_ok")))
+            if (UiKit.Button(Loc.T("mini.move_ok")))
             {
                 Config.StyleHintSeen = true;
                 Config.Save();
