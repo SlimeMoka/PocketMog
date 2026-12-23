@@ -59,15 +59,14 @@ Desde que es niño, tu moogle puede irse de aventura como los empleados del jueg
 
 #### Minijuegos
 
-Siete minijuegos con tres dificultades y tres estrellas: atrapa nueces, trile de pompones, melodía kupo, vuelo kupo, la tarta gigante, parejas y escondite kupo. Además, **tenis moguero**, **ahorcado**, **Tríada kupo** (cartas), **Batalla de nieve** y **Flota en la niebla** contra un **bot** con un moogle inventado.
+Siete minijuegos con tres dificultades y tres estrellas: atrapa nueces, trile de pompones, melodía kupo, vuelo kupo, la tarta gigante, parejas y escondite kupo. Además, **tenis moguero** y **ahorcado** contra un **bot** con un moogle inventado.
 
 #### Pueblo y torre
 
-- **El pueblo**: pasea por sus calles, entra en las casas y hazte amigo de ocho vecinos con su rutina, sus historias y sus recados.
-- **La granja**: cultiva el campo, cuida a los animales y arregla un tractor viejo.
-- **La playa y la colina**: castillo de arena, surf, cometas y un telescopio con constelaciones.
-- **Alta mar**: construye tu barca, pesca 42 especies con caña o arpón y defiéndete de los piratas.
-- **Descansos**: termas, hamaca, masajes, pícnic y hoguera para recuperar energía.
+- **Pueblo**: pasea por sus calles y hazte amigo de ocho vecinos con su rutina, sus historias y sus recados.
+- **Granja**: cultiva el campo, cuida a los animales y arregla un tractor viejo.
+- **Alta mar**: construye tu barca, pesca con caña o arpón y defiéndete de los piratas.
+- **Descansos**: termas, hamaca, masajes, pícnic y hoguera.
 - **Lago Moguri**: pesca 108 peces en 12 zonas, con cañas y cebos.
 - **Bosques Moguris**: caza 120 bichos en 12 bosques con tu red.
 - **Encargos**: tus vecinos te piden cosechas, platos y peces, y premian vuestra amistad.
@@ -139,7 +138,7 @@ Escribe `/xlplugins`, ve a **Installed Plugins** (Plugins instalados), despliega
 
 ### Estado
 
-Pocket Mog está **en beta**: todas sus versiones son de prueba, ahora se arreglan fallos y se hacen mejoras, y **puede tener fallos**. Si algo no funciona bien, abre un [issue](https://github.com/SlimeMoka/PocketMog/issues) contando qué pasó.
+Pocket Mog está **en beta**: todas sus versiones son de prueba, se siguen haciendo mejoras y **puede tener fallos**. Si algo no funciona bien, abre un [issue](https://github.com/SlimeMoka/PocketMog/issues) contando qué pasó.
 
 ---
 
@@ -177,15 +176,14 @@ From the child stage on, your moogle can go on adventures like the game's retain
 
 #### Minigames
 
-Seven minigames with three difficulties and three stars: nut catch, pompom cups, kupo melody, kupo flight, the giant cake, pairs and kupo hide-and-seek. Plus **moogle tennis**, **hangman**, **Kupo triad** (cards), **Snowball battle** and **Fleet in the fog** against a **bot** with a made-up moogle.
+Seven minigames with three difficulties and three stars: nut catch, pompom cups, kupo melody, kupo flight, the giant cake, pairs and kupo hide-and-seek. Plus **moogle tennis** and **hangman** against a **bot** with a made-up moogle.
 
 #### Village and tower
 
-- **The town**: stroll its streets, walk into the houses and befriend eight neighbors with their own routines, stories and errands.
-- **The farm**: work the field, look after the animals and repair an old tractor.
-- **The beach and the hill**: a sandcastle, surfing, kites and a telescope with constellations.
-- **The high seas**: build your boat, catch 42 species with a rod or a harpoon and fight off pirates.
-- **Resting spots**: hot springs, a hammock, massages, picnics and a campfire to recover energy.
+- **Town**: stroll its streets and befriend eight neighbors with their own routines, stories and errands.
+- **Farm**: work the field, look after the animals and repair an old tractor.
+- **High seas**: build your boat, fish with a rod or a harpoon and fight off pirates.
+- **Resting spots**: hot springs, a hammock, massages, picnics and a campfire.
 - **Lake Moguri**: catch 108 fish in 12 spots, with rods and baits.
 - **Moguri Woods**: hunt 120 bugs in 12 woods with your net.
 - **Orders**: your neighbors ask for crops, dishes and fish, and reward your friendship.
@@ -257,7 +255,7 @@ Type `/xlplugins`, go to **Installed Plugins**, expand **Pocket Mog** and click 
 
 ### Status
 
-Pocket Mog is **in beta**: every version is a test version, the focus is now on fixes and improvements, and it **may have bugs**. If something doesn't work right, please open an [issue](https://github.com/SlimeMoka/PocketMog/issues) describing what happened.
+Pocket Mog is **in beta**: every version is a test version, improvements keep being made and it **may have bugs**. If something doesn't work right, please open an [issue](https://github.com/SlimeMoka/PocketMog/issues) describing what happened.
 
 ---
 
