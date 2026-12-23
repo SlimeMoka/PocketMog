@@ -129,11 +129,13 @@ public sealed partial class MainWindow
 
         // Botones, debajo de la escena: del mismo alto se esté cazando o no, para que nada se mueva al empezar.
         ImGui.Spacing();
-        var button = new Vector2(size.X, ImGui.GetFrameHeight() * 1.25f);
+        var tall = ImGui.GetFrameHeight() * 1.25f;
+        var button = new Vector2(size.X - tall - (6 * S), tall);
         if (hunting != null)
         {
             if (UiKit.GameButton("woodsstop", FontAwesomeIcon.DoorOpen, Loc.T("woods.stop"), UiKit.ExitColor, button))
                 StopHunting();
+            WildBigButton("woods", tall);
             ImGui.TextColored(Dim, Loc.T("woods.energy", WoodsCatalog.CatchEnergy, WoodsCatalog.MissEnergy));
             NetBar(size.X);
             return;
@@ -148,6 +150,8 @@ public sealed partial class MainWindow
             if (IconButton(FontAwesomeIcon.Bug, Loc.T(open ? "woods.go" : "woods.closed"), button))
                 StartHunting();
         }
+
+        WildBigButton("woods", tall);
 
         if (!open)
             ImGui.TextColored(Dim, Loc.T("woods.closed_tip"));

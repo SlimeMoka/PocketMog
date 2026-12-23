@@ -5,6 +5,7 @@ using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using PocketMog.Achievements;
 using PocketMog.Pet;
+using PocketMog.UI.Games;
 
 namespace PocketMog.UI;
 
@@ -153,6 +154,7 @@ internal static class AchievementPainter
             return;
         }
 
+        using var whole = Vg.Whole();
         var dl = v.Dl;
         var from = dl.VtxBuffer.Size;
         Picture(v, a, t);
@@ -209,6 +211,14 @@ internal static class AchievementPainter
         {
             var look = new MogLook(Stage.Adult, nb.Form, nb.Fur, nb.Pom, nb.Wings, nb.Hat, nb.Accessory) { Body = BodyType.Round, Outfit = nb.Outfit };
             Mog(v, look, t, Eyes.Happy, Mouth.Open);
+            return;
+        }
+
+        // Los que regalan un mueble del pueblo enseñan ese mueble.
+        if ((id.StartsWith("story_", StringComparison.Ordinal) || id.StartsWith("heart_", StringComparison.Ordinal) || id.StartsWith("museum_", StringComparison.Ordinal))
+            && Catalog.Furniture.FirstOrDefault(f => f.Achievement == id) is { } gift)
+        {
+            Item(v, gift.Id, t);
             return;
         }
 
@@ -301,6 +311,16 @@ internal static class AchievementPainter
             case "duo_win_10": Trophy(v, t); break;
             case "tennis_win_5" or "tennis_ace": GameProps.TennisBall(v, 0.4f); break;
             case "hangman_win_5": Tile(v, "A"); break;
+            case "cards_win_5" or "cards_combo" or "cards_sweep":
+                CardsGame.Back(v.At(new Vector2(-5, 1), -0.24f, 0.3f), Vg.Col(86, 142, 206));
+                CardsGame.Card(v.At(new Vector2(4, 0), 0.12f, 0.36f), CardDeck.All.First(c => c.Id == (id == "cards_combo" ? "wisp" : id == "cards_sweep" ? "drake" : "slime")), 0, 0, t);
+                break;
+            case "snow_win_5" or "snow_clean": SnowGame.Pile(v, id == "snow_clean"); break;
+            case "snow_face": SnowGame.Face(v); break;
+            case "fleet_win_5": FleetGame.Ship(v.At(Vector2.Zero, -0.4f, 0.42f), 3, 0, false, t); break;
+            case "fleet_salvo": FleetGame.Tool(v.At(Vector2.Zero, 0, 1.25f), FleetPower.Salvo, t); break;
+            case "fleet_intact": FleetGame.Tool(v.At(Vector2.Zero, 0, 1.3f), FleetPower.Shield, t); break;
+            case "rivals_all": Trophy(v, t); break;
             case "hangman_solve": Tile(v, "?"); break;
             case "bot_win_10": Robot(v, t); break;
             case "minigame_1": Pad(v, Vg.Col(236, 112, 128)); break;
@@ -311,6 +331,19 @@ internal static class AchievementPainter
             case "simon_8" or "simon_win": Notes(v, id == "simon_win"); break;
             case "flight_15": Wings(v); break;
             case "fish_20": Rod(v, t); break;
+            case "sea_boat": BoatPainter.Whole(v, BoatLook.Plain, SeaCatalog.Parts.Length, t); break;
+            case "sea_trip_10": Buoy(v, t); break;
+            case "sea_caught_100": Fish(v, "blue_tuna", t); break;
+            case "sea_album_20": Fish(v, "pearl_seahorse", t); break;
+            case "sea_album_all": Fish(v, "queen_angelfish", t); Star(v.At(new Vector2(14, -14)), 7, t); break;
+            case "sea_big_1": Fish(v, "bandit_shark", t); break;
+            case "sea_big_10": BoatPainter.Upgrade(v, "harpoon", 3, t); break;
+            case "sea_legends": Fish(v, "sea_dragon", t); break;
+            case "sea_storm_15": Storm(v, t); break;
+            case "sea_pirates_1": BoatPainter.Gull(v, t, false, true); break;
+            case "sea_pirates_5": BoatPainter.PirateShip(v, t, 0, 0); break;
+            case "sea_request_20": BoatPainter.Anchor(v); break;
+            case "sea_heal_5": PaissaPainter.Nurse(v, false, t, false); break;
             case "cake_20": TallCake(v); break;
             case "memory_hard": Cards(v); break;
             case "whack_40": GardenPainter.Hammer(v, -0.2f); break;
@@ -403,6 +436,70 @@ internal static class AchievementPainter
             case "adv_furniture_all": Item(v, "furn_adv_statue", t); break;
             case "adv_zoom": PaissaPainter.PartIcon(v, "bu_lens", t); break;
 
+            case "museum_10": Hatted(v, "hat_antennae", t); break;
+            case "museum_60": Hatted(v, "hat_diver", t); break;
+            case "museum_160": Hatted(v, "hat_curator", t); break;
+            case "museum_all": Item(v, "furn_museum_statue", t); break;
+            case "museum_sets_5": Item(v, "furn_bug_case", t); break;
+            case "museum_sets_20": Item(v, "furn_museum_dragon", t); break;
+            case "town_visit_all": Map(v); break;
+            case "town_work_1": ScenePainter.WorkGlyph(v.At(Vector2.Zero, 0, 1.1f), "bridge"); break;
+            case "town_work_all": ScenePainter.WorkGlyph(v.At(Vector2.Zero, 0, 1.1f), "fountain"); break;
+            case "town_talk_50": Heart(v, 14); break;
+            case "town_gift_30": Heart(v, 14); break;
+            case "duo_oven": Item(v, "furn_duo_oven", t); break;
+            case "duo_race": Item(v, "furn_duo_race", t); break;
+            case "duo_drawer": Item(v, "furn_duo_drawer", t); break;
+            case "duo_anthem": Item(v, "furn_duo_anthem", t); break;
+            case "case_1": Hatted(v, "hat_sleuth", t); break;
+            case "case_6": Item(v, "furn_case_board", t); break;
+            case "case_15": ScenePainter.Lens(v.At(new Vector2(-1, -2), 0, 1.35f), t); break;
+            case "town_fixed_10": ScenePainter.Hammer(v.At(new Vector2(-1, 1), 0, 1), 1.35f); break;
+            case "town_errand_10": Letter(v); break;
+            case "town_errand_60": Basket(v, 2, t); break;
+            case "town_parcel_30": Item(v, "furn_town_mailbox", t); break;
+            case "town_quiz_30": Item(v, "furn_town_lectern", t); break;
+            case "town_contract_10": Compass(v, t); break;
+            case "town_plate_15": Item(v, "furn_town_pot", t); break;
+            case "town_concert_10": Item(v, "furn_town_harp", t); break;
+            case "town_concert_best": Notes(v, true); break;
+            case "town_bottle_10": ScenePainter.MessageBottle(v.At(Vector2.Zero, 0.3f, 1.1f)); break;
+            case "town_star_10": Comet(v, t); break;
+            case "forge_temper": Item(v, "furn_town_anvil", t); break;
+            case "forge_temper_25": ScenePainter.Hammer(v.At(new Vector2(0, 1), 0, 1.05f), 1.1f); break;
+            case "forge_look": Helmet(v); break;
+            case "forge_looks_20": Shield(v, Vg.Col(236, 150, 84)); break;
+            case "farm_open": RanchPainter.CropIcon(v.At(Vector2.Zero, 0, 0.9f), "wheat", t); break;
+            case "farm_tiles_100": RanchPainter.CropIcon(v.At(Vector2.Zero, 0, 0.9f), "corn", t); break;
+            case "farm_tiles_1000": RanchPainter.CropIcon(v.At(Vector2.Zero, 0, 0.9f), "goldwheat", t); break;
+            case "farm_crops_all": RanchPainter.CropIcon(v.At(Vector2.Zero, 0, 0.9f), "beet", t); break;
+            case "farm_starts": RanchPainter.Tractor(v.At(new Vector2(-1, 13), 0, 0.29f), new TractorLook("old", 1, 1, 0, 0, 0, 0), FarmTool.None, 0, t, false); break;
+            case "farm_tractor_max": RanchPainter.Tractor(v.At(new Vector2(-1, 13), 0, 0.29f), new TractorLook("old", 3, 3, 0, 0, 0, 3), FarmTool.None, 0, t, false); break;
+            case "farm_skins_5": RanchPainter.Tractor(v.At(new Vector2(-1, 13), 0, 0.29f), TractorLook.New("loporrit"), FarmTool.None, 0, t, false); break;
+            case "farm_pieces_25": RanchPainter.Piece(v, "piston", t); break;
+            case "farm_beasts_all": RanchPainter.Beast(v.At(new Vector2(0, 15), 0, 0.5f), "karakul", new BeastPose(0, false, false, false, false, 0), t, 1); break;
+            case "farm_love": Hatted(v, "hat_dodo", t); break;
+            case "farm_goods_100": RanchPainter.Product(v, "milk", t); break;
+            case "farm_crows_30": Item(v, "furn_farm_vane", t); break;
+            case "farm_level_10": RanchPainter.CropIcon(v.At(Vector2.Zero, 0, 0.9f), "mooncarrot", t); break;
+            case "farm_earned": RanchPainter.Product(v, "clover", t); break;
+            case "farm_tasks_30": TaskBoard(v, t); break;
+            case "farm_cares_25": ScenePainter.TaskIcon(v.At(Vector2.Zero, 0, 0.72f), "brush", t); break;
+            case "farm_forage_100": ScenePainter.TaskIcon(v.At(Vector2.Zero, 0, 0.72f), "forage", t); break;
+            case "farm_apples_100": ScenePainter.TaskIcon(v.At(Vector2.Zero, 0, 0.72f), "trees", t); break;
+            case "farm_skip_7": ScenePainter.TaskIcon(v.At(Vector2.Zero, 0, 0.72f), "skip", t); break;
+            case "farm_fetch_50": ScenePainter.TaskIcon(v.At(new Vector2(-1, -1), 0, 0.68f), "dog", t); break;
+            case "farm_hay_50": ScenePainter.TaskIcon(v.At(new Vector2(0, -1), 0, 0.68f), "hay", t); break;
+            case "farm_games_30": ScenePainter.TaskIcon(v.At(new Vector2(-1, 0), 0, 0.72f), "race", t); break;
+            case "sand_dig_25": ClubPainter.Treasure(v, "jar", t); break;
+            case "sand_castle": Item(v, "furn_club_castle", t); break;
+            case "hill_fluff_30": ClubPainter.Treasure(v, "fluff", t); break;
+            case "hill_echo_10": ClubPainter.Treasure(v, "horn", t); break;
+            case "sky_all": Item(v, "furn_club_globe", t); break;
+            case "out_stars_12": ClubPainter.Treasure(v, "cup", t); break;
+            case "club_5": Hatted(v, "hat_acorn", t); break;
+            case "club_all": ClubPainter.Squirrel(v.At(new Vector2(-6, 17), 0, 0.46f), t); break;
+
             case "furniture_all": Item(v, "furn_sofa_chester", t); break;
             case "backgrounds_10": Item(v, "bg_beach", t); break;
             case "backgrounds_all": Item(v, "bg_crystal", t); break;
@@ -448,6 +545,9 @@ internal static class AchievementPainter
 
     // ---------------- Dibujos que ya existen en el juego ----------------
 
+    private static void Hatted(Vg v, string hat, float t)
+        => Mog(v, new MogLook(Stage.Adult, Form.Classic, "fur_white", "pom_red", "wing_purple", hat, "acc_none") { Body = BodyType.Round }, t, Eyes.Happy, Mouth.Open);
+
     private static void Item(Vg v, string id, float t) => ItemPainter.Icon(v, id, t);
 
     private static void Deco(Vg v, string id, float t) => GardenPainter.Object(v.At(Vector2.Zero, 0, 0.3f), id, t, false);
@@ -461,6 +561,63 @@ internal static class AchievementPainter
     private static void Nut(Vg v, float t) => ItemPainter.GoldNut(v, t);
 
     private static void Tree(Vg v, int index, float growth, int fruit, float t) => GardenPainter.FruitTree(v.At(Vector2.Zero, 0, 0.28f), GardenCatalog.Trees[index].Id, growth, fruit, t);
+
+    private static void Fish(Vg v, string id, float t) => FishPainter.Draw(v, SeaCatalog.Fish.First(f => f.Id == id), t);
+
+    /// <summary>Boya que cabecea entre dos olas, con su banderín y su farol.</summary>
+    private static void Buoy(Vg v, float t)
+    {
+        var o = v.At(new Vector2(0, 5), MathF.Sin(t * 1.4f) * 0.09f);
+        var red = Vg.Col(232, 78, 70);
+        o.Line(0, -9, 0, -23, L, 2.6f);
+        o.Line(0, -9, 0, -23, Vg.Col(206, 212, 224), 1.4f);
+        o.Poly(new Vector2[] { new(0.6f, -22), new(9, -19.4f), new(0.6f, -15.6f) }, Vg.Col(255, 206, 74), L, 1.1f);
+        o.Line(2, -20.6f, 5.6f, -19.4f, Vg.Col(255, 244, 196), 0.8f);
+        o.Poly(new Vector2[] { new(-4.4f, -10), new(4.4f, -10), new(8.6f, 2), new(-8.6f, 2) }, red, L, 1.3f);
+        o.Poly(new Vector2[] { new(-6, -5.6f), new(6, -5.6f), new(7.4f, -1.4f), new(-7.4f, -1.4f) }, Vg.Col(255, 246, 238));
+        o.Poly(new Vector2[] { new(-3.4f, -9), new(-1.4f, -9), new(-4.4f, 1.4f), new(-7, 1.4f) }, Vg.Col(255, 255, 255, 110));
+        o.Poly(new Vector2[] { new(2.6f, -9.4f), new(4, -9.4f), new(8, 1.6f), new(5.2f, 1.6f) }, Vg.Col(80, 10, 40, 70));
+        Craft.Round(o, -10.4f, 1, 10.4f, 5.6f, 2.2f, Vg.Darken(red, 0.12f), L, 1.3f);
+        o.Line(-8.4f, 2.4f, 2, 2.4f, Vg.Lighten(red, 0.5f), 0.9f);
+        foreach (var (y, k, col) in new[] { (6.4f, 0f, Vg.Col(92, 190, 226)), (9.6f, 1.6f, Vg.Col(50, 142, 200)) })
+        {
+            var p = new Vector2[18];
+            for (var i = 0; i < 16; i++)
+                p[i] = new Vector2(-16 + (i * 32 / 15f), y + (MathF.Sin((i * 0.86f) + k + (t * 1.6f)) * 1.3f));
+            (p[16], p[17]) = (new(15, 15), new(-15, 15));
+            v.Poly(p, col, L, 1.1f);
+            for (var i = 1; i < 14; i++)
+                v.Line(p[i].X, p[i].Y + 0.9f, p[i + 1].X, p[i + 1].Y + 0.9f, Vg.Col(236, 250, 255, 210), 0.9f);
+        }
+    }
+
+    /// <summary>Nubarrón con rayo sobre una ola encrespada.</summary>
+    private static void Storm(Vg v, float t)
+    {
+        var flash = MathF.Max(0, MathF.Sin(t * 2.2f));
+        v.Soft(1, 0, 13, 11, Vg.Col(255, 240, 150), 0.25f + (flash * 0.35f));
+        v.Poly(new Vector2[] { new(1.6f, -8), new(-5.4f, 3), new(-0.4f, 3), new(-3.4f, 12), new(7, -0.6f), new(1.8f, -0.6f), new(6, -8) }, Vg.Col(255, 220, 74), L, 1.3f);
+        v.Poly(new Vector2[] { new(2.2f, -7), new(-3.4f, 2.2f), new(-1.8f, 2.2f), new(4, -7) }, Vg.Col(255, 250, 206));
+        var dark = Vg.Col(94, 100, 148);
+        var puffs = new[] { (-9f, -10f, 6f), (9.4f, -10f, 5.6f), (-3f, -14.6f, 7f), (4.6f, -14f, 6.4f), (0f, -9f, 6.4f) };
+        foreach (var (x, y, r) in puffs)
+            v.Circle(x, y, r + 1, L);
+        foreach (var (x, y, r) in puffs)
+            v.Circle(x, y, r, dark);
+        foreach (var (x, y, r) in puffs)
+            v.Soft(x - (r * 0.3f), y - (r * 0.4f), r * 0.66f, r * 0.5f, Vg.Col(196, 204, 240), 0.8f);
+        foreach (var (x, k) in new[] { (-11f, 0f), (-7.4f, 0.4f), (9f, 0.2f), (12f, 0.7f) })
+        {
+            var y = -2.4f + (((t * 1.4f) + k) % 1 * 6);
+            v.Line(x, y, x - 1.2f, y + 3.4f, Vg.Col(166, 214, 246), 1.3f);
+        }
+
+        var sea = Vg.Col(50, 128, 190);
+        v.Poly(new Vector2[] { new(-15, 15), new(-15.6f, 9), new(-11, 7), new(-7.4f, 9.6f), new(-3, 7.2f), new(1, 9.8f), new(4.4f, 5.6f), new(9, 3.4f), new(13.4f, 5), new(14.6f, 8.4f), new(12, 7), new(9.6f, 8), new(10.6f, 10.6f), new(16, 11), new(15.4f, 15) }, sea, L, 1.2f);
+        v.Curve(-14.6f, 9.6f, -11, 6.8f, -7.4f, 10.4f, Vg.Col(236, 250, 255), 1);
+        v.Curve(-6.6f, 10.2f, -3, 7.4f, 1, 10.6f, Vg.Col(236, 250, 255), 1);
+        v.Curve(2, 9.8f, 6, 2.6f, 13.6f, 6.4f, Vg.Col(236, 250, 255), 1.4f);
+    }
 
     private static void Fish(Vg v, FishRarity rarity, int index, float t) => FishPainter.Draw(v, LakeCatalog.Fish.Where(f => f.Rarity == rarity).ElementAt(index), t);
 
@@ -542,6 +699,31 @@ internal static class AchievementPainter
     {
         Sword(v.At(new Vector2(0, 0), -0.75f));
         Sword(v.At(new Vector2(0, 0), 0.75f));
+    }
+
+    /// <summary>El tablón de la granja, con tres notas clavadas y su tejadillo.</summary>
+    private static void TaskBoard(Vg v, float t)
+    {
+        foreach (var x in new[] { -10f, 10f })
+        {
+            v.Line(x, -4, x, 16, Craft.L, 4.4f);
+            v.Line(x, -4, x, 16, Craft.Walnut, 2.4f);
+        }
+
+        Craft.Wood(v, -15, -8, 15, 9, Craft.Oak, 1.6f);
+        foreach (var (x, a, col) in new[] { (-9f, -0.08f, Vg.Col(255, 246, 220)), (0f, 0.05f, Vg.Col(255, 232, 238)), (9f, -0.04f, Vg.Col(228, 244, 255)) })
+        {
+            var n = v.At(new Vector2(x, 0.6f), a);
+            n.Rect(-3.6f, -5, 3.6f, 5.4f, col, Craft.L, 1.1f);
+            for (var i = 0; i < 2; i++)
+                n.Line(-2, 0 + (i * 2.4f), 2, 0 + (i * 2.4f), Vg.Col(170, 150, 150), 0.8f);
+            n.Circle(0, -4, 1.3f, Vg.Col(226, 82, 86), Craft.L, 0.7f);
+        }
+
+        v.Poly(new Vector2[] { new(-19, -8), new(0, -18), new(19, -8), new(16, -5), new(0, -13), new(-16, -5) }, Vg.Col(212, 92, 84), Craft.L, 1.6f);
+        v.Line(-13, -9.6f, -1, -15.8f, Vg.Col(255, 200, 180, 190), 1.2f);
+        GardenPainter.FatStar(v, 11, 11, 7.4f + (MathF.Sin(t * 3) * 0.4f), Craft.L);
+        GardenPainter.FatStar(v, 11, 11, 5.8f, Craft.Gold);
     }
 
     private static void Shield(Vg v, uint col)

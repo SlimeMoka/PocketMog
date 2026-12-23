@@ -130,11 +130,14 @@ public sealed partial class MainWindow
 
         // Botones, debajo de la escena.
         ImGui.Spacing();
+        var tall = ImGui.GetFrameHeight() * 1.25f;
+        var wide = new Vector2(size.X - tall - (6 * S), tall);
         if (fishing != null)
         {
             // Del mismo alto que «¡A pescar!» y con la misma línea debajo, para que nada se mueva al empezar.
-            if (UiKit.GameButton("lakestop", FontAwesomeIcon.DoorOpen, Loc.T("lake.stop"), UiKit.ExitColor, new Vector2(size.X, ImGui.GetFrameHeight() * 1.25f)))
+            if (UiKit.GameButton("lakestop", FontAwesomeIcon.DoorOpen, Loc.T("lake.stop"), UiKit.ExitColor, wide))
                 StopFishing();
+            WildBigButton("lake", tall);
             ImGui.TextColored(Dim, Loc.T("lake.energy", LakeCatalog.CatchEnergy, LakeCatalog.MissEnergy));
             TackleBar(size.X);
             return;
@@ -146,9 +149,11 @@ public sealed partial class MainWindow
             using var gold = ImRaii.PushColor(ImGuiCol.Button, new Vector4(0.62f, 0.46f, 0.12f, 1), open)
                 .Push(ImGuiCol.ButtonHovered, new Vector4(0.75f, 0.57f, 0.18f, 1), open)
                 .Push(ImGuiCol.ButtonActive, new Vector4(0.85f, 0.66f, 0.25f, 1), open);
-            if (IconButton(FontAwesomeIcon.Fish, Loc.T(open ? "lake.go" : "lake.closed"), new Vector2(size.X, ImGui.GetFrameHeight() * 1.25f)))
+            if (IconButton(FontAwesomeIcon.Fish, Loc.T(open ? "lake.go" : "lake.closed"), wide))
                 StartFishing();
         }
+
+        WildBigButton("lake", tall);
 
         if (!open)
             ImGui.TextColored(Dim, Loc.T("lake.closed_tip"));
@@ -157,6 +162,16 @@ public sealed partial class MainWindow
         else
             ImGui.TextColored(Dim, Loc.T("lake.energy", LakeCatalog.CatchEnergy, LakeCatalog.MissEnergy));
         TackleBar(size.X);
+    }
+
+    /// <summary>Agrandar el lago o los bosques, al lado del botón de empezar o terminar.</summary>
+    private void WildBigButton(string what, float tall)
+    {
+        ImGui.SameLine(0, 6 * S);
+        if (!BigGameButton(what + "big", Config.WildBig, what, new Vector2(tall), false))
+            return;
+        Config.WildBig = !Config.WildBig;
+        Config.Save();
     }
 
     /// <summary>Avanza la pesca y guarda lo que se saque.</summary>
@@ -477,7 +492,7 @@ public sealed partial class MainWindow
                     InlineText(new Vector4(1, 1, 1, 1), $"x{units}");
                     ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(FishPainter.QualityColor(quality)), Loc.T("fish.q." + quality.ToString().ToLowerInvariant()));
                     ImGui.TextColored(Dim, Loc.T("lake.each", Lake.Price(key)) + (f.Cook || f.Asked ? " · " + FishUses(f) : string.Empty));
-                    if (quality == FishQuality.Platinum)
+                    if (quality == FishQuality.Platinum && !f.Sea)
                         ImGui.TextColored(new Vector4(0.75f, 0.9f, 1f, 1), Loc.T("lake.museum"));
                 },
                 () =>

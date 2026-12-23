@@ -18,11 +18,19 @@ public sealed partial class MainWindow
 {
     private void AdventureBestiary()
     {
-        var creatures = BestiaryCatalog.Creatures;
+        // Las que tienen premio van delante, para no tener que buscarlas.
+        var creatures = BestiaryCatalog.Creatures.OrderBy(c => Adv.CanClaimBestiary(c) ? 0 : 1).ToArray();
         var seen = creatures.Count(Adv.Seen);
         Section(Loc.T("best.title"), FontAwesomeIcon.Paw, Loc.T("best.note", seen, creatures.Length));
         using (ImRaii.TextWrapPos(0))
-            ImGui.TextColored(Gold, Loc.T("adv.best_count", seen, Adv.BestiaryBronze, Adv.BestiaryGold, creatures.Length));
+            ImGui.TextColored(Gold, Loc.T("adv.best_count", seen, Adv.BestiaryBronze, Adv.BestiaryGold, creatures.Length, Adv.BestiarySilver));
+        var prizes = Adv.BestiaryPrizes;
+        if (prizes > 0)
+        {
+            using (ImRaii.TextWrapPos(0))
+                ImGui.TextColored(Good, PrizesText(prizes));
+        }
+
         ImGui.Spacing();
 
         // Fichas en rejilla: tantas columnas como quepan (al menos una).
@@ -57,6 +65,19 @@ public sealed partial class MainWindow
         {
             ImGui.Dummy(size);
             return;
+        }
+
+        // Con premio sin recoger, el borde brilla en dorado.
+        if (claimed < tier)
+        {
+            var pulse = 0.5f + (0.5f * MathF.Sin(t * 5));
+            for (var k = 2; k >= 1; k--)
+            {
+                var e = new Vector2(k * 1.6f * S);
+                dl.AddRect(pos - e, pos + size + e, Vg.Col(255, 200, 70, (int)((60 + (90 * pulse)) / k)), (8 * S) + e.X, ImDrawFlags.None, 2 * S);
+            }
+
+            dl.AddRect(pos, pos + size, Vg.Col(255, 214, 96), 8 * S, ImDrawFlags.None, 2.4f * S);
         }
 
         // Dibujo: la criatura en el sitio donde vive; si aún no la ha visto, solo su sombra.

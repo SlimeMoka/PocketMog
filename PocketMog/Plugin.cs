@@ -58,6 +58,14 @@ public sealed class Plugin : IDalamudPlugin
             Config.Save();
         }
 
+        // v3: el pueblo y la granja empiezan en tamaño normal (quien los quiera grandes tiene el botón).
+        if (Config.Version < 3)
+        {
+            Config.TownBig = false;
+            Config.Version = 3;
+            Config.Save();
+        }
+
         // Letra nítida para el cartel del nombre y los textos grandes de los minijuegos: la de Dalamud, pero hecha ya en grande.
         // Cuanto mayor, menos signos lleva, para no gastar memoria. Si no se puede, se agranda la normal.
         try
@@ -116,6 +124,14 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IObjectTable ObjectTable { get; private set; } = null!;
     [PluginService] internal static IClientState ClientState { get; private set; } = null!;
     [PluginService] internal static IPlayerState PlayerState { get; private set; } = null!;
+    [PluginService] internal static IKeyState KeyState { get; private set; } = null!;
+
+    /// <summary>Esa tecla la está usando el moogle: que el juego no la vea.</summary>
+    internal static void Quiet(Dalamud.Game.ClientState.Keys.VirtualKey key)
+    {
+        if (KeyState.IsVirtualKeyValid(key))
+            KeyState[key] = false;
+    }
 
     /// <summary>Hay un personaje dentro del juego (no en el menú, la selección de personaje ni la pantalla de inicio).</summary>
     internal static bool InGame => ClientState.IsLoggedIn && ObjectTable.LocalPlayer != null;
@@ -201,6 +217,7 @@ public sealed class Plugin : IDalamudPlugin
 
     private void OnCharacterChanged()
     {
+        MainWindow.StopGames();
         if (Service.Character != 0 && !Service.Sim.Pet.Created)
             MainWindow.IsOpen = true;
     }

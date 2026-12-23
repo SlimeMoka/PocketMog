@@ -16,7 +16,7 @@ namespace PocketMog.UI;
 /// </summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Reclutar gasta 3000 nueces: hay que pulsar dos veces.</summary>
+    /// <summary>Reclutar gasta muchas nueces: hay que pulsar dos veces.</summary>
     private DateTime recruitUntil;
 
     /// <summary>Las mejoras también son caras: hay que pulsar dos veces.</summary>
@@ -30,7 +30,9 @@ public sealed partial class MainWindow
         var t = (float)Service.Now;
         using (var card = Card("butler", true))
         {
-            card.Body(126 * S, 0, () => ButlerPortrait(t), () =>
+            // En una columna estrecha (huerto en grande), el retrato encoge para dejarle sitio al texto.
+            var k = ImGui.GetContentRegionAvail().X < 330 * S ? 0.52f : 1;
+            card.Body(126 * S * k, 0, () => ButlerPortrait(t, S * k), () =>
             {
                 ImGui.TextColored(Gold, Loc.T(g.Butler ? "butler.title_have" : "butler.title"));
                 if (!g.Butler)
@@ -58,6 +60,8 @@ public sealed partial class MainWindow
         if (g.Butler)
         {
             ButlerUpgradesPanel(t);
+            ImGui.Spacing();
+            PaissaWardrobe();
             return;
         }
 
@@ -173,7 +177,7 @@ public sealed partial class MainWindow
     }
 
     /// <summary>El Paissa en su rincón del huerto, con marco.</summary>
-    private void ButlerPortrait(float t)
+    private void ButlerPortrait(float t, float S)
     {
         var box = new Vector2(120 * S);
         var pos = ImGui.GetCursorScreenPos();
@@ -206,7 +210,7 @@ public sealed partial class MainWindow
         }
 
         var pose = !Garden.Data.Butler ? PaissaPainter.Pose.Idle : Garden.ButlerTarget >= 0 ? PaissaPainter.Pose.Walk : PaissaPainter.Pose.Sing;
-        PaissaPainter.Draw(new Vg(dl, new Vector2(pos.X + (box.X / 2), end.Y - (13 * S)), 1.6f * S), pose, t, false, 0);
+        PaissaPainter.Draw(new Vg(dl, new Vector2(pos.X + (box.X / 2), end.Y - (13 * S)), 1.6f * S), pose, t, false, 0, null, 0, Garden.Data.ButlerSkin);
         dl.PopClipRect();
         dl.AddRect(pos - new Vector2(S), end + new Vector2(S), Vg.Col(236, 192, 104), 4 * S, ImDrawFlags.None, 2 * S);
     }

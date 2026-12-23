@@ -1,0 +1,860 @@
+@ hola
+- ¡{m}! Has entrado justo a tiempo. ¿A tiempo de qué? ¡De entrar! Qué entrada.
+- ¡Mi público! Hoy es poco numeroso, pero de una calidad extraordinaria.
+- Tararí, tararí... ¡Ay, hola! Me has pillado en el estribillo.
+- Este encuentro se titula «Dos moogles y una coincidencia». Es una balada.
+- Dichosos los ojos, {m}. Y dichosas las orejas, que enseguida les toca a ellas.
+- ¡Qué alegría verte llegar! Casi me pongo a cantar. ...Ha rimado. No ha sido adrede.
+- Hola, hola, hola. El primero era de prueba, el segundo de voz y el tercero para ti.
+- ¡Hola! Estoy reposando la voz. ¿SE NOTA? Se nota, ¿verdad?
+- ¡Un foco para {m}, por favor! ¿No hay foco? Pues ponte donde dé la luz.
+- Me pillas entre un suspiro y otro. Puedo hacerte un hueco de tres.
+- ¡{m}! Te haría una reverencia, pero la última me duró hasta el miércoles.
+- ¿Temblar, yo? No tiemblo, vibro. Los artistas vibramos. Hola.
+- La la laaa... Espera, que lo canto otra vez con tu cara delante. ¿Ves? Mejor. Mucho mejor.
+- ¡Por fin alguien con oído! Con dos, de hecho. Qué lujo.
+- Kupo sostenido, {m}. Es como el kupo normal, pero dura hasta que me quedo sin aire.
+- Acabo de saludar a una farola pensando que eras tú. Ha estado fría. Tú, mucho mejor.
+
+@ hola_manana
+- Buenos días. Mi voz todavía va en bata, no la mires.
+- ¡Ha salido el sol! Sin ensayar, {m}, y le ha quedado redondo.
+- Esta mañana he hecho gárgaras en tres actos. El segundo se me fue por otro lado.
+- «Tostada en do mayor», estrenada hoy en mi cocina. Crujía en el compás justo.
+- Los pájaros han empezado sin mí. A las cinco. Eso no se le hace a un compañero.
+- Buenos días. Los artistas no madrugamos: nos acostamos tardísimo y disimulamos.
+
+@ hola_tarde
+- Buenas tardes, {m}. La tarde es un entreacto muy largo, con merienda.
+- ¡Qué luz! Ponte ahí. No, ahí. Perfecto. Ahora di «buenas tardes» como si volvieras de un naufragio.
+- He dormido una siesta de ensayo. Después vendrá la definitiva.
+- Aún quedan horas para la noche y ya oigo al telón calentar. Cruje en la, el muy profesional.
+- Llevo toda la tarde con una canción pegada. De verdad: se me cayó miel en la partitura.
+- Le dijo la tarde a la rosa... y no sé qué más le dijo, porque me entró hambre. Hola, {m}.
+
+@ hola_noche
+- Buenas noches. A esta hora hasta el silencio está afinado.
+- ¡La noche, {m}! La única que lleva más lentejuelas que yo.
+- Chisss. Los grillos van por el segundo movimiento, y el de la izquierda es muy susceptible.
+- Buenas noches. Tengo una «Nana para quien no tiene sueño». Dura lo que dure tu bostezo.
+- A esta hora se apagan las velas, y yo me enciendo entre ellas. ¡Otra rima! Se me caen solas.
+- La luna sale cada noche a una hora distinta y nadie le dice nada. Yo me retraso tres minutos y hay murmullos.
+
+@ hola_amigo
+- ¡Ahí está! Mi fila uno, mi butaca del centro, mi {m}.
+- Te oigo venir desde lejos. Pisas en tres por cuatro, como los valses.
+- He compuesto algo pensando en ti. Dura nueve segundos, pero qué nueve segundos.
+- Para hablar contigo no caliento la voz, {m}. Te doy la fría. Esa no se la doy a nadie.
+- ¡{m}! Contigo no hago la entrada grande. Hago la pequeña, que es la de verdad. Hola.
+- Hoy mi público era una sola persona y no llegaba. ¡Y ha llegado! Fin del drama.
+- El día que faltas, los aplausos me suenan en tono menor.
+- Te he guardado la última pasta del camerino. Está mordida, pero solo por los nervios. ¡Por el hambre, digo!
+- Abrázame con cuidado, que llevo dentro una nota aguda sin cerrar.
+- He probado a cantarle a tu butaca vacía. Es educada, pero no se ríe en los sitios buenos.
+- Tengo un silbido solo para llamarte. De momento, Pomkin se ha girado dos veces.
+- Contigo no hace falta telón, {m}. Hasta me has visto con el flequillo de dormir.
+
+@ lluvia
+- ¿Oyes? Llueve en seis por ocho. ¡Y sin director!
+- La lluvia aplaude siempre, {m}. Incluso los días en que no canto.
+- Se titula «Paraguas para dos», y en el segundo verso se le da la vuelta.
+- Con la humedad mi piano se pone nostálgico y la tecla del medio se niega a subir.
+- Chaparrón de repente, mi público ausente... ¿Lo ves? ¡Hasta calado rimo decentemente!
+- Un trueno es un bombo que no respeta la partitura. Le he dado la entrada y ha llegado tarde.
+
+@ primavera
+- La primavera desafina al principio, como todas las grandes. Dale una semana.
+- Hay un mirlo que me roba los finales. Los mejora, el muy sinvergüenza.
+- Estornudé en mitad de un aria y pidieron un bis. ¡Del estornudo!
+- Estoy con mi repertorio floral: «Alergia y otras pasiones». Se canta con pañuelo.
+
+@ verano
+- Con este calor las notas se estiran solas. Ayer un do me duró hasta la cena.
+- Las chicharras llevan un mes con la misma canción y siempre tienen lleno. No lo entiendo.
+- He estado abanicando al piano. Él a mí, ni una vez.
+- «Sandía en la mayor». Le das dos golpecitos y te dice si está madura. ¡Qué instrumento!
+
+@ otono
+- Caen las hojas y nadie aplaude. Voy yo detrás, una por una, diciéndoles «¡bravo!».
+- El otoño es una despedida larguísima con un vestuario precioso. Me siento muy representado.
+- Ensayo la percusión pisando hojas secas. El solo de ayer acabó dentro de un charco.
+- El viento se cuela en el teatro sin pagar, {m}, y se marcha antes del final silbando otra cosa.
+
+@ invierno
+- Hoy la voz me sale en forma de vaho. ¡Por fin alguien ve lo que canto!
+- «Tengo las patas heladas», bolero. Se baila a saltitos y por necesidad.
+- La nieve es un público excelente: no tose, no cuchichea y cuaja enseguida.
+- Llevo tres bufandas: la de la calle, la del ensayo y la de que me pregunten por mis bufandas.
+
+@ calle
+- Paseo para que me vea la gente. De momento me ha visto una paloma. Muy atenta.
+- Estoy buscando la inspiración. Si la pisas, avisa.
+- Esta calle tiene una acústica divina. ¡Eooo! ¿Ves? Ya se ha asomado Moppo.
+- Hoy he firmado tres autógrafos. Dos eran recibos de Pomkin, pero con dedicatoria.
+- Voy componiendo con los pies: «Vecino que pasea sin saber por qué», marcha lenta.
+- ¿Qué tal ando? ¿Natural? Llevo días ensayando el andar natural.
+- Pomkin me ha adelantado en tres notas: fiu, fiu, fiu. Tenía melodía, el muchacho.
+- Dime, {m}, ¿este es mi lado bueno? Sea cual sea, el otro también.
+- Iba a por pan y vuelvo con un estribillo. No alimenta, pero no se pone duro.
+- Hay una puerta que chirría en si bemol y llevo un rato abriéndola y cerrándola. No es mi puerta.
+- No mires ahora, pero creo que ese arbusto me ha reconocido.
+- He salido tarareando y ya me siguen dos gatos y un pato. Se me está formando un coro.
+- Voy al teatro dando un rodeo. Es para llegar con misterio, no para retrasarlo. ¡Qué ocurrencia!
+- La brisa, la calle, las nubes al pasar... ¡Si yo solo quería estirar las patas y he vuelto a rimar!
+
+@ casa
+- Pasa y ponte en el centro, que es donde mejor se oye todo. Y donde mejor se me ve a mí.
+- Los techos son altos por mis agudos. El de antes tiene una grieta en forma de fa.
+- No pises la alfombra roja. Bueno, sí, písala. ¡Pero con intención!
+- Ese espejo siempre me da la razón. Es mi crítico favorito.
+- Te ofrecería el sofá, pero está ocupado por unas partituras y media siesta.
+- Guardo todas las flores que me han lanzado. Y un tomate. Se secó muy bien, el tomate.
+- Aquí compongo, aquí sufro y aquí meriendo. Es todo la misma silla.
+- Si oyes golpes en la pared, es alguien pidiendo un bis. Llevo años interpretándolo así.
+- Mi caja de música solo se sabe una canción y jamás ha pedido perdón por ello. La admiro.
+- ¿Té con miel? La primera cucharada es para la voz. La segunda, para el drama.
+- Cuidado con el piano, {m}. Si te apoyas en esa esquina, arranca una polka él solo.
+- En casa canto sin nervios. Igual que en el teatro, quiero decir, que allí tampoco tengo.
+
+@ actividad
+- El concierto de hoy está a punto. Quédate, {m}, que sin ti solo es un señor gritando.
+- ¡Función, función! Hoy hay un solo tan largo que he puesto una silla en medio.
+- ¿Vienes al concierto? Hay sitio delante, detrás y en mi corazón, que es de platea.
+- Siéntate donde quieras. Pero en la fila uno. Pero en el centro. Donde quieras.
+- Hoy entro por la izquierda. La última vez entré por la derecha y había una pared.
+- Si me ves mirar al techo, es emoción. No estoy contando vigas. Son catorce.
+- El programa de hoy: una triste, una alegre y una que se titula «Según se mire».
+- El telón sube solo si alguien lo mira con cariño. O tirando de la cuerda, si hay prisa.
+- Estoy tranquilísimo. ¿Esto? Es un vaso de agua. Siempre tiembla, es un vaso muy sensible.
+- Tú afina las orejas, {m}, que yo afino lo demás. El aplauso, al final. El suspiro, cuando quieras.
+
+@ actividad_hecha
+- Por hoy ha caído el telón. Con barra y todo: está en el suelo. Mañana lo colgamos.
+- Ya lo he cantado todo. Me queda media nota y la guardo para emergencias.
+- Se acabó la función, pero si aplaudes otra vez hago como que no me lo esperaba.
+- Mañana, más. Hoy mi garganta se titula «Lija en sol menor».
+- El teatro ya duerme, {m}. Si te acercas, oirás roncar a la tercera butaca.
+
+@ cotilleo
+- Pukla me da sopa antes de cantar y sopa después. Por eso soy un tenor con tanto fondo.
+- Pukla golpea la olla con el cucharón y dice que es para escurrirlo. ¡Es un chachachá, {m}!
+- Mogtaro acabó en mi escenario a media función. Buscaba la salida. Le aplaudieron más que a mí.
+- Le escribí a Mogtaro un himno de héroe con un quiquiriquí en medio. Aún no ha oído el final.
+- Kupalo me corrige las letras. Donde yo puse «mil estrellas» ahora dice «unas dos mil, según la noche».
+- Kupalo siempre aplaude en el silencio de en medio. Luego pide perdón, y eso se oye todavía más.
+- Pomkin me pidió una canción corta. Le hice una de once segundos y se fue en el ocho.
+- Le pregunté a Pomkin si alguien habla de mí en las postales. Dijo «no las leo» y sonrió. ¡Sonrió, {m}!
+- Moppo me ha encargado un himno. Su nombre sale treinta veces y el del pueblo, media.
+- Moppo viene al teatro con corona y se agacha para no tapar a los de atrás. No le digas que lo sé.
+- Mogferro aplaude dos veces y ya está. Pum, pum. Con la segunda se me cayó un foco.
+- Le propuse a Mogferro un dúo de voz y yunque. «Marta no trabaja de noche», dijo. Qué respeto por una artista.
+- Relikupo expone mi primer programa de mano: «Papel con manchas de genio». Eran de café.
+- Relikupo me pide que cante flojito en el museo. Dice que mis agudos levantan el polvo.
+
+@ adios
+- Me voy como las grandes voces: poco a poco y volviendo tres veces a saludar.
+- ¡Adiós, {m}! ...¡Adiós! ...Ya está, ese era el bis.
+- No digas adiós, di «continuará». Tiene mucho más tirón.
+- Esta despedida se titula «Vuelve pronto, que tengo pastas».
+- Vete ya, que voy a llorar, y llorar bonito sin ensayo me cuesta muchísimo.
+- Hasta luego, mi público. Sal en orden y sin empujarte.
+- Que te acompañe una buena melodía. Si es mala, tararéala más fuerte.
+- Y se marcha {m} por el camino, dejando en el aire un eco divino... ¡Que yo no quería rimar!
+- Te diré adiós con el pañuelo. Es una servilleta, pero de lejos engaña.
+- ¡Y cae el telón! Imagínatelo. Rojo, con borlas. Muy bien caído.
+- Hasta la próxima función, {m}. Puede ser dentro de cinco minutos, no tengo nada.
+- Ve, ve. Yo cuento hasta tres y miro a lo lejos con mucho sentimiento.
+
+@ repetida
+- ¡Otro bis! Hoy me has pedido más que el teatro entero en todo el invierno.
+- Me he quedado sin anécdotas, {m}. Empiezo ya con las de otros, cambiándoles el nombre.
+- Esto ya no es una charla, es una gira. Mañana actuamos en la otra acera.
+- ¿Seguimos? Seguimos. «Conversación en la mayor, con variaciones». Vamos por las variaciones.
+- He hablado tanto hoy que mi voz ha pedido camerino propio.
+- Esto te lo he contado ya, ¿verdad? Pues ahora con gestos.
+- Quédate, {m}. No tengo nada más que decir, pero lo puedo tararear.
+- Ya te sabes mis frases mejor que yo. Si me quedo en blanco, sigue tú.
+- Somos como esas canciones que acaban, y acaban, y vuelven a acabar. Tachán. ...Tachán.
+- Has vuelto tantas veces que te voy a poner en el reparto. «{m}, en el papel de {m}».
+
+@ regalo_encanta
+- ¡Sujétame, {m}, que me desmayo! No, espera, sujeta primero el regalo.
+- ¡Bravo! ¡Bravísimo! ¡Que salga quien lo ha elegido! ¿Has sido tú? ¡Pues sal otra vez!
+- Esto merece un aria. «Oh, cosa maravillosa que no esperaba», acto primero.
+- Voy a llorar en tres tiempos. Uno... dos... Ay, he entrado antes.
+- ¡Lo quiero en el camerino, en el escenario y en mi retrato! Por ese orden, {m}.
+- Me han lanzado flores y me han lanzado un tomate, pero algo así, en la mano, nunca.
+- Me has dejado sin voz, kupo. Y mira que hay quien lo ha intentado.
+
+@ regalo_gusta
+- ¡Qué detallazo! Tiene ritmo, tiene color y no pincha, como otros ramos.
+- Precioso, {m}. Hay que buscarle título y sitio. Primero el título.
+- Me gusta muchísimo. Lo digo bajito porque es de verdad.
+- Oh, un regalo de mi público. Voy a hacer como que me pasa a menudo.
+- Quedará de maravilla junto al piano. El piano se pondrá celoso, pero le conviene.
+- Gracias, gracias y gracias. Estrofa, estribillo y estrofa.
+- Este momento se titula «Y ni siquiera era mi cumpleaños». Gracias, {m}.
+
+@ regalo_normal
+- Gracias, {m}. Le veo posibilidades en el decorado. Al fondo. Con poca luz.
+- Ah, qué... inesperado. ¿Has visto qué bien he hecho la pausa?
+- Muy amable. Toda gran obra necesita un objeto que nadie sabe qué hace ahí.
+- Lo agradezco con un aplauso discreto. Con dos dedos, así. Es muy elegante.
+- Lo he sacudido y no suena a nada. El gesto, en cambio, suena muy bien.
+
+@ regalo_ya
+- ¡Dos regalos en un día! No, no, reserva ese para la función de mañana.
+- Guárdalo, {m}. Si me emociono dos veces hoy, mañana salgo sin lágrimas.
+- Hoy ya he puesto mi cara de sorpresa. Mañana me das ese y estreno otra.
+- Un regalo es un solo, no un dúo. Tráemelo mañana y le doy su momento.
+
+@ recibe
+- ¡Un paquete de {v}! Redoble, por favor. ¿No hay redoble? Ya lo hago yo con la lengua.
+- ¿{v} se ha acordado de mí? Abrázame, {m}. Ahora el paquete. Ahora otro abrazo.
+- ¡Por fin llega lo de {v}! Lo abriré después, a solas y con música de intriga.
+- Si lo manda {v}, va encima del piano, para que todo el que entre pregunte.
+- Voy a mandarle a {v} una nota de agradecimiento. Un la, creo. El la es muy cordial.
+
+@ invita
+- ¿{v} me reclama? ¡Allí estaré! Llegaré tres minutos tarde para que luzca la entrada.
+- Dile a {v} que acepto, que me emociono y que si hace falta público, llevo el mío.
+- ¡Un recado de {v}! Dímelo con voz grave. No tanto. Así, así.
+- De {v}, qué ilusión. ¿Habrá que cantar? ¿No? Qué aliv... qué lástima, quería decir.
+
+@ perdidos
+- el diapasón de plata
+- la bufanda de los estrenos
+- el peine del flequillo
+- la batuta vieja
+
+@ recado_paquete
+- Llévale esto a {v}, te lo ruego. Con una pausa dramática antes de soltarlo, si no es mucho pedir.
+- Es un paquete para {v}. Por fuera es discreto. Por dentro lo he envuelto otra vez, con brillos.
+- Se lo daría yo a {v}, pero me emociono en las entregas y acabamos llorando los dos en el felpudo.
+- ¿Le entregas esto a {v}, {m}? Lleva una tarjeta cantada. La tienes que cantar tú. Perdón.
+
+@ recado_perdido
+- ¡Tragedia en un acto! He perdido {o} y no sé ni en qué calle.
+- Me falta {o}, {m}. Fui por el pueblo saludando con mucho brazo y algo tuvo que salir volando.
+- Sin {o} no puedo salir a escena. No es una excusa. ¿Quién ha dicho excusa?
+- ¿Has visto {o} por ahí? Tengo tal disgusto que hoy hasta bostezo en menor.
+
+@ recado_recoger
+- Me hacen falta {c} para el decorado. Cartón ya tengo; ahora quiero algo de verdad.
+- ¿Me traerías {c}? Quiero oír cómo suenan bajando por una escalera. Es por el arte.
+- La fila dos se queja de que la fila uno es más bonita, {m}. Con {c} lo arreglo.
+- Necesito {c} para un instrumento nuevo. Aún no sé si se toca, se sopla o se pide perdón.
+
+@ recado_charlar
+- Diles a {v} y a {w} que salen en mi nueva canción. Les he subido la estatura, por la rima.
+- ¿Avisas a {v} y a {w}? Esta semana ensayo agudos y conviene apartar las copas del borde.
+- Diles a {v} y a {w} que tengo que saber si el otro día lloraron por la canción o por la cebolla.
+- Un recado para {v} y para {w}: los silbidos del último día los perdono, si eran de los buenos.
+
+@ recado_pollito
+- ¡Mi pollito de Paissa se ha fugado en pleno ensayo! Le di un agudo y salió corriendo.
+- Cuidaba un pollito de Paissa y se le ha subido la fama. ¡Alcánzalo, {m}, antes de que se vaya de gira!
+- ¡Corre, corre, que se escapa el pollito de Paissa! Pía en fa, no tiene pérdida.
+- El pollito de Paissa vio la puerta abierta y salió sin una mísera reverencia. ¿Puedes alcanzarlo?
+
+@ recado_espera
+- ¿Todavía no? Perfecto, así hay suspense. El suspense me sienta de maravilla.
+- No te agobies, {m}. Ya me agobio yo, que lo hago con mucha presencia.
+- Veo que el recado sigue en el segundo acto. Suele ser el mejor.
+- Cuando lo tengas, entra con ímpetu. Yo haré «¡oh!». Lo tengo preparado.
+- Mientras espero, compongo «Aún no, pero casi». Ya voy por la estrofa doce, no digo nada.
+
+@ recado_gracias
+- ¡Oh! ¿Qué te ha parecido el «oh»? Llevaba guardándolo todo el día. Gracias, {m}.
+- ¡En pie todo el mundo! Estoy yo solo, así que me pongo en pie dos veces.
+- ¡Lo sabía! Había ensayado dos caras, por si acaso. Esta es la buena. La otra no la verás nunca.
+- Final feliz y sin bajas en el reparto. Ya casi nadie los escribe así.
+- Gracias, con la mano en el pecho. Un poco más arriba. Ahí, que queda mejor.
+- Tu nombre irá en el cartel, {m}. En letras casi tan grandes como las mías. Casi.
+- ¡Qué arte, qué brío, qué paso ligero! Por ti me quitaría ahora mismo el sombrero. ...No llevo sombrero.
+- Has salvado la función. Hoy no había función, pero ahora me dan ganas.
+
+@ objeto1
+- He tocado una tecla y ha sonado bien. He tocado otra y he decidido retirarme en la cima.
+- Dentro del piano hay tres lápices, un caramelo y una nota: «No olvidar respirar».
+- Si paso la pata de lado a lado, suena a cascada. A cascada con mucha prisa, kupo.
+
+@ objeto2
+- Suena una melodía chiquitita. Cuando se acaba, la bailarina me mira. Vale, vale, más cuerda.
+- La bailarina gira y no se marea. He girado con ella para hacerle compañía y ahora veo dos cajas.
+- Tiene un cajoncito con entradas viejas, todas de un mismo concierto. En una pone «perdón», a lápiz.
+
+@ objeto3
+- Alrededor hay papelitos pegados: «Sonríe». «Hombros». «No huyas». El último está subrayado.
+- He hecho una reverencia y mi reflejo también. Llevamos así un rato, por educación.
+- Pongo cara de artista. Pongo cara de tragedia. Pongo cara de que viene alguien.
+
+@ charla c01
+N: Todo tiene título, {m}. Aquella nube: «Merengue sin prisa». Este momento: «Preludio con vecino».
+M: ¿Y mi paseo de hoy?
+N: Depende. ¿Cómo va?
+? Muy tranquilo
+N: «Andante con margaritas». No hay margaritas, pero el público no tiene por qué saberlo.
+? Un desastre
+N: «Tropezón en re menor». ¡Qué éxito! Los desastres siempre llenan.
+? Con hambre
+N: «Obertura para tripa sola». Mogferro interpreta la versión larga, de cuatro horas.
+
+@ charla c02
+N: Estoy ensayando reverencias. Esta es la de «gracias», y esta la de «no, gracias a vosotros».
+M: ¿Y esa de ahora?
+N: Esa es la de que se me ha enganchado la espalda.
+N: ¿Te importa empujar un poco hacia arriba? Con arte.
+? Empujar a la de tres
+N: ¡Una, dos y... aaaaah! ¡Qué nota ha salido! La quiero para el final del concierto.
+? Aplaudir para animar
+N: ¡No, que si aplaudes me inclino más! ...Ya me he inclinado más.
+
+@ charla c03
+N: Ayer alguien se durmió en mi concierto. En la fila tres. Con ronquido y todo.
+M: ¿Te enfadaste?
+N: ¡Estuve a punto! Pero roncaba a compás. Al final, el teatro entero lo seguía con el pie.
+N: Se despertó en plena ovación. Era Mogferro. Saludó y preguntó si había cena.
+? Contrátalo
+N: Ya está hecho. Cobra en empanadas y ensaya muchísimo.
+? Canta más fuerte
+N: Lo hice, y me mandó callar en sueños. ¡A mí! ¡En mi teatro! ¡Y le obedecí!
+
+@ charla c04
+N: En mi escenario hay una tabla que cruje. La del nudo, un poco a la izquierda.
+M: ¿Y no la arreglas?
+N: ¡Cruje en fa, {m}! Un fa precioso. He escrito dos canciones enteras a su alrededor.
+N: Pero Moppo quiere clavarla. Ha sacado un decreto contra los «ruidos no elegidos».
+? Siéntate encima
+N: Ayer lo hice. Seis horas. Crujió de gratitud, y al levantarme crujimos los dos.
+? Dale un cargo en el coro
+N: ¡Un cargo! Moppo respeta muchísimo los cargos. Voy a hacerle una banda: «Doña Tabla, contralto».
+
+@ charla c05
+N: He tenido un duelo con un cuco. Empezó él.
+M: ¿Qué hizo?
+N: «Cu-cú». Dos notas. Yo respondí con un arpegio. Él, «cu-cú». Yo, media ópera.
+M: ¿Y quién ganó, kupo?
+N: Al anochecer yo estaba afónico y él seguía con sus dos notas, tan fresco.
+N: Le dejé una flor al pie del árbol. La aceptó. «Cu-cú», dijo. Qué labia tiene.
+
+@ charla c06 cuando=lluvia
+N: Hay una gotera en el teatro. Cae en un cubo: plin, plin, plon.
+M: Suena bien, kupo.
+N: ¡Suena de maravilla! He puesto ollas, latas y un orinal. Ya tengo sección de percusión.
+N: Lo malo es que solo tocan cuando quieren, igual que las grandes estrellas.
+? Haz otro agujero
+N: ¡Voy a por el taladro! ...Espera. ¿Eso no es justo lo contrario de un tejado?
+? Usa un paraguas del revés
+N: ¡Un gong de agua! {m}, tienes un oído rarísimo y me encanta.
+
+@ charla c07
+N: Necesito ayuda. He soltado una melodía pegadiza y ha contagiado a medio pueblo.
+M: ¿Cuál es?
+N: No puedo decírtela. Es «ta ta, ti ta»... ¡Ay, no! ¡No la escuches!
+M: Ta ta, ti ta...
+N: Demasiado tarde. Pukla ya remueve la sopa a ese ritmo, y Pomkin la reparte por las casas.
+? ¿Cómo se quita?
+N: Con otra más pegadiza. Se titula «Ay, qué he hecho» y empieza por... No. Una epidemia cada vez.
+? No me la quites
+N: ¡Mi mayor éxito, y no he cobrado ni una entrada! Anda, hazme la segunda voz.
+
+@ charla c08 cuando=verano
+N: He estrenado capa. Tres metros de terciopelo. En pleno verano.
+M: ¿No da calor?
+N: Muchísimo, pero al girar hace «fuuush». Ayer giré tanto que me quedé dentro.
+N: Pasé media hora hecho un canelón en mitad del escenario. El público lo creyó una metáfora.
+? Acórtala
+N: ¿Y perder el «fuuush»? Se quedaría en «fis». No se puede salir a escena con un «fis».
+? ¿Una metáfora de qué?
+N: De la soledad, según el coloquio. Del canelón, según Pukla.
+
+@ charla c09
+N: Todo el día rimando sin querer, y hoy que busco una rima no quiere aparecer.
+M: Acabas de rimar.
+N: ¡Pero no con «árbol»! Nada rima con «árbol». He mirado detrás de todas las palabras.
+? Mármol
+N: Mármol... casi. Cantado con la boca llena, cuela. Voy a por un bollo.
+? Que el árbol sea un pino
+N: Pino. Vino, camino, destino... ¡{m}, has talado mi problema!
+? Déjalo sin rima
+N: Un verso suelto, solo en lo alto de la colina. Qué triste. Qué guapo. Se queda.
+
+@ charla c10
+N: Te cuento mi ópera. Acto uno: un calcetín pierde a su pareja.
+M: Oh, no.
+N: Acto dos: la busca por mares, montes y cajones. Son cuarenta minutos de cajones.
+M: ¿Y la encuentra?
+N: Acto tres: encuentra a otro, de distinto color. Se miran. Se doblan juntos. Telón.
+M: Kupo... Qué bonito.
+N: Kupalo lloró a mares. Luego se miró los pies y vio que llevaba puestos a los protagonistas.
+
+@ charla c11 cuando=noche
+N: Cada noche le canto algo a la luna desde la ventana.
+M: ¿Y los vecinos?
+N: Muy implicados. El martes uno me lanzó una bota. El miércoles, la otra.
+N: Con el par completo, solo puedo entenderlo como un regalo.
+? Canta más bajito
+N: Lo probé y se quejaron de que no se entendía la letra. ¡Qué público tan exigente!
+? ¿Te quedan bien?
+N: Me van enormes, pero tienen una resonancia... Las uso de maracas.
+
+@ charla c12
+N: ¿Quieres un autógrafo? Hoy estoy firmando de maravilla. Ya llevo el pan, la verja y a Pomkin.
+M: ¿A Pomkin?
+N: Se quedó quieto un segundo y no lo pude evitar.
+N: Moppo se enfadó por lo de la verja. Luego vio que ponía «Para Moppo» y la ha protegido por decreto.
+? Fírmame algo
+N: ¡Toma! «Para {m}, con toda mi voz». Eso del final no es un borrón, es un gallo.
+? Te firmo yo a ti
+N: ¿A mí? Nunca me lo habían... Aquí, en la bufanda. Bien grande. Y ya no la lavo.
+
+@ charla c13 amistad=1
+N: Hay siete clases de aplauso, {m}. Está el de cortesía, que suena a croqueta en la sartén.
+M: Pap, pap, pap.
+N: Ese. Luego está el de «por fin acaba», que es fuerte y sospechoso.
+M: ¿Y el mejor?
+N: El que tarda. Un segundo de silencio, nadie respira, y de pronto todos a la vez.
+N: Lo que pasa es que ese segundo dura un año. Yo ahí dentro he llegado a planear mudanzas.
+M: Yo aplaudiré muy deprisa, kupo.
+
+@ charla c14 amistad=1
+N: Voy a dar un concierto con las ollas de La Marmita Feliz. La de barro es soprano.
+M: ¿Pukla te deja?
+N: Con condiciones: que entren limpias, que salgan limpias y que no llore dentro.
+N: Solo me falta decidir el gran final.
+? Que se caigan todas
+N: ¡El final más grande de la historia! Y mi último, porque luego Pukla me hace picadillo.
+? Que salga sopa
+N: Un concierto que acaba en cena. {m}, acabas de inventar el único arte sin malas críticas.
+
+@ charla c15 amistad=1
+N: Me llegan cartas de alguien que admira mi obra. Sin firma. Una cada mes.
+M: ¿Qué dicen?
+N: La última: «Su agudo final me movió un empaste». ¡Qué sensibilidad!
+N: Pomkin sabe de quién son, se le nota. Le pregunté y se puso a silbar. Fatal, por cierto.
+? ¿Sospechas de alguien?
+N: De todos. Ando haciéndoles cantar la «a» para verles los empastes.
+? Mejor no lo averigües
+N: Tienes razón. Se titulará «Quienquiera que seas», y la cantaré mirando un poquito a cada uno.
+
+@ charla c16 amistad=1 cuando=primavera
+N: Junto al teatro hay un tulipán que no quería abrirse. He estado cantándole.
+M: ¿Y se abrió?
+N: A la tercera estrofa. Y en cuanto paré, se cerró. ¡Una sola flor, y ya exige bises!
+N: Ayer no hubo forma de irme. Fueron nueve canciones y una merienda de pie.
+? Busca un suplente
+N: Contraté a un gorrión. Canta peor, y el tulipán lo prefiere. No quiero hablar del tema.
+? Te hago yo el relevo
+N: ¿Harías eso? Empieza flojito, que es de pétalo fino. Y si bosteza, no es por ti.
+
+@ charla c17 amistad=1
+N: Una vez di un concierto de silencio. Veinte minutos sin una sola nota.
+M: ¿Y fue bien?
+N: Hasta el minuto dos. Ahí empezaron a sonar las tripas de Mogferro.
+N: Primero, flojito. Luego, un tema con desarrollo. La gente cerraba los ojos para oírlo mejor.
+M: ¡Kupo! ¿Y tú qué hiciste?
+N: Saludar al final, como si fuera cosa mía. Él está convencido de que nadie se dio cuenta.
+
+@ charla c18 amistad=1
+N: Ayer se me fue la letra a mitad de canción. Canté «chiribú lará» durante dos estrofas.
+M: ¿Se notó?
+N: Dijeron que era un idioma bellísimo. Kupalo me ha pedido la gramática.
+N: ¿Cómo le digo que no existe? Si ya ha forrado el cuaderno.
+? Dile la verdad
+N: Lo intenté, pero de los nervios me salió en chiribú. Tomó apuntes.
+? Inventa la gramática
+N: Ya tengo un verbo: yo chiribo, tú chiribas, él lará. Es irregular, como yo.
+
+@ charla c19 amistad=1
+N: Preparo un drama de aventuras. Mogtaro hace de Mogtaro, y aun así se equivoca de personaje.
+M: ¿Sale un dragón?
+N: Uno de cartón, magnífico. Mogtaro ni parpadea. El problema es el decorado del segundo acto.
+N: Pinté una granja. Vio las gallinas y saltó al patio de butacas. ¡Si están pintadas!
+? Píntales bigote
+N: ¡Gallinas disfrazadas! Se lo conté y ahora quiere saber qué traman.
+? Cambia la granja por mar
+N: Hecho. Ahora se pierde en el mar. Pero lo hace con una naturalidad que emociona.
+
+@ charla c20 amistad=2
+N: Mi primer instrumento fue una caja de galletas con tres gomas. Daba una nota y media.
+M: ¿Y qué tocabas?
+N: ¡De todo! Los grandes éxitos, en una nota y media. El resto había que imaginárselo.
+N: Aún la tengo. Cuando el piano se pone importante, la saco para bajarle los humos.
+? Tócame algo
+N: Toing. Toing. Tuc. ...Era un vals. El «tuc» es donde giran las faldas.
+? ¿Y las galletas?
+N: Me las comí para hacerle sitio a la música. Fue mi primer sacrificio por el arte.
+
+@ charla c21 amistad=2
+N: {m}, tengo que confesarte algo feo sobre esas cartas de admiración que me llegan sin firma.
+M: ¿Qué pasa?
+N: Las primeras me las mandé yo. Con la pata izquierda, para torcer la letra. Quería que Pomkin me las trajera.
+N: Pero las últimas no son mías. Yo jamás escribiría «ocsígeno».
+? ¿Y qué ponía?
+N: «Cuando usted canta me falta el ocsígeno». La he leído tanto que se ha partido por el doblez.
+? ¿Quién será?
+N: Ni idea. Venía con una miga pegada. En este pueblo eso no descarta a nadie.
+
+@ charla c22 amistad=2 cuando=invierno
+N: En invierno vienen todos al teatro con manta. Desde el escenario solo se ven narices.
+M: Narices y pompones.
+N: Las distingo a todas. La colorada es la de Moppo. La que busca la cena, la de Mogferro.
+N: Ayer una estornudó en el silencio grande y las demás dijeron «¡salud!» a coro. Afinadísimas.
+? Ponlo en el programa
+N: «Cantata del resfriado». Solo falta que alguien estornude a su hora. Tengo pimienta.
+? ¿Y tu nariz?
+N: Helada. Cuando respiro fuerte hace de flauta. La llevo de segundo instrumento.
+
+@ charla c23 amistad=2
+N: Ensayo delante del espejo, y mi reflejo siempre entra un poquito antes que yo.
+M: Eso no puede ser.
+N: Eso dice él también, y a la vez que yo, por fastidiar.
+N: Ayer lo pillé poniendo mejor cara. He tenido que cederle los agudos.
+? Tápalo con una sábana
+N: Ya lo hice. Entonces cantó el fantasma. Fue el mejor ensayo del mes.
+? Haced un dúo
+N: ¡«Momimo y Momimo»! Lo malo es el camerino: los dos queremos el lado izquierdo.
+
+@ charla c24 amistad=2
+N: Una noche de tormenta no dormía nadie y me pidieron una nana para el pueblo entero.
+M: ¿La cantaste?
+N: Desde el tejado del teatro. A la segunda estrofa se apagó una ventana. Luego otra. Luego otra.
+N: Cuando llegué al final ya no quedaba ninguna.
+M: ¿Y quién te aplaudió?
+N: Nadie. No me ha salido mejor un final en la vida. Y entonces me dormí yo, en el tejado.
+N: Me bajó Mogferro, con una escalera y una manta. Dijo «frío». Nada más. «Frío».
+
+@ charla c25 amistad=3
+N: Antes de salir a escena hago siempre lo mismo: tres saltitos, un sorbo y tocar la cortina.
+M: ¿Para la suerte?
+N: Eso. Para la suerte. Y para ver si la cortina sigue ahí, por si hubiera que meterse detrás. Un ratito.
+N: ¿Por qué me miras así? Es una cortina muy acogedora.
+? ¿Te da miedo salir?
+N: ¿Miedo, yo? ¡Ja! ...¡Hip! Es hipo. Me da hipo de pura valentía.
+? Me metería contigo
+N: ¿Sí? Caben dos si nadie respira hondo. Tengo cojines y una linterna. Por si acaso, {m}. Por el arte.
+
+@ charla c26 amistad=3
+N: Un día quise dejar los escenarios. Me fui con Pomkin a repartir cartas.
+M: ¿Y qué tal, kupo?
+N: Entregué cuatro en toda la mañana. Cantaba «¡caaartaaa!» y la gente salía, aplaudía y pedía otra.
+N: Medio pueblo se quedó sin correo y encantado de la vida.
+? ¿Pomkin te despidió?
+N: En doce segundos. Luego volvió y me pidió un «¡caaartaaa!» para él, bajito.
+? ¿Por qué querías dejarlo?
+N: Una noche se me hizo larguísimo el escenario. Una puerta, en cambio, es un escenario de tu talla.
+
+@ charla c27 amistad=3
+N: Tengo un problema grave. Debo escribir una canción triste y no me sale.
+M: ¿Estás contento?
+N: ¡Contentísimo! Es horrible. Pensé en un perro bajo la lluvia y le puse un paraguas y dos amigos.
+N: ¿Tú en qué piensas para ponerte triste?
+? En el último bollo
+N: El último... ahí, en la bandeja... y otra pata llega antes. ¡Snif! ¡Un lápiz, rápido!
+? No quiero que estés triste
+N: ¿Ves? Así no hay manera, {m}. Me va a salir otra alegre y la culpa es toda tuya.
+
+@ charla c28 amistad=4
+N: ¿Conoces la butaca del centro, fila uno? Le he puesto una chapita.
+M: ¿Qué dice?
+N: Dice «{m}». Moppo quería una que dijera «Moppo», y le he contado que se acabaron las letras o.
+N: Cuando canto miro siempre ahí. Si no has venido, miro el tapizado, que es buena gente.
+? Iré siempre que pueda
+N: No prometas nada, que me emociono. Tú ven cuando te apetezca y tose dos veces. Sabré que eres tú.
+? ¿Por qué esa butaca?
+N: Porque si la miro a ella, no veo las demás. ...Por el ángulo, {m}. Cosas de la acústica.
+
+@ charla c29 amistad=4 cuando=noche
+N: A estas horas el teatro está vacío. Cierra los ojos, {m}: estás conmigo en el escenario. Te toca.
+M: ¿A mí? Kupo... Me tiemblan las patas.
+N: Mira al fondo. Elige una sola butaca y cántale solo a ella. Eso es lo que hago yo.
+N: Digo, eso he leído que hacen otros.
+? Cantar muy bajito
+N: ...Chisss. Tres notas, y la última te ha salido agarrada a la barandilla. Es la mejor de las tres.
+? Cantar a pleno pulmón
+N: ¡JA! ¡Se ha encendido la luz de Moppo! ¡Disimula, {m}, disimula! ¡Qué debut!
+? Que cante la butaca
+N: Espera... Algo ha crujido. ¿Lo has oído? ¡En fa! Qué generosa, abriendo ella la noche.
+
+@ charla c30 amistad=5
+N: Te debo la verdad sobre mi primer concierto, {m}. El que en los carteles llamo «legendario».
+M: ¿El del teatro lleno?
+N: Ese. Se abrió el telón, vi todos aquellos ojos y salté por la ventana del camerino.
+N: Me metí en un barril. Y desde el barril oí diez minutos de aplausos. Al escenario vacío.
+M: ¿Aplaudían a nadie?
+N: Creyeron que era la obra. La llamaron «Ausencia». Cada noche salgo pensando que aquella les gustó más.
+? A mí me gustas más tú
+N: ...¡Hip! Esta vez no es hipo, {m}. Es lo otro. Déjame un momento la cortina.
+? ¿Aún quieres saltar?
+N: Todas las noches. Dejo la ventana abierta y todo. Pero luego miro la fila uno y se me olvida dónde está.
+
+@ historia 1 inicio
+N: ¡Desgracia, {m}! Abrí la ventana para que entrara la inspiración y se me salió una canción.
+M: ¿Volando?
+N: Nota por nota, por todo el pueblo. Es la única mía que no he cantado nunca delante de nadie.
+M: ¿Por qué no?
+N: Porque no tiene final. Llega siempre al mismo sitio y se para, como un burro delante de un charco.
+N: ¿Me ayudas a buscar las notas? Iría yo, pero cada vez que me agacho me sale una reverencia.
+
+@ historia 1 espera
+- ¿Han aparecido más notas? Mira donde haya corriente, que son muy presumidas y les gusta ondear.
+- He oído un do detrás de un seto. Cuando he llegado ya era un re. Sigue buscando, {m}.
+
+@ historia 1 fin
+N: ¡Qué fila tan elegante! Esta tiene barro, esta un mordisco y esta viene con caracol.
+M: ¿Suena bien?
+N: Escucha. Pom... pom, popom... pom. ¡Ay! Suena a un armario bajando una escalera.
+M: A mí me gusta el armario, kupo.
+N: Se le ha caído el ritmo por ahí. Y el ritmo no se recoge del suelo, {m}. Es muchísimo más orgulloso.
+? Que se quede como un armario. Con ruedas.
+N: ¡Un armario con ruedas! Eso ya es casi un vals. Tú tienes oído, {m}. Y un sentido del mueble muy fino.
+? El ritmo estará donde menos te mires.
+N: ¿Donde menos me mire? Pues en la espalda. Toma, por el consejo. Voy a por dos espejos.
+
+@ historia 2 inicio
+N: He buscado el ritmo por todas partes. El reloj es soso, la lluvia cambia de idea y a Pomkin no hay quien lo siga.
+M: ¿Y dónde más hay ritmo?
+N: En ti. Cuando juegas mueves la pata así: tap, tap, tapatap. Lo haces sin enterarte.
+N: Es justo lo que le falta a mi canción. Alegre, un poco torcido y sin miedo a perder.
+M: ¿Y qué tengo que hacer, kupo?
+N: Jugar. A los minijuegos que quieras. Yo tomaré nota desde lejos, detrás de una maceta.
+
+@ historia 2 espera
+- Juega un poco más, {m}. Tengo el «tap, tap, tapatap» y me falta saber cómo sigue.
+- Cuando juegues, no pienses en la pata. Ay. Ahora vas a pensar en la pata. Qué torpe soy.
+
+@ historia 2 fin
+N: ¡Lo tengo! Tap, tap, tapatap, y ese gritito de cuando casi pierdes. ¡El gritito lleva la canción entera!
+M: ¿Yo grito?
+N: En un sol clarísimo. Mira, {m}: ahora la canción anda sola. ¡Casi baila!
+M: ¡Pues cántala!
+N: ¿Ahora? ¿Aquí? Claro, claro. Ejem. ...¡Hip! Vaya, el hipo. Qué contrariedad. Otro día.
+N: Es que llego al sitio donde se para y me paro yo también. Los dos mirando el charco.
+? Mogferro debería salir contigo al escenario.
+N: ¿Con el yunque? ¡Hay que reforzar el suelo! Qué maravilla. Se lo voy a pedir. Con sentimiento.
+? El charco se cruza saltando, kupo.
+N: Saltando. Con estos zapatos. ... ¿Me das la pata cuando llegue el momento? Solo un poquito.
+
+@ historia 3 inicio
+N: He tenido una idea que no es nada cobarde: esconder la canción dentro de mis conciertos.
+M: ¿Esconderla?
+N: Un trocito hoy, otro mañana, entre dos baladas. Nadie lo notará y yo la voy domando.
+N: Pero mientras tanto necesito ver una cara conocida. Una que no bostece, o que bostece con cariño.
+M: ¡La mía, kupo!
+N: Ven a mis conciertos, {m}. Y si me ves dudar, tócate la nariz. No significa nada, pero me ayudará.
+
+@ historia 3 espera
+- ¿Vendrás a otro concierto? Todavía me quedan trocitos por colar. El último iba dentro de una polka.
+- Canto mejor cuando hay una nariz de guardia, {m}. Te espero en la próxima función.
+
+@ historia 3 fin
+N: ¿Te diste cuenta? ¡Ya la he cantado entera! A trocitos, en desorden y con bigote postizo, pero entera.
+M: Me toqué la nariz todo el rato.
+N: Lo vi. Medio público te copió. Creen que es la última moda.
+M: Solo falta el final.
+N: He probado con un redoble, con un beso al aire y cayéndome. Lo de caerme era lo mejor.
+N: Da igual. La estreno así, sin final, antes de que se me pase esta valentía tan rara.
+? El teatro vacío también te aplaude.
+N: ¿Y si es el eco? ... Bueno, un eco es alguien que te hace caso. Toma, para flores de camerino.
+? Ven esta noche conmigo y se lo cantas.
+N: ¿Los dos solos? ¿Sin bigote postizo? Vale. Pero tú delante. O detrás. Tú alrededor.
+
+@ historia 4 inicio
+N: El estreno ya tiene luces, programa y tres pasteles. Solo falta el público.
+M: ¿No los has invitado?
+N: Fui puerta por puerta. Me abrían, decía «bonito día» y me marchaba corriendo.
+N: Es que si los invito, vienen. ¿Entiendes el problema? ¡Vienen, {m}! Y miran.
+M: Entonces los llamo yo.
+N: ¿Lo harías? Habla con los vecinos y diles que hay pasteles. Lo de la canción, al final y muy deprisa.
+
+@ historia 4 espera
+- ¿Has hablado con más vecinos? No es que cuente las sillas. Son las mismas que hace un rato.
+- Sigue reuniendo a mi público, {m}. Yo estoy tranquilísimo aquí, detrás de esta cortina.
+
+@ historia 4 fin
+N: ¿Lo oíste, {m}? Llegué al sitio de siempre, vi todas aquellas caras y me quedé en blanco. Ni una nota.
+M: Yo tarareé un poquito. Se me escapó.
+N: ¡Se te escapó el final! Tap, tap, tapatap. Y luego Pukla con la cuchara, y Mogferro con el pie, y Mogtaro con otra canción.
+N: Años buscando esas notas debajo del piano, y estaban en la fila uno, tocándose la nariz.
+M: ¿Y ya tiene título, kupo?
+N: «{m}, fila uno». No rima con nada, y no pienso cambiarle ni una letra.
+N: Toma. Es mío, y ha salido conmigo a todos los escenarios. Ahora quiero que lo tengas tú. ¡Y saluda, que aún aplauden!
+? Yo pongo el final siempre que haga falta.
+N: Pues entonces ya no hay charco. Hay orilla, {m}. Y tú en ella, tarareando. No me hagas llorar con maquillaje.
+? ¡Hay que hacer gira por todo el pueblo!
+N: ¡Gira! ¡Cartelería! ¡Tres capas distintas! Toma un adelanto. Los artistas pagamos por adelantado.
+
+@ historia 1 paso 2
+N: ¡Mis notas! ¡Todas! Ven que os abrace. Ay, esta pincha.
+M: ¿Y en qué orden iban?
+N: ¡Ese es el drama! Se han mezclado con el viento. Pero yo la tengo aquí, en el oído izquierdo.
+N: Escúchala y ve colocándolas, {m}. Yo cierro los ojos para sufrir mejor.
+
+@ historia 1 eco
+- Sigo pensando en el armario con ruedas. Lo he llamado «Vals del traslado». A los vecinos de abajo no les gusta.
+- He buscado el ritmo en mi espalda con dos espejos. No estaba, pero qué espalda, {m}.
+
+@ historia 2 paso 2
+N: ¡Tap, tap, tapatap! Lo tengo aquí, dando saltos. Pero lo pierdo en cuanto me miro en un espejo.
+N: Necesito que alguien lo sujete. Alguien que dé siempre los golpes igual. Alguien sin espejos.
+M: ¿Mogferro?
+N: Mogferro. Pídele que lo dé en el yunque. A mí me da apuro: la última vez le pedí que martilleara «con más sentimiento».
+
+@ historia 2 habla 2
+N: Tap, tap, tapatap. ¿Así? Tac. Tac. Tacatac.
+M: ¡Igualito!
+N: Es fácil. Es el que hago yo cuando el pan está recién hecho y aún quema.
+N: Dile que venga cuando quiera. Que martillearé con sentimiento. Lo he estado practicando.
+
+@ historia 2 eco
+- Mogferro ha dicho que sí a lo del yunque. Hemos puesto dos vigas más. Y un cubo, por si llora.
+- He practicado lo de saltar el charco. Con un charco. He estropeado unos zapatos y ha valido la pena.
+
+@ historia 3 paso 2
+N: ¡Dos funciones y ni un desmayo! Pero tengo que confesarte algo muy poco artístico.
+N: De noche no paso por delante del teatro. Vacío me da mucho respeto. Es como una boca muy grande.
+M: ¿Quieres que vaya yo?
+N: ¿Irías? Cuando oscurezca. Quédate un rato en la puerta y dime qué se oye.
+
+@ historia 3 mira 2
+M: Está todo oscuro. Se oye... nada. Una nada muy grande.
+M: Pom... pom, popom... pom.
+M: ¡Me ha contestado! El teatro la repite, bajito, desde el fondo. Y suena bien. Suena a que está esperando.
+
+@ historia 3 eco
+- Todas las noches le doy las buenas noches al teatro. Me contesta. Con mi voz, que es lo que más me gusta.
+- ¿Te acuerdas de cuando le cantamos al teatro vacío? Fue mi mejor público. Seguido de cerca por mi espejo.
+
+@ historia 4 paso 2
+N: ¡Seis! ¡Seis invitados! ¿Quién te pidió que lo hicieras tan bien?
+N: Tranquilo, Momimo. Respira. Flores. Un estreno sin flores es un ensayo con gente.
+M: ¿Cuántas?
+N: Cuatro silvestres. Una por cada vez que he estado a punto de cancelarlo esta mañana.
+
+@ historia 4 eco
+- Anoche llegué al final de la canción sin pararme. Te oí tararear. Y no estabas. Qué cosas, {m}.
+- La gira va viento en popa. Ya hemos actuado en la plaza, en el banco de la plaza y al lado del banco.
+
+@ recado_rastro
+- ¡Me han arrebatado {o}! ¡En plena reverencia! El rufián ha dejado huellas, sin ningún sentido del compás.
+- {o} no está en su cojín. Hay pisadas que se van. Yo no puedo seguirlas, {m}: son zapatos de interior.
+
+@ recado_reparar
+- Ensayaba un giro dramático y el pueblo se puso en medio. Con {c} se arregla. Mi orgullo no, pero el resto sí.
+- Hay algo roto en la calle y desentona. Desentona, {m}, y me llega a la nota. Llévale {c}, te lo suplico.
+
+@ recado_esconder
+- Tres pequeños vienen a clase de canto y se han escondido. Todos los martes. Empiezo a sospechar algo.
+- ¡El escondite! Me tocó buscar y me encontré a mí. Ahora busca tú a los pequeños, que se ríen en do mayor.
+
+@ recado_caliente
+- Un consomé para la voz de {v}. Templado no sirve, ¡es para la garganta! Corre, {m}, corre con dramatismo.
+- Lleva este chocolate a {v}. Si llega frío es una balada triste. Si llega caliente, ¡es opereta!
+
+@ recado_trueque
+- {v} tiene mi diapasón y pide {c} a cambio. ¡Un secuestro! Paga, {m}. Yo me desmayo aquí mientras.
+- Cambia {c} por la partitura que tiene {v}. Y si llora al dártela, es buena. Si no, también.
+
+@ testigo
+- ¡Claro que vi algo! Estaba en la ventana, con la luz de lado. No por nada. Estaba y ya.
+- Siéntate. Lo contaré con pausas, que un testimonio sin pausas no tiene gracia.
+
+@ confiesa
+- ¡Sí! ¡Fui yo! ¡Que baje el telón! ... ¿Tan mal lo disimulé? Llevaba capa.
+- Lo admito. Y lo haría otra vez, pero con mejor iluminación.
+
+@ niega
+- ¿YO? Me ofendes en do menor. A esa hora estaba ensayando mi cara de inocente. Mírala. Es esta.
+- ¡Jamás! Si lo hubiera hecho yo, todo el pueblo lo sabría. Habría programa de mano.
+
+@ caso 5 inicio
+N: ¡Un misterio, {m}! ¡Y de los de rima! Alguien me deja versos bajo la puerta del teatro. De noche.
+M: ¿Son bonitos?
+N: Son PRECIOSOS. El último rimaba «pompón» con «perdón». Llevo tres días sin dormir de la emoción.
+N: Pero no los firma nadie. ¿Y si es un admirador? ¿Y si es una admiradora? ¿Y si es el fontanero?
+N: Investiga. Con discreción. Yo voy a pasearme por delante con cara de no saber nada.
+
+@ caso 5 fin
+N: ¿Te daba vergüenza decirme que te gustó el concierto? ¿A MÍ? ¿Con lo bien que recibo yo los halagos?
+N: Léeme uno. En voz alta. Aquí. ... Ay. Me tiembla el bigote bueno.
+N: {m}, has resuelto el caso más bonito de mi carrera. Toma. Y tápate los oídos, que voy a llorar en agudo.
+@ historia termas 1
+N: «Suite para vapor y dos barrigas». Movimiento primero: chapoteo.
+M: ¿Yo qué toco?
+N: Tú, el agua. Con la palma. Plas, plas... ¡Con sentimiento!
+M: ¡Plas!
+N: Bravo. Se me ha puesto el pelo de punta, y eso que está mojado.
+@ historia termas 2
+N: Aquí se canta de maravilla, {m}. Las piedras hacen los coros y no desafinan.
+M: Canta algo.
+N: «Oh, patito que vas a la deriva, tú sí que sabes de la vida...».
+M: ¡Snif! ¿Y cómo acaba?
+N: No acaba. El patito sigue ahí. Es una canción muy realista.
+@ historia termas 3
+N: Hoy no traigo canción. Traigo silencio. Un silencio en do mayor.
+M: ...
+N: ...
+M: ...
+N: ¿Has oído ese final? Me he emocionado. Se titula «Nosotros dos, callados».
+@ termas
+- El goteo de la caña lleva el compás. Es el mejor batería con el que he tocado.
+- He rimado «vapor» con «pompón». No rima. Pero aquí todo da igual.
+- Un público en remojo no puede marcharse. Es el concierto perfecto.
+- Mi laúd me espera seco en la orilla. Me mira con celos.
+- Shhh... el agua está a punto de entrar en el estribillo.
+- Este baño se titula «Sopa de bardo». Se sirve templada.
+@ charla c31 cuando=termas
+N: He compuesto un himno para las termas, {m}. Dura lo que un baño: hasta que alguien se arruga.
+M: ¿Y de qué trata?
+N: De alguien que no quiere salir del agua. Veintiséis estrofas. En la última, sale.
+? ¿Por qué sale?
+N: Porque huele a cena. Es lo único que saca a alguien del agua. Es arte, pero es verdad.
+? Cántame un trozo
+N: «Un ratito más, un ratito más...». Y así diecinueve veces. ¡Es que se nota el sentimiento!
+@ charla c32
+N: Las nanas son la música más difícil, {m}. Si sale bien, nadie escucha el final.
+M: ¡Qué triste!
+N: Al revés. Es la única canción que se aplaude roncando.
+? ¿Me cantas una?
+N: «Duerme, pompón, que la luna es de miga...». ¿{m}? Ah. Ya está. Otro éxito.
+? ¿Y tú con cuál te duermes?
+N: Con ninguna. Me pongo a mejorarla y me dan las tantas.
+@ historia picnic 1
+N: «Oda al queso que sudaba». Primera estrofa: oh, queso.
+M: ¿Y la segunda?
+N: Oh, más queso. Es una obra muy honesta.
+M: Me ha llegado a la barriga.
+N: Ahí es donde se guarda la poesía, {m}. Al lado de la merienda.
+@ historia picnic 2
+N: ¿Oyes al pajarito? Me está copiando el estribillo.
+M: Quizá lo copiaste tú primero.
+N: ... Vaya. Llevo un año silbando la canción de otro.
+M: ¿Se enfadará?
+N: Le he puesto miguitas. En el mundo del arte, eso es un contrato.
+@ picnic
+- La hierba hace los coros. Escucha: fffsss. Entra tarde, pero con ganas.
+- No me hagas reír con la boca llena, que desafino por la nariz.
+- Este bocadillo tiene ritmo. Pan, queso, pan. Pan, queso, pan.
+- He dedicado una canción al mantel. Es a cuadros.
+@ historia hoguera 1
+N: En el teatro hay una butaca, la siete, donde nadie se sienta.
+M: ¿Por qué?
+N: Porque cada noche, al acabar, desde ahí se oye un aplauso. Clap. Clap. Clap.
+M: ¿Y no hay nadie?
+N: Nadie. Una noche canté fatal. Horrible. El peor concierto de mi vida.
+M: ¿Y la butaca?
+N: Aplaudió más fuerte. Desde entonces le dejo flores. Es mi mejor público.
+@ historia hoguera 2
+N: Mi laúd perdió una cuerda en este mar. Se me cayó desde el muelle, llorando los dos.
+M: ¿La buscaste?
+N: Tres días. Y a la tercera noche, sin viento, el mar dio una nota. Un la. Mi la.
+M: ¿Estaba tocando?
+N: Practicaba. Desde entonces, cuando algo suena bonito aquí, medio aplauso es mío.
+M: Shhh... Creo que la he oído.
+N: Sí. Ha mejorado muchísimo.
+@ hoguera
+- El fuego crepita en compás de tres. Es un vals con los pies calientes.
+- Tengo una balada de miedo. Lo que da miedo es la nota aguda.
+- No cantaré esta noche. Bueno. Solo una. O nueve.
+- Este silencio merece un bis.

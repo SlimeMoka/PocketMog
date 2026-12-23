@@ -86,6 +86,15 @@ public sealed class GearItem
 
     /// <summary>Pieza del Bazar Kupo (su id en <see cref="BazaarGearCatalog"/>): crece con tu nivel y tiene una habilidad especial.</summary>
     public string? Kupo { get; set; }
+
+    /// <summary>Temple de la fragua (0-5): cada uno sube un poco todas sus estadísticas.</summary>
+    public int Temper { get; set; }
+
+    /// <summary>Estadísticas sin temple (solo si se ha trabajado en la fragua): ataque, magia, defensa, vida y suerte.</summary>
+    public int[]? Raw { get; set; }
+
+    /// <summary>Aspecto fundido en la fragua: «tipo|rareza» de otra pieza, o el id de un gorro o un traje del armario.</summary>
+    public string? Look { get; set; }
 }
 
 /// <summary>Algo que pasa durante la aventura, a una hora concreta desde la salida.</summary>
@@ -543,15 +552,16 @@ public static class AdventureCatalog
     /// <summary>
     /// Los cinco objetos para reclutar al mayordomo Paissa del huerto: cada uno sale solo en sus sitios,
     /// como hallazgo, con esa probabilidad por hallazgo (más con las habilidades de cosas raras),
+    /// (todos de nivel 30 o menos: más tarde el huerto ya está casi al máximo y el Paissa haría poca falta),
     /// y deja de salir cuando ya lo tienes o cuando el Paissa ya trabaja en el huerto.
     /// </summary>
     public static readonly (string Id, string[] Places, double Chance)[] PaissaParts =
     {
-        ("pp_whistle", new[] { "reef", "oasis", "isle" }, 0.05),
-        ("pp_bowtie", new[] { "temple", "citadel" }, 0.05),
-        ("pp_nest", new[] { "crystalcave", "glacier" }, 0.05),
-        ("pp_feather", new[] { "sky", "summit" }, 0.05),
-        ("pp_score", new[] { "starfall" }, 0.03),
+        ("pp_whistle", new[] { "desert", "oasis" }, 0.1),
+        ("pp_bowtie", new[] { "ruins", "mine" }, 0.1),
+        ("pp_nest", new[] { "deepwood", "mushwood" }, 0.1),
+        ("pp_feather", new[] { "mountain", "isle" }, 0.1),
+        ("pp_score", new[] { "cave", "reef" }, 0.1),
     };
 
     /// <summary>Semilla rara que más sale en cada sitio (las otras también pueden salir).</summary>
@@ -1340,7 +1350,7 @@ public sealed partial class AdventureSim
         if (Data.Treasures[id] <= 0)
             Data.Treasures.Remove(id);
         pet.Hunger = Math.Min(100, pet.Hunger + hunger);
-        pet.Happiness = Math.Min(100, pet.Happiness + happy);
+        pet.Happiness = Math.Min(100, pet.Happiness + sim.MealJoy(happy));
         pet.Health = Math.Min(pet.Sick ? 60 : 100, pet.Health + health);
         CareInjury(health);
 

@@ -27,6 +27,7 @@ public static class DailyPainter
             return;
         }
 
+        using var whole = Vg.Whole();
         var dl = v.Dl;
         var from = dl.VtxBuffer.Size;
         Picture(v, id, t);

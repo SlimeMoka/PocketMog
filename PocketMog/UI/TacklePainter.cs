@@ -5,7 +5,7 @@ using PocketMog.Pet;
 namespace PocketMog.UI;
 
 /// <summary>Las cañas y los cebos del Lago Moguri: en la mano del moogle y como icono.</summary>
-internal static class TacklePainter
+internal static partial class TacklePainter
 {
     /// <summary>Colores de una caña: vara, anillas, empuñadura, carrete e hilo de adorno.</summary>
     private readonly record struct Look(uint Pole, uint Band, uint Grip, uint Reel, uint Knob);
@@ -209,126 +209,6 @@ internal static class TacklePainter
         var hand = new Vector2(-12, 12);
         var tip = new Vector2(16, -16);
         Rod(v, id, hand, Vector2.Normalize(tip - hand), tip, 0.7f, t);
-    }
-
-    /// <summary>Icono de un cebo, dentro de ±22 unidades.</summary>
-    public static void Bait(Vg v, string id, float t)
-    {
-        var f = new Foe(v, t, 1, false);
-        switch (id)
-        {
-            case "worm":
-            {
-                var w = MathF.Sin(t * 3) * 1.6f;
-                var skin = Vg.Col(240, 142, 148);
-                f.Limb(-14, 9, -8, -8 + w, -1, 3, 8, skin);
-                f.Limb(-1, 3, 5, 13 - w, 11, -4 + w, 8, skin);
-                for (var i = 0; i < 3; i++)
-                    v.Arc(-9 + (i * 8), 0 + (i % 2 * 5), 4, 3, 0.4f, 2.4f, Vg.Col(190, 90, 104, 170), 1.2f);
-                v.Circle(12, -6 + w, 5.4f, skin, f.Line, 1.2f);
-                f.Eyes(10, 14.6f, -7 + w, 1.8f, Vg.Col(90, 60, 70));
-                f.Mouth(12.4f, -4 + w, 1.4f);
-                break;
-            }
-
-            case "dough":
-                // Bolita de masa con migas y semillas.
-                f.Ball(0, 2, 14, 12.5f, Vg.Col(244, 210, 148));
-                foreach (var (x, y) in new[] { (-6f, -2f), (3f, -5f), (7f, 3f), (-2f, 6f), (-9f, 5f) })
-                {
-                    v.Ellipse(x, y, 1.6f, 2.3f, Vg.Col(186, 120, 62));
-                    v.Circle(x - 0.4f, y - 0.6f, 0.7f, Vg.Col(240, 200, 150));
-                }
-
-                f.Ball(-13, 13, 4, 3.4f, Vg.Col(240, 200, 136), 1);
-                f.Ball(13, 14, 3, 2.6f, Vg.Col(240, 200, 136), 1);
-                break;
-            case "shrimp":
-            {
-                var shell = Vg.Col(252, 150, 110);
-                f.Limb(-11, 4, -11, 13, -3, 14, 4, Vg.Darken(shell, 0.08f));
-                f.Spike(-3, 11, -3, 17, 5, 18, shell);
-                f.Blob(shell, -15, 4, -13, -7, -4, -13, 7, -12, 14, -5, 13, 1, 5, 0, -2, 1, -6, 7, -11, 9);
-                for (var i = 0; i < 3; i++)
-                    v.Curve(-10 + (i * 6), -10 + (i % 2), -8 + (i * 6), -4, -9 + (i * 5), 3, Vg.Col(206, 96, 74, 200), 1.3f);
-                for (var i = 0; i < 4; i++)
-                    v.Line(-3 + (i * 4), 0, -4 + (i * 4) + MathF.Sin((t * 5) + i), 6, f.Line, 1.3f);
-                v.Curve(12, -7, 19, -16, 18 + MathF.Sin(t * 2), -19, f.Line, 1.1f);
-                v.Curve(13, -6, 21, -10, 21, -14 + MathF.Sin(t * 2), f.Line, 1.1f);
-                f.Eye(9, -6, 2.5f, Vg.Col(60, 50, 80));
-                break;
-            }
-
-            case "glowfly":
-            {
-                var lit = 0.6f + (0.4f * MathF.Sin(t * 3));
-                v.Circle(0, 9, 14, Vg.Col(255, 240, 110, (int)(60 * lit)));
-                foreach (var s in new[] { -1f, 1f })
-                {
-                    v.Ellipse(s * 10, -4 + (MathF.Sin(t * 16) * 1.5f), 9, 5.4f, Vg.Col(222, 244, 255, 190), f.Line, 1);
-                    v.Ellipse(s * 7, 2, 6, 3.6f, Vg.Col(240, 250, 255, 190), f.Line, 0.9f);
-                }
-
-                f.Ball(0, 8, 6, 8.4f, Vg.Mix(Vg.Col(226, 200, 60), Vg.Col(255, 246, 130), lit), 1.2f);
-                f.Ball(0, -3, 6, 6, Vg.Col(84, 74, 104), 1.2f);
-                f.Eyes(-2.6f, 2.6f, -4, 2.3f, Vg.Col(120, 200, 120));
-                v.Curve(-2, -8, -5, -14, -8, -15, f.Line, 1.1f);
-                v.Curve(2, -8, 5, -14, 8, -15, f.Line, 1.1f);
-                break;
-            }
-
-            case "amber":
-                // Larva dormida dentro de una gota de ámbar.
-                v.Circle(0, 2, 18, Vg.Col(255, 190, 80, 34));
-                f.Blob(Vg.Col(248, 176, 66), 0, -19, 8, -8, 13, 4, 9, 14, 0, 17, -9, 14, -13, 4, -8, -8);
-                f.Limb(-5, 8, 1, 10, 4, 1, 5.4f, Vg.Col(255, 238, 200));
-                v.Circle(4, 0, 3.2f, Vg.Col(255, 238, 200), Vg.Col(150, 92, 40), 0.9f);
-                v.Arc(4.4f, 0, 1.4f, 1, 0.2f, 2.9f, Vg.Col(110, 66, 40), 0.9f);
-                v.Curve(-7, 6, -8, -3, -2, -11, Vg.Col(255, 246, 206, 210), 2.4f);
-                f.Sparks(0, 14, 18, 26, 4, Vg.Col(255, 240, 180), 1.2f);
-                break;
-            case "feather":
-            {
-                // Pluma de fénix atada al anzuelo.
-                var sway = MathF.Sin(t * 2.4f) * 2;
-                v.Circle(1, -2, 17, Vg.Col(255, 140, 60, 36));
-                f.Blob(Vg.Col(244, 86, 56), -7, 12, -11, 0, -4, -10, 9 + sway, -19, 11, -8, 7, 4, 0, 12);
-                f.Patch(Vg.Col(255, 170, 60), -5, 10, -7, 1, -1, -7, 7 + sway, -14, 7, -6, 3, 4);
-                f.Patch(Vg.Col(255, 236, 130), -4, 9, -4, 2, 0, -4, 4 + sway, -8, 4, -2, 0, 5);
-                v.Curve(-6, 17, -3, 2, 8 + sway, -17, f.Line, 1.4f);
-                v.Rect(-9, 10, -1, 14, Vg.Col(236, 200, 100), f.Line, 1);
-                v.Arc(-9, 17, 4.6f, 4, 0, MathF.PI, Vg.Col(170, 184, 206), 2);
-                f.Sparks(4, -6, 16, 16, 5, Vg.Col(255, 210, 100), 1.5f);
-                break;
-            }
-
-            case "comet":
-            {
-                // Trocito de cometa con su cola.
-                for (var i = 0; i < 4; i++)
-                {
-                    var k = MathF.Sin((t * 4) + i) * 1.6f;
-                    v.Tri(-1 + (i * 2), -7 + (i * 4), 5 + (i * 0.6f), -1 + (i * 4), -20 + (i * 3) + k, -19 + (i * 5) - k, i % 2 == 0 ? Vg.Col(120, 200, 255, 170) : Vg.Col(196, 160, 255, 170));
-                }
-
-                v.Circle(5, 6, 15, Vg.Col(190, 230, 255, 46));
-                f.Ball(5, 6, 10, 10, Vg.Col(120, 176, 250));
-                v.Star(5, 6, 8.4f, Vg.Col(255, 246, 190), t * 0.6f);
-                v.Circle(1.6f, 2, 1.8f, Vg.Col(255, 255, 255, 230));
-                f.Sparks(-8, 0, 22, 18, 5, Vg.Col(230, 244, 255), 1.4f);
-                break;
-            }
-
-            default:
-                // Sin cebo: el anzuelo solo.
-                v.Curve(3, -15, 3, 2, 3, 6, f.Line, 4.6f);
-                v.Arc(-4, 6, 7, 8, 0, MathF.PI, f.Line, 4.6f);
-                v.Curve(3, -15, 3, 2, 3, 6, Vg.Col(186, 198, 216), 2.4f);
-                v.Arc(-4, 6, 7, 8, 0, MathF.PI, Vg.Col(186, 198, 216), 2.4f);
-                f.Spike(-14, 7, -8, 8, -12, -1, Vg.Col(186, 198, 216));
-                v.Circle(3, -16, 3, 0, f.Line, 2);
-                break;
-        }
     }
 
     // ---------------- Redes ----------------

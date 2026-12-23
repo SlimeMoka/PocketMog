@@ -20,7 +20,7 @@ public sealed partial class MainWindow
         var col = pending > 0 ? new Vector4(0.45f, 0.95f, 0.45f, 0.55f + (0.45f * MathF.Abs(MathF.Sin(Time * 4)))) : linked > 0 ? Good : ImGui.GetStyle().Colors[(int)ImGuiCol.Text];
         bool clicked;
         using (ImRaii.PushColor(ImGuiCol.Text, col))
-            clicked = IconOnly(FontAwesomeIcon.UserFriends, "party", pending > 0 ? Loc.T("ui.party_pending", pending) : Loc.T("ui.party_tip", linked));
+            clicked = HeadButton(FontAwesomeIcon.UserFriends, "party", "ui.head_party", pending > 0 ? Loc.T("ui.party_pending", pending) : Loc.T("ui.party_tip", linked));
         if (clicked)
         {
             tab = GamesTab;

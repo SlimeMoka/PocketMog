@@ -1,0 +1,436 @@
+@ hola
+- ¡Ah del muelle! Pasa, {m}, que aquí nunca molesta nadie que huela a sal.
+- Buena mar, grumete. ¿Vienes a echar una pata o a echar el rato?
+- ¡Por mis barbas! Justo estaba hablando de ti con un pulpo.
+- Cuidado con ese cabo. Ha tirado al agua a tres alcaldes y a un cura.
+- Hola, {m}. ¿Oyes las gaviotas? Se están riendo de mi gorro. Otra vez.
+- ¡Bienvenida sea tu sombra! Ponla aquí, que da mucho el sol.
+- Saluda a la mar antes que a mí. Es más vieja y se ofende.
+- Kupo a babor. Kupo a estribor. Y tú en medio. Buen día.
+- Llegas con la marea, {m}. Eso trae suerte. O cangrejos.
+- ¿Tú también has olido la sopa? Pues siéntate, que hay cuenco.
+- Ando peinándome la barba. Esta mañana he sacado dos mejillones y un botón.
+- ¡Eh, {m}! ¿Sabes hacer un as de guía? ¿No? ¿Ni un lazo de zapato?
+- Pisa la madera fuerte, que suene. Al muelle le gusta la compañía.
+- Hola, hola. Dame un segundo, que le estoy dando la razón a una gaviota.
+- Hoy la mar está habladora. Y yo también, así que ponte en lo cómodo.
+- Mira qué pompón traes. Con uno así se guiaban los barcos antes del faro.
+@ hola_manana
+- Buenos días. El sol y yo nos levantamos a la vez, y él todavía no me ha ganado.
+- La mañana es para el sedal. No hace falta hablar. Bueno, un poco sí.
+- ¡Arriba, {m}! A estas horas la mar aún está planchada.
+- He desayunado galleta de barco. Dura como un ancla y con el mismo sabor.
+- Buenos días. Baja la voz, que los peces todavía creen que no estoy.
+- ¿Café? Lo hago con agua de lluvia y paciencia. Le falta azúcar y le sobra carácter.
+@ hola_tarde
+- Buenas tardes. Hoy toca lijar. Lijar es como acariciar, pero con astillas.
+- Tardes de viento flojo. Las barcas bostezan y yo con ellas.
+- Pásame ese martillo. No, ese. No, el que tienes detrás. Gracias, {m}.
+- Llevo la barba llena de serrín. Si estornudo, sale una silla.
+- Por la tarde se calafatea. Es una palabra seria para decir que me mancho.
+- ¡{m}! Llegas a la hora de la merienda del carpintero. Pan con pan.
+@ hola_noche
+- Acércate al fuego, {m}. De noche la mar cuenta cosas, y yo las traduzco.
+- Buenas noches. ¿Ves esa estrella? Con esa volví a casa una vez. Con la de al lado, no.
+- De noche el faro hace la ronda. Yo pongo la sopa.
+- Chsss. Escucha. ¿Lo oyes? Es una ballena. O mi tripa.
+- Buena hora para una historia. Tengo de miedo, de risa y de atunes.
+- Tápate las orejas, que refresca. Yo tengo barba. Es como vivir dentro de una manta.
+@ hola_amigo
+- ¡{m}! Te he visto venir desde lejos y ya he puesto otro cuenco.
+- Aquí está mi segundo de a bordo. Bueno, el primero también eres tú.
+- Le he puesto tu nombre a una boya. Es la que más baila.
+- ¡Por fin! Hoy la barca no paraba de mirar hacia el camino. Yo tampoco.
+- Entra cuando quieras en la cabaña. La llave no la uso porque no sé dónde está.
+- He guardado para ti la concha más bonita. Y luego la he perdido. La intención estaba.
+- Con visitas como la tuya se me rizan las puntas de la barba.
+- Siéntate en mi barril, {m}. El bueno. El que no huele a sardina.
+- ¿Sabes qué? Antes contaba barcos. Ahora cuento los días que vienes.
+- He soñado que surcábamos el cielo en la barca. Tú llevabas el timón. Yo, los bocadillos.
+@ lluvia
+- Agua por arriba y agua por abajo. Me siento en casa.
+- La lluvia no moja a un marinero, solo lo rellena.
+- Con este cielo, en alta mar habrá olas como casas. Agárrate bien si sales.
+- Cuando llueve pican los peces raros. Los normales se quedan en la cama.
+- Me gusta cómo suena en el tejado. Es la mar llamando a la puerta de arriba.
+- ¿Truenos? Bah. Es el cielo moviendo los muebles.
+@ primavera
+- En primavera vuelven las golondrinas de mar. Todas preguntan por mi barba para hacer el nido.
+- Ha brotado una flor en el muelle. Entre dos tablas. Le he puesto valla.
+- Huele a algas nuevas y a pintura fresca. No te apoyes ahí.
+- La mar en primavera está tonta. Se ríe por cualquier cosa.
+@ verano
+- Con este calor hasta los cangrejos buscan sombrilla.
+- Verano. Me baño dos veces al día. Una de ellas, sin querer.
+- La arena quema, {m}. Ven por las tablas, dando saltitos.
+- Ayer una medusa me pidió paso. La gente ya no tiene respeto por las vacaciones.
+@ otono
+- En otoño la mar se pone seria. Se peina hacia atrás y mete la tripa.
+- Pasan bancos de atunes camino del sur. Alguno saluda. Los del final, no, que van con prisa.
+- Buen tiempo para remendar redes. Tienen más agujeros que mis excusas.
+- El viento del norte ha vuelto. Trae hojas, frío y chismes de otros puertos.
+@ invierno
+- He metido los pies en el fuego. Casi. Lo justo.
+- En invierno la barba se me congela. Cruje cuando me río.
+- Hay hielo en las amarras. Lo derrito contándoles historias de verano.
+- Sopa. Es todo lo que tengo que decir hoy. Sopa.
+@ calle
+- ¿Lejos del puerto? No, no. Desde aquí aún la oigo.
+- He venido por clavos. Me mareo un poco. La tierra no se mueve y eso no es normal.
+- Estiro las patas y vuelvo. No conviene dejar sola a la mar, que se aburre.
+- Ese pozo es muy pequeño para pescar. Lo sé porque he mirado.
+@ casa
+- Mi cabaña. Todo lo que hay aquí ha flotado alguna vez.
+- Siéntate donde quieras, menos en la red, que luego no sales.
+- ¿Ves ese estandarte? Lo bordé yo. Hay amores que se dicen en grande.
+- La litera se mece. Sin eso no pego ojo. En tierra firme sueño que me caigo.
+- Ese arpón tiene más años que el faro. Y menos vueltas dadas.
+- Hay café, hay sopa y hay silencio. El silencio es de ayer, pero está bueno.
+- No toques la botella del velero. Dentro viven dos capitanes y no se llevan bien.
+- Aquí dentro huele a brea, a madera y a jueves.
+@ actividad
+- ¿Hoy sales? Mira el cielo, mira la barca y mira si llevas bocadillo. En ese orden.
+- El tablón está fresco. Tres cositas. Si las traes tú, hoy ceno con sonrisa.
+- Las criaturas grandes no se pescan con prisa. Se les da en el círculo dorado y se espera.
+- Mejor volver con dos peces y el casco entero que con ninguno y a nado.
+- El cesto va lleno. Lo que haya dentro, eso ya es cosa de la marea.
+- Si te cruzas con Picofino, no le mires el sombrero. Se crece.
+- La barca pide paseo. La oigo tirar de la cuerda como un chucho.
+- ¿Has probado a salir de noche? Es otra mar. Más callada y con más ojos.
+@ actividad_hecha
+- Hoy ya me lo has traído todo. Me voy a sentar a mirar cómo no hago nada.
+- Lista vacía y tripa llena. Así deberían acabar todos los días.
+- Descansa, {m}. La mar cierra tarde, pero también cierra.
+- Por hoy, amarres hechos. Mañana, más tablón.
+@ cotilleo
+- Moppo vino a inaugurar el puerto. Cortó la cinta, y con ella el cabo de la barca. Fuimos a buscarla nadando.
+- A Mogferro le encargué un ancla. Me hizo una tan buena que no hay quien la levante.
+- Pukla me cambia pescado por sopa. Yo creo que gano. Él cree que gana. Somos felices.
+- Kupalo quiso medir una ola. Volvió empapado y con el número exacto: «mucha».
+- Momimo cantó una vez en el muelle. Vinieron siete delfines. Se quedaron al bis.
+- Pomkin intentó repartir una carta a una isla. Corriendo. Llegó a la segunda ola.
+- Relikupo me pidió una criatura de alta mar para su museo. Le dije que esas no se cuelgan, que se saludan.
+- Mogtaro dice que venció a un pulpo gigante. Yo estaba allí. Se dieron la mano. Las ocho.
+- Nacarina me cose los chichones y me riñe a la vez. No conozco a nadie que lo haga mejor.
+- Dicen que Picofino le tiene miedo a los truenos. Yo no he dicho nada. Bueno, sí. Pero bajito.
+- Hay quien ha visto un dragón marino en la Fosa. Yo le he visto a él mirarme a mí.
+@ adios
+- Buena mar, {m}. Y si no es buena, que sea corta.
+- Anda, ve. Y no te olvides de volver, que es lo importante de irse.
+- Que el viento te dé en el pompón y nunca en los ojos.
+- Hasta la próxima marea.
+- Te dejo ir, que me está llamando una sardina.
+- Si oyes una campana, soy yo. Si oyes dos, es que se me ha caído.
+- Kupo y adiós. En el orden que quieras.
+- Cuídate, grumete. Los buenos marineros no crecen en los barriles.
+- Vete por la sombra. Y si no hay, por el agua.
+- Leva anclas, {m}. Aquí queda tu sitio guardado.
+@ repetida
+- ¿Te cuento otra vez lo del calamar? ¿No? ¿Seguro? Es que cada vez es más grande.
+- Me he quedado sin historias nuevas. Dame un rato, que me pasa otra.
+- Hemos hablado tanto que ha bajado la marea.
+- Ahora toca callar y mirar el agua. También es conversación.
+- Si seguimos, {m}, tendré que empezar a contar verdades.
+- Ya te lo he contado todo, hasta lo del bañador.
+@ regalo_encanta
+- ¡Por todas las mareas! ¿Para mí? Espera, que se me ha metido sal en los ojos.
+- Esto va conmigo a la cabaña, al lado del estandarte. Es el sitio de las cosas importantes.
+- {m}, con esto me has hundido. Del todo. Hasta el fondo y sonriendo.
+- ¡Kupo! ¡Kupo de los grandes! ¡De los que se oyen en alta mar!
+- He tenido tesoros en cofres que valían menos que esto.
+@ regalo_gusta
+- Mira qué cosa más apañada. Ya sé dónde ponerla.
+- Buen viento te ha traído, {m}. Y a esto también.
+- Me gusta. Se lo voy a enseñar a la gaviota, que se fastidie.
+- Esto me alegra la marea.
+@ regalo_normal
+- Vaya. Servirá para algo. En un barco todo sirve.
+- Gracias, grumete. Flotar, flota. Lo he probado.
+- Lo pondré con los botones de la barba.
+- Curioso. No sé qué es, pero ya le tengo cariño.
+@ regalo_ya
+- Guárdatelo, {m}. Dos regalos al día y se me hunde la cabaña.
+- Mañana. Que si no, me acostumbro.
+- Hoy ya me has dado uno. A ver si voy a tener que peinarme.
+@ recibe
+- ¿De {v}? Trae, trae. Viene seco. Eso en este puerto es noticia.
+- Gracias, {m}. Lo abro con el cuchillo de las redes, que da más emoción.
+@ invita
+- ¿{v} me llama? Me pongo el gorro bueno. Es este. Solo tengo este.
+- Dile a {v} que voy. Despacio, que en tierra me mareo.
+@ testigo
+- Algo vi desde el muelle. Los marineros miramos lejos y callamos cerca.
+@ confiesa
+- Fui yo. Lo confieso con la barba bien alta.
+@ niega
+- ¿Yo? Estaba pescando. Pregúntale al pez. Bueno, ya no puedes.
+@ charla c01
+N: ¿Sabes por qué los marineros llevamos barba?
+M: ¿Para que no entre frío?
+N: Para guardar cosas. Aquí tengo un anzuelo, media galleta y la dirección de una sirena.
+? ¿Me das la galleta?
+N: Es del viaje de hace tres inviernos. Toma. Si se resiste, dale con el martillo.
+? ¿Una sirena de verdad?
+N: Tan de verdad como yo. Me escribe cada invierno. La tinta siempre llega corrida.
+? Yo también quiero barba
+N: Tú tienes pompón. Con eso, además, te ven venir de noche. Has salido ganando.
+@ charla c02
+N: Una vez me tragó una ballena.
+M: ¡¿Entero?!
+N: Con barca y todo. Dentro había otros dos marineros jugando a las cartas.
+M: ¿Y cómo saliste?
+N: Les gané. Se enfadaron tanto que la ballena estornudó.
+? No me lo creo
+N: Haces bien. Eran tres marineros. A uno lo dejé por vergüenza: hacía trampas.
+? ¿Qué se siente dentro?
+N: Es como un salón grande con el suelo mojado. Mala luz. Buen eco.
+@ charla c03 cuando=dia
+N: Mira ese horizonte, {m}. ¿Qué ves?
+M: Una raya muy larga.
+N: Pues detrás hay otra. Y detrás, otra. Llevo toda la vida persiguiendo rayas.
+? ¿Y alcanzaste alguna?
+N: Ninguna. Pero por el camino me encontré con todo lo demás.
+? ¿No te cansas?
+N: Me canso de los remos. De la raya, nunca.
+@ charla c04
+N: Te voy a enseñar el idioma de los nudos. Este es el ballestrinque. Significa «quédate».
+M: ¿Y este otro?
+N: Ese es el as de guía. Significa «vuelve».
+M: ¿Y este tan gordo?
+N: Ese es que me distraje mirando una gaviota.
+? Enséñame el de «vuelve»
+N: El conejo sale del pozo, rodea el árbol y vuelve al pozo. ¿Ves? Hasta el nudo vuelve.
+? ¿Hay uno para «gracias»?
+N: Sí. Se hace con las dos patas alrededor de alguien. Se llama abrazo.
+@ charla c05
+N: Hay tres clases de olas. La que viene, la que se va y la que te pilla mirando a otro lado.
+M: ¿Y qué se hace con la tercera?
+N: Agarrarse. Justo antes, no justo después. Después ya no eres un marinero, eres una toalla.
+? ¿Y si tengo miedo?
+N: Bien. El miedo tiene buenas patas. Se agarra el primero.
+? ¡Yo no me mojo nunca!
+N: Eso decía el hermano de mi primo. Ahora vive debajo de un paraguas.
+@ charla c06
+N: Hoy he pescado una bota.
+M: ¿Y qué has hecho con ella?
+N: Esperar. Mañana pesco la otra, y ya tengo para los domingos.
+? ¿Y si es del mismo pie?
+N: Entonces bailaré en círculos. Hay fiestas en las que eso queda muy bien.
+? A lo mejor la busca alguien
+N: Ya puse un cartel. Se ha presentado un cangrejo. Le queda grande, pero insiste.
+@ charla c07
+N: ¿Tú sabes qué hacen los peces cuando nadie mira?
+M: ¿Dormir?
+N: Ensayar. Todos esos saltitos no salen a la primera.
+? ¡Lo sabía!
+N: ¿A que sí? Los arenques llevan el compás. Los atunes llegan tarde al ensayo.
+? ¿Y tú cómo lo sabes?
+N: Metí la cabeza una vez. Se quedaron todos quietos, disimulando. Fatal, por cierto.
+@ charla c08 cuando=lluvia
+N: En la tormenta grande del año del pulpo, el cielo se cayó al agua.
+M: ¿Y qué hiciste?
+N: Lo que se hace siempre. Achicar, cantar y prometer que me portaría bien.
+M: ¿Y te has portado bien?
+N: Un rato. La mar no pide mucho más.
+? ¿Qué cantabas?
+N: Una nana. Las tormentas son como los críos: gritan porque tienen sueño.
+? ¿Pescaste algo?
+N: Un volador que entró él solo. Estaba más asustado que yo. Le hice sitio en el gorro.
+@ charla c09
+N: Capitán Picofino. ¿Te han hablado de él?
+M: ¡El pirata! ¿Es muy malo?
+N: Es muy hambriento, que se le parece. Su tripulación come como diez.
+? ¿Hay que pelear?
+N: Si te ves con fuerza, devuélvele lo que tire. Si no, que se lleve el pescado. Tú vales más que la bodega.
+? ¿Y si le invitamos a comer?
+N: ... Mira que llevo años en esto y a nadie se le había ocurrido. Déjame pensarlo.
+@ charla c10 cuando=noche
+N: Apaga ese farol un momento. ¿Ves cómo brilla el agua?
+M: ¡Está llena de estrellas!
+N: Son bichitos diminutos. Se encienden cuando los rozas. A mí me gusta pensar que saludan.
+? ¡Hola, bichitos!
+N: ¡Ja! ¿Has visto? Te han contestado con media bahía.
+? ¿Y si la mar es otro cielo?
+N: Entonces los peces piden deseos cuando pasa una barca. Ve despacio, por si acaso.
+@ charla c11
+N: Esta gaviota me sigue desde hace nueve años. Se llama Condesa.
+M: ¿Es tuya?
+N: Yo soy suyo. Es muy distinto. Me riñe, me quita el pan y me despierta.
+? ¿Puedo tocarla?
+N: Puedes intentarlo. Moppo lo intentó. Ahora le deja paso y le hace reverencias.
+? ¡Hola, Condesa!
+N: Te ha mirado con un solo ojo. Es su mejor cara. Le gustas.
+@ charla c12
+N: La primera barca que hice se hundió.
+M: ¿Muy lejos?
+N: En la misma playa. Todavía no la había soltado.
+M: ¿Y la segunda?
+N: Aguantó dos olas. La tercera, un verano entero. No es que mejorara, es que no paré.
+? A mí se me hunden cosas a veces
+N: Pues ya tienes medio barco, {m}. La otra mitad es volver a clavar.
+? ¿Guardas algo de la primera?
+N: Una tabla. Es la puerta de la cabaña. Ahora me deja entrar ella a mí.
+@ charla c13 amistad=1
+N: Pruébalo. Caldo de marinero. Lleva de todo menos barco.
+M: ¡Está buenísimo! ¡Y crujiente!
+N: ¿Crujiente? Ah. Has encontrado el tapón que perdí.
+? ¿Me das la receta?
+N: Agua de mar, algo que nade, algo que crezca y contar hasta dos mil sin prisa.
+? ¿Le has dado a probar a Pukla?
+N: Se quedó callado un minuto entero. En él eso es una ovación.
+@ charla c14 amistad=1 cuando=verano
+N: Hoy hace un sol que ablanda las velas. ¿Nos damos un baño?
+M: ¡Yo es que floto muy mal!
+N: ¿Con esas alitas y ese pompón? Tú eres un corcho con ilusiones. Ven.
+? ¿Me sujetas?
+N: Con dos patas. Y cuando no te des cuenta, con una. Y luego con ninguna.
+? Solo los pies
+N: Los pies es como empieza todo el mundo. Y mira, algunos hemos acabado viviendo aquí.
+@ charla c15 amistad=1
+N: Condesa ha puesto un huevo en mi gorro.
+M: ¡¿En el que llevas puesto?!
+N: En este. Llevo tres días sin agacharme.
+? ¿Y cómo duermes?
+N: Sentado, muy digno. Parezco un retrato de mí mismo.
+? Te traigo otro gorro
+N: No, no. El huevo ya se ha hecho a este. Y yo también, si te digo la verdad.
+@ charla c16 amistad=1
+N: De pequeño quería ser carpintero de tierra. De los de sillas.
+M: ¿Y qué pasó?
+N: Que hice una silla, la dejé en la playa y se la llevó la marea. Me fui a buscarla.
+M: ¿Y la encontraste?
+N: Al cabo de un año. Con un cangrejo sentado encima. Le quedaba tan bien que me la dejé allí.
+? ¿Y ya no volviste a casa?
+N: Volví muchas veces. Pero siempre con la cama puesta cerca de la ventana.
+? ¡Hazme una silla a mí!
+N: Hecho. ¿La quieres con cangrejo o sin cangrejo?
+@ charla c17 amistad=2
+N: ¿Te has fijado en que a las barcas se les habla de «ella»?
+M: ¿Y qué le dices tú?
+N: Buenos días, qué guapa estás, hoy no crujas. Lo normal.
+? ¿Y te contesta?
+N: Con la quilla. Un «crac» es que sí. Dos «crac» es que nos bajemos.
+? La mía también tendrá nombre
+N: Díselo al oído la primera vez, {m}. Y luego no se lo cambies nunca.
+@ charla c18 amistad=2
+N: Un día encontré un mensaje en una botella. Ponía: «¿Hay alguien ahí?».
+M: ¿Y qué contestaste?
+N: «Sí. ¿Y ahí?». La tiré al agua. Tardó cuatro meses en volver.
+M: ¿Qué ponía?
+N: «Menos mal». Nada más. Todavía la tengo.
+? ¿Quién sería?
+N: Alguien que ya no está tan solo. Con eso me basta.
+? ¡Vamos a escribir una!
+N: Vamos. Pero que diga algo útil. Por ejemplo, que aquí hay sopa.
+@ charla c19 amistad=2 cuando=invierno
+N: Ponte este jersey. Lo hice con lana de tres puertos distintos.
+M: ¡Me tapa hasta los pies!
+N: Así no hace falta manta. Los marineros pensamos en todo.
+? Es calentito
+N: Es que lleva una nana tejida en las mangas. No se ve, pero abriga.
+? ¡Tiene un agujero!
+N: Es para el pompón. Lo hice adrede. Mentira. Pero ha quedado bien.
+@ charla c20 amistad=2
+N: ¿Quieres saber cómo se le habla a un kraken?
+M: ¿Hablan?
+N: Escuchan, que es más raro. Yo le silbé. Sacó un ojo como una plaza y se quedó oyendo.
+? ¿Y luego te atacó?
+N: Luego me pidió otra. Por señas. Con ocho brazos se hace entender cualquiera.
+? ¿Silbamos juntos?
+N: ¡Venga! Fiii, fiuu... Eso es. Si se asoma algo gordo, tú sonríe.
+@ charla c21 amistad=3
+N: Ya que tienes llave de esta casa, te enseño una cosa. Ese estandarte.
+M: ¡Es muy bonito! ¿Lo bordaste tú?
+N: En un viaje de ochenta días. Me pinché ciento doce veces. Las conté.
+M: ¿Y por qué?
+N: Porque hay cosas que, si no las pones en la pared, se te escapan de tan grandes.
+? Se nota que es verdad
+N: Eso es lo único que tiene que notarse, {m}.
+? Yo quiero uno en casa
+N: Pues piensa primero qué pondrías. La lana viene después.
+@ charla c22 amistad=3
+N: Te he puesto un clavo en la cabaña. Para tu gorro.
+M: ¡Pero si no llevo gorro!
+N: Ya, pero si un día llevas, que no tengas que preguntar dónde va.
+? Voy a venir con gorro mañana
+N: Y si vienes sin él, cuelgas el pompón un rato. Estás en tu casa.
+? Es el clavo más bonito del mundo
+N: Lo elegí entre cuarenta. Era el que menos torcido estaba.
+@ charla c23 amistad=3 cuando=noche
+N: ¿Ves el faro? Lo cuidaba mi abuelo. Encendía la luz y se ponía a hacer calceta.
+M: ¿Y no se aburría?
+N: Decía que no estaba esperando barcos, que estaba dejando la puerta abierta.
+? Qué bonito
+N: Por eso enciendo el fuego cada noche. Nunca se sabe quién viene remando.
+? ¿Y tú de pequeño qué hacías?
+N: Sombras chinescas con la luz del faro. Una noche hice un pato de media legua. Vinieron tres barcos a verlo.
+@ charla c24 amistad=4
+N: Hoy no he salido a la mar.
+M: ¿Estás malito?
+N: No. Me he sentado aquí y he pensado que ya no echo de menos nada. Me ha dado hasta vértigo.
+? Eso es bueno, ¿no?
+N: Es muy bueno. Es como llegar a puerto y ver que alguien te ha guardado el sitio.
+? ¿Ni siquiera las ballenas?
+N: Bueno. Las ballenas un poco. Pero saben dónde vivo.
+@ charla c25 amistad=4
+N: He hecho recuento. Setenta y dos puertos, nueve naufragios y una dentera con las ostras.
+M: ¡Cuántos puertos! ¿Cuál era el mejor?
+N: Todos tenían algo. Uno olía a pan. En otro llovían flores.
+? ¿Y por qué te quedaste en este?
+N: Porque un día llegó alguien por el muelle preguntando si yo era un pirata. Me dio la risa y se me soltó el ancla.
+? ¿Mejor que el del pan?
+N: Aquí también huele a pan. Lo que pasa es que lo tuesto demasiado.
+@ charla c26 amistad=5
+N: {m}, si algún día me voy de viaje, ¿me cuidas a Condesa?
+M: ¡Claro! ¿Pero te vas?
+N: No. Es por si acaso. Los marineros siempre dejamos un cabo atado en tierra.
+M: ¿Y el cabo soy yo?
+N: El mejor que he hecho en mi vida. Y mira que he hecho nudos.
+? Tú vuelve siempre
+N: Siempre. El conejo sale del pozo, rodea el árbol... ¿Te acuerdas?
+? Pues me voy contigo
+N: Entonces habrá que buscar a alguien para Condesa. O hacerle sitio a bordo. Manda ella, ya sabes.
+@ charla c27 amistad=5
+N: He hecho una cosa. En el libro de a bordo, donde pone «tripulación».
+M: ¿Qué has puesto?
+N: A ti. Con pluma buena, no con lápiz. Eso ya no se borra.
+? ¿Y qué puesto tengo?
+N: Pone «familia». Es el rango más alto. No lleva sombrero, pero se manda mucho.
+? ¿Lloras?
+N: Es la niebla. Dentro de la cabaña. Pasa mucho, no preguntes.
+@ charla c28
+N: ¿Has probado la hamaca de la playa, {m}? La trencé yo, con red de la buena.
+M: ¿Es red de pescar?
+N: De pescar siestas. Ha caído hasta el alcalde. Lo solté porque era pequeño.
+? Yo siempre me vuelco
+N: Porque peleas con ella. La hamaca es como la mar: si empujas, empuja. Déjate llevar con la ola.
+? ¿Y el cangrejo?
+N: Ese es Tenazas. Viene a cobrar. Espántalo sin rencor, que es buena gente.
+@ charla c29 cuando=noche
+N: De noche, en el barco, uno duerme con un ojo abierto. En tierra, con los dos cerrados y la ventana abierta.
+M: ¿Para oír el mar?
+N: Para que él me oiga a mí. Si no ronco, se preocupa.
+? ¿Y nunca te cansas?
+N: Claro que me canso, grumete. Por eso existe la bajamar: hasta la mar se tumba dos veces al día.
+? A mí me cuesta dormirme
+N: Cuenta olas. No ovejas, que se marean. A la séptima ya no sabrás ni tu nombre.
+@ historia hoguera 1
+N: Hay noches de niebla en que suena una campana mar adentro. Y ahí no hay ningún barco.
+M: ¿Y qué es?
+N: Es la Vieja Constanza. Naufragó hace cien años y avisa a los demás de las rocas.
+M: ¡Un barco fantasma!
+N: Una noche yo iba derecho a las piedras. Ciego. Sonó tres veces. Viré.
+M: ¡Te salvó!
+N: Desde entonces, cuando paso, toco yo tres veces. Es de buena educación contestar.
+@ historia hoguera 2
+N: Conocí a un pulpo que coleccionaba botas izquierdas, grumete.
+M: ¿Solo izquierdas?
+N: Solo. Tenía ocho. Una noche subió a cubierta y me miró la bota. La izquierda.
+M: ¿Se la diste?
+N: ¡Qué remedio! Con ocho brazos no se discute, se regala.
+N: A la semana apareció en la red mi bota. Llena de perlas. La derecha se quedó celosa.
+@ hoguera
+- Este fuego se ve desde alta mar. Más de uno estará virando hacia el azúcar.
+- En mi barco las nubes se tostaban con rayos. Había que ser rápido.
+- Un cuento de mar siempre es verdad. Lo que cambia es el tamaño del pez.
+- Si el humo va a tierra, mañana hay buena pesca. Si va a mi cara, también.

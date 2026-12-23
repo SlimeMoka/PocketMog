@@ -1,0 +1,75 @@
+@ historia 1 inicio
+N: {m}, don't talk to me about Mogferro. Don't. Any news? Eating properly? Don't tell me.
+M: Have you two fallen out?
+N: My oven door got mended and now it shuts! It shuts perfectly! Thirty years of scraping, and now it's smooth!
+M: Is that bad?
+N: That scrape told me when the bread was done. It went "squeeeak". Now it says nothing. I've burned three loaves.
+N: I said, "you've broken my oven". And off went Mogferro. Without the sandwich. Without the sandwich, {m}! Go and see how things are, go on.
+
+@ historia 1 habla 1
+N: Pukla says I broke the oven. I've been thinking about it all night. The hinge came out fine.
+M: It's just that it used to go "squeeeak".
+N: ... Squeeeak? Ah. It was a clock. I took away the clock. Never even noticed.
+N: Since then I'm not sold any bread. I ask and I get a cookie. A shop one. That hurts more than the anvil.
+N: Don't say I asked. Say I'm sweeping. I'm sweeping a lot.
+
+@ historia 1 paso 2
+N: Sweeping? Sweeping means sad. Oh, what a brute I've been.
+N: But there's another odd thing, {m}. At night I hear noises outside The Merry Pot. Scritch, scratch.
+M: A thief?
+N: Well, they can take the oven. No, no, they can't. Will you go and look after dark?
+
+@ historia 1 mira 2
+M: Somebody's sitting on the step... It's Mogferro! With an old hinge, making it squeak very softly.
+mogferro: Squik. No. Squok. Nor that. It was longer. More bready.
+M: There are nine hinges lined up, all tested. And Mogferro has fallen asleep holding the tenth.
+
+@ historia 1 paso 3
+N: That was Mogferro? Going "squik" on my doorstep? In the dark, in this cold?
+N: ... I'm going to sit down. On a chair. Look what you've done to me, {m}, I'm actually sitting.
+N: I'm going to bake that bread. The real one, on stone, the way Grandma did. Bring me three smooth stones for the oven floor.
+
+@ historia 1 paso 4
+N: These will do. I wash them, I heat them, and on goes the dough. And I stand right here without moving, there's nothing to warn me now.
+N: While it rises, take this message over: "The door shuts very well. Come to dinner". Just like that. Don't let anything show.
+
+@ historia 1 habla 4
+N: "The door shuts very well." ... Was there a "very"?
+M: There was a "very".
+N: Then I'm going. Wait. I found the sound. It was the hinge on my grandmother's cradle. Look. Squeeeak.
+M: That's the one!
+N: I'm not fitting it. It'd be a lie, that oven's a different oven now. I had another idea. But I don't know if it'll go down well.
+
+@ historia 1 paso 5
+N: Mogferro's here! In the doorway, paws behind that big back. Holding something. I'm supposed to guess. I can't guess, {m}, I can cook.
+mogferro: It's not a hinge.
+
+@ historia 1 acertijo
+N: It's not a hinge. It's light. And I'm told "it lets you know when the bread's done". What is it?
+? A little bell, made at the forge.
+mogferro: You hang it in the flue. When the bread lets its steam go, it rings. I made it out of the old door.
+N: ... Out of the bit that scraped. You made a bell out of the bit that scraped.
+? A cuckoo clock.
+mogferro: I can't do cuckoos. I tried one. Got a duck.
+? A hen.
+mogferro: No.
+N: Just as well, Mogtaro's coming for a snack.
+? A small hammer.
+mogferro: That's for the birthday. You weren't supposed to know.
+
+@ historia 1 fin
+N: Ting! It rang! It's done! Look at it, what a color, and not burned!
+mogferro: Sounds good.
+N: Sounds better than before. Sorry about the shop cookie. I was angry and out came the worst thing I own.
+mogferro: I ate it. It was bad.
+N: Of course it was bad! Here. This one's yours. And this one's for {m}. And sit down, both of you, because today I'm sitting too.
+? Tell each other things sooner, kupo.
+N: Before I burn three loaves? Aren't you clever. We'll try.
+mogferro: I already said it. With a bell.
+? A toast to the "squeeeak".
+mogferro: To the squeeeak.
+N: To the squeeeak! May it rest in peace, and what good bread it gave us.
+
+@ historia 1 eco
+- Mogferro and I tell each other things sooner now. Yesterday I heard "salt". Quite right, it needed some.
+- Every time the little bell rings we both say "squeeeak". Customers think it's the house motto.

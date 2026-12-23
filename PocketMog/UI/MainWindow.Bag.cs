@@ -133,6 +133,8 @@ public sealed partial class MainWindow
                 if (g.Role is { } r)
                     ImGui.TextColored(wrongRole ? new Vector4(1f, 0.7f, 0.5f, 1) : Dim, Capital(Loc.T("adv.only_role", Loc.T("adv.role." + r))));
                 StatsLine(g);
+                if (ForgeNote(g) is { } forged)
+                    ImGui.TextColored(ForgeColor, forged);
                 foreach (var (effect, value) in BazaarGearCatalog.Get(g.Kupo)?.Perks ?? Array.Empty<(SkillEffect, float)>())
                     ImGui.TextColored(BonusColor, "· " + EffectText(effect, value));
                 if (worn)
@@ -184,7 +186,7 @@ public sealed partial class MainWindow
         if (g == null)
             CenteredIcon(dl, GearGroups.First(x => x.Slot == slot).Icon, mid, size * 0.5f, Vg.Col(255, 255, 255, 60));
         else
-            AdventureGear.Icon(new Vg(dl, mid, size / 40), g, Time);
+            AdventureGear.Icon(new Vg(dl, mid, size / 40), AdventureView.Seen(g), Time);
     }
 
     /// <summary>Hueco para un dibujo con el borde de un color; los épicos llevan un destello. Devuelve su esquina.</summary>

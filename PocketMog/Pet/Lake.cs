@@ -40,6 +40,13 @@ public enum FishShape
     Crab,
     Shrimp,
     Seahorse,
+
+    // Solo en alta mar.
+    Shark,
+    Manta,
+    Octopus,
+    Armored,
+    Dragon,
 }
 
 public enum FishPattern
@@ -147,13 +154,24 @@ public sealed record FishDef(
 
     public Season? Season { get; init; }
 
+    /// <summary>Se saca con arpón: los tiros que aguanta (0: con caña).</summary>
+    public int Hp { get; init; }
+
+    /// <summary>Precio de las criaturas grandes, que no siguen la tabla.</summary>
+    public int Worth { get; init; }
+
+    /// <summary>Es de alta mar, no del lago.</summary>
+    public bool Sea => Zone.StartsWith("sea_", StringComparison.Ordinal);
+
     public string NameKey => "fish." + Id;
 
     /// <summary>Como se escribe en recetas y encargos.</summary>
     public string Item => LakeCatalog.ItemPrefix + Id;
 
     /// <summary>Lo que paga la tienda por uno de bronce.</summary>
-    public int Price => Rarity switch { FishRarity.Common => 9, FishRarity.Uncommon => 18, FishRarity.Rare => 40, _ => 85 };
+    public int Price => Worth > 0 ? Worth
+        : Sea ? Rarity switch { FishRarity.Common => 10, FishRarity.Uncommon => 20, FishRarity.Rare => 43, _ => 95 }
+        : Rarity switch { FishRarity.Common => 9, FishRarity.Uncommon => 18, FishRarity.Rare => 40, _ => 85 };
 }
 
 /// <summary>Una zona del lago.</summary>
@@ -213,7 +231,8 @@ public static partial class LakeCatalog
 
     private static readonly Dictionary<string, FishDef> ById = Fish.ToDictionary(f => f.Id);
 
-    public static FishDef? Get(string? id) => id != null && ById.TryGetValue(id, out var f) ? f : null;
+    /// <summary>Un pez por su id, del lago o de alta mar.</summary>
+    public static FishDef? Get(string? id) => id != null && ById.TryGetValue(id, out var f) ? f : SeaCatalog.Get(id);
 
     /// <summary>El pez de un ingrediente o de un encargo (fish_...).</summary>
     public static FishDef? OfItem(string? item) => item != null && item.StartsWith(ItemPrefix, StringComparison.Ordinal) ? Get(item[ItemPrefix.Length..]) : null;
@@ -456,7 +475,7 @@ public sealed partial class LakeSim
     private void Tire(float energy, float happy)
     {
         sim.Pet.Energy = Math.Max(0, sim.Pet.Energy - energy);
-        sim.Pet.Happiness = Math.Min(100, sim.Pet.Happiness + happy);
+        sim.Pet.Happiness = Math.Min(100, sim.Pet.Happiness + sim.PlayJoy(happy));
         sim.Touch();
     }
 
@@ -464,7 +483,7 @@ public sealed partial class LakeSim
 
     public int Count(string fish, FishQuality q) => Data.Bag.GetValueOrDefault(LakeCatalog.BagKey(fish, q));
 
-    public int CountFrom(string fish, FishQuality min) => Enum.GetValues<FishQuality>().Where(q => q >= min && q != FishQuality.Platinum).Sum(q => Count(fish, q));
+    public int CountFrom(string fish, FishQuality min) => Enum.GetValues<FishQuality>().Where(q => q >= min && (q != FishQuality.Platinum || SeaCatalog.Is(fish))).Sum(q => Count(fish, q));
 
     /// <summary>Peces guardados en total.</summary>
     public int Total => Data.Bag.Values.Sum();
@@ -473,7 +492,10 @@ public sealed partial class LakeSim
     public int Sellable(string key)
     {
         var n = Data.Bag.GetValueOrDefault(key);
-        return LakeCatalog.ParseKey(key).Quality == FishQuality.Platinum ? Math.Max(0, n - 1) : n;
+        var (id, q) = LakeCatalog.ParseKey(key);
+
+        // Los de alta mar no van al museo: no hay que guardar ninguno.
+        return q == FishQuality.Platinum && !SeaCatalog.Is(id) ? Math.Max(0, n - 1) : n;
     }
 
     public int Price(string key)
@@ -524,26 +546,26 @@ public sealed partial class LakeSim
         foreach (var (key, n) in Data.Bag)
         {
             var units = n - keep.GetValueOrDefault(key);
-            if (units > 0 && LakeCatalog.ParseKey(key).Quality != FishQuality.Platinum && Price(key) > 0)
+            if (units > 0 && LakeCatalog.ParseKey(key).Quality != FishQuality.Platinum && !SeaCatalog.Is(LakeCatalog.ParseKey(key).Fish) && Price(key) > 0)
                 yield return (key, units);
         }
     }
 
     // ---------------- Recetas y encargos ----------------
 
-    /// <summary>Cuántos hay para una receta o un encargo (los de platino no se tocan). «fish_any»: cualquiera de cocina.</summary>
+    /// <summary>Cuántos hay para una receta o un encargo (los de platino del lago no se tocan: son para el museo). «fish_any»: cualquiera de cocina.</summary>
     public int Have(string item, FishQuality min = FishQuality.Bronze) => item == LakeCatalog.AnyCook
-        ? LakeCatalog.Fish.Where(f => f.Cook).Sum(f => CountFrom(f.Id, min))
+        ? LakeCatalog.Fish.Where(f => f.Cook).Concat(SeaCatalog.Cooked).Sum(f => CountFrom(f.Id, min))
         : LakeCatalog.OfItem(item) is { } f ? CountFrom(f.Id, min) : 0;
 
     /// <summary>Gasta peces para una receta o un encargo, primero los de peor calidad y más baratos. Devuelve los gastados de cada calidad.</summary>
     public Dictionary<FishQuality, int> Use(string item, int count, FishQuality min = FishQuality.Bronze)
     {
         var used = new Dictionary<FishQuality, int>();
-        var fish = item == LakeCatalog.AnyCook ? LakeCatalog.Fish.Where(f => f.Cook).ToArray() : LakeCatalog.OfItem(item) is { } one ? new[] { one } : Array.Empty<FishDef>();
-        foreach (var q in new[] { FishQuality.Bronze, FishQuality.Silver, FishQuality.Gold }.Where(q => q >= min))
+        var fish = item == LakeCatalog.AnyCook ? LakeCatalog.Fish.Where(f => f.Cook).Concat(SeaCatalog.Cooked).ToArray() : LakeCatalog.OfItem(item) is { } one ? new[] { one } : Array.Empty<FishDef>();
+        foreach (var q in new[] { FishQuality.Bronze, FishQuality.Silver, FishQuality.Gold, FishQuality.Platinum }.Where(q => q >= min))
         {
-            foreach (var f in fish.OrderBy(f => f.Price).ThenByDescending(f => Count(f.Id, q)))
+            foreach (var f in fish.Where(f => q != FishQuality.Platinum || f.Sea).OrderBy(f => f.Price).ThenByDescending(f => Count(f.Id, q)))
             {
                 var take = Math.Min(count, Count(f.Id, q));
                 if (take <= 0)
@@ -568,7 +590,7 @@ public sealed partial class LakeSim
 
     // ---------------- Álbum ----------------
 
-    public int Species => Data.Album.Count(kv => kv.Value is { Count: > 0 } && LakeCatalog.Get(kv.Key) != null);
+    public int Species => Data.Album.Count(kv => kv.Value is { Count: > 0 } && LakeCatalog.Get(kv.Key) is { Sea: false });
 
     public int SpeciesIn(string zone) => LakeCatalog.InZone(zone).Count(f => Data.Album.GetValueOrDefault(f.Id) is { Count: > 0 });
 

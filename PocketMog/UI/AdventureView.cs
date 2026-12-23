@@ -34,8 +34,9 @@ public static class AdventureView
         var min = ImGui.GetCursorScreenPos();
         var max = min + size;
         var t = (float)service.Now;
-        ImGui.InvisibleButton(id, size);
+        var released = ImGui.InvisibleButton(id, size);
         var hovered = ImGui.IsItemHovered();
+        zoom?.Click(ImGui.IsItemClicked(ImGuiMouseButton.Left), ImGui.IsItemActive(), released, zoom.OverControls(ImGui.GetMousePos()), false);
 
         var anim = service.Animator;
         anim.AllowWander = false;
@@ -256,18 +257,38 @@ public static class AdventureView
         var adv = sim.Adventure;
         var head = adv.Equipped(GearSlot.Head);
         var body = adv.Equipped(GearSlot.Body);
-        return look with
+        look = look with { AdvHead = null, AdvBody = null, Busy = true };
+        if (head != null)
+            look = Wear(look, head);
+        return body == null ? look : Wear(look, body);
+    }
+
+    /// <summary>Le pone un casco o una armadura, con el aspecto que se le haya fundido en la fragua (puede ser ropa del armario).</summary>
+    public static MogLook Wear(MogLook look, GearItem g)
+    {
+        var cloth = g.Look != null && ForgeCatalog.ParseLook(g.Look) == null;
+        var seen = ForgeCatalog.LookOf(g);
+        return g.Slot switch
         {
-            AdvHead = head == null ? null : (head.Base, head.Rarity),
-            AdvBody = body == null ? null : (body.Base, body.Rarity),
-            Busy = true,
+            GearSlot.Head when cloth => look with { AdvHead = null, Hat = g.Look! },
+            GearSlot.Head => look with { AdvHead = seen },
+            GearSlot.Body when cloth => look with { AdvBody = null, Outfit = g.Look! },
+            GearSlot.Body => look with { AdvBody = seen },
+            _ => look,
         };
     }
 
+    /// <summary>La pieza tal y como se ve: con el tipo y la rareza de su aspecto.</summary>
+    public static GearItem Seen(GearItem g)
+    {
+        var (type, rarity) = ForgeCatalog.LookOf(g);
+        return type == g.Base && rarity == g.Rarity ? g : new GearItem { Id = g.Id, Base = type, Rarity = rarity, Slot = g.Slot, Role = g.Role, Level = g.Level };
+    }
 
-    /// <summary>El arma que lleva puesta para ese rol (null si no lleva ninguna suya).</summary>
+
+    /// <summary>El arma que lleva puesta para ese rol, tal y como se ve (null si no lleva ninguna suya).</summary>
     public static GearItem? WeaponOf(AdventureSim adv, Role role)
-        => adv.Equipped(GearSlot.Weapon) is { } w && (w.Role == null || w.Role == role) ? w : null;
+        => adv.Equipped(GearSlot.Weapon) is { } w && (w.Role == null || w.Role == role) ? Seen(w) : null;
 
     /// <summary>Lo que lleva en la mano: la versión del arma que lleva puesta o, con la básica, la del rol o la especialización. Las raras brillan en azul y las épicas en morado con chispitas.</summary>
     public static void HeldItem(Vg v, Role role, string? spec, MogPose pose, MogLook look, string? weapon = null, Rarity rarity = Rarity.Common, float time = 0, float swing = 0)

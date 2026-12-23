@@ -1,0 +1,872 @@
+@ hola
+- Ah, {m}! We are pleased to see you. So am I, seeing as we're the same moogle.
+- Halt, I must inaugurate your visit. Snip. You may come in.
+- We receive you with honors. The honors are this cookie. It has one official bite missing.
+- Here to see the mayor? You're in luck. Today it's me.
+- Your Excellency! No, wait, that's me. You're {m}, which takes more doing.
+- I'd rehearsed a solemn greeting, and then I saw you and it went. Er... hello!
+- Let the minutes show that {m} arrived and the day went up two places.
+- We were terribly busy. We were counting the tassels on the cushion. Still four.
+- No need to bow. A little one, if you like. Well, no. Well, a little one.
+- A general welcome to you. The personal one follows as soon as I find the ribbon.
+- I was just thinking of you. And of a fountain. And of you beside it, admiring it.
+- Pardon me, I was talking to myself. In my position it's called "a cabinet meeting".
+- Doesn't the square look fine today? I ordered it to.
+- Hail, {m}. It's an ancient greeting. Saying it makes me feel I have columns.
+- Audience granted. You hadn't asked for one, but my diary was looking very white.
+- My sash is crooked, isn't it? Don't tell me. Tell me. Would you fix it?
+
+@ hola_manana
+- Good morning. The sun rose with my permission. I signed it last night, in case it was early.
+- I've raised the flag. It's a tablecloth, but from below it's most imposing.
+- Had breakfast? It's the first meeting of the day, and the only one with jam.
+- I receive standing at this hour. The throne's still cold and my behind is very honest.
+- Pomkin saw me in my nightshirt. It was a cape. Let's be clear, {m}: a cape.
+- I've inspected the flowers. In formation, clean and slightly drowsy.
+
+@ hola_tarde
+- You're in time for the royal snack. Royal, and also real: there's cake this time.
+- In the afternoon I dictate, I sign and I spill. Usually in that order.
+- My nap was long and highly productive: I dreamed two bridges.
+- {m}! Sit near the tray. One cannot govern a cake from a distance.
+- The council's in session this afternoon. It's me and the teapot. So far we're tied.
+- I went out so the village could see me. An ant saw me. Very respectful.
+
+@ hola_noche
+- Good evening. I asked the sky to dim a little, so the lampposts get their moment.
+- The Town Hall creaks at night. I tell it "duly noted" and it settles down.
+- Awake too, {m}? I'm going over everything I've promised. It's a long and lovely list.
+- The moon: round, shiny, visible to all. As fountain concepts go, not bad.
+- We shall now retire to bed. I'll stay up a while, since there's company.
+- No protocol at this hour, so I'm in my slippers. They're bunnies. Not a word.
+
+@ hola_amigo
+- {m}! I was going to pretend I wasn't expecting you, but I'd already set out two cups.
+- The mayor isn't seeing you today. Moppo is. Come in.
+- I checked the diary and you're in it every day. It's my handwriting. I don't deny it.
+- I drop the royal "we" with you. Well, no: we, you and I. Look, it finally makes sense.
+- I saved you the slice with the cherry. There is no higher decoration.
+- When you arrive my sash straightens itself. So does my pompom. It can't keep a secret.
+- Come, I'll show you a state secret: I can very nearly do a somersault.
+- I've got a speech for you. It says "Hello". I crossed out the rest, it was just padding.
+- A statue, or an afternoon with you... Could the statue come later? Then the afternoon.
+- I've told the portrait all about you. It agrees on every point.
+- My paws don't sweat around you. It's a milestone. I'd make it a holiday, but I'm shy.
+- Kupo, how wonderful. I meant that to have more trumpets in it, but it just came out.
+
+@ lluvia
+- Raining without a license. I fined the cloud and it dissolved on the spot.
+- I ordered the puddles to line up. One splashed me. There will be a trial.
+- No medals today. The chocolate one can't take the damp.
+- The rain mops the streets for free. I've offered it a permanent position.
+- Share my umbrella, {m}. It belongs to the state. Two broken ribs and heaps of dignity.
+- There are three leaks in my office. I've promoted them to streams.
+
+@ primavera
+- The flowers came out before the speech. I read it anyway. One bee was riveted.
+- I declare spring open. It was open already, but nobody had cut the ribbon.
+- I planted my portrait in tulips. So far only the nose has come up.
+- With this pollen I sneeze mid-decree. We now have a street called Achoo.
+
+@ verano
+- It's too hot for a sash, but who am I without one? A moogle with a nice breeze.
+- I've ordered more shade for the square. Trees grow with no sense of duty at all.
+- Today's royal snack is ice cream. Short meeting. The agenda's melting.
+- If only there were a fountain. I'm just saying. With water. With my face. Nice and cool.
+
+@ otono
+- The leaves have deserted their posts. All of them. Not one letter of resignation.
+- The whole square's carpeted in red and gold. I didn't request it, but I accept.
+- If you see a leaf on my pompom, it's an insignia. I have not jumped in any piles.
+- Pumpkin cake season approaches. We are preparing. We are drooling, a little.
+
+@ invierno
+- I've decreed that snow shall be white. At last, a rule that's obeyed.
+- Someone built a snowman with a sash. It's taller than me. We're in talks.
+- My inkwell's frozen. Today I govern by word of mouth, in mittens.
+- Any more snow and the bench on the square becomes a hill. I'm picking a name for it.
+
+@ calle
+- I'm strolling in order to be seen. Did you see me? Thank you. Now we can chat normally.
+- My fountain would go here. Right here. Stand there, {m}. Be the water. Perfect.
+- I inaugurated this lamppost three times. The first two it didn't light, but I clapped.
+- I greet the trees in order of height. I've a real soft spot for that short one.
+- Walk on my right, the side of honor. Also the side I don't trip on.
+- Hear that? That's a village at work. Well, that's Mogferro eating. It still counts.
+- I've counted the cobblestones. There's one too many. I won't say which, to spare it.
+- A loose stone. Serious. Very serious. I shall appoint a committee. Are you free?
+- I'd put a bench over there. And another here, for looking at the bench.
+- Someone waved from a window, so I waved back in style. It was a curtain.
+- A mayor should have an entourage. Would you mind being one? Only as far as the corner.
+- When I see chimney smoke I think: somebody's home in there. And I go all soft.
+- I named that corner after myself. Very small. In chalk. It rained yesterday.
+- People lower their voices when I walk by. Out of respect, I expect. Have you heard anything?
+
+@ casa
+- Do come in. This is the throne room. The throne's being repaired, so for now, a couch.
+- Wipe your paws, the carpet's red. Was red. There's a story, and it involves jam.
+- I live and govern in the same building. I'm still late.
+- Touch anything you like except the cake. No, wait: start with the cake.
+- The curtains are short because that's where the sash came from. Don't look at the curtains.
+- We have a very loyal echo. I say "Moppo" and it says "oppo". We're working on it.
+- That pedestal's empty on purpose. The purpose being that I couldn't afford the statue.
+- Take the guest cushion. It's brand new. Ahem. Very lightly used. Do sit down.
+- Here's where I sign. Here's where I stamp. Here's where I spilled tea on the Tea Act.
+- The key to the city opens the cookie cupboard. A coincidence I worked very hard on.
+- This place looks so big with nobody in it. With you here it's just the right size.
+- My secret office is that wardrobe. There's a chair in it, and a candle. Superb for thinking.
+
+@ actividad
+- Building works! Look at these plans. Upside down. Like so. Now the other upside down. Works!
+- The village is asking to grow. It asks quietly, but I've got a mayor's ears.
+- What shall we put up today, {m}? I've sharpened my pencil, my scissors and my speech.
+- Every great work starts with a brick and ends with a cake. It's there in the plans.
+- I'm wearing a hard hat. I don't need it, but it makes me look like an approved budget.
+- Choose a project. I supply the vision and the ribbon. You, nearly all the rest. Thanks.
+- Relikupo wants elegant buildings. Mogferro wants an oven on every corner. You decide.
+- I've drawn the village of the future. It has eleven fountains. I may have gotten carried away.
+- Come to the planning table. Careful: that bridge is a cookie.
+- If we build it, there's an inauguration. If there's an inauguration, I tremble. Let's go!
+
+@ actividad_hecha
+- Works are resting for today. Even scaffolding's entitled to a nap.
+- Nothing left to build. I tried inaugurating the door again. It still opens.
+- There's nothing on the planning table but crumbs, and crumbs don't need a permit.
+- There's no room for more today. Let the village get used to being this handsome.
+- All works up to date. I've even signed the napkin.
+
+@ cotilleo
+- Pukla sampled my Snack Decree. With a spoon. The verdict was that it needed lemon.
+- Pukla never says Your Excellency. It's "skinny", and then another plate. I'm the one who obeys.
+- Mogtaro got lost on his way to my office and ended up in the broom closet. He called it a cave.
+- I made Mogtaro guardian of the grand door. He's spent two days guarding the shed's.
+- Kupalo corrected my speech. He took out nine commas and put in an eclipse.
+- I asked Kupalo for a one-page report. He brought the page. And a cart with the others.
+- The anthem Momimo wrote me is longer than my diary. You have to cry in verse two.
+- Momimo and I share one paper bag for nerves. We take turns. Not a word.
+- Pomkin takes my front steps three at a time. There are four. I don't know how he does it.
+- I asked Pomkin what people say about me. "Nothing, I don't read postcards." Such a wide smile.
+- Mogferro forged me a key to the city. It weighs as much as the city.
+- I invited Mogferro to the royal snack. Only the tray survived. Folded.
+- Relikupo wants my sash for the museum: "Promoted curtain". I'm almost offended. Almost.
+- I saw Relikupo apologize to a chair before sitting on it. A model citizen.
+
+@ adios
+- The meeting is adjourned. You may adjourn too.
+- Go with my blessing. And with cake in your pocket, which is more practical.
+- Farewell, {m}. I'll wave from the balcony till you're out of sight or I get chilly.
+- Let the minutes show you're leaving. Let them also show I wasn't keen on it.
+- You are dismissed. Oh, that sounds awful. I meant: come back soon.
+- You're excused from all protocol till next time. Yawn, run, eat with your paws.
+- Until we meet again. That's not a decree, it's a plea in nice handwriting.
+- Come back anytime. The door's open. It doesn't shut. I've got it down for repairs.
+- I'll stay here and govern. A lot. Ever so hard. Goodbye, kupo.
+- If anyone asks, you were with the mayor. If nobody asks, bring it up.
+- Thank you for coming without my having to ring the bell.
+- I've been practicing this farewell wave. Watch: wrist, wrist, pompom.
+
+@ repetida
+- Another audience! You'll wear out the carpet. Go on, wear it out.
+- We've run out of business. I'll improvise: should tortoises have their own street?
+- You've heard all three of my speeches. I could read you the label on the tea.
+- With all these visits people will think I've got ministers. Don't correct them.
+- I'm out of formal words by now. Hello. I'm fine. I like cheese.
+- Visit once more and you're getting your own coat hook. It's not a threat. It's a hook.
+- Agenda: one, chat. Two, chat. We've been extraordinarily efficient.
+- Nothing new? Me neither. What a delightful meeting.
+- I've no affairs of state left. Tell me about your favorite cookie. In detail.
+- Do stay. With you standing there, it looks like I've got a queue.
+
+@ regalo_encanta
+- It's... for Moppo? Not for the mayor? For Moppo? Oh. Oh my, oh my.
+- Strike the fountain from the plans! Put THIS on the square! With a spotlight!
+- We are... I am... Pass me the paper bag. It's happiness.
+- I proclaim it Object of the Year. All the other objects may go home.
+- It's going on the empty pedestal. Which wasn't empty, it turns out: it was waiting.
+- I'd prepared an eleven-page thank-you, and all that's coming out is a hug.
+- Sound the trumpets! We haven't any. Then I'll do it! Ta-ta-raaa!
+
+@ regalo_gusta
+- A gift worthy of the display case. The good case, the one with glass in it.
+- An excellent choice, {m}. We like it. I like it too, and I'm the fussy one.
+- Now this has class. I'll bring it out at the next snack, ever so casually.
+- Accepted unanimously. The teapot clapped with its lid.
+- My word! My pompom stood up. On my scale that's a very solid B plus.
+- How refined. I'd put a ribbon on it, but then I'd feel bad cutting it.
+- I'm entering it in the Register of Treasures. It's a notebook. Your name's all over it.
+
+@ regalo_normal
+- Thank you. Every royal collection also needs... this. Exactly. This.
+- I accept it on behalf of the village, which is currently looking the other way.
+- Curious. Understated. Very... shaped. I thank you sincerely.
+- It'll be most useful in some ceremony. As soon as I invent one.
+- You thought of me on the way here. What's inside hardly matters. Hardly.
+
+@ regalo_ya
+- You've already honored me once today. Honor me twice and I'll go pink. Tomorrow.
+- The gift register closes after the first one. Save it for tomorrow, I beg you.
+- Tomorrow, {m}. That way I can fall asleep tonight guessing what it is.
+- Not another gift. Protocol obliges me to weep, and I've only just dried off.
+
+@ recibe
+- A parcel from {v}? Bring it in by the grand door. It's the only door. Bring it in.
+- From {v}, no less. I shall open it with the inauguration scissors. Snip!
+- So {v} remembered their mayor. Was the word "mayor" used? In what tone?
+- Thank you for the escort, {m}. A parcel from {v} deserved a guard of honor.
+- Oh, goody, from {v}! Ahem. I mean: let it be placed upon the table.
+
+@ invita
+- {v} is inviting me? As a neighbor? Without my having to inaugurate anything?
+- Inform {v} that I'll attend with my entourage. That's you, so do get ready.
+- An invitation from {v}. I'll frame it, then go. No, I'll go first. I'm going to be late!
+- Tell {v} the mayor will consult his diary. I've consulted it. Yes! Yes, yes!
+
+@ perdidos
+- the Sunday sash
+- the royal potato stamp
+- the key to the city
+- the medal cushion
+
+@ recado_paquete
+- Official business: take this parcel to {v}. At a firm pace. Marching, if possible.
+- {m}, this is for {v}. Don't say I wrapped it. It's obvious, but don't say so.
+- I want this to reach {v} today. If I go, I'll end up giving a speech. Would you?
+- A mayor looks after his own, and today it's the turn of {v}. Take this, with my regards?
+
+@ recado_perdido
+- A government crisis. I can't find {o}. Act natural and search the village.
+- Someone has hidden {o}. The prime suspect is me. Will you investigate?
+- I'm missing {o}. Could you look? If I'm seen under a bench, there'll be rumors.
+- What's a mayor without his symbols? Me, right now. I've lost {o}. Help, kupo.
+
+@ recado_recoger
+- The public coffers require {c}. It's for a scale model. Very serious. With tiny trees.
+- The ceremony calls for {c}. There isn't a ceremony yet. One thing at a time.
+- The village provides {c} and you provide the wings. Could you gather it all on a stroll?
+- I want to decorate the royal snack with {c}. Pukla says it'll get stuck in the cake.
+
+@ recado_charlar
+- Notify {v} and {w}: there's a council meeting, there's cake, and no opinions are required.
+- Ask {v} and {w} if they're happy in the village. As if it were your idea. Don't say I'm sweating.
+- Greet {v} and {w} in my name. Like this: wrist, wrist, pompom. Can you do it?
+- Tell {v} and {w} the mayor's asking after their health. And note the faces they make.
+
+@ recado_pollito
+- A Paissa chick in my care has resigned. Through the window. Catch it, I implore you!
+- I named a Paissa chick as my advisor, and it's run away with the official cake.
+- {m}, the Paissa chick! I raised it with love and protocol. I think it was the protocol.
+- There's a Paissa chick on the run with a ribbon round its neck. The ribbon's mine. So's the panic.
+
+@ recado_espera
+- Any news on my errand? No hurry. I'm circling the table for exercise.
+- Not yet, eh? I thought as much. I've used the time to worry a bit.
+- All great matters take time. This isn't a great one, but it does too.
+- Carry on, {m}. We trust you. So do I, and I'm the nervous one.
+- I've been drafting the congratulations. Now all it needs is a reason.
+
+@ recado_gracias
+- Magnificent! I'll do the applause, since there's only me. Clap. Clap. Clap.
+- You have served the village. Right now the village is me, and it's overjoyed.
+- Mission accomplished, {m}. I'm putting this moment in the drawer with the good ones.
+- I was going to read you a few words. Twenty pages of them. In short: bravo!
+- We thank you, and I thank you more, because I'm saying it without looking at the card.
+- Such efficiency. I'd better hush it up, or they'll make you mayor.
+- Solved without a single form. I didn't know that was allowed. What a discovery, kupo.
+- That's a weight off me. I've still got the sash, the key and the medals, but one less.
+
+@ objeto1
+- It has a canopy, four cushions and a step to climb up. There are royal crumbs underneath.
+- He carved "H. M. MOPPO" on the headboard. The last letter didn't fit, so it's on the nightstand.
+- There's a nightcap with a dress tassel. And another for everyday. Kupo, very posh.
+
+@ objeto2
+- He's painted himself taller, with a cape and a lion. The lion's smiling too.
+- The eyes follow me round the room. Well, they follow the cookie tray.
+- The corner says: "Self-portrait, attempt 14". The nose came out very dignified.
+
+@ objeto3
+- From the front, it's velvet. From behind, it's an apple crate.
+- I lay back and felt an urge to dictate something. I hereby decree: another cushion.
+- There's a card between the cushions: "Ask how they are. IMPORTANT: listen to the answer."
+
+@ charla c01
+N: I'm drafting the decree of the week: "On the Duty to Say Hello to Ducks."
+M: Do we have ducks?
+N: Hence the urgency. When they come, they mustn't catch us without a policy.
+N: I've got one line to spare at the end. You dictate something, {m}. In a legal voice.
+? Compulsory naps
+N: "Naps for all. Those not asleep shall whisper." Signed. Yawned. In force.
+? More cookies
+N: How many is "more"? Kupalo will want a figure. Let's put "until someone says enough".
+M: Nobody's going to say enough.
+? No getting up early
+N: Then Pomkin would have to deliver the day before. Knowing him, he'd manage.
+
+@ charla c02
+N: Let me show you a sketch. Confidential. It's my fountain. Me, in marble, facing the future.
+M: Where does the water come out?
+N: The experts are divided. The experts are me in the morning and me in the afternoon.
+? The mouth
+N: I'd look like I never stop talking. Relikupo says that would add realism. What can he mean?
+? The pompom
+N: The pompom! Like a watering can in public office. It's perfect. It's... I need to sit down.
+? The nose
+N: No. No, no. Although in winter it'd be accurate.
+
+@ charla c03 cuando=lluvia
+N: An announcement. The puddle on the square has grown so much I've promoted it to a lake.
+M: It only comes up to my ankle.
+N: Lake Ankle. What a splendid name! We already had a ship: a nutshell with a flag.
+N: It set sail with a speech and sank by the second sentence. The mast was a toothpick.
+M: Was there a crew?
+N: A ladybug. She's fine, but rather cool with me. I've sent an apology in writing.
+
+@ charla c04
+N: My royal seal is a potato. Everybody knows that. What's new is that it's sprouted.
+M: Does it still stamp?
+N: It stamps with roots. The last permit looked like it was signed by an octopus.
+N: I asked Pukla for a new one, and mine got a very hash-brown sort of look. I clutched it.
+? Plant it
+N: Plant it? A whole crop of royal seals! Authority all year round. And mash.
+? Give it to Pukla
+N: After everything we've signed together... I couldn't. Well. Would there be onions?
+M: There would be onions.
+
+@ charla c05
+N: Yesterday I inaugurated a bench. Speech, ribbon, scissors. One snail came.
+M: One's an audience.
+N: And on time! He must have left home on Monday. And brought the home.
+N: Afterwards he didn't budge. Was he leaving? Was he staying? We were there till dark.
+? What did you talk about?
+N: Nothing. It was lovely. He's the only one who doesn't cough at my third card.
+? Tell me next time
+N: You'd come? To a bench? What if it's the same bench? I'll save you a seat. On the bench.
+
+@ charla c06
+N: A serious village needs a motto. I asked for ideas. Mogferro said, "Bread."
+M: That's not bad.
+N: Kupalo's has three footnotes. Momimo's must be sung kneeling. What's yours?
+? "Come in, there's tea"
+N: Oh. I want to go in, and I'm already inside. I want that over the door.
+? "Mind the step"
+N: Useful, honest, and it would've saved me a knee. Mogtaro will embroider it on his cape.
+? "Moppo's in charge"
+N: I adore it. I can't use it. I'd blush each time I went outdoors. Would you write it down for me?
+
+@ charla c07 cuando=noche
+N: Halt, who goes there? Ah, {m}. Thank goodness. I'm on night patrol. Not scared at all.
+M: You've got three lanterns.
+N: One to see, one to be seen, and one so the first two don't get lonely.
+N: Someone in that tree keeps asking "Who?" I've been explaining myself for ages.
+M: That's an owl.
+N: No wonder it sounded so official. Would you walk me to my door? For your own safety.
+
+@ charla c08 cuando=verano
+N: Pukla made me a statue. At last. Out of butter. The very image, with my chins of honor.
+M: Where is it now?
+N: I put it on the square. In summer. At noon. Said like that, one sees it coming.
+N: First it leaned a little. I thought it was bowing. Then it bowed all the way.
+M: I'm so sorry, Moppo.
+N: Mogferro brought bread. Then the rest came, with more bread. My finest public event, kupo.
+
+@ charla c09
+N: I'm handing out medals today. The lamppost, for constancy. The doormat, for bearing up.
+M: What about the neighbors?
+N: Pukla, for soup. Mogtaro, for coming back. Pomkin's I had to throw as he went by.
+N: There's one with nothing engraved. What have you done today, {m}? Anything at all.
+? Ate a bun
+N: "For Valor in the Face of a Bun." Beautiful. Was it a long battle? Any survivors?
+? Slept in
+N: "For Horizontal Endurance." I say that with institutional envy.
+? You wear it
+N: Me? On what grounds? Don't say, I'd believe you. All right, just one. A tiny one.
+
+@ charla c10
+N: I've introduced traffic rules. Snails have right of way.
+M: Is there much traffic?
+N: Pomkin. Pomkin is all of the traffic. I wrote him a ticket and he delivered it himself.
+N: He got there before I'd put the final period. What does one do with such an offender?
+? Let him off
+N: He's been let off. I notified him by letter. He brought me the letter. There's no way out.
+? Put him in charge of traffic
+N: He'd stop himself, scold himself, apologize and drive on. Brilliant. All in three seconds.
+
+@ charla c11
+N: What do you see on the flag, {m}? Be perfectly honest.
+M: A tablecloth with a stain on it.
+N: A historic tablecloth! It's chocolate from the first royal snack. Now it's our coat of arms.
+N: Momimo sees a swan. I see my profile. What do you see?
+? A swan
+N: A plump swan. In a sash. So it's me dressed up as a swan. Everybody wins.
+? A cake
+N: So it's a cake, drawn by a cake. I'm going to have to lie down on the couch.
+? It needs a wash
+N: Wash the coat of arms! Sit. Breathe. Now apologize to the tablecloth.
+
+@ charla c12
+N: An etiquette lesson: at the royal snack, one raises one's pinkie. Like so.
+M: I'm not sure I have a pinkie.
+N: Nor am I. We raise whatever's there, with great confidence.
+N: And one dunks a cookie for three seconds. On the fourth it sinks and we go into mourning.
+? What's the mourning like?
+N: A minute's silence and a spoon. The spoon is the most solemn part.
+? Can I dunk it paw and all?
+N: Right to the bottom? Mogferro does. With the entire cake. It does not set a precedent.
+
+@ charla c13 amistad=1
+N: I've worn out my inauguration scissors. I've done fourteen inaugurations this week.
+M: Fourteen? Of what?
+N: A hedge. A broom. The same broom, from the other side. And a Wednesday.
+N: Mogferro sharpens them, but he grunted, "Is this necessary?" Is it necessary, {m}?
+? Of course it is
+N: Thank you! I shall inaugurate your opinion. Snip. See how nicely they cut now?
+? One good one would do
+N: Just one? What if nobody comes to it? With fourteen, I've always got the broom.
+
+@ charla c14 amistad=1 cuando=invierno
+N: There's a snowman on the square. Carrot, scarf and the air of a candidate.
+M: He looks friendly.
+N: Too friendly! He never talks, he always smiles and he hasn't broken a single promise.
+N: I challenged him to a debate. He listened so calmly that I ran out of arguments.
+M: Who won?
+N: A tie. I've lent him my second-best sash. I shan't be looking when the sun comes out.
+
+@ charla c15 amistad=1
+N: Momimo has finished the anthem. It starts softly, it swells, and halfway in there's a gong.
+N: The trouble's the words. Nothing rhymes with "Moppo" but "hippo". And only just.
+M: So how does it go?
+N: "O Moppo, O Moppo, as firm as a hippo." Is that praise? Are hippos firm?
+? Extremely firm
+N: I knew it! Solid, discreet and with fine posture. Cue the gong.
+? Try another rhyme
+N: I offered "I gallop on my horse-o". Momimo shut his eyes for some time. The hippo stays.
+
+@ charla c16 amistad=1
+N: I opened the suggestion box. There's one: "More soup." It smells of coal and has a bite in it.
+M: A mystery.
+N: Last week's just said "Soup". You can tell they're gaining confidence.
+N: But I was hoping for a complaint. A real one, with exclamation marks. Got any, {m}?
+? The lampposts flicker
+N: A complaint! A genuine one! I'll write it up. Could you be a bit crosser when you sign?
+? No, everything's fine
+N: Everything? Fine, fine? There's no box for that. Hold on, I'll draw one.
+
+@ charla c17 amistad=1
+N: I named Mogtaro ambassador. His mission: to take our greetings to the next village.
+N: He left at dawn. By noon he'd reached a charming village and asked to see its mayor.
+M: What was the mayor like?
+N: It was me, {m}. He'd gone in a circle. He bowed and gave me my own regards.
+N: I hadn't the heart to tell him. We signed a peace treaty with ourselves.
+M: Is it holding?
+N: To the letter. We've never been so at peace.
+
+@ charla c18 amistad=1
+N: I'm naming streets today. This one's Mayor Avenue. That one's Mayor Lane.
+M: Won't people get mixed up?
+N: Pomkin came in tears with a letter for "Mayor Street, by the other one". I'm open to ideas.
+? Soup Street
+N: It smells good just written down. Mogferro will move in. In the middle. Sitting.
+? No Hurry Street
+N: I'll put it where Pomkin runs the most. He'll read the sign at top speed. Heh.
+? {m} Street
+N: I was going to suggest it and got embarrassed. The sign's ready. It's been ready since Thursday.
+
+@ charla c19 amistad=1 cuando=primavera
+N: The First Flower ceremony. I had the scissors, the ribbon and nine cards.
+N: On card two, a bee landed on my nose.
+M: What did you do?
+N: Kept going. Quietly. I read nine cards to a bee, cross-eyed and not breathing.
+M: Did it like them?
+N: It did me a dance. Kupalo says it meant "rosemary, that way". I say it meant "bravo".
+
+@ charla c20 amistad=2
+N: Meet the deputy mayor. It's that Paissa chick there, pecking at the agenda.
+M: Is it any good?
+N: It dealt with six proposals yesterday. It ate them. In politics that's called firmness.
+N: But today people consulted it before me. It said "peep". And they found that helpful.
+? Did you get jealous?
+N: Of a ball of fluff? Yes. Terribly. Then it fell asleep on my sash and I couldn't keep it up.
+? You should consult it too
+N: I asked if I'm doing a good job. It said "peep". I wrote that down. It's in my pocket.
+
+@ charla c21 amistad=2
+N: Is anyone here? Good. When I speak in public my wings go numb. Both of them.
+M: But you give speeches all day long.
+N: To you, to the teapot, to a hedge. One morning four people came and I said "good night".
+N: Tomorrow I've got to say five words in front of everyone. What do I do?
+? Look only at me
+N: "Neighbors: the fence is open." All of it! I said all of it! Stand in the front row, please.
+? Picture them in nightshirts
+N: I tried. They all looked terribly elegant, and the one in the nightshirt was me.
+? Just say "thank you"
+N: Is that all? That saves three words and most of the fear. I'll consider it. Thank you. Oh, it works!
+
+@ charla c22 amistad=2 cuando=otono
+N: You didn't see me. I was not inside that pile of leaves.
+M: You've got one on your ear.
+N: It's a fluffiness inspection. I've had to jump seven times, for safety reasons.
+M: And the results?
+N: Worryingly fun. We need a second opinion. Take a run-up, {m}.
+M: Kupooo!
+N: Approved. Now help me, I've lost a medal and a slipper in there.
+
+@ charla c23 amistad=2
+N: {m}, the suggestion box. There were two slips today. One's the soup. The other... read it.
+M: It says, "Thank you."
+N: Only that. No complaint on the back. I held it up to the light to check for small print.
+N: I don't know which folder it goes in. I've got "leaks", "soup" and "miscellaneous".
+? Start a new folder
+N: "Good Things." I used my best handwriting. It has one slip in it and it's already my favorite.
+? Do you know who wrote it?
+N: No. So I've been extremely nice to everyone all day, to be safe. I'm worn out. I'd do it again.
+
+@ charla c24 amistad=2
+N: Don't move, {m}. I'm painting you. My portrait gets bored all alone on that wall.
+M: Can I blink?
+N: In moderation. Your wings came out like bread rolls. But noble bread rolls.
+N: It needs a background. There's always something going on in the great ones. What'll it be?
+? A mountain
+N: There. It looks like another bread roll. We'll say it's the Breakfast Range.
+? The mayor, waving
+N: Me? In your painting? Hold on, my brush is shaking. Very small, at the window. There.
+? Your fountain
+N: Finished, with water and my face on it. In this painting it exists. It does suit us.
+
+@ charla c25 amistad=3
+N: I kept quiet about my birthday. Can a mayor decree his own cake? I looked it up: he can.
+N: But I was too shy. I went to put out the lights, and half the village was behind the couch.
+M: Did they fit?
+N: Not remotely. I could see all the ears. They yelled "Surprise!" and I yelled "Order!"
+? Who told them?
+N: Pomkin. "For the record, I didn't read it on any postcard." Nobody had asked him.
+? What did they give you?
+N: A cushion, a stone with a label and a cake with a bite out of it. I know who brought what.
+M: Next year I want a spot behind the couch.
+
+@ charla c26 amistad=3
+N: I planned the first royal snack for twenty. Twenty cups. A two-story cake.
+M: How many came?
+N: The teapot. The invitations were still in my pocket. I found them on the third day.
+N: I was so embarrassed that I announced it had been a "dress rehearsal".
+? What about the second one?
+N: Pomkin took the invitations round in four minutes. We ran out of cups! We ran out, {m}!
+? You ate two stories?
+N: One and a half. The other half fell on the tablecloth. You salute it daily: it's the coat of arms.
+
+@ charla c27 amistad=3 cuando=noche
+N: Before bed I take a walk and check the windows. Not inside. Only if there's a light.
+N: Kupalo's, lit. Mogferro's, red. Momimo's, all sorts of colors.
+M: What if one's missing?
+N: I invent an inspection and knock. If they're all as they should be, I can sleep.
+? And who checks yours?
+N: Mine? Well... I don't know. It's a very ordinary window.
+M: I do. It's the last one to go dark.
+? I'll come with you
+N: Then we'll take the long way round. To be thorough. Purely to be thorough.
+
+@ charla c28 amistad=4
+N: I'll confess something and then we'll discuss the weather. I write myself letters. Of praise.
+M: I had no idea.
+N: You're a dreadful liar. Thank you. One day a letter came that I hadn't written.
+N: "Mayor, your sash is dragging. Regards." Very speedy writing. It's on my nightstand.
+? That's not very warm
+N: Oh, but it is! Someone noticed I might trip. I barely write to myself now. The odd Tuesday.
+? Did you write back?
+N: Eleven pages. I tore them up and put, "Thanks, I've sewn it." With one very happy ink blot.
+
+@ charla c29 amistad=4
+N: Yesterday I washed the sash and went out without it. Incognito. Nobody would know me.
+M: Did they?
+N: Pukla said, "Moppo, eat." Mogferro did that thing with his head.
+N: Relikupo picked a crumb off my shoulder. All as usual, {m}. No sash. What does it mean?
+? That it's you they like
+N: I was going to say the sash needs more shine. But yours... Say it again. For the minutes.
+? That the sash is too small
+N: As I feared! I'll have it made twice as... Wait. What if it was never the sash?
+M: Kupo. That's where I was headed.
+
+@ charla c30 amistad=5
+N: Know why I became mayor? The official version is "by popular acclaim". There's another.
+N: When I came here I didn't know a soul. At night I could hear the other houses laughing.
+N: I'd get to a door, lift my paw and... what do you say? "Hello, I don't need anything." I'd go home.
+N: But a mayor can knock. He's come to count the roof tiles, or whatever. So I cut up the curtain.
+? Which door did you knock on?
+N: The one that smelled of soup. I said, "Inspection." Pukla set a plate for me and never asked of what.
+? You don't need an excuse
+N: I still keep one in my pocket, to be safe. Today's says, "I came to see you." It's quite weak.
+M: It's the best one I've heard.
+
+@ historia 1 inicio
+N: {m}, shut the door. A most serious matter. I've been rereading the village rulebook.
+M: What does it say?
+N: Article one: "The mayor is chosen by the neighbors." I wrote it. And I was so proud of it!
+N: And nobody chose me. I chose me, on a Tuesday, by a majority of one.
+M: Then let's hold a vote.
+N: A vo... Yes. With ballots. I've no paper left: it all went on drafts of the anthem.
+N: Leaves! Tree leaves! Gather some of the fallen ones round the village. Pretty ones, please.
+
+@ historia 1 espera
+- Flat leaves are best. On the crinkly ones my name looks like "Mopo".
+- The ballot box is nearly ready. It used to be a soup tureen. Don't tell Pukla.
+
+@ historia 1 fin
+N: What leaves! Golden, crisp, thoroughly democratic. We have our ballots.
+M: So we vote today?
+N: Today! Today is... early. My ear feels odd today. Look. Extremely odd.
+M: Moppo...
+N: The thing is, {m}, when you ask a question, they go and answer it. Nobody warns you.
+N: First I want to finish one project. One. So there's more to vote for than my sash.
+? Momimo says the vote's already in.
+N: Already?! And what sort of face was it? A yes face? A yes-but face? I'm going to walk past that window. By chance.
+? Questions are less scary in pairs.
+N: In pairs? You'd ask with me? That ought to go in the rulebook. Here, state funds.
+
+@ historia 2 inicio
+N: I've put the leaves in the big book so they won't bend. I pop in to see them.
+M: And the project?
+N: I was getting to that. I've promised so many things that some of the promises have leaks.
+N: Pick one of the village works and let's finish it. All of it. Down to the last nail.
+N: I want to hear someone say, "Moppo finished something." That'd keep me going for a month.
+
+@ historia 2 espera
+- How are the works coming along? I'm supervising from here. Supervising very hard.
+- I dreamed about the inauguration. The ribbon was cutting me.
+
+@ historia 2 fin
+N: Finished! And people came to see it! Whole people, with paws and everything!
+M: Where were you?
+N: Behind the big tree, with my speech. Neither of us dared come out.
+N: But I heard someone say, "That turned out nice." I wrote it on my paw. I'm not washing it.
+M: So now we vote?
+N: One thing's missing. Don't laugh. I don't know what my neighbors need. I've never asked.
+? They left a loaf on your doorstep.
+N: For me? A loaf? A real one? ... I'm not going to eat it. I'm going to put it in the office. Well, one corner.
+? Next time, come out from behind the tree.
+N: The tree and I have grown fond of each other. But I'll try. Half a face. Here, these were left over from the works.
+
+@ historia 3 inicio
+N: See here: a list of the neighbors and, beside it, what they need. That column's empty.
+M: Why don't you just ask them?
+N: They open, I panic and out comes a decree. Yesterday I banned Kupalo from having Tuesdays.
+N: You go, {m}. Run errands for them, whatever they ask. And say the Town Hall sent you.
+N: No. Don't say that. Say you were passing by. I only want to fill in the column.
+
+@ historia 3 espera
+- What did they ask for? I see. And did they look well? Were they eating? Laughing?
+- Don't mention me. And if you mention me by accident, tell me what faces they made.
+
+@ historia 3 fin
+N: The column's full! A parcel, something mislaid, a message... So that's what they wanted.
+M: They all knew it was you.
+N: What? But I was so discreet!
+M: You were behind every lamppost. Wearing the sash.
+N: Ah. ... Did they say anything?
+M: They said, when are you going to knock yourself?
+? Knock today. On one door. Just one.
+N: One? And what do I say? "Hello"? Just "hello"? And that's allowed? ... I'll write it down. "Hello". So I don't forget.
+? A mayor who listens is already plenty of mayor.
+N: Say it slowly, I'm embroidering it. It won't fit on the sash. It will on the cape. Here, a consulting fee.
+
+@ historia 4 inicio
+N: I've put up the notice: "Vote". First with no date. Then with a date. Then I felt faint.
+M: How can I help?
+N: With the works we've still got to do. Not to win votes. I promised them, and the list's right here.
+N: Whoever wins, the village gets to keep them. No ballot can change that.
+N: The tureen's out on the square. I'm not looking. I'm looking a bit. I'm not looking, kupo.
+
+@ historia 4 espera
+- They've been putting leaves in the ballot box. I heard them drop. They go "fsst".
+- Let's get on with the works. My ears shake less with a plan in front of me.
+- The tureen's on the square and I'm here. That's the correct distance. Remind them to vote, {m}.
+
+@ historia 4 fin
+N: Works finished, voting closed. You open the tureen. I'll face the wall.
+M: "Moppo." "Moppo." "Moppo, too many commas." "Moppo", with a drawing of a sandwich...
+N: All of them? All, all of them?
+M: All but one. This one says... {m}!
+N: That's mine. I voted for whoever laid the bricks. I only brought the ribbon.
+N: I'm going out on that balcony with no cards. I'll say "thank you", and then... then we'll see.
+N: Here, {m}. It's from my first day as a pretend mayor. I'd like to start the real one by giving it to you.
+? Long live Mayor Moppo!
+N: Oh. Oh, and me without a hanky. Did you say that out loud? Again? Let the tree hear it!
+? That tureen was Pukla's. Does Pukla know?
+N: I gave it back with soup in it! I made it myself. I was told the tureen was lovely. Nothing was said about the soup.
+
+@ historia 1 paso 2
+N: Eight leaves! Eight future votes! Now each one needs "ballot" written on it, in solemn lettering.
+N: I had a go. This one says "ballet". This one, "bullet". It's the strain of office.
+M: Who has nice handwriting?
+N: Momimo. Capitals with little hats on. Ask, {m}. And don't say what it's for, or there'll be a song about it.
+
+@ historia 1 habla 2
+N: Letter eight leaves? With flourishes or without? Don't answer. With flourishes.
+M: Moppo says it's a secret.
+N: The vote? Darling! There's been a week of rehearsing the losing face in my mirror.
+N: Here. And you may say I've already written on mine. I won't tell you what. But there's a heart on it.
+
+@ historia 1 eco
+- I've walked past Momimo's window fourteen times. I'm told either I come in or I pay for a ticket.
+- "In pairs." I've added it to the rulebook. Article two: "If it's scary, call {m}".
+
+@ historia 2 paso 2
+N: It's finished. FINISHED! And now I can't sleep. Last night I heard footsteps outside the Town Hall.
+M: Angry people?
+N: Or happy ones! I don't know which scares me more! Go and look once it's dark, {m}. I'll keep watch from under the desk.
+
+@ historia 2 mira 2
+M: There's nobody... Oh! There are things on the step. A wrapped loaf. Three flowers. A very clean stone with a label.
+M: And a little note: "For whoever finished the works. Get some rest".
+M: No name on it. But the "o" in "works" is wearing a hat, and the loaf smells of Pukla's house.
+
+@ historia 2 eco
+- I ate the loaf in the end. Crust and all. It was my finest official act.
+- Yesterday I showed half my face from behind the tree and they waved. At the half! Imagine the other one.
+
+@ historia 3 paso 2
+N: Three errands! And now there are answers on my list! But I didn't note who said what. Nerves.
+
+@ historia 3 acertijo
+N: Here it says: "I need nothing. Well, company. And for people to wipe their feet". Who was that?
+? Relikupo.
+N: The museum! The feet! Of course. I'm going over there. Shoes in my paws, and no speech.
+? Kupalo.
+N: Kupalo never notices feet. I once walked in with a cow and was asked if it was Monday. Another name.
+? Pukla.
+N: Pukla doesn't ask for company, it's served to you on a plate and you're not allowed to leave. No, not Pukla.
+? Mogferro.
+N: Mogferro would've said "bread". One word. And you can get a whole law out of it. Another.
+
+@ historia 3 eco
+- I knocked on a door and said "hello". It came out as "hello, I declare this open". But they opened, {m}. They opened!
+- I've got your words embroidered on my cape. On the inside. Nobody sees it, but it's warm.
+
+@ historia 4 paso 2
+N: Everything built! Everything promised, and everything done! I've nothing left to hide behind.
+M: Then it's time to vote.
+N: It is. Would you remind the neighbors it's today? Four, at least. With just one, I know how it turns out.
+
+@ historia 4 eco
+- The tree still greets me when I go by. I've given it a post. Councilor for Shade.
+- I made Pukla another soup. This time I got a "better". Better, {m}! I'm putting it on the coat of arms.
+
+@ recado_rastro
+- Top secret! {o} has disappeared. There are tracks. Tracks on municipal ground! Follow them, {m}, with statesmanlike discretion.
+- Somebody took {o}. I could pass a decree against it, but it's already gone. Better follow the trail.
+
+@ recado_reparar
+- There has been some urban damage. It wasn't me waving in my cape. Well. {c} would fix it, {m}.
+- Something in my village is broken and I've promised to fix it. In a speech. To nobody. Do you have {c}?
+
+@ recado_esconder
+- I inaugurated the Great Municipal Hide and Seek with three little ones. They won. I don't know how to close it. Find them!
+- Three very short citizens have hidden. I can hear them laughing at the mayor. At the mayor, {m}. With good reason.
+
+@ recado_caliente
+- Official punch for {v}. To be delivered hot, and with a bow. If there's no time, skip the bow.
+- I've cooked. Me. It's for {v}, and you notice less when it's hot. Quick, {m}, before anyone notices!
+
+@ recado_trueque
+- A diplomatic matter: {v} has my official seal and wants {c}. The Town Hall yields. You carry the white flag.
+- Sign this treaty: {c} for {v}, and whatever you get back is for me. "Sign" is just an expression. Go on.
+
+@ testigo
+- I do not spy on the neighbors. I supervise from the bushes. And while supervising, I saw something.
+- I have it in the minutes, {m}. Well, on my paw. It was the first thing I found to write on.
+
+@ confiesa
+- I plead guilty. By a majority of one. Is there anything else to do? Do I resign? Do I bring pastries?
+- It was me! The mayor! What a scandal. What a relief. May I sit down?
+
+@ niega
+- Objection! I was rehearsing a speech. The one with the tree. The tree will confirm it.
+- Me? In this cape? They hear it coming in the next village! Swish, swish, swish.
+
+@ caso 1 inicio
+N: Shut the door. Pull the blind down. {m}, something terrible has happened. My mayor's sash was stolen.
+M: But you're wearing it!
+N: Exactly! It was taken last night and returned this morning. Ironed. And without the soup stain!
+N: Who steals a stain? Is it a threat? Is it a very clean coup?
+N: Look into it. You have full powers. I don't know what they are, but you have them all.
+
+@ caso 1 fin
+N: Because tomorrow is the village's anniversary? And you wanted me to look good in the photo?
+N: I'd forgotten. Me! Who founded it! Or was walking past, it isn't clear.
+N: You are pardoned, decorated and hugged. {m}, here. And you be in the photo too.
+@ historia termas 1
+N: In these waters, {m}, we are neither mayor nor neighbor. We are two heads with towels on.
+M: What about the mayor's sash?
+N: Folded on the edge. It's presiding over the sandals.
+M: What a responsibility.
+N: It does it better than I do. It never interrupts.
+@ historia termas 2
+N: I hereby open the hot springs council. Present: you, me and the duck.
+M: Present! Quack!
+N: Only item: staying in a little longer. All in favor?
+M: Two. And the duck nodded.
+N: Carried by a vote of two and a half to none. Politics works so well when it's wet.
+@ historia termas 3
+N: Do you know the hardest part of being in charge, {m}? Nobody tells you to rest.
+M: Rest, Moppo.
+N: ...
+N: Dear me. I've got a bit of steam in my eye.
+M: There's a lot of steam about.
+@ termas
+- We decree that this rock is comfortable. So decreed.
+- I tried to inaugurate the water, but there's nowhere to cut the ribbon.
+- We're way over budget on bubbles. Money well spent.
+- A wrinkled mayor inspires trust. It looks like he's done a lot of thinking.
+- No applications accepted here. Only sighs, in triplicate.
+- We grant the duck the keys to the village. They float.
+@ charla c31 cuando=termas
+N: The hot springs, {m}. This village's finest project, and I'm not just saying it to be on the plaque.
+M: Are you on the plaque?
+N: There's no plaque yet. But when there is, I'll be on it in a towel.
+? What will it say?
+N: "Nothing happens here. Thank goodness." My shortest speech, and the most applauded.
+? Can I be on it too?
+N: In big letters. You brought the stones. I brought the words, which weigh less.
+@ charla c32
+N: We're considering an official rest after every rest.
+M: To rest from the rest?
+N: Precisely. Some folk get worn out from all that relaxing. I saw one in the mirror.
+? I vote yes!
+N: Noted. Your vote counts double because you yawned it.
+? Then who does the work?
+N: Mogferro. We consulted him and he said "hmph". We're taking that as a yes.
+@ historia picnic 1
+N: We hereby declare this blanket open. The scissors?
+M: Are you going to cut the ribbon?
+N: The cheese. A mayor cuts whatever there is.
+M: Bravo!
+N: Thank you, thank you. And now the speech: yum. End of speech.
+@ historia picnic 2
+N: We've received a formal complaint from the ants, {m}.
+M: What do they want?
+N: A lower table and fewer footsteps. It seems reasonable to us.
+M: What did you tell them?
+N: That we'd look into it. And we left them a piece of cake. It's called diplomacy.
+@ picnic
+- The mayor's sash also works as a napkin. Keep that out of the minutes.
+- This meadow is hereby declared a Napping Heritage Site.
+- We share dessert out equally. Our share is more equal.
+- We were elected to do important things. Pass us the bread.
+@ historia hoguera 1
+N: There's a drawer in the town hall that nobody opens. Not even us.
+M: What's in it?
+N: Every mayor leaves a note for the next: "Don't open it". Fourteen so far.
+M: Did you open it?
+N: One night. With this very hand. It was dark. It smelled... ancient.
+M: What was inside?
+N: A sandwich. With another note: "I told you so". We've left ours. That makes fifteen.
+@ historia hoguera 2
+N: One year nobody ran for mayor. Not a single candidate.
+M: So who was in charge?
+N: An empty chair. With its sash. The neighbors told it their problems.
+M: Did it fix them?
+N: They said them out loud, so the others heard. And they all helped each other.
+N: It was the town's best year, {m}. We keep that chair in our office, so we never forget.
+@ hoguera
+- We give the floor to the fire. Crack. Very well put.
+- Leaving before the last story is forbidden. The law was passed just now.
+- If anyone asks, our marshmallow isn't burnt. That's its official color.
+- After dark we're not the mayor. We're someone with a stick and high hopes.

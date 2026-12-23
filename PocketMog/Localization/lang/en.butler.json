@@ -35,7 +35,7 @@
     "butler.saved_tip": "The Paissa gave it emergency water because it was dying of thirst. It survived, but this harvest will be normal quality.",
     "butler.status_water": "Right now: going to water a plant that is dying of thirst.",
     "butler.count": "Harvests collected: {0}",
-    "butler.away": "Last time you were away it collected {0} harvests.",
+    "butler.away": "Harvests collected last time you were away: {0}.",
     "butler.parts": "Items to recruit it ({0}/{1})",
     "butler.place": "{0} (lv. {1})",
     "butler.where": "Found in: {0} · {1}% per find",

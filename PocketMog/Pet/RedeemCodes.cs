@@ -24,7 +24,11 @@ public static class RedeemCodes
     /// <param name="AdventureLevel">Sube el rol de aventura actual a este nivel si está por debajo (para pruebas).</param>
     /// <param name="Butler">1: da los objetos del Paissa y lo recluta gratis. -1: lo quita y lo deja todo como antes de conseguirlo (para pruebas).</param>
     /// <param name="Climbs">Devuelve las subidas a la torre de hoy.</param>
-    private sealed record Reward(int Nuts = 0, int Stamps = 0, string[]? Items = null, int FarmLevel = 0, bool Reusable = false, bool FullEnergy = false, bool FinishAdventure = false, int AdventureLevel = 0, int Butler = 0, string? Thanks = null, bool Climbs = false);
+    /// <param name="GardenLevel">Sube el huerto a este nivel si está por debajo (para pruebas).</param>
+    /// <param name="Works">Da los materiales y las nueces que falten para acabar todas las obras del pueblo (para pruebas).</param>
+    /// <param name="Boat">Da los materiales que falten para construir la barca entera (para pruebas).</param>
+    /// <param name="Materials">Mete en el bolsillo estas unidades de cada material suelto: conchas, plumas, piedras, ramas y flores silvestres.</param>
+    private sealed record Reward(int Nuts = 0, int Stamps = 0, string[]? Items = null, int FarmLevel = 0, bool Reusable = false, bool FullEnergy = false, bool FinishAdventure = false, int AdventureLevel = 0, int Butler = 0, string? Thanks = null, bool Climbs = false, int GardenLevel = 0, bool Works = false, bool Boat = false, int Materials = 0);
 
     private static readonly Dictionary<string, Reward> Codes = new()
     {
@@ -40,6 +44,9 @@ public static class RedeemCodes
         ["ced365d6780c80ff015030cf39c37988b8401a66b642310a08aaf2642cdd48f8"] = new(Reusable: true, Butler: 1),
         ["5395b92924a0afac50d6dcc7006024d4d032debdb4ade015bb9fc30426a278f1"] = new(Reusable: true, Butler: -1),
         ["e5f99ec5372d3ec0775bb545514e5191da2e44d1cc9a8a98246cd5fc239c49bc"] = new(Reusable: true, Climbs: true),
+        ["40b4cb1eaa418b8c58ce53903f9c080cbfbddd3e3d46088efd8c08d2b451c555"] = new(Reusable: true, GardenLevel: 12, Works: true, Thanks: "redeem.thanks_works"),
+        ["93b091a5d9fc48fc729bc56f23df29d06b764412e4ce036768b34e3385d3c25d"] = new(Reusable: true, Boat: true, Thanks: "redeem.thanks_boat"),
+        ["92d5412b2056de381f783b80004361eeadf7aa1d285f78357ed3c7e51fa043b5"] = new(Reusable: true, Materials: 10, Thanks: "redeem.thanks_materials"),
     };
 
     private static string Hash(string code)
@@ -123,8 +130,20 @@ public static class RedeemCodes
         if (reward.Climbs)
             climbs = sim.Adventure.TowerRefill();
 
+        if (reward.GardenLevel > 0)
+            sim.Profile.Garden.Xp = Math.Max(sim.Profile.Garden.Xp, GardenCatalog.LevelRange(reward.GardenLevel).From);
+
         thanks = reward.Thanks;
-        nuts = reward.Nuts;
+        if (reward.Boat && !sim.Sea.StockForBoat())
+            thanks = "redeem.boat_done";
+        if (reward.Materials > 0)
+        {
+            var pocket = sim.Town.Data.Pocket;
+            foreach (var kind in new[] { "shell", "feather", "stone", "branch", "flower" })
+                pocket[kind] = pocket.GetValueOrDefault(kind) + reward.Materials;
+        }
+
+        nuts = reward.Nuts + (reward.Works ? sim.Town.StockForWorks() + sim.Farm.StockForTractor() : 0);
         stamps = reward.Stamps;
         items = reward.Items ?? Array.Empty<string>();
         farmLevel = reward.FarmLevel;
@@ -134,8 +153,8 @@ public static class RedeemCodes
             sim.Profile.StampsEarned += reward.Stamps;
         }
 
-        if (reward.Nuts > 0)
-            sim.AddNuts(reward.Nuts);
+        if (nuts > 0)
+            sim.AddNuts(nuts);
         GrantItems(sim);
         sim.Touch();
         return RedeemResult.Ok;

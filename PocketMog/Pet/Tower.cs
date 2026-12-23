@@ -98,6 +98,9 @@ public sealed record TowerFloorResult(int Floor, bool Won, FloorKind Kind)
 
     public string? Seed { get; init; }
 
+    /// <summary>Pieza para el tractor de la granja.</summary>
+    public string? Piece { get; init; }
+
     /// <summary>Primera vez que vence a ese jefe.</summary>
     public bool First { get; init; }
 
@@ -519,6 +522,9 @@ public sealed partial class AdventureSim
                 break;
         }
 
+        // Para el tractor de la granja, si ya está abierta.
+        var piece = kind == FloorKind.Normal ? null : sim.Farm.TowerPiece(kind == FloorKind.Boss, first);
+
         // El equipo, las semillas y los sellos se guardan al momento; las nueces y los tesoros, al vencer al jefe o al retirarse.
         var full = gear != null && Data.Bag.Count >= AdventureCatalog.BagSize;
         if (full)
@@ -544,7 +550,7 @@ public sealed partial class AdventureSim
         var top = floor >= TowerCatalog.Floors;
         TowerFloor = new TowerFloorResult(floor, true, kind)
         {
-            Nuts = nuts, Xp = xp, LevelsUp = Level(Data.Role) - before, Stamps = stamps, Treasure = treasure, Gear = gear, Seed = seed, First = first, BagFull = full, Top = top,
+            Nuts = nuts, Xp = xp, LevelsUp = Level(Data.Role) - before, Stamps = stamps, Treasure = treasure, Gear = gear, Seed = seed, Piece = piece, First = first, BagFull = full, Top = top,
         };
         if (kind == FloorKind.Boss)
         {

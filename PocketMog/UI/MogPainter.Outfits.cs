@@ -13,6 +13,41 @@ public static partial class MogPainter
     /// <summary>Flor de cinco pétalos.</summary>
     internal static void Blossom(Vg v, float x, float y, float r, uint petal, uint heart, uint line, float rot = 0)
     {
+        if (v.Rich && Vg.Fine && r * v.Scale > 9)
+        {
+            var edge = Vg.Mix(line, Vg.Darken(petal, 0.6f), 0.55f);
+            var core = Vg.Mix(Vg.Darken(petal, 0.26f), Vg.Darken(heart, 0.2f), 0.4f);
+            v.Soft(x + (r * 0.14f), y + (r * 0.3f), r * 1.3f, r * 1.2f, Vg.Col(50, 26, 56), 0.24f, 0.3f);
+            for (var i = 0; i < 5; i++)
+            {
+                var p = v.At(new Vector2(x, y), rot + (i * MathF.Tau / 5));
+                Span<Vector2> q = stackalloc Vector2[13];
+                for (var j = 0; j < 13; j++)
+                {
+                    var k = j / 12f;
+                    var w = MathF.Sin(MathF.Pow(k, 1) * MathF.PI);
+                    var a = (k - 0.5f) * 1.34f;
+                    var len = r * (0.34f + (0.74f * MathF.Pow(w, 0.55f)) - (MathF.Abs(k - 0.5f) < 0.05f ? 0.09f : 0));
+                    q[j] = new Vector2(MathF.Sin(a) * len, -MathF.Cos(a) * len);
+                }
+
+                p.Fan(new Vector2(0, -r * 0.62f), q, petal, edge, MathF.Max(0.5f, r * 0.13f));
+                p.Soft(0, -r * 0.36f, r * 0.26f, r * 0.34f, core, 0.6f);
+                p.Soft(-r * 0.12f, -r * 0.82f, r * 0.26f, r * 0.17f, Vg.Lighten(petal, 0.8f), 0.7f);
+                foreach (var s in stackalloc[] { -0.14f, 0f, 0.14f })
+                    p.Stroke(s * r * 0.5f, -r * 0.3f, s * r, -r * 0.5f, s * r * 1.2f, -r * (0.78f - MathF.Abs(s)), Vg.WithAlpha(core, 0.6f), r * 0.05f, 0.1f);
+            }
+
+            v.Circle(x, y, r * 0.3f, heart, Vg.Mix(line, Vg.Darken(heart, 0.5f), 0.6f), MathF.Max(0.4f, r * 0.1f));
+            for (var i = 0; i < 7; i++)
+            {
+                var (s, c) = MathF.SinCos(rot + (i * 2.4f));
+                v.Circle(x + (c * r * 0.16f), y + (s * r * 0.16f), r * 0.055f, i % 2 == 0 ? Vg.Lighten(heart, 0.6f) : Vg.Darken(heart, 0.24f));
+            }
+
+            return;
+        }
+
         for (var pass = 0; pass < 2; pass++)
         {
             for (var i = 0; i < 5; i++)
@@ -85,6 +120,15 @@ public static partial class MogPainter
 
         switch (outfit)
         {
+            case "npc_apron":
+                NeighborPainter.Apron(vg.At(new Vector2(0, g.BodyY + 23)));
+                break;
+            case "npc_sailor":
+                NeighborPainter.PeaCoat(vg.At(new Vector2(0, g.BodyY + 23)));
+                break;
+            case "npc_vest":
+                NeighborPainter.Vest(vg.At(new Vector2(0, g.BodyY + 23)));
+                break;
             case "outfit_sweater":
             {
                 // Jersey de lana con rayas, canalé y un copo de punto.
@@ -751,9 +795,9 @@ public static partial class MogPainter
             {
                 // Chaleco lleno de bolsillos, con moscas prendidas.
                 c.Body(Vg.Col(150, 196, 220));
-                for (var i = 0; i < 4; i++)
-                    c.Stripe(0.14f + (i * 0.22f), Vg.Col(214, 236, 246), 1);
-                var col = Vg.Col(206, 190, 134);
+                for (var i = 0; i < 5; i++)
+                    c.Stripe(0.1f + (i * 0.19f), Vg.Col(236, 246, 250), 2.6f, -0.4f, 0.4f);
+                var col = Vg.Col(224, 206, 148);
                 foreach (var side in new[] { -1, 1 })
                 {
                     c.Piece(col, line, 1.4f, new(side * 0.24f, -0.08f), new(side * 1, -0.08f), new(side * 1.02f, 0.88f), new(side * 0.16f, 0.94f));
@@ -762,7 +806,6 @@ public static partial class MogPainter
                     c.Pocket(side * 0.58f, 0.56f, 8.6f, 7, Vg.Darken(col, 0.1f));
                 }
 
-                c.Drop(0, 0.36f, 0.94f, Vg.Col(118, 166, 194), 1);
                 foreach (var (u, s, a) in new[] { (-0.72f, 0.18f, Vg.Col(240, 100, 76)), (-0.44f, 0.17f, Vg.Col(250, 200, 70)) })
                 {
                     var p = c.P(u, s);

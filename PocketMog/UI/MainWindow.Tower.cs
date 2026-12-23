@@ -84,8 +84,15 @@ public sealed partial class MainWindow
         var min = ImGui.GetCursorScreenPos();
         ImGui.InvisibleButton("##tower", size);
         var over = ImGui.IsItemHovered();
+        var why = towerCanGrow || Config.TowerBig ? null : Loc.T("big.full");
+        var spot = WorldHud.BigRect(min, size, Config.TowerBig);
+        towerView.Reserve = spot.Max.X - spot.Min.X + (12 * S);
+        var overBig = over && WorldHud.Inside(ImGui.GetMousePos(), spot);
         towerView.Update(dt, Math.Clamp(Config.TowerSpeed, 1, 3), towerNoise);
-        towerView.Draw(ImGui.GetWindowDrawList(), min, size, shot, Time, over && fight != null);
+        towerView.Draw(ImGui.GetWindowDrawList(), min, size, shot, Time, over && !overBig && !bigHeld && fight != null);
+        BigToggle(min, size, over, Config.TowerBig, "tower", why, () => Config.TowerBig = !Config.TowerBig);
+        if (bigHeld && !ImGui.IsMouseDown(ImGuiMouseButton.Left))
+            bigHeld = false;
         if (fight != null && towerView.Hover >= 0)
         {
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -804,6 +811,8 @@ public sealed partial class MainWindow
             Item(p => AdventureGear.Icon(new Vg(ImGui.GetWindowDrawList(), p + new Vector2(size / 2), size / 40), g, Time), GearName(g), GearColor(g));
         if (r.Seed is { } seed)
             ImGui.TextColored(EpicColor, "· " + Loc.T("crop." + seed) + " (" + Loc.T("adv.seed_word") + ")");
+        if (r.Piece is { } piece)
+            Item(p => RanchPainter.Piece(new Vg(ImGui.GetWindowDrawList(), p + new Vector2(size / 2), size / 46), piece, Time), Loc.T("farm.piece." + piece) + " (" + Loc.T("farm.for_tractor") + ")", BonusColor);
         if (r.BagFull)
             ImGui.TextColored(Bad, Loc.T("tower.bag_full"));
         if (r.Kind == FloorKind.Boss)
@@ -835,7 +844,7 @@ public sealed partial class MainWindow
         if (!Fold("tower.week", Loc.T("tower.week"), FontAwesomeIcon.Gift, Loc.T("daily.count", got, TowerCatalog.Weekly.Length)))
             return;
         ImGui.TextColored(Dim, Loc.T("tower.weekly", Hours((float)(next - now).TotalHours)));
-        Bars.Progress(Adv.TowerWeekBest / (float)TowerCatalog.Floors, new Vector2(ImGui.GetContentRegionAvail().X, 7 * S), Vg.Col(240, 200, 90));
+        Bars.Progress(Adv.TowerWeekBest / (float)TowerCatalog.Floors, new Vector2(ImGui.GetContentRegionAvail().X, 8 * S), Vg.Col(240, 200, 90), Loc.T("bar.floor", Adv.TowerWeekBest, TowerCatalog.Floors));
         ImGui.Spacing();
         var claim = Loc.T("tower.claim");
         using var grid = Cards("##towerweek", 205, 5);

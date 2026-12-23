@@ -4,7 +4,7 @@ using System.Numerics;
 namespace PocketMog.UI;
 
 /// <summary>Los tesoros de las aventuras, cada uno con su dibujo. Caben en un cuadro de -16 a 16, centrado en (0,0).</summary>
-public static class TreasurePainter
+public static partial class TreasurePainter
 {
     private static readonly uint L = Craft.L;
     private static readonly uint W = Craft.White;
@@ -20,140 +20,16 @@ public static class TreasurePainter
     private static void Hard(Vg v, float x, float y, uint col, params Vector2[] pts)
         => MogPainter.Solid(v, new Vector2(x, y), pts, col, Vg.Darken(col, 0.22f), L, 1.5f, 0.88f);
 
-    private static void Shine(Vg v, float x, float y, float r, float t, float seed = 0)
-        => v.Star(x, y, r * (0.65f + (0.35f * MathF.Sin((t * 2.4f) + seed))), W, 0.3f);
-
-    /// <summary>Halo suave que late, para lo que brilla.</summary>
-    private static void Glow(Vg v, float r, uint col, float t)
-    {
-        r += MathF.Sin(t * 2) * 0.5f;
-        v.Circle(0, 0, r, Vg.WithAlpha(col, 0.13f));
-        v.Circle(0, 0, r * 0.86f, Vg.WithAlpha(col, 0.17f));
-        v.Circle(0, 0, r * 0.7f, Vg.WithAlpha(col, 0.22f));
-    }
-
-    /// <summary>Punta de cristal con sus caras; el origen es la base.</summary>
-    private static void Shard(Vg v, float x, float y, float w, float h, uint col, float turn = 0)
-    {
-        var c = v.At(new Vector2(x, y), turn);
-        c.Poly(new Vector2[] { new(-w, 0), new(-w, -h * 0.66f), new(0, -h), new(w, -h * 0.66f), new(w, 0), new(0, h * 0.08f) }, col, L, 1.5f);
-        c.Poly(new Vector2[] { new(-w + 0.7f, -0.4f), new(-w + 0.7f, -h * 0.64f), new(-w * 0.25f, -h * 0.56f), new(-w * 0.25f, 0.2f) }, Vg.Lighten(col, 0.42f));
-        c.Poly(new Vector2[] { new(w - 0.7f, -0.4f), new(w - 0.7f, -h * 0.64f), new(w * 0.35f, -h * 0.56f), new(w * 0.35f, 0.2f) }, Vg.Darken(col, 0.2f));
-        c.Tri(-w * 0.8f, -h * 0.68f, 0, -h + 1.4f, -w * 0.25f, -h * 0.58f, Vg.Lighten(col, 0.7f));
-        c.Line(-w * 0.55f, -h * 0.14f, -w * 0.55f, -h * 0.44f, Vg.Col(255, 255, 255, 220), 1);
-    }
-
-    private static void Orb(Vg v, float x, float y, float r, uint col)
-    {
-        v.Circle(x, y, r, Vg.Darken(col, 0.24f), L, 1.5f);
-        v.Circle(x - (r * 0.08f), y - (r * 0.1f), r * 0.84f, col);
-        v.Circle(x - (r * 0.2f), y - (r * 0.24f), r * 0.55f, Vg.Lighten(col, 0.24f));
-        v.Arc(x, y, r * 0.78f, r * 0.78f, 0.5f, 1.9f, Vg.Lighten(col, 0.4f), 1.2f);
-        v.Ellipse(x - (r * 0.36f), y - (r * 0.42f), r * 0.24f, r * 0.16f, W);
-    }
-
-    /// <summary>Gema tallada vista de frente.</summary>
-    private static void Gem(Vg v, float x, float y, float r, uint col)
-    {
-        v.Poly(new Vector2[] { new(x - r, y - (r * 0.2f)), new(x - (r * 0.56f), y - (r * 0.8f)), new(x + (r * 0.56f), y - (r * 0.8f)), new(x + r, y - (r * 0.2f)), new(x, y + r) }, col, L, 1.4f);
-        v.Tri(x - (r * 0.9f), y - (r * 0.2f), x - (r * 0.4f), y - (r * 0.2f), x, y + (r * 0.9f), Vg.Lighten(col, 0.3f));
-        v.Tri(x + (r * 0.9f), y - (r * 0.2f), x + (r * 0.4f), y - (r * 0.2f), x, y + (r * 0.9f), Vg.Darken(col, 0.2f));
-        v.Poly(new Vector2[] { new(x - (r * 0.4f), y - (r * 0.22f)), new(x - (r * 0.3f), y - (r * 0.7f)), new(x + (r * 0.3f), y - (r * 0.7f)), new(x + (r * 0.4f), y - (r * 0.22f)) }, Vg.Lighten(col, 0.55f));
-        v.Line(x - r, y - (r * 0.2f), x + r, y - (r * 0.2f), Vg.WithAlpha(L, 0.5f), 0.8f);
-    }
-
-    private static void Coin(Vg v, float x, float y, float r, uint col)
-    {
-        v.Circle(x + 1, y + 1.4f, r, Vg.Darken(col, 0.36f), L, 1.4f);
-        v.Circle(x, y, r, col, L, 1.4f);
-        v.Arc(x, y, r * 0.78f, r * 0.78f, 0, MathF.Tau, Vg.Darken(col, 0.24f), 1.1f);
-        v.Arc(x, y, r * 0.9f, r * 0.9f, 3.4f, 4.7f, Vg.Lighten(col, 0.6f), 1.2f);
-    }
-
-    /// <summary>Corona de cinco puntas; cada punta lleva una bolita.</summary>
-    private static void Crown(Vg v, uint metal, uint tips, uint gem)
-    {
-        v.Ellipse(0, 7, 11.6f, 3.4f, Vg.Darken(metal, 0.4f), L, 1.3f);
-        var p = new Vector2[] { new(-12, 8), new(-13.6f, -5), new(-7.4f, 0.6f), new(-6.6f, -9), new(-2.6f, -1.6f), new(0, -12), new(2.6f, -1.6f), new(6.6f, -9), new(7.4f, 0.6f), new(13.6f, -5), new(12, 8), new(0, 11.4f) };
-        v.Fan(new Vector2(0, 5), p, Vg.Darken(metal, 0.16f), L, 1.5f);
-        v.Fan(new Vector2(-0.6f, 4), new Vector2[] { new(-11, 6), new(-12.2f, -2.6f), new(-7.2f, 2), new(-6.4f, -6), new(-2.6f, 0), new(-0.4f, -8.6f), new(2, 0), new(5.8f, -6), new(6.8f, 2), new(11.4f, -2.6f), new(10.4f, 6), new(0, 9) }, metal);
-        v.Curve(-11.6f, 4.6f, 0, 8, 11.6f, 4.6f, Vg.Darken(metal, 0.3f), 1.2f);
-        foreach (var (x, y) in stackalloc[] { (-13.6f, -6f), (-6.6f, -10f), (0f, -13f), (6.6f, -10f), (13.6f, -6f) })
-            Orb(v, x, y, 2.1f, tips);
-        Gem(v, 0, 3.4f, 3.2f, gem);
-        v.Circle(-7, 5, 1.3f, tips, L, 0.7f);
-        v.Circle(7, 5, 1.3f, tips, L, 0.7f);
-    }
-
-    /// <summary>Frasco panzudo con corcho.</summary>
-    private static void Flask(Vg v, uint liquid, float t)
-    {
-        Craft.Round(v, -3.4f, -15, 3.4f, -9.4f, 1.2f, Vg.Col(206, 150, 98), L, 1.3f);
-        v.Line(-1.6f, -13.6f, -1.6f, -10.6f, Vg.Col(240, 196, 146), 1);
-        v.Poly(Craft.Soft(new(-3.6f, -9), new(3.6f, -9), new(4.4f, -4), new(11, 3), new(9.4f, 12), new(0, 14.4f), new(-9.4f, 12), new(-11, 3), new(-4.4f, -4)), Vg.Col(222, 242, 250), L, 1.5f);
-        var w = MathF.Sin(t * 2) * 0.7f;
-        v.Poly(Craft.Soft(new(-9.6f, 2 + w), new(0, 3), new(9.6f, 2 - w), new(8.2f, 11), new(0, 13), new(-8.2f, 11)), liquid);
-        v.Ellipse(-3, 6, 2.4f, 1.6f, Vg.Lighten(liquid, 0.4f));
-        v.Circle(3.4f, 7 - ((t * 3) % 4), 1.1f, Vg.Lighten(liquid, 0.6f));
-        v.Curve(-8, 1, -8.6f, 6, -6, 9.6f, Vg.Col(255, 255, 255, 220), 1.6f);
-        Craft.Round(v, -4.6f, -9.8f, 4.6f, -7.6f, 1, Vg.Col(236, 246, 252), L, 1.1f);
-    }
-
-    /// <summary>Pergamino enrollado por arriba y por abajo.</summary>
-    private static void Scroll(Vg v, uint paper)
-    {
-        Hard(v, 0, 0, paper, new(-10.6f, -10), new(10.6f, -10), new(10, 0), new(10.6f, 10), new(-10.6f, 10), new(-10, 0));
-        foreach (var y in stackalloc[] { -11f, 11f })
-        {
-            Craft.Round(v, -13, y - 2.8f, 13, y + 2.8f, 2.6f, Vg.Darken(paper, 0.1f), L, 1.4f);
-            v.Line(-10, y - 1.2f, 9, y - 1.2f, Vg.Lighten(paper, 0.5f), 1.1f);
-            v.Circle(12, y, 1.5f, Vg.Darken(paper, 0.34f), L, 0.7f);
-        }
-    }
-
-    private static void Flower(Vg v, float x, float y, float r, uint petal, uint heart, int n = 6)
-    {
-        for (var i = 0; i < n; i++)
-        {
-            var (sin, cos) = MathF.SinCos((i * MathF.Tau / n) - (MathF.PI / 2));
-            MogPainter.Feather(v, new Vector2(x, y), new Vector2(x + (cos * r), y + (sin * r)), r * 0.32f, i % 2 == 0 ? petal : Vg.Lighten(petal, 0.18f), L, 1.1f, Vg.Darken(petal, 0.18f));
-        }
-
-        v.Circle(x, y, r * 0.26f, heart, L, 1);
-        v.Circle(x - (r * 0.07f), y - (r * 0.08f), r * 0.1f, W);
-    }
-
-    private static void Plume(Vg v, uint col, uint tip, int bars, float t)
-    {
-        var p = v.At(new Vector2(-9, 13), 0.62f + (MathF.Sin(t * 1.6f) * 0.03f));
-        MogPainter.Feather(p, new Vector2(0, -4), new Vector2(0, -31), 6.6f, col, L, 1.5f, Vg.Darken(col, 0.3f));
-        for (var i = 0; i < bars; i++)
-        {
-            var y = -11 - (i * 5.4f);
-            p.Curve(-4.4f + (i * 0.6f), y - 1, -1, y + 1.6f, 0, y + 1.6f, tip, 1.6f);
-            p.Curve(4.4f - (i * 0.6f), y - 1, 1, y + 1.6f, 0, y + 1.6f, tip, 1.6f);
-        }
-
-        p.Line(-5.2f, -13, -2, -11, L, 1);
-        p.Line(4.8f, -18, 2, -16, L, 1);
-        p.Line(0, 2, 0, -28, Vg.Col(255, 250, 240), 1.3f);
-    }
-
-    private static void Berries(Vg v, uint col, uint leaf)
-    {
-        v.Curve(0, -6, 1, -11, 5, -14, L, 3);
-        v.Curve(0, -6, 1, -11, 5, -14, Vg.Darken(leaf, 0.2f), 1.4f);
-        MogPainter.Feather(v, new Vector2(1, -9), new Vector2(-10, -13), 3.2f, leaf, L, 1.1f, Vg.Darken(leaf, 0.3f));
-        Orb(v, -6, 1, 6.4f, Vg.Darken(col, 0.08f));
-        Orb(v, 6.4f, 0, 6.2f, col);
-        Orb(v, 0.4f, 8, 6.6f, col);
-        foreach (var (x, y) in stackalloc[] { (-6f, 1f), (6.4f, 0f), (0.4f, 8f) })
-            v.Star(x + 1.6f, y + 2, 1.6f, Vg.Darken(col, 0.4f));
-    }
-
     // ---------------- Cada tesoro ----------------
 
     public static void Draw(Vg v, string id, float t)
+    {
+        Body(v, id, t);
+        if (v.Rich && Vg.Fine && v.Scale > 0.9f)
+            Finish(v, id, t);
+    }
+
+    private static void Body(Vg v, string id, float t)
     {
         switch (id)
         {

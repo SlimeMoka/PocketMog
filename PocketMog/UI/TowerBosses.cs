@@ -309,11 +309,16 @@ internal static class TowerBosses
 
         // Brazo de delante, con su martillo.
         Arm(f, -26, -50 + b, -48, -50 + b - (charge * 24), -50, -28 + b - (charge * 58), steel, brass);
-        var ham = f.At(-52, -28 + b - (charge * 58), 1, 1, -0.2f + (charge * 0.9f));
+        var ham = f.At(-50, -28 + b - (charge * 58), 1, 1, -0.2f + (charge * 0.9f));
         ham.V.Line(0, 10, 0, -22, f.Line, 5);
         ham.V.Line(0, 10, 0, -22, f.C(190, 136, 90), 2.8f);
         Craft.Block(ham.V, -14, -34, 12, -20, 3, brass, 1.7f);
         ham.V.Rect(-18, -32, -13, -22, steel, f.Line, 1.4f);
+
+        // La mano, cerrada alrededor del mango.
+        ham.Ball(0, 0, 6.4f, 6, brass, 1.4f);
+        for (var i = -1; i <= 1; i++)
+            ham.V.Curve(-5, i * 2.6f, -1, (i * 2.6f) + 0.9f, 1.6f, i * 2.6f, Vg.Darken(brass, 0.4f), 1.1f);
     }
 
     private static void Arm(Foe f, float x0, float y0, float x1, float y1, float x2, float y2, uint steel, uint brass)
@@ -674,11 +679,7 @@ internal static class TowerBosses
         foreach (var s in new[] { 1, -1 })
         {
             var w = f.At(s * 14, -64 + b, s * (0.86f + (charge * 0.24f)), 1, -0.1f - (charge * 0.22f) + flap);
-            w.V.Fan(new Vector2(26, -8), new Vector2[] { new(-2, 6), new(6, -16), new(22, -36), new(40, -40), new(58, -26), new(52, -13), new(56, 4), new(42, -2), new(36, 14), new(24, 3), new(12, 18) }, f.C(92, 60, 116), f.Line, 1.7f);
-            foreach (var (x, y) in new[] { (56f, 2f), (36f, 11f), (13f, 15f) })
-                w.V.Curve(22, -34, 30, -14, x, y, f.C(140, 98, 160), 1.8f);
-            w.V.Line(0, 2, 22, -35, f.C(140, 98, 160), 3);
-            w.Spike(20, -36, 26, -37, 20, -48, f.C(240, 230, 210));
+            MogPainter.Bat(w.V, f.C(112, 74, 142), f.Line, new Vector2(20, -36), new Vector2(60, -30), new Vector2(58, 2), new Vector2(38, 14), new Vector2(15, 19));
         }
 
         // Capa con forro rojo.
@@ -867,10 +868,7 @@ internal static class TowerBosses
         foreach (var s in new[] { 1, -1 })
         {
             var w = f.At(s * 16, -52 + b, s, 1, (flap * 0.12f) - 0.1f);
-            w.V.Fan(new Vector2(24, -10), new Vector2[] { new(-4, 4), new(8, -18), new(26, -32), new(48, -32), new(42, -20), new(50, -10), new(38, -4), new(40, 9), new(25, 4), new(18, 14) }, f.C(74, 46, 110), f.Line, 1.7f);
-            foreach (var (x, y) in new[] { (47f, -11f), (38f, 6f), (18f, 11f) })
-                w.V.Curve(24, -30, 28, -14, x, y, f.C(150, 100, 190), 1.7f);
-            w.V.Line(-2, 2, 25, -31, f.C(150, 100, 190), 2.8f);
+            MogPainter.Bat(w.V, f.C(92, 58, 136), f.Line, new Vector2(20, -33), new Vector2(54, -34), new Vector2(54, -8), new Vector2(42, 9), new Vector2(18, 15));
         }
 
         // Capa de armiño.

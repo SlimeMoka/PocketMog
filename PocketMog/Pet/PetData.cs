@@ -223,8 +223,16 @@ public sealed class ProfileData
     /// <summary>El Lago Moguri: peces guardados, álbum y récords.</summary>
     public LakeData Lake { get; set; } = new();
 
+    public SeaData Sea { get; set; } = new();
+
     /// <summary>Los Bosques Moguris: bichos guardados, álbum y récords.</summary>
     public WoodsData Woods { get; set; } = new();
+
+    /// <summary>El pueblo: vecinos, recados, historias, obras, museo y fragua.</summary>
+    public TownData Town { get; set; } = new();
+
+    /// <summary>La granja: animales, campo grande y tractor.</summary>
+    public FarmData Farm { get; set; } = new();
 
     /// <summary>Aventuras del moogle.</summary>
     public AdventureData Adventure { get; set; } = new();
@@ -335,6 +343,12 @@ public sealed class ProfileData
     public int TennisWins { get; set; }
 
     public int HangmanWins { get; set; }
+
+    public int CardWins { get; set; }
+
+    public int SnowWins { get; set; }
+
+    public int FleetWins { get; set; }
 
     /// <summary>Partidas a dos ganadas contra el bot.</summary>
     public int BotWins { get; set; }

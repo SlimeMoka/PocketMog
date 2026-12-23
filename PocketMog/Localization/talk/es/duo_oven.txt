@@ -1,0 +1,75 @@
+@ historia 1 inicio
+N: {m}, no me hables de Mogferro. No me hables. ¿Le has visto? ¿Cómo está? No me lo digas.
+M: ¿Os habéis enfadado?
+N: ¡Me arregló la puerta del horno y ahora cierra! ¡Cierra perfecta! ¡Treinta años rozando y me la deja lisa!
+M: ¿Y eso es malo?
+N: Con lo que rozaba, yo sabía cuándo estaba el pan. Hacía «ñiiic». Ahora no hace nada. He quemado tres hogazas.
+N: Le dije que me había roto el horno. Y se fue. Sin su bocadillo. ¡Sin bocadillo, {m}! Ve a ver cómo está, anda.
+
+@ historia 1 habla 1
+N: Pukla dice que le rompí el horno. Lo he pensado toda la noche. La bisagra quedó bien.
+M: Es que antes hacía «ñiiic».
+N: ... ¿Ñiiic? Ah. Era su reloj. Le quité el reloj. Y ni me di cuenta.
+N: Desde entonces no vende pan. Se lo pido y me da una galleta. De las de comprar. Eso duele más que el yunque.
+N: No le digas que he preguntado. Dile que barro. Barro mucho.
+
+@ historia 1 paso 2
+N: ¿Que barre? Cuando barre es que está triste. Ay, qué bruto he sido.
+N: Pero hay otra cosa rara, {m}. Por las noches oigo ruidos delante de La Marmita Feliz. Rasca que te rasca.
+M: ¿Un ladrón?
+N: Pues que se lleve el horno. No, no, que no se lo lleve. ¿Vas tú a mirar cuando sea de noche?
+
+@ historia 1 mira 2
+M: Hay alguien sentado en el escalón... ¡Es Mogferro! Tiene una bisagra vieja en la pata y la hace sonar muy bajito.
+mogferro: Ñic. No. Ñoc. Tampoco. Era más larga. Más de pan.
+M: Lleva nueve bisagras probadas, en fila. Y se ha quedado dormido con la décima.
+
+@ historia 1 paso 3
+N: ¿Era él? ¿Haciendo «ñic» en mi puerta? ¿A oscuras, con el frío que hace?
+N: ... Me voy a sentar. En una silla. Mira cómo me has dejado, {m}, que me siento y todo.
+N: Le voy a hacer su pan. El de verdad, a la piedra, como lo hacía mi abuela. Tráeme tres piedras lisas para el suelo del horno.
+
+@ historia 1 paso 4
+N: Estas sirven. Las lavo, las caliento y encima, la masa. Y me quedo delante sin moverme, que ya no me avisa nadie.
+N: Mientras sube, llévale este recado: «La puerta cierra muy bien. Ven a cenar». Así, tal cual. Que no se note nada.
+
+@ historia 1 habla 4
+N: «La puerta cierra muy bien». ... ¿Dijo «muy»?
+M: Dijo «muy».
+N: Entonces voy. Espera. He encontrado el sonido. Era la bisagra de la cuna de mi abuela. Mira. Ñiiic.
+M: ¡Es ese!
+N: No se la voy a poner. Sería mentira, ese horno ya es otro. He pensado otra cosa. Pero no sé si le gustará.
+
+@ historia 1 paso 5
+N: ¡Ha venido! Está en la puerta, con las patas detrás. Trae algo. Que lo adivine, dice. Yo no sé adivinar, {m}, yo sé cocinar.
+mogferro: No es una bisagra.
+
+@ historia 1 acertijo
+N: No es una bisagra. Pesa poco. Y dice que «avisa cuando el pan está hecho». ¿Qué es?
+? Una campanita forjada por él.
+mogferro: Se cuelga del tiro. Cuando el pan suelta el vapor, suena. La he hecho con el metal de la puerta vieja.
+N: ... Con lo que rozaba. Has hecho una campana con lo que rozaba.
+? Un reloj de cuco.
+mogferro: No sé hacer cucos. Hice uno. Salió un pato.
+? Una gallina.
+mogferro: No.
+N: Menos mal, que Mogtaro viene a merendar.
+? Un martillo pequeño.
+mogferro: Eso es para el cumpleaños. No tenías que saberlo.
+
+@ historia 1 fin
+N: ¡Tin! ¡Ha sonado! ¡Está hecho! ¡Míralo, qué color, y sin quemar!
+mogferro: Suena bien.
+N: Suena mejor que antes. Perdona lo de la galleta de comprar. Estaba enfadado y me salió lo peor que tengo.
+mogferro: Me la comí. Estaba mala.
+N: ¡Pues claro que estaba mala! Toma. Este es el tuyo. Y este el de {m}. Y sentaos, que hoy me siento yo también.
+? Decíos las cosas antes, kupo.
+N: ¿Antes de quemar tres hogazas? Mira que eres listo. Lo intentaremos.
+mogferro: Yo ya lo dije. Con una campana.
+? Un brindis por el «ñiiic».
+mogferro: Por el ñiiic.
+N: ¡Por el ñiiic! Que en paz descanse, y que buen pan nos dio.
+
+@ historia 1 eco
+- Mogferro y yo ya nos decimos las cosas antes. Ayer me dijo «sal». Tenía razón, le faltaba.
+- Cada vez que suena la campanita decimos «ñiiic». Los clientes creen que es la marca de la casa.

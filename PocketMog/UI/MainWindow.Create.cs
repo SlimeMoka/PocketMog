@@ -467,6 +467,7 @@ public sealed partial class MainWindow
     private static string HowToGet(ItemDef item)
         => item.Found ? Loc.T("find.only")
             : item.AdvPlace != null ? Loc.T("adv.furn_only", Loc.T("adv.place." + item.AdvPlace))
+            : item.Smith ? Loc.T("town.smith.only")
             : item.CodeOnly ? Loc.T(item.Secret ? "shop.secret" : "shop.collector")
             : item.Achievement != null ? Loc.T("shop.locked", AchievementName(item.Achievement))
             : Loc.T("create.price", item.Price);
@@ -483,7 +484,7 @@ public sealed partial class MainWindow
             ImGui.Bullet();
             ImGui.SameLine();
             ImGui.TextUnformatted(Loc.T(item.NameKey));
-            if (!item.Found && item.Achievement == null && !item.CodeOnly && item.AdvPlace == null)
+            if (!item.Found && item.Achievement == null && !item.CodeOnly && item.AdvPlace == null && !item.Smith)
             {
                 ImGui.SameLine();
                 NutIcon();

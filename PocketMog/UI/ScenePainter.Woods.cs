@@ -132,6 +132,21 @@ public static unsafe partial class ScenePainter
         {
             var col = Vg.Mix(g.Far, g.SkyLow, 0.5f - (row * 0.36f));
             var step = 40 - (row * 4);
+            if (Vg.Fine)
+            {
+                for (var i = 0; i <= (c.W / step) + 1; i++)
+                {
+                    var x = ((i - 0.4f + (Rnd(i, row + 101) * 0.5f)) * step) + (row * 17);
+                    DistantTree(c, x, y, 72 + (Rnd(i, row + 103) * 34) - (row * 24), 23 + (Rnd(i, row + 105) * 7), col, i + (row * 31));
+                }
+
+                // Maleza y bruma al pie.
+                for (var i = 0; i <= c.W / 22; i++)
+                    c.Vg.Clump(i * 22.6f, y - 3 + (row * 4), 13 + (Rnd(i, row + 107) * 9), 0.7f, i, new Vector3(i * 22.6f, y + 6, 30), Vg.Lighten(col, 0.12f), Vg.Darken(col, 0.05f), Vg.Darken(col, 0.2f));
+                c.Grad(y - 46, y + 2, Vg.WithAlpha(g.SkyLow, 0), Vg.WithAlpha(g.SkyLow, row == 0 ? 0.62f : 0.3f));
+                continue;
+            }
+
             for (var i = 0; i <= c.W / step; i++)
             {
                 var x = (i * step) + (row * 17);
@@ -170,8 +185,7 @@ public static unsafe partial class ScenePainter
 
             foreach (var (mx, my, mr) in new[] { (-19f, -122f, 13f), (18f, -122f, 13f), (0f, -128f, 15f), (-45f, -52f, 11f), (46f, -56f, 11f), (-54f, -6f, 14f), (56f, -6f, 14f) })
             {
-                f.V.Circle(mx, my, mr, Vg.Col(72, 140, 88));
-                f.V.Ellipse(mx - 3, my - 4, mr * 0.6f, mr * 0.42f, Vg.Col(116, 182, 108));
+                Foliage(f.V, mx, my, mr * 1.1f, Vg.Col(86, 156, 96), (int)mx, c.T);
             }
 
             f.V.Ellipse(0, 0, 40, 7, Vg.Col(120, 192, 212));
@@ -187,12 +201,17 @@ public static unsafe partial class ScenePainter
         var v = c.Vg;
         c.Grad(WoodFloor, H, g.Grass, g.Near);
         for (var i = 0; i <= c.W / 34; i++)
-            v.Ellipse(i * 35, WoodFloor + 2, 24, 5 + (i * 7 % 4), g.Grass);
+        {
+            if (Vg.Fine)
+                v.Clump(i * 35, WoodFloor + 3, 25, 0.24f, i, new Vector3(i * 35, WoodFloor + 4, 26), Vg.Lighten(g.Grass, 0.16f), g.Grass, g.Grass);
+            else
+                v.Ellipse(i * 35, WoodFloor + 2, 24, 5 + (i * 7 % 4), g.Grass);
+        }
 
         // Claro pisado en medio, para que se vea dónde se corre.
         var path = zone switch { "pines" => Vg.Col(255, 255, 255, 150), "oasis" => Vg.Col(255, 238, 190, 150), "crystals" => Vg.Col(214, 204, 246, 110), _ => Vg.Col(255, 240, 180, 58) };
-        v.Ellipse(c.W * 0.5f, 270, c.W * 0.43f, 44, path);
-        v.Ellipse(c.W * 0.5f, 268, c.W * 0.32f, 30, path);
+        v.Soft(c.W * 0.5f, 270, c.W * 0.5f, 52, path, 1.25f, 0.25f);
+        v.Soft(c.W * 0.5f, 268, c.W * 0.34f, 32, path, 0.7f, 0.2f);
 
         var n = (int)(c.W / 13);
         for (var i = 0; i < n; i++)
@@ -478,6 +497,12 @@ public static unsafe partial class ScenePainter
         {
             var x = c.W * (0.26f + (i * 0.19f));
             var k = 0.7f + (0.3f * MathF.Sin((c.T * 0.6f) + (i * 1.7f)));
+            if (Vg.Fine)
+            {
+                c.Vg.Beam(x + 9, 0, 26, x - 46, WoodFloor + 64, 66, Vg.Col(255, 246, 190, (int)(92 * c.Day * k)));
+                continue;
+            }
+
             c.Vg.Poly(new Vector2[] { new(x, 0), new(x + 18, 0), new(x - 22, WoodFloor + 40), new(x - 64, WoodFloor + 40) }, Vg.Col(255, 248, 196, (int)(46 * c.Day * k)));
         }
     }
@@ -486,6 +511,12 @@ public static unsafe partial class ScenePainter
     private static void Crown(Ctx c, float x, float y, float r, uint leaf, int seed)
     {
         var v = c.Vg;
+        if (Vg.Fine)
+        {
+            Leaves(v, x, y, r * 1.06f, 0.82f, leaf, seed, c.T, Vg.Mix(Vg.Darken(leaf, 0.58f), Vg.Col(44, 34, 60), 0.35f));
+            return;
+        }
+
         var sway = MathF.Sin((c.T * 0.9f) + seed) * r * 0.025f;
         ReadOnlySpan<Vector3> puffs = [new(-0.78f, 0.12f, 0.5f), new(0.78f, 0.1f, 0.52f), new(-0.42f, 0.34f, 0.5f), new(0.4f, 0.36f, 0.5f), new(-0.5f, -0.38f, 0.56f), new(0.5f, -0.4f, 0.56f), new(0, -0.62f, 0.56f), new(0, 0, 0.72f)];
         var shade = Vg.Darken(leaf, 0.3f);
@@ -997,6 +1028,13 @@ public static unsafe partial class ScenePainter
             var k = i / 12f;
             var px = x + (dir * (12 + (k * 70)));
             var py = y + (k * k * 14) + (i % 3 * 7) - 5 + (sway * k);
+            if (Vg.Fine)
+            {
+                var part = i % 2 == 0 ? leaf : Vg.Darken(leaf, 0.1f);
+                c.Vg.Clump(px, py, 9, 1, i, new Vector3(px, py + 2, 12), Vg.Lighten(part, 0.4f), part, Vg.Darken(part, 0.34f));
+                continue;
+            }
+
             c.Vg.Circle(px, py, 8.4f, i % 2 == 0 ? leaf : Vg.Darken(leaf, 0.1f));
             c.Vg.Circle(px - 2, py - 3, 4, Vg.WithAlpha(Vg.Lighten(leaf, 0.4f), 0.75f));
         }

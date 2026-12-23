@@ -15,6 +15,12 @@ public static partial class UiKit
 
     public static uint AgainColor => Classic ? Vg.Col(70, 124, 96) : Vg.Col(88, 134, 62);
 
+    /// <summary>Botón que no es ni de salir ni de seguir.</summary>
+    public static uint PlainColor => Classic ? Vg.Col(78, 88, 112) : Vg.Col(112, 82, 58);
+
+    /// <summary>Botones en fila: con lo que diga aquí el más largo se mide la letra de todos, para que sea igual.</summary>
+    public static string[] GameRow { get; set; } = Array.Empty<string>();
+
     /// <summary>
     /// Botón grande: tabla (o losa) con doble marco, clavos en las esquinas y el icono en un medallón. <paramref name="calls"/> lo hace latir
     /// para llamar la atención y con <paramref name="enabled"/> a false se queda gris y no responde.
@@ -51,32 +57,33 @@ public static partial class UiKit
         var inset = new Vector2(4.2f * S);
         dl.AddRect(a + inset, b - inset, Vg.WithAlpha(Vg.Darken(fill, 0.45f), 0.8f), (round - 3) * S, ImDrawFlags.None, 1.2f * S);
         dl.AddRect(a + inset + new Vector2(0, S), b - inset + new Vector2(0, S), Vg.WithAlpha(Vg.Lighten(fill, 0.5f), 0.28f), (round - 3) * S, ImDrawFlags.None, S);
-        foreach (var y in stackalloc[] { a.Y + (9.5f * S), b.Y - (9.5f * S) })
+        var bare = label.Length == 0;
+        foreach (var y in bare ? stackalloc float[0] : stackalloc[] { a.Y + (9.5f * S), b.Y - (9.5f * S) })
             Nail(dl, new Vector2(b.X - (10 * S), y), 1.7f);
-        if (Classic)
+        if (Classic && !bare)
             MossCorner(dl, new Vector2(a.X, b.Y - (2 * S)), 1, 5, 0.6f);
 
         // El medallón asoma un poco por el lado, como un broche.
-        var r = size.Y * 0.4f;
-        var c = new Vector2(a.X + (size.Y * 0.56f), (a.Y + b.Y) / 2);
-        dl.AddCircleFilled(c + new Vector2(0, 1.6f * S), r + (1.4f * S), Vg.Col(0, 0, 0, 80), 32);
-        dl.AddCircleFilled(c, r, Vg.Darken(gold, enabled ? 0.12f : 0.45f), 32);
-        dl.AddCircleFilled(c, r - (2.2f * S), Vg.Darken(fill, 0.42f), 32);
-        dl.AddCircleFilled(c - new Vector2(0, S), r - (3.4f * S), Vg.Lighten(fill, hovered ? 0.22f : 0.1f), 32);
-        dl.PathArcTo(c, r - (1.1f * S), 3.5f, 5.6f, 14);
-        dl.PathStroke(Vg.Col(255, 252, 236, enabled ? 170 : 70), ImDrawFlags.None, 1.2f * S);
+        var r = size.Y * (bare ? 0.36f : 0.4f);
+        var c = new Vector2(bare ? (a.X + b.X) / 2 : a.X + (size.Y * 0.56f), (a.Y + b.Y) / 2);
+        Enamel(dl, c, r, hovered ? Vg.Lighten(fill, 0.12f) : fill, 2.4f * S, enabled ? 1 : 0.3f);
         var ink = enabled ? Vg.Col(255, 250, 236) : Vg.Col(190, 184, 180);
-        CenteredIcon(dl, icon, c + new Vector2(0, 1.4f * S), r * 1.12f, Vg.Col(0, 0, 0, 120), 1.2f);
-        CenteredIcon(dl, icon, c, r * 1.12f, ink, 1.2f);
+        RichIcon(dl, icon, c, r * 1.12f, ink, 1.2f);
+
+        if (bare)
+            return clicked;
 
         // El texto, centrado en lo que queda; si no cabe, encoge.
         var x0 = c.X + r + (5 * S);
         var room = b.X - (18 * S) - x0;
         var px = ImGui.GetFontSize() * 1.15f;
         var w = Measure(label, px).X;
-        if (w > room)
+        var most = w;
+        foreach (var other in GameRow)
+            most = MathF.Max(most, Measure(other, px).X);
+        if (most > room)
         {
-            px = Math.Max(ImGui.GetFontSize() * 0.72f, px * room / w);
+            px = Math.Max(ImGui.GetFontSize() * 0.72f, px * room / most);
             w = Measure(label, px).X;
         }
 

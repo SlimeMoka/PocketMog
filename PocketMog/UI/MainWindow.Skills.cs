@@ -58,7 +58,7 @@ public sealed partial class MainWindow
                 using (ImRaii.TextWrapPos(ImGui.GetCursorPosX() + w))
                 {
                     ImGui.TextColored(Gold, label);
-                    Bars.Progress(frac, new Vector2(w, 9 * S), Vg.Col(150, 210, 110));
+                    Bars.Progress(frac, new Vector2(w, 9 * S), Vg.Col(150, 210, 110), max ? null : Loc.T("bar.xp", (int)(data.FarmXp - from), (int)(to - from)));
                     if (ImGui.IsItemHovered())
                         UiKit.WrapTip(Loc.T("skills.xp_tip"));
                     ImGui.TextColored(free > 0 ? Good : Dim, Loc.T("skills.points", free, GardenSkills.PointsEarned(data)));

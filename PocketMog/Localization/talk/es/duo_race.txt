@@ -1,0 +1,63 @@
+@ historia 1 inicio
+N: ¡{m}! ¡Emergencia deportiva! Mogtaro dice que cruza el pueblo más rápido que yo. ¡Que yo! ¡YO!
+M: ¿Mogtaro? ¿El que se pierde?
+N: ¡Ese! Dice que conoce atajos. ¡No hay atajos! ¡Me sé las catorce calles! ¡Y las farolas por su nombre!
+N: Hemos apostado la gorra contra el sombrero. Mañana hay carrera y tú eres el juez.
+N: Ve a ver qué trama, {m}. No es espiar. Es... reparto de información.
+
+@ historia 1 habla 1
+N: ¿Que si tramo algo? Un gran explorador siempre trama. Ven, que te enseño mi estrategia.
+M: Es un dibujo de una seta.
+N: Es el plano del recorrido. La seta es la plaza. Creo. O es una seta.
+N: Oye, {m}. Entre tú y yo. No pretendo ganar. Pomkin lleva dos semanas comiendo de pie. Si pierdo yo, sigue corriendo. Si pierde él...
+M: ¿Se para?
+N: Se para a quejarse. Conmigo. Sentados. Es un plan finísimo y no se me puede escapar.
+
+@ historia 1 paso 2
+N: ¿Y? ¿Qué trama? ¿Una seta? ¿Cómo que una seta?
+N: Da igual. Hay que marcar el recorrido. Dejé cinco banderines y Mogtaro los ha «colocado». ¡Ha colocado cinco banderines, {m}!
+M: Oh, no.
+N: ¡No están en ningún sitio que tenga sentido! Búscalos, por favor, que si voy yo empiezo la carrera sin querer.
+
+@ historia 1 paso 3
+N: ¡Los cinco! Gracias. Vale. Ahora la ruta. De la oficina al muelle. Tengo tres caminos cronometrados.
+
+@ historia 1 acertijo
+N: A ti se te da bien pensar quieto. ¿Por dónde voy, si quiero llegar contento?
+? Por la calle donde te saludan todos.
+N: ¿Esa? ¡Esa es la más lenta! Pierdo cuarenta segundos en saludos. ... Es la que elijo siempre. ¿Por qué la elijo siempre?
+? Por la recta grande.
+N: La recta grande es rápida. Pero solo hay una pared. Me aburro en el segundo nueve. No, esa no.
+? Por los tejados.
+N: Lo intenté. Una vez. Entré por la chimenea de Kupalo y me ofreció té. ¡Perdí media hora!
+? Por donde vaya Mogtaro.
+N: ¿Detrás de Mogtaro? ¡Acabaríamos los dos en la nieve! ¡Y aquí no hay nieve!
+
+@ historia 1 paso 4
+N: Voy a ir por la de los saludos. Ya está. Lo he dicho. Es una locura táctica.
+N: Dile a Mogtaro que salimos cuando suene la campana. Y que... que tenga cuidado con el escalón del puente. Siempre se cae.
+
+@ historia 1 habla 4
+N: ¿Ha dicho eso? ¿Lo del escalón? ... Así que se ha fijado.
+N: Pues dile de mi parte que se abrigue, que la bufanda se la dejó en mi tienda. Desde marzo.
+M: ¿Por qué no se lo decís vosotros?
+N: ¡Porque somos rivales, {m}! Los rivales no se dicen que se abriguen. Mandan a alguien.
+
+@ historia 1 fin
+N: ¡Ya! ¡Ya he llegado! ¡He tardado un montón! Pukla me ha dado pan, Moppo ha salido a la ventana, y...
+N: ¿Y Mogtaro? ¿Dónde está Mogtaro? ¿No ha llegado? ¿Se ha perdido? ¡{m}, que hay un escalón!
+mogtaro: ¡Aquí! ¡En la meta! Llevo aquí media hora.
+N: ¡¿Qué?! ¡¿Has GANADO?!
+mogtaro: Me perdí nada más salir. Iba a pedir ayuda y resulta que esto era el muelle.
+N: ... Quieres decir que me toca sentarme.
+mogtaro: Me temo que sí. He traído merienda. Y tu bufanda.
+? ¡Gana Mogtaro, por despiste!
+mogtaro: ¡Victoria! ¡La primera! No sé cómo se celebra. ¿Me quedo quieto? ¿Doy la vuelta?
+N: Te sientas. Aquí. Yo te enseño. Lo aprendí hace... ahora mismo.
+? Empate. Los dos habéis llegado tarde a merendar.
+N: ¿Empate? ¿Eso existe? ¿Y nadie da la gorra?
+mogtaro: Nos las cambiamos los domingos. Me la pones tú, que yo me la pongo del revés.
+
+@ historia 1 eco
+- Mogtaro y yo repetimos la carrera cada semana. Gana quien llega más tarde. Voy perdiendo. ¡Estoy mejorando!
+- Hoy me toca a mí el sombrero de Mogtaro. Me tapa los ojos. He repartido tres cartas de oído.

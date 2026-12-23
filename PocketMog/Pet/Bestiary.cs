@@ -66,11 +66,17 @@ public sealed partial class AdventureSim
 
     public bool CanClaimBestiary(string creature) => BestiaryClaimedTier(creature) < BestiaryTier(creature);
 
+    /// <summary>Premios del bestiario sin recoger: uno por nivel alcanzado de cada criatura.</summary>
+    public int BestiaryPrizes => BestiaryCatalog.Creatures.Sum(c => Math.Max(0, BestiaryTier(c) - BestiaryClaimedTier(c)));
+
     /// <summary>Hay algún premio del bestiario sin recoger.</summary>
     public bool AnyBestiaryToClaim => BestiaryCatalog.Creatures.Any(CanClaimBestiary);
 
     /// <summary>Criaturas con el nivel de oro (las 200 victorias).</summary>
     public int BestiaryGold => BestiaryCatalog.Creatures.Count(c => BestiaryTier(c) >= BestiaryCatalog.Tiers.Length);
+
+    /// <summary>Criaturas con al menos el nivel de plata.</summary>
+    public int BestiarySilver => BestiaryCatalog.Creatures.Count(c => BestiaryTier(c) >= 2);
 
     /// <summary>Criaturas con al menos el nivel de bronce.</summary>
     public int BestiaryBronze => BestiaryCatalog.Creatures.Count(c => BestiaryTier(c) >= 1);

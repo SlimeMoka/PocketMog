@@ -22,7 +22,7 @@
     "skills.cost1": "1 punto",
     "skills.cost": "{0} puntos",
     "skills.final": "final",
-    "skills.final_tip": "Habilidad final: solo puedes tener una de las tres.",
+    "skills.final_tip": "Habilidad final: solo puedes tener una de las cuatro.",
     "skills.tier": "{0} · nivel {1} de 6",
     "skills.click": "Clic para aprenderla ({0} puntos).",
     "skills.learned": "¡{0} aprendida, kupo!",

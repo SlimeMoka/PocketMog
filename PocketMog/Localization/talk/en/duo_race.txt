@@ -1,0 +1,63 @@
+@ historia 1 inicio
+N: {m}! Sporting emergency! Mogtaro claims to cross the village faster than me. Than me! ME!
+M: Mogtaro? Who gets lost?
+N: That one! Claims to know shortcuts. There are no shortcuts! I know all fourteen streets! And the lampposts by name!
+N: We've bet my cap against that hat. There's a race tomorrow and you're the referee.
+N: Go and see what's being plotted, {m}. It isn't spying. It's... information delivery.
+
+@ historia 1 habla 1
+N: Am I plotting? A great explorer is always plotting. Come, I'll show you my strategy.
+M: It's a drawing of a mushroom.
+N: It's the plan of the course. The mushroom is the square. I think. Or it's a mushroom.
+N: Listen, {m}. Between you and me. I'm not trying to win. Pomkin has been eating standing up for two weeks. If I lose, the running goes on. But if Pomkin loses...
+M: It stops?
+N: It stops, to complain. To me. Sitting down. It's an extremely fine plan and I mustn't let it slip out.
+
+@ historia 1 paso 2
+N: Well? What's the plot? A mushroom? What do you mean, a mushroom?
+N: Never mind. The course needs marking. I left five flags out and Mogtaro "placed" them. Mogtaro has placed five flags, {m}!
+M: Oh, no.
+N: They're nowhere that makes sense! Find them, please, if I go I'll start the race by accident.
+
+@ historia 1 paso 3
+N: All five! Thanks. Right. Now the route. From the office to the jetty. I've timed three ways.
+
+@ historia 1 acertijo
+N: You're good at thinking while standing still. Which way do I go, if I want to arrive happy?
+? The street where everybody says hello.
+N: That one? That's the slowest! I lose forty seconds on hellos. ... It's the one I always pick. Why do I always pick it?
+? The big straight one.
+N: The big straight one's fast. But it's just a wall. I'm bored by second nine. No, not that one.
+? Over the rooftops.
+N: I tried. Once. I went down Kupalo's chimney and was offered tea. Lost half an hour!
+? Whichever way Mogtaro goes.
+N: Behind Mogtaro? We'd both end up in the snow! And there's no snow here!
+
+@ historia 1 paso 4
+N: I'm taking the one with the hellos. There. I've said it. It's tactical madness.
+N: Tell Mogtaro we start when the bell rings. And... and to mind the step on the bridge. It gets that explorer every time.
+
+@ historia 1 habla 4
+N: That was the message? The bit about the step? ... So somebody noticed.
+N: Then tell Pomkin from me to wrap up warm. That scarf got left in my tent. In March.
+M: Why don't you two tell each other?
+N: Because we're rivals, {m}! Rivals don't tell each other to wrap up. They send someone.
+
+@ historia 1 fin
+N: Here! I'm here! I took ages! Pukla gave me bread, Moppo came to the window, and...
+N: And Mogtaro? Where's Mogtaro? Not here yet? Lost? {m}, there's a step!
+mogtaro: Over here! At the finish! I've been here half an hour.
+N: What?! You WON?!
+mogtaro: I got lost right at the start. I was about to ask for help, and it turned out to be the jetty.
+N: ... You mean I have to sit down.
+mogtaro: I'm afraid so. I brought a snack. And your scarf.
+? Mogtaro wins, by accident!
+mogtaro: Victory! My first! I don't know how you celebrate. Do I stand still? Do I turn around?
+N: You sit. Here. I'll show you. I learned how to... just now.
+? A tie. You were both late for the snack.
+N: A tie? Is that a thing? And nobody hands over a cap?
+mogtaro: We swap them on Sundays. You put yours on me, I'd only get it backwards.
+
+@ historia 1 eco
+- Mogtaro and I run the race again every week. Whoever gets there last wins. I'm losing. I'm getting better!
+- It's my turn with Mogtaro's hat today. It covers my eyes. I delivered three letters by ear.

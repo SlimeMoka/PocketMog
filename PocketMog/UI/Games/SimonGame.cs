@@ -64,6 +64,14 @@ internal sealed class SimonGame : SoloGame
 
     private int Goal => Minigames.SimonGoal(H.Level);
 
+    /// <summary>Una nota centrada en su sitio, con su borde.</summary>
+    private static void Note(Vg v, float x, float y, uint col, float size)
+    {
+        var k = size / 16;
+        foreach (var (d, c) in new[] { (0.9f, MogPainter.Line), (0, col) })
+            PaissaPainter.NoteAt(v, x - (6 * k) + d, y - (8.5f * k) + d, c, size);
+    }
+
     private (float Note, float Gap) Speed => H.By((0.6f, 0.25f), (0.4f, 0.14f), (0.32f, 0.1f));
 
     private bool Backwards => !H.Easy && melody.Count % 4 == 1 && melody.Count > 1;
@@ -269,7 +277,7 @@ internal sealed class SimonGame : SoloGame
 
     public override void Hud(List<HudPart> parts)
     {
-        parts.Add(new HudPart(v => PaissaPainter.NoteAt(v, 0, 5, Vg.Col(255, 220, 120), 24), $"{melody.Count}/{Goal}"));
+        parts.Add(new HudPart(v => Note(v, 0, 0, Vg.Col(255, 220, 120), 25), $"{melody.Count}/{Goal}"));
         var total = H.By(3, 2, 1);
         for (var i = 0; i < total; i++)
         {
@@ -334,7 +342,7 @@ internal sealed class SimonGame : SoloGame
         b.Arc(0, 0, 14, 14, -2.2f, 2.6f, MogPainter.Line, 3);
         var (s, c) = MathF.SinCos(-2.2f);
         b.Tri((c * 14) - 6, (s * 14) + 3, (c * 14) + 4, (s * 14) + 5, (c * 14) + 2, (s * 14) - 6, MogPainter.Line);
-        PaissaPainter.NoteAt(b, 0, 5, again > 0 ? Vg.Col(206, 76, 96) : Vg.Col(96, 86, 96), 17);
+        Note(b, 0, 0, again > 0 ? Vg.Col(206, 76, 96) : Vg.Col(96, 86, 96), 17);
         if (again > 1)
         {
             b.Circle(15, -15, 7.4f, Vg.Col(206, 76, 96), Vg.Col(255, 246, 230), 1.4f);
@@ -495,7 +503,7 @@ internal sealed class SimonGame : SoloGame
         }
 
         crest.Circle(0, 0, 12, Craft.Gold, Vg.Col(120, 66, 60), 1.8f);
-        PaissaPainter.NoteAt(crest, 0, 5, Vg.Col(180, 60, 80), 19);
+        Note(crest, 0, 0, Vg.Col(180, 60, 80), 19);
 
         // Escenario de madera, con el borde iluminado.
         GameArt.Planks(v, w, 226, 268, 3, Vg.Col(172, 108, 78));

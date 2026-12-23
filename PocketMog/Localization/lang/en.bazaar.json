@@ -1,7 +1,7 @@
 {
   "Strings": {
     "daily.tab_shop": "Kupo Bazaar",
-    "daily.shop_intro": "The Kupo Bazaar only takes kupo stamps, the special currency you earn from dailies. It sells things you won't find in the normal shop.",
+    "daily.shop_intro": "The Kupo Bazaar sells for kupo stamps, the special currency you earn from dailies and by helping the neighbours. It has things you won't find in the normal shop. In the Paissa section, the simpler clothes are paid for in nuts.",
     "bazaar.home": "Home",
     "bazaar.garden": "Garden",
     "bazaar.food": "Food",
@@ -9,7 +9,7 @@
     "bazaar.toy_stats": "Joy +{0} · Tires {1}",
     "res.NoStamps": "You don't have enough kupo stamps.",
     "res.Special": "That is only sold at the Kupo Bazaar (Dailies tab).",
-    "ui.stamps_tip": "Kupo stamps: the Kupo Bazaar's special currency.\nEarned from daily tasks (Dailies tab).",
+    "ui.stamps_tip": "Kupo stamps: the Kupo Bazaar's special currency.\nEarned from daily tasks, orders, the town, the tower and some achievements.",
 
     "item.food_goldnut": "Deluxe kupo nut",
     "item.food_starcandy": "Star candy",

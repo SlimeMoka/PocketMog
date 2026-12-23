@@ -1,0 +1,55 @@
+@ historia 1 inicio
+N: {m}, el pueblo no tiene himno. ¡No tiene! Llevo años fingiendo que se me olvidaba la letra.
+M: ¿Y no puedes escribirlo?
+N: ¡Ya lo he escrito! Se lo di a Momimo para que le pusiera música. Lo leyó. Se rio. Se rio TRES veces.
+N: Y yo salí muy digno por la ventana. Con los versos en la pata. Había viento, {m}.
+N: ¿Me los buscas? Son cinco. Aunque sean malos. Son los únicos versos que he escrito sin poner «queda prohibido».
+
+@ historia 1 paso 2
+N: Aquí están. Pobrecitos. Este ha dormido en un charco. Se nota que ha madurado.
+M: ¿Me los enseñas en orden?
+N: ¿En orden? ¡Yo qué sé! ¡Los escribí llorando! Colócalos tú, que tienes las patas serenas.
+
+@ historia 1 orden
+- Oh, pueblo mío, qué bien me caes,
+- con tus farolas y tus portales.
+- Si alguien se pierde, que mire al suelo:
+- hay miguitas, plumas y algún buñuelo.
+- Y si se cansa, que llame aquí: ¡le abrimos todos, kupo, que sí!
+
+@ historia 1 paso 3
+N: ... Leído así, seguido, no es tan malo. ¿A que no? ¿A que no es tan, tan malo?
+M: ¡Es muy bonito!
+N: Entonces ¿por qué se rio? Pregúntaselo tú, {m}. Yo no puedo: me pica la dignidad.
+
+@ historia 1 habla 3
+N: ¿Que me reí? ¡Claro que me reí! ¡Rima «suelo» con «buñuelo»! ¡Es una maravilla! ¡Yo llevo diez años sin atreverme a poner un buñuelo!
+M: Moppo cree que te burlabas.
+N: ¿Burlarme? Ay, no. Ay, no, no. Me reí de gusto, tesoro. Se me escapó por la nariz.
+N: Le hice la música esa misma noche. Mira. Son seis notas y ya las canto hasta dormido. Llévaselas. Y que las oiga antes de contestar.
+
+@ historia 1 paso 4
+N: ¿De gusto? ¿Se rio de gusto? ¿Eso se puede? ¿Por la nariz?
+N: A ver esa música. Son notas sueltas. Están revueltas, como yo. Ponla en marcha, {m}, que yo no sé por dónde se sopla.
+
+@ historia 1 paso 5
+N: ¡Suena a nosotros! ¡Suena a martes con sol! Ya me pica la pata de desfilar.
+N: Un himno no lo canta uno solo, que parece que se queja. Busca a cuatro vecinos que hagan coro. ¡Yo voy a pedirle perdón a la ventana!
+
+@ historia 1 fin
+N: Hoy, ante este balcón... que es una silla... se estrena el himno del pueblo. ¿Cómo empezaba? ¡Se me ha ido! ¡{m}, se me ha ido!
+momimo: Tranquilo. Mírame a mí. No, a la nariz. «Oh, pueblo mío...»
+N: «...qué bien me caes». ¡Me caéis! ¡Me caéis todos bien!
+momimo: ¡Y ahora todos! ¡Y el que desafine, más fuerte!
+N: Están cantando lo del buñuelo, {m}. Lo cantan en serio. Con la pata en el pecho.
+momimo: Moppo. La próxima vez que huyas por una ventana, que sea la del bajo.
+? Que cada año se añada un verso.
+N: ¡Uno por año! ¡Y que lo escriba un vecino distinto! El de Mogferro ya me lo sé: «Pan».
+momimo: Corto, rotundo. Le pondré un silencio detrás.
+? ¡Otra vez! ¡Desde el buñuelo!
+momimo: ¡Ese es mi público! ¡Desde el buñuelo! Y un, dos...
+N: ¡Hay miguitas, plumas y algún BUÑUELO! Me he puesto en pie sin darme cuenta, {m}. ¡Encima de la silla!
+
+@ historia 1 eco
+- Este año le toca a Pomkin escribir el verso del himno. Lo entregó en nueve segundos. Es muy rápido de cantar.
+- Momimo y yo ensayamos el himno los martes. Se ríe siempre en el buñuelo. Y yo ya me río también.

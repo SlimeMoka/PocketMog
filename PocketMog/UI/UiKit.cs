@@ -35,7 +35,7 @@ public static partial class UiKit
     }
 
     /// <summary>Las mismas píldoras a partir de fichas: el icono del color de su grupo, brillo de aviso y explicación al pasar el ratón.</summary>
-    public static int SmallPills(string id, IReadOnlyList<TileTab> tabs, int selected)
+    public static int SmallPills(string id, IReadOnlyList<TileTab> tabs, int selected, bool fill = false)
     {
         var dl = ImGui.GetWindowDrawList();
         var padX = 12 * S;
@@ -43,8 +43,6 @@ public static partial class UiKit
         var gap = 7 * S;
         var h = ImGui.GetTextLineHeight() + (padY * 2);
         var avail = ImGui.GetContentRegionAvail().X;
-        var x = 0f;
-
         // Filas igualadas, como en el estilo rústico.
         var widths = new float[tabs.Count];
         for (var i = 0; i < tabs.Count; i++)
@@ -54,9 +52,30 @@ public static partial class UiKit
             widths[i] += ImGui.CalcTextSize(tabs[i].Old ?? tabs[i].Label).X + (padX * 2) + (6 * S);
         }
 
-        var starts = new HashSet<int>();
-        foreach (var row in BalancedRows(widths, gap, avail, tabs))
-            starts.Add(row.From);
+        // Cada fila se estira para llenar el ancho, como en el estilo rústico; en ventanas muy anchas queda centrada.
+        var starts = new Dictionary<int, float>();
+        var rows = BalancedRows(widths, gap, avail, tabs);
+        if (rows.Count > 1)
+        {
+            // Un poco más apretadas, si así se ahorra una fila.
+            var tight = Array.ConvertAll(widths, w => w - (10 * S));
+            var fewer = BalancedRows(tight, 5 * S, avail, tabs);
+            if (fewer.Count < rows.Count)
+                (widths, rows, padX, gap) = (tight, fewer, padX - (5 * S), 5 * S);
+        }
+
+        var natural = (float[])widths.Clone();
+        foreach (var (from, to) in rows)
+        {
+            var sum = (to - from - 1) * gap;
+            for (var i = from; i < to; i++)
+                sum += widths[i];
+            var spare = fill || rows.Count > 1 ? Math.Max(0, avail - sum - S) : 0;
+            var extra = Math.Min(spare / Math.Max(1, to - from), 70 * S);
+            for (var i = from; i < to; i++)
+                widths[i] += extra;
+            starts[from] = (spare - (extra * (to - from))) / 2;
+        }
 
         for (var i = 0; i < tabs.Count; i++)
         {
@@ -72,14 +91,11 @@ public static partial class UiKit
             }
 
             var w = widths[i];
-            if (x > 0 && starts.Contains(i))
-            {
-                x = 0;
-            }
-            else if (x > 0)
-            {
+            if (starts.TryGetValue(i, out var shift))
+                ImGui.SetCursorPosX(ImGui.GetCursorPosX() + shift);
+            else
                 ImGui.SameLine(0, gap);
-            }
+            var inset = padX + ((w - natural[i]) / 2);
 
             var pos = ImGui.GetCursorScreenPos();
             var clicked = ImGui.InvisibleButton($"##{id}{i}", new Vector2(w, h));
@@ -103,23 +119,20 @@ public static partial class UiKit
             }
 
             var col = on ? ChosenText : Vg.Col(236, 238, 244);
-            using (ImRaii.PushFont(UiBuilder.IconFont))
-                dl.AddText(pos + new Vector2(padX, padY + 1), on ? col : Vg.Lighten(tabs[i].Accent, 0.2f), glyph);
-            dl.AddText(pos + new Vector2(padX + iconW + (6 * S), padY), col, label);
+            RichIcon(dl, icon, pos + new Vector2(inset + (iconW / 2), h / 2), h, on ? Vg.Darken(tabs[i].Accent, 0.2f) : Vg.Lighten(tabs[i].Accent, 0.2f));
+            dl.AddText(pos + new Vector2(inset + iconW + (6 * S), padY), col, label);
             if (glows)
             {
                 // Puntito de aviso en la esquina, también con la pestaña abierta.
                 var dot = pos + new Vector2(w - (5 * S), 4 * S);
                 var r = (4 + MathF.Sin((float)ImGui.GetTime() * 5)) * S;
-                dl.AddCircleFilled(dot, r + (1.5f * S), Vg.Col(60, 20, 20, 220));
-                dl.AddCircleFilled(dot, r, Vg.Col(255, 90, 80));
+                Bubble(dl, dot, r);
             }
 
             if (hovered && tabs[i].Tip is { } tip)
                 WrapTip(tip);
             if (clicked)
                 selected = i;
-            x += w + gap;
         }
 
         ImGui.Dummy(new Vector2(0, 2 * S));
@@ -349,7 +362,7 @@ public static partial class UiKit
             ImGui.Dummy(size);
             var hovered = ImGui.IsItemHovered();
             Plate(dl, pos, pos + size, PanelColor, LabelSeed(text), hovered ? accent : 0, 1.2f, 7, 0.7f);
-            CenteredIcon(dl, icon, pos + pad + new Vector2(side / 2), side * 0.9f, accent);
+            RichIcon(dl, icon, pos + pad + new Vector2(side / 2), side * 0.9f, accent);
             var col = color is { } v ? ImGui.ColorConvertFloat4ToU32(v) : Vg.Col(225, 215, 198);
             if (wrap > 0)
                 dl.AddText(ImGui.GetFont(), ImGui.GetFontSize(), pos + new Vector2(lead, pad.Y), col, text, wrap);

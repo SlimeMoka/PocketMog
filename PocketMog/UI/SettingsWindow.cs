@@ -192,6 +192,8 @@ public sealed class SettingsWindow : Window
                 gifts.Add(Loc.T("redeem.energy"));
             if (adventureDone)
                 gifts.Add(Loc.T("redeem.adventure"));
+            if (climbs)
+                gifts.Add(Loc.T("redeem.climbs", Sim.Adventure.TowerRunsLeft));
             if (butler > 0)
                 gifts.Add(Loc.T("redeem.butler_on"));
             else if (butler < 0)
@@ -200,7 +202,7 @@ public sealed class SettingsWindow : Window
                 gifts.Add(Loc.T("redeem.adv_level", Loc.T("adv.role." + Sim.Adventure.Data.Role), Sim.Adventure.Level()));
             redeemMessage = result switch
             {
-                RedeemResult.Ok => gifts.Count == 0 ? Loc.T("set.redeem_nothing") : Loc.T("set.redeem_ok", string.Join(", ", gifts)) + (thanks != null ? "\n" + Loc.T(thanks) : string.Empty),
+                RedeemResult.Ok => gifts.Count == 0 ? Loc.T(thanks ?? "set.redeem_nothing") : Loc.T("set.redeem_ok", string.Join(", ", gifts)) + (thanks != null ? "\n" + Loc.T(thanks) : string.Empty),
                 RedeemResult.Used => Loc.T("set.redeem_used"),
                 _ => Loc.T("set.redeem_bad"),
             };
@@ -334,6 +336,7 @@ public sealed class SettingsWindow : Window
 
         Section(Loc.T("set.sound"), FontAwesomeIcon.VolumeUp);
         changed |= Check("set.sounds", Config.Sounds, v => Config.Sounds = v);
+        changed |= Check("set.neighbor_voices", Config.NeighborVoices, v => Config.NeighborVoices = v);
         var volume = Config.SoundVolume;
         ImGui.SetNextItemWidth(200 * S);
         if (ImGui.SliderInt(Loc.T("set.volume"), ref volume, 0, 100))

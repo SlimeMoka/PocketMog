@@ -238,6 +238,13 @@ public sealed class Fishing
         Go(FishingPhase.Ready);
     }
 
+    /// <summary>Un tirón que no es del pez: el vaivén de la barca con tormenta.</summary>
+    public void Jolt(float force)
+    {
+        if (Phase == FishingPhase.Fight)
+            kick += force;
+    }
+
     private void Go(FishingPhase phase)
     {
         Phase = phase;

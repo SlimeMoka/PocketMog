@@ -13,7 +13,7 @@ namespace PocketMog.UI;
 /// <summary>Menú Pueblo: los encargos del día, los vecinos (amistad y regalo de cada uno) y el pueblo moogle.</summary>
 public sealed partial class MainWindow
 {
-    private int townSub;
+    private int townSub = VillageSub;
 
     /// <summary>
     /// Los sitios del pueblo. Cada uno es una pestaña y una tarjeta en «El pueblo»: para añadir otro basta con ponerlo aquí
@@ -25,21 +25,34 @@ public sealed partial class MainWindow
         (FontAwesomeIcon.UserFriends, "town.neighbors", Vg.Col(230, 130, 175), 0),
         (FontAwesomeIcon.Fish, "lake.name", Vg.Col(95, 185, 235), 0),
         (FontAwesomeIcon.Tree, "woods.name", Vg.Col(120, 200, 105), 0),
-        (FontAwesomeIcon.Home, "town.place", Vg.Col(170, 130, 235), 0),
+        (FontAwesomeIcon.Home, "town.place", Vg.Col(170, 130, 235), Town.CanWalk ? Town.Waiting : 0),
+        (FontAwesomeIcon.Tractor, "farm.name", Vg.Col(230, 110, 90), Farm.Waiting),
+        (FontAwesomeIcon.Anchor, "sea.name", Vg.Col(86, 170, 226), Sea.Waiting),
     };
+
+    /// <summary>Orden de las pestañas: primero, pasear por el pueblo.</summary>
+    private int[] TownOrder => Sea.Open ? new[] { VillageSub, HarborSub, FarmSub, 0, 1, LakePlaceSub, WoodsPlaceSub } : new[] { VillageSub, FarmSub, 0, 1, LakePlaceSub, WoodsPlaceSub };
+
+    /// <summary>Lo que espera en el pueblo, para el aviso de su pestaña.</summary>
+    private string VillageWaiting() => Loc.T(Town.Waiting == 1 ? "town.waiting_1" : "town.waiting", Town.Waiting);
+
+    /// <summary>Lo que espera en la granja.</summary>
+    private string FarmWaiting() => string.Join("\n", new[] { Farm.RipeTiles > 0 ? Loc.T("farm.wait_ripe", Farm.RipeTiles) : null, Farm.ReadyBeasts > 0 ? Loc.T(Farm.ReadyBeasts == 1 ? "farm.wait_beast" : "farm.wait_beasts", Farm.ReadyBeasts) : null, Farm.Hungry ? Loc.T("farm.wait_hungry") : null }.OfType<string>());
 
     private void DrawTown()
     {
         var places = TownPlaces();
-        var sub = new TileTab[places.Length];
-        for (var i = 0; i < places.Length; i++)
+        var order = TownOrder;
+        var sub = new TileTab[order.Length];
+        for (var i = 0; i < order.Length; i++)
         {
-            var (icon, key, color, badge) = places[i];
+            var index = order[i];
+            var (icon, key, color, badge) = places[index];
             var label = Loc.T(key);
-            sub[i] = new TileTab(icon, label, color, badge, WithHint("town", i, i == 0 && badge > 0 ? OrdersTabLabel() : null), Old: badge > 0 ? $"{label} ({badge})" : null);
+            sub[i] = new TileTab(icon, label, color, badge, WithHint("town", index, badge > 0 ? index switch { VillageSub => VillageWaiting(), FarmSub => FarmWaiting(), HarborSub => Loc.T(badge == 1 ? "sea.waiting_1" : "sea.waiting", badge), _ => OrdersTabLabel() } : null), Old: badge > 0 ? $"{label} ({badge})" : null);
         }
 
-        townSub = TileTabs("towntabs", sub, Math.Clamp(townSub, 0, places.Length - 1));
+        townSub = order[TileTabs("towntabs", sub, Math.Max(0, Array.IndexOf(order, townSub)))];
         if (Classic)
             UiKit.Line();
 
@@ -63,56 +76,16 @@ public sealed partial class MainWindow
             case WoodsPlaceSub:
                 DrawWoods();
                 break;
+            case FarmSub:
+                DrawFarmPanel();
+                break;
+            case HarborSub:
+                DrawHarborPanel();
+                break;
             default:
-                DrawTownPlaces(places);
+                DrawVillagePanel();
                 break;
         }
-    }
-
-    /// <summary>«El pueblo»: una tarjeta por sitio, con lo que hay en él y el botón para entrar.</summary>
-    private void DrawTownPlaces((FontAwesomeIcon Icon, string Key, uint Color, int Badge)[] places)
-    {
-        var enter = Loc.T("town.enter");
-        using (var grid = Cards("##places", 262))
-        {
-            if (grid.Open)
-            {
-                for (var i = 0; i < places.Length; i++)
-                {
-                    if (i == townSub)
-                        continue;
-                    using var id = ImRaii.PushId(i);
-                    var (icon, key, color, badge) = places[i];
-                    var index = i;
-                    using var card = grid.Next(badge > 0);
-                    card.Body(
-                        44 * S,
-                        SideWidth(enter),
-                        () =>
-                        {
-                            var size = 44 * S;
-                            var pos = IconBox(new Vector2(size));
-                            var dl = ImGui.GetWindowDrawList();
-                            CenteredIcon(dl, icon, pos + new Vector2(size / 2), size * 0.55f, Vg.Lighten(color, 0.15f), 1.5f);
-                            if (badge > 0)
-                                CountBadge(dl, pos + new Vector2(size - (5 * S), 5 * S), badge);
-                        },
-                        () =>
-                        {
-                            ImGui.TextColored(Gold, Loc.T(key));
-                            ImGui.TextColored(Dim, Hint("town", index));
-                        },
-                        () =>
-                        {
-                            if (SideButton(enter, true, badge > 0))
-                                townSub = index;
-                        });
-                }
-            }
-        }
-
-        ImGui.Spacing();
-        ImGui.TextColored(Dim, Loc.T("town.soon"));
     }
 
     private static readonly Vector2 PortraitSize = new(78, 100);
@@ -134,9 +107,17 @@ public sealed partial class MainWindow
         NeighborPainter.Hold(ref pose, nb.Id, t);
         dl.PushClipRect(pos, pos + portrait, true);
         var vg = new Vg(dl, pos + new Vector2(portrait.X / 2, portrait.Y - (4 * S)), 0.7f * S);
-        NeighborPainter.Behind(vg, nb.Id, t);
-        MogPainter.Draw(vg, look, pose, t);
-        NeighborPainter.Front(vg, look, pose, nb.Id, t);
+        if (nb.Id == SeaCatalog.Nurse)
+        {
+            NeighborPainter.Nurse(vg, t);
+        }
+        else
+        {
+            NeighborPainter.Behind(vg, nb.Id, t);
+            MogPainter.Draw(vg, look, pose, t);
+            NeighborPainter.Front(vg, look, pose, nb.Id, t);
+        }
+
         dl.PopClipRect();
         dl.AddRect(pos, pos + portrait, Vg.Col(74, 48, 38), 6 * S, ImDrawFlags.None, 2.4f * S);
         dl.AddRect(pos + new Vector2(1.6f * S), pos + portrait - new Vector2(1.6f * S), Vg.Col(232, 190, 110, 150), 5 * S, ImDrawFlags.None, 1 * S);
@@ -167,8 +148,13 @@ public sealed partial class MainWindow
                 () =>
                 {
                     ImGui.TextColored(Gold, nb.Name);
+                    ImGui.SameLine();
+                    if (IconOnly(FontAwesomeIcon.VolumeUp, "voice", Loc.T("town.hear", nb.Name)))
+                        Service.Sounds.PlayNeighbor(nb.Id, Loc.T("town.hello_" + nb.Id), 1.8f, true);
                     ImGui.TextColored(Dim, Loc.Has("town.job_" + nb.Id) ? Loc.T("town.job_" + nb.Id) : FormText.Name(nb.Form));
                     Bars.Progress(Math.Min(1, friend / (float)gift), new Vector2(110 * S, 9 * S), Vg.Col(240, 130, 165), best ? Loc.T("order.best_friend") : Loc.T("order.friend", friend, gift));
+                    HeartRow(nb.Id);
+                    ImGui.TextColored(Dim, Loc.T("town.where", Village.WhereIs(nb.Id)));
                     ImGui.TextWrapped(Loc.T(nb.AsksKey));
                     if (order != null)
                         ImGui.TextColored(order.Done ? Good : Gold, Loc.T(order.Done ? "town.order_done" : "town.order_today"));

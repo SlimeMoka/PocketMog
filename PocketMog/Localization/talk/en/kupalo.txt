@@ -1,0 +1,884 @@
+@ hola
+- Ah, {m}! I was just thinking about... about... Well, not anymore. But hello.
+- Hello, {m}. You've arrived the exact minute an idea left me. Perhaps you passed it on the way.
+- Did you know a healthy pompom sways eleven times a minute? Yours does twelve. Good news.
+- Sorry, I was counting something. I'd got to thirteen hundred. Never mind, it was gravel.
+- {m}! I was looking for you about something terribly important. Or were you looking for me?
+- Nobody move, I'm balancing a theory. There. Hello.
+- I'm glad to see you. I looked up which face goes with that, and I believe it's this one.
+- Wait, don't tell me your name... {m}! Ha! I had it written on the back of my paw.
+- What time is it? No, better tell me what day. No, better not tell me at all.
+- Is there a pencil behind my ear? I've been hunting for it for ages. Behind both? Ah.
+- One fact to begin with: ants say hello too. One fact to follow: hello.
+- Just who I needed. Could you tell me whether I'm chewing bread or a bookmark?
+- Hello! I've greeted you twice, but the first time I only thought it.
+- Ah, a visit. Or an encounter. It depends who was here first. Who was here first?
+- Hello, {m}. I've discovered something astonishing, and I'll tell you the moment I find the paper.
+- Kupo. It's an ancient greeting. It means "hello", "ouch" or "is that cheese?", depending on the tone.
+
+@ hola_manana
+- Good morning. Strictly speaking I can only vouch for this one; the others I assume are good.
+- Morning already? Then that lovely light wasn't my candle. No wonder it wouldn't blow out.
+- Good morning, {m}. I had two chapters and half a slice of toast. The chapters were softer.
+- Dew weighs less than it looks. I've spent an hour weighing the grass.
+- Good morning! The rooster crows at four minutes past six, not at six. Somebody has to tell him.
+- I tidied my notes this morning. One of them says "tidy notes". It's three years old.
+
+@ hola_tarde
+- Good afternoon. Have I had lunch? There's a crumb here, but it could be yesterday's.
+- Afternoon begins one second past noon, {m}. Nobody gives that second the party it deserves.
+- {m}! At this hour your shadow is taller than you are. Don't take it badly, it happens to everyone.
+- Good afternoon. I was about to have a snack, but I read the label on the jar and one thing led to another.
+- What a fine afternoon for studying. I say that about the bad ones too, pay no attention.
+- I popped out for some fresh air earlier. It got me right in the face. North by northwest, very polite.
+
+@ hola_noche
+- Good evening. I counted the stars and there are two fewer than yesterday. I'll recount before alarming anyone.
+- Still up, {m}? So am I. Well, I thought it was five in the afternoon.
+- One thinks better at night. Fewer people are using the ideas.
+- The moon only ever shows us one side of her face. Relikupo puts it down to good manners.
+- Good evening. I put some water on for tea. At noon. Oh dear, the water.
+- Owls are ninety degrees short of turning their heads all the way round. I mentioned it to one. It went badly.
+
+@ hola_amigo
+- {m}! I heard your footsteps and shut my book. Without marking the page. That's how far we've come.
+- I've been saving a fact for you. Two whole days without telling anyone. I nearly burst.
+- How nice that you're here. You're on my list of things I never forget. It's a short list.
+- My pompom rose half an inch when it saw you. I'm not saying anything. I'm just writing it down.
+- You're the only one I let fold the corner of a page, {m}. One corner. A small one.
+- I ate today, {m}. On time and off a plate. I knew you'd like to hear it.
+- I have two cups now. I used to have one. I won't go on about it, but I have two cups.
+- I was talking to you out loud and then you turned up. As I was saying: and that's why ducks don't get wet.
+- I've named an ink stain after you. It's my favorite stain, it looks like it's waving.
+- I hurried over so fast to say hello that I've left half a sentence lying around somewhere.
+- When you take a while to turn up, I read worse. I've tested it, always with the same paragraph.
+- I've quoted you in my notebook, {m}. In a footnote, which is where I put the important people.
+
+@ lluvia
+- Raindrops aren't shaped like tears, they're shaped like bread rolls. Pukla agreed without even looking up.
+- In the rain a pompom sinks by four millimeters. Mine's down five. That'll be the umbrella I forgot.
+- I'm working out if you get wetter walking or running. So far, standing still to work it out is winning.
+- Smell that? The scent of wet earth has a proper name, and it's... it's... It's on the tip of my pompom.
+- I keep my umbrella closed so it won't wear out. Now that I say it aloud, I may have misunderstood something.
+- I don't mind the rain. I mind that it won't all fall at once and let me finish the sums.
+
+@ primavera
+- A bee visits a thousand flowers a day and remembers none of them. I'm like that with cups of tea.
+- Three daisies have come up by my door. I've numbered them. Number two is objecting.
+- Spring began on a Tuesday, mid-afternoon. People say "ooh, it's getting nicer" and leave it at that.
+- Pollen makes me sneeze in sets of seven. Always seven. I'm on four. Don't go far. Or do.
+
+@ verano
+- In the heat the air rises, and pompoms with it. Moppo's nearly got away from him mid-speech.
+- Crickets sing faster the hotter it gets. If they stop all at once, they've seen you.
+- I put a book in cold water, to read somewhere cool. Neither the book nor I will be doing that again.
+- Ice cream melts from the top, the bottom and the sides. I noted it all down and ended up with no ice cream.
+
+@ otono
+- Leaves don't turn yellow. They were yellow all along and the green was in the way. It keeps me up at night.
+- I sorted the leaves at my door by shape. Then the wind blew and sorted them by neighbor.
+- A chestnut takes just over a second to fall from the tree. I take rather longer to step aside.
+- Autumn smells of old books. Or my books smell of autumn. I've been two pages trying to decide.
+
+@ invierno
+- Every snowflake is different. I've checked forty-two and I'll have to trust the rest.
+- Cold makes things shrink. That's why the days are shorter. No, that isn't why. Forget I spoke.
+- I'm using a very long bookmark as a scarf, and a very short scarf as a bookmark. It all works out.
+- My breath makes clouds, {m}. Small ones, but my own. One of them looked like Moppo.
+
+@ calle
+- I came out for ink and I've spent an hour watching an ant with a crumb. The crumb is winning.
+- From my door to Pukla's it's a hundred and twelve steps. Back again, a hundred and thirty. I come back full.
+- I'm not lost. I'm testing an alternative route, which has turned out to be the same one.
+- The ground slopes slightly to the east. Drop a nut and it ends up at Mogferro's door. Every time.
+- See that bird? It has... no, it's gone. There was something fascinating about it, {m}. I'll draw it for you.
+- I walk in order to think. The trouble is that then I think, and forget to walk.
+- I came out to get something. I wrote it down: "go and get something". Thank you, yesterday's Kupalo.
+- Could you move over a little? There's a gorgeous air current right above your head.
+- Moppo says the village measures whatever the mayor says it measures. I've brought some string.
+- That tree is the oldest in the village. Don't tell Relikupo, or he'll hang a label on it.
+- I've been observing the same puddle for half an hour. We're on first-name terms.
+- If you see a paper blowing past, it's mine. If you see two, the second one is the conclusion.
+- I'm measuring how fast Pomkin goes. I need him to come by again, now that I've got my pencil out.
+- Shh. That butterfly is about to land. It's been about to for quite some time.
+
+@ casa
+- Sit wherever you see a chair. If you can't see one, look under the geometry.
+- Mind that stack of books. It's arranged in order of falling.
+- Shall I make tea? Pick a cup. Not that one, that's ink. Not that one either, I don't know what that is.
+- Smells burnt, doesn't it? It's research toast. I wanted to know when it burns. Now I know.
+- You can see forty-one stars from that window. Forty when the moth sits down.
+- I found my bed yesterday. It was exactly underneath where I'd left it.
+- Don't look at the mess, {m}. Or do look at it, and tell me if you spot a compass.
+- I've read every one of these books but one. The trouble is, I don't know which.
+- There's no dust in my house, only sediment. Since I explained that, Relikupo won't go past the doormat.
+- Listen... Hear that? It's a bookshelf giving way very slowly. By my reckoning we've time for tea.
+- The globe spins by itself on Thursdays. I suspect the draft. Or Thursday.
+- Touch whatever you like, {m}, except that notebook. And that one. Touch the chair, it's a very good chair.
+
+@ actividad
+- I've got today's questions freshly sharpened. Do you dare?
+- They aren't hard. Well, one of them stumped even me, and I've put it in out of spite.
+- Shall we play the game where I ask and you know? It's my favorite, and I'm always short of the other half.
+- If you're right, I draw a little stroke. If you're wrong, I draw a wonkier one. I like them both.
+- I need a mind that's wide awake, {m}. Mine is still back in chapter nine.
+- There's a superb question today. I won't say which. You'll know it because my pompom will wobble.
+- Take your time. Last time I rushed myself, I answered "Tuesday" to a sum.
+- Pomkin answered before I'd asked. He was right, but I won't stand for it a second time.
+- Straighten your pompom for thinking. A bit more. There. Now you look like an encyclopedia with paws.
+- The answers are on this sheet, under my elbow. Don't look at the elbow.
+
+@ actividad_hecha
+- No more questions today. I've even been through the drawer marked "but what if...?"
+- I'm out of questions. I've only got loose answers left. Have one: forty-six. You're welcome.
+- I'll have new questions tomorrow. I leave them to soak overnight.
+- Your head has done its share for today, {m}. Let it cool somewhere out of the draft.
+- I've emptied the inkwell asking you things. Tomorrow I'll refill it and think of something devious.
+
+@ cotilleo
+- I agreed to meet Pukla in "two boiled eggs". I was dreadfully late. I like mine very well done.
+- Pukla leaves me dinner with a note: "This is for eating". Once he forgot the note and I filed the croquette.
+- Mogtaro brought me a map and asked which island it was. It was the village. He had it upside down.
+- Mogtaro beat a dragon thirty yards long. I got out my tape and it came to eleven, counting the shadow.
+- Momimo dedicated a song to me: "The Sage Who Went Out in His Nightshirt". It's wonderful, and it's true.
+- I told Momimo that his most famous wail is a B flat. Now he greets it by name.
+- Pomkin doesn't read the postcards. He swore it to me right after telling me how my cousin's doing.
+- I've timed Pomkin. He needs nine seconds to explain that he hasn't got one.
+- Moppo has declared my house a "Zone of Distinguished Silence". He came to open it with a trumpet.
+- Moppo had me work out how much water a fountain would pour from his nose. More than seems dignified.
+- Mogferro mended my compass and wouldn't take a thing. He kept eyeing my sandwich. I got it on the third look.
+- I asked Mogferro at what temperature iron melts. "Hot," he said. It's correct, but it left me uneasy.
+- Relikupo labeled my umbrella: "Cane with skirt, Rainy Period". Now I'm too embarrassed to open it.
+- Relikupo and I debated the origins of a spoon for three hours. It was the one from his coffee.
+
+@ adios
+- See you later, {m}. Or see you soon. Later is later than soon, so see you soon.
+- Go carefully. The ground is everywhere.
+- Goodbye. I must get back to my paragraph, I left it standing there without a verb.
+- You're off? Then this is the part where I wave. Look, I'm waving.
+- Wait, I had something hugely important to tell you. No. It was "goodbye". Goodbye.
+- Until next time, {m}. I'm noting down the hour, in case it ever interests anyone.
+- I hope it all goes well. According to my tables, it usually does.
+- Goodbye, {m}. If you run into my pencil, tell it I'm not angry.
+- Brush your pompom upwards, never downwards. Downwards, it takes offense.
+- I'll walk you as far as... oh look, a caterpillar! You go on ahead.
+- If you hear a thud as you leave, that's me reading while I walk. Carry on.
+- Kupo and goodbye. It's the shortest farewell I know. It was. I've gone and lengthened it.
+
+@ repetida
+- You again. Splendid: with this many meetings I can draw a graph.
+- We've talked so much today that I've used up the even facts. I've only odd ones left.
+- {m}, that's everything I know today. Shall we move on to what I don't know? There's loads of it.
+- We've had so many conversations that I've had to give them an index.
+- Where were we? Ah yes, at the end. Let's stay at the end a while, it's nice here.
+- My tongue is dry and so is my pen. What a well-spent day.
+- I think you've told me this already. Or I told you. One of us was right.
+- The record for visits in one day was held by a moth. You've just beaten it. It's not taking it well.
+- If we stop chatting I'll remember I haven't eaten. Let's go on, let's go on.
+- I've started answering you before you speak, {m}. The worst part is that I'm right.
+
+@ regalo_encanta
+- But this is...! One moment, let me sit. There's no chair. Never mind! It's marvelous, {m}!
+- I'm going to write a treatise on this. With drawings. With drawings in color!
+- I have three questions, two hypotheses and a lump in my throat. Thank you, {m}.
+- For me? Have you checked the addressee? Kupalo... Yes, that's me! Kupo!
+- This goes on the good shelf. The one that doesn't fall down.
+- I've lost the word. The one people say at times like this. Hang on... Thanks! That's it. How short it is.
+- Look at my pompom, it's going round and round! You write down the time, my paw's shaking.
+
+@ regalo_gusta
+- Oh, how thoughtful. Interesting from the front, and even more so from behind.
+- I like it. And I'm not being polite; when I'm polite I say "goodness".
+- Thank you, {m}. I'll keep it where I can look at it when a sentence won't come out.
+- Good weight, good color, and it isn't a book I was meant to return. My favorite kind of surprise.
+- I was missing something between the magnifier and the teapot. That gap has been waiting for years.
+- I accept it in the name of science, but I'm the one keeping it.
+- Well! I didn't know I wanted this until I saw it. What a curious phenomenon.
+
+@ regalo_normal
+- Thank you. It's an object. One of the finest objects anyone's given me today.
+- Ah, very kind. I'll put it with my other things, which are also things.
+- Goodness. I mean, how nice. Did the "goodness" show?
+- It must be good for something, {m}. If I find out what, I'll send you a report.
+- Many thanks. It will hold down papers, which in my house is a position of trust.
+
+@ regalo_ya
+- Another? No, no, save it for tomorrow. My shelf can bear one present a day.
+- I'm still studying the last one, {m}. Give me this one tomorrow and I'll comb my pompom for it.
+- You've already given me one today. I know because I wrote it down twice. Tomorrow, tomorrow.
+- If I accept two in one day, the emotions get mixed up and I can't tell which to note. Better tomorrow.
+
+@ recibe
+- A parcel from {v}? It weighs less than it promises and rattles more than it should. How intriguing!
+- Ah, {v} remembered. I'd forgotten I ever asked, so that makes it two surprises.
+- It's from {v}, isn't it? You can tell by the knot. It'll take me an hour not to spoil it.
+- Tell {v} it got here in one piece. I'm the one opening it, so best say so now.
+- That thing from {v}, at last! I've been waiting since... what day is it? Then ages. Or hardly at all.
+
+@ invita
+- {v} is counting on me? Say yes. To what? I'll find out when I'm there. Just say yes.
+- A message from {v}, how nice. Say it slowly, I'm writing it in the margin for urgent matters.
+- Tell {v} I'll be there. If I don't turn up, they should look for me between two books.
+- From {v}? I'll tie a thread round my finger so I don't forget. Oh, there's one already. What was that for?
+
+@ perdidos
+- the chewed thinking pencil
+- the big magnifying glass
+- the notebook of doubts
+- the Thursday sock
+
+@ recado_paquete
+- Would you take this to {v}? I wrapped it in an old map, so if you get lost, unwrap it.
+- I've had this parcel for {v} so long I've grown fond of it. Take it before I give it a name.
+- I was taking it to {v} myself, but there was a beetle on the way. Could you deliver it, {m}?
+- This is for {v}. Don't shake it. Or shake it a little, and tell me what it sounds like.
+
+@ recado_perdido
+- I've lost {o} somewhere in the village. I remember the exact moment, but not the place.
+- Have you seen {o}? The last thing I recall is a cloud shaped like a teapot. I was looking up.
+- {m}, I'm missing {o}. I've searched in alphabetical order and it isn't even under Z.
+- I can't finish the chapter without {o}. It must be in the village, since I went out reading today.
+
+@ recado_recoger
+- I need {c} for an experiment. It isn't dangerous. Neither was the last one, in principle.
+- Would you gather {c} around the village? When I go, I get distracted and come home with a stick.
+- I'm building a model of the sky and I'm short of {c}. Don't ask which star is which.
+- I have to count, weigh and sniff {c}, {m}. The hard part comes before that. Lend me a paw?
+
+@ recado_charlar
+- Could you tell {v} and {w} that the answer is no? They'll know the question. I've lost it.
+- Tell {v} and {w} the eclipse isn't today. I announced it so cheerfully they may still be staring at the sky.
+- Let {v} and {w} know their pompoms are healthy. I said "how curious" while measuring and they went pale.
+- I have a message for {v} and another for {w}. It's the same one, but I like it to look like two.
+
+@ recado_pollito
+- My Paissa chick has escaped! I was reading aloud to it, and it bolted at the most interesting part.
+- I was minding a Paissa chick and I blinked. Once. It's faster than the books say, {m}. Catch it!
+- The Paissa chick is loose in the village. It answers to the name of Appendix. Well, it doesn't answer.
+- Can you catch a Paissa chick? It's run off with a page in its beak. Only the index, thank goodness.
+
+@ recado_espera
+- No hurry. I'm very good at waiting, I do it while thinking of something else.
+- Not yet? All the better. It gives me time to remember what I asked you for.
+- Ah, the errand. I knew I was expecting something. I thought it was a sneeze.
+- It's quite all right, {m}. I once took four years to return a book, and it went back with more notes in it.
+- Take your time. Meanwhile I'll worry a little, but quietly and in order.
+
+@ recado_gracias
+- You've done it! All of it, too. I always leave a bit for another day.
+- Thank you, {m}. I'll cross it off the list. Where's the list? I'll write "find list" on another list.
+- Efficient, quick and no fires. You've left me nothing to correct.
+- I owe you one. Exactly one. I've noted it down with a little stroke.
+- Magnificent! Now I can go back to worrying about bigger things, like the moon.
+- What a relief. I had a knot in my stomach. Or I was hungry. I'll look into it.
+- That goes under "Favorable Events", {m}. The chapter's starting to be mostly about you.
+- I'd have taken a week and ended up in another village. Thank you so very much.
+
+@ objeto1
+- There's a book called "How to Tidy a Bookshelf". It's on the floor.
+- I pulled one out at random. There's a flattened croquette inside, with a date and a file number.
+- The books are arranged by... by how friendly they are? I like this one, kupo.
+
+@ objeto2
+- I gave it a spin and got dizzy. The world goes awfully fast for how still everything is.
+- There's a pin in our village and another in the middle of the sea. That one says "lost my hat here".
+- I'm looking for my house on the globe. I think it's under a tea stain.
+
+@ objeto3
+- I had a staring contest with a star. The star blinked first.
+- There are pencil lines on the glass. Kupalo joined up the stars and got a teapot.
+- I breathed on the glass and drew a pompom. Now there's one more constellation.
+
+@ charla c01
+N: Don't move, {m}. I'm going to measure your pompom.
+M: Does it hurt, kupo?
+N: Only the tape, it's terribly shy. One, two... Wait, let me write down the one before I forget it.
+N: Done. It's the size of a contented tangerine.
+? Is that big?
+N: A sad tangerine is smaller. Beyond that it's a matter of opinion.
+? How big is yours?
+N: I don't know. Whenever I turn around to measure it, it turns around too.
+
+@ charla c02
+N: I was looking for chapter seven and I found a sandwich between the pages.
+M: Did you use it as a bookmark?
+N: So it seems. The curious thing is that the chapter's about preserving food.
+N: It didn't work. I've made a note of that in the margin.
+? Are you going to eat it?
+N: It's evidence! Besides, the cheese has started having opinions.
+? What was in it?
+N: Cheese, according to my notes. Ancient history, according to my nose.
+
+@ charla c03
+N: I corrected Moppo's latest decree. It had four mistakes and one lie.
+M: Was he cross?
+N: He thanked me with another decree. That one had five mistakes.
+N: Now I can't tell if he's careless or if he's trying to get me to visit again.
+? Correct it again
+N: I already did. In green, because red looks like scolding. He's replied with six.
+? Maybe he wants company
+N: Then I'll take biscuits. And the green pencil, in case there's a written menu.
+
+@ charla c04 cuando=dia
+N: Hello. Don't make me wave, I'm being a sundial.
+M: So what time are you?
+N: By my shadow, eleven. By my stomach, four. There's a discrepancy.
+N: The trouble is that if I scratch my ear, the whole village runs half an hour fast.
+? I'll hold your pompom
+N: Thank you! It was ticking off the seconds, and that's the tiring part.
+? Stay here until night
+N: At night a sundial's no use to anyone. Oh. That hurt a little.
+? There's a bird on you
+N: On which number? If it's at twelve, I'm off to lunch.
+
+@ charla c05
+N: Today I ruled out the sigh theory.
+M: What was that one?
+N: That pompoms float because they fill up with sighs. I had Momimo sigh for a whole afternoon.
+N: He sighed so well that three candles went out and Pukla came running with soup.
+M: And the pompom?
+N: Not a millimeter. But we got a ballad out of it, so we've filed it as a partial success.
+
+@ charla c06 cuando=noche
+N: There, {m}. Between the Saucepan and the Limping Paissa. See that tiny star?
+M: The one that's trembling?
+N: That one. It isn't in any book. I've looked in all of them, including the recipes.
+N: It's been up there for centuries and nobody's named it. What an oversight.
+? Name it after yourself
+N: Kupalo? No, no. It would get distracted and come out in the daytime.
+? Call it Croquette
+N: Croquette the Star... I'll put it down as provisional. Pukla will be unbearable.
+? Just say hello to it
+N: Good evening, madam. ...It twinkled! {m}, she answered me!
+
+@ charla c07
+N: I've solved the business of the chicken and the egg. The egg came first.
+M: Really, kupo?
+N: Really. I was going to explain it to Mogtaro, but he heard "chicken" and climbed a tree.
+N: He's been up there since the first sentence. The proof has eleven.
+? Tell me instead
+N: Point one: the egg. Point two: a creature that wasn't quite a chicken yet. Point three... oh look, a feather!
+? Let's get him down
+N: I tried. I swore there were no chickens about, and he asked for it in writing.
+
+@ charla c08 cuando=lluvia
+N: Look, {m}. I put out a bucket to measure the rain, and a frog has moved in.
+M: So what are you measuring now?
+N: Pints and frog. I've had to add a column.
+N: The harder it rains, the louder she sings. She's a much better instrument than the bucket.
+? What's her name?
+N: Half-Pint. She's small, but very accurate.
+? What if the rain stops?
+N: She'll leave, I suppose. I've left another full bucket out, by accident. Purely by accident.
+
+@ charla c09
+N: There's a word missing, {m}. One for walking into a room and not knowing what you came for.
+M: Forgetful?
+N: That's the outside. I mean the inside: that spell of studying the walls with enormous interest.
+N: I'm writing a dictionary of missing words. I'm on the letter A and it's three volumes already.
+? Wallgazing
+N: Wallgazing. "I spent half an hour wallgazing in the kitchen." It's perfect! Volume four.
+? Kupoblivion
+N: Kupoblivion... Sounds like an illness, but the sort you cure with soup. Approved.
+? "Doing a Kupalo"
+N: Doing a...? Oh. The worst of it is, the whole village would get it straight away.
+
+@ charla c10
+N: Yesterday I was reading my way through the museum and bumped into a very stern gentleman. I apologized.
+M: What did he say?
+N: Nothing. I found that rude, so I spent a quarter of an hour explaining good manners to him.
+N: He was a statue. Relikupo heard the whole thing from behind a display case.
+M: Did he laugh a lot?
+N: Worse. He's put up a label: "On this spot Kupalo lost an argument".
+
+@ charla c11
+N: My clock has run backwards ever since I cleaned it. I've decided to never clean anything again.
+M: So how do you tell the time?
+N: By subtraction. It only fails when I start thinking of something else, which is always.
+N: Last night I got to Pukla's for dinner before there was any dinner. He had me peel potatoes.
+? Clean it again, backwards
+N: Facing away, with the rag in my other paw? That's absurd. I'll get the rag.
+? Leave it that way
+N: That was my thought. By my sums, if it keeps going, I start school on Thursday.
+
+@ charla c12
+N: I've got a moth that only eats poetry.
+M: What about the other books?
+N: Won't touch them. I opened an arithmetic one and she left on foot. On foot, {m}, and she hates walking.
+N: She's had two and a half sonnets so far. She left the other half over a lazy rhyme.
+? Won't you shoo her out?
+N: Shoo out the only one in this house who finishes the books she starts? Never.
+? Give her Momimo's lyrics
+N: I did. She circled the candle all night with one wing to her brow. Such a ham.
+
+@ charla c13 amistad=1
+N: Remember my moth, the one that eats poetry? She has a name now: Erratum.
+M: Because she turns up in every book?
+N: Exactly! And because she changes the endings. She ate every "not" out of a terribly sad poem.
+N: Now the ship does return, she does wait at the harbor, and the dog is fine.
+M: I like it better that way, kupo.
+N: So do I. I've sent it to the author, with a speck of Erratum's wing dust by way of signature.
+
+@ charla c14 amistad=1
+N: Theory fourteen: pompoms float because of heat. I held mine over one of Pukla's pots.
+M: Did it float higher?
+N: A whole inch. So did the rest of me, because Pukla was coming with the ladle.
+N: He says nothing goes in his broth unpeeled.
+M: And the theory?
+N: Ruled out. But I've smelled of bay leaf since Monday, and people keep asking me what's for lunch.
+
+@ charla c15 amistad=1
+N: I couldn't sleep last night, so I counted sheep. That was a mistake.
+M: Did you lose count?
+N: They jumped at different speeds. I took the average, then drew a table, and at four o'clock one jumped backwards.
+N: I got up to find out why. It isn't in any of my sheep books, and I've got three.
+? Try counting ducks
+N: Ducks go in a line. In a line, {m}! That saves me the whole table.
+? Warm milk and off to bed
+N: I tried it. The spoon made a whirlpool in the milk, and I watched it until sunrise.
+? Maybe it was saying hello
+N: ...I hadn't considered that. Tonight I'll sit by the fence and wait for it.
+
+@ charla c16 amistad=1
+N: I send myself letters so I'll remember things. Pomkin gets them here in four minutes.
+M: And does it work?
+N: So-so. Yesterday I got one that said, "You know what you have to do."
+N: I thought that was very mysterious of me. I've written back asking for details.
+? Did you reply to yourself?
+N: Evasively. I'm beginning to think I'm hiding something from me.
+? Ask Pomkin
+N: He swears he doesn't read the letters, but that it was the lentils. ...The lentils!
+
+@ charla c17 amistad=1 cuando=verano
+N: Last night I tried reading by firefly light. I invited them formally, with a note.
+M: Did they come?
+N: Eleven of them. Very polite, but they go out during the boring parts.
+N: That's how I learned that my treatise on gravel has fourteen pages of total darkness.
+? Cut those pages
+N: Done. Now it has two, but they're dazzling.
+? Read them a story
+N: I read them one about pirates. They glowed so hard that Moppo came to fine me for an unauthorized sunrise.
+
+@ charla c18 amistad=1
+N: I've found an echo that contradicts me.
+M: Can an echo do that?
+N: I shouted "hello!" and it said "how low!" I shouted "Kupalo!" and it said "you're shallow!"
+N: I explained that an echo repeats, it doesn't comment. It answered "comet".
+? Was it Mogtaro, lost again?
+N: ...That would explain why the echo then asked me the way back to the village.
+? Shout it a riddle
+N: I did. It's thinking it over. I've promised to be back at the same rock tomorrow.
+
+@ charla c19 amistad=1
+N: I know all there is to know about flying: the angle, the current, the tilt of the pompom.
+M: Then you must fly beautifully, kupo.
+N: I fly like a drawer. A very well-documented drawer.
+N: This week I've landed in a hedge, on a clothesline and on Moppo.
+M: On Moppo?
+N: He's declared himself an official landing strip. He only asks that I shout first and drop the books.
+
+@ charla c20 amistad=2
+N: Shall I show you my greatest shame? It's the first line of my first book.
+M: What does it say?
+N: "The moon is an egg." I meant to put "round as an egg", but I drifted off mid-sentence.
+N: Pukla sent me a gigantic frying pan. Mogtaro hasn't looked the moon in the eye since.
+? Did you correct it?
+N: In the second edition. Nobody wanted it. They all ask for the egg one.
+? It does look like an egg
+N: Not from the side. From the front... a little. Don't tell my publisher. That's me.
+
+@ charla c21 amistad=2 cuando=otono
+N: I keep one leaf from every autumn inside the book I was reading that year.
+M: So you don't lose your page?
+N: At first, yes. Then I got fond of them. This one's from the volcano year, that's why it's singed.
+N: I still need one for this autumn, and I can't choose.
+? Here, take this red one
+N: It's got a hole shaped like... like {m}! Well, like a bite. But there's a resemblance.
+? The ugliest one of all
+N: Of course! Everybody keeps the pretty ones. Come along, crumples, let me introduce you to the comets.
+? What are you reading?
+N: A book about baking. So any leaf will do, as long as it hasn't got ants.
+
+@ charla c22 amistad=2
+N: My grandmother never asked what I'd learned. She asked what I hadn't understood.
+M: And what did you tell her?
+N: At first, nothing. Then I started bringing a list. The soup would be cold by doubt number twenty.
+N: She never answered a single one. She'd say "ooh, good one" and give me more bread.
+? Did she know the answers?
+N: Not one. It took me forty books to notice. I'd swallowed it along with the bread.
+? Tell me one from the list
+N: "Why does toast land butter side down?" I'm still working on it. My floor is in a dreadful state.
+
+@ charla c23 amistad=2
+N: Theories ruled out: hot air, sighs, pride, magic, and "just because".
+M: How did you test the pride one?
+N: I praised Moppo for an hour. His pompom didn't budge, but he had a lovely time.
+N: I need a new one by Monday. Any ideas?
+? They're ticklish inside
+N: Ticklish? That would explain... that would explain the sneezing! Paper, quick, any paper!
+? They want a better view
+N: Inquisitive pompoms. I haven't a scrap of proof, {m}, but how I'd love some.
+? They forgot to fall
+N: Absent-minded, you mean. ...I suddenly feel very close to mine.
+
+@ charla c24 amistad=2
+N: I've got a chair.
+M: You already had one, kupo.
+N: That's the reading one. This one's for... for there being another chair.
+M: For visitors?
+N: For the visitor. Singular. They come often, and they kept sitting on the Encyclopedia of Mollusks.
+M: It was a very comfy encyclopedia.
+N: I know, {m}. That's why volume four is now the cushion.
+
+@ charla c25 amistad=3
+N: The other day your eyes closed while I was reading to you about the tides.
+M: Sorry! It was really interesting, kupo.
+N: No, no, it was splendid. I kept on for forty more pages, softly, so you wouldn't notice the quiet.
+N: It turns out the tides sound very good in a low voice. I'd never tried it.
+? Did I snore?
+N: A little. In D. I told Momimo, and he's asked me for the sheet music.
+? How did it end?
+N: The water leaves and then comes back. Rest easy, you missed no twists. I'll read it to you again tomorrow.
+
+@ charla c26 amistad=3
+N: I'm going to tell you something, and then you must forget it. I'll teach you how, I'm very good at it.
+M: Promise.
+N: Relikupo asked me to examine his stone. The first in his collection, the one he treasures.
+N: It's a stone, {m}. Ordinary. Utterly ordinary. The kind you get between your toes.
+? Did you tell him the truth?
+N: I told him there isn't another like it. That's accurate: no two stones are alike. I'm a serious scientist.
+? Tell me you covered it up
+N: I wrote nine pages without a single lie in them. It was harder than the volcano report.
+
+@ charla c27 amistad=3
+N: Sometimes I wonder what'll happen the day I find out why pompoms float.
+M: A party, kupo!
+N: Yes, yes, a party. And the day after? I get up, I make tea and... what do I look at?
+N: Once I got so close that I shut the notebook and went off to count ducks.
+? There'll be another question
+N: True, the ducks were never settled. There were thirteen, and the last one was wearing a hat.
+? Then don't find out yet
+N: I'm working on that. I go very slowly, and on Fridays I make mistakes on purpose.
+? That day, tea is on me
+N: Hold on, I'll add it to the plan. "Day one: discovery. Day two: {m}, with buns." I like it better already.
+
+@ charla c28 amistad=4
+N: I've finished a book. My own. It's called "A Brief History of Things That Float", and it's six hundred pages.
+M: Brief?
+N: I took out the boats. All that's missing is the dedication, and I've been at it for three weeks.
+N: I tried "To Science", but science has never brought me biscuits.
+? Dedicate it to your grandma
+N: "To my grandmother, who didn't know a single answer." Yes. She'd have laughed and given me more bread.
+? Dedicate it to your moth
+N: "To Erratum, with a request not to eat it." Heartfelt and practical all at once.
+? To whoever brings biscuits?
+N: That's the one I'd already written. I was shy about showing you. It says "{m}" and then a blot. I'm the blot.
+
+@ charla c29 amistad=4 cuando=noche
+N: Remember the tiny star that wasn't in any book? It's in one now. Mine.
+M: With a name?
+N: With a name. I wrote it in pencil, went over it in ink, and then shut the book very quickly.
+N: It's called {m}. It comes out late, it trembles a bit, and it's the first one I look for.
+? Isn't it awfully small?
+N: It's only terribly far away. Up close it's colossal. I've done the sum three times.
+? What about the one beside it?
+N: That one forgets to come out one night in four. It has no name, but I suspect which would suit it.
+M: Hello, Kupalo! Look, it twinkled!
+
+@ charla c30 amistad=5
+N: Come closer, {m}. I'm going to show you a piece of wire. I've never shown it to anyone.
+M: What's it for?
+N: When I was little, my pompom didn't float. It hung like a fig. I propped it up with this for two years, to hide it.
+N: Then one day it floated. I saw myself in the back of a spoon and there it was, up high, calm as you please.
+M: What were you doing when it happened?
+N: I didn't write it down. I was so happy I didn't write it down, and I've spent my life trying to find out.
+? So that's why you study it?
+N: That's why. The great scholar Kupalo is looking for a note he forgot to take. Now two of us know.
+? Figs are lovely
+N: ...That's just what my grandmother used to say. Excuse me. I've got a fact in my eye.
+M: You can dry it on my pompom, kupo.
+
+@ historia 1 inicio
+N: {m}, I've spent years studying why pompoms float, and I've finally seen my mistake.
+M: What is it?
+N: I've only ever studied one. Mine. And it doesn't pay attention.
+N: I need data from the whole village: when theirs float highest, and what they were doing at the time.
+M: Why don't you ask them?
+N: I tried. I went out to ask about pompoms and came home knowing a great deal about cheese.
+N: Would you do the survey for me? Talk to the neighbors, and watch the pompom more than the mouth.
+
+@ historia 1 espera
+- How's the survey going? Ask a few more neighbors, this isn't enough for half a graph.
+- If somebody answers with a recipe, write that down too. It'll be Pukla.
+
+@ historia 1 fin
+M: And what do we do with the rest, kupo?
+N: Let's see... "When something works first time." "When I hear someone call me." "Sundays, if there's a nap."
+N: How odd. Not one temperature, not one air current. Where in the table am I supposed to put a nap?
+M: Did I ask it wrong?
+N: You asked it very well, and that's what worries me. I think I've been measuring the wrong thing for years.
+N: I'll start with something smaller than a neighbor. Something with wings and no opinions.
+? Put the nap under "Other".
+N: "Other". Such an elegant column. I don't know if it's rigorous, but it's very restful to look at.
+? Give it a column all to itself.
+N: A whole column for the nap! I'll call it "Zzz". Here, your first wages as my assistant.
+
+@ historia 2 inicio
+N: Bugs stay up in the air as well, {m}, and they don't agonize over it. Moths do. The rest don't.
+M: Are you going to study bugs?
+N: I went to the woods with a net. I saw a striped mushroom, and then it was dark.
+M: Should I bring them to your house?
+N: No, no! The last one ate my bibliography. It's enough if you tell me how they fly.
+N: Catch a few in the woods and see what they do to keep from falling. And what your pompom does.
+
+@ historia 2 espera
+- Have you been to the woods yet? I studied a bug right here, but it turned out to be fluff.
+- When you catch one, look at the wings. And the antennae. And whether it's looking back at you.
+
+@ historia 2 fin
+M: Bugs flap the whole time. If they stop, they sink.
+N: I suspected as much. And your pompom, while you were chasing them?
+M: Really high. Mostly when the fat one almost got away.
+N: Almost! So it doesn't push and it doesn't use wind. Something lifts it, and never gets tired.
+N: And another thing. Mine just rose three millimeters while you were telling me. There's not a breath of air.
+N: That comes from inside the head, {m}. And I only know one way to peek inside a head.
+? Maybe the moth is looking for someone too.
+N: Nine laps and then a paw. Yes. That won't fit in a table, but it fits in a window. Here, they're from my studies.
+? Maybe it's looking at the stars, like you.
+N: Heh. Then it isn't lost. It's extremely busy. That's what I always say, kupo.
+
+@ historia 3 inicio
+N: The way is questions. You answer, and I observe your pompom discreetly.
+M: You just told me about it.
+N: Oh. Indiscreetly, then. With a notebook.
+N: I suspect it gives a little hop right when you know the answer, before you say it.
+M: What if I get it wrong, kupo?
+N: That goes in another table. For this one I need right answers. Get my questions right, and I'll do the measuring.
+
+@ historia 3 espera
+- I still need more right answers for the table. My pencil's sharp and my ruler's warmed up.
+- I promise not to stare at your pompom while you think. I'll look at it sideways.
+
+@ historia 3 fin
+N: I have the data. Your pompom hops when you get it right, just as I said.
+M: Then it's solved!
+N: No, because there's another column. I measured mine as well, for comparison.
+N: Mine went up before yours did. Before I'd even asked the question.
+M: What does that mean?
+N: That I have a beautiful table and I don't understand it. We must consult someone better than me at not understanding.
+? Ask Momimo who the face belongs to.
+N: That too? The small print struck me as enormous. I'll go to the next concert. In the row where I can be seen.
+? Who was arriving when yours went up?
+N: Who was arriving? I don't have that column. How odd, not to have it. Here, for the question. It's left me restless.
+
+@ historia 4 inicio
+N: My grandmother studied pompoms too, {m}. Her notebook's at the museum, in one of Relikupo's drawers.
+M: Then let's go read it!
+N: Relikupo says he opens no drawers while his display cases are so bare. He's mortified on their behalf.
+N: I tried to help. I donated some toast, aged three years, and he wouldn't even label it.
+M: What if I bring him something better?
+N: Would you? Donate a few pieces to the museum. Without bite marks, if possible. He was very firm about that.
+
+@ historia 4 espera
+- How are those museum pieces coming along? I dreamed about the drawer. There was another drawer inside.
+- Relikupo says a few more donations and he'll open the notebook. He was polishing his monocle, so he means it.
+
+@ historia 4 fin
+N: Relikupo opened the drawer. Read my grandmother's last page, {m}. I can't, the letters keep moving.
+M: "Cause: no idea. But Kupalo came to dinner today, and mine went up two whole inches."
+N: I ran straight back to my table. Next to every rise, in the margin, it always says the same: "{m} arrives".
+N: I'd written it myself. In my own hand, with the time. And I'd left it out because it wasn't data.
+M: Mine's up high too, kupo.
+N: So I see. And I'm not going to measure it. I'll write "Cause: no idea" and sign underneath her.
+N: Here. It's mine, and I want you to have it. And stay, I made dinner for two. Smell burning? That's the dinner.
+? You could read the notebook to Relikupo.
+N: You're right, twenty years of keeping it and never peeking. Now that's rigor. I'll bring the page about dinner.
+? And your next research, kupo?
+N: I was thinking of sleep. I've already put in a great many hours of practice. You can hold the stopwatch.
+
+@ historia 1 paso 2
+N: Four surveys! Sit down, I'm going to clean the data. With this cloth.
+N: Three answers look alike, and one has no business being here. A scientist must know how to take things out.
+
+@ historia 1 acertijo
+N: Which one has nothing to do with the others? "Mine floats high when..."
+? "...I step on a chestnut."
+N: Exactly! That isn't floating, that's a fright. Out of the table. I'll keep the chestnut for later.
+? "...someone's waiting for me at dinner."
+N: No, this one looks a lot like two others. I don't know how, but it does. Look closely.
+? "...somebody laughs at my joke."
+N: Don't take it out, don't, this is one of the repeated ones. Try again.
+? "...someone who was late comes back."
+N: This one turns up three times, in different handwriting. It can't be the odd one. Another.
+
+@ historia 1 eco
+- The "Other" column now takes up four pages. I'm starting to think it's the important one.
+- I've studied the "Zzz" column in depth. Great depth. I woke up at five.
+
+@ historia 2 paso 2
+N: Six specimens, and not one in my bibliography! Wonderful. Now for the odd case: the moth.
+M: What's wrong with it?
+N: It circles the lamps by the lake for no reason. At night. I go there at that hour and sit looking at... other things.
+N: Would you go to the lake after dark? And watch your pompom out of the corner of your eye.
+
+@ historia 2 mira 2
+M: There's a moth going round the lamp. One, two, nine times...
+M: It's stopped. It's landed on my paw. It isn't doing anything. It's just here.
+M: Kupo! My pompom's gone right up! And there's no breeze.
+
+@ historia 2 eco
+- The moth from the lake came to my window. I've left the light on, in case it was looking for someone.
+- Since you compared me to the moth, I sleep better. I don't think the moth does.
+
+@ historia 3 paso 2
+N: Five right answers and five little hops! But a good experiment needs a comparison.
+N: I thought of Momimo. That pompom goes up during songs. Ask what the thought is, at that exact moment.
+M: What if it's applause?
+N: Then it goes under "Other".
+
+@ historia 3 habla 2
+N: What do I think about when my pompom goes up? Glory! The spotlight. My good side.
+M: Really?
+N: ... No. I look for a face I know among the chairs. And when I find it, up it goes.
+N: Tell Kupalo to put the glory first. And the other thing in small print.
+
+@ historia 3 eco
+- I went to see Momimo and sat where I'd be noticed. Up went that pompom, and up went mine. I didn't bring the ruler.
+- I keep turning your question over. The one about who was arriving. The answer's right in front of me and I can't see it. Happens a lot.
+
+@ historia 4 paso 2
+N: Ten pieces! Relikupo couldn't say no. Relikupo said "hm", which is worse, but it counts.
+N: You go and get the notebook, {m}. I'll stay here and sort the pencils. By size. And then by fear.
+
+@ historia 4 habla 2
+N: The notebook of Kupalo's grandmother. Twenty years in that drawer, and I haven't opened it once.
+M: Why not?
+N: Because there's a note on it: "For my grandchild, when the question comes". And it never came. I only ever got cheese.
+N: Take it. With both paws. And explain that "hm" meant I'm glad.
+
+@ historia 4 eco
+- Relikupo and I read the notebook. The monocle fogged up. I wrote "steam". We both knew it wasn't.
+- The sleep research is going very well. I drop off before I can write the first conclusion.
+
+@ recado_rastro
+- {o}: missing. Tracks: present. Conclusion: somebody walked. That's as far as I get, {m}. Will you follow them?
+- Somebody took {o} while I was thinking. I don't know how long I was thinking. The tracks look recent.
+
+@ recado_reparar
+- I tested the strength of something in the village. It wasn't much. We'd need {c}, {m}, and not to tell Moppo.
+- Something's broken out there and I can't concentrate knowing it. {c} would do nicely. I've worked it out.
+
+@ recado_esconder
+- Three little ones hid for my study on stifled laughter. The study is over. They don't know.
+- I was counting to a hundred and fell asleep at forty. Will you look for the little ones, {m}?
+
+@ recado_caliente
+- Herbal tea for {v}, at the exact temperature. In a while it'll be inexact. Hurry, please.
+- I've made cocoa for {v}. It loses heat with every step, I've measured. So take few of them, but quick ones.
+
+@ recado_trueque
+- {v} has my good lens and is asking {c} for it. I didn't follow the reasoning, but it seems fair.
+- I need you to swap {c} for a jar that {v} is keeping. Don't ask what's inside. I don't know either, that's why.
+
+@ testigo
+- Yes, I made a note of it. Next to "buy bread". Let me find the page.
+- I observed something, {m}. By accident, which is the best way to observe.
+
+@ confiesa
+- It was me. I wanted to see whether anyone would notice. Result: yes. In very little time.
+- I confess. I had a lovely hypothesis and it slipped out of my paws.
+
+@ niega
+- It wasn't me. I'd have written it down. Look: "Tuesday, it wasn't me". Oh, no, that's from today.
+- Impossible. At that hour I was proving I was awake. I didn't manage it, but I was trying.
+
+@ caso 4 inicio
+N: {m}, something rigorously impossible has happened. Someone has corrected my blackboard.
+M: Is it wrong?
+N: It's right! That's what's so serious. Two months I'd been on that sum, and it was solved overnight, in pink chalk.
+N: Next to it, it says "you're welcome", with a drawing of a cloud. I can't cite a cloud as an author.
+N: Find out who it was. There are tracks and there are witnesses. I won't touch anything. Well, I touched the chalk.
+
+@ caso 4 fin
+N: You saw the light on all night and came in to help? And where was I?
+N: Asleep on the table. Of course. That's why I had a blanket. I don't own a blanket in the study.
+N: I'll sign the paper with both our names. Thank you, {m}. This case has raised my pompom two whole inches.
+@ historia termas 1
+N: Interesting. The water is at forty degrees and I'm at thirty-eight. One of us is mistaken.
+M: Is that bad?
+N: Quite the opposite. In a while we'll agree. It's called thermodynamics. Or friendship.
+M: I'll go with friendship.
+N: Let me write that down. Where's my notebook? Ah. Floating.
+@ historia termas 2
+N: Why do paws wrinkle in water? I have eleven theories.
+M: Tell me the best one.
+N: They're laughing, {m}. Paws laugh, and those are the laughter lines.
+M: And the second best?
+N: I like the first so much that I've forgotten it.
+@ historia termas 3
+N: I've measured the buoyancy of your pompom. Zero point nine ducks.
+M: Is that a lot?
+N: That's nearly a whole duck. A pompom like that deserves respect.
+M: And what does yours come to?
+N: One point two. But I think the duck got stuck underneath.
+@ termas
+- My best ideas come to me in the water. So do the worst. They mingle in here.
+- Steam is water that's remembered something and gone up to check.
+- I brought a thermometer. It says "ouch".
+- If I stop moving, do I still exist? Let me check. ... Yes.
+- I had two socks on when I got in. It's a mystery with two possible endings.
+- Forty-one bubbles a minute. No, wait. I counted the pretty one twice.
+@ charla c31 cuando=termas
+N: {m}, I need a volunteer. You sit in hot water and do nothing.
+M: Is that science?
+N: The hardest kind. The previous ones fell asleep and I had to record them as happy.
+? I volunteer
+N: Splendid. Write down what you feel. If it's "mmm", spell it with three m's.
+? What are you researching?
+N: Where tiredness goes. I suspect the duck. Look at it: always so serious.
+@ charla c32
+N: I worked out how well a moogle rests asleep, {m}. About thirty points an hour.
+M: What about on a sofa?
+N: Sofas save energy while you're awake. Beds work while you're away. Admirable, both of them.
+? What if I fall out of bed?
+N: Then the floor gets some rest. But we'd have to ask the floor.
+? How much do you sleep?
+N: Two hours. Or twelve. It depends where the clock was when I fell on it.
+@ historia picnic 1
+N: I'm studying why food tastes better on the ground. Sample number one: yum.
+M: And the result?
+N: Tasty. I need another sample, to be thorough. Yum. And another.
+M: I want to do science too.
+N: A colleague! Here. Write "yum" where it says "conclusions".
+@ historia picnic 2
+N: See that cloud? It weighs as much as a hundred chocobos and doesn't fall. Why?
+M: Because nobody's told it?
+N: ... {m}, that's better than my forty-page theory.
+M: Sorry!
+N: No, no. I'll cross them out. But let's keep it down, in case it hears us.
+@ picnic
+- I've sorted the crumbs by size. The medium one winked at me.
+- The triangle is the natural shape of a sandwich. A square is a frightened sandwich.
+- An ant carries ten times its own weight. I can't even carry a Monday.
+- Where did I put my glasses? Ah, I'm looking through them.
+@ historia hoguera 1
+N: This is the story of a star that went out a thousand years ago.
+M: How sad.
+N: Wait. Its light traveled so slowly that the news hasn't reached us yet.
+M: So we can still see it?
+N: Every night. It's that little one. Nobody knows but you.
+M: Should we tell it?
+N: No. It's shining beautifully. Let it finish.
+@ historia hoguera 2
+N: One night I heard footsteps in my library. Tock. Tock. Tock.
+M: A ghost!
+N: So I thought. I sprinkled flour on the floor to catch the prints. The scientific method.
+M: Were there any?
+N: Mine. I was sleepwalking, looking for a book.
+M: Did you find it?
+N: Yes. It was called "How to Stop Sleepwalking". I was on page two hundred.
+@ hoguera
+- Fire is a question that answers itself. It's warm. Marvelous.
+- I've worked out the perfect marshmallow distance: one paw and three sighs.
+- Sparks go up because nobody has explained gravity to them.
+- I'd take notes, but we used my last notebook as kindling.

@@ -1,0 +1,780 @@
+@ hola
+- Sit, {m}! Yes, yes, hellos come first, but that chair won't warm itself.
+- Hello, hello. Open wide. Now close. More salt? Right, there we go: hello.
+- You look like you last ate forty minutes ago. That's half a lifetime, kupo.
+- {m}! Just in time: this broth turns three hours old today and somebody should sing.
+- Come in and wipe your paws. You could eat off this floor. Someone has.
+- One spoonful of "hello" and two of "good to see you". There, stirred.
+- Are you here for me or for the stew? Don't answer. The stew can hear you.
+- Look whose little nose is poking in. If you smell burning, that's me thinking.
+- Nobody move! False alarm, {m}, I thought the rice was sticking. How are you?
+- That tummy's empty. I can hear the echo when you walk.
+- Hello, dumpling. Soft, crunchy or lumpy? Your day, I mean. How's it going?
+- Hold this ladle. Lovely. You work here now. So, what's new?
+- I saved you a seat by the fire and one by the window, in case you came undecided.
+- I tasted the soup twice, and both times it was missing you.
+- {m}, kupo! I was on chickpea two hundred and you made me lose count. Worth it.
+- Say hello quickly, dear. I've got a white sauce at a very difficult age.
+@ hola_manana
+- Good morning. The bread is up already. The sun is running ten minutes late.
+- Had breakfast? And second breakfast? Then you haven't had breakfast, kupo.
+- Getting up early is fine if there's toast. Otherwise it's just punishment.
+- Only bakers, roosters and I are up at this hour, and I do the work of both.
+- Easy does it, {m}. Mornings set slowly, like a good custard.
+- There's porridge. A spoonful for you, one for me, one for everyone still in bed.
+@ hola_tarde
+- Afternoon is that silly gap between two meals. I call it a snack.
+- Middle of the afternoon and no snack yet? Who is raising you, {m}?
+- Smell that sponge cake? Seven minutes to go. Eight if you stare at it.
+- Good afternoon. Keep your voice down, the oven is having a nap.
+- Perfect timing: too late to wash up, too early to lay the table.
+- The light at this hour is exactly the colour of a well-fried onion. Look at it.
+@ hola_noche
+- Good evening. On an empty tummy you don't dream, you just blink lying down.
+- The last ladle is always the tastiest. It's had all day to think.
+- Still up, {m}? One cup of broth, then bed. That's an order, but with noodles.
+- The kitchen creaks at night. It's the jars, catching up on gossip.
+- Hush, kupo. The sourdough has only just dropped off and it wakes up furious.
+- Smells of moonlight and roast garlic. Mostly roast garlic.
+@ hola_amigo
+- There's my trusted taster. Come in, nothing leaves this kitchen without your nod.
+- I put out two spoons before you even showed up. Don't ask me how I knew.
+- You've got your mug, your coat hook and your end of the bench. Let anyone try it, kupo.
+- You don't say hello any more, you just dip a spoon in the pot. That's trust, {m}.
+- Customers get the menu. You get my back, so you can tie my apron.
+- You take up three pages in my book of tastes. The mayor has half of one, mostly butter.
+- I kept you the crispy bit from the bottom. Mogferro could weep and he wouldn't get it.
+- My second favourite pompom! First is mine: years at the stove and never once singed.
+- Eat first, talk later. For you I've got all the after-dinner in the world.
+- I heard you coming and threw in another fistful of noodles. That's how we say it here.
+- The bread came out crooked today, {m}. Then you walked in, and now it looks deliberate.
+- When you don't come, I still make soup for two. My hand has forgotten how to do one.
+@ lluvia
+- Rain: water I didn't put on to boil myself. Very poor organisation.
+- There are only two sensible things in this weather, kupo: soup and more of the soup.
+- I've put the pots out in the yard. Free water, and it sounds like a spoon orchestra.
+- Your ears are dripping, {m}. Get close to the oven, but stop before you brown.
+- The bread won't rise today, it's sulking. It takes every drop personally.
+- A shower like this lasts two and a half boils. If it gets to three, I'm making fritters.
+@ primavera
+- Baby peas! I'm crying with joy, {m}. I did also chop an onion, but it's joy.
+- The garden gets so loud in spring. Lettuces especially. No idea when to stop.
+- The thyme on the windowsill has flowered. No snipping today, it's its birthday.
+- This breeze brings pollen, honey and a neighbour asking if there's any cake. Every year.
+@ verano
+- Too hot for the oven. I leave the dough on the windowsill and let the sun earn its keep.
+- Cold soup, {m}. Yes, I know what I say about cold soup all year. Summer softens me.
+- Drink some water. Again. Now you may tell me anything you like.
+- Things that have melted today: the butter, the ice cream and my patience, kupo.
+@ otono
+- Pumpkin soup, roast pumpkin, pumpkin pie. In autumn my best friend is orange.
+- The leaves crunch like a proper crust. I very nearly buttered one.
+- There's a nip in the air. From today every bowl gets an extra ladle, no complaints heard.
+- Kupalo sorts mushrooms by family. I sort them into "garlic" and "butter".
+@ invierno
+- In you come, and shut the door. If the heat gets out it never finds its way back.
+- In winter I don't serve soup, I prescribe it. Two bowls, {m}, and report back tomorrow.
+- The snow on the roof looks like meringue. I've been resisting all morning, kupo.
+- Paws up to the pot. That's it, one minute on each side, then flip.
+@ calle
+- I'm off to get three onions. I'll be back with eleven and a story.
+- Smell that, {m}? Someone's burning toast two streets away and I can't save it.
+- I came out for some fresh air and I already miss the steam.
+- I walk for exactly twelve minutes. After that a boiled egg starts to feel abandoned.
+- This square is crying out for a chestnut stall. I can hear it. Can't you?
+- Don't tread there, that's thyme. Well, now it's chopped thyme. Thank you.
+- I keep pasties in my pockets for emergencies. Are you an emergency?
+- It's fourteen ladles from one lamp post to the next. I measured on a slow day, kupo.
+- Seagulls follow me about. I've never known if it's the apron or my conversation.
+- See that cloud? Doughnut. And that one? Bitten doughnut. Excellent sky today.
+- I left Pomkin watching the pot. He'll be timing the bubbles.
+- I've been feeding the ducks. They're very particular about crust, I warn you.
+- Whenever I stretch my legs, my sauces shrink. I can't stay long, {m}.
+- I took some broth to a letterbox. I know it's a letterbox. It looked peaky.
+@ casa
+- This is my house. Just like the restaurant, except here I only boss myself about.
+- Sit anywhere but there. That's a dough, and it's resting.
+- Mind the pots in the hallway. They're retired. I keep them for love.
+- That clock runs seven minutes fast. That way I miss nothing but my social life.
+- It smells of clean laundry and bay leaf. Took me years to separate those cupboards.
+- Blanket, cushion or stew? Answer quickly, I'm carrying all three.
+- I have a spoon from every place I ever ate well. From the others, I have a note.
+- I made the curtains from old tablecloths. Look closely and there's still some wedding on them.
+- At home I rest from cooking, kupo. That's why there are only four things on the stove.
+- My pillow smells of cinnamon. One night I fell asleep hugging the wrong jar.
+- Feet up, {m}, I'm sweeping. Feet down, I'm serving. Feet up, I've spilled.
+- No menu here and no opening hours. You get what there is, and there's heaps.
+@ actividad
+- Dish of the day is ready. I tasted it twice, and the second time was for fun.
+- Dish of the day, {m}? The right answer starts with yes and ends with mopping the plate.
+- The cauldron is bubbling in a Sunday sort of key. Bring your plate and listen.
+- This one can't be explained, only chewed. Fetch a spoon.
+- There's one helping left with your name on it. It's written in parsley, so hurry.
+- Nine minutes on high, twenty of patience and a pinch of something I won't tell you, kupo.
+- A golem once asked me for this recipe. Shall I serve you, or shall I serve you?
+- If Mogferro asks, today was boiled turnips. Now then, how much do you want?
+- I changed the recipe halfway through. It's my masterpiece or we open a window. Shall we?
+- Eat it here, {m}. I want to see your face on the second spoonful.
+@ actividad_hecha
+- The cauldron is empty and scrubbed. It'll have new ideas tomorrow.
+- You've already eaten today's, {m}. And it hurts me not to say "have some more".
+- The kitchen has closed its eyes. Tomorrow there'll be another dish and a clean napkin.
+- I've scraped the pot down to its shadow. Come back tomorrow just this hungry.
+- Nothing on the stove, kupo. I'm tasting the silence, and it's terribly bland.
+@ cotilleo
+- Mogferro said "just a bit more". I had to borrow a pot, and the pot was a bathtub.
+- Mogferro swears he never has seconds of pudding. So a ghost is leaving soot in my custard.
+- Mogtaro left with his takeaway supper and six minutes later walked in by the other door.
+- I gave Mogtaro fried eggs. He asked, quite gravely, if the hen knew he was here.
+- I leave Kupalo's plate with a note saying "this is food". Otherwise he files it.
+- Kupalo corrected my recipe with a ruler and compass. Squarest sponge I ever baked, kupo.
+- Momimo wrote a ballad about my croquettes. He always cries at the creamy part.
+- Before every concert Momimo comes in for camomile. For the voice, he says. He has five cups.
+- Pomkin eats with one foot out the door. I practically have to throw him his soup.
+- Pomkin told me "your saffron's here" with the envelope still shut. By the weight, he says.
+- Moppo orders royal teas. They're plain biscuits, but I have to announce them like a trumpet.
+- When he thinks I'm not looking, Moppo washes his plate and the next one. Don't tell him, {m}.
+- Relikupo wanted a used fork for his museum. I gave it to him unwashed. He had to sit down.
+- Relikupo lays out a napkin, then a cover for the napkin, then eats three peas in a row.
+@ adios
+- Take this for the road, {m}. And take this for when you've finished this.
+- Off with you. If I look at you any longer I'll fill another plate.
+- Wrap up. Eat. Come back. Any order you like, kupo.
+- I'll give you two hours. After that I start worrying in sandwiches.
+- Bye now. Close the door gently, the soufflé frightens easily.
+- May the rest of your day be well seasoned.
+- Back to the pot for me. It's giving me the sulky bubbles.
+- No running on a full stomach. Nor on an empty one. Just don't run.
+- I'm waving with my hand. When I use the ladle, people get wet.
+- Chew properly out there, {m}, even if it's only air.
+- If you see someone who looks hungry, send them over. If they don't, send them anyway.
+- Out, out! You're distracting me, and the frying onions get jealous.
+@ repetida
+- We've talked right down to the crumbs today, {m}. Stay anyway, the pot likes company.
+- I'm all out of words. I do have radishes. Would those do?
+- We've chatted so long the broth has boiled down by half.
+- You again! Marvellous, hold this. It's nothing, but it suits you.
+- I'd tell you again, but even I have a limit for reheating things.
+- Here's an idea: you watch me stir and I say nothing. Nice, isn't it?
+- I'm seasoned to perfection, kupo. One more word and I'll be too salty.
+- Fresh stories come in tomorrow, with the vegetables.
+- If we keep this up, the potatoes will start joining in.
+- I forget if I told you this or cooked it for you. Does a leek ring any bells?
+@ regalo_encanta
+- Oh, {m}! This goes on the shelf where I chop onions. Then I'll have an excuse.
+- Wait, let me dry my hands. No, my face. My hands were fine.
+- It's perfect! I looked at it twice, and the second time it was even more perfect.
+- For me? And I didn't order it, peel it or stir it? I'm quite undone, kupo.
+- My rice is sticking while I look at this. Let it stick. This comes first.
+- I'm going to brag about this so much they'll throw me out of my own restaurant.
+- My day had curdled like bad mayonnaise, and you've just gone and rescued it.
+@ regalo_gusta
+- Now that's handy. It can live between the paprika and the window.
+- Feels good, smells good and comes from you. Three out of three, kupo.
+- Just what I needed. You'll be repaid in helpings, and no arguing.
+- How thoughtful, {m}. One more minute on the heat and I'll go all soft.
+- Well, well! I was only just talking about this with a cauliflower.
+- Picking presents is like picking melons, and you knocked in just the right spot.
+- Delicious. Lovely, I mean lovely. Occupational habit.
+@ regalo_normal
+- Thank you, dear. Not sure if I boil it or hang it, but we'll manage.
+- Well now. With a little parsley on top it'll look a treat.
+- Into the useful drawer it goes, next to the string and the other string.
+- We'll soak this one overnight, like dried beans, and see if it opens up.
+- Aha. Yes. This is... this is definitely something, {m}. Thank you, kupo.
+@ regalo_ya
+- Stop, stop, you've already given me something today. Two puddings in a row is trouble.
+- Save it for tomorrow, {m}. Somewhere cool and dry, if you can.
+- One a day. I get used to it, and then there's no living with me, kupo.
+- Put a little cloth over it and bring it tomorrow. Some things improve with a rest.
+@ recibe
+- A parcel from {v}? Shake it, sniff it and... not edible. Thank you all the same, kupo.
+- From {v}! If that's my lunch tin, I'd already held the funeral.
+- Pop it by the flour. The knots {v} ties! It looks like a roast for twelve.
+- It's from {v}, and you got it here without a dent. Sit, {m}, that earns the deep plate.
+- {v} wrapped it in paper from my bakery. Recycling, but with good taste.
+@ invita
+- {v} wants to see me? Will there be food? Never mind, I'll bring it.
+- Tell {v} yes. And tell him not to cook. Not even to try.
+- How lovely, {m}! How many of us at {v}'s? I'll cook for triple, so it's just enough.
+- Message from {v} received, kupo. I'll write it on my apron, that's where I never forget.
+@ perdidos
+- the lucky ladle
+- the lid of the little pot
+- the Sunday apron
+- the pepper mill
+@ recado_paquete
+- This parcel is for {v}. It's wrapped in three cloths, so it'll arrive warm if you don't dawdle.
+- Would you take this to {v}? Don't tip it, don't shake it, tell it no sad news. It curdles.
+- {v} hasn't been round for two days. This parcel is the cure, {m}.
+- Here, for {v}. If he asks, I'm not being nice. I made too much on purpose, kupo.
+@ recado_perdido
+- I can't find {o}. I've looked in the pot, under the pot and in the other pot.
+- Tragedy, {m}: I've lost {o} somewhere in town. I've been cooking in mourning all morning.
+- I went out to shake the tablecloths and came home without {o}. Could you look around town?
+- Without {o} this isn't a kitchen, kupo, it's just a hot room. Help me look?
+@ recado_recoger
+- I need {c}. Don't ask which dish it's for, I haven't decided either.
+- Could you find me {c} out there? I can't leave the onions alone, they fall in with bad company.
+- I have half of a brilliant idea, {m}. The other half is {c}.
+- Give me {c} and a bit of a flame and I'll work a miracle, kupo. I've got the flame.
+@ recado_charlar
+- Tell {v} and {w} there's stew to spare today. They bring a plate and an appetite, I do the rest.
+- Talk to {v}, then to {w}, {m}. Someone has my baking dish, and I want to know who sweats.
+- Ask {v} and {w} if they want it with onion. If they say no, ask again, slower.
+- I need {v} and {w} to taste something new. You tell them, kupo. When I go, they hide.
+@ recado_pollito
+- The Paissa chick has got out! It was snug in its basket, I blinked, and off it went.
+- I was minding a Paissa chick and turned round to salt the water. One second, {m}! After it!
+- There's a Paissa chick on the loose with half my bun in its beak. Forgive the bun, fetch the chick, kupo.
+- The chick went out the back door. It runs in zigzags, like a croquette late for work.
+@ recado_espera
+- All done? No? Don't fret, I once served something half-cooked too. Once.
+- That's still raw in the middle, {m}. Give it another turn around town.
+- I'll put some water on to boil. It always makes the waiting look shorter.
+- No rush. Well, a pinch of rush. Fine, two handfuls of rush, kupo.
+- My errand needs a few more minutes on the heat. Sandwich to keep you going?
+@ recado_gracias
+- Done, and done to a turn! Come here, I'm feeding you, and I won't hear no.
+- Errands turn out like good bread with you: crusty and right on time.
+- Thank you, {m}. I owe you one, and I always pay up to the rim of the plate.
+- I just breathed such a big sigh of relief that a burner went out, kupo.
+- Not one spill, not one fright. I'd make you kitchen hand if you could stop nibbling.
+- Now I can stop nervously stirring. There's been nothing in that pot for a while.
+- I'd clap, but I've got my oven mitts on. Imagine it, only fluffier.
+- That's a weight off me. Off my heart, I mean. The tummy I work on daily.
+@ objeto1
+- It smells of pizza, cough syrup and Pukla's scarf. All at once.
+- The basil has a little sign: "do not mention the mint". Something happened here.
+- I touched the rosemary and now my paws smell like Sunday. I'm never washing them.
+@ objeto2
+- Two cups poured, and one of them is mine. How long has he known I was coming?
+- The sugar bowl is very heavy. There's sugar in it. Underneath, emergency sugar.
+- A biscuit stared me down from its plate. I won't say who won. Yum.
+@ objeto3
+- Instead of numbers it says "bread", "broth", "snack" and "other snack".
+- It goes tick, tock, munch. I could swear it went munch.
+- It runs fast. Or maybe the rest of us are just late for supper.
+@ charla c01
+N: Do you know why I taste everything twice, {m}?
+M: Because you're hungry?
+N: The first spoonful goes to the tongue, and the tongue is a drama queen. The second is for me.
+N: I trusted the first one once, and served salted custard at a birthday party.
+? Were they angry?
+N: They ate it out of politeness. It was the saltiest silence of my career.
+? I only ever taste once
+N: Then you only get half the news. Here, second spoonful. See?
+M: It tastes different!
+@ charla c02
+N: Meet Bubbles, my sourdough starter. Say hello, he's feeling delicate today.
+M: Hello, Bubbles. Why does he go "blub"?
+N: He likes you. He gave Moppo a silence that still stings.
+N: He eats flour every twelve hours and can't abide draughts or trumpets.
+? Shall we make him a little hat?
+N: He has one, crocheted. I take it off for visitors, or he puts on airs.
+? What if he grows too big?
+N: Happened once. I went to bed, and in the morning he was in the hall, looking for breakfast.
+M: Same thing happens to me.
+@ charla c03
+N: I challenged Mogferro. I'd make pancakes, he'd eat them. First to stop was the loser.
+M: Who won?
+N: The flour ran out. Then the eggs. Then I improvised with things I'd rather forget.
+N: Three hours in he said "nice starter" and helped me wash up. That's playing dirty!
+? Next time he should cook
+N: He made me an omelette once. I had to split it with his chisel.
+? My money's on Mogferro
+N: Treason in my own kitchen! You're forgiven, but today you slice your own bread.
+@ charla c04 cuando=invierno
+N: Have you seen the snowman? Someone gave him my best carrot for a nose.
+M: It looks very elegant on him.
+N: Terribly elegant. That's why I let him keep it. I just pop out daily to check it's crisp.
+N: Yesterday he looked cold, so I gave him broth. My mistake. He's a shorter snowman now.
+M: At least he ended up nice and warm, kupo.
+@ charla c05
+N: I've found out who's eating my lettuces. A snail. Arrives at six, leaves at nine.
+M: Will you throw him out?
+N: He's punctual, he chews slowly and he never says "less salt"! He's my best customer.
+? He needs a name
+N: Sir Patience. He has a table reserved under the cabbage.
+? What about your lettuces?
+N: I planted one row for him and one for me. He eats mine, of course. Fine palate.
+@ charla c06
+N: A traveller came in yesterday and said three words we do not say in this house.
+M: Which ones?
+N: Come closer. "I'm not hungry". Two saucepans fell off the wall.
+N: I gave him a plate just to smell. He left four hours later, more or less rolling.
+? What if it's ever true?
+N: Then we use a small plate. We're not savages.
+? I'm not hun...
+N: Don't you dare! There are saucepans present!
+M: ...gry enough for two plates, I was going to say.
+@ charla c07 cuando=lluvia
+N: Hear that? Plink, plonk, plink, plunk. The kitchen roof leaks, and every drip has its own pot.
+M: It's beautiful!
+N: That's what Momimo said. I'm forbidden to mend the roof until he finishes the piece.
+? What's it called?
+N: "Broth in B flat". The chorus alone has filled two washtubs.
+? I'll help you with the roof
+N: You're a ray of sunshine, and we need one. But wait for the big saucepan bit, it's gorgeous.
+@ charla c08
+N: Serious question, {m}. Who decided that pudding goes last?
+M: Wasn't it you?
+N: Certainly not! Kupalo looked it up in four books and got stuck reading something else.
+? Pudding should always go first
+N: I tried it one day. By the time the soup came, the whole dining room was snoring.
+? Pudding goes in the middle
+N: Custard between two stews... That's monstrous. Let me write it down.
+? Pudding first and pudding last
+N: You don't want a meal, you want a pair of cake brackets. And I respect that.
+@ charla c09
+N: From the window table you can see the whole town go by. I've no need of a newspaper.
+N: At ten, Pomkin goes that way. At one minute past ten, Pomkin comes this way.
+M: And Mogtaro?
+N: Mogtaro goes past four times, always in the same direction. I can't work out how.
+? I want that table!
+N: Then smile. Whoever sits there is working as my shop window.
+? Who sits there the most?
+N: A cat that belongs to nobody. He pays by letting himself be looked at.
+@ charla c10 cuando=noche
+N: Shh. Last night I heard noises in the pantry. Crunch, crunch, then a sigh.
+M: A ghost?
+N: I grabbed my rolling pin, threw open the door and... it was me!
+M: What do you mean, it was you?
+N: A mirror Momimo gave me. Mind you, half a pie was missing behind it.
+M: Mirror Pukla must have been hungry, kupo.
+@ charla c11
+N: I've invented a dish and it has no name. Potato, courage and an accident with the paprika.
+M: What colour is it?
+N: Warning.
+? Potato Dragon
+N: I love it! Mogtaro will order it just so he can say he defeated it.
+? The Accident
+N: Honest and elegant. Relikupo will say it with his little finger in the air.
+? Potatoes with stuff
+N: Dearest, nobody would ever order that, but they'd feel very safe eating it.
+@ charla c12
+N: I took a holiday once, you know. A whole morning.
+M: What did you do?
+N: Went to the beach, saw all that sand and thought: breadcrumbs. I had a towel coated in no time.
+? Resting takes practice
+N: So says Mogferro, who rests by chewing. I'll try it Tuesday, from three to quarter past.
+? Was the towel crispy?
+N: Golden on the outside and very beachy in the middle. A triumph.
+@ charla c13 amistad=1
+N: Today you learn to chop an onion. First rule: it can smell fear.
+M: And the second?
+N: Cry without shame. In this kitchen crying is part of the trade.
+M: I'm crying already and I haven't touched it.
+? What if I cover my face?
+N: Mogferro does it in a helmet. Lovely chopping, but then he can't find the onion.
+? I'll think of sad things
+N: Other way round! Think of croquettes. That way you cry and smile at once.
+@ charla c14 amistad=1
+N: This notebook is secret. I write down what each neighbour likes and what he says he likes.
+M: Isn't that the same?
+N: Relikupo always asks for "something light". Page twelve: fried custard toast. Underlined, kupo.
+? What does my page say?
+N: "Says no more, thank you. Count to three. Serve."
+M: One, two...
+? And the mayor's page?
+N: "Asks for a golden tablecloth. Happy as long as someone sits across from him."
+@ charla c15 amistad=1 cuando=verano
+N: Three new ice creams: watermelon, honey and one called "let's see what happens".
+M: And what happens?
+N: Pomkin ate it in eight seconds and then stood still for eight more. I'd never seen him stop.
+? "Let's see what happens", please
+N: It's lemon and pepper. Don't worry, your ears will come back down by themselves.
+? Watermelon, please
+N: I left the pips in. They're a surprise and a sport.
+@ charla c16 amistad=1
+N: I've had a written complaint: "portions of excessive size".
+M: Who from?
+N: Anonymous. Although it does have a date, a century and a catalogue number.
+M: Oh dear. What will you do?
+N: Act on it, of course. I got him a bigger plate, so the portion looks small.
+@ charla c17 amistad=1
+N: Moppo dreams of a fountain with his own face on it, spouting water from the mouth.
+M: What do you think?
+N: Waste of a good spout. I suggested consommé.
+? Consommé for the whole town!
+N: Exactly! With croutons bobbing about like little boats. Moppo said he'd decree it slowly.
+? It'd go cold in no time
+N: Already solved: a little stove under the chin. Rosy cheeks, too. A great improvement.
+@ charla c18 amistad=1 cuando=otono
+N: I've grown a pumpkin so big I gave it a letterbox.
+M: Does it get any post?
+N: Pomkin left it a leaflet. And Mogtaro climbed inside and took an hour to find the way out.
+? What will you do with it?
+N: Soup. Then pie. Then apologise to the town for all the soup and pie.
+? Let's live in it!
+N: A house where you can lick the walls... Don't give me ideas, {m}, I'll start packing.
+@ charla c19 amistad=1
+N: I let Momimo write yesterday's menu. Never again.
+M: What did he put?
+N: "Stew for you, fish with a swish and pie on the sly". They all came to hear it. Nobody ordered.
+? It sounds delicious
+N: Sounds, yes! Then I had to work out what "fish with a swish" was. I served it very fast.
+? Now you do a rhyme
+N: Me? Let me see. "Mash... in a flash". There, I'm retiring from poetry.
+@ charla c20 amistad=2
+N: This ladle was my grandma Puklina's. She used to measure people with it.
+M: People?
+N: You'd turn up at her door and she'd say "this one's two short". And in they went.
+N: I was always one short. I think she just wanted me to stay a bit longer.
+? How many short am I?
+N: Turn sideways. Let's see... One. You're always going to be one short, {m}.
+? Was she as bossy as you?
+N: I'm the mild version. She used to scold the clouds, and they'd move.
+@ charla c21 amistad=2 cuando=noche
+N: Stay a minute. There's nobody left to give orders to.
+M: Are you all right?
+N: I'm fine. It's just that the kitchen goes quiet about now, and I go on counting plates.
+? Count mine
+N: One. And mine makes two. Well, look at that, we're a night shift.
+? Shall we do the dishes?
+N: I'll wash, you dry. If anything breaks, we call it a mosaic.
+M: Pukla... I've dropped a mosaic.
+@ charla c22 amistad=2
+N: Kupalo hasn't lifted his nose out of a book for two days. I made a plan to get him to eat.
+M: A trap?
+N: A treatise: "On Broth and Its Mysteries". Every page is a very thin pancake.
+? Did he eat it?
+N: He read it. Twice. Then he bit into a footnote by accident. Victory!
+? I bet he found mistakes
+N: He spotted a misprint on page nine. It was a raisin.
+@ charla c23 amistad=2
+N: Ears down, this is confidential. Mogferro mended my big pot.
+M: That's so sweet!
+N: It turned up on my doorstep without a single dent. There was a note inside: "hungry".
+N: I made him stew for twelve. The pot came back washed, not one word. That's how we talk.
+? So you're friends
+N: We're a cook and a bottomless pit. But yes, kupo. The lifelong kind.
+? Is the rivalry over?
+N: Never! Tomorrow I'm making meatballs the size of an anvil. Let's see who blinks.
+@ charla c24 amistad=2
+N: Want to hear a dream? I'd like a cauldron with wings, to fly supper from town to town.
+M: What if it tips over?
+N: Raining stew. A treat for all, unless you've got washing on the line.
+N: Mogtaro has offered to be the pilot.
+? Not Mogtaro!
+N: That's what I told him, with more butter. He'll be lookout. The kind that faces backwards.
+? Will you take me?
+N: You'll be up front with the ladle. Somebody has to shout "tower!" in time.
+M: Toweeer!
+@ charla c25 amistad=3
+N: Do you know what my trouble is, {m}? Nobody ever asks me to supper.
+M: Nobody?
+N: They're too shy. "What if he doesn't like it?" And me, who adores toast burnt by someone else.
+? Come and have supper with me
+N: Really? And I bring nothing? Not even a small soup? All right. All right. I'll sit on my hands.
+M: There'll be toast. Very burnt.
+? Have you told them?
+N: No, because I know I pull an exam face. I'm practising a new one. Look. Less scary?
+M: A tiny bit less.
+@ charla c26 amistad=3
+N: There's a stew that isn't on the menu. I make it when someone comes in with droopy shoulders.
+M: What's in it?
+N: Whatever there is. The trick is to make it slow, so they've got time to talk.
+N: One evening Moppo came in without his trumpet voice. He said the square felt too big for him.
+? What did you tell him?
+N: To hold the spoon. Next day I put four tables out in the square, and it wasn't so big.
+? Do you ever make it for you?
+N: For one, it always sticks. You'll have to come round and get in my way.
+@ charla c27 amistad=3
+N: I framed the only bad review I ever got. A very grand gourmet, just passing through.
+M: What does it say?
+N: "Noisy kitchen. The cook asked me if I was sleeping well. He called me dumpling."
+M: But those are the best bits!
+N: Read the bottom, where the writing goes wobbly. "Had four helpings." Four, kupo!
+@ charla c28 amistad=4
+N: I've been saving something for you. A new dish. It has your name.
+M: It's called "{m}"?
+N: I threw it out six times, because it wasn't like you. The seventh smelled like you coming in.
+? What do I smell like?
+N: Like outdoors, bread and "what's for supper?". It's a very specific smell, don't laugh.
+? Is it spicy?
+N: Only a bit, right at the end, once you've let your guard down. As I say, a portrait.
+? Can I taste it twice?
+N: Oh, {m}. That's the loveliest thing anyone's ever said to me with their mouth full.
+@ charla c29 amistad=4
+N: One winter I caught a cold and everything lost its taste. For a whole week.
+M: How did you cook?
+N: From memory, watching faces. If Mogferro closed his eyes, it was good.
+N: I never told a soul. A cook who can't taste is just a fellow walking a spoon round a pot.
+? I'd have tasted for you
+N: I know. That's why I'm telling you. You're my reserve tongue now, apron and all.
+? How did it come back?
+N: With a tangerine. I peeled it for no reason, and suddenly it was orange all the way in. I wept on it.
+@ charla c30 amistad=5
+N: Shut the door, {m}. And the window. I'm going to tell you about my very first soup.
+M: Was it tasty?
+N: It exploded.
+N: The lid was on too tight, I panicked and pushed it tighter. We had chickpeas in the curtains till April.
+N: I tried to hand back my apron. Grandma tasted what was dripping off the lamp. Twice. "Needs salt."
+? So that's why you taste twice
+N: The bit about the dramatic tongue is for customers. The second spoonful is hers.
+? Who else knows?
+N: You and the lamp. And the lamp has never said a word, kupo.
+@ historia 1 inicio
+N: Disaster, {m}! I found my grandma Puklina's notebook behind the oven.
+M: But that's good news!
+N: It was. I opened it at the window to shake off the soot, and a very rude gust came by.
+N: Her Long Table Stew was in there. I haven't tasted it since I was this tall. Turnip height.
+M: And the pages?
+N: Flying all over town. Will you help me find them? If they smell of bay leaf, they're ours.
+@ historia 1 espera
+- Look among the bushes, {m}. My grandma's papers always did like the shade.
+- Any more pages turned up? I've cleared the table and my nerves are on high heat.
+@ historia 1 fin
+N: Now it reads all in one go! And the onion no longer turns up whole in the dessert.
+M: What does the last one say?
+N: "And now, the most important thing..." And then a broth stain. A stain, Grandma!
+N: Well. The rest is readable. We'll find the ending with a spoon, kupo.
+? We'll make up the missing bit together.
+N: Together? That suits me. If it goes wrong we split the blame, and it's less each.
+? Stick flowers over the stain and be done with it.
+N: Flowers! They hide a stain and cheer up the notebook. Take a few, I've got some to spare.
+@ historia 2 inicio
+N: I've read that recipe so often my mouth tastes of ink. And we have a problem.
+M: The stain?
+N: Another one. It wants "vegetables from a garden where someone laughs". The market ones are so stern.
+M: I laugh a lot in my garden. Mostly when I fall over.
+N: Then that's exactly the one! Harvest some for me, {m}, and I'll get the big pot out.
+@ historia 2 espera
+- How's that harvest coming? Remember to laugh on it a little.
+- The big pot is out. It takes up so much room I'm cooking from the hallway.
+@ historia 2 fin
+N: Look at that colour. This isn't a harvest, {m}, it's a party with soil on.
+N: I'll do one little test ladle. Smells the same. Bubbles the same. Now then...
+M: Does it taste the same?
+N: No. I tried it twice, and once more just in case. It's good, but it isn't the one.
+M: It must be whatever's under the stain.
+? That bite on the handle is yours, isn't it?
+N: From when I was teething! What an eye you have. Here, for sweets.
+? Relikupo should come and try it.
+N: I've already put a plate aside. And if I hear it needs salt, I'm putting the critic in the glass case.
+@ historia 3 inicio
+N: I've been arguing with a broth stain for days. Held up to the light, I can read a little.
+M: And what does it say?
+N: "Don't make it on your own". A lifetime of cooking for others, and that's what Grandma tells me.
+N: So we need another pair of hands. Yours, for example. They're clean. Nearly.
+M: Me? Cook?
+N: Cook some dishes, {m}, whatever comes out. I want to see how it's done by someone who isn't me.
+@ historia 3 espera
+- You cook, I'll just watch. Not a word from me. Turn it down a bit. I said nothing!
+- Burnt something, did you? Splendid, that's character. Keep going, kupo.
+@ historia 3 fin
+N: Give it here, let me taste. Once... Twice...
+M: Is it bad?
+N: It's lopsided and there's a fright of pepper in it. And I can't stop eating it.
+M: Pukla, are you crying?
+N: It's the onion. Yes, I know there's no onion in it. Hush and pass me the bread.
+N: The bread! Look, if you rub with the crumb, the stain lifts. Here it says... "chair"?
+? Maybe you have to cook it sitting down.
+N: Me, sitting? In a kitchen? What a fascinating outrage, kupo.
+? Maybe your grandma was one chair short.
+N: Grandma used to say chairs feed people too. I thought she was going dotty. Here, for listening.
+@ historia 4 inicio
+N: I've got all of it, {m}. "The most important thing: there mustn't be one empty chair."
+M: That's why it's the Long Table Stew!
+N: There I was hunting for some rare spice, and all it needed was people making a racket.
+N: Well, a racket they shall have. I've pushed all the tables together in one long row.
+M: Who are we sitting there?
+N: The town! I'll light the fire, you go and invite the neighbours to the banquet. And no snacking first!
+@ historia 4 espera
+- I ran out of table, so I took a door off its hinges. Don't leave it empty, {m}, invite more neighbours.
+- Are they saying yes? Tell them there's stew, bread and a sweet thing I refuse to discuss.
+@ historia 4 fin
+N: What a din, kupo! Mogferro's on his second loaf and Moppo has brought his own chair.
+M: Pukla, there's one empty chair.
+N: There can't be. I counted the plates, the spoons, the neighbours... Whose chair is that?
+M: Yours. You're always standing up.
+N: Well, somebody has to serve, and I... Did you put that plate there for me?
+N: One spoonful... Two... This is it, {m}. This is Grandma's. It tasted of this, of sitting down together.
+N: Here, this was mine and now it's yours. Don't thank me, it'll go cold. You sit here, next to me.
+? Mogferro can cook the next banquet.
+N: Mogferro! We'll be eating sandwich sandwiches. You know what? I fancy somebody else doing the dishes.
+? Let Kupalo measure how much noise we made.
+N: Measure away! And if it won't fit in the notebook, just write "lots" and come to dinner.
+
+@ historia 1 paso 2
+N: All four! Hand them over. Oh. Oh, no. Grandma never numbered her pages.
+M: So how do we know which goes first?
+N: By cooking with your head. You line them up and I'll stare at you very hard.
+
+@ historia 1 orden
+- "First of all, wash your paws. Both of them."
+- "Chop the onion and cry as much as it takes."
+- "Into the pot it goes, over a tiny flame."
+- "Now, yes: the broth, until it covers everything."
+- "And don't lift the lid. I can see you."
+
+@ historia 1 eco
+- Remember how we were going to make up the end of the stew? I've got three endings now. They all have garlic.
+- I still have the flower we stuck over the stain. The notebook smells of meadow and broth these days.
+
+@ historia 2 paso 2
+N: What vegetables! This carrot is laughing. Or it's crooked. Either will do.
+N: One thing's missing: Grandma's wooden ladle. Relikupo has it in a glass case, spotlight and all.
+M: Will you be allowed to borrow it?
+N: Not me, I once stirred a coffee with a relic. You ask, {m}.
+
+@ historia 2 habla 2
+N: Puklina's ladle? Item 41. Olive wood, one bite on the handle. Magnificent.
+M: Can we borrow it? It's for a stew.
+N: For a STEW? ... For a stew. Of course. It's a ladle. I forget, sometimes.
+N: Take it. And bring it back dirty, please. It hasn't been dirty in thirty years.
+
+@ historia 2 eco
+- Ever since you spotted my bite on the ladle, I show it to everyone. It's my finest set of teeth.
+- Relikupo came to try the stew. Said "correct" and had two more helpings. That's dancing, for Relikupo.
+
+@ historia 3 paso 2
+N: Three dishes! Before I dip a spoon in, a question. It was in the margin, in telling-off handwriting.
+
+@ historia 3 acertijo
+N: "What's the last thing that goes in the pot, even if you can't see it?"
+? The time you spent beside it.
+N: ... Yes. That's what it says. "The time." Oh, Grandma and her ways. Give me a second.
+? The salt.
+N: Salt goes in halfway! Leave it to the end and you salt the plate, the tablecloth and the guest. Again.
+? A bay leaf.
+N: Bay goes in early and leaves before serving, like Mogtaro when there's washing up. Think.
+? The fire.
+N: Put the fire in the pot? Mogferro did that once. Once. No.
+
+@ historia 3 eco
+- I tried cooking sitting down, like you said. I burned the rice, but how beautifully I burned it.
+- I counted the chairs at home. Seven pots and two chairs. I've done something backwards, {m}.
+
+@ historia 4 paso 2
+N: Five mouths confirmed! And here's my table, bald as an egg.
+N: Grandma never served a plate without flowers in front of it. She said hunger comes in through there too.
+M: How many do we need?
+N: Four wildflowers. Ones you can see from the far end, this table is half a street long.
+
+@ historia 4 eco
+- Mogferro's already planning the next banquet. I've been asked whether bread gets tempered. I can't wait.
+- Kupalo measured the noise at the banquet. The table says "lots, kupo". I've framed the page.
+
+@ recado_rastro
+- Somebody's pinched {o}! Look, look: the little thief left tracks. Follow them, I've got broth on the stove.
+- {o} has walked off, and not on its own legs. The tracks start right out there, {m}. Run!
+
+@ recado_reparar
+- I came past with the big pot and took something down with me, {m}. {c} would fix it. Patch it up for me?
+- There's something broken out in the street and it hurts to look at. Take {c} and make it good as new. Snack's on me.
+
+@ recado_esconder
+- I'm minding three little ones and they're playing hide and seek. I've been counting for an hour, and I only wanted to count chickpeas.
+- The kids are hiding and the sponge cake's getting cold. Look behind the trees, {m}, you can hear them giggling.
+
+@ recado_caliente
+- Soup for {v}! It's boiling and I want it to arrive boiling. No chats, no mushrooms, {m}, straight there!
+- This stew is for {v}. Out of the pot it stays hot for about one long sigh. Fly!
+
+@ recado_trueque
+- {v} has a spice of mine and won't let go of it for free. The price is {c}. Will you do the swap? I'd end up giving dinner away.
+- I've struck a deal with {v}: {c} for a very fine saucepan. You take the one and bring me the other.
+
+@ testigo
+- A case? Of course I saw something. A cook is always looking out the window, so nothing sticks.
+- Come closer, this needs saying quietly, like when there's cake left over.
+
+@ confiesa
+- All right, all right, it was me. But my apron was clean, let the record show.
+- Oh! You've caught me with my paws in the dough. And for once that's not a figure of speech.
+
+@ niega
+- Me? I was busy arguing with a pan of onions! Ask it, it still holds a grudge.
+- Certainly not! When I do something, it smells of garlic. Do you smell garlic? Well then.
+
+@ caso 0 inicio
+N: {m}, don't touch a thing! This is the scene of a crime. And of a dessert.
+N: Last night I left a pompom cake on the windowsill. Today there's a plate, there's doubt, and there's no cake.
+M: The whole thing?
+N: The whole thing! And the thief washed the plate. Who steals a cake and does the dishes? It's keeping me up at night.
+N: Look for clues, ask the neighbors and bring me a name. I'll stay here and guard the custard.
+
+@ caso 0 fin
+N: To give it to the village's little ones? And you couldn't just ask me?
+N: ... Fine, I was asleep, and I snore. Next time we'll bake it together. And it'll be bigger.
+N: Good work, {m}. Here, and stop looking at my custard.
+@ historia termas 1
+N: Aaah. Know what this is, {m}? A broth. And we're the vegetables.
+M: Which vegetable am I?
+N: A little turnip. Soft, honest and from a good family.
+M: That's the nicest thing anyone's ever said to me underwater!
+N: Ten more minutes and you're done to a turn. Don't overdo it, or you'll fall apart.
+@ historia termas 2
+N: I brought my spoon. I take it everywhere. Don't look at me like that.
+M: Are you going to taste the water?
+N: I already did. Needs salt, and there's too much duck in it.
+M: Quack! It says there's too much of you.
+N: Cheeky. I like it. I'm saving that one a crust of bread.
+@ historia termas 3
+N: I'm always on my feet in the kitchen, {m}. There isn't one pot to watch in here.
+M: Do you miss it?
+N: A bit. I laid a cloth over it so it won't feel lonely.
+M: I'll tell it tomorrow that you asked after it.
+N: Tell it I'll be back before it boils. Well... tell it I'll be back.
+@ termas
+- A good bath is like a good stew: low heat, and keep the lid on.
+- Even my bad habits are going soft. And those were tough ones.
+- You have to eat something afterwards. That's not advice, that's a prescription.
+- No splashing, you'll split the sauce.
+- Smell that? Me neither. First time in years nothing of mine is burning.
+- If anyone asks, I'm marinating.
+@ charla c31 cuando=termas
+N: Been up to the hot springs yet, {m}? Your fur looks like it has.
+M: Is it that obvious?
+N: You've got a face like custard. That's a compliment.
+? Will you come with me one day?
+N: Only if I'm in charge of the snacks. Bathing hungry is like sleeping standing up.
+? What do you eat afterwards?
+N: Something warm, with a spoon. And then, silence. Silence is nourishing too.
+@ charla c32
+N: You've got bags under your eyes, {m}. Do you sleep at all?
+M: I sleep... in bits.
+N: You eat peanuts in bits. Sleep is a full sit-down meal. Lie-down, even.
+? I promise to sleep eight hours
+N: That's what I like to hear. If you can't drop off, count dumplings. I've never got past forty.
+? But there's so much to do
+N: And there'll be more tomorrow. The to-do list never runs out. You do.
+@ historia picnic 1
+N: Clean blanket, fresh bread and you. Banquets have been thrown with less, {m}.
+M: Did you bring anything from the kitchen?
+N: Not me. The basket did, it has a mind of its own. Look: it brought pie.
+M: What a clever basket!
+N: I raised it myself. Eat up: food counts double when you're sitting on the grass.
+@ historia picnic 2
+N: When I was little I burned my first stew, {m}. All of it. Even the spoon.
+M: What did you do?
+N: I carried it out to the meadow and called it a "smoked picnic". Everyone had seconds.
+M: Was it really good?
+N: It was awful. But it was sunny and there were lots of us. That fixes any dish.
+@ picnic
+- There's no ceiling out here, so I can pile the plates higher.
+- Chew slowly. The grass won't grow that much.
+- If it falls on the blanket, it's still yours. If it falls on the grass, it's the meadow's.
+- I put a little leaf on top. Decoration. And vegetables.
+@ historia hoguera 1
+N: This is the one about the pot that talked. It boiled at night, with the fire out.
+M: Out?
+N: Stone cold. And it whispered, very softly: "liiid... liiid...".
+M: Who dared to look?
+N: My grandma. She crept up, shaking, and put the lid on.
+M: And then?
+N: The pot said "thank you". I've always covered my pots since. It's only polite.
+@ historia hoguera 2
+N: One winter there was a single potato left in the whole town. One.
+M: Who got it?
+N: I put it in the middle of the table. Everyone said they weren't hungry. Liars, all of them.
+M: So it just stayed there?
+N: Three days. On the fourth it sprouted. So we planted it.
+N: Every soup you've ever had at my place comes from that potato, {m}. Every one.
+@ hoguera
+- Those embers are begging for a frying pan. I only repeat what I hear.
+- Turn the stick as you toast. Round and round. Like with fussy customers.
+- The fire and I go way back. It owes me two eyebrows.
+- Cold? That's just hunger in disguise.

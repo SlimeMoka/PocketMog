@@ -54,6 +54,10 @@ public static class BazaarGearCatalog
         g.Def = Stat(b.Def);
         g.Hp = Stat(b.Hp, 4);
         g.Luck = Stat(b.Luck);
+
+        // Si está templada, el temple va sobre las estadísticas nuevas.
+        g.Raw = null;
+        ForgeCatalog.Apply(g);
     }
 }
 

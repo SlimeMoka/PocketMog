@@ -45,7 +45,7 @@
     "skill.p_calm": "Tough leaves",
     "skill.p_calm.desc": "Pests do half the damage and slow growth half as much.",
     "skill.p_hunter": "Bug hunter",
-    "skill.p_hunter.desc": "Every 8 bugs squashed gives you 1 sack of fertilizer, and shaking the tree gives one more harvest.",
+    "skill.p_hunter.desc": "Every 8 bugs squashed gives you 1 sack of fertilizer, and shaking the tree gives one more harvest (up to 3).",
     "skill.p_guardian": "Garden guardian",
     "skill.p_guardian.desc": "Pests no longer lower harvest quality and, when Bug Smash ends, every plot is cleaned.",
 
@@ -60,11 +60,11 @@
     "achv.garden_tree_10": "Tree shaker",
     "achv.garden_tree_10.desc": "Play Shake the Tree 10 times.",
 
-    "garden.pests": "Pests: {0} bugs",
+    "garden.pests": "Pests, bugs: {0}",
     "garden.pests_short": "Bugs: {0}",
     "garden.pests_hint": "Bugs slow the plant down, hurt it and lower its quality.\nClick the plot to grab the hammer.",
     "garden.arrange": "Move decorations",
-    "garden.arrange_tip": "Drag decorations around the garden scene and they stay where you drop them. The fence, path and lights don't move.",
+    "garden.arrange_tip": "Drag decorations around the garden scene and they stay where you drop them. There's a meadow at each side: take a decoration to the edge and the view moves along. The fence, path and lights don't move.",
     "garden.arrange_hint": "Drag decorations with the mouse. Right click one: back to its usual spot. Press Done when finished.",
 
     "garden.compost_title": "Compost bin",
@@ -73,9 +73,9 @@
     "garden.compost_full": "It's full: collect the fertilizer so it keeps making more.",
     "garden.compost_click": "Click to collect the fertilizer",
     "garden.compost_wait": "No fertilizer ready yet",
-    "garden.compost_got": "You collected {0} sacks of fertilizer (you now have {1}).",
+    "garden.compost_got": "Fertilizer sacks collected: {0} (you now have {1}).",
     "garden.compost_none": "The compost bin has no fertilizer yet. The next sack will be ready in {0}.",
-    "garden.compost_nobin": "You don't have a compost bin. Find one in Decorations, in the Compost bin slot.",
+    "garden.compost_nobin": "You don't have a compost bin. Find one in Decorate, in the Compost bin slot.",
     "garden.compost_collect": "Collect fertilizer ({0})",
     "garden.compost_next_short": "Fertilizer in {0}",
     "garden.compost_tip": "The compost bin makes 1 sack of fertilizer every {0} and holds up to {1}. It works with the game closed too.",
@@ -102,9 +102,9 @@
     "pest.hud": "Bugs: {0} · Clean: {1}/{2} · {3} s",
     "pest.friend": "Friend!",
     "pest.clean": "Clean!",
-    "pest.result": "You squashed {0} bugs and cleaned {1} of {2} plots.",
-    "pest.result_fert": "Bug hunter: +{0} sacks of fertilizer.",
-    "pest.result_friends": "You hit {0} ladybugs... poor things!",
+    "pest.result": "Bugs squashed: {0}. Plots cleaned: {1} of {2}.",
+    "pest.result_fert": "Bug hunter: fertilizer sacks +{0}.",
+    "pest.result_friends": "Ladybugs hit: {0}... poor things!",
     "pest.result_guardian": "Garden guardian: every plot has been cleaned.",
 
     "tree.title": "Shake the Tree",
@@ -114,10 +114,10 @@
     "tree.wait": "The tree is still recovering. Come back in {0}.",
     "tree.go": "Shake it, kupo! Push in time and catch the fruit in the basket.",
     "tree.rotten": "Yuck!",
-    "tree.result": "You caught {0} fruits ({1} golden).",
+    "tree.result": "Fruit caught: {0} (golden: {1}).",
     "tree.result_basket": "To the basket: {0}",
     "tree.result_none": "Not enough for a harvest. Next time!",
-    "tree.result_rotten": "And {0} rotten ones... so dizzy!"
+    "tree.result_rotten": "And rotten: {0}... so dizzy!"
   },
   "Phrases": {
     "h_pests": [

@@ -61,6 +61,14 @@ public static partial class UiKit
         dl.AddText(ImGui.GetFont(), px, at, col, text);
     }
 
+    /// <summary>El nombre de una barra dentro de una escena, del tamaño de la letra de la ventana. <paramref name="ax"/> y <paramref name="ay"/>: qué parte del texto va en el punto (0 principio, 1 final).</summary>
+    public static void BarName(Vg v, Vector2 at, float ax, float ay, string text)
+    {
+        var px = ImGui.GetFontSize() * 0.94f;
+        var size = ImGui.CalcTextSize(text) * 0.94f;
+        WriteOutlined(v.Dl, text, px, v.P(at) - new Vector2(size.X * ax, size.Y * ay), Vg.Col(255, 248, 226), Vg.Col(24, 20, 40, 230), 1.3f * S);
+    }
+
     /// <summary>Texto con reborde oscuro alrededor, para leerse encima de cualquier dibujo.</summary>
     public static void WriteOutlined(ImDrawListPtr dl, string text, float px, Vector2 at, uint col, uint edge, float thick)
     {

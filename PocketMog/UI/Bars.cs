@@ -92,6 +92,8 @@ public static class Bars
         var vg = new Vg(dl, pos + new Vector2(size / 2), size / 40f);
         if (Catalog.Get(id) is { Kind: ItemKind.Skin } or { Kind: ItemKind.Title })
             SkinIcon(vg, id, time, look);
+        else if (Catalog.Get(id) is { Kind: ItemKind.PaissaSkin })
+            PaissaPainter.Draw(vg.At(new Vector2(0, 17), 0, 0.48f), PaissaPainter.Pose.Idle, time, false, 0, null, 0, id);
         else
             ItemPainter.Icon(vg, id, time);
         dl.PopClipRect();

@@ -32,8 +32,18 @@ public sealed partial class MainWindow
     private GardenView GardenScene => gardenView ??= new GardenView(plugin);
 
     /// <summary>La escena del huerto en la columna izquierda. Pulsar una parcela hace lo que toca.</summary>
-    private void DrawGardenScene(Vector2 size)
+    private void DrawGardenScene(Vector2 size, float dt)
     {
+        // El pícnic ocupa el sitio de la escena mientras dura.
+        if (rest != null)
+        {
+            Service.MarkBusy();
+            gardenTry = null;
+            gardenArranging = false;
+            DrawRest(size, dt);
+            return;
+        }
+
         if (tab != GardenTab || gardenSub != DecorSub)
             gardenTry = null;
 
@@ -42,10 +52,26 @@ public sealed partial class MainWindow
             gardenArranging = false;
 
         GardenScene.Arranging = gardenArranging;
+        GardenScene.Big = Config.GardenBig;
+        GardenScene.ShowTown = !Sim.IsEgg && !gardenArranging;
+        GardenScene.TownBlocked = TownBlocked;
         var clicked = GardenScene.Draw(size, gardenArranging ? null : gardenTry);
+        if (GardenScene.BigClicked)
+        {
+            Config.GardenBig = !Config.GardenBig;
+            Config.Save();
+        }
+
+        if (GardenScene.TownClicked)
+            GoToTown("garden");
+
         if (GardenScene.CompostClicked)
         {
             CollectCompost();
+        }
+        else if (GardenScene.PicnicClicked)
+        {
+            GoPicnic();
         }
         else if (GardenScene.TreeClicked is >= 0 and var treeSlot)
         {
@@ -54,6 +80,13 @@ public sealed partial class MainWindow
                 CollectTree(treeSlot);
             else
                 OpenGarden(GrowSub, "trees");
+        }
+        else if (GardenScene.HiveClicked is >= 0 and var hiveSlot)
+        {
+            if (Garden.Hives[hiveSlot].Ready > 0)
+                CollectHoney(hiveSlot);
+            else
+                OpenGarden(GrowSub, "hives");
         }
         else if (clicked >= 0)
             SmartPlot(clicked);
@@ -570,7 +603,7 @@ public sealed partial class MainWindow
     /// <summary>Cuántos bonos de adornos hay activos (de tres) y cuánto baja cada uno.</summary>
     private void GardenBonusCount()
     {
-        var active = BonusRules.Active(Garden.Data.Decor.Values.Where(Garden.IsBoosted));
+        var active = BonusRules.Active(Garden.PlacedDecor.Where(Garden.IsBoosted));
         var text = Loc.T("garden.boost_count", active.Count, BonusRules.MaxItems);
         if (active.Count >= 2)
             text += " · " + Loc.T("bonus.pair", $"{BonusRules.Loss(active.Count) * 100:0}");
@@ -641,14 +674,12 @@ public sealed partial class MainWindow
             ImGui.SameLine();
             if (IconButton(FontAwesomeIcon.Undo, Loc.T("decor.reset")))
             {
-                Garden.Data.Moved.Clear();
-                Sim.Touch();
+                Garden.ResetPlaces();
             }
         }
 
         if (gardenArranging)
             ImGui.TextColored(Gold, Loc.T("garden.arrange_hint"));
-        var decor = Garden.Data.Decor;
         var found = Sim.Profile.Owned.Where(FindCatalog.IsFind).Select(Catalog.Get).OfType<ItemDef>().Where(i => i.Kind == ItemKind.GardenDecor).ToList();
         if (gardenTry != null)
         {
@@ -674,7 +705,7 @@ public sealed partial class MainWindow
                 if (grid.Open)
                 {
                     foreach (var item in items)
-                        DecorCard(grid, item, decor.TryGetValue(slot, out var cur) && cur == item.Id);
+                        DecorCard(grid, item, Garden.IsPlaced(item.Id));
                 }
             }
 
@@ -713,8 +744,18 @@ public sealed partial class MainWindow
 
         void Toggle()
         {
-            PlaceResult(Garden.ToggleDecor(item.Id), true);
+            var before = Garden.Data.Extra?.Count ?? 0;
+            var ok = Garden.ToggleDecor(item.Id);
             gardenTry = null;
+            if (!ok || Garden.Data.Extra?.Count > before)
+            {
+                // Los de más van a los prados: la vista va a enseñar dónde ha quedado.
+                message = ok ? Loc.T("garden.extra_placed") : Loc.T("garden.extra_full", GardenSim.MaxExtra);
+                messageUntil = DateTime.UtcNow.AddSeconds(5);
+            }
+
+            if (ok && Garden.Data.Moved.TryGetValue(item.Id, out var spot) && Garden.IsPlaced(item.Id))
+                GardenScene.ShowSpot(spot.X);
         }
 
         using var id = ImRaii.PushId(item.Id);

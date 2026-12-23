@@ -24,6 +24,24 @@ public static partial class MogPainter
     /// <summary>Ojo brillante: borde oscuro, iris que se aclara por abajo, pupila y dos brillos.</summary>
     private static void Eye(Vg vg, float x, float y, float rx, float ry, uint col, bool fine)
     {
+        if (Vg.Fine && rx * vg.Scale > 2.4f)
+        {
+            // Iris que se ilumina por abajo, pupila y dos brillos dentro de un borde de tinta.
+            var dark = Vg.Mix(Vg.Darken(col, 0.62f), Vg.Col(44, 20, 38), 0.4f);
+            var glow = col == Line ? Vg.Col(214, 134, 90) : Vg.Mix(Vg.Lighten(col, 0.42f), Vg.Col(255, 232, 190), 0.16f);
+            var flat = vg;
+            flat.Flat = true;
+            flat.Ellipse(x, y, rx + 0.35f, ry + 0.35f, dark);
+            flat.Soft(x, y + (ry * 0.42f), rx * 0.92f, ry * 0.62f, Vg.Mix(col, glow, col == Line ? 0.55f : 0.35f), 1, 0.35f);
+            flat.Soft(x, y + (ry * 0.66f), rx * 0.6f, ry * 0.32f, glow, 0.95f, 0.15f);
+            flat.Ellipse(x, y - (ry * 0.02f), rx * 0.46f, ry * 0.48f, Vg.Mix(dark, Vg.Col(18, 8, 20), 0.6f));
+            flat.Soft(x, y - (ry * 0.62f), rx * 0.86f, ry * 0.42f, Vg.Col(24, 10, 26), 0.75f, 0.2f);
+            flat.Ellipse(x - (rx * 0.33f), y - (ry * 0.36f), rx * 0.34f, ry * 0.28f, White);
+            if (fine)
+                flat.Soft(x + (rx * 0.38f), y + (ry * 0.42f), rx * 0.27f, ry * 0.2f, Vg.Col(255, 244, 226), 1, 0.45f);
+            return;
+        }
+
         vg.Ellipse(x, y, rx, ry, Vg.Darken(col, 0.45f));
         vg.Ellipse(x, y + (ry * 0.12f), rx * 0.82f, ry * 0.82f, col);
         vg.Ellipse(x, y + (ry * 0.5f), rx * 0.62f, ry * 0.4f, Vg.Lighten(col, 0.38f));
@@ -46,8 +64,7 @@ public static partial class MogPainter
         DrawTuft(vg, face.Tuft, g, fur, shade, line);
 
         // Hocico claro.
-        vg.Ellipse(lx * 0.5f, hy + 13, 13, 8.4f, Vg.WithAlpha(Pale(fur), 0.6f));
-        vg.Ellipse(lx * 0.5f, hy + 13.4f, 9.6f, 6, Vg.WithAlpha(Pale(fur), 0.55f));
+        vg.Soft(lx * 0.5f, hy + 13, 16, 10, Pale(fur), 0.95f, 0.2f);
 
         // Marca alrededor del ojo: va debajo del ojo.
         if (face.Mark == FaceMark.Patch)
@@ -63,7 +80,7 @@ public static partial class MogPainter
                     OpenEye(vg, face, side, ex, eyeY, pose.Eyes == Eyes.Wide ? 1.26f : 1f, eyeCol, line, time, fine);
                     break;
                 case Eyes.Happy:
-                    vg.Curve(ex - 4.6f, eyeY + 2.4f, ex, eyeY - 7, ex + 4.6f, eyeY + 2.4f, line, 2.5f);
+                    vg.Stroke(ex - 5, eyeY + 2.6f, ex, eyeY - 7.8f, ex + 5, eyeY + 2.6f, line, 3, 0.25f);
                     break;
                 case Eyes.Sad:
                     Eye(vg, ex, eyeY + 1, 3.5f, 4.4f, eyeCol, fine);
@@ -130,7 +147,7 @@ public static partial class MogPainter
                     Horn(vg, new Vector2(ex - (side * 4.6f), by - 1.6f), new Vector2(ex, by - 3), new Vector2(ex + (side * 5.4f), by + 0.6f), new Vector2(ex, by + 1), new Vector2(ex - (side * 4.6f), by + 1.5f), line);
                     break;
                 case BrowStyle.Worried:
-                    vg.Curve(ex - (side * 4.4f), by - 1.4f, ex, by - 1.4f, ex + (side * 4.4f), by + 1.6f, line, 1.9f);
+                    vg.Stroke(ex - (side * 5), by - 1, ex, by - 2.2f, ex + (side * 5.4f), by + 2, line, 2.5f, 0.2f);
                     break;
                 case BrowStyle.Bold:
                     vg.Ellipse(ex, by, 3.8f, 1.8f, line);
@@ -151,12 +168,11 @@ public static partial class MogPainter
             var k = Math.Clamp(pose.Blush, 0, 1.6f) / 1.6f;
             foreach (var side in new[] { -1, 1 })
             {
-                vg.Ellipse(side * 19.5f, hy + 9, 6.6f, 4, Vg.WithAlpha(blushBase, k * 0.75f));
-                vg.Ellipse(side * 19.5f, hy + 9, 4.4f, 2.6f, Vg.WithAlpha(blushBase, k));
+                vg.Soft(side * 19.2f, hy + 9.4f, 9, 6, Vg.Mix(blushBase | 0xFF000000, Vg.Col(255, 96, 112), 0.35f), 0.35f + (0.5f * k), 0.1f);
                 if (!fine)
                     continue;
                 for (var i = -1; i <= 1; i++)
-                    vg.Line((side * 19.5f) + (i * 2.4f) + 0.7f, hy + 7.8f, (side * 19.5f) + (i * 2.4f) - 0.7f, hy + 10.2f, Vg.WithAlpha(Vg.Darken(blushBase, 0.3f), k * 1.1f), 0.9f);
+                    vg.Stroke((side * 19.2f) + (i * 2.5f) + 0.9f, hy + 7.8f, (side * 19.2f) + (i * 2.5f) + 0.1f, hy + 9.2f, (side * 19.2f) + (i * 2.5f) - 0.9f, hy + 11, Vg.WithAlpha(Vg.Mix(blushBase | 0xFF000000, Vg.Col(206, 50, 84), 0.6f), 0.4f + (k * 0.5f)), 1);
             }
         }
 
@@ -199,10 +215,10 @@ public static partial class MogPainter
         var noseR = look.Body == BodyType.Eorzean ? 1.25f : 1f;
         var nose = NoseCols[face.NoseColor % NoseCols.Length];
         var nx = lx * 0.6f;
-        vg.Ellipse(nx, hy + 8, 6.3f * noseR, 5 * noseR, Vg.Darken(nose, 0.2f), line, 1.5f);
-        vg.Ellipse(nx - 0.4f, hy + 7.5f, 5.3f * noseR, 4 * noseR, nose);
-        vg.Ellipse(nx - (1.8f * noseR), hy + 6, 2.3f * noseR, 1.4f * noseR, Vg.WithAlpha(White, 0.65f));
-        vg.Circle(nx + (2.6f * noseR), hy + 9.6f, 0.7f * noseR, Vg.WithAlpha(White, 0.4f));
+        vg.Soft(nx + 0.4f, hy + 8 + (4 * noseR), 6.8f * noseR, 3 * noseR, Vg.Mix(shade, line, 0.25f), 0.5f);
+        vg.Ellipse(nx, hy + 8, 6.3f * noseR, 5 * noseR, nose, line, 1.5f);
+        vg.Soft(nx - (1.7f * noseR), hy + 8 - (2.1f * noseR), 2.7f * noseR, 1.6f * noseR, White, 0.95f, 0.4f);
+        vg.Soft(nx + (2.7f * noseR), hy + 8 + (2.1f * noseR), 1.4f * noseR, 0.8f * noseR, Vg.Lighten(nose, 0.75f), 0.75f);
 
         DrawMouth(vg, face, pose, hy + 16.5f, line);
 
@@ -242,9 +258,10 @@ public static partial class MogPainter
                 Eye(vg, x, y + 1, 2.7f * big, 3.3f * big, col, false);
                 break;
             case EyeStyle.Sleepy:
-                Eye(vg, x, y + 1.6f, 3.9f * big, 3.7f * big, col, false);
-                vg.Curve(x - 5, y + 0.4f, x, y - 2.2f, x + 5, y + (side * -0.4f), line, 2.4f);
-                vg.Curve(x - 3.4f, y - 3.2f, x, y - 4.6f, x + 3.4f, y - 3.2f, Vg.WithAlpha(line, 0.45f), 1);
+                vg.Soft(x, y - 1.4f, 6.4f, 5, Vg.Col(120, 84, 120), 0.24f);
+                Eye(vg, x, y + 2.1f, 4.4f * big, 4.1f * big, col, fine);
+                vg.Stroke(x - 5.4f, y + 0.1f + (side * 0.3f), x, y - 2.6f, x + 5.6f, y + 0.1f - (side * 0.3f), line, 3, 0.4f);
+                vg.Stroke(x - 3.8f, y - 3.6f, x, y - 5.6f, x + 3.8f, y - 3.6f, Vg.WithAlpha(line, 0.5f), 1);
                 break;
             case EyeStyle.Dot:
                 vg.Circle(x, y + 1, 2.9f * big, col);
@@ -285,8 +302,8 @@ public static partial class MogPainter
             case FaceMark.Freckles:
                 foreach (var side in new[] { -1, 1 })
                 {
-                    foreach (var (x, y) in new[] { (16.5f, 6f), (20.2f, 7.4f), (17.4f, 10f), (22.6f, 10.4f) })
-                        vg.Ellipse(side * x, hy + y, 1.1f, 0.9f, Vg.WithAlpha(col, 0.8f));
+                    foreach (var (x, y) in new[] { (14.4f, 9f), (23.6f, 6.4f), (16.2f, 13f), (24f, 12f), (20.2f, 14f) })
+                        vg.Soft(side * x, hy + y, 1.7f, 1.45f, Vg.Mix(col, Vg.Col(150, 92, 74), 0.4f), 0.95f, 0.45f);
                 }
 
                 break;
@@ -353,6 +370,14 @@ public static partial class MogPainter
         var inside = Vg.Col(120, 44, 56);
         void Omega()
         {
+            if (Vg.Fine)
+            {
+                vg.Soft(0, my + 3.4f, 4, 1.6f, Vg.Col(120, 90, 120), 0.2f);
+                foreach (var s in new[] { -1, 1 })
+                    vg.Stroke(0, my - 1.4f, s * 2.6f, my + 4.4f, s * 6.2f, my - 1.8f, line, 2, 0.3f);
+                return;
+            }
+
             vg.Arc(-2.9f, my - 1.4f, 2.9f, 2.9f, 0, MathF.PI, line, 1.7f);
             vg.Arc(2.9f, my - 1.4f, 2.9f, 2.9f, 0, MathF.PI, line, 1.7f);
         }
@@ -360,7 +385,8 @@ public static partial class MogPainter
         void Hole(float w, float h, float y)
         {
             Horn(vg, new Vector2(-w, y), new Vector2(-w * 0.9f, y + h), new Vector2(0, y + h), new Vector2(w * 0.9f, y + h), new Vector2(w, y), inside, line, 1.5f);
-            vg.Ellipse(0, y + (h * 0.74f), w * 0.52f, h * 0.2f, tongue);
+            vg.Ellipse(0, y + (h * 0.7f), w * 0.58f, h * 0.24f, tongue);
+            vg.Stroke(0, y + (h * 0.56f), 0, y + (h * 0.7f), 0, y + (h * 0.84f), Vg.Darken(tongue, 0.25f), 0.7f);
         }
 
         switch (pose.Mouth)
@@ -402,7 +428,7 @@ public static partial class MogPainter
 
                         Omega();
                         if (face.Mouth == MouthStyle.Fang)
-                            vg.Tri(2.4f, my + 1.2f, 5, my + 0.6f, 4, my + 4.6f, White, line, 0.9f);
+                            vg.Tri(2.6f, my + 1.3f, 5, my + 0.6f, 4, my + 4.8f, White, line, 0.9f);
                         break;
                 }
 
@@ -444,7 +470,9 @@ public static partial class MogPainter
                 Omega();
                 break;
             case Mouth.Open:
-                Hole(5.2f, 8.4f, my - 2.4f);
+                Hole(5.6f, 8.8f, my - 2.4f);
+                if (face.Mouth == MouthStyle.Fang)
+                    vg.Tri(2.2f, my - 2, 4.8f, my - 2, 3.7f, my + 1.7f, White, line, 0.7f);
                 break;
             case Mouth.Frown:
                 vg.Arc(0, my + 3, 4.4f, 3.4f, MathF.PI + 0.3f, MathF.Tau - 0.3f, line, 1.8f);

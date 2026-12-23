@@ -39,6 +39,7 @@ public static partial class GardenPainter
         "gold_pumpkin" => (Vg.Col(250, 190, 50), Vg.Col(90, 140, 60)),
         "dragon_pepper" => (Vg.Col(235, 45, 40), Vg.Col(60, 130, 60)),
         "garlean_garlic" => (Vg.Col(245, 240, 225), Vg.Col(110, 170, 90)),
+        HiveCatalog.Honey => (Vg.Col(255, 190, 60), Vg.Col(120, 184, 96)),
         "honey_strawberry" => (Vg.Col(235, 60, 75), Vg.Col(80, 160, 80)),
         "frost_turnip" => (Vg.Col(225, 235, 250), Vg.Col(90, 160, 150)),
         "sylkis_bud" => (Vg.Col(240, 215, 90), Vg.Col(110, 185, 90)),

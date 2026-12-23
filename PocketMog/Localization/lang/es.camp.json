@@ -1,0 +1,279 @@
+{
+  "Strings": {
+    "rest.name_picnic": "Pícnic",
+    "rest.name_campfire": "Hoguera",
+    "rest.picnic_about": "+{0} de energía, un poco de felicidad y lo que alimente la comida que elijas de tu despensa. Una vez al día.",
+    "rest.picnic_done": "El pícnic de hoy ya está hecho. Mañana, más.",
+    "rest.picnic_empty": "La despensa está vacía. Compra o cocina algo y {0} pondrá el mantel.",
+    "rest.picnic_busy": "Ahora no puede ser. Prueba cuando {0} esté en casa, despierto y con buena salud.",
+    "rest.picnic_pick": "¿Qué ponemos en el mantel?",
+    "rest.picnic_do": "Pícnic (+{0} de energía)",
+    "rest.picnic_not": "pícnic (mañana)",
+    "rest.picnic_how": "Pulsa las nubes con forma y espanta a las hormigas",
+    "rest.picnic_stars": "Pulsa las estrellas fugaces y espanta a las hormigas",
+    "rest.picnic_back": "Volver al huerto",
+    "rest.picnic_back_tip": "Si te vas antes de elegir la comida, no cuenta: podrás volver hoy mismo.",
+    "rest.picnic_leave": "Recoger el mantel",
+    "rest.picnic_leave_tip": "La energía ya está recuperada: quédate lo que te apetezca.",
+    "rest.picnic_chat_tip": "Charla un rato sobre el mantel. También puedes pulsar a quien te acompaña.",
+    "rest.do.camp": "Hoguera de noche: +{0} de energía ({1} ramas)",
+    "rest.camp_sign": "Hoguera de los vecinos. Una vez al día, cuando ya ha oscurecido: +{0} de energía, nubes de azúcar y cuentos. Gasta {1} ramas y llevas {2}.",
+    "rest.camp_go": "Encender la hoguera",
+    "rest.camp_done": "La hoguera de hoy ya se ha encendido. Mañana habrá más cuentos.",
+    "rest.camp_branches": "Hacen falta {0} ramas y llevo {1}. Salen por el suelo del pueblo, y a veces las vende el marinero.",
+    "rest.camp_day": "Con esta luz no se ve ni la llama. Mejor cuando se haga de noche.",
+    "rest.camp_light": "Pulsa para echar las ramas al fuego",
+    "rest.camp_how": "Mantén pulsado para tostar y suelta en lo dorado",
+    "rest.camp_back": "Dejarlo para luego",
+    "rest.camp_back_tip": "Mientras no prenda el fuego, no gastas las ramas ni la hoguera de hoy.",
+    "rest.camp_leave": "Volver al pueblo",
+    "rest.camp_leave_tip": "La energía ya está recuperada. Las nubes que hayas tostado también cuentan.",
+    "rest.camp_story": "Un cuento",
+    "rest.camp_story_tip": "Cada noche se turnan para contar algo. Pulsa a un vecino para que diga lo que piensa.",
+    "guide.tired.picnic": "Pícnic en el huerto (una comida)",
+    "guide.tired.camp": "Hoguera en la playa ({0} ramas)",
+    "guide.tired.nightly": "Una al día, de noche",
+    "guide.tired.at_night": "De noche"
+  },
+  "Phrases": {
+    "rest_picnic_in": [
+      "¡El mantel! ¡La cesta! ¡La barriga! Está todo.",
+      "Pongo una piedra en cada esquina. La cuarta esquina soy yo.",
+      "Huele a hierba, a pan y a no tener prisa, kupo.",
+      "He traído hambre de sobra, por si alguien no tenía.",
+      "Este trocito de prado llevaba todo el día esperándonos.",
+      "Regla número uno del pícnic: descalzos. Ya voy ganando.",
+      "¿Ves? La cesta también ha venido. Bueno, la he traído yo."
+    ],
+    "rest_picnic_food": [
+      "¡A la mesa! Quiero decir... ¡al suelo!",
+      "Buena elección. Mi barriga aplaude, ¿la oyes?",
+      "En el campo todo sabe a más. No sé a más qué, pero a más.",
+      "Uno para ti, uno para mí y uno para probar.",
+      "Lo corto en seis. Bueno, en cinco y medio. Ñam.",
+      "¡Que empiece el banquete, kupo!"
+    ],
+    "rest_picnic_favorite": [
+      "¡Mi comida favorita! ¡En mi prado favorito! ¡Contigo! Voy a llorar, kupo.",
+      "¡Te has acordado! Me la voy a comer despacio. Muy desp... ñam.",
+      "Si hoy fuera un sello, lo pegaría en todas las cartas.",
+      "¡Lo mejor del mundo encima del mejor mantel del mundo!"
+    ],
+    "rest_picnic": [
+      "Si me tumbo, ¿la hierba me hace cosquillas o yo a ella?",
+      "Me he guardado una miga para luego. Y otra para el luego de después.",
+      "Los bocadillos son abrazos con pan.",
+      "Ese molino lleva todo el rato diciéndonos hola.",
+      "No hay prisa. He mirado en la cesta y no la hemos traído.",
+      "¿Y si vivimos aquí? Cabemos en el mantel.",
+      "Desde el suelo todo parece más alto. Hasta tú, kupo.",
+      "Cuento cuadros del mantel. Voy por el rojo.",
+      "Un bicho ha pasado y me ha saludado. Educadísimo.",
+      "La servilleta me queda bien de capa. No lo discutas.",
+      "Tengo una pata dormida. No la despiertes, pobre.",
+      "Comer al aire libre no engorda: el aire empuja hacia dentro.",
+      "Gracias por traerme. Se me olvida decirlo cuando tengo la boca llena.",
+      "Escucha... Nada. Es mi ruido favorito."
+    ],
+    "rest_picnic_spring": [
+      "Me ha caído un pétalo en la limonada. Ahora es limonada elegante.",
+      "Las abejas también están de pícnic. Han reservado la flor de al lado.",
+      "La primavera huele a jabón de duende.",
+      "He estornudado y han salido tres mariposas. Casualidad, creo."
+    ],
+    "rest_picnic_summer": [
+      "La sombra del árbol se mueve. Yo la persigo sin levantarme.",
+      "Con este calor, el queso se ha hecho amigo del pan. Muy amigo.",
+      "La limonada está tan fría que me ha saludado un diente.",
+      "En verano hasta las hormigas van en chanclas."
+    ],
+    "rest_picnic_autumn": [
+      "Me he sentado en un montón de hojas. Crujo, luego existo.",
+      "El árbol nos está tirando servilletas naranjas. Qué detalle.",
+      "Huele a castañas, y no hemos traído castañas. Alguien guarda un secreto.",
+      "Una seta me está mirando. Que sepa que ya he comido."
+    ],
+    "rest_picnic_winter": [
+      "Un pícnic en la nieve. Lo mejor es que nada se pone malo. Solo tieso.",
+      "El muñeco de nieve no come. Dice que está a régimen de zanahoria.",
+      "¡Chocolate calentito! Me caliento las patas, la nariz y el corazón.",
+      "Si me quedo quieto, ¿me ponen una bufanda a mí también?"
+    ],
+    "rest_picnic_night": [
+      "Un pícnic a la luz del farol. Las sombras comen lo mismo que nosotros.",
+      "Las luciérnagas han venido a alumbrar el postre.",
+      "De noche no veo lo que como. Es una aventura en la boca.",
+      "La luna parece un queso. ¿Alguien ha traído pan largo?"
+    ],
+    "rest_picnic_rain": [
+      "Llueve en todas partes menos en el queso. ¡Viva la sombrilla!",
+      "Las gotas aplauden en la tela. ¡Gracias, gracias!",
+      "Si estiro la pata, se me riega sola.",
+      "El huerto también está comiendo. A su manera."
+    ],
+    "rest_picnic_alone": [
+      "Hoy el cojín de al lado es para los pajaritos. Son buenos invitados: traen canciones.",
+      "Tú y yo solos. Más para... digo, más íntimo, kupo.",
+      "Un pajarito me ha preguntado si me voy a acabar eso. Le he dicho que sí. Luego le he dado la mitad.",
+      "No ha venido nadie más, pero no falta nadie."
+    ],
+    "rest_picnic_full": [
+      "Uf. Si ruedo, llego a casa sin andar.",
+      "No queda ni una miga. Bueno, una. La tengo en la nariz.",
+      "Barriga llena, corazón... también lleno. Está todo lleno.",
+      "Ahora toca la segunda parte del pícnic: no hacer nada.",
+      "¿Queda postre? Pregunto por un amigo que vive en mi barriga."
+    ],
+    "rest_picnic_ants": [
+      "¡Eh! Se llevan un trozo. En fila y todo. Qué bien organizadas, kupo.",
+      "Adiós, bocadito. Que te traten bien en el hormiguero.",
+      "Es que tienen la mesa muy lejos. Se lo perdono.",
+      "La última me ha dicho adiós con la antena. Ahora no puedo enfadarme."
+    ],
+    "rest_picnic_shoo": [
+      "¡Fuera, fuera! Bueno, una miguita y fuera.",
+      "¡Retirada! ¡Corren en zigzag, kupo!",
+      "¡Mantel defendido! Que me hagan una estatua. Pequeña.",
+      "Volverán. Siempre vuelven. Yo también lo haría."
+    ],
+    "rest_cloud_pom": [
+      "¡Ese soy yo! ¡Con pompón y todo! ¿Cuándo he posado?",
+      "Un moogle de nube. Tiene mi barriga. Qué honor.",
+      "¡Hola, yo de arriba! ¿Qué tal se ve el huerto?"
+    ],
+    "rest_cloud_fish": [
+      "¡Un pez volador! Que no lo vea Barbamog, que saca el arpón.",
+      "Un pez. Nada por el cielo. Bueno, nada de nadar.",
+      "Ese pez se ha equivocado de azul, kupo."
+    ],
+    "rest_cloud_heart": [
+      "¡Un corazón! Creo que es para ti. Venía sin nombre, así que decido yo.",
+      "El cielo nos ha puesto un me gusta.",
+      "Mira, late. No, soy yo, que respiro fuerte."
+    ],
+    "rest_cloud_chocobo": [
+      "¡Kué! Un chocobo blanco. Va sin riendas y sin prisa.",
+      "Un chocobo de nube. ¿Pondrá huevos o llovizna?",
+      "Corre muy despacio. Seguro que es de los míos."
+    ],
+    "rest_cloud_boat": [
+      "¡Barco a la vista! Lleva un cargamento de lluvia para mañana.",
+      "Una barca que navega sin mojarse. Qué lista.",
+      "¡Eh, capitán de nube! ¡Te dejas el ancla en la montaña!"
+    ],
+    "rest_cloud_whale": [
+      "¡Una ballena! Con su chorrito y todo. Saluda, que es tímida.",
+      "Una ballena en el cielo. Pesa menos que mi almuerzo.",
+      "Esa ballena va cantando. Lo noto en el pompón."
+    ],
+    "rest_cloud_nut": [
+      "¡Una nuez gigante! ¡Que alguien me lance muy fuerte!",
+      "Una nuez de nube. Es la única que no puedo guardar. Snif.",
+      "¿Cuántos días tardaría en comérmela? Diría que uno. Con ganas."
+    ],
+    "rest_cloud_castle": [
+      "Un castillo. Seguro que dentro hay un rey con goteras.",
+      "¡Mira qué torres! El de la playa se va a poner celoso.",
+      "Me pido la habitación de la ventana. La de todas las ventanas."
+    ],
+    "rest_cloud_paissa": [
+      "¡El señor pajarita! Hasta de nube va elegante.",
+      "Un Paissa de algodón. Pii, dice. Pero muy bajito.",
+      "Si le sale una bandeja, me lo creo todo."
+    ],
+    "rest_cloud_tonberry": [
+      "Un tomberi. Viene hacia aquí. Muy... muy... despacio.",
+      "Es un tomberi con farolillo. De nube no da miedo. Casi.",
+      "Calma: a esa velocidad llega el martes."
+    ],
+    "rest_cloud_all": [
+      "¡Cinco! Ya sé leer el cielo, kupo. Pone «quédate un ratito más».",
+      "Cinco formas y ninguna se repite. El cielo se ha esmerado hoy.",
+      "¡Lo hemos visto todo! Mañana que dibujen otras."
+    ],
+    "rest_star_wish": [
+      "¡Rápido, un deseo! Ya. No te lo cuento... Vale, era postre.",
+      "He pedido que mañana sea como hoy, pero con otro bocadillo.",
+      "¡Fiuuu! Esa iba con prisa. ¿A qué hora cierran el cielo?",
+      "He deseado que tú también tengas un deseo. ¡Aprovecha!",
+      "¿Cuenta si pido dos? He pedido que cuente.",
+      "Cerré los ojos y me la perdí. Pero el deseo sí que llegó.",
+      "He pedido un pompón que brille. Mira. ¿Brilla? ¿Un poco?",
+      "Ese lo guardo para alguien que lo necesite más."
+    ],
+    "rest_star_all": [
+      "Cinco deseos. Ya no me queda nada que pedir. Bueno, sal.",
+      "¡Cinco estrellas! Como los hoteles, pero con hormigas.",
+      "Se han ido apagando para dejarnos dormir. Qué consideradas."
+    ],
+    "rest_fire_in": [
+      "Primero las ramas. Luego el fuego. Luego el azúcar. Soy un moogle con un plan.",
+      "¡Tronco reservado! Está un poco frío. Ya lo caliento yo.",
+      "Shhh. Si no hacemos ruido, las olas también se acercan a escuchar.",
+      "He traído las ramas buenas. Las que hacen «crac» con cariño.",
+      "Qué oscuro está. Menos mal que somos muchos, kupo.",
+      "¿Lista la leña? ¿Listas las nubes? ¿Lista la barriga?"
+    ],
+    "rest_fire_lit": [
+      "¡Fuoosh! ¡Ha prendido! ¡Y tengo todas las cejas!",
+      "¡Hola, fuego! Ponte cómodo, que hay sitio.",
+      "¡Luz, calor y azúcar! ¿Qué más hace falta en la vida?",
+      "¡Prendió a la primera! Que nadie cuente lo de la semana pasada."
+    ],
+    "rest_fire": [
+      "El fuego nunca hace dos veces el mismo dibujo. He mirado mucho rato.",
+      "Tengo la cara caliente y la espalda fría. Soy un moogle a medio hacer.",
+      "Las chispas suben a contarle el cuento a las estrellas.",
+      "Si entorno los ojos, la llama parece un pompón enfadado.",
+      "Aquí nadie tiene sueño. Lo digo bostezando.",
+      "El humo siempre me sigue a mí. Le caigo bien.",
+      "Oigo el mar, el fuego y mi barriga. Buen trío.",
+      "Mañana oleré a hoguera todo el día. Mejor colonia no hay.",
+      "Me gusta cuando nadie dice nada y nadie se va.",
+      "¿Y si le ponemos nombre al fuego? Yo digo Manolo.",
+      "Tengo azúcar en los bigotes. Me la guardo para el desayuno.",
+      "Las historias de miedo dan menos miedo con las patas calientes."
+    ],
+    "rest_fire_rain": [
+      "Chispea un poco, pero el fuego dice que él también sabe chispear.",
+      "Cuatro gotas. El fuego les hace «psss» para que se callen.",
+      "Si llueve más fuerte, me meto debajo del marinero."
+    ],
+    "rest_fire_burnt": [
+      "¡Fuego en mi nube! Bueno, más fuego. ¡Fuu, fuu!",
+      "Eso ya no es una nube. Es una tormenta.",
+      "Un minuto de silencio por la nube. Vale, ya. Otra.",
+      "Carbón dulce. No lo recomiendo, kupo.",
+      "¡Se me ha ido el santo al cielo y la nube al fuego!"
+    ],
+    "rest_fire_golden": [
+      "¡Dorada, perfecta y crujiente! ¡Que la vea todo el mundo! Ñam. Ya no.",
+      "¡Mira qué color! Es del color de los sábados.",
+      "Crujiente por fuera y suspiro por dentro.",
+      "¡La he clavado! Bueno, el palo la ha clavado.",
+      "Esta la contarán en otras hogueras."
+    ],
+    "rest_fire_soft": [
+      "Un poquito blanca. Tímida. Pero rica.",
+      "Calentita y blandita. Le faltaba un cuento más al fuego.",
+      "Está como yo por las mañanas: tibia y sin terminar."
+    ],
+    "rest_fire_dark": [
+      "Un poco tostada de más. Lo llamaremos «con carácter».",
+      "Cruje como una hoja seca. Me gustan las hojas secas.",
+      "Por fuera noche, por dentro nube. Poesía."
+    ],
+    "rest_fire_react": [
+      "¡Otra, otra! Pero que esta acabe con comida.",
+      "Se me ha erizado hasta el pompón.",
+      "Yo ya me la sabía. Y me ha vuelto a gustar.",
+      "¿Y eso pasó de verdad? No me lo digas. Mejor no me lo digas.",
+      "No estoy llorando. Es el humo. Y un poco el final.",
+      "Voy a dormir con la luz encendida. Por la decoración.",
+      "Qué bien contado. Se me ha enfriado la nube de escuchar.",
+      "Je. Mañana la cuento yo y digo que es mía.",
+      "Me he acercado más al fuego. Y a ti. Por si acaso.",
+      "Shhh, espera... Vale. Creía que había algo detrás de la palmera."
+    ]
+  }
+}

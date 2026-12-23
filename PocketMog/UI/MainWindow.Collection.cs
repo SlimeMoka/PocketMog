@@ -172,7 +172,9 @@ public sealed partial class MainWindow
 
     private void DrawAchievements()
     {
-        var total = AchievementList.All.Length;
+        // Los del puerto no se enseñan hasta que se puede llegar a él.
+        var list = AchievementList.All.Where(a => !a.Id.StartsWith("sea_", StringComparison.Ordinal) || Sea.Open || Service.Achievements.IsUnlocked(a.Id)).ToArray();
+        var total = list.Length;
         var done = Service.Achievements.UnlockedCount;
         CollectionHead("achvhead", FontAwesomeIcon.Trophy, Vg.Col(225, 185, 80), Loc.T("achv.summary", done, total), done / (float)total);
         ImGui.Spacing();
@@ -190,7 +192,7 @@ public sealed partial class MainWindow
         {
             if (grid.Open)
             {
-                foreach (var a in AchievementList.All)
+                foreach (var a in list)
                 {
                     var unlocked = Service.Achievements.IsUnlocked(a.Id);
                     var secret = a.Hidden && !unlocked;

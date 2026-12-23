@@ -26,6 +26,7 @@ public sealed partial class GuideWindow : Window
         (FontAwesomeIcon.Heartbeat, "needs"),
         (FontAwesomeIcon.Utensils, "food"),
         (FontAwesomeIcon.Moon, "rest"),
+        (FontAwesomeIcon.Bolt, "tired"),
         (FontAwesomeIcon.Home, "home"),
         (FontAwesomeIcon.Gift, "bonus"),
         (FontAwesomeIcon.Smile, "happy"),
@@ -34,8 +35,19 @@ public sealed partial class GuideWindow : Window
         (FontAwesomeIcon.Dragon, "forms"),
         (FontAwesomeIcon.Coins, "nuts"),
         (FontAwesomeIcon.Leaf, "garden"),
+        (FontAwesomeIcon.Spa, "meadow"),
         (FontAwesomeIcon.Feather, "butler"),
         (FontAwesomeIcon.Fire, "cooking"),
+        (FontAwesomeIcon.City, "town"),
+        (FontAwesomeIcon.BookOpen, "towntales"),
+        (FontAwesomeIcon.Store, "townshops"),
+        (FontAwesomeIcon.UmbrellaBeach, "beach"),
+        (FontAwesomeIcon.Anchor, "harbor"),
+        (FontAwesomeIcon.Ship, "sea"),
+        (FontAwesomeIcon.Mountain, "hill"),
+        (FontAwesomeIcon.Tree, "treehouse"),
+        (FontAwesomeIcon.Star, "sky"),
+        (FontAwesomeIcon.Tractor, "farm"),
         (FontAwesomeIcon.ClipboardList, "orders"),
         (FontAwesomeIcon.Fish, "lake"),
         (FontAwesomeIcon.Tree, "woods"),
@@ -50,7 +62,22 @@ public sealed partial class GuideWindow : Window
         (FontAwesomeIcon.Terminal, "commands"),
     };
 
+    /// <summary>Apartados de sitios que hay que abrir jugando: hasta entonces no salen.</summary>
+    public static readonly string[] Locked = { "beach", "harbor", "sea", "hill", "treehouse", "sky", "farm", "meadow" };
+
+    /// <summary>Si ese apartado ya se puede leer: el sitio del que habla está abierto.</summary>
+    public static bool Unlocked(string key, PetSim sim) => key switch
+    {
+        "beach" or "harbor" => sim.Town.Has("bridge"),
+        "sea" => sim.Sea.Open && sim.Sea.Ready,
+        "hill" or "treehouse" or "sky" => sim.Town.Has("stairs"),
+        "farm" => sim.Farm.Open,
+        "meadow" => sim.Garden.Level >= HiveCatalog.Level(0),
+        _ => true,
+    };
+
     private readonly Plugin plugin;
+    private readonly HashSet<string> fresh = new();
     private string? openOnce;
 
     public GuideWindow(Plugin plugin)
@@ -63,6 +90,9 @@ public sealed partial class GuideWindow : Window
     }
 
     private PetSim Sim => plugin.Service.Sim;
+
+    /// <summary>Lo que se ha abierto jugando y aún no se ha leído.</summary>
+    public List<string> News => Locked.Where(k => !plugin.Config.GuideKnown.Contains(k) && Unlocked(k, Sim)).ToList();
 
     /// <summary>Abre la guía; si se da un apartado, lo despliega.</summary>
     public void Show(string? section = null)
@@ -81,6 +111,8 @@ public sealed partial class GuideWindow : Window
         }
     }
 
+    public override void OnClose() => fresh.Clear();
+
     public override bool DrawConditions() => Plugin.InGame;
 
     public override void PreDraw()
@@ -94,6 +126,14 @@ public sealed partial class GuideWindow : Window
     public override void Draw()
     {
         UiKit.WindowBack();
+        var news = News;
+        if (news.Count > 0)
+        {
+            fresh.UnionWith(news);
+            plugin.Config.GuideKnown.AddRange(news);
+            plugin.Config.Save();
+        }
+
         using var wrapAll = ImRaii.TextWrapPos(0);
         ImGui.TextColored(Gold, Loc.T("guide.intro_title"));
         ImGui.TextColored(Dim, Loc.T("guide.intro"));
@@ -111,9 +151,20 @@ public sealed partial class GuideWindow : Window
         if (!child)
             return;
 
+        var jumped = false;
         foreach (var (icon, key) in Sections)
         {
-            var open = UiKit.PlateHeader(key, Loc.T($"guide.{key}.title"), icon, false, openOnce == "*" || openOnce == key ? true : openOnce == "-" ? false : null);
+            if (!Unlocked(key, Sim))
+                continue;
+            var isNew = news.Contains(key);
+            var title = Loc.T($"guide.{key}.title");
+            var open = UiKit.PlateHeader(key, fresh.Contains(key) ? title + " · " + Loc.T("guide.new") : title, icon, false, openOnce == "*" || openOnce == key || isNew ? true : openOnce == "-" ? false : null);
+            if (!jumped && (isNew || (news.Count == 0 && openOnce == key)))
+            {
+                jumped = true;
+                ImGui.SetScrollHereY(0.04f);
+            }
+
             if (!open)
                 continue;
 
@@ -122,6 +173,8 @@ public sealed partial class GuideWindow : Window
                 Body(Loc.T($"guide.{key}.body"));
                 if (key == "rest")
                     RestTable();
+                if (key == "tired")
+                    TiredTables();
                 if (key == "bonus")
                     BonusTable();
                 if (key == "grow")
@@ -211,12 +264,15 @@ public sealed partial class GuideWindow : Window
         ImGui.TextColored(Dim, hired ? Loc.T("guide.butler_hired") : Loc.T("guide.butler_have", hired ? parts.Length : have.Count, parts.Length));
     }
 
+    /// <summary>Premio de un sitio que aún no se ha abierto: no se nombra para no destripar la sorpresa.</summary>
+    private bool StillHidden(ItemDef item) => item.Achievement is { } a && ((a.StartsWith("farm_", StringComparison.Ordinal) && !Unlocked("farm", Sim)) || (a.StartsWith("sand_", StringComparison.Ordinal) && !Unlocked("beach", Sim)) || (a.StartsWith("sky_", StringComparison.Ordinal) && !Unlocked("sky", Sim)));
+
     /// <summary>Muebles y adornos del huerto con bonos pequeños, y lo que suman ahora los que tienes puestos.</summary>
     private void BonusTable()
     {
         var garden = Sim.Garden;
-        var items = Catalog.Furniture.Concat(Catalog.GardenDecor).Where(i => i.HasBonus).ToList();
-        var placed = Sim.Profile.Placed.Values.Concat(garden.Data.Decor.Values).ToHashSet();
+        var items = Catalog.Furniture.Concat(Catalog.GardenDecor).Where(i => i.HasBonus && (Sim.Has(i.Id) || !StillHidden(i))).ToList();
+        var placed = Sim.Profile.Placed.Values.Concat(garden.PlacedDecor).ToHashSet();
         foreach (var (kind, key) in new[] { (ItemKind.Furniture, "guide.bonus_home"), (ItemKind.GardenDecor, "guide.bonus_garden") })
         {
             ImGui.Spacing();
@@ -263,6 +319,9 @@ public sealed partial class GuideWindow : Window
         Add(garden.DecorBonus(d => d.WaterSave), "bonus.water");
         Add(garden.DecorBonus(d => d.SickSave), "bonus.sick");
         Add(garden.DecorBonus(d => d.SellBoost), "bonus.sell");
+        Add(garden.DecorBonus(d => d.QualityBoost), "bonus.quality");
+        Add(garden.DecorBonus(d => d.YieldBoost), "bonus.yield");
+        Add(garden.DecorBonus(d => d.PestSave), "bonus.pests");
         ImGui.Spacing();
         ImGui.TextColored(Gold, Loc.T("guide.bonus_now"));
         if (now.Count == 0)

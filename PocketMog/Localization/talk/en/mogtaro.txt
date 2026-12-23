@@ -1,0 +1,756 @@
+@ hola
+- Halt! Oh, it's you, {m}. I took you for a bear. A nice bear, mind you.
+- By my boots, a visitor! I'm just back from a thousand-league journey. Well, from the corner.
+- What luck, running into you. Tell me, and no laughing: is this my street?
+- Hello, {m}. Don't move, I'm using you as a landmark.
+- I've been looking for north since dawn. I'd left it in my other backpack, kupo.
+- Seen a hen around here? No reason. I'd just like to know which way not to go.
+- Hail, {m}! I have crossed a raging river. A puddle. But it was raging.
+- I'd wave with both hands, but one's holding the map and the other's holding the map's map.
+- North, south or snacks? You choose. I've packed rope for all three.
+- Just in time for the tale of the thirty wolves. Eleven. It was three, and one was a bush.
+- You look like you want adventure. Or like you're about to sneeze. I mix them up.
+- If anyone asks, {m}, you did not see me walk into the Post Office thinking it was my house.
+- My compass spun three times when it saw you. Either it's broken or it likes you.
+- Shh. I'm following some very strange footprints. All right, they're mine.
+- You've come at exactly the right time. No idea which, my sundial's in the shade.
+- A familiar face at last! I've spent half the morning chatting to a scarecrow, kupo.
+@ hola_manana
+- Good morning! I rose with the dawn. With a fond memory of the dawn.
+- The sun rises in the east. So that's east. Quick, write it down before it moves!
+- Every morning I stretch my legs, my cape and the truth, in that order.
+- Camp coffee, {m}. You have to chew it, but it would wake up a boulder.
+- I slept under the stars, kupo. I couldn't remember where I'd put my front door.
+- A hen clucked at six o'clock. I've been on guard ever since.
+@ hola_tarde
+- Good afternoon. I have charted my entire nap and left no corner unexplored.
+- The shadows are so long at this hour that I look enormous. Look, look!
+- Afternoon already? I went out for bread this morning and I'm not there yet.
+- I was about to begin the gruelling march to that chair. Care to join me?
+- Fair wind, good light and not a hen in sight. A first-rate afternoon, kupo.
+- Hours of daylight left, {m}. More than enough for me to be late home.
+@ hola_noche
+- At night I steer by the stars. Look, the Great Bear. Or the Ladle. Or a lamp post.
+- Good evening, {m}. Don't fear the dark, I've already checked it.
+- Owls ask who you are. I always give them my full name and list of deeds.
+- I have lit a campfire. A candle. But with two stones, kupo!
+- The hens are asleep. This is when I stroll with my head held high.
+- Can't sleep either? I'm standing watch. Nobody asked me to, but I am.
+@ hola_amigo
+- {m}! No exaggerating with you: I'm twice as happy. Exactly twice, I measured.
+- There's a spot for you at my campfire. My candle. But I did carve your name on the bench.
+- I get lost so much better since we met. Now I know somebody's looking for me.
+- You get to see my good maps. The ones with the crossings-out.
+- Your house is on every one of my maps, {m}. On two of them it's in the sea, but it's there.
+- If a giant ever catches me, I want you to tell the story. Make me a bit taller, kupo.
+- I found you first try today. You hear me? First try! Someone should write that down.
+- Come here, you get the true version. Everyone else gets the one with the big dragon.
+- I saved you half my expedition sandwich. The bigger half, on Mogtaro's honour.
+- With others I pack a rope. With you I'd go without even a map. Well, maybe a small one.
+- If a hen ever chases us, you run first. I don't say that to just anyone, {m}.
+- I'd rehearsed a heroic greeting for you and it's completely gone. Hello!
+@ lluvia
+- I've survived worse floods. One. It was in the bath, but it was worse.
+- The ink on my maps is running, {m}. My kitchen has just acquired a lake.
+- Do you hear that thundering waterfall? So do I. It's the gutter.
+- In the rain every road is a river. And at least rivers know where they're going.
+- Cape, waxed hat, umbrella: I have it all. I left my boots at home, kupo.
+- Hens don't come out in the rain. I adore the rain.
+@ primavera
+- I marked the trail with a yellow flower. Then spring came, and now there are six thousand.
+- Chicks hatch in spring, {m}. Adorable little things. And then they grow. Think about it.
+- It smells of new grass and day trips. One boot's on already, now to find the other.
+- I followed a butterfly for two hours. Superb guide, kupo: we ended up where we started.
+@ verano
+- I crossed a desert this morning. The beach. But at noon, and with no sandals.
+- This heat gives you mirages. I've just shaken hands with a letterbox, {m}.
+- My canteen is full of lemonade. It's against regulations, but I wrote the regulations.
+- Summer is the only expedition you can do entirely by hammock, kupo.
+@ otono
+- The leaves have covered all the paths. At last the whole town knows how I feel.
+- I heard something huge in the leaves and drew my sword. A hedgehog. He was not impressed.
+- Fog suits me. Nobody asks why I'm walking past again, because nobody can see me.
+- It's the season for chestnuts and long capes. I've tripped on mine four times, kupo.
+@ invierno
+- I climbed an icy peak to see you, {m}. A heap of snow. But I did climb it.
+- Snow shows my footprints. Now everybody knows I've been past here eight times.
+- My moustache has frozen. I don't have a moustache, so something is stuck to me.
+- Hens in the coop, soup on the fire and me in a splendid mood, kupo.
+@ calle
+- I'm out on patrol. Or on my way home. Halfway along, they look much the same.
+- That's the third time I've passed this lamp post. We're on first-name terms.
+- Careful with that corner, {m}. Yesterday it led me to another corner.
+- I leave a trail of crumbs to find my way. The pigeons always get there. I don't.
+- My map says there's a swamp here. The sign says it's Moppo's petunias.
+- Not one step further! Is that a hen? ...It's a flowerpot. Let us proceed with dignity.
+- I'm looking for my house. Don't tell me where it is, just say warmer or colder, kupo.
+- I discovered a shortcut to the square. It takes two days, but what views.
+- I discovered this bench. There was somebody sitting on it, but I discovered it.
+- That roof is the highest peak I've conquered this month. Mogferro got me down with a ladder.
+- Which way is left? It's for a contract.
+- I'm measuring the town in steps. I was at two thousand and... hello, {m}. One, two...
+- I've given names to the cobblestones. This one is Treacherous Crag. We've met, kupo.
+- Don't follow me, {m}, I don't know where I'm going. Or do, and at least we can chat.
+@ casa
+- Come in! If you find the floor under all these maps, feel free to step on it.
+- That door's a cupboard. So is that one. The way out has yet to be discovered.
+- The stain on the ceiling is an archipelago. I charted the whole thing from my hammock.
+- There's no counter here, kupo. Just contracts, a table and chairs that had never met before.
+- I painted signs on the floor to find the kitchen. They lead to the hammock, but the paintwork's superb.
+- That roar? The kettle. I rescued it from a cave. From a shop with poor lighting.
+- See that dented shield? A griffin did it. All right, I dropped it in the sink. But the tap is griffin-shaped.
+- Have a seat on that trunk, {m}. If it growls, use the other one.
+- I hung up a map of my own house. It says "you are here". Such a comfort to read.
+- That window looks onto a henhouse. Hence the curtain, the plank and the wardrobe.
+- I brought back everything here from my travels. Mostly pebbles. They came in my boots.
+- In this house the pantry is called "supplies" and the bathtub is "Northern Falls".
+@ actividad
+- Contract of the day, {m}. Mortal danger. Moderate danger. Fine, there's a hill.
+- I pinned it to the wall with a dagger. The dagger was Mogferro's, so now it's a drawing pin.
+- Wanted: moogle with guts, a canteen and a good mood. I thought of you for all three, kupo.
+- Today's is the kind you retell later with one foot up on a rock.
+- I'd go myself, but the last time I went out on a contract I ended up at a wedding. Your turn.
+- This job needs someone who can find the way back. That's why I only hand them out.
+- I wrote the small print riding a mule. If you see a dragon in it, that's a comma.
+- After a proper adventure? Sign here, paw print there, and that smudge is mine.
+- I got the tip in a dark tavern. It was Pukla's kitchen with the lights off.
+- Take good boots and a bad route, {m}. That's how the best stories happen. Will you sign?
+@ actividad_hecha
+- No contracts left today, {m}. I'll pin up another tomorrow, if I can find the wall.
+- You've cleaned out the whole board. The monsters are taking the afternoon off.
+- Only the drawing pin is left, kupo, and it's a dear friend. I'm not sending it anywhere.
+- That's the lot. Have a rest, dust yourself off and exaggerate all of it over supper.
+- Fresh danger tomorrow. The best I can offer today is a low-risk nap.
+@ cotilleo
+- Pukla measures my trips in sandwiches. Thunder Peak is four. With me leading, eleven.
+- I told Pukla I once fought a kraken. He asked me if it was grilled or in sauce.
+- Kupalo worked out how far I go astray each year. He says I'd reach the moon and overshoot.
+- Kupalo came along as my guide once. He stopped to look at some moss and I rescued him. Me!
+- Momimo wrote me an anthem. It lasts nine minutes, and for eight I'm looking for the door.
+- I saw Momimo bow to a coat stand a hundred times before a show. It was playing the audience, kupo.
+- Pomkin delivers my letters wherever I am. One day he found me before I did.
+- Say "lost letter" and Pomkin's eyebrow starts to twitch. I now say "letter on an expedition".
+- Moppo made me Royal Explorer. The sash was a curtain, but I wore it all week.
+- Moppo ordered a town map with his house in the middle. It's the only one I ever got right.
+- Mogferro mends my sword and asks nothing. He looks at the dent, looks at me, sighs through his nose.
+- I touched Marta, Mogferro's hammer. Half a second, {m}. I've met more forgiving dragons.
+- Relikupo put my boot on show: "Footwear, recent century, original aroma". I want it back, kupo.
+- I brought Relikupo an ancient bone. It was from Mogferro's lunch. It's still in the display case.
+@ adios
+- I set off into the unknown! Towards my house. These days it's the same thing.
+- Farewell, {m}. If I'm not back in three days, try the square. I'll be going round it.
+- May the wind take you where you want to go. It never once asked me.
+- Goodbye. If you meet a hen, you don't know where I live.
+- I'm off this way. No, this way. Just nod as if that was the plan.
+- Safe travels, kupo. And if they're not, may they make a long story.
+- Must dash, I have a date with a ravine. With a ditch. But a deepish one.
+- Explorer's salute, {m}: fist to chest, knee to ground and... help me up, would you?
+- See you soon. I'll bring the intention, you bring the directions.
+- A deep yell means victory. A high one means hens. Do come if it's the high one.
+- I'd better go before the sun sets. Does it set on the right?
+- Look after your boots. All the rest of you is on top of them.
+@ repetida
+- I'm out of heroic deeds, {m}. Give me till tomorrow and I'll commit some more.
+- We've talked so much that I've lost the thread. And I'd tied it to the door, too.
+- Back in the same spot, eh? Happens to me every day. You grow fond of it.
+- No dragons left today. I do have one lizard, but I tell it very well.
+- I can do the cave story again, kupo. No bear this time, it's his day off.
+- I'm resting my epic voice. This is the one I wear around the house. Like it?
+- Let's look at the map in silence. You from that side, me from the right one, with luck.
+- Careful, {m}. This far into a chat, the truth starts slipping out.
+- I've lost track of which bits were tall tales and which were Tuesday. I'll sort it tomorrow.
+- You've come by so often I'm putting you on the map as a natural feature.
+@ regalo_encanta
+- By every ravine! I wouldn't swap this for a king's treasure. Or for the king.
+- Listen closely, {m}, I'm saying this with no trimmings: it's the best present of my life.
+- It's coming with me everywhere. From now on we get lost together, this and I.
+- Hold on, I need a great deed to compare it to. No. I haven't got one this good, kupo.
+- My chin is wobbling. It didn't wobble for the dragon. And now look, off it goes.
+- I'll draw it in the very centre of the map, and let everything else be far away from it.
+- Where did you find it? Don't tell me. I'd rather picture a cave, two traps and you leaping.
+@ regalo_gusta
+- Loot! I mean, thank you. Force of habit.
+- Fits in the backpack, weighs little and doesn't bite. First-class equipment, {m}.
+- I'll put it to heroic use. Or on the shelf, which is also quite high up.
+- Good find, partner. You've an eagle's eye, and eagles never give presents, kupo.
+- I like it. And I'm not being polite. When I'm being polite I say "colossal".
+- With this and some rope you could get out of anywhere. I've already got the rope.
+- Today's diary: "No hens. Smashing present". I can't recall a fuller day.
+@ regalo_normal
+- Aha. A mysterious object. I shall study it from a sensible distance, thank you.
+- No idea what it is, {m}, but I've come home with stranger things, and dirtier ones.
+- It can mark my trail. That's the most important job I ever give to anything.
+- It's... heavy. That's good. The wind can't run off with heavy things.
+- Very kind, kupo. It goes in the "we'll see" box, which is my biggest box.
+@ regalo_ya
+- One a day, {m}, or my backpack tips over backwards and I go with it.
+- Another? Hide it until tomorrow, draw a map, and whatever you do don't show me the map.
+- You've ambushed me with one present already. Tomorrow I'll walk down the same road again.
+- Save your supplies, kupo. A good camp always keeps something for the next day.
+@ recibe
+- From {v}? Supplies at last! I've had no news of the world since breakfast.
+- A parcel from {v}. Checking for traps... A double knot. Very cunning. Got any scissors?
+- You found your way to me carrying a parcel, {m}. Even I can't manage that.
+- I told {v} to bury it at the foot of an oak, as is proper. But this works too, kupo.
+- It's from {v}! I'll open it with my sword. With my teeth. All right, all right, gently.
+@ invita
+- {v} summons me? I leave at once and arrive whenever fate decides.
+- Tell {v} I'll be there. He should leave a light on and shout every now and then.
+- Will there be hens? Ask {v}, but make it sound casual, {m}.
+- Tell {v} I accept the mission. The invitation. I'm wearing the cape anyway, kupo.
+@ perdidos
+- the compass that points south
+- the pocket spyglass
+- the left boot
+- the expedition diary
+@ recado_paquete
+- This parcel is for {v}. I'd take it myself, but I'd like it to arrive this year.
+- Escort this package to {v}. Flat ground, few enemies, the odd hen. That's why you're going.
+- I brought {v} a travel souvenir. I only went round the corner, but it still counts, kupo.
+- Put this right in {v}'s hands, {m}. I tried twice, and both times I delivered it to myself.
+@ recado_perdido
+- I've lost {o}. In my defence, I was lost myself at the time.
+- Have you seen {o}? The last I remember is a bend, a heroic scream and another bend.
+- I dropped {o} in the middle of a chase, {m}. Don't ask who was chasing whom. It clucked.
+- I checked my maps and there's no sign of {o}. Then again, I drew the maps, kupo. Will you look?
+@ recado_recoger
+- I need {c} for my next expedition. It's on the list, in my handwriting. I must have had a reason.
+- Every great journey starts by gathering {c}. And with lunch. I've had lunch, so over to you, {m}.
+- Bring me {c}. I want to mark a trail with something pigeons won't eat.
+- All I'm missing is {c} and a bit of luck. I'll look for the luck, kupo.
+@ recado_charlar
+- Let {v} and {w} know I'm back. If they ask from where, raise one eyebrow and leave.
+- Tell {v} and {w} I'm doing the dragon story tonight. The short version, the three-hour one.
+- Find {v} and {w}, {m}. We said we'd meet at "the usual place" and I'm too shy to ask where that is.
+- Ask {v} and {w} if they know the way out of town, kupo. It's for a friend. It's for me.
+@ recado_pollito
+- My Paissa chick has escaped. It isn't a hen, I looked into it. Run, {m}!
+- I was minding a Paissa chick to conquer my fears. It fled. I think it won.
+- Chick on the loose! I'll guard this exit, the one furthest away. You go and get it, kupo.
+- The chick took one step towards me and I ran. So did it, the other way. Could you fetch it?
+@ recado_espera
+- Still on the road? Good sign. Short missions never get a song.
+- One more stretch to go, {m}. I'd know. I'm always on that stretch.
+- No hurry. I once took such a long detour that I met myself setting off.
+- Nothing yet? If you're lost, stay where you are. I won't come, but somebody will.
+- I've had one errand half done for four winters, kupo. Next to me, you're flying.
+@ recado_gracias
+- Mission accomplished! They'll hear of it at every inn. At one inn. Once I find it.
+- There and back, and no detours. That's magic, {m}, the kind they don't teach.
+- I'd throw you a parade, but the last one turned down an alley and we're still waiting.
+- You're on my list of legends, partner. Just ahead of me. Yes, I write the list.
+- You got back before I could start worrying. Well, I'd started. Just a little, kupo.
+- Not a scratch! Teach me how. I got three just signing the errand.
+- I owe you a favour the size of a mountain. Of a hill. But with views.
+- Take this, no arguing. The adventurer's code says we share. I wrote it, but it's the code.
+@ objeto1
+- There's a cross, a skull and a note: "ask someone where north is".
+- I look at it right way up and upside down. Upside down it's definitely a rabbit.
+- Somebody has circled a hen in red ink. Three times. Pressing very hard.
+@ objeto2
+- In here there's a rope, another rope and a ball of yarn that wants to be a rope one day.
+- It says "do not open". Under that, "oh, go on then". I open it. It smells of mountains and cheese.
+- I put my head in and nearly moved in for good. There's an echo and a little blanket.
+@ objeto3
+- I climb in. I fall out. I climb in. Even naps are an adventure around here.
+- It's tied with sailor's knots. One of them is a shoelace bow doing its very best.
+- It sways like a ship. If I close my eyes, I can smell the sea. Oh, no. It's a sock.
+@ charla c01
+N: Did I tell you about the dragon? A hundred metres long. Eighty. He fitted in a stable.
+M: Did you defeat him?
+N: I looked him in the eye and said "Back, beast!" And back he went. It was a sneeze. But backwards.
+? Weren't you scared?
+N: Of a dragon? Never. Dragons are decent, they give you warning. Unlike some I could mention.
+M: You mean hens?
+? How big was he really?
+N: About a cart and horse. But he was enormous for his age!
+@ charla c02
+N: There's a hen in this town who knows my schedule. Her name is Lady Combsworth.
+M: What does she do to you?
+N: Nothing. She stands in the road and looks at me with one eye. One! She's saving the other.
+? Give her a bit of corn
+N: I did. She used to stare at me. Now she waits for me as well.
+? She scares me too!
+N: Then let's start a club, {m}. We'll meet very far away and whisper.
+? Hens are lovely
+N: That's what I used to say about geese. I have a scar and a poem.
+@ charla c03
+N: Yesterday I got from my door to Pukla's restaurant in only five hours. Personal best.
+M: But you can see it from here!
+N: A beginner's mistake, {m}: trusting your eyes. I took the way around.
+M: Around what?
+N: The square. Over and over. In the end Pukla came out with a plate and caught me on a lap.
+@ charla c04 cuando=noche
+N: Look up, {m}. That's the constellation of the Great Explorer. I discovered it.
+M: Which one?
+N: Those three, and the twinkly one is his lantern. No, wait, a firefly. There goes his lantern.
+? I can see a frying pan
+N: Pukla's Pan! It comes out at supper time and never washes itself. I hereby name it.
+? I can see a hen
+N: ...Let's go inside. Slowly. Don't look at it.
+@ charla c05
+N: Meet my boots. This one is Valentina. And that one is The Other One.
+M: Why The Other One?
+N: Because Valentina always pushes ahead and The Other One has doubts. So I walk in circles.
+? Buy yourself a new boot
+N: And abandon her? She climbed Thunder Peak with me. She complained, but she climbed.
+? Give her a pretty name
+N: You think that's it? Let's see... Prudence. Look! She just took a step on her own, kupo.
+@ charla c06
+N: I once wrestled a lake monster all night long. Hand to hand.
+M: What was it like?
+N: Hard, silent and covered in moss. At dawn we looked at each other with respect. I did, anyway.
+M: Was it a log?
+N: It was a very nimble log, {m}. Now it's my coat stand. Hang your cape on it, it holds no grudge.
+@ charla c07 cuando=lluvia
+N: Rain, at last! I can test my ship. I built it out of the bathtub and a bed sheet.
+M: Does it float?
+N: Floating, it can do. Getting anywhere is the problem. It takes after its captain.
+? I call the helm!
+N: Granted! The helm is a frying pan. If it spins by itself, the plug has come out.
+? What's the ship called?
+N: The Unsinkable. Since yesterday, the Mostly Unsinkable. I'd settle for not a submarine.
+@ charla c08
+N: Did you know I once set out to storm a castle and ended up at a wedding?
+M: Wrong door?
+N: Wrong kingdom. I charged in, sword up, yelling, and they thought I'd come to give the toast.
+? What did you say?
+N: "Nobody leaves this place!" Huge applause. And nobody did leave, it went on for two days.
+? What about the castle?
+N: When I finally got there it was being renovated. They had me hold up a beam.
+? Was there cake?
+N: Four tiers of it. I reached the summit. Planted a little flag too, I'm a professional.
+@ charla c09
+N: Surprise exam, {m}. You're going into a very dark cave and you can only take one thing.
+M: Just one?
+N: I took a map. Of a different cave. I don't recommend it.
+? A lantern
+N: Sensible. You'd see the bear. I preferred to work him out gradually.
+? A sandwich
+N: Aha! It distracts the bear, comforts you and weighs nothing on the way back. Top marks.
+? You
+N: Me? But I'm... Well. I seem to have got some cave in my eye, kupo.
+@ charla c10 cuando=invierno
+N: I went down the hill on a sledge, fast as lightning. As fairly relaxed lightning.
+M: What sledge?
+N: It's Pukla's best tray. He doesn't know yet. It's now the shape of me.
+? We have to tell him
+N: I know. I've rehearsed three speeches and a faint. Will you come and stand in front of me?
+? I want a go too!
+N: Of course you do! Take the barrel lid. Worse brakes, but its owner hasn't got a ladle.
+@ charla c11
+N: Kupalo has examined my compass. He says it's not broken, it points to my heart's desire.
+M: Really?
+N: No. He said there was a magnet stuck to it. But mine makes a better story.
+? Where did the magnet come from?
+N: I stuck it on, so I wouldn't lose the compass. A nicely rounded plan, like all my routes.
+? Where does it point now?
+N: At Pukla's kitchen. Magnet or no magnet, {m}, that needle has good judgement.
+@ charla c12
+N: Whenever I reach unknown lands I plant a flag. I'm up to forty-two around here.
+M: In the same town?
+N: Moppo said that too. He asked me to take the one off his roof, then to put up a bigger one.
+? What colour are they?
+N: Blue. Green. All right, they're socks. That's why I'm always one short.
+? Plant one in my garden
+N: May I? It'd be my first conquest with permission. I'm going to get nervous, kupo.
+@ charla c13 amistad=1
+N: Mogferro forged me this sword. I asked him to engrave something epic on it.
+M: What does it say?
+N: Down here: "hold this end".
+M: That's very useful.
+N: Extremely. I checked it every morning for the first week. That smith knows me, {m}.
+@ charla c14 amistad=1
+N: Let me read you my diary. "Day one: I leave at dawn. Day two: I leave at dawn, really this time."
+M: And day three?
+N: "I am lost. A very kind moogle offers me tea. I believe he's my neighbour."
+? Read me the ending
+N: "I discover a charming village. One of the houses has my name on it. What a coincidence!"
+? Am I in it?
+N: Of course. "{m} came by today. Nothing else happened. Nothing else needed to."
+M: I want that page in a frame.
+@ charla c15 amistad=1 cuando=verano
+N: I'm spending the summer on a desert island. I've got a hat, a coconut and solitude.
+M: Where's the island?
+N: In the middle of the pond. Pukla passes me my snacks from the shore with a fishing rod.
+? Can I come and visit?
+N: Then it won't be deserted. I'll name it Isle of Two. Bring another coconut, {m}.
+? Won't you get bored?
+N: I had a trial run. In an hour I was talking to the coconut. In two, it changed the subject.
+@ charla c16 amistad=1
+N: I've started training against hens. In secret. Day one: a feather.
+M: How did it go?
+N: I watched it from across the room. It moved. Suddenly the room was very small.
+N: Day two: an egg. We sat there in silence, the pair of us. I think there's mutual respect.
+? And day three?
+N: The egg went "crack". I'll tell you about day three from the roof, if you hold the ladder.
+? Practise with me: cluck, cluck!
+N: Good. Softer. Now tilt your head... Too real! Too real, {m}, stop!
+@ charla c17 amistad=1
+N: I challenged Pomkin to a race. To the bridge and back.
+M: Who won?
+N: He took three minutes. I got in on Thursday. But with a goat, two songs and a cheese!
+? So you won
+N: That's my position. Pomkin says cheese doesn't score, and he says it with his mouth full.
+? A goat?
+N: First she followed me. Then I followed her. It was the goat who found the town, really.
+@ charla c18 amistad=1 cuando=primavera
+N: See? Swallows are nesting at my window. Five eggs. Four, one of them's a marble.
+M: Don't they scare you?
+N: Not at all! They come back from the far side of the world and find my house first try.
+N: I watch them and take notes. So far I have: "flap arms with conviction".
+? Ask them their secret
+N: I did. They said "tweet". Kupalo is translating it, he's still on the first letter.
+? Follow them and see
+N: I followed them to the river yesterday. They crossed it from above. I did not.
+@ charla c19 amistad=1
+N: Relikupo asked me for a map for his museum. One of a kind in all the world, he says!
+M: Congratulations!
+N: So I thought. Then I read the label: "Map. Matches no known place".
+? That's so mean!
+N: Mean? It's my best review ever! Until now all I'd had was "illegible".
+? Where was it a map of?
+N: My kitchen. It was missing the door and had an extra volcano. The volcano was the kettle.
+@ charla c20 amistad=2
+N: Do you know why I start every story so big, {m}?
+M: Because you like them big?
+N: Because people only stop if they hear "dragon". Then they've stopped, and I go shy and shrink it.
+? Tell me a small one
+N: Today I saw an ant with a crumb. She dropped it. She went back for it. That's all.
+M: I loved it.
+? Then don't shrink it
+N: Right. A hundred wolves. A hundred! ...Oh, I'm dizzy. Give me your hand. Two wolves.
+@ charla c21 amistad=2
+N: Moppo gave me a medal for exploring the town limits. Trumpet, carpet and everything.
+M: Where is it?
+N: It was a biscuit on a ribbon. I ate it halfway through the speech. It was a very long speech.
+? Was he cross?
+N: He looked at the ribbon... and took another from his pocket. He'd brought a spare. What a mayor.
+? Did you find the limits?
+N: One of them. I crossed it, deeply moved. It was the henhouse fence. I came back even more moved.
+@ charla c22 amistad=2
+N: There's a valley where the echo takes a day. I shouted "anyone there?" and sat down to wait.
+M: Did it answer?
+N: "Yes!" I ran three leagues. Half of one. Then I thought it might be lonely, so I went back.
+N: It was another explorer, on the far side. We're great friends now, with a day's delay.
+? Do you still talk?
+N: Every spring. He knows all about my boots and I know all about his knee.
+? What if I shouted?
+N: Shout "hello" and take a blanket. The answer's worth it, kupo.
+@ charla c23 amistad=2
+N: Training update, {m}. Lady Combsworth sat on my foot. For twenty minutes.
+M: What did you do?
+N: I became a rock. Rocks don't scream. I screamed a bit, but without moving.
+N: Then she fell asleep. She was warm. Not a word to anyone, this fear took me years.
+? So now you're friends!
+N: Not friends. We are two great powers observing a truce. One of them snores.
+? What happens next?
+N: Next I go and sit beside her. Not right beside. Three metres off. Four.
+@ charla c24 amistad=2
+N: Have you noticed the white painted stones along the path?
+M: They're really cute.
+N: They turned up the winter I took three days to find my house. Nobody knows who put them there.
+N: I've investigated. One smells of cinnamon, one has soot on it and one has a museum label.
+? It was the neighbours!
+N: I pretend not to see the stones. They pretend not to repaint them.
+? Do they work?
+N: Nearly. They lead right to my door, but sometimes I follow them backwards, into the river.
+@ charla c25 amistad=3
+N: I take two cups on every journey. I never tell anyone that.
+M: In case one breaks?
+N: That's what I say. Really it's in case someone turns up. In the hills, sometimes, someone does.
+M: And if they don't?
+N: I fill both anyway and drink to my backpack. It holds its tea very well.
+? Then take me with you
+N: Honestly? I snore, I get lost and I sing. All right. All right. I'm going to polish that cup.
+? Who was the last one?
+N: A hermit. He said "you've come up the wrong side" and gave me half his cheese.
+@ charla c26 amistad=3
+N: My grandpa Mogteo never knew where he was going either. It runs in the family.
+M: Did he exaggerate too?
+N: The opposite. He'd cross a whole mountain range and come home saying "bit of a slope".
+N: It annoyed me that nobody clapped, so I told his journeys for him. With extra mountains.
+? So why do you shrink them?
+N: Because I hear him behind me: "Little pom, that was a slope". And I do as I'm told.
+? Did he take you along?
+N: On his shoulders. You don't need to know the way from up there. What a view, {m}.
+@ charla c27 amistad=3
+N: I once found an enormous treasure. And I'm not going to shrink this one.
+M: So where is it?
+N: Where I found it. There was a baby dragon curled up on top. It was his pillow.
+M: You didn't wake him.
+N: I put my blanket over him and tiptoed out. At the inn I said I hadn't found a thing.
+? You did the right thing
+N: I had a cold for a week. But he slept with his mouth open, {m}. You should have seen him.
+? What about the blanket?
+N: Still there, I hope. It has my name sewn on, in case he ever grows out of it.
+@ charla c28 amistad=4 cuando=noche
+N: Come and sit by the candle, {m}. I don't feel like calling it a campfire tonight.
+M: What's wrong?
+N: I leave on a long trip tomorrow, and for once I'm sad to go. I never used to leave anything behind.
+? We'll be here waiting
+N: That's the odd part. It never mattered when I came back. Now somebody's soup is going cold.
+? Then don't go
+N: What if I make it a short one? Up the hill. I wave at the horizon and I'm back for breakfast.
+? I'll draw you a map back
+N: With your house nice and big, please. I've maps for getting everywhere and none for coming home.
+@ charla c29 amistad=4
+N: Remember the baby dragon with the blanket? He's grown. I know because he wrote to me.
+M: Dragons can write?
+N: In huge letters, on slightly toasted paper. Pomkin brought me the envelope in tongs.
+N: He still sleeps with my blanket, though now it only covers one claw. And hens terrify him.
+? Just like you!
+N: You see? A beast fifty metres long! Thirty. And he understands me perfectly, kupo.
+? What will you write back?
+N: To come whenever he likes and ask for me. Just not to ask at the henhouse.
+@ charla c30 amistad=5
+N: {m}, I tell everyone I picked this town out of a thousand. I want to tell you how it really went.
+M: How many did you pick from?
+N: None. I was going somewhere else. I got lost, it was raining, and I knocked at the first lit door.
+N: Pukla gave me soup and asked "Did you find us all right?" And I was so embarrassed I said yes.
+N: I've spent years waiting for someone to notice that this was a mistake.
+? What a good mistake to make
+N: The best of my career. And I've worked very hard on the others.
+? What about that other place?
+N: I can't even recall its name. It's on none of my maps. This one's on all of them, {m}. Even the sea ones.
+@ historia 1 inicio
+N: {m}, the find of the century! Of the week. An ancient map, torn to pieces!
+M: Where was it?
+N: In the lining of an old backpack. Signed with a huge M. M for Mogellan, the great explorer!
+M: And the pieces?
+N: I was bringing them to show you. Then Lady Combsworth stepped out from behind a hedge.
+N: Let's say I threw them as a diversion, kupo. Will you help me look for them around town?
+@ historia 1 espera
+- The pieces should be near where I screamed. I screamed in quite a few places, {m}.
+- If the paper has a mountain on it, it's the map. If it says "turnips", it's Pukla's list.
+@ historia 1 fin
+N: In one piece, after all these centuries! These days. Odd, the sea has come out on top.
+M: You've got it upside down.
+N: Mogellan, what a genius, he drew upside down! Fine, I'll turn it. A path, a mountain and a cross.
+N: And a warning here: "Beware of the beasts". This is getting serious. I love it.
+? Leave the beasts to me.
+N: That's the spirit! I'll take the rear guard. Somebody has to watch what's already happened.
+? What if the beasts only want to play?
+N: Play? I've never thought to stay and ask. Take some feathers, in case there's tickling to be done.
+@ historia 2 inicio
+N: I studied the map all night. For a bit. There's a beast drawn on every bend.
+M: What kind of beasts?
+N: Some with horns, some with fangs... and one scribbled out so hard that Mogellan tore the paper.
+M: That one scared him.
+N: Scared, Mogellan? Never! But the road must be cleared, and your sword arm turns up on time.
+N: Win some adventure battles, {m}. I'll guard the map. And the door. In case it clucks.
+@ historia 2 espera
+- How are those battles going? I have defeated a moth that was after the map.
+- Give it all you've got, and come back with both ears. There's a story to tell after.
+@ historia 2 fin
+N: The road is clear! Tell me everything. Slowly, and do the noises.
+M: Grrr. Whack. Thud. And I won.
+N: Masterful. Meanwhile I held the scribbled beast up to the light. It has a beak, {m}. And a comb.
+M: It's a hen!
+N: The greatest explorer in history... was just like me. Let me sit down for a moment.
+? Being scared and walking on is brave too.
+N: ... I'm stitching that on my backpack. Here, buy yourself something. Don't look at me, I've got a hen in my eye.
+? We could visit Lady Combsworth with Pukla.
+N: Visit her? With her in? Well. With Pukla. And the shield. And then we have our snack far away.
+@ historia 3 inicio
+N: The map has very strange places on it: Bignose Rock, the Waving Tree, Nasty Hill.
+M: That doesn't sound like a great explorer.
+N: It was another age. And it measures everything in "little steps". Someone must check it on foot.
+N: I'd go, but then somebody has to go and get me.
+M: What if a tree waves at me?
+N: You wave back. Finish a few adventures successfully, {m}, and keep your eyes wide open.
+@ historia 3 espera
+- Seen a rock with a nose yet? Keep bringing those adventures home, it'll turn up.
+- I measured my house in little steps and it doesn't add up. Whoever drew this had tiny legs.
+@ historia 3 fin
+N: It's real? The rock with the nose? And it's right here, by the Woods?
+M: Yes. And the tree waves with one branch.
+N: Such short little steps... Wait. This says "tresure", with a letter missing. I know that mistake.
+M: Whose is it?
+N: The M isn't for Mogellan, {m}. It's mine. I drew this map, up on my grandpa's shoulders.
+? Then the great explorer is you!
+N: Was. Aged four. Then I grew up and started getting lost. Maybe I left it all back there.
+? Your grandpa must have been great fun.
+N: He used to get lost on purpose, so I'd find the way. ... On purpose, {m}. I've only just realized. Here, from his collection.
+@ historia 4 inicio
+N: I'd forgotten it all. Grandpa Mogteo used to bring me camping here, before there was any town.
+M: So what did you bury at the cross?
+N: No idea! There's a rule on the back, in great big letters: "No digging without real treasures".
+N: And there I've caught myself out. All those stories, and I never brought one treasure home. Not one.
+M: I'll help you.
+N: You will? Find some adventure treasures, {m}. There's a very small, very strict Mogtaro waiting.
+@ historia 4 espera
+- Any treasure yet? I've got the spade, the map and a lump in my throat. A sailor's knot of one, kupo.
+- I haven't looked where the cross is. Well, I have. But I want you to see it too.
+@ historia 4 fin
+N: Real treasures. The rule has been obeyed. Come, the cross is... here. Right outside my door.
+M: You've been living on top of it for years!
+N: And I thought I'd ended up in this town by accident. Let's see... A little box. And a note.
+M: Go on, read it out!
+N: "For whoever comes adventuring with me. I don't know who it is yet, but they mustn't run too fast."
+N: Well, I know who it is. You took your time, {m}, and I'm supposed to be the one who gets lost.
+N: What's in the box is yours. It's been waiting since before the town. Take my hand, today you lead.
+? Let's bury another box for whoever comes next.
+N: With a map! And spelling mistakes, they add atmosphere! You're the best thing I ever found by accident.
+? Let's go after another map, kupo.
+N: Now! Right now! Without breakfast! Well, with breakfast. Here, for expedition expenses.
+
+@ historia 1 paso 2
+N: You found them all! You're the second best explorer I know. The first one isn't back yet.
+M: Shall we put them together?
+N: You do it, {m}. I have pieces left over when I put on my pajamas. I'll cover your back. From the front.
+
+@ historia 1 eco
+- "Leave the beasts to me", you said. I've written it inside my hat, in case there's any argument.
+- I've been practicing playing with beasts. With a pillow. The pillow won.
+
+@ historia 2 paso 2
+N: Eight battles! Sit down. No, better not, there's news. I cleaned the scribble with breadcrumbs.
+N: The most fearsome beast has... a comb. And a beak. I want nothing to do with combs, {m}.
+M: Who knows about combs?
+N: Pukla. Looks them right in the eye. Take the drawing over and find out what it is. Then tell me. Gently.
+
+@ historia 2 habla 2
+N: Let's see that drawing. Beak, comb, legs like wire... Ha! I know this one very well.
+M: Is it very dangerous?
+N: It lays eggs, {m}. It lays wonderful eggs.
+N: Break it kindly, and get Mogtaro to sit down first. The last time ended on my roof, and I had to use soup.
+
+@ historia 2 eco
+- I stitched your words on my backpack. They came out crooked, so they're lost as well. But still walking.
+- We went to see Lady Combsworth. She pecked a shoelace. I think it's the beginning of a friendship, {m}.
+
+@ historia 3 paso 2
+N: Adventures finished, and both ears still on! Now listen, I've done some sums. With chickpeas.
+N: If the steps are little ones, Bignose Rock must be... at the edge of the Woods. Right here!
+M: Why don't you go?
+N: Because if it's true, my whiskers will wobble. You look first, {m}.
+
+@ historia 3 mira 2
+M: Let's see... "Next to the Woods, forty little steps". One, two, three...
+M: Kupo! A rock with a nose! And moss on its mustache.
+M: Something's scratched down here, at my height. An M and a sun with a face. Somebody very small did this.
+
+@ historia 3 eco
+- I told Bignose Rock it was me. It didn't answer, but I think it already knew.
+- Grandpa got lost on purpose. From now on I'll be saying the same.
+
+@ historia 4 paso 2
+N: Treasures! Treasures with every letter in place! The rule has been obeyed. Let's dig!
+N: ... {m}, my spade has snapped. It was the lucky one. Bad luck, apparently.
+M: Can it be mended?
+N: With four branches and a sailor's knot. You bring the branches. The knot too, if you don't mind.
+
+@ historia 4 eco
+- The box we buried is still there. I check every morning. Discreetly. With the spade.
+- I've got another map, {m}. I drew it last night. I can't remember what of, so it'll be exciting.
+
+@ recado_rastro
+- {o}! Stolen! But the amateur left tracks. I'd tell you to follow them backwards, so do the opposite.
+- Somebody's made off with {o}, {m}. Fresh tracks. I'd go myself, but I'd rub them all out looking for them.
+
+@ recado_reparar
+- Yesterday I fought a very large shadow. It turned out to belong to the village. {c} would fix it, {m}.
+- I was demonstrating a somersault and there's been... damage. Got {c}? You mend it and I'll say it was a dragon.
+
+@ recado_esconder
+- I'm teaching three little ones to hide like explorers. It went so well I can't find them.
+- Hide and seek! I'm up against three kids and getting thrashed. You look, I've already tried inside my hat.
+
+@ recado_caliente
+- Camp stew for {v}. Hot, it's a delight. Cold, it's mortar. Step lively, {m}!
+- I promised {v} my adventurer's stew, and it's cooling at a frightening rate. Take the short way, not mine!
+
+@ recado_trueque
+- {v} is holding a compass of mine hostage. The ransom is {c}. You negotiate, last time I came home without a hat.
+- An old-fashioned trade, {m}: you give {c} to {v} and get my thing back. Long stares and few words.
+
+@ testigo
+- I saw it with these very eyes. With this one, mostly. The other was closed for tactical reasons.
+- An explorer notices everything. Except north. Listen.
+
+@ confiesa
+- I surrender! It was me. But admit it, first-class stealth. No? Not even a little?
+- I confess. In my defense, I got lost, and one thing led to another.
+
+@ niega
+- Me? I couldn't find the place with a map! That's the saddest alibi I've ever given.
+- Innocent! There was a hen watching me that night. Ask her. From a distance.
+@ historia termas 1
+N: I discovered these springs on a three-week expedition, {m}. Among wild beasts!
+M: But they're five minutes from town.
+N: I know. I went the other way round.
+M: And the wild beasts?
+N: One capybara. It looked at me. Very intense.
+@ historia termas 2
+N: I once swam across a boiling lake. So hot the fish came out cooked!
+M: Really?
+N: Well. It was a bathtub. And the fish was rubber.
+M: Was it hot, though?
+N: Scorching! That part's true. Everything else is atmosphere.
+@ historia termas 3
+N: Shhh. Did you hear that? Clucking.
+M: That's the duck, kupo.
+N: Are you sure? Not a hen in disguise?
+M: It's made of rubber.
+N: That's exactly what a hen in disguise would say. I'm staying on this side of the pool.
+@ termas
+- I left my backpack on the edge. It weighs less when I'm not carrying it. What a discovery.
+- My map got wet. There's a sea now where the bakery used to be.
+- I can't get lost in here. The edge goes round and I always end up where I was.
+- You know an explorer by the scars. This one's from a wardrobe.
+- If you see feathers floating, whisper it and I'll leave that way.
+- I've sailed worse seas. Colder ones. With no snacks.
+@ charla c31 cuando=termas
+N: I propose an expedition, {m}. Destination: the hot springs. Equipment: one towel.
+M: They're right there, up the stairs.
+N: Places nearby are the most dangerous! Nobody ever prepares for them.
+? Count me in, captain!
+N: Brave soul! You go first. I'll guard the rear and ask for directions.
+? What could go wrong?
+N: Last time I sat on a rock, and the rock yawned. It was the capybara.
+@ charla c32 cuando=playa
+N: There's a hammock on the beach, {m}. I've crossed deserts with less effort than getting into it.
+M: Did you fall off?
+N: Three times. On the fourth I stayed in, but facing the ground.
+? Did you get any sleep?
+N: Like a log. An upside-down log. I woke up to a crab wishing me good morning.
+? You have to go with the wave
+N: With the wave? I was going against it! Of course. That's why it kept winning.
+@ historia picnic 1
+N: Halt! Don't sit there. It could be quicksand.
+M: It's a cushion.
+N: A quick-cushion. I've lost two companions that way. They fell asleep.
+M: Did they come back?
+N: In time for tea. Such courage!
+@ historia picnic 2
+N: I discovered this meadow, {m}. I planted a flag right there.
+M: That's a daisy.
+N: Right. The flag wouldn't fit in my pack, because of the snacks.
+M: What did you name it?
+N: "Comfy Territory". Borders: to the north, the basket. To the south, a nap.
+@ picnic
+- I've explored the basket to the very bottom. There's cheese. I'll return with reinforcements.
+- That ant has a better map than mine.
+- Did you hear a cluck? No? Good. Keep eating. I'll stand guard.
+- An explorer never eats on the move. That's why I sit down every ten minutes.
+@ historia hoguera 1
+N: It was a moonless night. Me, alone, in the blackest wood in Eorzea...
+M: What did you see?
+N: Two eyes. Yellow. Dead still! They stared at me without blinking.
+M: Kupo! What did you do?
+N: I talked to them. All night. I told them my whole life, so they wouldn't attack.
+M: And at dawn?
+N: They were two mushrooms. Wonderful listeners. I still write to them.
+@ historia hoguera 2
+N: I'll tell you the truth about chickens. Keep your voices down.
+M: What truth?
+N: It was on a farm. I went in for an egg. One. The door closed by itself.
+M: Yikes!
+N: They surrounded me. Not a word. They just tilted their heads. Like this. And this.
+N: I got out at dawn, with twelve eggs and no hat. Sometimes I see my hat. She's wearing it.
+@ hoguera
+- I sit with my back to the sea to watch the land. And facing the sugar.
+- I once lit a fire with two stones and a curse. It was the curse that worked.
+- If you hear a creak, it isn't me. If it creaks again, still not me. I'll be far away by then.
+- North is that way. Or so says the smoke, and it gets lost less than I do.

@@ -780,23 +780,34 @@ public static partial class AdventurePainter
             f.Blob(steel, (side * 7) - 7.6f, -0.4f, (side * 7) - 6, -5, (side * 7) + 4, -6, (side * 7) + 5.4f, -0.4f);
         }
 
-        // Espada.
-        var sw = f.At(-23, -20 + swing, rot: -0.08f + (swing * 0.02f));
-        sw.V.Poly(new Vector2[] { new(-2.8f, -3), new(-2.8f, -33), new(0, -39), new(2.8f, -33), new(2.8f, -3) }, f.C(226, 234, 248), f.Line, 1.2f);
-        sw.V.Line(0.8f, -4, 0.8f, -34, f.C(168, 182, 210), 1.4f);
-        sw.V.Rect(-7, -4, 7, -1, gold, f.Line, 1.1f);
-        sw.V.Rect(-1.4f, -1, 1.4f, 6, f.C(120, 76, 60), f.Line, 0.9f);
-        f.Limb(-14, -34, -23, -30, -23, -19 + swing, 5.4f, dark);
         f.Blob(steel, -14, -36, 0, -40, 14, -36, 13, -22, 9, -12, -9, -12, -13, -22);
         f.V.Line(0, -38, 0, -13, dark, 1.2f);
         f.V.Star(0, -27, 6, gold, 0);
         f.V.Rect(-10, -15.6f, 10, -12, gold, f.Line, 1);
         f.Limb(14, -34, 22, -30, 20, -21 - swing, 5.4f, dark);
-        foreach (var side in new[] { -1, 1 })
-        {
-            f.Ball(side * 14, -37, 7.4f, 6.6f, steel, 1.3f);
-            f.V.Circle(side * 14, -36, 1.4f, gold);
-        }
+        f.Ball(14, -37, 7.4f, 6.6f, steel, 1.3f);
+        f.V.Circle(14, -36, 1.4f, gold);
+
+        // Brazo de la espada: por delante del cuerpo, con la espada agarrada por la empuñadura.
+        var grip = new Vector2(-21, -19.4f + swing);
+        f.Limb(-15.4f, -32, -23.4f, -28, grip.X, grip.Y, 5.4f, dark);
+        f.Ball(-14, -37, 7.4f, 6.6f, steel, 1.3f);
+        f.V.Circle(-14, -36, 1.4f, gold);
+        var sw = f.At(grip.X, grip.Y, rot: -0.1f + (swing * 0.02f));
+        sw.V.Rect(-1.5f, -5, 1.5f, 6.4f, f.C(120, 76, 60), f.Line, 0.9f);
+        sw.V.Circle(0, 7.6f, 2.2f, gold, f.Line, 1);
+        sw.V.Poly(new Vector2[] { new(-3, -6.4f), new(-3, -36), new(0, -42), new(3, -36), new(3, -6.4f) }, f.C(226, 234, 248), f.Line, 1.3f);
+        sw.V.Poly(new Vector2[] { new(0.2f, -6.8f), new(0.2f, -40.4f), new(2.4f, -35.8f), new(2.4f, -6.8f) }, f.C(186, 198, 224));
+        sw.V.Line(0, -8.4f, 0, -35, f.C(150, 164, 196), 1);
+        sw.V.Line(-1.8f, -12, -1.8f, -33, f.C(255, 255, 255, 210), 0.9f);
+        sw.Blob(gold, -8, -8.2f, -4, -7.4f, 4, -7.4f, 8, -8.2f, 7.4f, -4.4f, 0, -3.6f, -7.4f, -4.4f);
+        sw.V.Circle(0, -5.8f, 1.3f, f.C(214, 70, 92), f.Line, 0.7f);
+
+        // Guantelete cerrado alrededor de la empuñadura: puño, dedos y pulgar.
+        sw.Ball(0.2f, 0.6f, 5.2f, 4.5f, steel, 1.3f);
+        for (var i = 0; i < 3; i++)
+            sw.V.Curve(-4, -1.3f + (i * 2), -0.4f, -0.5f + (i * 2), 2, -1.1f + (i * 2), dark, 1);
+        sw.V.Curve(2.4f, -3, 4.6f, -1, 3.6f, 2.6f, dark, 1.2f);
 
         // Escudo.
         var sh = f.At(20, -20 - swing);

@@ -133,7 +133,7 @@ public static class DailyCatalog
     };
 
     /// <summary>Día de juego: cambia con el reinicio diario de FFXIV (15:00 UTC).</summary>
-    public static string GameDay(DateTime utc) => utc.AddHours(-15).ToString("yyyy-MM-dd");
+    public static string GameDay(DateTime utc) => utc.AddHours(-15).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
 
     /// <summary>Lo que falta para el próximo reinicio diario.</summary>
     public static TimeSpan UntilReset(DateTime utc)
@@ -212,7 +212,7 @@ public sealed class DailySim
             sim.Profile.Stamps += DailyCatalog.BonusStamps;
             sim.Profile.StampsEarned += DailyCatalog.BonusStamps;
             sim.Profile.TotalDailyAll++;
-            var yesterday = DateTime.ParseExact(Data.Day!, "yyyy-MM-dd", null).AddDays(-1).ToString("yyyy-MM-dd");
+            var yesterday = DateTime.ParseExact(Data.Day!, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture).AddDays(-1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
             sim.Profile.DailyStreak = sim.Profile.LastAllDay == yesterday ? sim.Profile.DailyStreak + 1 : 1;
             sim.Profile.DailyBestStreak = Math.Max(sim.Profile.DailyBestStreak, sim.Profile.DailyStreak);
             sim.Profile.LastAllDay = Data.Day;

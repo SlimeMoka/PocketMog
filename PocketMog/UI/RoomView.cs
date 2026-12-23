@@ -36,9 +36,12 @@ public static class RoomView
         var max = min + size;
         var t = (float)service.Now;
 
-        ImGui.InvisibleButton(id, size);
+        var released = ImGui.InvisibleButton(id, size);
         var hovered = ImGui.IsItemHovered();
         var clicked = ImGui.IsItemClicked(ImGuiMouseButton.Left);
+        // Con zoom, arrastrar mueve la vista; un clic sin arrastrar sigue siendo una caricia.
+        if (zoom != null)
+            clicked = zoom.Click(clicked, ImGui.IsItemActive(), released, zoom.OverControls(ImGui.GetMousePos()), false);
 
         // La casa es la misma en las dos ventanas. Si no cabe entera (la pequeña), se ve el trozo donde está el moogle.
         var anim = service.Animator;
@@ -85,6 +88,10 @@ public static class RoomView
             anim.Hold = false;
         }
         var x = ((min.X + max.X) / 2) + (room ? walker.X * unit : 0);
+        // Si duerme con el Paissa, se hacen sitio: en la ventana pequeña se corre un poco para que quepan los dos.
+        var cuddle = sim.Pet.Sleeping && sim.Cuddles && sim.Garden.ButlerTarget < 0 && sim.Pet.Stage != Stage.Egg;
+        if (cuddle && !room)
+            x -= 24 * moogleScale;
         var feet = new Vector2(x, floorY);
 
         // Caquitas en el suelo.
@@ -105,7 +112,16 @@ public static class RoomView
             var pose = anim.Pose;
             if (room && duo.MyLookAt is { } lookAt)
                 pose.LookX = MathF.Sign(lookAt - walker.X);
-            MogPainter.Draw(vg, mog, pose, t);
+            if (cuddle)
+            {
+                var side = room && x + (112 * moogleScale) > max.X ? -1 : 1;
+                PaissaPainter.Asleep(vg, mog, t, side, sim.Garden.Data.ButlerSkin);
+            }
+            else
+            {
+                MogPainter.Draw(vg, mog, pose, t);
+            }
+
             anim.DrawEffects(vg, sim.Pet, mog);
         }
 
@@ -187,6 +203,10 @@ public static class RoomView
         }
         zoom?.DrawControls(dl, hovered);
         dl.PopClipRect();
+
+        // Mientras se arrastra la vista no se toca nada.
+        if (zoom is { Dragging: true })
+            return false;
 
         // Clic sobre el cuerpo del moogle.
         var onMoogle = !overControls && Vector2.Distance(zoom?.ToScene(mouse) ?? mouse, body) < 45 * moogleScale;

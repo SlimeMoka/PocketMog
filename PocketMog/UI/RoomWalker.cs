@@ -57,8 +57,8 @@ public sealed class RoomWalker
     /// <summary>Hacia dónde mira, de -1 (izquierda) a 1 (derecha), pasando suavemente de un lado a otro.</summary>
     public float Face { get; private set; }
 
-    /// <summary>Por dónde va el paso (avanza con lo que anda, para que los pies no patinen).</summary>
-    public float Step { get; private set; }
+    /// <summary>Lleva el paso.</summary>
+    public Gait Gait { get; } = new();
 
     public bool Walking { get; private set; }
 
@@ -122,6 +122,7 @@ public sealed class RoomWalker
     public void Update(float dt, float zeal)
     {
         dt = Math.Min(dt, 0.1f);
+        var from = new Vector2(X, Y);
         if (!Guided && !Walking)
         {
             pause -= dt;
@@ -164,7 +165,6 @@ public sealed class RoomWalker
 
             var go = Math.Min(far, speed * dt);
             X += dir * go;
-            Step += (go * 0.3f) + (dt * 2.2f);
 
             if (!float.IsNaN(doubtAt) && (doubtAt - X) * dir <= 0)
             {
@@ -185,6 +185,10 @@ public sealed class RoomWalker
         Walking = moving && (speed > 1 || stuck > 0);
         var face = Walking ? dir : gazeAt is { } g && MathF.Abs(g - X) > 6 ? MathF.Sign(g - X) : 0;
         Face += Math.Clamp(face - Face, -5.5f * dt, 5.5f * dt);
+
+        // En casa los moogles se ven a una vez y media las medidas de la habitación.
+        if (dt > 0)
+            Gait.Update(dt, (new Vector2(X, Y) - from) / (dt * 1.5f));
     }
 
     private void Rest(float min, float max)

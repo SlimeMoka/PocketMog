@@ -1,0 +1,55 @@
+@ historia 1 inicio
+N: {m}, the village has no anthem. None! For years I've pretended I'd forgotten the words.
+M: Can't you write one?
+N: I have written it! I gave it to Momimo to set to music. There was reading. There was laughing. Laughing THREE times!
+N: So I left through the window, with great dignity. Verses in my paw. It was windy, {m}.
+N: Will you find them? There are five. Even if they're bad. They're the only lines I've ever written without "is hereby forbidden".
+
+@ historia 1 paso 2
+N: Here they are. Poor little things. This one slept in a puddle. You can tell it's matured.
+M: Will you show me them in order?
+N: In order? How should I know! I was crying when I wrote them! You sort them, your paws are calm.
+
+@ historia 1 orden
+- Oh, village mine, I'm fond of you,
+- your lamps, your doors, your morning dew.
+- If someone's lost, let them look down:
+- there's crumbs and feathers and buns in town.
+- And if they tire, knock here, we'll say: come in, kupo, come in and stay!
+
+@ historia 1 paso 3
+N: ... Read like that, all together, it isn't so bad. Is it? It isn't so, so bad?
+M: It's lovely!
+N: Then why the laughing? You ask Momimo, {m}. I can't: my dignity itches.
+
+@ historia 1 habla 3
+N: Did I laugh? Of course I laughed! There are BUNS in it! It's a marvel! For ten years I haven't dared put a bun in a song!
+M: Moppo thinks you were making fun.
+N: Making fun? Oh, no. Oh, no, no. I laughed for joy, darling. It came out of my nose.
+N: I wrote the music that very night. Look. It's six notes, and I sing them in my sleep. Take them over. They must be heard before I'm answered.
+
+@ historia 1 paso 4
+N: For joy? It was a joyful laugh? Is that possible? Through the nose?
+N: Let's see this music. It's loose notes. All in a muddle, like me. You get it going, {m}, I don't know which end to blow.
+
+@ historia 1 paso 5
+N: It sounds like us! It sounds like a sunny Tuesday! My paw's itching to march already.
+N: One voice can't sing an anthem, it sounds like complaining. Find four neighbors for the choir. I'm off to apologize to the window!
+
+@ historia 1 fin
+N: Today, from this balcony... which is a chair... we premiere the village anthem. How did it start? It's gone! {m}, it's gone!
+momimo: Easy. Look at me. No, at my nose. "Oh, village mine..."
+N: "...I'm fond of you". I am! I'm fond of every one of you!
+momimo: And now everybody! And if you're out of tune, louder!
+N: They're singing the bit about the buns, {m}. They're singing it seriously. Paw on heart.
+momimo: Moppo. Next time you flee through a window, make it a ground floor one.
+? Let's add one line every year.
+N: One a year! And a different neighbor writes it! I already know Mogferro's: "Bread".
+momimo: Short, resounding. I'll put a rest after it.
+? Again! From the buns!
+momimo: That's my kind of audience! From the buns! And a one, two...
+N: There's crumbs and feathers and BUNS IN TOWN! I stood up without noticing, {m}. On the chair!
+
+@ historia 1 eco
+- This year it's Pomkin's turn to write a line for the anthem. It came in nine seconds. It's very quick to sing.
+- Momimo and I rehearse the anthem on Tuesdays. There's always a laugh at the buns. And now I laugh too.

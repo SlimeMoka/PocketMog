@@ -420,6 +420,12 @@ public static partial class ScenePainter
     /// <summary>Árbol lejano, solo la silueta con un poco de luz.</summary>
     private static void PaleTree(Ctx c, float x, float h, float r, uint col)
     {
+        if (Vg.Fine)
+        {
+            DistantTree(c, x, 0, h, r * 1.08f, col, (int)(h * 7) + (int)(r * 3));
+            return;
+        }
+
         var v = Stand(c, x, 0);
         v.Rect(-r * 0.14f, -h, r * 0.14f, 0, Vg.Darken(col, 0.14f));
         v.Circle(-r * 0.56f, -h + (r * 0.24f), r * 0.66f, Vg.Darken(col, 0.06f));

@@ -29,9 +29,84 @@ public static partial class ScenePainter
     /// <summary>¿Se dibuja lo bastante grande como para que se vean los detalles finos? (En las miniaturas no.)</summary>
     private static bool Fine(Ctx c) => c.S > 0.42f;
 
+    /// <summary>
+    /// Pared de roca con la cresta que se le dé: caras de luz y de sombra, grietas y salientes, y una bruma al pie.
+    /// </summary>
+    private static void Crag(Ctx c, ReadOnlySpan<Vector2> crest, float bottom, uint rock, int seed) => Crag(c.Vg, crest, bottom, rock, seed);
+
+    internal static void Crag(Vg v, ReadOnlySpan<Vector2> crest, float bottom, uint rock, int seed)
+    {
+        var (lit, dim) = (Vg.Mix(Vg.Lighten(rock, 0.24f), Vg.Col(255, 236, 206), 0.12f), Vg.Mix(Vg.Darken(rock, 0.3f), Vg.Col(60, 54, 110), 0.16f));
+        var (x0, x1) = (crest[0].X, crest[^1].X);
+        Span<Vector2> body = stackalloc Vector2[crest.Length + 2];
+        crest.CopyTo(body);
+        (body[^2], body[^1]) = (new Vector2(x1, bottom), new Vector2(x0, bottom));
+        v.Fan(new Vector2((x0 + x1) / 2, bottom - 1), body, Vg.Mix(rock, dim, 0.5f));
+        var cols = Math.Max(3, (int)((x1 - x0) / 17));
+        const int rows = 5;
+        Span<Vector2> net = stackalloc Vector2[(cols + 1) * (rows + 1)];
+        for (var i = 0; i <= cols; i++)
+        {
+            var x = x0 + ((x1 - x0) * i / cols);
+            var y = bottom;
+            for (var j = 0; j + 1 < crest.Length; j++)
+            {
+                if (x >= crest[j].X && x <= crest[j + 1].X)
+                    y = crest[j].Y + ((crest[j + 1].Y - crest[j].Y) * (x - crest[j].X) / MathF.Max(0.01f, crest[j + 1].X - crest[j].X));
+            }
+
+            for (var j = 0; j <= rows; j++)
+            {
+                var k = j / (float)rows;
+                var loose = j is > 0 and < rows && i > 0 && i < cols ? 1 : 0;
+                net[(i * (rows + 1)) + j] = new Vector2(x + ((Rnd(seed + (i * 7) + j, 201) - 0.5f) * 15 * loose), y + ((bottom - y) * Math.Clamp(k + ((Rnd(seed + (i * 5) + j, 203) - 0.5f) * 0.17f * loose), 0, 1)));
+            }
+        }
+
+        // Facetas: cada una mira hacia un lado y coge más o menos luz.
+        for (var i = 0; i < cols; i++)
+        {
+            for (var j = 0; j < rows; j++)
+            {
+                var (a, b, d, e) = (net[(i * (rows + 1)) + j], net[((i + 1) * (rows + 1)) + j], net[((i + 1) * (rows + 1)) + j + 1], net[(i * (rows + 1)) + j + 1]);
+                uint Face(int half)
+                {
+                    var k = Rnd(seed + (i * 11) + (j * 3) + half, 205);
+                    var t = 0.62f - (j * 0.09f) - (i / (float)cols * 0.24f) + ((k - 0.5f) * 0.6f);
+                    return t > 0.5f ? Vg.Mix(rock, lit, MathF.Min(1, (t - 0.5f) * 2)) : Vg.Mix(rock, dim, MathF.Min(1, (0.5f - t) * 2));
+                }
+
+                var (f0, f1) = (Face(0), Face(1));
+                v.Veil(a, b, d, d, f0, f0, Vg.Darken(f0, 0.08f), Vg.Darken(f0, 0.08f));
+                v.Veil(a, d, e, e, f1, Vg.Darken(f1, 0.08f), Vg.Darken(f1, 0.08f), Vg.Darken(f1, 0.08f));
+                if (Rnd(seed + (i * 3) + (j * 17), 207) > 0.6f)
+                    v.Stroke(a.X, a.Y, (a.X + d.X) / 2, (a.Y + d.Y) / 2, d.X, d.Y, Vg.WithAlpha(dim, 0.55f), 1.1f, 0.1f);
+                else if (Rnd(seed + (i * 5) + (j * 13), 209) > 0.6f)
+                    v.Stroke(e.X, e.Y, (a.X + e.X) / 2, (a.Y + e.Y) / 2, a.X, a.Y, Vg.WithAlpha(Vg.Lighten(lit, 0.3f), 0.5f), 1, 0.1f);
+            }
+        }
+
+        v.Outline(crest, Vg.Mix(Vg.Darken(rock, 0.55f), Vg.Col(50, 36, 70), 0.3f), 1.6f, false);
+        var low = crest[0];
+        foreach (var p in crest)
+            low = p.Y < low.Y ? p : low;
+        var haze = Vg.WithAlpha(Vg.Lighten(rock, 0.6f), 0.3f);
+        v.Veil(new Vector2(crest[0].X, bottom - ((bottom - low.Y) * 0.3f)), new Vector2(crest[^1].X, bottom - ((bottom - low.Y) * 0.3f)), new Vector2(crest[^1].X, bottom), new Vector2(crest[0].X, bottom), haze & 0x00FFFFFF, haze & 0x00FFFFFF, haze, haze);
+    }
+
     /// <summary>Bola con sombra y brillo.</summary>
     internal static void Orb(Vg v, float x, float y, float rx, float ry, uint col, float thick = 1.2f, uint line = 0)
     {
+        if (Vg.Fine && v.Rich && rx * v.Scale > 9)
+        {
+            v.Ellipse(x, y, rx, ry, col, line == 0 ? Ink(col) : line, thick);
+            v.Soft(x + (rx * 0.34f), y + (ry * 0.44f), rx * 0.5f, ry * 0.4f, Vg.Lighten(col, 0.4f), 0.45f);
+            v.Soft(x - (rx * 0.32f), y - (ry * 0.4f), rx * 0.52f, ry * 0.42f, Vg.Lighten(col, 0.8f), 0.55f);
+            v.At(new Vector2(x - (rx * 0.4f), y - (ry * 0.46f)), -0.6f).Ellipse(0, 0, rx * 0.22f, ry * 0.13f, Vg.Col(255, 255, 255, 235));
+            v.Circle(x - (rx * 0.1f), y - (ry * 0.66f), rx * 0.055f, Vg.Col(255, 255, 255, 230));
+            return;
+        }
+
         v.Ellipse(x, y, rx, ry, Vg.Darken(col, 0.2f), line == 0 ? Ink(col) : line, thick);
         v.Ellipse(x - (rx * 0.08f), y - (ry * 0.1f), rx * 0.82f, ry * 0.8f, col);
         v.Ellipse(x - (rx * 0.36f), y - (ry * 0.44f), rx * 0.24f, ry * 0.18f, Vg.WithAlpha(Vg.Lighten(col, 0.7f), 0.75f));
@@ -50,6 +125,19 @@ public static partial class ScenePainter
         for (var i = 0; i < n; i++)
             c.Dl.AddQuadFilled(c.P(pts[i].X, pts[i].Y), c.P(pts[i + 1].X, pts[i + 1].Y), c.P(pts[i + 1].X, bottom), c.P(pts[i].X, bottom), col);
         c.Dl.Flags = flags;
+        if (Vg.Fine && bottom > F * 0.2f)
+        {
+            // Un poco más claro en la cresta y con sombra al bajar.
+            var (lit, dim) = (Vg.WithAlpha(Vg.Lighten(col, 0.34f), 0.5f), Vg.WithAlpha(Vg.Darken(col, 0.2f), 0.4f));
+            for (var i = 0; i < n; i++)
+            {
+                var (a, b) = (pts[i], pts[i + 1]);
+                var deep = MathF.Max(2, (bottom - MathF.Min(a.Y, b.Y)) * 0.5f);
+                c.Vg.Veil(a, b, new Vector2(b.X, MathF.Min(bottom, b.Y + deep)), new Vector2(a.X, MathF.Min(bottom, a.Y + deep)), lit, lit, lit & 0x00FFFFFF, lit & 0x00FFFFFF);
+                c.Vg.Veil(new Vector2(a.X, MathF.Min(bottom, a.Y + deep)), new Vector2(b.X, MathF.Min(bottom, b.Y + deep)), new Vector2(b.X, bottom), new Vector2(a.X, bottom), dim & 0x00FFFFFF, dim & 0x00FFFFFF, dim, dim);
+            }
+        }
+
         c.Vg.Outline(pts, rim == 0 ? col : rim, thick, false);
     }
 
@@ -100,6 +188,12 @@ public static partial class ScenePainter
         if (day && !always)
         {
             var sun = Vg.Mix(Vg.Col(255, 150, 80), Vg.Col(255, 230, 128), c.Day);
+            if (Vg.Fine)
+            {
+                SunDisc(v, sx, sy, 17, sun, show, c.T);
+                return;
+            }
+
             v.Circle(sx, sy, 46, Vg.WithAlpha(sun, 0.09f * show));
             v.Circle(sx, sy, 34, Vg.WithAlpha(sun, 0.13f * show));
             v.Circle(sx, sy, 25, Vg.WithAlpha(sun, 0.26f * show));
@@ -117,6 +211,23 @@ public static partial class ScenePainter
         else
         {
             var moon = Vg.Col(252, 246, 220);
+            if (Vg.Fine)
+            {
+                v.Soft(sx, sy, 86, 86, Vg.Col(196, 210, 255), 0.26f * show);
+                v.Soft(sx, sy, 34, 34, moon, 0.4f * show, 0.4f);
+                var disc = v;
+                disc.Flat = true;
+                disc.Circle(sx, sy, 17, Vg.WithAlpha(Vg.Col(222, 214, 214), show));
+                v.Soft(sx - 2.4f, sy - 2.4f, 16, 16, moon, show, 0.6f);
+                foreach (var (mx, my, mr) in new[] { (4f, -6f, 3.4f), (-6f, 3f, 4f), (4f, 6f, 2.6f), (-3f, -8f, 1.8f), (9f, 1f, 1.8f), (-10f, -4f, 1.4f) })
+                {
+                    v.Soft(sx + mx, sy + my, mr * 1.1f, mr * 1.05f, Vg.Col(206, 196, 190), 0.8f * show, 0.6f);
+                    v.Soft(sx + mx + 0.7f, sy + my + 0.8f, mr * 0.8f, mr * 0.7f, Vg.Col(246, 240, 222), 0.8f * show, 0.3f);
+                }
+
+                return;
+            }
+
             v.Circle(sx, sy, 40, Vg.WithAlpha(moon, 0.06f * show));
             v.Circle(sx, sy, 27, Vg.WithAlpha(moon, 0.12f * show));
             v.Circle(sx, sy, 17, Vg.WithAlpha(Vg.Col(214, 206, 196), show));
@@ -127,6 +238,28 @@ public static partial class ScenePainter
                 v.Circle(sx + mx + 0.5f, sy + my + 0.5f, mr * 0.72f, Vg.WithAlpha(Vg.Col(236, 228, 206), show));
             }
         }
+    }
+
+    /// <summary>Sol que deslumbra: halo que se deshace, rayos que respiran y el disco casi blanco por dentro.</summary>
+    internal static void SunDisc(Vg v, float x, float y, float r, uint sun, float show, float t)
+    {
+        var u = r / 17;
+        v.Soft(x, y, 92 * u, 92 * u, sun, 0.3f * show);
+        v.Soft(x, y, 48 * u, 48 * u, Vg.Lighten(sun, 0.3f), 0.55f * show, 0.2f);
+        for (var i = 0; i < 12; i++)
+        {
+            var (s0, k0) = MathF.SinCos((t * 0.05f) + (i * MathF.PI / 6));
+            var far = ((i % 2 == 0 ? 52 : 38) + (3 * MathF.Sin((t * 0.9f) + (i * 1.7f)))) * u;
+            var (tip, side) = (new Vector2(x + (k0 * far), y + (s0 * far)), new Vector2(-s0, k0) * 5 * u);
+            var glow = Vg.WithAlpha(Vg.Lighten(sun, 0.4f), 0.4f * show);
+            v.Veil(new Vector2(x, y) - side, new Vector2(x, y) + side, tip, tip, glow, glow, glow & 0x00FFFFFF, glow & 0x00FFFFFF);
+        }
+
+        var disc = v;
+        disc.Flat = true;
+        disc.Circle(x, y, r, Vg.WithAlpha(Vg.Mix(sun, Vg.Col(255, 176, 70), 0.3f), show));
+        v.Soft(x, y, r * 0.98f, r * 0.98f, Vg.Mix(sun, Vg.Col(255, 246, 190), 0.6f), show, 0.45f);
+        v.Soft(x - (3 * u), y - (3.4f * u), 9 * u, 9 * u, Vg.Col(255, 255, 240), 0.9f * show, 0.2f);
     }
 
     /// <summary>Nubes de algodón con volumen, que cruzan despacio.</summary>
@@ -493,9 +626,87 @@ public static partial class ScenePainter
 
     // ---------------- Árboles y plantas ----------------
 
+    /// <summary>Árbol a lo lejos: matas suaves sin contorno, teñidas por el aire.</summary>
+    private static void DistantTree(Ctx c, float x, float y, float h, float r, uint col, int seed) => DistantTree(c.Vg, x, y, h, r, col, seed);
+
+    internal static void DistantTree(Vg v, float x, float y, float h, float r, uint col, int seed)
+    {
+        var trunk = Vg.Darken(Vg.Mix(col, Vg.Col(120, 90, 100), 0.4f), 0.16f);
+        v.Stroke(x, y + 2, x + (r * 0.08f), y - (h * 0.4f), x, y - h, trunk, r * 0.3f, 0.8f);
+        v.Stroke(x, y - (h * 0.5f), x + (r * 0.1f), y - (h * 0.7f), x + (r * 0.55f), y - (h * 0.9f), trunk, r * 0.14f, 0.6f);
+        var whole = new Vector3(x, y - h, r * 1.25f);
+        var (hi, low) = (Vg.Lighten(col, 0.24f), Vg.Mix(Vg.Darken(col, 0.2f), Vg.Col(70, 80, 140), 0.14f));
+        ReadOnlySpan<Vector3> puffs = [new(-0.7f, 0.34f, 0.56f), new(0.72f, 0.3f, 0.58f), new(0.04f, 0.4f, 0.6f), new(-0.42f, -0.24f, 0.58f), new(0.44f, -0.28f, 0.56f), new(0, -0.62f, 0.52f)];
+        foreach (var p in puffs)
+        {
+            var j = Rnd(seed, (int)(p.X * 20) + 90) * 0.16f;
+            v.Clump(x + ((p.X + j) * r), y - h + ((p.Y - j) * r), p.Z * r * (0.92f + j), 0.92f, seed + (p.X * 9), whole, hi, col, low);
+        }
+    }
+
+    /// <summary>Copa frondosa: matas de borde ondulado con la luz de arriba a la izquierda, hojas sueltas y sombras entre ellas.</summary>
+    internal static void Leaves(Vg v, float x, float y, float r, float squash, uint leaf, int seed, float t, uint line)
+    {
+        var sway = MathF.Sin((t * 0.9f) + seed) * r * 0.025f;
+        x += sway;
+        ReadOnlySpan<Vector3> puffs = [new(-0.72f, 0.2f, 0.42f), new(0.72f, 0.18f, 0.43f), new(-0.34f, 0.44f, 0.42f), new(0.36f, 0.45f, 0.42f), new(-0.52f, -0.34f, 0.44f), new(0.54f, -0.36f, 0.44f), new(0.02f, 0.06f, 0.56f), new(0.02f, -0.6f, 0.46f), new(-0.3f, -0.18f, 0.4f), new(0.34f, -0.1f, 0.36f)];
+        var px = r * v.Scale;
+        var hi = Vg.Mix(Vg.Lighten(leaf, 0.34f), Vg.Col(255, 246, 170), 0.16f);
+        var low = Vg.Mix(Vg.Darken(leaf, 0.4f), Vg.Col(44, 50, 104), 0.2f);
+        var whole = new Vector3(x, y, r);
+        var rim = MathF.Max(0.9f, r * 0.032f);
+        if (line != 0)
+        {
+            for (var i = 0; i < 8; i++)
+                v.Clump(x + (puffs[i].X * r), y + (puffs[i].Y * r * squash), (puffs[i].Z * r) + rim, squash, seed + i, whole, line, line, line);
+        }
+
+        for (var i = 0; i < puffs.Length; i++)
+        {
+            var p = puffs[i];
+            if (px < 9 && i > 7)
+                break;
+            var (cx, cy, cr) = (x + (p.X * r), y + (p.Y * r * squash), p.Z * r);
+            if (i > 5 && px > 9)
+                v.Soft(cx + (cr * 0.12f), cy + (cr * 0.26f), cr * 1.16f, cr * 1.12f * squash, low, 0.62f, 0.62f);
+            v.Clump(cx, cy, cr, squash, seed + i, whole, hi, leaf, low);
+        }
+
+        if (px < 15)
+            return;
+
+        // Hojas: claras donde da el sol, y ribetes oscuros por debajo de cada mata.
+        var dark = Vg.WithAlpha(low, 0.6f);
+        var tip = Vg.Mix(hi, Vg.Col(255, 255, 226), 0.3f);
+        for (var i = 0; i < puffs.Length; i++)
+        {
+            var p = puffs[i];
+            var (cx, cy, cr) = (x + (p.X * r), y + (p.Y * r * squash), p.Z * r);
+            var k = MathF.Min(5, cr * 0.26f);
+            for (var j = 0; j < 3; j++)
+            {
+                var a = -2.5f + (j * 0.62f) + (Rnd((seed * 7) + (i * 3) + j, 7) * 0.4f);
+                var (s, c) = MathF.SinCos(a);
+                var d = cr * (0.42f + (0.34f * Rnd((seed * 5) + (i * 3) + j, 9)));
+                var (hx, hy) = (cx + (c * d), cy + (s * d * squash));
+                v.Stroke(hx - (k * 0.7f), hy + (k * 0.34f), hx - (k * 0.1f), hy - (k * 0.5f), hx + (k * 0.6f), hy + (k * 0.14f), Vg.WithAlpha(tip, p.Y > 0.15f ? 0.34f : 0.8f), k * 0.42f, 0.1f);
+                var (s2, c2) = MathF.SinCos(0.3f + (j * 0.8f));
+                var (gx, gy) = (cx + (c2 * cr * 0.66f), cy + (s2 * cr * 0.66f * squash));
+                if (j < 2)
+                    v.Stroke(gx - (k * 0.7f), gy - (k * 0.2f), gx, gy + (k * 0.6f), gx + (k * 0.7f), gy - (k * 0.3f), dark, k * 0.3f, 0.1f);
+            }
+        }
+    }
+
     /// <summary>Copa redonda con contorno, sombra, luces y hojitas.</summary>
     internal static void Foliage(Vg v, float x, float y, float r, uint leaf, int seed, float t, uint line = 0)
     {
+        if (Vg.Fine && !v.Flat)
+        {
+            Leaves(v, x, y, r, 1, leaf, seed, t, line == 0 ? Vg.Mix(Vg.Darken(leaf, 0.58f), Vg.Col(44, 34, 60), 0.35f) : line);
+            return;
+        }
+
         line = line == 0 ? Vg.Mix(Vg.Darken(leaf, 0.46f), Vg.Col(40, 60, 60), 0.3f) : line;
         var sway = MathF.Sin((t * 0.9f) + seed) * r * 0.025f;
         ReadOnlySpan<Vector3> puffs = [new(-0.74f, 0.14f, 0.42f), new(0.74f, 0.12f, 0.44f), new(-0.36f, 0.4f, 0.42f), new(0.38f, 0.42f, 0.42f), new(-0.5f, -0.38f, 0.46f), new(0.5f, -0.4f, 0.46f), new(0, -0.62f, 0.46f), new(0, 0, 0.7f)];

@@ -54,6 +54,9 @@ public static class AchievementList
 {
     private static readonly Form[] AdultForms = { Form.Classic, Form.Chef, Form.Playful, Form.Scholar, Form.Adventurer, Form.Grumpy, Form.Royal, Form.Courier, Form.Bard, Form.Dreamer, Form.Mage, Form.Gardener, Form.Sweetheart };
 
+    /// <summary>Especies de alta mar que ya ha sacado.</summary>
+    private static int SeaSpecies(SaveData d) => d.Profile.Sea.Album.Count(a => a.Value is { Count: > 0 } && SeaCatalog.Is(a.Key));
+
     /// <summary>Las 9 semillas nuevas del huerto.</summary>
     private static readonly string[] ExoticCrops = { "garlean_garlic", "honey_strawberry", "frost_turnip", "sylkis_bud", "la_noscean_orange", "royal_grape", "cieldalaes_pineapple", "allagan_melon", "starlight_cherry" };
 
@@ -158,7 +161,7 @@ public static class AchievementList
         Count("stamps_500", Tier.Gold, Badge.Coin, d => d.Profile.StampsEarned, 500),
         Flag("special_1", Tier.Bronze, Badge.Shop, "special_bought"),
         Count("special_10", Tier.Silver, Badge.Shop, d => SpecialOwned(d), 10),
-        Count("special_all", Tier.Gold, Badge.Shop, d => SpecialOwned(d), Catalog.ById.Values.Count(i => i.Special && i.Kind != ItemKind.Food)),
+        Count("special_all", Tier.Gold, Badge.Shop, d => SpecialOwned(d), Catalog.ById.Values.Count(i => i.Special && i.Kind is not (ItemKind.Food or ItemKind.PaissaSkin))),
         Count("stamps_spent_100", Tier.Silver, Badge.Coin, d => d.Profile.StampsSpent, 100),
         Count("boost_10", Tier.Bronze, Badge.Food, d => d.Profile.BoostDrinks, 10),
         Flag("boost_rescue", Tier.Silver, Badge.Food, "boost_rescue") with { Hidden = true },
@@ -168,6 +171,16 @@ public static class AchievementList
         Count("tennis_win_5", Tier.Silver, Badge.Play, d => d.Profile.TennisWins, 5),
         Count("hangman_win_5", Tier.Silver, Badge.Star, d => d.Profile.HangmanWins, 5),
         Count("bot_win_10", Tier.Silver, Badge.Medal, d => d.Profile.BotWins, 10),
+        Count("cards_win_5", Tier.Silver, Badge.Play, d => d.Profile.CardWins, 5),
+        Count("snow_win_5", Tier.Silver, Badge.Play, d => d.Profile.SnowWins, 5),
+        Count("fleet_win_5", Tier.Silver, Badge.Play, d => d.Profile.FleetWins, 5),
+        Count("rivals_all", Tier.Gold, Badge.Crown, d => new[] { "tennis", "hangman", "cards", "snow", "fleet" }.Count(g => d.Profile.GameBest.GetValueOrDefault(g + "_hard") > 0), 5),
+        Flag("cards_combo", Tier.Bronze, Badge.Star, "cards_combo") with { Hidden = true },
+        Flag("cards_sweep", Tier.Silver, Badge.Star, "cards_sweep") with { Hidden = true },
+        Flag("snow_face", Tier.Bronze, Badge.Star, "snow_face") with { Hidden = true },
+        Flag("snow_clean", Tier.Silver, Badge.Star, "snow_clean") with { Hidden = true },
+        Flag("fleet_salvo", Tier.Bronze, Badge.Star, "fleet_salvo") with { Hidden = true },
+        Flag("fleet_intact", Tier.Silver, Badge.Star, "fleet_intact") with { Hidden = true },
         Flag("hangman_solve", Tier.Bronze, Badge.Star, "hangman_solve") with { Hidden = true },
         Flag("tennis_ace", Tier.Silver, Badge.Play, "tennis_ace") with { Hidden = true },
         Count("dailyquest_10", Tier.Bronze, Badge.Calendar, d => d.Profile.TotalDailyQuests, 10),
@@ -305,6 +318,110 @@ public static class AchievementList
         Count("garden_boost_3", Tier.Bronze, Badge.Star, d => d.Profile.Garden.Boosted?.Count(d.Profile.Garden.Decor.ContainsValue) ?? 0, 3),
         Count("garden_guardian", Tier.Gold, Badge.Crown, d => d.Profile.Garden.Skills.Contains("p_guardian") ? 1 : 0, 1),
 
+        // El pueblo: historias, cariño, museo, negocios y fragua.
+        Count("story_pukla", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("pukla")?.Chapter > TownCatalog.Chapters ? 1 : 0, 1),
+        Count("story_mogtaro", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("mogtaro")?.Chapter > TownCatalog.Chapters ? 1 : 0, 1),
+        Count("story_kupalo", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("kupalo")?.Chapter > TownCatalog.Chapters ? 1 : 0, 1),
+        Count("story_momimo", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("momimo")?.Chapter > TownCatalog.Chapters ? 1 : 0, 1),
+        Count("story_pomkin", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("pomkin")?.Chapter > TownCatalog.Chapters ? 1 : 0, 1),
+        Count("story_moppo", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("moppo")?.Chapter > TownCatalog.Chapters ? 1 : 0, 1),
+        Count("story_mogferro", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("mogferro")?.Chapter > TownCatalog.Chapters ? 1 : 0, 1),
+        Count("story_relikupo", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("relikupo")?.Chapter > TownCatalog.Chapters ? 1 : 0, 1),
+        Count("duo_oven", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("duo_oven")?.Chapter > 1 ? 1 : 0, 1),
+        Count("duo_race", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("duo_race")?.Chapter > 1 ? 1 : 0, 1),
+        Count("duo_drawer", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("duo_drawer")?.Chapter > 1 ? 1 : 0, 1),
+        Count("duo_anthem", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("duo_anthem")?.Chapter > 1 ? 1 : 0, 1),
+        Count("case_1", Tier.Bronze, Badge.Star, d => d.Profile.Town.Cases, 1),
+        Count("case_6", Tier.Silver, Badge.Star, d => d.Profile.Town.Cases, 6),
+        Count("case_15", Tier.Gold, Badge.Star, d => d.Profile.Town.Cases, 15),
+        Count("town_fixed_10", Tier.Silver, Badge.Medal, d => d.Profile.Town.Fixed, 10),
+        Count("heart_pukla", Tier.Gold, Badge.Heart, d => TownCatalog.HeartsOf(d.Profile.Town.Bond.GetValueOrDefault("pukla")), TownCatalog.MaxHearts),
+        Count("heart_mogtaro", Tier.Gold, Badge.Heart, d => TownCatalog.HeartsOf(d.Profile.Town.Bond.GetValueOrDefault("mogtaro")), TownCatalog.MaxHearts),
+        Count("heart_kupalo", Tier.Gold, Badge.Heart, d => TownCatalog.HeartsOf(d.Profile.Town.Bond.GetValueOrDefault("kupalo")), TownCatalog.MaxHearts),
+        Count("heart_momimo", Tier.Gold, Badge.Heart, d => TownCatalog.HeartsOf(d.Profile.Town.Bond.GetValueOrDefault("momimo")), TownCatalog.MaxHearts),
+        Count("heart_pomkin", Tier.Gold, Badge.Heart, d => TownCatalog.HeartsOf(d.Profile.Town.Bond.GetValueOrDefault("pomkin")), TownCatalog.MaxHearts),
+        Count("heart_moppo", Tier.Gold, Badge.Heart, d => TownCatalog.HeartsOf(d.Profile.Town.Bond.GetValueOrDefault("moppo")), TownCatalog.MaxHearts),
+        Count("heart_mogferro", Tier.Gold, Badge.Heart, d => TownCatalog.HeartsOf(d.Profile.Town.Bond.GetValueOrDefault("mogferro")), TownCatalog.MaxHearts),
+        Count("heart_relikupo", Tier.Gold, Badge.Heart, d => TownCatalog.HeartsOf(d.Profile.Town.Bond.GetValueOrDefault("relikupo")), TownCatalog.MaxHearts),
+        Count("museum_10", Tier.Bronze, Badge.Star, d => d.Profile.Town.Donated.Count, 10),
+        Count("museum_30", Tier.Bronze, Badge.Star, d => d.Profile.Town.Donated.Count, 30),
+        Count("museum_60", Tier.Silver, Badge.Star, d => d.Profile.Town.Donated.Count, 60),
+        Count("museum_100", Tier.Silver, Badge.Star, d => d.Profile.Town.Donated.Count, 100),
+        Count("museum_160", Tier.Gold, Badge.Star, d => d.Profile.Town.Donated.Count, 160),
+        Count("museum_230", Tier.Gold, Badge.Star, d => d.Profile.Town.Donated.Count, 230),
+        Count("museum_300", Tier.Platinum, Badge.Crown, d => d.Profile.Town.Donated.Count, 300),
+        Count("museum_all", Tier.Platinum, Badge.Crown, d => d.Profile.Town.Donated.Count, MuseumCatalog.Total),
+        Count("museum_sets_5", Tier.Silver, Badge.Medal, d => d.Profile.Town.Sets.Count, 5),
+        Count("museum_sets_20", Tier.Gold, Badge.Medal, d => d.Profile.Town.Sets.Count, 20),
+        Count("town_visit_all", Tier.Bronze, Badge.Calendar, d => TownMap.Buildings.Count(b => b.Kind is TownKind.Shop or TownKind.House && d.Profile.Town.Visited.Contains(b.Id)), TownMap.Buildings.Count(b => b.Kind is TownKind.Shop or TownKind.House)),
+        Count("town_work_1", Tier.Bronze, Badge.Medal, d => d.Profile.Town.Works.Count, 1),
+        Count("town_work_all", Tier.Platinum, Badge.Crown, d => d.Profile.Town.Works.Count, TownCatalog.Works.Length),
+        Count("town_talk_50", Tier.Bronze, Badge.Heart, d => d.Profile.Town.Talks, 50),
+        Count("town_gift_30", Tier.Silver, Badge.Heart, d => d.Profile.Town.Gifts, 30),
+        Count("town_errand_10", Tier.Bronze, Badge.Calendar, d => d.Profile.Town.ErrandsDone, 10),
+        Count("town_errand_60", Tier.Gold, Badge.Calendar, d => d.Profile.Town.ErrandsDone, 60),
+        Count("town_parcel_30", Tier.Silver, Badge.Calendar, d => d.Profile.Town.ParcelsDone, 30),
+        Count("town_quiz_30", Tier.Silver, Badge.Star, d => d.Profile.Town.QuizRight, 30),
+        Count("town_contract_10", Tier.Silver, Badge.Sword, d => d.Profile.Town.Contracts, 10),
+        Count("town_plate_15", Tier.Silver, Badge.Food, d => d.Profile.Town.Plates, 15),
+        Count("town_concert_10", Tier.Silver, Badge.Play, d => d.Profile.Town.Concerts, 10),
+        Count("town_concert_best", Tier.Gold, Badge.Play, d => d.Profile.Town.ConcertBest, 95),
+        Count("town_bottle_10", Tier.Silver, Badge.Fish, d => d.Profile.Town.Bottles, 10),
+        Count("town_star_10", Tier.Silver, Badge.Moon, d => d.Profile.Town.Stars, 10),
+        Count("forge_temper", Tier.Bronze, Badge.Sword, d => d.Profile.Town.Tempered, 1),
+        Count("forge_temper_25", Tier.Gold, Badge.Sword, d => d.Profile.Town.Tempered, 25),
+        Count("forge_look", Tier.Bronze, Badge.Sword, d => d.Profile.Town.Fused, 1),
+        Count("forge_looks_20", Tier.Silver, Badge.Sword, d => d.Profile.Town.Looks.Count, 20),
+
+        // La granja.
+        Count("farm_open", Tier.Silver, Badge.Medal, d => d.Profile.Farm.Open ? 1 : 0, 1),
+        Count("farm_tiles_100", Tier.Bronze, Badge.Food, d => d.Profile.Farm.TilesHarvested, 100),
+        Count("farm_tiles_1000", Tier.Gold, Badge.Food, d => d.Profile.Farm.TilesHarvested, 1000),
+        Count("farm_crops_all", Tier.Gold, Badge.Food, d => FarmCatalog.Crops.Count(c => d.Profile.Farm.Harvested.ContainsKey(c.Id)), FarmCatalog.Crops.Length),
+        Count("farm_starts", Tier.Bronze, Badge.Medal, d => new[] { "engine", "wheels" }.Count(p => d.Profile.Farm.Tractor.GetValueOrDefault(p) > 0), 2),
+        Count("farm_tractor_max", Tier.Platinum, Badge.Crown, d => d.Profile.Farm.Tractor.Values.Sum(), FarmCatalog.Parts.Length * FarmCatalog.MaxPart),
+        Count("farm_skins_5", Tier.Gold, Badge.Star, d => d.Profile.Farm.Skins.Count, 5),
+        Count("farm_pieces_25", Tier.Silver, Badge.Sword, d => d.Profile.Farm.PiecesForged + d.Profile.Farm.PiecesFound, 25),
+        Count("farm_beasts_all", Tier.Gold, Badge.Heart, d => d.Profile.Farm.Animals.Select(a => a.Kind).Distinct().Count(), FarmCatalog.Beasts.Length),
+        Count("farm_love", Tier.Silver, Badge.Heart, d => (int)d.Profile.Farm.Animals.Select(a => a.Love).DefaultIfEmpty(0).Max(), 100),
+        Count("farm_goods_100", Tier.Silver, Badge.Heart, d => d.Profile.Farm.Collected.Values.Sum(), 100),
+        Count("farm_crows_30", Tier.Silver, Badge.Star, d => d.Profile.Farm.CrowsTotal, 30),
+        Count("farm_level_10", Tier.Platinum, Badge.Crown, d => FarmCatalog.LevelFor(d.Profile.Farm.Xp), FarmCatalog.MaxLevel),
+        Count("farm_earned", Tier.Gold, Badge.Medal, d => d.Profile.Farm.Earned, 15000),
+        Count("farm_tasks_30", Tier.Silver, Badge.Medal, d => d.Profile.Farm.TasksDone, 30),
+        Count("farm_cares_25", Tier.Silver, Badge.Heart, d => d.Profile.Farm.Cares, 25),
+        Count("farm_forage_100", Tier.Silver, Badge.Leaf, d => d.Profile.Farm.ForageTotal, 100),
+        Count("farm_apples_100", Tier.Silver, Badge.Food, d => d.Profile.Farm.ApplesTotal, 100),
+        Count("farm_skip_7", Tier.Gold, Badge.Star, d => d.Profile.Farm.SkipBest, 7),
+        Count("farm_fetch_50", Tier.Silver, Badge.Heart, d => d.Profile.Farm.Fetches, 50),
+        Count("farm_hay_50", Tier.Bronze, Badge.Star, d => d.Profile.Farm.HayJumps, 50),
+        Count("farm_games_30", Tier.Gold, Badge.Medal, d => d.Profile.Farm.GamesPlayed, 30),
+
+        // La playa, la colina y el club del Gran Árbol.
+        Count("sand_dig_25", Tier.Bronze, Badge.Star, d => d.Profile.Town.DugTotal, 25),
+        Count("sand_castle", Tier.Silver, Badge.Crown, d => d.Profile.Town.Castle, TownSim.CastleTop),
+        Count("hill_fluff_30", Tier.Silver, Badge.Leaf, d => d.Profile.Town.FluffTotal, 30),
+        Count("hill_echo_10", Tier.Bronze, Badge.Star, d => d.Profile.Town.Echoes, 10),
+        Count("sky_all", Tier.Gold, Badge.Star, d => d.Profile.Town.Sky.Count, SkyCatalog.All.Length),
+        Count("out_stars_12", Tier.Gold, Badge.Medal, d => d.Profile.Town.OutStars.Values.Sum(), 12),
+        Count("club_5", Tier.Silver, Badge.Leaf, d => d.Profile.Town.Club.Count, 5),
+        Count("club_all", Tier.Platinum, Badge.Crown, d => d.Profile.Town.Club.Count, TownSim.Treasures.Length),
+
+        // El puerto y alta mar.
+        Count("sea_boat", Tier.Silver, Badge.Star, d => d.Profile.Sea.Built, SeaCatalog.Parts.Length),
+        Count("sea_trip_10", Tier.Bronze, Badge.Star, d => d.Profile.Sea.Trips, 10),
+        Count("sea_caught_100", Tier.Silver, Badge.Fish, d => d.Profile.Sea.Caught, 100),
+        Count("sea_album_20", Tier.Silver, Badge.Fish, d => SeaSpecies(d), 20),
+        Count("sea_album_all", Tier.Platinum, Badge.Crown, d => SeaSpecies(d), SeaCatalog.Fish.Length),
+        Count("sea_big_1", Tier.Bronze, Badge.Sword, d => d.Profile.Sea.Bigs, 1),
+        Count("sea_big_10", Tier.Gold, Badge.Sword, d => d.Profile.Sea.Bigs, 10),
+        Count("sea_legends", Tier.Platinum, Badge.Crown, d => SeaCatalog.Fish.Count(f => f.Rarity == FishRarity.Legend && d.Profile.Sea.Album.GetValueOrDefault(f.Id) is { Count: > 0 }), SeaCatalog.Fish.Count(f => f.Rarity == FishRarity.Legend)),
+        Count("sea_storm_15", Tier.Gold, Badge.Star, d => d.Profile.Sea.InStorm, 15),
+        Count("sea_pirates_1", Tier.Bronze, Badge.Skull, d => d.Profile.Sea.PiratesBeaten, 1),
+        Count("sea_pirates_5", Tier.Gold, Badge.Skull, d => d.Profile.Sea.PiratesBeaten, 5),
+        Count("sea_request_20", Tier.Silver, Badge.Medal, d => d.Profile.Sea.RequestsDone, 20),
+        Count("sea_heal_5", Tier.Bronze, Badge.Medicine, d => d.Profile.Sea.Heals, 5),
+
         // Mayordomo Paissa.
         Count("paissa_part_1", Tier.Bronze, Badge.Star, d => d.Profile.Garden.Butler ? 5 : d.Profile.Adventure.PaissaParts.Count, 1),
         Count("garden_butler", Tier.Platinum, Badge.Crown, d => d.Profile.Garden.Butler ? 1 : 0, 1),
@@ -321,7 +438,7 @@ public static class AchievementList
         Count("nuts_1000", Tier.Silver, Badge.Coin, d => d.Profile.NutsEarned, 1000),
         Count("nuts_5000", Tier.Gold, Badge.Coin, d => d.Profile.NutsEarned, 5000),
         Count("rich", Tier.Gold, Badge.Coin, d => d.Profile.Nuts, 3000),
-        Count("furniture_all", Tier.Gold, Badge.Shop, d => Catalog.Furniture.Count(f => f.AdvPlace == null && d.Profile.Owned.Contains(f.Id)), Catalog.Furniture.Count(f => f.AdvPlace == null)),
+        Count("furniture_all", Tier.Gold, Badge.Shop, d => Catalog.Furniture.Count(f => f.AdvPlace == null && !f.Town && d.Profile.Owned.Contains(f.Id)), Catalog.Furniture.Count(f => f.AdvPlace == null && !f.Town)),
         Count("backgrounds_10", Tier.Silver, Badge.Leaf, d => Catalog.Backgrounds.Count(b => !b.Secret && d.Profile.Owned.Contains(b.Id)), 10),
         Count("find_1", Tier.Bronze, Badge.Star, d => d.Profile.FindsTotal, 1),
         Count("find_10", Tier.Silver, Badge.Star, d => d.Profile.FindsTotal, 10),
@@ -357,7 +474,7 @@ public static class AchievementList
         => new(id, tier, badge, d => (d.Profile.Flags.Contains(flag) ? 1 : 0, 1));
 
     /// <summary>Objetos del Bazar Kupo que tienes (sin contar comidas).</summary>
-    private static long SpecialOwned(SaveData d) => Catalog.ById.Values.Count(i => i.Special && i.Kind != ItemKind.Food && d.Profile.Owned.Contains(i.Id));
+    private static long SpecialOwned(SaveData d) => Catalog.ById.Values.Count(i => i.Special && i.Kind is not (ItemKind.Food or ItemKind.PaissaSkin) && d.Profile.Owned.Contains(i.Id));
 
     private static long Duty(SaveData d, string kind) => d.Profile.DutyKinds.TryGetValue(kind, out var n) ? n : 0;
 

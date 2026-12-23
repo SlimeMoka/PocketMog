@@ -56,6 +56,7 @@ public static partial class ItemPainter
             return;
         }
 
+        using var whole = Vg.Whole();
         var dl = vg.Dl;
         var from = dl.VtxBuffer.Size;
         Furniture(vg, id, time, icon: true);
@@ -87,6 +88,6 @@ public static partial class ItemPainter
         if (Pet.FindCatalog.Parse(id) is { } found)
             FoundFurniture(v, found, time);
         else
-            _ = Bed(v, id, time, icon) || Seat(v, id, time, icon) || Cabinet(v, id, time, icon) || Showcase(v, id, time, icon) || Trinket(v, id, time, icon) || OnWall(v, id, time, icon) || OnFloor(v, id, time) || Hanging(v, id, time, icon);
+            _ = Village(v, id, time) || Smithy(v, id, time) || Bed(v, id, time, icon) || Seat(v, id, time, icon) || Cabinet(v, id, time, icon) || Showcase(v, id, time, icon) || Trinket(v, id, time, icon) || OnWall(v, id, time, icon) || OnFloor(v, id, time) || Hanging(v, id, time, icon);
     }
 }

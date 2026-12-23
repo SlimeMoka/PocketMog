@@ -24,7 +24,7 @@ public static partial class AdventurePainter
         "spider" => (-35, -44, 35, 4),
         "butterfly" => (-32, -73, 32, -2),
         "crab" => (-34, -47, 34, 4),
-        "bird" => (-33, -87, 40, -17),
+        "bird" => (-33, -87, 41, -17),
         "turtle" => (-35, -40, 36, 5),
         "jelly" => (-25, -77, 25, -7),
         "ghost" => (-29, -65, 29, -5),

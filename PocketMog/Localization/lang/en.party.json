@@ -9,7 +9,7 @@
     "link.request": "{0} wants to sync your moogles. Press Sync in the Games tab to accept.",
     "link.unlinked": "{0} is no longer synced.",
 
-    "duo.intro": "If a party member also has Pocket Mog, both press Sync: your moogles will visit each other at home, chat and play together. Games between players are off in this version; tennis and hangman are played against bots.",
+    "duo.intro": "If a party member also has Pocket Mog, both press Sync: your moogles will visit each other at home, chat and play together. Games between players are off in this version; the Against rivals games are played against bots.",
     "duo.bot": "bot",
     "duo.Tennis": "Moogle tennis",
     "duo.Tennis.desc": "Run to the ball with the mouse and click to hit it after the bounce. The more centered it reaches you, the better the shot; right click for a drop shot. To serve, click and then click again when the ball is at its highest. Three perfect hits charge the kupo shot. First to 2 games wins.",

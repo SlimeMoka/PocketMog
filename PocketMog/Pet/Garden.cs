@@ -84,8 +84,14 @@ public enum GardenSlot
     /// <summary>La abonera: va haciendo abono sola.</summary>
     Compost,
 
-    /// <summary>Los dos huecos de árbol frutal (no son adornos: se plantan en la pestaña Árboles).</summary>
+    /// <summary>Los huecos de árbol frutal (no son adornos: se plantan en la pestaña Árboles).</summary>
     Orchard,
+
+    /// <summary>Las colmenas (tampoco son adornos: se compran en Cultivar).</summary>
+    Hive,
+
+    /// <summary>El rincón del pícnic, que está siempre y se puede mover.</summary>
+    Picnic,
 }
 
 /// <summary>
@@ -173,7 +179,13 @@ public static class GardenCatalog
         new("dragon_pepper", 1, 420, 600, 24f, 10f, 1, 0, CropLight.Day, 1.5f, CropShape.Vine, 0.0f) { Rare = true, Buff = SkillEffect.Win },
     };
 
-    private static readonly Dictionary<string, CropDef> ById = Crops.ToDictionary(c => c.Id);
+    /// <summary>Lo que va en la cesta sin ser un cultivo: la miel de las colmenas.</summary>
+    private static readonly CropDef[] Gathered =
+    {
+        new(HiveCatalog.Honey, 6, 0, 22, 8, 0, 1, 0, CropLight.Any, 0, CropShape.Bush, 0.11f),
+    };
+
+    private static readonly Dictionary<string, CropDef> ById = Crops.Concat(Gathered).ToDictionary(c => c.Id);
 
     /// <summary>Experiencia acumulada que hace falta para cada nivel (índice = nivel - 1).</summary>
     private static readonly int[] LevelXp = { 0, 40, 120, 250, 450, 720, 1080, 1550, 2150, 2900, 3800, 4900 };
@@ -225,8 +237,14 @@ public static class GardenCatalog
 
     public static string BasketKey(string crop, CropQuality q) => $"{crop}|{(int)q}";
 
-    /// <summary>Huecos para árboles frutales.</summary>
-    public const int OrchardSlots = 2;
+    /// <summary>Huecos para árboles frutales, con el huerto al máximo.</summary>
+    public const int OrchardSlots = 6;
+
+    /// <summary>Huecos de árbol abiertos: dos al principio y uno más en los niveles 3, 6, 9 y 12.</summary>
+    public static int TreesFor(int level) => Math.Min(OrchardSlots, 2 + (level / 3));
+
+    /// <summary>Nivel que hace falta para abrir el hueco de árbol <paramref name="index"/> (desde 0).</summary>
+    public static int LevelForTree(int index) => index < 2 ? 1 : (index - 1) * 3;
 
     /// <summary>
     /// Los 10 árboles frutales. Tres se compran; los demás se ganan con logros o los trae el moogle de aventura
@@ -239,11 +257,11 @@ public static class GardenCatalog
         new("tree_orange", "la_noscean_orange", 42, 7, 1, 3, 0.5f),
         new("tree_plum", "pixie_plum", 40, 8, 2, 3, 0.5f),
         new("tree_cherry", "starlight_cherry", 54, 9, 1, 3, 0.4f),
-        new("tree_cloud", "cloud_melon", 72, 30, 1, 2, 0.25f),
-        new("tree_dragon", "dragon_pepper", 72, 36, 1, 2, 0.25f),
-        new("tree_moon", "moon_berry", 72, 30, 1, 2, 0.25f),
-        new("tree_shroom", "star_shroom", 72, 30, 1, 2, 0.25f),
-        new("tree_crystal", "crystal_bloom", 72, 33, 1, 2, 0.25f),
+        new("tree_cloud", "cloud_melon", 72, 44, 1, 2, 0.25f),
+        new("tree_dragon", "dragon_pepper", 72, 54, 1, 2, 0.25f),
+        new("tree_moon", "moon_berry", 72, 42, 1, 2, 0.25f),
+        new("tree_shroom", "star_shroom", 72, 42, 1, 2, 0.25f),
+        new("tree_crystal", "crystal_bloom", 72, 48, 1, 2, 0.25f),
     };
 
     public static TreeDef? Tree(string? id) => id == null ? null : Array.Find(Trees, x => x.Id == id);
@@ -309,7 +327,7 @@ public sealed partial class GardenData
 {
     public List<PlotData> Plots { get; set; } = new();
 
-    /// <summary>Los huecos de árbol frutal (dos).</summary>
+    /// <summary>Los huecos de árbol frutal (abiertos y por abrir).</summary>
     public List<OrchardTree> Orchard { get; set; } = new();
 
     /// <summary>Veces que se ha recogido fruta de los árboles, frutas en total y semillas que han dado.</summary>
@@ -341,6 +359,9 @@ public sealed partial class GardenData
 
     /// <summary>Mejoras del Paissa compradas (0 a 3): zapatillas, lupa y regadera grande, en ese orden.</summary>
     public int ButlerLevel { get; set; }
+
+    /// <summary>Aspecto que lleva el Paissa (nulo: el de siempre).</summary>
+    public string? ButlerSkin { get; set; }
 
     /// <summary>Parcelas que el Paissa ha limpiado de bichos (con la lupa), en total.</summary>
     public int ButlerCleanings { get; set; }
@@ -470,6 +491,9 @@ public enum GardenEventKind
     ButlerUpgraded,
     Cooked,
     OrderDone,
+    HiveBought,
+    HoneyReady,
+    HoneyCollected,
 }
 
 public readonly record struct GardenEvent(GardenEventKind Kind, int Plot, string? Crop = null, CropQuality Quality = CropQuality.Normal, int Amount = 0);
@@ -515,14 +539,14 @@ public sealed partial class GardenSim
 
     /// <summary>Suma de un bono pequeño de los adornos puestos en el huerto (con el mismo tope que los muebles).</summary>
     public float DecorBonus(Func<ItemDef, float> pick)
-        => Math.Min(PetSim.BonusCap, BonusRules.Sum(Data.Decor.Values.Where(Boosted.Contains), pick));
+        => Math.Min(PetSim.BonusCap, BonusRules.Sum(PlacedDecor.Where(Boosted.Contains), pick));
 
     /// <summary>Los adornos con el bono activo (como mucho tres, elegidos por el jugador).</summary>
     public List<string> Boosted
-        => Data.Boosted ??= BonusRules.Active(Data.Decor.Values).Select(d => d.Id).ToList();
+        => Data.Boosted ??= BonusRules.Active(PlacedDecor).Select(d => d.Id).ToList();
 
     /// <summary>Si este adorno está puesto y da su bono.</summary>
-    public bool IsBoosted(string id) => Boosted.Contains(id) && Data.Decor.ContainsValue(id);
+    public bool IsBoosted(string id) => Boosted.Contains(id) && IsPlaced(id);
 
     /// <summary>Activa o quita el bono de un adorno puesto. Devuelve false si ya hay tres activos.</summary>
     public bool ToggleBoost(string id)
@@ -533,9 +557,9 @@ public sealed partial class GardenSim
             return true;
         }
 
-        if (Catalog.Get(id) is not { HasBonus: true } || !Data.Decor.ContainsValue(id))
+        if (Catalog.Get(id) is not { HasBonus: true } || !IsPlaced(id))
             return true;
-        Boosted.RemoveAll(b => !Data.Decor.ContainsValue(b));
+        Boosted.RemoveAll(b => !IsPlaced(b));
         if (Boosted.Count >= BonusRules.MaxItems)
             return false;
         Boosted.Add(id);
@@ -580,6 +604,7 @@ public sealed partial class GardenSim
         var butlerAway = 0;
         var butlerWater = 0;
         GrowOrchard((float)elapsed);
+        MakeHoney((float)elapsed);
         Raining = raining && !offline;
         if (Raining)
             Rain(!wasRaining);
@@ -1142,6 +1167,16 @@ public sealed partial class GardenSim
         && AdventureCatalog.PaissaParts.All(p => sim.Adventure.Data.PaissaParts.Contains(p.Id))
         && sim.Profile.Nuts >= ButlerPrice;
 
+    /// <summary>Le pone un aspecto (tiene que ser tuyo).</summary>
+    public bool DressButler(string id)
+    {
+        if (id != "paissa_none" && (Catalog.Get(id) is not { Kind: ItemKind.PaissaSkin } || !sim.Has(id)))
+            return false;
+        Data.ButlerSkin = id == "paissa_none" ? null : id;
+        sim.Touch();
+        return true;
+    }
+
     /// <summary>Recluta al Paissa: gasta las nueces y los cinco objetos.</summary>
     public GardenResult RecruitButler()
     {
@@ -1493,27 +1528,46 @@ public sealed partial class GardenSim
     public int SellAll() => Data.Basket.Keys.ToList().Sum(k => Sell(k, int.MaxValue));
 
     /// <summary>
-    /// Pone o quita un adorno. Se pueden poner todos los que se quiera (uno por hueco);
-    /// si tiene bono y aún no hay tres activos, su bono se activa solo.
+    /// Pone o quita un adorno. La valla, el camino, las luces y la abonera, de uno en uno; de lo demás se pueden tener varios
+    /// a la vez, sueltos por el prado. Si tiene bono y aún no hay tres activos, su bono se activa solo. Falso si ya no cabe.
     /// </summary>
     public bool ToggleDecor(string id)
     {
         if (Catalog.Get(id) is not { Kind: ItemKind.GardenDecor } item || !sim.Has(id))
             return true;
+        var extra = Data.Extra ??= new();
+        if (extra.Remove(id))
+        {
+            Boosted.Remove(id);
+            sim.Touch();
+            return true;
+        }
+
         if (Data.Decor.TryGetValue(item.GardenSlot, out var cur) && cur == id)
         {
             Data.Decor.Remove(item.GardenSlot);
             Boosted.Remove(id);
+            sim.Touch();
+            return true;
+        }
+
+        if (cur != null && Stackable(item.GardenSlot))
+        {
+            if (extra.Count >= MaxExtra)
+                return false;
+            extra.Add(id);
+            if (!Data.Moved.ContainsKey(id))
+                DropExtra(id);
         }
         else
         {
             if (cur != null)
                 Boosted.Remove(cur);
             Data.Decor[item.GardenSlot] = id;
-            if (item.HasBonus && Boosted.Count < BonusRules.MaxItems && !Boosted.Contains(id))
-                Boosted.Add(id);
         }
 
+        if (item.HasBonus && Boosted.Count < BonusRules.MaxItems && !Boosted.Contains(id))
+            Boosted.Add(id);
         sim.Touch();
         return true;
     }
@@ -1577,7 +1631,7 @@ public sealed partial class GardenSim
 
     // ---------------- Árboles frutales ----------------
 
-    /// <summary>Los dos huecos de árbol (siempre dos, aunque la partida sea de antes).</summary>
+    /// <summary>Los huecos de árbol, también los que aún no se han abierto (ver <see cref="OpenTrees"/>).</summary>
     public List<OrchardTree> Orchard
     {
         get
@@ -1613,7 +1667,7 @@ public sealed partial class GardenSim
     /// <summary>Planta un árbol en un hueco libre. Cada árbol tuyo se puede tener plantado una vez.</summary>
     public bool PlantTree(int slot, string id)
     {
-        if (slot < 0 || slot >= GardenCatalog.OrchardSlots || GardenCatalog.Tree(id) == null || !HasTree(id) || TreeInUse(id))
+        if (slot < 0 || slot >= OpenTrees || GardenCatalog.Tree(id) == null || !HasTree(id) || TreeInUse(id))
             return false;
         var o = Orchard[slot];
         if (o.Tree != null)
@@ -1793,7 +1847,7 @@ public sealed partial class GardenSim
         if (friendsHit > 0)
             sim.Pet.Happiness = Math.Max(0, sim.Pet.Happiness - (friendsHit * 2));
         else
-            sim.Pet.Happiness = Math.Min(100, sim.Pet.Happiness + 3);
+            sim.Pet.Happiness = Math.Min(100, sim.Pet.Happiness + sim.PlayJoy(3));
         if (Level > before)
             Event?.Invoke(new GardenEvent(GardenEventKind.LevelUp, -1, Amount: Level));
         sim.Touch();
@@ -1804,7 +1858,8 @@ public sealed partial class GardenSim
     public TimeSpan TreeWait(DateTime nowUtc)
     {
         var left = Data.LastTreeGame.AddHours(TreeCooldownHours) - nowUtc;
-        return left > TimeSpan.Zero ? left : TimeSpan.Zero;
+        // Si el reloj se ha atrasado, no se queda esperando de más.
+        return left > TimeSpan.Zero && left.TotalHours <= TreeCooldownHours ? left : TimeSpan.Zero;
     }
 
     public GardenResult StartTreeGame(DateTime nowUtc)
@@ -1843,7 +1898,7 @@ public sealed partial class GardenSim
         }
 
         FarmXp(fruits + (golden * 3));
-        sim.Pet.Happiness = Math.Min(100, sim.Pet.Happiness + 4);
+        sim.Pet.Happiness = Math.Min(100, sim.Pet.Happiness + sim.PlayJoy(4));
         sim.Touch();
         return got;
     }
@@ -1853,10 +1908,13 @@ public sealed partial class GardenSim
     /// <summary>Adornos que se pueden mover por la escena (la valla, el camino y las luces van de lado a lado).</summary>
     public static bool Movable(GardenSlot slot) => slot is GardenSlot.Scarecrow or GardenSlot.Left or GardenSlot.Right or GardenSlot.Corner or GardenSlot.Pots or GardenSlot.Compost or GardenSlot.Orchard;
 
-    /// <summary>Mueve un adorno (fracciones del ancho y el alto de la escena).</summary>
+    /// <summary>
+    /// Mueve un adorno. X: de 0 a 1, en el centro del huerto; de -1 a 0, en el prado de la izquierda, y de 1 a 2, en el de la derecha.
+    /// Y: fracción del alto.
+    /// </summary>
     public void Move(string id, float x, float y)
     {
-        Data.Moved[id] = new FurniturePos { X = Math.Clamp(x, 0.03f, 0.97f), Y = Math.Clamp(y, 0.42f, 0.99f) };
+        Data.Moved[id] = new FurniturePos { X = Math.Clamp(x, -0.97f, 1.97f), Y = Math.Clamp(y, 0.5f, 0.99f) };
     }
 
     /// <summary>Devuelve un adorno a su sitio de siempre.</summary>
@@ -1864,6 +1922,8 @@ public sealed partial class GardenSim
     {
         if (!Data.Moved.Remove(id))
             return false;
+        if (Data.Extra?.Contains(id) == true)
+            DropExtra(id);
         sim.Touch();
         return true;
     }

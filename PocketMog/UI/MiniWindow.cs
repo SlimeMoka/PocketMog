@@ -101,6 +101,14 @@ public sealed class MiniWindow : Window
         {
             ImGui.BeginTooltip();
             ImGui.TextUnformatted(service.DisplayName);
+            if (Config.MiniShowBars && service.Sim.Pet is { } p && p.Stage != Stage.Egg)
+            {
+                // Qué es cada barrita y cómo va.
+                var values = new[] { p.Hunger, p.Happiness, p.Energy, p.Hygiene, p.Health };
+                for (var i = 0; i < values.Length; i++)
+                    ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(Vg.Lighten(Bars.ColorFor(i, values[i]), 0.25f)), $"{Loc.T(Bars.NeedKeys[i])} {Math.Round(values[i])}");
+            }
+
             ImGui.TextDisabled(Loc.T("mini.tip"));
             ImGui.EndTooltip();
         }
@@ -191,9 +199,12 @@ public sealed class MiniWindow : Window
         var w = (width - (gap * 4)) / 5;
         for (var i = 0; i < values.Length; i++)
         {
-            var a = pos + new Vector2(i * (w + gap), 0);
-            var b = a + new Vector2(w, height * 0.55f);
-            NeedPainter.Tube(dl, a, b, Bars.ColorFor(i, values[i]), values[i] / 100f, 0, (float)ImGui.GetTime(), i);
+            // Con el dibujito de la necesidad delante, que si no solo son colores.
+            var r = height * 0.52f;
+            var a = pos + new Vector2((i * (w + gap)) + r, height * 0.2f);
+            var b = new Vector2(a.X + w - r, a.Y + (height * 0.55f));
+            NeedPainter.Tube(dl, a, b, Bars.ColorFor(i, values[i]), values[i] / 100f, r, (float)ImGui.GetTime(), i);
+            NeedPainter.Small(dl, new Vector2(a.X, (a.Y + b.Y) / 2), r, i, (float)ImGui.GetTime());
         }
 
         ImGui.Dummy(new Vector2(width, height));

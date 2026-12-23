@@ -9,7 +9,7 @@ namespace PocketMog.UI;
 /// con puños de camisa y patas finas. Lleva pajarita de mayordomo.
 /// El origen es el suelo entre sus patas; mide unos 58 de alto a escala 1.
 /// </summary>
-public static class PaissaPainter
+public static partial class PaissaPainter
 {
     public enum Pose
     {
@@ -33,31 +33,126 @@ public static class PaissaPainter
 
         /// <summary>Busca bichos con la lupa.</summary>
         Lens,
+
+        /// <summary>Dormido, hecho una bola: respira a la vez que el moogle (ver <see cref="MogAnimator"/>).</summary>
+        Sleep,
+
+        /// <summary>Da un masaje, inclinado sobre quien tiene delante. Los brazos van aparte (ver <see cref="NurseHands"/>), para que queden por encima.</summary>
+        Press,
     }
 
-    private static readonly uint Brown = Vg.Col(182, 112, 66);
-    private static readonly uint BrownDark = Vg.Col(142, 82, 46);
-    private static readonly uint BrownLight = Vg.Col(214, 150, 96);
-    private static readonly uint Fluff = Vg.Col(252, 246, 234);
-    private static readonly uint FluffShade = Vg.Col(222, 206, 188);
-    private static readonly uint Face = Vg.Col(255, 253, 248);
-    private static readonly uint Gray = Vg.Col(104, 102, 118);
-    private static readonly uint GrayLight = Vg.Col(148, 146, 164);
-    private static readonly uint Bow = Vg.Col(112, 78, 176);
     private static readonly uint Gold = Vg.Col(250, 204, 92);
     private static readonly uint Ink = Vg.Col(72, 42, 40);
 
     /// <summary>
-    /// Dibuja el Paissa. <paramref name="flip"/> lo pone mirando a la izquierda. <paramref name="can"/> y <paramref name="tilt"/>:
-    /// dónde tiene la regadera al regar (en sus medidas) y lo inclinada que está.
+    /// El moogle y el Paissa, dormidos el uno contra el otro y con la misma manta. <paramref name="side"/>: a qué lado del moogle se echa (1, derecha).
+    /// El origen son los pies del moogle.
     /// </summary>
-    public static void Draw(Vg v, Pose pose, float t, bool flip = false, int basket = 0, Vector2? can = null, float tilt = 0)
+    public static void Asleep(Vg v, MogLook look, float t, int side, string? skin)
     {
+        var pose = MogAnimator.Asleep(t);
+        pose.HeadTilt *= side;
+        pose.HeadX *= side;
+        var (y, rx, _) = MogPainter.HeadOf(look);
+        MogPainter.Draw(v, look, pose, t);
+
+        // Del tamaño que tiene en el huerto; si el moogle es una cría, un poquito más encogido.
+        var big = Math.Clamp(-y / 72 * 1.64f, 1.14f, 1.64f);
+        var x = side * ((rx * 0.76f) + (16 * big));
+        Draw(v.At(new Vector2(x, 1), 0, big), Pose.Sleep, t, side > 0, skin: skin);
+
+        // La mantita que se reparten.
+        Blanket(v, side > 0 ? -rx * 0.86f : x - (21 * big), side > 0 ? x + (21 * big) : rx * 0.86f, t);
+    }
+
+    /// <summary>Una manta de lana tapando dos barrigas: sube y baja con la respiración, con el embozo vuelto, estrellas bordadas y flecos.</summary>
+    private static void Blanket(Vg v, float x0, float x1, float t)
+    {
+        var up = MathF.Sin(t * 1.2f) * 0.9f;
+        var w = x1 - x0;
+        var wool = Vg.Col(96, 130, 200);
+        var dark = Vg.Darken(wool, 0.24f);
+        float At(float k) => x0 + (w * k);
+
+        // El borde de arriba: un bulto por cada uno, con el hueco en medio.
+        static float Top(float k, float up) => -5 - (9.6f * MathF.Pow(MathF.Max(0, MathF.Sin(k * MathF.PI)), 0.55f)) - (MathF.Cos((k - 0.27f) * MathF.Tau * 2) * 1.5f) - up;
+        for (var i = 0; i <= 26; i++)
+        {
+            var k = i / 26f;
+            var x = At(0.015f + (k * 0.97f));
+            v.Line(x, 5, x + (MathF.Sin(i * 2.3f) * 0.8f), 8.4f, Ink, 2.1f);
+            v.Line(x, 5, x + (MathF.Sin(i * 2.3f) * 0.8f), 8, Vg.Col(255, 240, 206), 1.1f);
+        }
+
+        const int n = 13;
+        Span<Vector2> pts = stackalloc Vector2[(n * 2) + 2];
+        for (var i = 0; i <= n; i++)
+        {
+            var k = i / (float)n;
+            pts[i] = new Vector2(At(k), Top(k, up));
+            pts[(n * 2) + 1 - i] = new Vector2(At(k) + ((k - 0.5f) * 3), 5.4f + (MathF.Sin(k * MathF.PI * 7) * 0.7f));
+        }
+
+        MogPainter.Solid(v, new Vector2((x0 + x1) / 2, -3), pts, wool, dark, Ink, 1.6f, 0.94f, -0.2f, -0.8f);
+
+        // Las arrugas caen desde el hueco y desde cada barriga.
+        foreach (var (k, lean) in new[] { (0.1f, -2f), (0.24f, 1.4f), (0.5f, 0f), (0.54f, 2.4f), (0.76f, -1.6f), (0.9f, 2f) })
+            v.Curve(At(k), Top(k, up) + 3.4f, At(k) + lean, -2, At(k) + (lean * 1.8f), 3.4f, Vg.WithAlpha(dark, 0.75f), 1.3f);
+        foreach (var k in new[] { 0.28f, 0.74f })
+            v.Curve(At(k - 0.09f), Top(k - 0.09f, up) + 4.6f, At(k), Top(k, up) + 3, At(k + 0.09f), Top(k + 0.09f, up) + 4.6f, Vg.WithAlpha(Vg.Lighten(wool, 0.4f), 0.8f), 1.5f);
+
+        // Estrellas y lunas bordadas.
+        for (var i = 0; i < 8; i++)
+        {
+            var k = 0.08f + (i * 0.12f);
+            var y = (i % 2 == 0 ? -4.4f : 0.6f) - (up * 0.5f);
+            if (i % 3 == 1)
+            {
+                v.Circle(At(k), y, 1.9f, Vg.Col(255, 226, 130));
+                v.Circle(At(k) + 1, y - 0.6f, 1.6f, wool);
+            }
+            else
+            {
+                v.Star(At(k), y, 2.1f, Vg.Col(255, 236, 170), i);
+            }
+        }
+
+        // El embozo, vuelto hacia fuera, y la cenefa de abajo.
+        foreach (var (thick, tone) in new[] { (5.4f, Ink), (3.7f, Vg.Col(224, 206, 192)) })
+        {
+            for (var i = 0; i < n; i++)
+            {
+                var (a, b) = (i / (float)n, (i + 1) / (float)n);
+                v.Line(At(a), Top(a, up) + 0.9f, At(b), Top(b, up) + 0.9f, tone, thick);
+                v.Circle(At(b), Top(b, up) + 0.9f, thick / 2, tone);
+            }
+
+            v.Circle(At(0), Top(0, up) + 0.9f, thick / 2, tone);
+        }
+
+        for (var i = 0; i < n; i++)
+            v.Line(At(i / (float)n), Top(i / (float)n, up) + 0.5f, At((i + 1) / (float)n), Top((i + 1) / (float)n, up) + 0.5f, Vg.Col(255, 249, 236), 2.7f);
+        for (var i = 0; i < n; i++)
+        {
+            var (a, b) = ((i + 0.2f) / n, (i + 0.7f) / n);
+            v.Line(At(a), Top(a, up) + 1, At(b), Top(b, up) + 1, Vg.Col(232, 120, 140), 0.9f);
+            v.Line(At(a), 3.4f, At(b), 3.4f, Vg.Col(255, 226, 150), 0.9f);
+        }
+    }
+
+    /// <summary>
+    /// Dibuja el Paissa. <paramref name="flip"/> lo pone mirando a la izquierda. <paramref name="can"/> y <paramref name="tilt"/>:
+    /// dónde tiene la regadera al regar (en sus medidas) y lo inclinada que está. <paramref name="skin"/>: su aspecto (nulo: el de siempre).
+    /// </summary>
+    public static void Draw(Vg v, Pose pose, float t, bool flip = false, int basket = 0, Vector2? can = null, float tilt = 0, string? skin = null)
+    {
+        Dress(skin);
         var f = flip ? -1f : 1f;
         var walk = pose == Pose.Walk;
         var love = pose == Pose.Love;
         var sing = pose == Pose.Sing || love;
         var harvest = pose == Pose.Harvest;
+        var asleep = pose == Pose.Sleep;
 
         // Cuánto se inclina, sube y se estira el cuerpo en cada momento.
         var beat = t * (love ? 7.4f : 4.2f);
@@ -91,6 +186,21 @@ public static class PaissaPainter
         {
             lean = f * (0.1f + (MathF.Sin(t * 5) * 0.02f));
         }
+        else if (asleep)
+        {
+            // Sentado sobre las patas, ahuecado y recostado hacia quien tiene al lado, respirando a su compás.
+            lean = f * 0.15f;
+            hop = -5;
+            squash = -0.1f + (MathF.Sin(t * 1.2f) * 0.045f);
+        }
+
+        else if (pose == Pose.Press)
+        {
+            // Se echa encima con todo su peso al apretar.
+            lean = f * (0.05f + (tilt * 0.05f));
+            hop = -tilt * 3;
+            squash = tilt * 0.07f;
+        }
 
         // De vez en cuando, quieto, se sacude y se ahueca todo.
         var quiet = pose == Pose.Idle;
@@ -99,12 +209,12 @@ public static class PaissaPainter
         var puff = 1 + (0.05f * shake);
 
         // Sombra: más pequeña cuanto más arriba está.
-        v.Ellipse(0, 1.2f, 16 - hop, 3.4f - (hop * 0.2f), Vg.Col(40, 26, 50, 62));
+        v.Ellipse(0, 1.2f, asleep ? 21 : 16 - hop, asleep ? 4.4f : 3.4f - (hop * 0.2f), Vg.Col(40, 26, 50, 62));
 
         // Patas: al andar sube una y luego la otra, adelantándola; en los saltitos se recogen.
         var up = MathF.Sin(stride);
         var reach = MathF.Cos(stride) * 3 * f;
-        for (var s = -1; s <= 1; s += 2)
+        for (var s = -1; s <= 1 && !asleep; s += 2)
         {
             var lift = walk ? MathF.Max(0, s * up) * 4 : MathF.Max(0, hop - 1) * 0.8f;
             Leg(v, s * 6, lift, walk ? reach * -s : 0, hop);
@@ -121,26 +231,33 @@ public static class PaissaPainter
             MogPainter.Feather(w, root, new Vector2(-f * (25 + (i % 2 * 2.4f)), -13 + (i * 5) + wag), 3.6f, i == 1 ? Brown : BrownDark, Ink, 1.2f, Vg.Darken(BrownDark, 0.15f));
         }
 
+        SkinBehind(w, t, f, walk || love || harvest ? 1 : sing ? 0.4f : 0);
         Body(w, t, f, sing ? 1 + (MathF.Sin(beat) * 0.05f) : 1);
+        SkinBody(w, t, f);
 
         // La cabeza va suelta del cuerpo: la ladea como un búho y mira a los lados.
         var turn = quiet ? (Window(t, 9, 2.4f, 1.8f) * 0.22f) - (Window(t, 13, 8, 1.6f) * 0.2f)
             : sing ? MathF.Sin((beat / 2) + 0.7f) * 0.1f
             : walk ? -lean * 0.7f
             : harvest ? MathF.Sin((t * 4) + 1) * 0.06f
+            : asleep ? f * (0.24f + (MathF.Sin(t * 1.2f) * 0.02f))
             : f * 0.05f;
         var gaze = quiet ? new Vector2(Window(t, 7, 1, 1.6f) - Window(t, 7, 4, 1.6f), -Window(t, 10, 6, 1.4f) * 0.6f)
             : pose is Pose.Water or Pose.Lens ? new Vector2(f, 0.6f)
             : harvest ? new Vector2(0, 0.8f)
+            : pose == Pose.Press ? new Vector2(f * 0.3f, 1)
             : new Vector2(f * 0.9f, 0);
-        Head(w.At(new Vector2(0, -32), turn), t, pose, gaze, beat);
+        Head(w.At(asleep ? new Vector2(f * 3, -28.5f - (MathF.Sin(t * 1.2f) * 0.8f)) : new Vector2(0, -32), turn), t, pose, gaze, beat);
 
         // Pajarita y botones.
-        MogPainter.Ribbon(w, 0, -21.6f, 0.62f, Bow, Ink, false);
-        foreach (var s in new[] { -1, 1 })
+        if (Bow != 0)
         {
-            w.Circle(s * 4, -22.6f, 0.55f, Vg.Col(206, 180, 244));
-            w.Circle(s * 5.2f, -20.8f, 0.45f, Vg.Col(206, 180, 244));
+            MogPainter.Ribbon(w, 0, -21.6f, 0.62f, Bow, Ink, false);
+            foreach (var s in new[] { -1, 1 })
+            {
+                w.Circle(s * 4, -22.6f, 0.55f, coat.Dots);
+                w.Circle(s * 5.2f, -20.8f, 0.45f, coat.Dots);
+            }
         }
 
         // Brazos.
@@ -172,6 +289,13 @@ public static class PaissaPainter
                 break;
             }
 
+            case Pose.Press:
+                break;
+            case Pose.Sleep:
+                // Un bracito recogido y el otro, por encima de su amigo.
+                Arm(w, -f, new Vector2(-f * 18, -14), new Vector2(-f * 8, -10), f * 0.6f);
+                Arm(w, f, new Vector2(f * 23, -20), new Vector2(f * 31, -15 + (MathF.Sin(t * 1.2f) * 0.7f)), -f * 0.5f);
+                break;
             case Pose.Sing or Pose.Love:
                 // Dirige la orquesta: una mano marca el compás y la otra acompaña (acariciado, las dos arriba).
                 for (var s = -1; s <= 1; s += 2)
@@ -326,6 +450,7 @@ public static class PaissaPainter
 
         // Penacho: tres plumas que se mueven con retraso.
         var sway = MathF.Sin(t * (sing ? 5.4f : pose == Pose.Walk ? 9 : 2.2f)) * (sing || pose == Pose.Walk ? 2 : 0.8f);
+        if (coat.Crest)
         foreach (var (dx, tall, wide) in new[] { (-6.4f, 7f, 2.4f), (6.8f, 6f, 2.2f), (0f, 11f, 3.2f) })
             MogPainter.Horn(h, new Vector2((dx * 0.5f) - wide, -15.4f), new Vector2(dx - wide, -17 - (tall * 0.5f)), new Vector2(dx + sway + 1.6f, -16.4f - tall), new Vector2(dx + wide + 1, -17 - (tall * 0.4f)), new Vector2((dx * 0.5f) + wide, -15.4f), dx == 0 ? BrownLight : Brown, Ink, 1.3f);
 
@@ -338,23 +463,23 @@ public static class PaissaPainter
         }
 
         // Disco de la cara: plumón crema alrededor y máscara blanca en forma de corazón.
-        MogPainter.Fuzz(h, 0, 0, 14.2f, 9.6f, 22, 1.5f, 0, Vg.Col(238, 206, 166), BrownDark, 1);
-        Mask(h, 0.7f, 0.9f, Vg.Col(224, 206, 194));
+        MogPainter.Fuzz(h, 0, 0, 14.2f, 9.6f, 22, 1.5f, 0, coat.Rim, BrownDark, 1);
+        Mask(h, 0.7f, 0.9f, coat.MaskShade);
         Mask(h, 0, 0, Face);
 
         // Mofletes.
-        var blush = pose == Pose.Love ? 0.75f : 0.42f;
+        var blush = pose is Pose.Love or Pose.Sleep ? 0.75f : 0.42f;
         for (var s = -1; s <= 1; s += 2)
             h.Ellipse(s * 11, 5, 2.8f, 1.7f, Vg.WithAlpha(Vg.Col(255, 140, 150), blush));
 
         // Ojos.
-        var blink = pose != Pose.Love && ((t % 4.3f) < 0.13f || (t % 12.9f) is > 0.24f and < 0.36f);
+        var blink = pose == Pose.Sleep || pose != Pose.Love && ((t % 4.3f) < 0.13f || (t % 12.9f) is > 0.24f and < 0.36f);
         for (var s = -1; s <= 1; s += 2)
             Eye(h, s * 6.1f, -0.8f, gaze, pose == Pose.Love || (pose == Pose.Sing && (t % 6) > 3.4f) || pose == Pose.Harvest, blink, pose == Pose.Water);
 
         // Pico: abierto al cantar, con la lengua.
-        var open = sing ? 0.8f + (MathF.Abs(MathF.Sin(beat * 0.75f)) * 2.6f) : pose == Pose.Harvest ? 1.3f : 0;
-        var beak = Vg.Col(246, 158, 122);
+        var open = Chat ? 0.5f + (MathF.Abs(MathF.Sin(t * 9)) * 2.2f) : sing ? 0.8f + (MathF.Abs(MathF.Sin(beat * 0.75f)) * 2.6f) : pose == Pose.Harvest ? 1.3f : pose == Pose.Sleep ? MathF.Max(0, MathF.Sin(t * 1.2f)) * 1.5f : 0;
+        var beak = coat.Beak;
         if (open > 0.2f)
         {
             h.Poly(new Vector2[] { new(-2, 4.4f), new(2, 4.4f), new(1.5f, 5.4f + open), new(0, 6.2f + open), new(-1.5f, 5.4f + open) }, Vg.Col(140, 48, 66), Ink, 0.9f);
@@ -365,6 +490,7 @@ public static class PaissaPainter
         h.Curve(-2.5f, 3, 0, 1.6f, 2.5f, 3, Ink, 1);
         h.Ellipse(0, 3.2f, 2, 0.9f, beak);
         h.Ellipse(-0.8f, 3.4f, 0.7f, 0.5f, Vg.Col(255, 224, 206));
+        SkinHead(h, t, sway, blink);
     }
 
     /// <summary>La máscara blanca: dos lóbulos arriba y una punta suave abajo.</summary>
@@ -394,9 +520,9 @@ public static class PaissaPainter
 
         h.Circle(x, y, 4.8f, Vg.Col(255, 250, 236), Ink, 1.3f);
         var p = new Vector2(x, y) + (gaze * new Vector2(1.1f, 0.9f));
-        h.Circle(p.X, p.Y, 3.8f, Vg.Col(176, 104, 40));
-        h.Circle(p.X, p.Y + 0.5f, 3.2f, Vg.Col(238, 164, 66));
-        h.Ellipse(p.X, p.Y + 1.7f, 2.2f, 1.4f, Vg.Col(255, 212, 118));
+        h.Circle(p.X, p.Y, 3.8f, coat.IrisDeep);
+        h.Circle(p.X, p.Y + 0.5f, 3.2f, coat.Iris);
+        h.Ellipse(p.X, p.Y + 1.7f, 2.2f, 1.4f, coat.IrisLight);
         h.Circle(p.X, p.Y, 2.3f, Vg.Col(38, 22, 28));
         h.Ellipse(p.X - 1.2f, p.Y - 1.4f, 1.35f, 1.5f, Vg.Col(255, 255, 255));
         h.Circle(p.X + 1.4f, p.Y + 1.3f, 0.65f, Vg.Col(255, 255, 255, 220));
@@ -452,6 +578,28 @@ public static class PaissaPainter
 
         g.Poly(new Vector2[] { new(-3.2f, -3.4f), new(3.2f, -3.4f), new(3.5f, -0.6f), new(-3.5f, -0.6f) }, Vg.Col(255, 254, 250), Ink, 1);
         g.Circle(1.7f, -2, 0.75f, Gold);
+    }
+
+    /// <summary>Habla mientras hace otra cosa.</summary>
+    private static bool Chat { get; set; }
+
+    /// <summary>Nacarina dando el masaje, sin los brazos. <paramref name="push"/>: lo que aprieta (0 a 1).</summary>
+    public static void NursePress(Vg v, bool talk, float t, bool flip, float push)
+    {
+        Chat = talk;
+        Draw(v, Pose.Press, t, flip, tilt: push, skin: NurseCoat);
+        Chat = false;
+    }
+
+    /// <summary>Sus brazos, hasta donde tiene las manos (en las medidas de <paramref name="v"/>). Se dibujan encima de quien recibe el masaje.</summary>
+    public static void NurseHands(Vg v, Vector2 at, float push)
+    {
+        Dress(NurseCoat);
+        foreach (var s in new[] { -1, 1 })
+        {
+            var hand = at + new Vector2(s * (5.4f + (push * 1.4f)), 0);
+            Arm(v.At(new Vector2(0, push * 3)), s, new Vector2((s * (20.6f + (push * 1.6f))) + (at.X * 0.25f), -15 + (push * 1.5f)), hand - new Vector2(0, push * 3), s * 0.35f, false, true);
+        }
     }
 
     /// <summary>Pata fina con rodilla y tres garras.</summary>

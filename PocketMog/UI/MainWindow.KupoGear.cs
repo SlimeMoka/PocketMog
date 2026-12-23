@@ -108,12 +108,7 @@ public sealed partial class MainWindow
         var feet = new Vector2(pos.X + (size.X / 2), max.Y - (8 * S));
         var scale = 0.68f * S;
         var look = AdventureView.Dressed(Sim, plugin.Service.Look());
-        look = g.Slot switch
-        {
-            GearSlot.Head => look with { AdvHead = (g.Base, g.Rarity) },
-            GearSlot.Body => look with { AdvBody = (g.Base, g.Rarity) },
-            _ => look,
-        };
+        look = AdventureView.Wear(look, g);
         var role = g.Role ?? Adv.Data.Role;
         MogPainter.Draw(new Vg(dl, feet, scale), look, pose, t);
         var weapon = g.Slot == GearSlot.Weapon ? g : AdventureView.WeaponOf(Adv, role);

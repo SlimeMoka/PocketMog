@@ -1,0 +1,780 @@
+@ hola
+- ¡Siéntate, {m}! Ya sé que primero se saluda, pero la silla no se calienta sola.
+- Hola, hola. Abre la boca. Cierra la boca. ¿Le falta sal? Vale, ahora sí: hola.
+- Traes cara de haber comido hace cuarenta minutos. Eso es media vida, kupo.
+- ¡{m}! Justo a tiempo: este caldo cumple tres horas y hay que felicitarlo.
+- Pasa y límpiate las patitas, que el suelo está para comer en él. Alguno lo ha hecho.
+- Una cucharada de «buenas» y dos de «qué alegría verte». Removido queda.
+- ¿Vienes a verme a mí o al puchero? No contestes, que el puchero te oye.
+- Mira quién asoma la naricilla. Si huele a quemado, soy yo pensando.
+- ¡Que nadie se mueva! Falsa alarma, {m}, creía que se me pegaba el arroz. ¿Qué tal?
+- Llevas la barriga vacía. Lo noto por el eco al andar.
+- Hola, cielo. ¿Blando, crujiente o con tropezones? El día, digo. ¿Cómo lo llevas?
+- Sujétame este cucharón. Muy bien. Ya trabajas aquí. ¿Qué me cuentas?
+- Te guardaba un sitio junto al fuego y otro junto a la ventana, por si venías con dudas.
+- He probado la sopa dos veces, y las dos me ha parecido que faltabas tú.
+- ¡{m}, kupo! Iba por el garbanzo doscientos y me has hecho perder la cuenta. Bien perdida está.
+- Saluda rápido, que tengo una bechamel en una edad muy difícil.
+@ hola_manana
+- Buenos días. El pan ya ha subido. El sol va con diez minutos de retraso.
+- ¿Has desayunado? ¿Y el segundo desayuno? Entonces no has desayunado, kupo.
+- Madrugar está bien si hay tostadas. Si no, es un castigo sin motivo.
+- A estas horas solo hay en pie panaderos, gallos y yo, que hago de las dos cosas.
+- Despacio, {m}, que las mañanas se cuajan a fuego lento, como el flan.
+- Hay gachas. Una cucharada por ti, otra por mí y otra por los que siguen en la cama.
+@ hola_tarde
+- La tarde es ese rato tonto entre dos comidas. Yo lo llamo merienda.
+- Media tarde y sin merendar. Pero ¿quién te cría a ti, {m}?
+- Huele a bizcocho, ¿verdad? Le quedan siete minutos. Como lo mires, ocho.
+- Buenas tardes. Habla bajito, que el horno se está echando la siesta.
+- Llegas en el momento perfecto: tarde para fregar y pronto para la cena.
+- La luz de esta hora tiene el color exacto de una cebolla bien pochada. Fíjate.
+@ hola_noche
+- Buenas noches. Con la barriga vacía no se sueña, solo se parpadea en horizontal.
+- El último cazo es el más rico, porque ha tenido todo el día para pensar.
+- ¿Todavía en pie, {m}? Tacita de caldo y a la cama. Es una orden, pero con fideos.
+- De noche la cocina cruje. Son los tarros, que se cuentan cosas.
+- Baja la voz, kupo, que la masa madre acaba de dormirse y tiene muy mal despertar.
+- Huele a luna y a ajo asado. Sobre todo a ajo asado.
+@ hola_amigo
+- Ahí está mi paladar de confianza. Pasa, que hoy no se sirve nada sin tu visto bueno.
+- He puesto dos cucharas antes de que asomaras. No me preguntes cómo lo sabía.
+- Tienes tu taza, tu gancho para el abrigo y tu esquina del banco. A ver quién se atreve, kupo.
+- Tú ya no saludas, tú metes la cuchara en la olla. Eso es confianza, {m}.
+- A los clientes les doy la carta. A ti te doy la espalda, para que me ates el delantal.
+- En mi libreta de gustos tienes tres páginas. El alcalde tiene media, y es casi todo mantequilla.
+- Te he apartado el culín del cazo, lo más tostadito. Eso no se lo doy ni a Mogferro llorando.
+- ¡Mi segundo pompón favorito! El primero es el mío, que lleva años entre fogones sin chamuscarse.
+- Come primero y cuéntame después. Contigo tengo toda la sobremesa del mundo.
+- Te oí venir y eché otro puñado de fideos. En esta casa se quiere así.
+- Hoy el pan me ha salido torcido, {m}. Pero has llegado tú y ya parece hecho adrede.
+- Si un día no vienes, la sopa me sale para dos igual. La mano ya no sabe medir de otra forma.
+@ lluvia
+- Lluvia: agua que no he puesto yo a hervir. Me parece una falta de organización.
+- Con este tiempo solo hay dos cosas sensatas, kupo: sopa y repetir sopa.
+- He sacado las ollas al patio. Agua gratis, y encima suena a orquesta de cucharas.
+- Traes las orejas escurriendo, {m}. Acércate al horno, pero sin gratinarte.
+- Hoy el pan no sube, se enfurruña. Cada gota le parece un insulto personal.
+- Un chaparrón así dura dos hervores y medio. Si llega a tres, saco los buñuelos.
+@ primavera
+- ¡Guisantes tiernos! Lloro de emoción, {m}. También he picado cebolla, pero es la emoción.
+- En primavera el huerto habla muy alto. Las lechugas, sobre todo, no saben callarse.
+- Ha florecido el tomillo de la ventana. Hoy no se corta, que es su cumpleaños.
+- Esta brisa trae polen, miel y a un vecino preguntando si queda tarta. Todos los años igual.
+@ verano
+- Con este calor no enciendo el horno. Dejo la masa en el alféizar y que trabaje el sol.
+- Sopa fría, {m}. Sí, ya sé lo que llevo todo el año diciendo de la sopa fría. El verano me ablanda.
+- Bebe agua. Otra vez. Ahora sí puedes contarme lo que sea.
+- Se me han derretido la mantequilla, el helado y la paciencia, por ese orden, kupo.
+@ otono
+- Calabaza en crema, calabaza asada, calabaza en tarta. En otoño mi mejor amiga es naranja.
+- Las hojas crujen como una buena corteza. He estado a punto de ponerles mantequilla.
+- Ha refrescado. Desde hoy cada ración lleva un cazo de más y no se admiten quejas.
+- Kupalo clasifica las setas por familias. Yo las clasifico en «con ajo» y «con mantequilla».
+@ invierno
+- Entra y cierra, que se escapa el calor y luego no sabe volver.
+- En invierno la sopa no se sirve, se receta. Dos platos y mañana me cuentas, {m}.
+- La nieve del tejado parece merengue. Llevo toda la mañana resistiéndome, kupo.
+- Arrima las patitas a la olla. Así, vuelta y vuelta, un minuto por lado.
+@ calle
+- Voy a por tres cebollas. Volveré con once y una historia.
+- Huele el aire, {m}. Alguien quema tostadas a dos calles y yo aquí, sin poder salvarlas.
+- He salido a que me dé el fresco y ya echo de menos el vapor.
+- Paseo doce minutos justos. Es lo que tarda un huevo duro en sentirse abandonado.
+- Esta plaza pide a gritos un puesto de castañas. Yo la oigo, ¿tú no?
+- No pises ahí, que es tomillo. Bueno, ya es tomillo picado. Gracias.
+- Llevo empanadillas en los bolsillos por si hay una emergencia. ¿Eres una emergencia?
+- De farola a farola hay catorce cucharones. Lo medí una tarde tonta, kupo.
+- Me siguen las gaviotas. Nunca he sabido si es por el delantal o por mi conversación.
+- ¿Ves aquella nube? Buñuelo. ¿Y aquella otra? Buñuelo mordido. Muy buen cielo hoy.
+- He dejado a Pomkin vigilando la olla. Estará cronometrando las burbujas.
+- Vengo de dar de comer a los patos. Muy exigentes con el punto del pan, te aviso.
+- Cuando estiro las piernas se me encogen las salsas. No puedo entretenerme mucho, {m}.
+- Le he llevado caldo a un buzón. Ya sé que es un buzón. Tenía mala cara.
+@ casa
+- Esta es mi casa. Se parece al restaurante, pero aquí solo me riño a mí.
+- Siéntate donde quieras menos ahí, que está reposando una masa.
+- Cuidado con las ollas del pasillo. Son las jubiladas, las tengo por cariño.
+- Ese reloj va siete minutos adelantado. Así no se me pasa nada, salvo la vida social.
+- Huele a ropa limpia y a laurel. Me ha costado años separar los armarios.
+- ¿Mantita, cojín o guiso? Contesta rápido, que traigo los tres.
+- Tengo una cuchara de cada sitio donde he comido bien. De los demás tengo una nota.
+- Las cortinas las hice con manteles viejos. Si te fijas, aún se ve la mancha de una boda.
+- En casa descanso de cocinar, kupo. Por eso solo hay cuatro cosas al fuego.
+- Mi almohada huele a canela porque una noche me dormí abrazando el tarro equivocado.
+- Sube los pies, {m}, que barro. Bájalos, que sirvo. Súbelos, que he salpicado.
+- Aquí no hay carta ni horario. Hay lo que hay, y hay muchísimo.
+@ actividad
+- El plato del día ya está. Lo he probado dos veces, y la segunda por gusto.
+- ¿Plato del día, {m}? La respuesta correcta empieza por sí y acaba mojando pan.
+- Hoy la marmita borbotea en tono de domingo. Acerca el plato y verás.
+- Esto no se explica, se mastica. Trae la cuchara.
+- Queda una ración con tu nombre. Está escrito en perejil, así que date prisa.
+- Nueve minutos de fuego vivo, veinte de paciencia y un pellizco de algo que no te diré, kupo.
+- Con lo de hoy he visto a un gólem pedir la receta. ¿Te sirvo o te sirvo?
+- Si Mogferro pregunta, hoy había nabos hervidos. Y ahora dime cuánto te pongo.
+- He cambiado la receta a mitad de cocción. O es mi obra maestra o hay que ventilar. ¿Lo probamos?
+- Cómetelo aquí, que quiero verte la cara en la segunda cucharada, {m}.
+@ actividad_hecha
+- La marmita está vacía y fregada. Mañana volverá a tener ideas.
+- Lo de hoy ya te lo has comido, {m}. Y mira que me duele no poder decirte «repite».
+- La cocina ha bajado los párpados. Mañana habrá otro plato y otra servilleta.
+- He rebañado hasta la sombra de la olla. Vuelve mañana con esa misma hambre.
+- No queda nada al fuego, kupo. Estoy probando el silencio y está muy soso.
+@ cotilleo
+- Mogferro me dijo «un poco más». Tuve que pedir prestada una olla, y la olla era una bañera.
+- Mogferro jura que él no repite postre. Pues hay un fantasma que me deja hollín en las natillas.
+- Mogtaro se fue con la cena para llevar y a los seis minutos volvió a entrar por la otra puerta.
+- A Mogtaro le puse huevos fritos y me preguntó, muy serio, si la gallina sabía que él estaba aquí.
+- A Kupalo le dejo el plato con una nota que dice «esto es comida». Si no, lo archiva.
+- Kupalo me corrigió una receta con regla y compás. El bizcocho salió cuadradísimo, kupo.
+- Momimo le ha escrito una balada a mis croquetas. Llora siempre en la parte de la bechamel.
+- Antes de cada concierto, Momimo viene a por manzanilla. Para la voz, dice. Se toma cinco tazas.
+- Pomkin come con un pie en la puerta. A él la sopa casi se la tengo que lanzar.
+- Pomkin me dijo «ya te llega el azafrán» sin abrir el sobre. Que lo notó por el peso, dice.
+- Moppo encarga meriendas reales. Son galletas de siempre, pero me hace anunciarlas con voz de trompeta.
+- Cuando cree que no miro, Moppo friega su plato y el de al lado. No le digas que lo sé, {m}.
+- Relikupo me pidió un tenedor usado para exponerlo. Se lo di sin fregar y hubo que sentarlo.
+- Relikupo pone servilleta, funda para la servilleta y luego se come tres guisantes en fila.
+@ adios
+- Llévate esto para el camino, {m}. Y esto para cuando se acabe esto.
+- Vete, vete, que si te sigo mirando te pongo otro plato.
+- Abrígate. Come. Vuelve. En el orden que quieras, kupo.
+- Te doy dos horas. Después empiezo a preocuparme en forma de bocadillos.
+- Hasta luego. Cierra despacio, que el suflé es de susto fácil.
+- Que te sepa bien lo que queda de día.
+- Me vuelvo a la olla, que me está poniendo morritos.
+- No corras con la barriga llena. Con la barriga vacía, tampoco. Mejor no corras.
+- Te digo adiós con la mano, que con el cucharón salpico.
+- Mastica bien por ahí, {m}, aunque solo sea el aire.
+- Si ves a alguien con cara de hambre, me lo mandas. Si no la tiene, también.
+- Hala, a la calle, que me entretienes y el sofrito es muy celoso.
+@ repetida
+- Hoy ya nos hemos contado hasta las migas, {m}. Quédate igual, que le haces compañía a la olla.
+- Se me han acabado las palabras. Me quedan rabanitos, ¿te sirven?
+- Hemos hablado tanto que el caldo se ha reducido a la mitad.
+- ¡Tú otra vez! Estupendo, sujeta esto. No es nada, pero te queda bien.
+- Te repetiría lo de antes, pero hasta yo tengo un límite recalentando.
+- Hagamos una cosa: tú me miras remover y yo no digo nada. Se está bien así.
+- He llegado a mi punto de sal, kupo. Una palabra más y me paso de salado.
+- Las anécdotas frescas llegan mañana, con las verduras.
+- Si seguimos charlando, las patatas van a empezar a opinar.
+- Ya no sé si te lo he contado o te lo he cocinado. ¿Te suena algo de un puerro?
+@ regalo_encanta
+- ¡Ay, {m}! Esto va a la repisa, donde yo lo vea mientras pico cebolla. Así tendré excusa.
+- Espera, que me seco las manos. No, la cara. Las manos estaban bien.
+- ¡Es perfecto! Lo he mirado dos veces, y a la segunda es todavía más perfecto.
+- ¿Para mí? ¿Sin haberlo pedido, ni pelado, ni removido? Me dejas en crudo, kupo.
+- Se me está pegando el arroz por mirarlo. Que se pegue. Hoy manda esto.
+- Voy a presumir tanto de este regalo que me van a echar de mi propio restaurante.
+- Traía el día cortado, como una mahonesa, y vas tú y me lo ligas con esto.
+@ regalo_gusta
+- Mira qué apañado. Le busco un sitio entre el pimentón y la ventana.
+- Pesa bien, huele bien y viene de ti. Tres de tres, kupo.
+- Esto me viene de perlas. Te lo devuelvo en raciones, y no me discutas.
+- Qué detalle, {m}. Un hervor más y me pongo sentimental.
+- ¡Anda! Justo le estaba hablando de esto a una coliflor.
+- Acertar con un regalo es como elegir melón. Y tú has dado el golpecito donde toca.
+- Muy rico. Digo, muy bonito. Deformación profesional.
+@ regalo_normal
+- Gracias, cielo. No sé si se hierve o se cuelga, pero algo haremos.
+- Bueno, bueno. Con un poco de perejil por encima queda precioso.
+- Va al cajón de las cosas útiles, al lado de la cuerda y de la otra cuerda.
+- A este le daremos una noche en remojo, como a las legumbres, a ver si se abre.
+- Ajá. Sí. Esto es... sin duda esto es algo, {m}. Muchas gracias, kupo.
+@ regalo_ya
+- Para, para, que hoy ya me has regalado algo. Dos postres seguidos empachan.
+- Guárdalo para mañana, {m}. En lugar fresco y seco, si puede ser.
+- Uno al día, que me acostumbro y luego no hay quien me aguante, kupo.
+- Tápalo con un pañito y tráemelo mañana. Hay cosas que ganan reposando.
+@ recibe
+- ¿Un paquete de {v}? Lo agito, lo huelo y... no se come. Gracias igualmente, kupo.
+- ¡De {v}! Como sea mi fiambrera, la daba ya por muerta.
+- Déjalo junto a la harina. Qué nudos hace {v}, esto parece un asado para doce.
+- Viene de {v} y tú lo has traído sin abollarlo. Siéntate, {m}, que eso merece plato hondo.
+- {v} lo ha envuelto con papel de mi panadería. Al menos recicla con gusto.
+@ invita
+- ¿{v} quiere verme? ¿Habrá comida? Da igual, la llevo yo.
+- Dile a {v} que sí. Y que no cocine nada. Que ni lo intente.
+- ¡Qué ilusión, {m}! ¿Cuántos seremos en casa de {v}? Calculo el triple y así vamos justos.
+- Recado de {v} recibido, kupo. Lo apunto en el delantal, que es donde no se me olvida.
+@ perdidos
+- el cucharón de la suerte
+- la tapa de la olla pequeña
+- el delantal de los domingos
+- el molinillo de pimienta
+@ recado_paquete
+- Este paquete es para {v}. Va envuelto en tres paños, así que llegará templado si no te entretienes.
+- ¿Le llevas esto a {v}? No lo inclines, no lo agites y no le cuentes penas, que se corta.
+- {v} lleva dos días sin pasar por aquí. Eso se cura con este paquete, {m}.
+- Toma, para {v}. Si pregunta, no es ningún detalle. Es que me sobró adrede, kupo.
+@ recado_perdido
+- No encuentro {o}. He mirado en la olla, debajo de la olla y en la otra olla.
+- Una desgracia, {m}: he perdido {o} por el pueblo. Llevo toda la mañana cocinando de luto.
+- Salí a sacudir los manteles y volví sin {o}. ¿Echas un ojo por el pueblo?
+- Sin {o} esto no es una cocina, kupo, es un cuarto con mucho calor. ¿Me ayudas a buscar?
+@ recado_recoger
+- Necesito {c}. No preguntes para qué plato, que ni yo lo he decidido.
+- ¿Me traes {c} de por ahí? Yo no puedo dejar solo el sofrito, que hace amistades raras.
+- Tengo media idea buenísima, {m}. La otra media son {c}.
+- Con {c} y un rato de fuego te hago un milagro, kupo. El fuego lo pongo yo.
+@ recado_charlar
+- Diles a {v} y a {w} que hoy sobra guiso. Que traigan plato y hambre, lo demás lo pongo yo.
+- Habla con {v} y luego con {w}, {m}. Alguien tiene mi fuente de horno y quiero ver quién suda.
+- Pregunta a {v} y a {w} si la quieren con cebolla. Si dicen que no, pregunta otra vez, más despacio.
+- Necesito que {v} y {w} prueben algo nuevo. Avísales tú, kupo, que si voy yo se esconden.
+@ recado_pollito
+- ¡Se ha escapado el pollito de Paissa! Lo tenía en una cesta, al calorcito, y visto y no visto.
+- Cuidaba de un pollito de Paissa y me giré a salar el agua. ¡Un segundo, {m}! Corre tras él.
+- Anda suelto un pollito de Paissa con medio bollo mío en el pico. Perdónale el bollo y tráelo, kupo.
+- El pollito ha salido por la puerta de atrás. Corre en zigzag, como una croqueta con prisa.
+@ recado_espera
+- ¿Ya está? ¿No? Tranquilidad, que yo también serví algo a medio hacer. Una vez.
+- Eso aún está crudo, {m}. Dale otra vuelta por el pueblo.
+- Voy poniendo agua a hervir, que así parece que falta menos.
+- Sin prisa. Bueno, con un pellizco de prisa. Vale, con dos puñados, kupo.
+- A lo mío le falta un hervor todavía. ¿Quieres un bocadillo para seguir?
+@ recado_gracias
+- ¡Hecho y en su punto! Ven, que te pongo algo, y no me digas que no.
+- Contigo los recados salen como el pan bueno: crujientes y a su hora.
+- Gracias, {m}. Te debo una, y yo pago siempre con el plato hasta el borde.
+- He soltado un suspiro de los grandes, kupo. Se ha apagado un fogón.
+- Ni una salpicadura, ni un susto. Te haría pinche si supieras estarte sin picotear.
+- Ya puedo dejar de remover por nervios. Llevaba un rato removiendo una olla vacía.
+- Te aplaudiría, pero llevo las manoplas puestas. Imagínatelo mullido.
+- Qué peso me quitas. El del corazón, que el de la barriga lo trabajo a diario.
+@ objeto1
+- Huele a pizza, a jarabe y a la bufanda de Pukla. Todo a la vez.
+- La albahaca tiene un cartelito: «no hablarle de la menta». Aquí ha pasado algo.
+- He tocado el romero y ahora me huelen las manos a domingo. No me las lavo.
+@ objeto2
+- Hay dos tazas servidas y una es para mí. ¿Desde cuándo sabía que venía?
+- El azucarero pesa mucho. Dentro hay azúcar. Debajo, azúcar de emergencia.
+- Una galleta me ha aguantado la mirada desde el plato. No diré quién ha ganado. Ñam.
+@ objeto3
+- En vez de números pone «pan», «caldo», «merienda» y «otra merienda».
+- Hace tic, tac, ñam. Juraría que ha hecho ñam.
+- Va adelantado. O a lo mejor es que los demás vamos tarde a cenar.
+@ charla c01
+N: ¿Sabes por qué lo pruebo todo dos veces, {m}?
+M: ¿Porque tienes hambre?
+N: La primera cucharada la prueba la lengua, que es una exagerada. La segunda la pruebo yo.
+N: Una vez me fié de la primera y serví natillas con sal en un cumpleaños.
+? ¿Se enfadaron?
+N: Se las comieron por educación. Fue el silencio más salado de mi carrera.
+? Yo solo pruebo una vez
+N: Pues vives con la mitad de las noticias. Toma, segunda cucharada. ¿Lo ves?
+M: ¡Sabe a otra cosa!
+@ charla c02
+N: Te presento a Burbujo, mi masa madre. Salúdalo, que hoy está sensible.
+M: Hola, Burbujo. ¿Por qué hace «blub»?
+N: Le caes bien. A Moppo le dedicó un silencio que todavía escuece.
+N: Come harina cada doce horas y no soporta ni las corrientes ni las trompetas.
+? ¿Le ponemos un gorrito?
+N: Ya tiene uno, de ganchillo. Se lo quito cuando hay visita, que se hace el interesante.
+? ¿Y si crece demasiado?
+N: Ya pasó. Me fui a dormir y amaneció en el pasillo, buscando el desayuno.
+M: A mí me pasa lo mismo.
+@ charla c03
+N: Reté a Mogferro. Yo hacía tortitas y él comía. Perdía el primero que parase.
+M: ¿Quién ganó?
+N: Se acabó la harina. Luego los huevos. Luego improvisé con cosas que no quiero recordar.
+N: A las tres horas dijo «buen aperitivo» y me ayudó a fregar. ¡Eso es jugar sucio!
+? La próxima, que cocine él
+N: Una vez me hizo una tortilla. La tuve que partir con su cincel.
+? Yo apuesto por Mogferro
+N: ¡Traición en mi propia cocina! Te perdono, pero hoy el pan te lo cortas tú.
+@ charla c04 cuando=invierno
+N: ¿Has visto el muñeco de nieve? Alguien le ha puesto de nariz mi mejor zanahoria.
+M: Le queda muy elegante.
+N: Elegantísima. Por eso no se la quito. Salgo cada mañana a comprobar que sigue crujiente.
+N: Ayer lo vi con cara de frío y le di un caldo. Error mío. Ahora es un muñeco más bajito.
+M: Pero se quedó calentito, kupo.
+@ charla c05
+N: Ya sé quién se come mis lechugas. Un caracol. Entra a las seis y se va a las nueve.
+M: ¿Lo vas a echar?
+N: ¡Es puntual, mastica despacio y no pide que baje la sal! No tengo mejor cliente.
+? Habrá que ponerle nombre
+N: Don Paciencias. Tiene mesa reservada debajo de la col.
+? ¿Y tus lechugas?
+N: Planté una fila para él y otra para mí. Se come la mía, claro. Buen paladar.
+@ charla c06
+N: Ayer entró un viajero y dijo tres palabras que en esta casa no se dicen.
+M: ¿Cuáles?
+N: Acércate. «No tengo hambre». Se cayeron dos cazos de la pared.
+N: Le puse un plato solo para que lo oliera. Se marchó cuatro horas después, casi rodando.
+? ¿Y si algún día es verdad?
+N: Entonces se usa plato pequeño. No somos salvajes.
+? No tengo ham...
+N: ¡Ni se te ocurra, que hay cacerolas delante!
+M: ...bre suficiente para dos platos, iba a decir.
+@ charla c07 cuando=lluvia
+N: ¿Oyes? Plin, plon, plin, plun. Son las goteras de la cocina, cada una en su olla.
+M: ¡Qué bonito!
+N: Eso dijo Momimo. Me ha prohibido arreglar el tejado hasta que termine la pieza.
+? ¿Cómo se titula?
+N: «Caldo en si bemol». Solo con el estribillo ya he llenado dos barreños.
+? Te ayudo con el tejado
+N: Eres un sol, y falta hace. Pero espera a la parte de la cacerola grande, que es preciosa.
+@ charla c08
+N: Dilema serio, {m}. ¿Quién decidió que el postre va al final?
+M: ¿No fuiste tú?
+N: ¡Qué va! Kupalo lo buscó en cuatro libros y se quedó leyendo otra cosa.
+? El postre, siempre primero
+N: Lo probé un día. A la hora de la sopa roncaba el comedor entero.
+? El postre, en medio
+N: Flan entre dos guisos... Es una barbaridad. Déjame apuntarla.
+? Postre al principio y al final
+N: Tú no quieres una comida, quieres un paréntesis de tarta. Y lo respeto.
+@ charla c09
+N: Desde la mesa de la ventana se ve pasar a todo el pueblo. Yo no necesito periódico.
+N: A las diez pasa Pomkin hacia allá. A las diez y un minuto pasa Pomkin hacia acá.
+M: ¿Y Mogtaro?
+N: Mogtaro pasa cuatro veces en la misma dirección. No entiendo cómo lo consigue.
+? ¡Quiero esa mesa!
+N: Pues sonríe, que quien se sienta ahí trabaja de escaparate.
+? ¿Quién se sienta más veces?
+N: Un gato que no es de nadie. Paga dejándose mirar.
+@ charla c10 cuando=noche
+N: Chist. Anoche oí ruidos en la despensa. Crec, crec, y luego un suspiro.
+M: ¿Un fantasma?
+N: Cogí el rodillo, abrí la puerta de golpe y... ¡estaba yo!
+M: ¿Cómo que estabas tú?
+N: Un espejo que me regaló Momimo. Eso sí, detrás faltaba media empanada.
+M: Tendría hambre el del espejo, kupo.
+@ charla c11
+N: He inventado un plato y no tiene nombre. Lleva patata, valentía y un descuido con el pimentón.
+M: ¿De qué color es?
+N: De advertencia.
+? Dragón de patata
+N: ¡Me encanta! Mogtaro lo pedirá solo para contar que lo venció.
+? El Descuido
+N: Sincero y elegante. Relikupo lo pronunciará con el meñique levantado.
+? Patatas con cosas
+N: Cielo, con ese nombre no se vende nada, pero se come con mucha confianza.
+@ charla c12
+N: Yo también me tomé vacaciones una vez. Una mañana entera.
+M: ¿Y qué hiciste?
+N: Fui a la playa, vi tanta arena y pensé: pan rallado. A los veinte minutos había empanado una toalla.
+? Descansar también se aprende
+N: Eso dice Mogferro, que descansa masticando. Lo intentaré el martes, de tres a tres y cuarto.
+? ¿Quedó crujiente la toalla?
+N: Dorada por fuera y muy playera por dentro. Un éxito.
+@ charla c13 amistad=1
+N: Hoy aprendes a cortar cebolla. Regla primera: ella huele el miedo.
+M: ¿Y la segunda?
+N: Llorar sin vergüenza. En esta cocina se llora por oficio.
+M: Ya estoy llorando y aún no la he tocado.
+? ¿Y con la cara tapada?
+N: Mogferro lo hace con yelmo. Corta de maravilla, pero luego no encuentra la cebolla.
+? Pensaré en cosas tristes
+N: ¡Al revés! Piensa en croquetas. Así lloras y encima sonríes.
+@ charla c14 amistad=1
+N: Esta libreta es secreta. Apunto lo que le gusta a cada vecino y lo que dice que le gusta.
+M: ¿No es lo mismo?
+N: Relikupo siempre pide «algo ligero». Página doce: torrijas. Subrayado, kupo.
+? ¿Qué pone en mi página?
+N: «Dice que no quiere más. Contar hasta tres. Servirle».
+M: Uno, dos...
+? ¿Y en la del alcalde?
+N: «Pide mantel dorado. Se conforma con que alguien se le siente enfrente».
+@ charla c15 amistad=1 cuando=verano
+N: Tengo tres helados nuevos: sandía, miel y uno que se llama «a ver qué pasa».
+M: ¿Y qué pasa?
+N: Pomkin se lo comió en ocho segundos y se quedó quieto otros ocho. Nunca lo había visto parado.
+? Quiero «a ver qué pasa»
+N: Es limón con pimienta. Tranquilidad, que las orejas vuelven solas a su sitio.
+? Sandía, por favor
+N: Le he dejado las pepitas. Hacen de sorpresa y de deporte.
+@ charla c16 amistad=1
+N: Me ha llegado una queja por escrito: «raciones de tamaño excesivo».
+M: ¿De quién?
+N: Anónima. Aunque lleva fecha, siglo y número de catálogo.
+M: Uy. ¿Y qué vas a hacer?
+N: Atenderla. Le he comprado un plato más grande, para que la ración parezca pequeña.
+@ charla c17 amistad=1
+N: Moppo sueña con una fuente que tenga su cara y eche agua por la boca.
+M: ¿Y a ti qué te parece?
+N: Un desperdicio de caño. Le he propuesto que eche consomé.
+? ¡Consomé para el pueblo!
+N: ¿Verdad? Con picatostes flotando como barcas. Moppo dijo que lo decretaría despacio.
+? Se enfriaría enseguida
+N: Lo tengo pensado: un hornillo debajo de la barbilla. Le saldrían coloretes y ganaría mucho.
+@ charla c18 amistad=1 cuando=otono
+N: He criado una calabaza tan grande que le he puesto buzón.
+M: ¿Y le escriben?
+N: Pomkin le dejó un folleto. Y Mogtaro se metió dentro y tardó una hora en encontrar la salida.
+? ¿Qué harás con ella?
+N: Crema. Luego pastel. Luego pedir perdón al pueblo por tanta crema y tanto pastel.
+? ¡Vamos a vivir dentro!
+N: Una casa que se puede lamer por las paredes... No me des ideas, {m}, que hago las maletas.
+@ charla c19 amistad=1
+N: Dejé que Momimo escribiera el menú de ayer. Nunca más.
+M: ¿Qué puso?
+N: «Sopa que arropa, pez de una vez y flan de los que se van». Vinieron a oírlo y nadie pidió nada.
+? Suena riquísimo
+N: ¡Sonar, suena! Luego tuve que averiguar qué era «pez de una vez». Lo serví muy deprisa.
+? Hazme tú una rima
+N: ¿Yo? A ver. «Puré... para usted». Ya está, me jubilo de poeta.
+@ charla c20 amistad=2
+N: Este cucharón era de mi abuela Puklina. Medía a la gente con él.
+M: ¿A la gente?
+N: Llegabas a su puerta y decía: «a este le faltan dos». Y te los servía.
+N: A mí siempre me faltaba uno. Creo que era para que me quedara otro rato.
+? ¿Cuántos me faltan a mí?
+N: Ponte de perfil. A ver... Uno. A ti siempre te va a faltar uno, {m}.
+? ¿Mandaba tanto como tú?
+N: Yo soy la versión suave. Ella regañaba a las nubes, y se apartaban.
+@ charla c21 amistad=2 cuando=noche
+N: Quédate un momento, que ya no hay nadie a quien darle órdenes.
+M: ¿Estás bien?
+N: Sí. Es que a esta hora la cocina se calla y yo sigo contando platos.
+? Cuenta el mío
+N: Uno. Y el mío, dos. Mira tú qué bien, ya somos turno de noche.
+? ¿Fregamos a medias?
+N: Yo lavo y tú secas. Si se cae algo, lo llamamos mosaico.
+M: Pukla... se me ha caído un mosaico.
+@ charla c22 amistad=2
+N: Kupalo lleva dos días sin levantar la nariz de un libro. He ideado un plan para que coma.
+M: ¿Una trampa?
+N: Un tratado: «Del caldo y sus misterios». Cada página es una tortita muy fina.
+? ¿Y se lo comió?
+N: Se lo leyó. Dos veces. Luego mordió sin querer una nota a pie de página. ¡Victoria!
+? Seguro que le puso pegas
+N: Encontró una errata en la página nueve. Era una pasa.
+@ charla c23 amistad=2
+N: Baja las orejas, que esto es confidencial. Mogferro me ha arreglado la olla grande.
+M: ¡Qué detalle!
+N: Apareció en mi puerta, sin una abolladura. Dentro había una nota: «hambre».
+N: Le hice guiso para doce. Me devolvió la olla fregada y ni una palabra. Así hablamos nosotros.
+? Entonces sois amigos
+N: Somos un cocinero y un agujero. Pero sí, kupo. De los de toda la vida.
+? ¿Se acabó la rivalidad?
+N: ¡Jamás! Mañana hago albóndigas del tamaño de un yunque. A ver quién parpadea.
+@ charla c24 amistad=2
+N: ¿Te cuento un sueño? Quiero una marmita con alas, para ir de pueblo en pueblo con la cena.
+M: ¿Y si se inclina?
+N: Lluvia de potaje. Un regalo, salvo para quien tenga la colada tendida.
+N: Mogtaro se ha ofrecido de piloto.
+? ¡Mogtaro no!
+N: Eso le dije, con más mantequilla. Será vigía. De los que miran hacia atrás.
+? ¿Me llevas a mí?
+N: Tú vas delante, con el cazo. Alguien tiene que gritar «¡torre!» a tiempo.
+M: ¡Torreee!
+@ charla c25 amistad=3
+N: ¿Sabes qué me pasa a mí, {m}? Que nadie me invita a cenar.
+M: ¿Nadie?
+N: Les da apuro. «¿Y si no le gusta?». Con lo que me gustan a mí unas tostadas quemadas por otro.
+? Ven a cenar conmigo
+N: ¿De verdad? ¿Y no llevo nada? ¿Ni una sopita? Vale. Vale. Me sentaré encima de las manos.
+M: Habrá tostadas. Muy quemadas.
+? ¿Se lo has contado?
+N: No, porque sé que pongo cara de examen. Estoy ensayando otra. Mira. ¿Así asusto menos?
+M: Un poquito menos.
+@ charla c26 amistad=3
+N: Hay un guiso que no está en la carta. Lo hago cuando alguien entra con los hombros caídos.
+M: ¿Qué lleva?
+N: Lo que haya. El truco es que tarde, para que les dé tiempo a hablar.
+N: Una tarde vino Moppo sin voz de trompeta. Dijo que la plaza le quedaba muy grande.
+? ¿Y qué le contestaste?
+N: Que sujetara la cuchara. Al día siguiente saqué cuatro mesas a la plaza, y ya no era tan grande.
+? ¿Te lo haces para ti?
+N: Para uno solo se me pega. Tendrás que venir a estorbar un poco.
+@ charla c27 amistad=3
+N: Tengo enmarcada la única crítica mala que me han hecho. La firmó un gran gastrónomo de paso.
+M: ¿Qué dice?
+N: «Cocina ruidosa. El cocinero me preguntó si dormía bien. Me llamó cielo».
+M: ¡Pero si eso es lo bueno!
+N: Lee abajo, donde la letra se pone temblorosa. «Repetí cuatro veces». ¡Cuatro, kupo!
+@ charla c28 amistad=4
+N: Te estaba guardando una cosa. Un plato nuevo. Se llama como tú.
+M: ¿Se llama «{m}»?
+N: Seis veces lo tiré, porque no se te parecía. A la séptima olió igual que cuando entras por la puerta.
+? ¿Y a qué huelo?
+N: A calle, a pan y a «¿qué hay hoy?». Es un olor muy concreto, no te rías.
+? ¿Pica?
+N: Un poquito, al final, cuando ya te has confiado. Lo dicho, es tu retrato.
+? ¿Puedo probarlo dos veces?
+N: Ay, {m}. Eso es lo más bonito que me han dicho con la boca llena.
+@ charla c29 amistad=4
+N: Un invierno pillé un catarro y se me fue el sabor de todo. Una semana entera.
+M: ¿Y cómo cocinabas?
+N: De memoria, mirando las caras. Si Mogferro cerraba los ojos, estaba bueno.
+N: No se lo dije a nadie. Un cocinero que no prueba es un señor dando vueltas a una olla.
+? Yo habría probado por ti
+N: Lo sé. Por eso te lo cuento. Quedas de lengua suplente, con delantal y todo.
+? ¿Cómo volvió el sabor?
+N: Con una mandarina. La pelé sin ganas y de pronto era naranja hasta por dentro. Lloré encima.
+@ charla c30 amistad=5
+N: Cierra la puerta, {m}. Y la ventana. Te voy a contar lo de mi primera sopa.
+M: ¿Estaba rica?
+N: Explotó.
+N: Tapé demasiado la olla, me entró miedo y la tapé más. Salieron garbanzos de las cortinas hasta abril.
+N: Quise devolver el delantal. Mi abuela probó lo que goteaba de la lámpara. Dos veces. «Le falta sal», dijo.
+? Por eso pruebas dos veces
+N: Lo de la lengua exagerada es para los clientes. La segunda cucharada es la de ella.
+? ¿Quién más lo sabe?
+N: Tú y la lámpara. Y la lámpara nunca ha dicho nada, kupo.
+@ historia 1 inicio
+N: ¡{m}, qué desastre! He encontrado el cuaderno de mi abuela Puklina detrás del horno.
+M: ¡Pero eso es bueno!
+N: Lo era. Lo abrí en la ventana para quitarle el hollín y pasó una ráfaga muy maleducada.
+N: Ahí estaba su Guiso de la Mesa Larga. No lo pruebo desde que yo era así de alto. Así, como un nabo.
+M: ¿Y las páginas?
+N: Volando por todo el pueblo. ¿Me ayudas a buscarlas? Las que huelan a laurel son nuestras.
+@ historia 1 espera
+- Mira entre los arbustos, {m}. Los papeles de mi abuela siempre buscaban la sombra.
+- ¿Ha aparecido alguna página más? Tengo la mesa despejada y los nervios a fuego vivo.
+@ historia 1 fin
+N: ¡Ahora sí que se lee del tirón! Y la cebolla ya no sale entera en el postre.
+M: ¿Qué pone en la última?
+N: «Y ahora, lo más importante...». Y luego una mancha de caldo. ¡Una mancha, abuela!
+N: Bueno. Lo demás se lee. El final ya lo encontraremos con la cuchara, kupo.
+? Lo que falta nos lo inventamos juntos.
+N: ¿Juntos? Pues me sirve. Si sale mal, la culpa a medias, y toca a menos.
+? Pon flores en la mancha y ya está.
+N: ¡Flores! Tapan una mancha y encima alegran el cuaderno. Toma unas cuantas, que me han sobrado.
+@ historia 2 inicio
+N: He leído la receta tantas veces que me sabe la boca a tinta. Y tenemos un problema.
+M: ¿La mancha?
+N: Otro. Pide «hortalizas de un huerto donde se ría alguien». Las del mercado vienen muy serias.
+M: En mi huerto me río mucho. Sobre todo cuando me caigo.
+N: ¡Pues eso es justo lo que pide! Cosecha para mí, {m}, que yo voy sacando la olla grande.
+@ historia 2 espera
+- ¿Cómo va esa cosecha? Ríete un poco encima, que no se te olvide.
+- Ya he sacado la olla grande. Ocupa tanto que estoy cocinando desde el pasillo.
+@ historia 2 fin
+N: Mira qué color. Esto no es una cosecha, {m}, es una fiesta con tierra.
+N: Voy a hacer un cacito de prueba. Huele igual. Burbujea igual. A ver...
+M: ¿Y sabe igual?
+N: No. Lo he probado dos veces, y luego otra por si acaso. Está rico, pero no es.
+M: Será lo de la mancha.
+? El mordisco del mango es tuyo, ¿verdad?
+N: ¡De cuando me salieron los dientes! Qué ojo tienes. Anda, toma, para chucherías.
+? Relikupo debería venir a probarlo.
+N: Ya le he guardado un plato. Si dice que le falta sal, lo meto a él en la vitrina.
+@ historia 3 inicio
+N: Llevo días discutiendo con una mancha de caldo. Al trasluz he leído un trocito.
+M: ¿Y qué dice?
+N: «No lo hagas tú solo». Toda la vida cocinando para los demás y mi abuela me sale con esas.
+N: Así que hacen falta otras manos. Las tuyas, por ejemplo, que están limpias. Casi.
+M: ¿Yo? ¿Cocinar?
+N: Cocina platos, {m}, los que te salgan. Quiero ver cómo lo hace alguien que no soy yo.
+@ historia 3 espera
+- Tú cocina, que yo solo miro. No digo nada. Baja un poco el fuego. ¡No he dicho nada!
+- ¿Se te ha quemado algo? Estupendo, eso es carácter. Sigue, kupo.
+@ historia 3 fin
+N: Trae, que lo pruebo. Una vez... Dos veces...
+M: ¿Está mal?
+N: Está torcido y le sobra un susto de pimienta. Y no puedo parar de comerlo.
+M: Pukla, ¿estás llorando?
+N: Es la cebolla. Ya sé que no lleva cebolla. Calla y acércame el pan.
+N: ¡El pan! Mira, frotando con la miga se levanta la mancha. Aquí pone... ¿«silla»?
+? A lo mejor hay que cocinarlo sentados.
+N: ¿Sentado yo? ¿En una cocina? Qué barbaridad más interesante, kupo.
+? A lo mejor le falta una silla a tu abuela.
+N: Mi abuela decía que las sillas también dan de comer. Creía que chocheaba. Toma, por escuchar.
+@ historia 4 inicio
+N: Ya la tengo entera, {m}. «Lo más importante: que no quede ni una silla libre».
+M: ¡Por eso se llama de la Mesa Larga!
+N: Yo venga a buscar una especia rara, y lo que faltaba era gente haciendo ruido.
+N: Pues ruido va a haber. He juntado todas las mesas y las he puesto en fila.
+M: ¿Y a quién sentamos?
+N: ¡Al pueblo! Yo enciendo el fuego y tú invitas a los vecinos al banquete. ¡Que vengan sin merendar!
+@ historia 4 espera
+- Me faltaba mesa y he descolgado una puerta. No me la dejes vacía, {m}, invita a más vecinos.
+- ¿Dicen que sí? Cuéntales que hay guiso, pan y una cosa dulce que no pienso confesar.
+@ historia 4 fin
+N: ¡Cuánto ruido, kupo! Mogferro va por el segundo pan y Moppo se ha traído su propia silla.
+M: Pukla, queda una silla libre.
+N: No puede ser. He contado platos, cucharas, vecinos... ¿De quién es esa silla?
+M: Tuya. Siempre estás de pie.
+N: Es que alguien tiene que servir, y yo... ¿Ese plato me lo has puesto tú?
+N: Una cucharada... Dos... Es este, {m}. Es el de mi abuela. Sabía a esto, a estar sentado con todos.
+N: Toma, era mío y ahora es tuyo. No me des las gracias, que se enfría. Tú aquí, a mi lado.
+? El próximo banquete lo cocina Mogferro.
+N: ¡Mogferro! Comeremos bocadillo de bocadillo. Pues mira, me apetece no ser yo quien friegue.
+? Que Kupalo mida cuánto ruido hacíamos.
+N: ¡Que lo mida, que lo mida! Y si no le cabe en la libreta, que ponga «mucho» y venga a cenar.
+
+@ historia 1 paso 2
+N: ¡Las cuatro! Trae, trae. Oh. Oh, no. Mi abuela no numeraba las páginas.
+M: ¿Y cómo sabemos cuál va primero?
+N: Cocinando con la cabeza. Tú ponlas en fila y yo te miro muy fuerte.
+
+@ historia 1 orden
+- «Lo primero, lávate las patas. Las dos.»
+- «Pica la cebolla y llora lo que haga falta.»
+- «Échala en la olla con el fuego bajito.»
+- «Ahora sí: el caldo, hasta que lo tape todo.»
+- «Y no levantes la tapa. Te estoy viendo.»
+
+@ historia 1 eco
+- ¿Te acuerdas de que íbamos a inventarnos el final del guiso? Yo ya llevo tres finales. Todos llevan ajo.
+- Todavía tengo la flor que pusimos encima de la mancha. Ahora el cuaderno huele a campo y a caldo.
+
+@ historia 2 paso 2
+N: ¡Menudas hortalizas! Esta zanahoria se está riendo. O está torcida. Me vale.
+N: Falta una cosa: el cucharón de madera de mi abuela. Lo tiene Relikupo en una vitrina, con foco y todo.
+M: ¿Y te lo va a dejar?
+N: A mí no, que una vez removí un café con una reliquia. Pídeselo tú, {m}.
+
+@ historia 2 habla 2
+N: ¿El cucharón de Puklina? Pieza 41. Madera de olivo, un mordisco en el mango. Magnífica.
+M: ¿Nos lo dejas? Es para un guiso.
+N: ¿Para un GUISO? ... Para un guiso. Claro. Es un cucharón. A veces se me olvida.
+N: Llévatelo. Y que vuelva sucio, por favor. Hace treinta años que no se ensucia.
+
+@ historia 2 eco
+- Desde que viste mi mordisco en el cucharón, lo enseño a todo el que entra. Es mi mejor dentadura.
+- Relikupo vino a probar el guiso. Dijo «correcto» y repitió dos veces. Eso en él es bailar.
+
+@ historia 3 paso 2
+N: ¡Tres platos! Antes de meter la cuchara, una pregunta. Venía en el margen, con letra de regañar.
+
+@ historia 3 acertijo
+N: «¿Qué es lo último que se echa en la olla, aunque no se vea?»
+? El rato que has estado al lado.
+N: ... Sí. Eso pone. «El rato». Mi abuela y sus cosas. Dame un segundo.
+? La sal.
+N: ¡La sal va a mitad! Al final sala uno el plato, el mantel y al invitado. Otra vez.
+? Una hoja de laurel.
+N: El laurel entra pronto y se va antes de servir, como Mogtaro cuando hay que fregar. Piensa.
+? El fuego.
+N: ¿Echar el fuego en la olla? Eso lo hizo Mogferro una vez. Una. No.
+
+@ historia 3 eco
+- He probado a cocinar sentado, como dijiste. Se me quemó el arroz, pero qué bien se me quemó.
+- He contado las sillas de casa. Tengo siete ollas y dos sillas. Algo he hecho al revés, {m}.
+
+@ historia 4 paso 2
+N: ¡Cinco bocas confirmadas! Y yo con la mesa pelada como un huevo.
+N: Mi abuela no servía un plato sin flores delante. Decía que el hambre también entra por ahí.
+M: ¿Cuántas hacen falta?
+N: Cuatro flores silvestres. Que se vean desde la otra punta, que la mesa mide media calle.
+
+@ historia 4 eco
+- Mogferro ya prepara el próximo banquete. Me ha preguntado si el pan se templa. Qué ganas tengo.
+- Kupalo midió el ruido del banquete. En la tabla ha puesto «mucho, kupo». Le he enmarcado la hoja.
+
+@ recado_rastro
+- ¡Me han birlado {o}! Mira, mira: el ladronzuelo ha dejado huellas. Síguelas, que yo tengo el caldo al fuego.
+- {o} ha salido por patas, y no por las suyas. Las huellas empiezan ahí fuera, {m}. ¡Corre!
+
+@ recado_reparar
+- Pasé con la olla grande y me llevé algo por delante, {m}. Con {c} se arregla. ¿Me haces el apaño?
+- Hay una cosa rota en la calle y me duele mirarla. Lleva {c} y déjala como nueva. Yo pongo la merienda.
+
+@ recado_esconder
+- Tengo a tres pequeños a mi cargo y juegan al escondite. Llevo una hora contando, y yo solo quería contar garbanzos.
+- Los peques se han escondido y el bizcocho se enfría. Búscalos detrás de los árboles, {m}, que se les oye reír.
+
+@ recado_caliente
+- ¡Sopa para {v}! Va hirviendo y quiero que llegue hirviendo. ¡Ni charlas ni setas, {m}, derecho!
+- Este guiso es para {v}. Fuera de la olla dura caliente lo que dura un suspiro largo. ¡Vuela!
+
+@ recado_trueque
+- {v} tiene una especia mía y no la suelta gratis. Pide {c}. ¿Haces tú el cambio? Yo acabaría regalándole la cena.
+- He hecho un trato con {v}: {c} a cambio de su mejor cazo. Tú llevas lo uno y me traes lo otro.
+
+@ testigo
+- ¿Un caso? Pues claro que vi algo. Un cocinero siempre está mirando por la ventana, para que no se le pegue.
+- Acércate, que esto se dice bajito, como cuando sobra tarta.
+
+@ confiesa
+- Está bien, está bien, he sido yo. Pero llevaba el delantal limpio, que conste.
+- ¡Ay! Me has pillado con las patas en la masa. Y esta vez no es una forma de hablar.
+
+@ niega
+- ¿Yo? ¡Si a esa hora estaba discutiendo con un sofrito! Pregúntale, que me guarda rencor.
+- ¡Ni hablar! Cuando yo hago algo, huele a ajo. ¿Huele a ajo? Pues eso.
+
+@ caso 0 inicio
+N: ¡{m}, no toques nada! Esto es la escena de un crimen. Y de un postre.
+N: Anoche dejé en la ventana una tarta de pompones. Hoy hay plato, hay migas de duda y no hay tarta.
+M: ¿Entera?
+N: ¡Entera! Y el ladrón fregó el plato. ¿Quién roba una tarta y friega? Eso me tiene sin dormir.
+N: Busca pistas, pregunta a los vecinos y dime un nombre. Yo me quedo vigilando el flan.
+
+@ caso 0 fin
+N: ¿Para dársela a los pequeños del pueblo? ¿Y no podías pedírmela?
+N: ... Vale, estaba dormido y ronco. Pues la próxima la hacemos juntos. Y será más grande.
+N: Buen trabajo, {m}. Toma, y no me mires el flan.
+@ historia termas 1
+N: Aaah. ¿Sabes qué es esto, {m}? Un caldo. Y nosotros, la verdura.
+M: ¿Y yo qué verdura soy?
+N: Tú, un nabito. Blandito, honrado y de buena familia.
+M: ¡Es lo más bonito que me ha dicho nadie dentro del agua!
+N: Diez minutos más y estás en tu punto. No te pases, que luego te deshaces.
+@ historia termas 2
+N: He traído la cuchara. La llevo a todas partes. No me mires así.
+M: ¿Vas a probar el agua?
+N: Ya la he probado. Le falta sal y le sobra patito.
+M: ¡Cuac! Ha dicho que eres tú quien sobra.
+N: Contestón. Me gusta. A ese le guardo un trozo de pan.
+@ historia termas 3
+N: En la cocina siempre estoy de pie, {m}. Aquí no hay ni una olla que mirar.
+M: ¿Y la echas de menos?
+N: Un poquito. Le he puesto un paño por encima, para que no se sienta sola.
+M: Mañana le digo que preguntaste por ella.
+N: Dile que vuelvo antes de que hierva. Bueno... que vuelvo.
+@ termas
+- El secreto de un buen baño es el mismo que el de un buen guiso: fuego lento y no destapar.
+- Se me están ablandando hasta las manías. Y mira que las tengo duras.
+- Al salir hay que comer algo. No es un consejo, es una receta médica.
+- No salpiques, que se corta la salsa.
+- ¿Hueles eso? Yo tampoco. Por primera vez en años, no se me quema nada.
+- Si alguien pregunta, estoy marinando.
+@ charla c31 cuando=termas
+N: ¿Has ido ya a las termas de arriba, {m}? Llevas el pelo de haber ido.
+M: ¿Se nota mucho?
+N: Se te ha quedado cara de natillas. Es un piropo.
+? ¿Vienes conmigo un día?
+N: Voy si me dejas llevar la merienda. Bañarse con hambre es como dormir de pie.
+? ¿Qué se come después?
+N: Algo templado y con cuchara. Y luego, silencio. El silencio también alimenta.
+@ charla c32
+N: Tienes ojeras, {m}. ¿Tú duermes?
+M: Duermo... a ratos.
+N: A ratos se comen las pipas. Dormir se hace de una sentada. O de una tumbada.
+? Prometo dormir ocho horas
+N: Así me gusta. Y si te desvelas, cuenta croquetas. Nunca he pasado de cuarenta.
+? Es que hay mucho que hacer
+N: Y mañana habrá más. Lo que hay que hacer no se acaba nunca. Lo que se acaba eres tú.
+@ historia picnic 1
+N: Mantel limpio, pan tierno y tú. Con menos se han montado banquetes, {m}.
+M: ¿Has traído algo de la cocina?
+N: Yo no. La cesta, que tiene vida propia. Mira: ha traído empanada.
+M: ¡Qué cesta más lista!
+N: Se crió conmigo. Come, que lo que se come sentado en la hierba cuenta doble.
+@ historia picnic 2
+N: Mi primer guiso lo quemé, {m}. Entero. Hasta la cuchara.
+M: ¿Y qué hiciste?
+N: Lo saqué al prado y lo llamé «pícnic ahumado». Repitieron todos.
+M: ¿De verdad estaba rico?
+N: Estaba malísimo. Pero hacía sol y éramos muchos. Eso arregla cualquier plato.
+@ picnic
+- Al aire libre no hay techo, así que se puede servir más alto.
+- Mastica despacio. La hierba no va a crecer tanto.
+- Si se cae al mantel, sigue siendo tuyo. Si se cae a la hierba, es del prado.
+- Le he puesto una hojita encima. Decoración. Y verdura.
+@ historia hoguera 1
+N: Os voy a contar la del puchero que hablaba. Hervía de noche, con el fuego apagado.
+M: ¿Apagado?
+N: Apagadísimo. Y decía muy bajito: «taaapa... taaapa...».
+M: ¿Y quién se atrevió a mirar?
+N: Mi abuela. Se acercó, temblando, y le puso la tapa.
+M: ¿Y qué pasó?
+N: Que el puchero dijo «gracias». Desde entonces siempre tapo los pucheros. Por educación.
+@ historia hoguera 2
+N: Hubo un invierno en que solo quedaba una patata en todo el pueblo. Una.
+M: ¿Y a quién le tocó?
+N: La puse en el centro de la mesa. Cada cual dijo que no tenía hambre. Mentira todos.
+M: ¿Y se quedó ahí?
+N: Tres días. Al cuarto le salió un brote. La plantamos.
+N: De esa patata viene toda la sopa que has comido en mi casa, {m}. Toda.
+@ hoguera
+- Esas brasas están pidiendo una sartén. Yo solo digo lo que oigo.
+- Tuesta la nube girando el palo. Vuelta, vuelta. Como a los clientes pesados.
+- El fuego y yo nos conocemos desde hace años. Me debe dos cejas.
+- ¿Tienes frío? Eso es hambre disfrazada.

@@ -9,13 +9,11 @@ namespace PocketMog.Pet;
 public static class ThanksGift
 {
     /// <summary>La única versión que lo regala.</summary>
-    public const string Version = "0.1.5.3";
-
-    public const int Fantasias = 1;
+    public const string Version = "0.1.6.0";
 
     public const int Nuts = 400;
 
-    public const int Stamps = 20;
+    public const int Stamps = 100;
 
     private const string Flag = "thanks_" + Version;
 
@@ -29,7 +27,6 @@ public static class ThanksGift
         if (!Due(sim, installed))
             return false;
         sim.Profile.Flags.Add(Flag);
-        sim.Profile.FantasiaPotions += Fantasias;
         sim.AddNuts(Nuts, quiet: true);
         sim.AddStamps(Stamps);
         sim.Touch();

@@ -1,0 +1,279 @@
+{
+  "Strings": {
+    "rest.name_picnic": "Picnic",
+    "rest.name_campfire": "Campfire",
+    "rest.picnic_about": "+{0} energy, a little happiness and whatever the food you pick from your pantry gives. Once a day.",
+    "rest.picnic_done": "Today's picnic is already done. More tomorrow.",
+    "rest.picnic_empty": "The pantry is empty. Buy or cook something and {0} will lay out the blanket.",
+    "rest.picnic_busy": "Not right now. Try when {0} is at home, awake and in good health.",
+    "rest.picnic_pick": "What shall we put on the blanket?",
+    "rest.picnic_do": "Picnic (+{0} energy)",
+    "rest.picnic_not": "picnic (tomorrow)",
+    "rest.picnic_how": "Click the cloud shapes and shoo the ants",
+    "rest.picnic_stars": "Click the shooting stars and shoo the ants",
+    "rest.picnic_back": "Back to the garden",
+    "rest.picnic_back_tip": "If you leave before choosing the food, it doesn't count: you can come back today.",
+    "rest.picnic_leave": "Pack up the blanket",
+    "rest.picnic_leave_tip": "The energy is already restored: stay as long as you like.",
+    "rest.picnic_chat_tip": "Chat for a while on the blanket. You can also click whoever is with you.",
+    "rest.do.camp": "Campfire at night: +{0} energy ({1} branches)",
+    "rest.camp_sign": "The neighbors' campfire. Once a day, after dark: +{0} energy, marshmallows and stories. It uses {1} branches and you have {2}.",
+    "rest.camp_go": "Light the campfire",
+    "rest.camp_done": "Today's campfire has already been lit. More stories tomorrow.",
+    "rest.camp_branches": "It takes {0} branches and I have {1}. They turn up on the ground around town, and sometimes the sailor sells them.",
+    "rest.camp_day": "You can't even see a flame in this light. Better when night falls.",
+    "rest.camp_light": "Click to throw the branches on the fire",
+    "rest.camp_how": "Hold to toast and let go at the golden part",
+    "rest.camp_back": "Leave it for later",
+    "rest.camp_back_tip": "Until the fire catches, you don't use up the branches or today's campfire.",
+    "rest.camp_leave": "Back to town",
+    "rest.camp_leave_tip": "The energy is already restored. The marshmallows you have toasted count too.",
+    "rest.camp_story": "A story",
+    "rest.camp_story_tip": "They take turns telling something every night. Click a neighbor to hear what's on their mind.",
+    "guide.tired.picnic": "Picnic in the garden (one food)",
+    "guide.tired.camp": "Campfire on the beach ({0} branches)",
+    "guide.tired.nightly": "Once a day, at night",
+    "guide.tired.at_night": "At night"
+  },
+  "Phrases": {
+    "rest_picnic_in": [
+      "Blanket! Basket! Belly! Everything's here.",
+      "I put a stone on every corner. I'm the fourth corner.",
+      "It smells of grass, bread and no hurry at all, kupo.",
+      "I brought extra hunger, in case anyone ran out.",
+      "This little bit of meadow has been waiting for us all day.",
+      "Picnic rule number one: bare feet. I'm already winning.",
+      "See? The basket came too. Well, I carried it."
+    ],
+    "rest_picnic_food": [
+      "To the table! I mean... to the ground!",
+      "Good choice. My belly is clapping, can you hear it?",
+      "Everything tastes like more outdoors. More what, I don't know. Just more.",
+      "One for you, one for me and one to test.",
+      "I'll cut it in six. Well, five and a half. Yum.",
+      "Let the feast begin, kupo!"
+    ],
+    "rest_picnic_favorite": [
+      "My favorite food! In my favorite meadow! With you! I'm going to cry, kupo.",
+      "You remembered! I'm going to eat it slowly. Very slow... yum.",
+      "If today were a stamp, I'd stick it on every letter.",
+      "The best thing in the world on the best blanket in the world!"
+    ],
+    "rest_picnic": [
+      "If I lie down, does the grass tickle me or do I tickle it?",
+      "I saved a crumb for later. And another for the later after that.",
+      "Sandwiches are hugs with bread.",
+      "That windmill has been waving at us this whole time.",
+      "There's no hurry. I checked the basket and we didn't bring any.",
+      "What if we lived here? We fit on the blanket.",
+      "Everything looks taller from the ground. Even you, kupo.",
+      "I'm counting the squares on the blanket. I'm up to the red one.",
+      "A bug walked by and said hello. Lovely manners.",
+      "This napkin looks good on me as a cape. Don't argue.",
+      "My paw's asleep. Don't wake it, poor thing.",
+      "Eating outdoors isn't fattening: the air pushes back.",
+      "Thanks for bringing me. I forget to say it when my mouth is full.",
+      "Listen... Nothing. It's my favorite sound."
+    ],
+    "rest_picnic_spring": [
+      "A petal fell in my lemonade. Now it's fancy lemonade.",
+      "The bees are having a picnic too. They booked the flower next door.",
+      "Spring smells like pixie soap.",
+      "I sneezed and three butterflies came out. Coincidence, I think."
+    ],
+    "rest_picnic_summer": [
+      "The tree's shadow keeps moving. I chase it without getting up.",
+      "In this heat the cheese has made friends with the bread. Close friends.",
+      "The lemonade is so cold that one of my teeth said hello.",
+      "In summer even the ants wear flip-flops."
+    ],
+    "rest_picnic_autumn": [
+      "I sat on a pile of leaves. I crunch, therefore I am.",
+      "The tree is throwing us orange napkins. How thoughtful.",
+      "It smells of chestnuts, and we didn't bring chestnuts. Someone's keeping a secret.",
+      "A mushroom is staring at me. It should know I've already eaten."
+    ],
+    "rest_picnic_winter": [
+      "A picnic in the snow. The best part is nothing goes off. It just goes stiff.",
+      "The snowman isn't eating. He says he's on a carrot diet.",
+      "Hot chocolate! It warms my paws, my nose and my heart.",
+      "If I sit very still, will I get a scarf too?"
+    ],
+    "rest_picnic_night": [
+      "A picnic by lantern light. Our shadows are having the same as us.",
+      "The fireflies have come to light up dessert.",
+      "At night I can't see what I'm eating. It's an adventure for my mouth.",
+      "The moon looks like a cheese. Did anyone bring long bread?"
+    ],
+    "rest_picnic_rain": [
+      "It's raining everywhere except on the cheese. Hooray for the parasol!",
+      "The drops are clapping on the cloth. Thank you, thank you!",
+      "If I stick my paw out, it waters itself.",
+      "The garden is eating too. In its own way."
+    ],
+    "rest_picnic_alone": [
+      "Today the other cushion is for the birds. Good guests: they bring songs.",
+      "Just you and me. More for... I mean, more cozy, kupo.",
+      "A bird asked if I was going to finish that. I said yes. Then I gave it half.",
+      "Nobody else came, but nobody's missing."
+    ],
+    "rest_picnic_full": [
+      "Phew. If I roll, I'll get home without walking.",
+      "Not a crumb left. Well, one. It's on my nose.",
+      "Full belly, full heart... everything's full.",
+      "Now for part two of the picnic: doing nothing.",
+      "Any dessert left? Asking for a friend who lives in my belly."
+    ],
+    "rest_picnic_ants": [
+      "Hey! They're taking a piece. In single file, too. So organized, kupo.",
+      "Goodbye, little bite. May they treat you well at the anthill.",
+      "Their table is so far away. I forgive them.",
+      "The last one waved its antenna at me. Now I can't be cross."
+    ],
+    "rest_picnic_shoo": [
+      "Shoo, shoo! All right, one crumb and then shoo.",
+      "Retreat! They run in zigzags, kupo!",
+      "Blanket defended! I'd like a statue. A small one.",
+      "They'll be back. They always come back. So would I."
+    ],
+    "rest_cloud_pom": [
+      "That's me! Pompom and all! When did I pose for that?",
+      "A cloud moogle. It has my belly. What an honor.",
+      "Hello, me up there! How does the garden look?"
+    ],
+    "rest_cloud_fish": [
+      "A flying fish! Don't let Barbamog see it, he'll fetch the harpoon.",
+      "A fish. It's swimming in the sky, and it isn't even wet.",
+      "That fish picked the wrong blue, kupo."
+    ],
+    "rest_cloud_heart": [
+      "A heart! I think it's for you. It had no name on it, so I decide.",
+      "The sky likes us.",
+      "Look, it's beating. No, that's me breathing hard."
+    ],
+    "rest_cloud_chocobo": [
+      "Kweh! A white chocobo. No reins and no rush.",
+      "A cloud chocobo. Does it lay eggs or drizzle?",
+      "It runs very slowly. Definitely one of mine."
+    ],
+    "rest_cloud_boat": [
+      "Ship ahoy! She's carrying a load of rain for tomorrow.",
+      "A little boat that sails without getting wet. Clever.",
+      "Hey, cloud captain! You left your anchor on the mountain!"
+    ],
+    "rest_cloud_whale": [
+      "A whale! With its little spout and everything. Wave, it's shy.",
+      "A whale in the sky. It weighs less than my lunch.",
+      "That whale is singing. I can feel it in my pompom."
+    ],
+    "rest_cloud_nut": [
+      "A giant nut! Somebody throw me, really hard!",
+      "A cloud nut. The only kind I can't keep. Sniff.",
+      "How many days would it take me to eat it? One, I'd say. If I tried."
+    ],
+    "rest_cloud_castle": [
+      "A castle. I bet there's a king inside with a leaky roof.",
+      "Look at those towers! The one on the beach will be jealous.",
+      "I call the room with the window. The one with all the windows."
+    ],
+    "rest_cloud_paissa": [
+      "Mister Bow Tie! Elegant even as a cloud.",
+      "A cotton Paissa. It says pii. Just very quietly.",
+      "If it pulls out a tray, I'll believe anything."
+    ],
+    "rest_cloud_tonberry": [
+      "A tonberry. It's coming this way. Very... very... slowly.",
+      "It's a tonberry with its little lantern. Not scary as a cloud. Almost.",
+      "Don't worry: at that speed it'll get here on Tuesday."
+    ],
+    "rest_cloud_all": [
+      "Five! I can read the sky now, kupo. It says \"stay a little longer\".",
+      "Five shapes and no repeats. The sky made an effort today.",
+      "We've seen them all! They can draw new ones tomorrow."
+    ],
+    "rest_star_wish": [
+      "Quick, a wish! Done. I'm not telling... All right, it was dessert.",
+      "I wished for tomorrow to be like today, but with a different sandwich.",
+      "Whoosh! That one was in a hurry. What time does the sky close?",
+      "I wished for you to get a wish too. Go on, use it!",
+      "Does it count if I ask for two? I asked for it to count.",
+      "I closed my eyes and missed it. The wish got there, though.",
+      "I wished for a glowing pompom. Look. Is it glowing? A bit?",
+      "I'm keeping that one for someone who needs it more."
+    ],
+    "rest_star_all": [
+      "Five wishes. I have nothing left to ask for. Well, salt.",
+      "Five stars! Like the hotels, but with ants.",
+      "They're going out one by one to let us sleep. So considerate."
+    ],
+    "rest_fire_in": [
+      "First the branches. Then the fire. Then the sugar. I'm a moogle with a plan.",
+      "Log reserved! It's a bit cold. I'll warm it up.",
+      "Shhh. If we keep quiet, the waves come closer to listen too.",
+      "I brought the good branches. The ones that go \"crack\" with love.",
+      "It's so dark. Good thing there are a lot of us, kupo.",
+      "Wood ready? Marshmallows ready? Belly ready?"
+    ],
+    "rest_fire_lit": [
+      "Fwoosh! It caught! And I still have both eyebrows!",
+      "Hello, fire! Make yourself comfy, there's room.",
+      "Light, warmth and sugar! What else does anyone need?",
+      "First try! Nobody mention last week."
+    ],
+    "rest_fire": [
+      "Fire never draws the same picture twice. I've been watching for ages.",
+      "My face is hot and my back is cold. I'm a half-baked moogle.",
+      "The sparks go up to tell the stars the story.",
+      "If I squint, the flame looks like an angry pompom.",
+      "Nobody here is sleepy. I say, yawning.",
+      "The smoke always follows me. It likes me.",
+      "I can hear the sea, the fire and my belly. A fine trio.",
+      "I'll smell of campfire all day tomorrow. There's no better perfume.",
+      "I like it when nobody says anything and nobody leaves.",
+      "What if we name the fire? I say Gary.",
+      "I've got sugar in my whiskers. I'm saving it for breakfast.",
+      "Scary stories are less scary when your paws are warm."
+    ],
+    "rest_fire_rain": [
+      "It's spitting a little, but the fire says it can spit too.",
+      "Just a few drops. The fire goes \"psss\" to hush them.",
+      "If it rains any harder, I'm hiding under the sailor."
+    ],
+    "rest_fire_burnt": [
+      "My marshmallow's on fire! Well, more on fire. Foo, foo!",
+      "That's no longer a marshmallow. That's a storm cloud.",
+      "A minute's silence for the marshmallow. All right, done. Next.",
+      "Sweet charcoal. I don't recommend it, kupo.",
+      "My mind wandered off and the marshmallow went up in smoke!"
+    ],
+    "rest_fire_golden": [
+      "Golden, perfect and crunchy! Let everyone see it! Yum. Too late.",
+      "Look at that color! It's the color of Saturdays.",
+      "Crisp on the outside, a sigh on the inside.",
+      "Nailed it! Well, the stick did.",
+      "They'll talk about this one at other campfires."
+    ],
+    "rest_fire_soft": [
+      "A bit pale. Shy. But tasty.",
+      "Warm and squishy. It needed one more story by the fire.",
+      "It's like me in the morning: lukewarm and unfinished."
+    ],
+    "rest_fire_dark": [
+      "A little too toasted. Let's call it \"full of character\".",
+      "It crunches like a dry leaf. I like dry leaves.",
+      "Night on the outside, cloud on the inside. Poetry."
+    ],
+    "rest_fire_react": [
+      "Another, another! But make this one end with food.",
+      "Even my pompom has goosebumps.",
+      "I already knew that one. And I loved it again.",
+      "Did that really happen? Don't tell me. Better not to know.",
+      "I'm not crying. It's the smoke. And a bit the ending.",
+      "I'm sleeping with the light on tonight. For the decor.",
+      "So well told. My marshmallow went cold from listening.",
+      "Heh. Tomorrow I'll tell it and say it's mine.",
+      "I've moved closer to the fire. And to you. Just in case.",
+      "Shhh, wait... All right. I thought there was something behind the palm tree."
+    ]
+  }
+}

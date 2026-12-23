@@ -193,7 +193,7 @@ public sealed class FishingView
         }
     }
 
-    private static void Shade(Vg v, Vector2 p, float size, bool right, float seen, float t, float swim)
+    internal static void Shade(Vg v, Vector2 p, float size, bool right, float seen, float t, float swim)
     {
         var col = Vg.Col(8, 22, 52, (int)(110 * seen));
         var dir = right ? 1 : -1;
@@ -292,7 +292,7 @@ public sealed class FishingView
         return tip;
     }
 
-    private static float FightAt(Fishing game) => Math.Max(0, game.Power * (1 - game.Progress));
+    internal static float FightAt(Fishing game) => Math.Max(0, game.Power * (1 - game.Progress));
 
     private static void Tackle(Vg v, Fishing game, Vector2 tip, float w, float t)
     {
@@ -395,7 +395,7 @@ public sealed class FishingView
         }
     }
 
-    private static void Bobber(Vg v, Vector2 p, float size, float rot)
+    internal static void Bobber(Vg v, Vector2 p, float size, float rot)
     {
         var e = v;
         e.Origin = v.P(p);
@@ -411,7 +411,7 @@ public sealed class FishingView
     // ---------------- Marcadores ----------------
 
     /// <summary>La barra de tensión (a la derecha) y lo que falta para sacarlo (arriba).</summary>
-    private static void Gauge(Vg v, Fishing game, float w, float t)
+    internal static void Gauge(Vg v, Fishing game, float w, float t, float x0 = ScenePainter.LakePierEnd + 8)
     {
         const float top = 64, bottom = 268;
         var x = w - 36;
@@ -432,8 +432,10 @@ public sealed class FishingView
         if (game.InGold)
             v.Star(x + 12, y - 7, 3 + MathF.Sin(t * 9), Vg.Col(255, 240, 150), t * 2);
 
+        UiKit.BarName(v, new Vector2(w - 6, top - 14), 1, 1, Loc.T("bar.tension"));
+
         // Lo que queda para la orilla: el pez va hacia el moogle.
-        var (x0, x1) = (ScenePainter.LakePierEnd + 8, w - 72);
+        var x1 = w - 72;
         v.Rect(x0 - 6, 72, x1 + 6, 92, Vg.Col(24, 28, 46, 190), Vg.Col(255, 246, 224), 1.6f);
         v.Rect(x0, 78, x1, 86, Vg.Col(52, 60, 86));
         var fx = x0 + ((x1 - x0) * (1 - game.Progress));
@@ -443,6 +445,7 @@ public sealed class FishingView
         e.Scale = v.Scale * 0.62f;
         e.Stretch = new Vector2(-1, 1);
         FishPainter.Draw(e, game.Fish!, t, 1.6f, true);
+        UiKit.BarName(v, new Vector2(x0 - 4, 94), 0, 0, Loc.T("bar.shore", (int)(game.Progress * 100)));
     }
 
     /// <summary>

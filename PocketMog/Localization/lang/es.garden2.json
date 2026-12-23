@@ -45,7 +45,7 @@
     "skill.p_calm": "Hojas duras",
     "skill.p_calm.desc": "Las plagas hacen la mitad de daño y frenan la mitad el crecimiento.",
     "skill.p_hunter": "Cazabichos",
-    "skill.p_hunter.desc": "Cada 8 bichos aplastados ganas 1 saco de abono, y al sacudir el árbol sale una cosecha más.",
+    "skill.p_hunter.desc": "Cada 8 bichos aplastados ganas 1 saco de abono, y al sacudir el árbol sale una cosecha más (sin pasar de 3).",
     "skill.p_guardian": "Guardián del huerto",
     "skill.p_guardian.desc": "Las plagas ya no bajan la calidad de la cosecha y, al terminar Aplasta bichos, se limpian todas las parcelas.",
 
@@ -60,11 +60,11 @@
     "achv.garden_tree_10": "Sacudidor de árboles",
     "achv.garden_tree_10.desc": "Juega 10 veces a Sacude el árbol.",
 
-    "garden.pests": "Plaga: {0} bichos",
+    "garden.pests": "Plaga, bichos: {0}",
     "garden.pests_short": "Bichos: {0}",
     "garden.pests_hint": "Los bichos frenan la planta, le quitan salud y bajan la calidad.\nPulsa la parcela para coger el martillo.",
     "garden.arrange": "Mover adornos",
-    "garden.arrange_tip": "Arrastra los adornos por la escena del huerto y se quedan donde los sueltes. La valla, el camino y las luces no se mueven.",
+    "garden.arrange_tip": "Arrastra los adornos por la escena del huerto y se quedan donde los sueltes. Hay un prado a cada lado: lleva el adorno al borde y la vista se corre sola. La valla, el camino y las luces no se mueven.",
     "garden.arrange_hint": "Arrastra los adornos con el ratón. Clic derecho en uno: vuelve a su sitio. Pulsa Listo al terminar.",
 
     "garden.compost_title": "Abonera",
@@ -73,9 +73,9 @@
     "garden.compost_full": "Está llena: recoge el abono para que siga haciendo más.",
     "garden.compost_click": "Clic para recoger el abono",
     "garden.compost_wait": "Todavía no hay abono listo",
-    "garden.compost_got": "Has recogido {0} sacos de abono (ahora tienes {1}).",
+    "garden.compost_got": "Sacos de abono recogidos: {0} (ahora tienes {1}).",
     "garden.compost_none": "La abonera aún no tiene abono. El siguiente saco estará en {0}.",
-    "garden.compost_nobin": "No tienes abonera. Hay en Adornos, en el hueco Abonera.",
+    "garden.compost_nobin": "No tienes abonera. Hay en Decorar, en el hueco Abonera.",
     "garden.compost_collect": "Recoger abono ({0})",
     "garden.compost_next_short": "Abono en {0}",
     "garden.compost_tip": "La abonera hace 1 saco de abono cada {0} y guarda hasta {1}. Funciona también con el juego cerrado.",
@@ -102,9 +102,9 @@
     "pest.hud": "Bichos: {0} · Limpias: {1}/{2} · {3} s",
     "pest.friend": "¡Amiga!",
     "pest.clean": "¡Limpia!",
-    "pest.result": "Has aplastado {0} bichos y limpiado {1} de {2} parcelas.",
-    "pest.result_fert": "Cazabichos: +{0} sacos de abono.",
-    "pest.result_friends": "Le has dado a {0} mariquitas... ¡pobrecitas!",
+    "pest.result": "Bichos aplastados: {0}. Parcelas limpias: {1} de {2}.",
+    "pest.result_fert": "Cazabichos: sacos de abono +{0}.",
+    "pest.result_friends": "Mariquitas golpeadas: {0}... ¡pobrecitas!",
     "pest.result_guardian": "Guardián del huerto: se han limpiado todas las parcelas.",
 
     "tree.title": "Sacude el árbol",
@@ -114,10 +114,10 @@
     "tree.wait": "El árbol aún se está recuperando. Vuelve en {0}.",
     "tree.go": "¡A sacudir, kupo! Empuja a tiempo y coge la fruta con la cesta.",
     "tree.rotten": "¡Puaj!",
-    "tree.result": "Has cogido {0} frutas ({1} doradas).",
+    "tree.result": "Fruta cogida: {0} (dorada: {1}).",
     "tree.result_basket": "A la cesta: {0}",
     "tree.result_none": "No ha llegado para ninguna cosecha. ¡La próxima vez!",
-    "tree.result_rotten": "Y {0} podridas... ¡qué mareo!"
+    "tree.result_rotten": "Y podrida: {0}... ¡qué mareo!"
   },
   "Phrases": {
     "h_pests": [

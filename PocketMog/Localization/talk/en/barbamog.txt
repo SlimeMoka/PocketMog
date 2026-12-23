@@ -1,0 +1,436 @@
+@ hola
+- Ahoy, dock! Come in, {m}. Nobody who smells of salt is ever a bother here.
+- Fair seas, sailor. Here to lend a paw or to pass the time?
+- By my beard! I was just telling an octopus about you.
+- Mind that rope. It has thrown three mayors and a priest into the water.
+- Hello, {m}. Hear the seagulls? They're laughing at my cap. Again.
+- Your shadow is most welcome! Put it here, the sun's a bit strong.
+- Greet the sea before you greet me. She's older and takes offense.
+- Kupo to port. Kupo to starboard. And you in the middle. Good day.
+- You came in with the tide, {m}. That brings luck. Or crabs.
+- Did you smell the soup too? Sit down then, there's a bowl for you.
+- I'm combing my beard. So far this morning: two mussels and a button.
+- Hey, {m}! Can you tie a bowline? No? Not even a shoelace?
+- Stomp on the planks, let them ring. The dock likes company.
+- Hello, hello. One second, I'm agreeing with a seagull.
+- The sea is chatty today. So am I, so make yourself comfortable.
+- Look at that pompom. Ships steered by ones like that before the lighthouse.
+@ hola_manana
+- Good morning. The sun and I get up at the same time, and it hasn't beaten me yet.
+- Mornings are for the fishing line. No need to talk. Well, a little.
+- Up you get, {m}! At this hour the sea is still freshly ironed.
+- I had ship's biscuit for breakfast. Hard as an anchor, and it tastes like one.
+- Good morning. Keep your voice down, the fish still think I'm not here.
+- Coffee? I make it with rainwater and patience. Short on sugar, long on character.
+@ hola_tarde
+- Good afternoon. Today is for sanding. Sanding is like petting, but with splinters.
+- A light wind this afternoon. The boats are yawning, and so am I.
+- Pass me that hammer. No, that one. No, the one behind you. Thanks, {m}.
+- My beard is full of sawdust. If I sneeze, a chair comes out.
+- Afternoons are for caulking. It's a serious word for getting dirty.
+- {m}! You're just in time for the carpenter's snack. Bread with bread.
+@ hola_noche
+- Come closer to the fire, {m}. At night the sea tells stories, and I translate.
+- Good evening. See that star? It once led me home. The one beside it did not.
+- At night the lighthouse makes its rounds. I make the soup.
+- Shhh. Listen. Hear that? It's a whale. Or my tummy.
+- A good hour for a story. I've got scary ones, funny ones and ones with tuna.
+- Cover your ears, it's getting chilly. I have a beard. It's like living in a blanket.
+@ hola_amigo
+- {m}! I saw you coming from afar and set out another bowl.
+- Here's my first mate. Well, the second one is you too.
+- I named a buoy after you. It's the one that dances the most.
+- At last! The boat kept looking up the path today. So did I.
+- Come into the cabin whenever you like. I don't use the key because I've no idea where it is.
+- I saved the prettiest shell for you. Then I lost it. I did mean well.
+- Visits like yours make the tips of my beard curl.
+- Sit on my barrel, {m}. The good one. The one that doesn't smell of sardines.
+- You know what? I used to count ships. Now I count the days you visit.
+- I dreamt we were sailing across the sky. You had the helm. I had the sandwiches.
+@ lluvia
+- Water above and water below. I feel right at home.
+- Rain doesn't wet a sailor, it just tops us up.
+- With a sky like this, the waves out there will be as big as houses. Hold on tight if you go.
+- The odd fish bite when it rains. The normal ones stay in bed.
+- I like how it sounds on the roof. It's the sea knocking at the top door.
+- Thunder? Bah. It's the sky moving its furniture.
+@ primavera
+- The sea swallows are back for spring. They all ask about my beard for their nests.
+- A flower has sprouted on the dock. Between two planks. I built it a fence.
+- It smells of new seaweed and fresh paint. Don't lean there.
+- The sea is silly in spring. She giggles at anything.
+@ verano
+- In this heat even the crabs are looking for a parasol.
+- Summer. I take two dips a day. One of them by accident.
+- The sand is scorching, {m}. Come along the planks, in little hops.
+- A jellyfish asked me to move aside yesterday. Nobody respects a holiday anymore.
+@ otono
+- In autumn the sea turns serious. She combs her hair back and sucks in her tummy.
+- Tuna are passing by on their way south. Some wave. Not the ones at the back, they're in a hurry.
+- Good weather for mending nets. They have more holes than my excuses.
+- The north wind is back. It brings leaves, cold and gossip from other harbors.
+@ invierno
+- I've put my feet in the fire. Almost. Just enough.
+- In winter my beard freezes. It crackles when I laugh.
+- There's ice on the ropes. I melt it by telling them summer stories.
+- Soup. That's all I have to say today. Soup.
+@ calle
+- Far from the harbor? No, no. I can still hear her from here.
+- I came for nails. I feel a little dizzy. The ground isn't moving, and that isn't normal.
+- Just stretching my legs. It's not wise to leave the sea alone, she gets bored.
+- That well is too small to fish in. I know because I checked.
+@ casa
+- My cabin. Everything in here has floated at some point.
+- Sit anywhere except on the net, or you'll never get out.
+- See that banner? I embroidered it myself. Some loves have to be said in big letters.
+- The bunk rocks. I can't sleep without it. On solid ground I dream that I'm falling.
+- That harpoon is older than the lighthouse. And it has spun around less.
+- There's coffee, soup and silence. The silence is from yesterday, but it's still good.
+- Don't touch the ship in the bottle. Two captains live inside and they don't get along.
+- It smells of tar, wood and Thursday in here.
+@ actividad
+- Sailing today? Check the sky, check the boat and check that you have a sandwich. In that order.
+- The board is fresh. Three little things. If you're the one who brings them, I'll dine with a smile.
+- Big creatures can't be rushed. Hit the golden circle, then wait.
+- Better to return with two fish and a whole hull than with none and swimming.
+- The basket is full. What's inside, well, that's up to the tide.
+- If you run into Picofino, don't look at the hat. It goes straight to the captain's head.
+- The boat wants a walk. I can hear her tugging at the rope like a puppy.
+- Ever tried sailing at night? It's a different sea. Quieter, and with more eyes.
+@ actividad_hecha
+- You've brought me everything for today. I'll sit down and watch myself do nothing.
+- An empty list and a full tummy. Every day should end like this.
+- Rest, {m}. The sea closes late, but she does close.
+- All moored up for today. More on the board tomorrow.
+@ cotilleo
+- Moppo came to open the harbor. He cut the ribbon, and the boat's rope with it. We had to swim after her.
+- I ordered an anchor from Mogferro. He made it so well that nobody can lift it.
+- Pukla trades me soup for fish. I think I'm winning. He thinks he's winning. We're happy.
+- Kupalo wanted to measure a wave. He came back soaked and with the exact figure: "a lot".
+- Momimo once sang on the dock. Seven dolphins showed up. They stayed for the encore.
+- Pomkin tried to deliver a letter to an island. On foot. He made it to the second wave.
+- Relikupo asked me for a sea creature for the museum. I told him you don't hang those up, you wave at them.
+- Mogtaro says he defeated a giant octopus. I was there. They shook hands. All eight.
+- Nacarina patches my bumps and scolds me at the same time. Nobody does it better.
+- They say Picofino is afraid of thunder. I didn't say anything. Well, I did. But quietly.
+- Some have seen a sea dragon in the Trench. I've seen it looking at me.
+@ adios
+- Fair seas, {m}. And if they aren't fair, may they be short.
+- Off you go. And don't forget to come back, that's the important part of leaving.
+- May the wind catch your pompom and never your eyes.
+- Until the next tide.
+- I'll let you go, a sardine is calling me.
+- If you hear a bell, it's me. If you hear two, I dropped it.
+- Kupo and goodbye. In whichever order you like.
+- Take care, sailor. Good crew don't grow in barrels.
+- Stay in the shade. If there isn't any, stay in the water.
+- Weigh anchor, {m}. Your spot here is saved.
+@ repetida
+- Shall I tell you about the squid again? No? Sure? It gets bigger every time.
+- I'm out of new stories. Give me a while and one will happen to me.
+- We've talked so long that the tide went out.
+- Now we hush and watch the water. That's conversation too.
+- If we keep going, {m}, I'll have to start telling the truth.
+- I've told you everything, even the one about the swimsuit.
+@ regalo_encanta
+- By all the tides! For me? Hold on, I've got salt in my eyes.
+- This goes in the cabin, next to the banner. That's where the important things live.
+- {m}, you've sunk me. Completely. Right to the bottom, and smiling.
+- Kupo! A big kupo! The kind they can hear out at sea!
+- I've had treasure in chests worth less than this.
+@ regalo_gusta
+- What a handy little thing. I know just where to put it.
+- A good wind brought you, {m}. And this too.
+- I like it. I'll show it to the seagull. That'll teach her.
+- That cheers up my tide.
+@ regalo_normal
+- Well. It'll be good for something. On a ship, everything is.
+- Thank you, sailor. It does float. I tried.
+- I'll keep it with the buttons from my beard.
+- Curious. I don't know what it is, but I'm already fond of it.
+@ regalo_ya
+- Hold on to it, {m}. Two gifts a day and my cabin will sink.
+- Tomorrow. Otherwise I'll get used to it.
+- You already gave me one today. I might have to comb my hair at this rate.
+@ recibe
+- From {v}? Hand it over. It's dry. That's news around this harbor.
+- Thanks, {m}. I'll open it with the net knife, it's more exciting that way.
+@ invita
+- {v} is calling me? I'll put on my good cap. It's this one. I only have this one.
+- Tell {v} I'm coming. Slowly, I get seasick on land.
+@ testigo
+- I saw something from the dock. We sailors look far and speak little.
+@ confiesa
+- It was me. I confess it with my beard held high.
+@ niega
+- Me? I was fishing. Ask the fish. Well, too late for that.
+@ charla c01
+N: Do you know why we sailors wear beards?
+M: To keep the cold out?
+N: To keep things in. I've got a hook, half a biscuit and a mermaid's address in here.
+? Can I have the biscuit?
+N: It's from a trip three winters ago. Here. If it puts up a fight, use the hammer.
+? A real mermaid?
+N: As real as I am. She writes to me every winter. The ink always arrives smudged.
+? I want a beard too
+N: You've got a pompom. And people can see you coming at night. You got the better deal.
+@ charla c02
+N: A whale swallowed me once.
+M: Whole?!
+N: Boat and all. There were two other sailors in there playing cards.
+M: How did you get out?
+N: I won. They got so angry that the whale sneezed.
+? I don't believe it
+N: Good for you. There were three sailors. I left one out from shame: that one cheated.
+? What is it like inside?
+N: Like a big parlor with a wet floor. Bad light. Great echo.
+@ charla c03 cuando=dia
+N: Look at that horizon, {m}. What do you see?
+M: A very long line.
+N: Behind it there's another. And behind that, another. I've been chasing lines all my life.
+? Did you ever catch one?
+N: Not one. But I ran into everything else along the way.
+? Don't you get tired?
+N: Of the oars, yes. Of the line, never.
+@ charla c04
+N: Let me teach you the language of knots. This is a clove hitch. It means "stay".
+M: And this one?
+N: That's a bowline. It means "come back".
+M: And this big fat one?
+N: That one means a seagull distracted me.
+? Teach me "come back"
+N: The rabbit comes out of the hole, goes around the tree and back into the hole. See? Even the knot returns.
+? Is there one for "thank you"?
+N: Yes. You make it with both arms around somebody. It's called a hug.
+@ charla c05
+N: There are three kinds of waves. The one that comes, the one that goes and the one that catches you looking away.
+M: What do you do about the third?
+N: Hold on. Right before, not right after. After that you're not a sailor, you're a towel.
+? What if I'm scared?
+N: Good. Fear has strong paws. It's the first to grab on.
+? I never get wet!
+N: That's what my cousin's brother used to say. Now he lives under an umbrella.
+@ charla c06
+N: I caught a boot today.
+M: What did you do with it?
+N: I waited. Tomorrow I'll catch the other one, and I'm set for Sundays.
+? What if it's for the same foot?
+N: Then I'll dance in circles. That goes down very well at some parties.
+? Maybe someone is looking for it
+N: I put up a sign. A crab turned up. It's too big for him, but he insists.
+@ charla c07
+N: Do you know what fish do when nobody's looking?
+M: Sleep?
+N: Rehearse. Those little jumps take practice.
+? I knew it!
+N: Right? The herrings keep time. The tuna are always late to rehearsal.
+? How do you know?
+N: I stuck my head in once. They all froze and pretended. Terrible actors, by the way.
+@ charla c08 cuando=lluvia
+N: In the great storm of the year of the octopus, the sky fell into the water.
+M: What did you do?
+N: What you always do. Bail water, sing and promise to be good.
+M: And were you good?
+N: For a while. The sea doesn't ask for much more.
+? What did you sing?
+N: A lullaby. Storms are like little ones: they shout because they're sleepy.
+? Did you catch anything?
+N: A squall flyer that came in on its own. It was more scared than me. I made room in my cap.
+@ charla c09
+N: Captain Picofino. Have you heard the name?
+M: The pirate! Is that one really mean?
+N: Really hungry, which looks much the same. That crew eats for ten.
+? Do I have to fight?
+N: If you feel strong enough, send back whatever they throw. If not, let them take the fish. You're worth more than the hold.
+? What if we invite them to lunch?
+N: ... All these years at sea and nobody ever thought of that. Let me sleep on it.
+@ charla c10 cuando=noche
+N: Put out that lantern for a moment. See how the water glows?
+M: It's full of stars!
+N: They're tiny little creatures. They light up when you brush against them. I like to think they're waving.
+? Hello, little ones!
+N: Ha! See that? Half the bay answered you.
+? What if the sea is another sky?
+N: Then the fish make a wish when a boat goes by. Sail slowly, just in case.
+@ charla c11
+N: This seagull has followed me for nine years. Her name is Countess.
+M: Is she yours?
+N: I'm hers. It's very different. She scolds me, steals my bread and wakes me up.
+? Can I pet her?
+N: You can try. Moppo tried. Now he steps aside and bows to her.
+? Hello, Countess!
+N: She looked at you with just one eye. That's her nicest face. She likes you.
+@ charla c12
+N: The first boat I ever built sank.
+M: Far away?
+N: Right on this beach. I hadn't let go of her yet.
+M: And the second?
+N: She lasted two waves. The third, a whole summer. It's not that I got better, I just didn't stop.
+? My things sink sometimes too
+N: Then you've got half a boat, {m}. The other half is picking up the hammer again.
+? Did you keep anything from the first?
+N: One plank. It's the cabin door. Now she's the one who lets me in.
+@ charla c13 amistad=1
+N: Try this. Sailor's broth. It has everything in it except the ship.
+M: It's delicious! And crunchy!
+N: Crunchy? Ah. You found the cork I lost.
+? Can I have the recipe?
+N: Sea water, something that swims, something that grows, and count slowly to two thousand.
+? Has Pukla tried it?
+N: He was quiet for a whole minute. From him, that's a standing ovation.
+@ charla c14 amistad=1 cuando=verano
+N: The sun is melting the sails today. Fancy a dip?
+M: I'm really bad at floating!
+N: With those little wings and that pompom? You're a cork with dreams. Come on.
+? Will you hold me?
+N: With two paws. Then, when you're not looking, with one. And then with none.
+? Just my feet
+N: Feet is how everyone starts. And look, some of us ended up living here.
+@ charla c15 amistad=1
+N: Countess laid an egg in my cap.
+M: The one you're wearing?!
+N: This very one. I haven't bent over in three days.
+? How do you sleep?
+N: Sitting up, very dignified. I look like a portrait of myself.
+? I'll bring you another cap
+N: No, no. The egg is used to this one. And so am I, to be honest.
+@ charla c16 amistad=1
+N: As a kid I wanted to be a carpenter on land. The kind who makes chairs.
+M: What happened?
+N: I made a chair, left it on the beach, and the tide took it. I went looking for it.
+M: Did you find it?
+N: A year later. With a crab sitting on it. It suited him so well that I left it there.
+? And you never went home?
+N: I went back many times. But always with my bed by the window.
+? Make me a chair!
+N: Done. Would you like it with a crab or without?
+@ charla c17 amistad=2
+N: Have you noticed that we call boats "she"?
+M: What do you say to yours?
+N: Good morning, you look lovely, please don't creak today. The usual.
+? Does she answer?
+N: With her keel. One creak means yes. Two creaks mean get off.
+? Mine will have a name too
+N: Whisper it in her ear the first time, {m}. And then never change it.
+@ charla c18 amistad=2
+N: One day I found a message in a bottle. It said: "Is anyone there?".
+M: What did you answer?
+N: "Yes. And there?". I threw it in the water. It took four months to come back.
+M: What did it say?
+N: "Thank goodness". Nothing else. I still have it.
+? I wonder who it was
+N: Someone who isn't so alone anymore. That's enough for me.
+? Let's write one!
+N: Let's. But make it useful. For example, tell them there's soup here.
+@ charla c19 amistad=2 cuando=invierno
+N: Put on this sweater. I made it with wool from three different harbors.
+M: It covers me down to my feet!
+N: Then you don't need a blanket. We sailors think of everything.
+? It's so warm
+N: There's a lullaby knitted into the sleeves. You can't see it, but it keeps you warm.
+? It has a hole!
+N: It's for the pompom. I did it on purpose. That's a lie. But it turned out well.
+@ charla c20 amistad=2
+N: Do you want to know how to talk to a kraken?
+M: They talk?
+N: They listen, which is rarer. I whistled. Out came an eye as big as a plaza, and it just listened.
+? Did it attack you after?
+N: After that it asked for another tune. With signs. Anyone can make a point with eight arms.
+? Shall we whistle together?
+N: Let's! Fweee, fwooo... That's it. If something huge pops up, just smile.
+@ charla c21 amistad=3
+N: Now that this house is open to you, let me show you something. That banner.
+M: It's beautiful! Did you embroider it?
+N: On a voyage of eighty days. I pricked myself a hundred and twelve times. I counted.
+M: Why did you make it?
+N: Because some things are so big that, if you don't put them on the wall, they slip away.
+? You can tell it's true
+N: That's the only thing you need to be able to tell, {m}.
+? I want one at home
+N: Then think first about what it would say. The wool comes later.
+@ charla c22 amistad=3
+N: I put up a nail for you in the cabin. For your cap.
+M: But I don't wear a cap!
+N: I know, but if you ever do, you won't have to ask where it goes.
+? I'll wear a cap tomorrow
+N: And if you come without one, hang your pompom up for a while. Make yourself at home.
+? It's the best nail in the world
+N: I picked it out of forty. It was the least bent one.
+@ charla c23 amistad=3 cuando=noche
+N: See the lighthouse? My grandfather looked after it. He'd light the lamp and start knitting.
+M: Didn't he get bored?
+N: He said he wasn't waiting for ships, he was leaving the door open.
+? That's lovely
+N: That's why I light the fire every night. You never know who's rowing in.
+? What did you do as a kid?
+N: Shadow puppets with the lighthouse lamp. One night I made a duck a mile long. Three ships came to see it.
+@ charla c24 amistad=4
+N: I didn't go out to sea today.
+M: Are you sick?
+N: No. I sat down here and realized I don't miss anything anymore. It almost made me dizzy.
+? That's good, right?
+N: It's very good. It's like coming into port and finding that someone saved your spot.
+? Not even the whales?
+N: Well. The whales, a little. But they know where I live.
+@ charla c25 amistad=4
+N: I did some counting. Seventy-two harbors, nine shipwrecks and one bad oyster.
+M: So many harbors! Which was the best?
+N: They all had something. One smelled of bread. In another, it rained flowers.
+? Why did you stay in this one?
+N: Because one day somebody walked down the dock asking if I was a pirate. I laughed so hard that I dropped anchor.
+? Better than the bread one?
+N: It smells of bread here too. I just toast it a little too much.
+@ charla c26 amistad=5
+N: {m}, if I ever go on a trip, will you look after Countess?
+M: Of course! But are you leaving?
+N: No. It's just in case. We sailors always leave one rope tied to the shore.
+M: And I'm the rope?
+N: The best one I've ever tied. And I've tied a lot of knots.
+? Always come back
+N: Always. The rabbit comes out of the hole, goes around the tree... Remember?
+? Then I'm coming too
+N: Then we'll need somebody for Countess. Or a spot for her on board. She's in charge, you know.
+@ charla c27 amistad=5
+N: I did something. In the logbook, where it says "crew".
+M: What did you write?
+N: You. With the good pen, not in pencil. That can't be erased.
+? What's my rank?
+N: It says "family". It's the highest rank there is. No hat, but you give a lot of orders.
+? Are you crying?
+N: It's the fog. Inside the cabin. It happens a lot, don't ask.
+@ charla c28
+N: Tried the beach hammock yet, {m}? I wove it myself, out of the good net.
+M: Is it a fishing net?
+N: For catching naps. Even the mayor got caught. I threw him back, he was a small one.
+? I always tip over
+N: Because you fight it. A hammock's like the sea: push it and it pushes back. Go with the wave.
+? What about the crab?
+N: That's Pincers. He comes for the rent. Shoo him off, no hard feelings, he's a good sort.
+@ charla c29 cuando=noche
+N: On a boat at night you sleep with one eye open. Ashore, with both shut and the window open.
+M: To hear the sea?
+N: So the sea can hear me. If I don't snore, it worries.
+? Don't you ever get tired?
+N: Course I do, shipmate. That's what low tide's for: even the sea lies down twice a day.
+? I have trouble falling asleep
+N: Count waves. Not sheep, they get seasick. By the seventh you won't know your own name.
+@ historia hoguera 1
+N: On foggy nights a bell rings far out at sea. And there's no ship there.
+M: What is it?
+N: The Old Constance. She sank a hundred years ago, and she warns the rest of us off the rocks.
+M: A ghost ship!
+N: One night I was heading straight for the stones. Blind. She rang three times. I turned.
+M: She saved you!
+N: So when I sail by, I ring three times back. It's good manners to answer.
+@ historia hoguera 2
+N: I once met an octopus that collected left boots, sailor.
+M: Only left ones?
+N: Only left. It had eight. One night it climbed on deck and eyed my boot. The left one.
+M: Did you give it up?
+N: What choice did I have? You don't argue with eight arms. You make a gift of it.
+N: A week later my boot turned up in the net. Full of pearls. The right one's still jealous.
+@ hoguera
+- You can see this fire from the high seas. Someone's surely turning toward the sugar.
+- On my ship we toasted marshmallows on lightning. You had to be quick.
+- A sea story is always true. All that changes is the size of the fish.
+- If the smoke blows inland, good fishing tomorrow. If it blows in my face, same thing.

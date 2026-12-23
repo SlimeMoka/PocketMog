@@ -45,9 +45,12 @@ public sealed class ThanksWindow : Window
     public override void Draw()
     {
         UiKit.WindowBack();
-        var w = MathF.Min(500 * S, ImGui.GetMainViewport().Size.X * 0.9f);
+        var w = MathF.Min(560 * S, ImGui.GetMainViewport().Size.X * 0.9f);
         var t = (float)ImGui.GetTime();
-        Party(new Vector2(w, 172 * S), t);
+        var at = ImGui.GetCursorScreenPos();
+        var scene = new Vector2(w, MathF.Min(ThanksScene.Height * S, ImGui.GetMainViewport().Size.Y * 0.32f));
+        ImGui.Dummy(scene);
+        ThanksScene.Draw(ImGui.GetWindowDrawList(), at, scene, Service.Look(), t);
         ImGui.Spacing();
 
         ImGui.SetWindowFontScale(1.35f);
@@ -62,7 +65,9 @@ public sealed class ThanksWindow : Window
         {
             ImGui.TextWrapped(Loc.T("thanks.body", name));
             ImGui.Spacing();
-            ImGui.TextWrapped(Loc.T("thanks.gift", name));
+            ImGui.TextWrapped(Loc.T("thanks.done"));
+            ImGui.Spacing();
+            ImGui.TextWrapped(Loc.T("thanks.gift"));
         }
 
         ImGui.Spacing();
@@ -83,13 +88,13 @@ public sealed class ThanksWindow : Window
         }
     }
 
-    /// <summary>Las tres tarjetas de lo que se regala, repartidas a lo ancho.</summary>
+    /// <summary>Las dos tarjetas de lo que se regala, repartidas a lo ancho.</summary>
     private static void Gifts(float w, float t)
     {
         var gap = 8 * S;
-        var cw = (w - (gap * 2)) / 3;
-        var names = new[] { Loc.T("thanks.potion"), Loc.T("thanks.nuts"), Loc.T("thanks.stamps") };
-        var counts = new[] { ThanksGift.Fantasias, ThanksGift.Nuts, ThanksGift.Stamps };
+        var cw = (w - gap) / 2;
+        var names = new[] { Loc.T("thanks.nuts"), Loc.T("thanks.stamps") };
+        var counts = new[] { ThanksGift.Nuts, ThanksGift.Stamps };
         var textH = 0f;
         foreach (var n in names)
             textH = MathF.Max(textH, ImGui.CalcTextSize(n, false, cw - (12 * S)).Y);
@@ -97,8 +102,8 @@ public sealed class ThanksWindow : Window
         var pos = ImGui.GetCursorScreenPos();
         ImGui.Dummy(new Vector2(w, ch));
         var dl = ImGui.GetWindowDrawList();
-        var accents = new[] { Vg.Col(206, 160, 255), Vg.Col(250, 204, 96), Vg.Col(246, 140, 176) };
-        for (var i = 0; i < 3; i++)
+        var accents = new[] { Vg.Col(250, 204, 96), Vg.Col(246, 140, 176) };
+        for (var i = 0; i < 2; i++)
         {
             var p = pos + new Vector2(i * (cw + gap), 0);
             var q = p + new Vector2(cw, ch);
@@ -108,9 +113,6 @@ public sealed class ThanksWindow : Window
             switch (i)
             {
                 case 0:
-                    ItemPainter.Fantasia(icon, t);
-                    break;
-                case 1:
                     ItemPainter.GoldNut(icon, t);
                     break;
                 default:
@@ -125,96 +127,5 @@ public sealed class ThanksWindow : Window
             var at = new Vector2(p.X + ((cw - ns.X) / 2), p.Y + (64 * S) + cs.Y);
             dl.AddText(ImGui.GetFont(), ImGui.GetFontSize(), at, ImGui.GetColorU32(ImGuiCol.Text), names[i], cw - (12 * S));
         }
-    }
-
-    /// <summary>Tu moogle celebrándolo con dos amigos, entre regalos, guirnaldas y confeti.</summary>
-    private void Party(Vector2 size, float t)
-    {
-        var pos = ImGui.GetCursorScreenPos();
-        ImGui.Dummy(size);
-        var dl = ImGui.GetWindowDrawList();
-        var max = pos + size;
-        dl.PushClipRect(pos, max, true);
-        var top = Vg.Col(120, 92, 190);
-        var low = Vg.Col(255, 178, 160);
-        dl.AddRectFilledMultiColor(pos, max, top, top, low, low);
-        var k = size.Y / 172;
-        var v = new Vg(dl, new Vector2((pos.X + max.X) / 2, max.Y - (20 * k)), k);
-        var half = size.X / 2 / k;
-
-        // Rayos que giran despacio detrás del moogle.
-        for (var i = 0; i < 14; i++)
-        {
-            var a = (t * 0.12f) + (i * MathF.Tau / 14);
-            v.Tri(0, -60, MathF.Cos(a) * 420, -60 + (MathF.Sin(a) * 420), MathF.Cos(a + 0.2f) * 420, -60 + (MathF.Sin(a + 0.2f) * 420), Vg.Col(255, 240, 200, 30));
-        }
-
-        v.Circle(0, -58, 74, Vg.Col(255, 240, 200, 40));
-        v.Ellipse(0, 26, half * 1.2f, 40, Vg.Col(120, 190, 120), Vg.Col(76, 140, 92), 2);
-        v.Ellipse(-half * 0.5f, 6, half * 0.5f, 12, Vg.Col(146, 210, 138));
-        v.Ellipse(half * 0.55f, 10, half * 0.45f, 12, Vg.Col(146, 210, 138));
-
-        // Banderines.
-        var flags = new[] { Vg.Col(255, 112, 122), Vg.Col(255, 214, 104), Vg.Col(126, 206, 150), Vg.Col(116, 184, 246), Vg.Col(206, 150, 246) };
-        var n = Math.Max(8, (int)(half / 13));
-        Vector2 Rope(float f)
-        {
-            var arc = f * 3 % 1;
-            return new Vector2(-half + (f * half * 2), -146 + (MathF.Sin(arc * MathF.PI) * 13));
-        }
-
-        for (var i = 0; i < n * 3; i++)
-        {
-            var a = Rope(i / (n * 3f));
-            var b = Rope(MathF.Min(0.9999f, (i + 1) / (n * 3f)));
-            v.Line(a.X, a.Y, b.X, b.Y, Vg.Col(96, 60, 84), 1.4f);
-        }
-
-        for (var i = 0; i < n * 2; i++)
-        {
-            var p = Rope((i + 0.5f) / (n * 2f));
-            var s = MathF.Sin((t * 2.4f) + i) * 1.6f;
-            v.Tri(p.X - 5.4f, p.Y, p.X + 5.4f, p.Y, p.X + s, p.Y + 12, flags[i % flags.Length], Vg.Col(96, 60, 84), 1);
-        }
-
-        // Regalos a los lados.
-        ItemPainter.GiftBox(v.At(new Vector2(-half * 0.8f, 4), 0, 1.35f), Vg.Col(120, 184, 246), Vg.Col(255, 226, 120));
-        ItemPainter.GiftBox(v.At(new Vector2((-half * 0.8f) + 26, 9), 0, 0.95f), Vg.Col(255, 150, 176), Vg.Col(255, 250, 240));
-        ItemPainter.GiftBox(v.At(new Vector2(half * 0.82f, 5), 0, 1.3f), Vg.Col(150, 212, 140), Vg.Col(255, 120, 130));
-        ItemPainter.GiftBox(v.At(new Vector2((half * 0.82f) - 27, 9), 0, 0.9f), Vg.Col(206, 160, 250), Vg.Col(255, 226, 120));
-
-        MogPose Cheer(float seed)
-        {
-            var p = MogPose.Neutral;
-            p.Jump = MathF.Abs(MathF.Sin((t * 3.4f) + seed)) * 9;
-            p.ArmL = 18 + (MathF.Sin((t * 9) + seed) * 6);
-            p.ArmR = 18 - (MathF.Sin((t * 9) + seed) * 6);
-            p.Wing = MathF.Sin((t * 14) + seed) * 0.5f;
-            p.Eyes = Eyes.Happy;
-            p.Mouth = Mouth.Open;
-            p.Blush = 1.2f;
-            return p;
-        }
-
-        var side = MathF.Min(92, half * 0.42f);
-        MogPainter.Draw(v.At(new Vector2(-side, 0), 0, 0.92f), MogLook.Default with { Stage = Stage.Child, Pom = "pom_yellow", Fur = "fur_cream" }, Cheer(1.4f), t + 3);
-        MogPainter.Draw(v.At(new Vector2(side, 0), 0, 0.92f), MogLook.Default with { Stage = Stage.Child, Pom = "pom_blue", Fur = "fur_pink" }, Cheer(2.7f), t + 7);
-        var mine = Service.Look();
-        if (mine.Stage == Stage.Egg)
-            mine = mine with { Stage = Stage.Baby };
-        MogPainter.Draw(v.At(new Vector2(0, 6), 0, 1.18f), mine with { Sick = false, Busy = true }, Cheer(0), t);
-
-        // Confeti.
-        for (var i = 0; i < 46; i++)
-        {
-            var f = ((t * (0.1f + (i % 5 * 0.018f))) + (i * 0.377f)) % 1;
-            var x = -half + ((i * 0.6180339f % 1) * half * 2) + (MathF.Sin((t * 1.6f) + i) * 7);
-            var c = v.At(new Vector2(x, -160 + (f * 196)), (t * 2.4f) + i, 1);
-            c.Stretch = new Vector2(1, MathF.Abs(MathF.Cos((t * 4) + i)) + 0.15f);
-            c.Rect(-2.4f, -1.5f, 2.4f, 1.5f, Vg.WithAlpha(flags[i % flags.Length], 0.95f));
-        }
-
-        dl.PopClipRect();
-        dl.AddRect(pos, max, Vg.Col(255, 220, 150, 170), 0, ImDrawFlags.None, 1.6f * S);
     }
 }

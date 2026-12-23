@@ -65,17 +65,31 @@ public static partial class ItemPainter
 
                 v.Curve(8, 10, 13, 16, 15.6f, 10, L, 3);
                 v.Curve(8, 10, 13, 16, 15.6f, 10, wool, 1.6f);
-                v.Circle(0, 2, 11.6f, Vg.Darken(wool, 0.18f), L, 1.7f);
-                v.Circle(-0.6f, 1.4f, 10.4f, wool);
-                var deep = Vg.Darken(wool, 0.3f);
-                var pale = Vg.Lighten(wool, 0.45f);
-                for (var i = 0; i < 4; i++)
+                v.Circle(0, 2, 11.8f, wool, L, 1.5f);
+                foreach (var (turn, from, to) in new[] { (0.9f, -9, 9), (-0.7f, -4, 9), (0.15f, -9, 1) })
                 {
-                    v.Curve(-9.6f + (i * 2.6f), 7.4f - (i * 0.4f), -8 + (i * 3), -5, 1.6f + (i * 2.6f), -8.6f + (i * 0.9f), i % 2 == 0 ? pale : deep, 1.1f);
-                    v.Curve(-3.4f + (i * 2.6f), 12.4f - (i * 0.7f), 2 + (i * 1.4f), 5.4f, 11 - (i * 0.1f), 2.4f - (i * 2.4f), i % 2 == 0 ? deep : pale, 1.1f);
+                    var w = v.At(new Vector2(0, 2), turn);
+                    for (var i = from; i <= to; i++)
+                    {
+                        var y = i * 1.2f;
+                        var h = MathF.Sqrt(MathF.Max(0, 128 - (y * y)));
+                        var sag = MathF.Min(2.6f, h * h * 0.8f / ((2 * MathF.Abs(y)) + 3));
+                        w.Stroke(-h, y, 0, y + (sag * 2), h, y, Vg.Mix(Vg.Darken(wool, 0.4f), Vg.Col(70, 40, 110), 0.2f), 1.5f, 0.5f);
+                        w.Stroke(-h, y - 0.25f, 0, y + (sag * 2) - 0.3f, h, y - 0.25f, i % 3 == 0 ? Vg.Lighten(wool, 0.24f) : wool, 1.02f, 0.5f);
+
+                        // La hebra está torcida.
+                        for (var k = -3; k <= 3 && h > 5; k++)
+                        {
+                            var u = (k + (i % 2 * 0.5f)) / 4f;
+                            var yy = y + (sag * (1 - (u * u)));
+                            w.Line((u * h) - 0.4f, yy + 0.35f, (u * h) + 0.4f, yy - 0.35f, Vg.WithAlpha(Vg.Lighten(wool, 0.65f), 0.8f), 0.34f);
+                        }
+                    }
                 }
 
-                v.Curve(-10, 0, -9, -5, -5, -7.6f, Vg.Lighten(wool, 0.75f), 1.6f);
+                v.Soft(-4, -3, 7, 6, White, 0.34f);
+                v.Soft(5, 8, 7, 6, Vg.Col(70, 30, 110), 0.34f);
+                v.Circle(0, 2, 11.8f, 0, L, 1.4f);
                 break;
             }
 
@@ -217,32 +231,49 @@ public static partial class ItemPainter
     {
         var b = v.At(Vector2.Zero, 0.42f);
         b.Circle(0, 0, r, White, L, 1.7f);
-        Span<Vector2> p = stackalloc Vector2[14];
-        for (var i = 0; i < 6; i += 1)
+        const int rows = 13;
+        const int cols = 6;
+        Span<Vector2> p = stackalloc Vector2[rows * cols];
+        Span<uint> cs = stackalloc uint[rows * cols];
+        for (var i = 0; i < 6; i++)
         {
-            if (i % 2 == 1)
-                continue;
             var lon0 = Wrap(turn + (i * MathF.Tau / 6));
-            var lon1 = lon0 + (MathF.Tau / 6);
             var a = MathF.Max(-MathF.PI / 2, lon0);
-            var c = MathF.Min(MathF.PI / 2, lon1);
+            var c = MathF.Min(MathF.PI / 2, lon0 + (MathF.Tau / 6));
             if (a >= c)
                 continue;
-            for (var k = 0; k < 7; k++)
+            var col = i switch { 0 => Vg.Col(248, 84, 92), 2 => Vg.Col(76, 162, 244), 4 => Vg.Col(255, 206, 70), _ => Vg.Col(255, 252, 244) };
+            for (var k = 0; k < rows; k++)
             {
-                var lat = -1.42f + (k * 2.84f / 6);
-                var (s, q) = MathF.SinCos(lat);
-                p[k] = new Vector2(MathF.Sin(a) * q, s) * (r - 0.7f);
-                p[13 - k] = new Vector2(MathF.Sin(c) * q, s) * (r - 0.7f);
+                var (s, q) = MathF.SinCos(-1.5f + (k * 3f / (rows - 1)));
+                for (var j = 0; j < cols; j++)
+                {
+                    var lon = a + ((c - a) * j / (cols - 1));
+                    var (nx, ny) = (MathF.Sin(lon) * q, s);
+                    p[(k * cols) + j] = new Vector2(nx, ny) * (r - 0.5f);
+
+                    // La luz viene de arriba a la izquierda (la pelota está girada).
+                    var lit = (nx * -0.72f) + (ny * -0.42f) + (MathF.Cos(lon) * q * 0.55f);
+                    cs[(k * cols) + j] = lit > 0.5f ? Vg.Lighten(col, (lit - 0.5f) * 0.7f) : Vg.Mix(col, Vg.Mix(Vg.Darken(col, 0.45f), Vg.Col(70, 40, 110), 0.2f), MathF.Min(1, (0.5f - lit) * 0.8f));
+                }
             }
 
-            var col = i switch { 0 => Vg.Col(255, 100, 104), 2 => Vg.Col(96, 178, 250), _ => Vg.Col(255, 212, 82) };
-            b.Fan(new Vector2(MathF.Sin((a + c) / 2) * (r - 0.7f), 0), p, col, Vg.Mix(L, col, 0.4f), 0.8f);
+            b.Sheet(cols, rows, p, cs);
+            for (var side = 0; side < 2; side++)
+            {
+                if (side == 0 ? a > lon0 : c < lon0 + (MathF.Tau / 6))
+                    continue;
+                Span<Vector2> seam = stackalloc Vector2[rows];
+                for (var k = 0; k < rows; k++)
+                    seam[k] = p[(k * cols) + (side * (cols - 1))];
+                b.Outline(seam, Vg.WithAlpha(L, 0.62f), 0.55f, false);
+            }
         }
 
+        b.Circle(0, 0, r, 0, L, 1.5f);
         b.Circle(0, -r * 0.94f, r * 0.16f, Cream, L, 0.9f);
-        v.Arc(0.8f, 1, r * 0.86f, r * 0.86f, 0.2f, 1.7f, Vg.Col(60, 30, 60, 60), r * 0.2f);
-        v.Ellipse(-r * 0.4f, -r * 0.46f, r * 0.22f, r * 0.15f, Vg.Col(255, 255, 255, 230));
+        Shine(v, -r * 0.72f, -r * 0.1f, -r * 0.66f, -r * 0.56f, -r * 0.2f, -r * 0.72f, r * 0.13f, 0.9f);
+        v.Stroke(r * 0.86f, r * 0.2f, r * 0.7f, r * 0.74f, r * 0.14f, r * 0.88f, Vg.Col(255, 255, 255, 120), r * 0.07f, 0);
     }
 
     private static float Wrap(float a)
@@ -255,9 +286,12 @@ public static partial class ItemPainter
     {
         if (r < 0.3f)
             return;
-        v.Circle(x, y, r, Vg.Col(206, 236, 255, (int)(90 * alpha)), Vg.Col(120, 184, 236, (int)(230 * alpha)), 0.9f);
-        v.Arc(x, y, r * 0.66f, r * 0.66f, 0.3f, 1.6f, Vg.Col(255, 180, 230, (int)(220 * alpha)), 0.8f);
-        v.Circle(x - (r * 0.34f), y - (r * 0.36f), r * 0.22f, Vg.Col(255, 255, 255, (int)(255 * alpha)));
+        v.Circle(x, y, r, Vg.Col(206, 236, 255, (int)(60 * alpha)), Vg.Col(120, 184, 236, (int)(220 * alpha)), MathF.Min(0.9f, r * 0.24f));
+        v.Arc(x, y, r * 0.78f, r * 0.78f, 0.1f, 1.5f, Vg.Col(255, 170, 226, (int)(200 * alpha)), r * 0.2f);
+        v.Arc(x, y, r * 0.78f, r * 0.78f, 1.5f, 2.6f, Vg.Col(255, 236, 150, (int)(170 * alpha)), r * 0.18f);
+        v.Arc(x, y, r * 0.78f, r * 0.78f, 2.6f, 3.6f, Vg.Col(150, 250, 210, (int)(150 * alpha)), r * 0.16f);
+        v.Stroke(x - (r * 0.62f), y - (r * 0.1f), x - (r * 0.5f), y - (r * 0.56f), x - (r * 0.06f), y - (r * 0.66f), Vg.Col(255, 255, 255, (int)(240 * alpha)), r * 0.2f, 0.2f);
+        v.Circle(x + (r * 0.4f), y + (r * 0.36f), r * 0.1f, Vg.Col(255, 255, 255, (int)(220 * alpha)));
     }
 
     /// <summary>Aro de hacer pompas; se sujeta por el origen y apunta hacia arriba.</summary>
@@ -291,17 +325,27 @@ public static partial class ItemPainter
 
         for (var i = 1; i <= 2; i++)
         {
-            var p = Tail(i * 0.46f);
-            foreach (var s in new[] { -1, 1 })
-                v.Tri(p.X, p.Y, p.X + (s * 3), p.Y - 1.6f, p.X + (s * 3), p.Y + 1.6f, i == 1 ? Vg.Col(255, 210, 90) : Vg.Col(255, 130, 160), L, 0.8f);
+            var p = Tail((i * 0.46f) + 0.04f);
+            MogPainter.Ribbon(v.At(p, MathF.Sin((time * 3) + i) * 0.3f), 0, 0, 0.42f, i == 1 ? Vg.Col(255, 210, 90) : Vg.Col(255, 130, 160), L, false);
         }
 
-        var (blue, sky) = (Vg.Col(84, 150, 236), Vg.Col(150, 206, 255));
-        v.Poly(new Vector2[] { new(0, -12), new(11, -1), new(0, -1) }, blue, L, 1.2f);
-        v.Poly(new Vector2[] { new(0, -12), new(0, -1), new(-11, -1) }, sky, L, 1.2f);
-        v.Poly(new Vector2[] { new(0, 12), new(-11, -1), new(0, -1) }, blue, L, 1.2f);
-        v.Poly(new Vector2[] { new(0, 12), new(0, -1), new(11, -1) }, sky, L, 1.2f);
-        v.Outline(new Vector2[] { new(0, -12), new(11, -1), new(0, 12), new(-11, -1) }, L, 1.8f);
+        var (blue, sky) = (Vg.Col(76, 142, 236), Vg.Col(146, 206, 255));
+        v.Soft(1, 2, 12, 12, Vg.Col(40, 60, 120), 0.16f);
+        foreach (var (a, b, c) in new[] { (new Vector2(0, -12.6f), new Vector2(11.6f, -1), blue), (new Vector2(0, -12.6f), new Vector2(-11.6f, -1), sky), (new Vector2(0, 12.4f), new Vector2(-11.6f, -1), blue), (new Vector2(0, 12.4f), new Vector2(11.6f, -1), sky) })
+        {
+            // Cada paño se comba un poco hacia dentro y tiene su franja.
+            var mid = (a + b) * 0.47f;
+            v.Fan(new Vector2(b.X * 0.3f, a.Y * 0.3f), new Vector2[] { new(0, -1), a, Vector2.Lerp(a, mid, 0.6f), mid, Vector2.Lerp(b, mid, 0.6f), b }, c, L, 1.1f);
+            v.Veil(Vector2.Lerp(new(0, -1), a, 0.62f), Vector2.Lerp(new(0, -1), a, 0.78f), Vector2.Lerp(new(0, -1), b, 0.78f), Vector2.Lerp(new(0, -1), b, 0.62f), Vg.Col(255, 255, 255, 170), Vg.Col(255, 255, 255, 170), Vg.Col(255, 255, 255, 90), Vg.Col(255, 255, 255, 90));
+            v.Stroke(a.X * 0.96f, a.Y * 0.95f, mid.X * 0.95f, mid.Y * 0.95f, b.X * 0.95f, b.Y * 0.95f, Vg.Col(255, 255, 255, 120), 0.5f, 0);
+        }
+
+        v.Line(0, -12.4f, 0, 12.2f, L, 1.7f);
+        v.Line(0, -12.2f, 0, 12, Oak, 0.8f);
+        v.Line(-11.4f, -1, 11.4f, -1, L, 1.7f);
+        v.Line(-11.2f, -1, 11.2f, -1, Oak, 0.8f);
+        foreach (var (x, y) in new[] { (11.4f, -1f), (-11.4f, -1f), (0f, 12.2f) })
+            v.Circle(x, y, 1.1f, Gold, L, 0.6f);
         MogFace(v.At(new Vector2(0, -0.6f)), 0.62f, Red, true);
     }
 
@@ -341,9 +385,18 @@ public static partial class ItemPainter
 
         MogPainter.Ribbon(v, 0, -len + 7.4f, 0.6f, Vg.Col(255, 214, 96), L, false);
         var red = Vg.Col(240, 72, 96);
-        MogPainter.Fuzz(v, 0, -len, 6, 6, 14, 1.6f, time * 0.3f, red, L, 1.2f);
-        v.Circle(-0.6f, -len - 0.6f, 4.8f, Vg.Lighten(red, 0.12f));
-        v.Ellipse(-2.2f, -len - 2.4f, 1.8f, 1.3f, Vg.Col(255, 206, 214));
+        v.Circle(0, -len, 6.9f, Vg.Mix(L, Vg.Darken(red, 0.6f), 0.4f));
+        v.Circle(0, -len, 5.4f, red);
+        for (var i = 0; i < 80; i++)
+        {
+            var (s, c) = MathF.SinCos((i * 2.39996f) + (time * 0.1f));
+            var q = MathF.Sqrt(1 - ((i + 0.5f) / 80));
+            var (x, y) = (c * 6 * q, s * 6 * q);
+            var lit = Math.Clamp(0.5f - ((x + (y * 1.3f)) / 15), 0, 1);
+            v.Stroke(x * 0.6f, -len + (y * 0.6f), x, -len + y - 0.6f, x * 1.16f, -len + (y * 1.16f), Vg.Mix(Vg.Darken(red, 0.34f), Vg.Lighten(red, 0.5f), lit), 1.5f, 0.3f);
+        }
+
+        v.Soft(-2, -len - 2.4f, 2.8f, 2.4f, Vg.Col(255, 226, 232), 0.75f);
         for (var i = 0; i < 3; i++)
         {
             var a = (time * 2) + (i * 2.1f);

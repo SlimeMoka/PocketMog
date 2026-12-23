@@ -65,7 +65,7 @@
     "daily.reset_in": "Se renuevan en {0} h (reinicio diario del juego)",
     "daily.tab_tasks": "Tareas",
     "daily.tab_shop": "Tienda especial",
-    "daily.intro": "Cosas sencillas para hacer hoy con {0}. Cada tarea da nueces de oro y sellos kupo, la moneda de la tienda especial.",
+    "daily.intro": "Cosas sencillas para hacer hoy con {0}. Cada tarea da nueces de oro y sellos kupo, la moneda del Bazar Kupo.",
     "daily.claim": "Recoger",
     "daily.claimed": "Recogido",
     "daily.bonus": "Termina todas las de hoy y recibe {0} nueces de oro y {1} sellos extra.",

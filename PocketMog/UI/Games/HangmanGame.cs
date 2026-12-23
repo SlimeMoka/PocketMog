@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Numerics;
 using System.Text;
@@ -22,11 +21,20 @@ internal sealed class HangmanGame : SoloGame
     /// <summary>Temas de las palabras. Cada uno tiene su lista en los textos (hang2.words.*).</summary>
     public static readonly string[] Themes = { "beasts", "food", "places", "gear", "jobs", "nature", "home", "magic" };
 
-    private static readonly string Common = "EAOSRNIDLCTUMPBGVYQHFZJXKW";
+    private const string Latin = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", Spanish = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+
+    /// <summary>De la letra más corriente a la más rara: por ahí empieza el rival.</summary>
+    private const string Common = "EAOSRNIDLCTUMPBGVYQHFZJXÑKW";
 
     private readonly HashSet<char> used = new();
     private readonly List<string> played = new();
     private string word = "KUPO";
+
+    /// <summary>La misma palabra con sus tildes, para enseñarla al terminar.</summary>
+    private string spelled = "KUPO";
+
+    /// <summary>Las teclas: con la Ñ solo si las palabras son en castellano.</summary>
+    private string keys = Latin;
     private string theme = "beasts";
     private bool[] open = Array.Empty<bool>();
     private int golden;
@@ -81,8 +89,10 @@ internal sealed class HangmanGame : SoloGame
     private void NewWord()
     {
         theme = Themes[H.Rng.Next(Themes.Length)];
-        var words = Loc.T("hang2.words." + theme).Split(',').Select(Clean).Where(w => w.Length is >= 4 and <= 14 && !played.Contains(w)).ToList();
-        word = words.Count == 0 ? "KUPO" : words[H.Rng.Next(words.Count)];
+        keys = Loc.Current == Language.Spanish ? Spanish : Latin;
+        var words = Loc.T("hang2.words." + theme).Split(',').Select(Letters).Where(w => w.Length is >= 4 and <= 14 && Clean(w).All(keys.Contains) && !played.Contains(Clean(w))).ToList();
+        spelled = words.Count == 0 ? "KUPO" : words[H.Rng.Next(words.Count)];
+        word = Clean(spelled);
         played.Add(word);
         open = new bool[word.Length];
         golden = H.Rng.Next(word.Length);
@@ -96,18 +106,11 @@ internal sealed class HangmanGame : SoloGame
         think = H.Dice(1.2f, 2);
     }
 
-    /// <summary>Mayúsculas sin tildes ni espacios (solo A-Z).</summary>
-    public static string Clean(string s)
-    {
-        var sb = new StringBuilder();
-        foreach (var ch in s.Trim().Normalize(NormalizationForm.FormD).ToUpperInvariant())
-        {
-            if (CharUnicodeInfo.GetUnicodeCategory(ch) != UnicodeCategory.NonSpacingMark && ch is >= 'A' and <= 'Z')
-                sb.Append(ch);
-        }
+    /// <summary>Solo las letras, en mayúsculas y con sus tildes.</summary>
+    private static string Letters(string s) => string.Concat(s.Normalize(NormalizationForm.FormC).ToUpperInvariant().Where(char.IsLetter));
 
-        return sb.ToString();
-    }
+    /// <summary>Mayúsculas sin tildes ni espacios. La Ñ se queda: es otra letra, no una N con tilde.</summary>
+    public static string Clean(string s) => string.Concat(Letters(s).Select(ch => ch == 'Ñ' ? ch : ch.ToString().Normalize(NormalizationForm.FormD)[0]));
 
     private int Hidden => open.Count(x => !x);
 
@@ -143,11 +146,11 @@ internal sealed class HangmanGame : SoloGame
 
         if (!input.Click)
             return;
-        for (var i = 0; i < 26; i++)
+        for (var i = 0; i < keys.Length; i++)
         {
             if (!InKey(i, mouse))
                 continue;
-            var c = (char)('A' + i);
+            var c = keys[i];
             if (solving)
                 Type(c);
             else if (!used.Contains(c))
@@ -377,7 +380,7 @@ internal sealed class HangmanGame : SoloGame
         }
 
         var inside = word.Where((c, i) => !open[i]).Distinct().ToList();
-        var outside = Common.Where(c => !used.Contains(c) && !word.Contains(c)).ToList();
+        var outside = Common.Where(c => keys.Contains(c) && !used.Contains(c) && !word.Contains(c)).ToList();
         var knows = H.Chance(H.By(0.32, 0.44, 0.55) + ((word.Length - Hidden) * 0.03));
         if (outside.Count == 0 || knows)
             Guess(inside.OrderBy(c => Common.IndexOf(c)).ElementAt(H.Rng.Next(Math.Min(2, inside.Count))), false);
@@ -417,9 +420,16 @@ internal sealed class HangmanGame : SoloGame
 
     // ---------------- Medidas ----------------
 
-    private float KeyW => Math.Min(31, (W - 20) / 13);
+    /// <summary>Cuántas teclas tiene la fila de arriba; la de abajo lleva el resto (una más, si hay Ñ).</summary>
+    private const int TopKeys = 13;
 
-    private Vector2 KeyAt(int i) => new((W / 2) + (((i % 13) - 6) * KeyW), 270 + (i / 13 * 27));
+    private float KeyW => Math.Min(31, (W - 20) / (keys.Length - TopKeys));
+
+    private Vector2 KeyAt(int i)
+    {
+        var (row, column, count) = i < TopKeys ? (0, i, TopKeys) : (1, i - TopKeys, keys.Length - TopKeys);
+        return new Vector2((W / 2) + ((column - ((count - 1) / 2f)) * KeyW), 270 + (row * 27));
+    }
 
     private bool InKey(int i, Vector2 m)
     {
@@ -427,7 +437,7 @@ internal sealed class HangmanGame : SoloGame
         return MathF.Abs(d.X) <= KeyW / 2 && MathF.Abs(d.Y) <= 13;
     }
 
-    public Vector2 KeyFor(char c) => KeyAt(c - 'A');
+    public Vector2 KeyFor(char c) => KeyAt(keys.IndexOf(c));
 
     private float TileW => Math.Min(26, (W - 128) / word.Length);
 
@@ -479,7 +489,7 @@ internal sealed class HangmanGame : SoloGame
         Center(v, T("hang2.theme"), (x0 + x1) / 2, 58, 11.5f, x1 - x0, Vg.Col(190, 224, 206));
         Center(v, T("hang2.theme." + theme), (x0 + x1) / 2, 75, 15, x1 - x0, Vg.Col(255, 236, 160));
         Center(v, T("hang2.mistakes", mistakes, MaxMistakes), (x0 + x1) / 2, 118, 13, x1 - x0, mistakes >= 5 ? Vg.Col(255, 170, 150) : chalk);
-        var wrong = string.Join(" ", used.Where(c => !word.Contains(c)).OrderBy(c => c));
+        var wrong = string.Join(" ", used.Where(c => !word.Contains(c)).OrderBy(c => keys.IndexOf(c)));
         if (wrong.Length > 0)
             Center(v, wrong, (x0 + x1) / 2, 139, 13, x1 - x0, Vg.Col(255, 196, 186));
 
@@ -525,7 +535,7 @@ internal sealed class HangmanGame : SoloGame
             Craft.Round(m, (-w / 2) + 2, -12, (w / 2) - 2, 11.6f, 3, face);
             if (open[i])
             {
-                Letter(m, word[i], 0, -0.4f, Math.Min(20, w * 0.95f), over && mistakes >= MaxMistakes ? Vg.Col(196, 80, 80) : Vg.Col(84, 52, 56));
+                Letter(m, over ? spelled[i] : word[i], 0, -0.4f, Math.Min(20, w * 0.95f), over && mistakes >= MaxMistakes ? Vg.Col(196, 80, 80) : Vg.Col(84, 52, 56));
                 continue;
             }
 
@@ -556,9 +566,9 @@ internal sealed class HangmanGame : SoloGame
     private void Keys(Vg v, float t)
     {
         var ready = myTurn && wait <= 0 && Outcome == null;
-        for (var i = 0; i < 26; i++)
+        for (var i = 0; i < keys.Length; i++)
         {
-            var c = (char)('A' + i);
+            var c = keys[i];
             var at = KeyAt(i);
             var was = used.Contains(c);
             var good = was && word.Contains(c);

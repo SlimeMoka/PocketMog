@@ -92,9 +92,7 @@ public sealed class BuddyMog
             return s;
         }
 
-        if (Walker.Walking)
-            return MogAnimator.Stride(Walker, clock, Fine);
-        var p = MogAnimator.Gaze(MogAnimator.Standing(clock, Fine, false), Walker.Face);
+        var p = Walker.Gait.Pose(MogAnimator.Gaze(MogAnimator.Standing(clock, Fine, false), Walker.Face), Fine);
         if (Talking)
         {
             p.Mouth = (clock * 7 % 1) < 0.5f ? Mouth.Open : Mouth.Smile;

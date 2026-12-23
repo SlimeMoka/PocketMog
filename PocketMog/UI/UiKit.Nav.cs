@@ -126,8 +126,7 @@ public static partial class UiKit
             else if (tab.Glow)
             {
                 var dr = (4 + MathF.Sin(t * 5)) * S;
-                dl.AddCircleFilled(bc, dr + (1.5f * S), Vg.Col(60, 20, 20, 220));
-                dl.AddCircleFilled(bc, dr, Vg.Col(255, 90, 80));
+                Bubble(dl, bc, dr);
             }
 
             if (hovered && tab.Tip != null)
@@ -149,8 +148,7 @@ public static partial class UiKit
         var font = 0.85f * scale;
         var ts = ImGui.CalcTextSize(txt) * font;
         var r = Math.Max(8 * S * scale, (ts.X / 2) + (4 * S * scale));
-        dl.AddCircleFilled(center, r + (1.5f * S), Vg.Col(60, 20, 20));
-        dl.AddCircleFilled(center, r, Vg.Col(230, 70, 60));
+        Bubble(dl, center, r);
         dl.AddText(ImGui.GetFont(), ImGui.GetFontSize() * font, center - (ts / 2), Vg.Col(255, 255, 255), txt);
     }
 }

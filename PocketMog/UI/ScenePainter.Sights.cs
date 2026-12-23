@@ -75,6 +75,7 @@ public static partial class ScenePainter
     private static void Path(Ctx c, float x, uint col)
     {
         var v = c.Vg;
+        v.Flat = true;
         var edge = Vg.Darken(col, 0.2f);
         Span<Vector2> p = stackalloc Vector2[12];
         for (var pass = 0; pass < 2; pass++)

@@ -313,7 +313,7 @@ internal sealed class WhackGame : SoloGame
             if (k > 0.02f)
                 v.Arc(0, 0, 10, 10, -MathF.PI / 2, (-MathF.PI / 2) + (k * MathF.Tau), Vg.Col(255, 200, 84), 3.6f);
             v.Star(0, 0, 5, Vg.Col(255, 226, 130), clock);
-        }, party > 0 ? T("whack2.party_hud") : string.Empty, Vg.Col(255, 214, 120)));
+        }, T(party > 0 ? "whack2.party_hud" : "bar.party"), Vg.Col(255, 214, 120)));
     }
 
     // ---------------- Dibujo ----------------
@@ -527,8 +527,7 @@ internal sealed class WhackGame : SoloGame
             {
                 var x = (i * 34) - (layer * 17);
                 var h = 38 + ((i * 23 + (layer * 11)) % 26);
-                v.Circle(x, 112 - h + (layer * 14), 24, col);
-                v.Rect(x - 22, 112 - h + (layer * 14), x + 22, 134, col);
+                ScenePainter.DistantTree(v, x, 128, 16 + h - (layer * 14), 23, col, i + (layer * 40));
             }
         }
 
@@ -549,13 +548,8 @@ internal sealed class WhackGame : SoloGame
             v.Curve(x + 6, 70, x + 4, 120, x + 12, 168, Vg.Darken(bark, 0.36f), 2);
             v.Ellipse(x - (s * 3), 112, 6.4f, 9, Vg.Darken(bark, 0.6f), Vg.Darken(bark, 0.7f), 1.6f);
             var sway = MathF.Sin((t * 0.8f) + s) * 2;
-            foreach (var (dx, dy, r) in new[] { (-34f, 30f, 25f), (34f, 28f, 25f), (0f, 8f, 34f), (-18f, 42f, 21f), (20f, 42f, 21f) })
-                v.Circle(x + dx + sway, dy, r + 2, Vg.Col(44, 92, 62));
-            foreach (var (dx, dy, r) in new[] { (-34f, 30f, 25f), (34f, 28f, 25f), (0f, 8f, 34f), (-18f, 42f, 21f), (20f, 42f, 21f) })
-            {
-                v.Circle(x + dx + sway, dy, r, Vg.Col(76, 146, 88));
-                v.Circle(x + dx + sway - 4, dy - 5, r * 0.72f, Vg.Col(104, 176, 100));
-            }
+            foreach (var (dx, dy, r) in new[] { (-30f, 32f, 30f), (32f, 30f, 30f), (0f, 10f, 42f) })
+                ScenePainter.Foliage(v, x + dx + sway, dy, r, Vg.Col(94, 164, 98), (int)(r + dx), t);
         }
 
         // Setas y flores en primer término.

@@ -1,0 +1,781 @@
+@ hola
+- Hey. Come in. Mind the sparks.
+- {m}. Good. About time.
+- Hmph. That was a hello. One of my long ones.
+- Afternoon. Morning. Whatever. Got any food? No? Hello anyway.
+- Heard you coming. You walk like a small nail.
+- Careful with the anvil. It won't step aside for you.
+- Hello. Marta says hello too. She's in a good mood today.
+- Is that bread I smell? Oh. It's you. Well. Hello.
+- Say hi without touching anything. There. Very good.
+- Kupo. Short and red-hot. That's how I like a hello.
+- Hold on. One more whack... There. Hello.
+- I've got soot in my pom. No hug. Hello, yes.
+- Good timing. The iron and I had run out of things to say.
+- You look well, {m}. Nicely tempered.
+- I'd only used three words today. You're going to ruin me.
+- If you came for silence, I've got plenty. Chat, I'm running low.
+@ hola_manana
+- Morning. The furnace is up. I'm about halfway.
+- Cold morning, stubborn iron. Give me a minute.
+- I've had two breakfasts. After the third I'll be able to talk.
+- That rooster sleeps in. I'm already forty nails deep.
+- Morning, {m}. There's coffee. It's black. You could forge it.
+- This early? I like it. The anvil still rings clean at this hour.
+@ hola_tarde
+- Afternoon. I'm between my snack and my other snack.
+- The afternoon's gone cherry red. That's the good color.
+- Been at this hinge all day. The hinge is winning.
+- Quiet afternoon. Only yelled at one pair of tongs.
+- Come in out of the sun, {m}. In here it's the fire that cooks you.
+- You caught me blowing on my paw. It's nothing. Ow.
+@ hola_noche
+- Evening. Keep it down. Marta's already in her cloth.
+- At night the fire talks more than I do. Listen to him instead.
+- Can't sleep either? There's embers. There's cheese. Sit.
+- The coals are yawning. So am I, nearly.
+- Too late for hammering. The neighbors throw slippers.
+- Dark out. If you heard a click-click, that was... crickets. Metal crickets.
+@ hola_amigo
+- {m}. I saved you the stool that doesn't wobble.
+- Ah, it's you. You can touch things. Some things. Two.
+- I've set two plates. One's yours if you beat me to it.
+- Marta did a little hop just now. Not me. Marta.
+- I talk more with you than the rest of the month. My jaw aches.
+- Come on in. I swept the sparks off your spot.
+- The iron kept coming out crooked today. Now I know why. You weren't here.
+- I put up a hook at your height. For your things. Don't say a word.
+- Kupo... I mean, hello. That one slipped out happy.
+- Heard you from the corner, so I put some milk on to warm.
+- If anyone asks, I'm grim and busy. Now come and sit down.
+- Half a pie for you. Half. Do you know what that means, from me?
+@ lluvia
+- It's raining. Everything I love rusts in this.
+- Dry off properly, {m}. Neck hinges are delicate.
+- Hear it drumming on the roof. Can't keep time to save its life.
+- I brought in the weathervane, two buckets and a snail. They're staying.
+- Rain outside, fire inside. I'm not going out, not even for a roast. Fine. For a roast.
+- Water tempers steel. All it does to me is shrink my fur.
+@ primavera
+- There are flowers by the door. I didn't water them. I watered them by accident.
+- Spring. Everybody wants a watering can. That's nine spouts today.
+- A butterfly landed on Marta. I waited an hour.
+- This pollen makes me sneeze. My sneeze lights the furnace.
+@ verano
+- Summer. It's like an oven in here. Well, there is an oven in here.
+- Fried an egg on the anvil. Then another. Then four.
+- I'm sweating so much I sizzle. Don't sit there.
+- If you want cool, there's a spot behind the quenching tub. It's mine. We'll fit.
+@ otono
+- The leaves have gone rust-colored. Nice rust. The kind you don't have to sand.
+- Autumn. Chestnuts on the coal shovel. It's not misuse. It's the best use.
+- A leaf blew in and landed on the anvil. I hammered it into a leaf shape.
+- Everyone's bringing pans to fix. Smells like stews to come.
+@ invierno
+- Get in and shut the door, the heat's escaping. It never comes back.
+- Half the street came by today. Nothing broken. Just cold paws.
+- It's cold. Your neck's bare. Somebody ought to do something. No idea who.
+- Snow on the roof, soup on the fire. Don't move me till April.
+@ calle
+- Came out for some fresh air. Tastes odd. Needs soot.
+- See that gate? It's mine. Don't own it. Just hit it into shape.
+- That bench wobbles. I can hear it from here. I won't sleep tonight.
+- I'm off to Pukla's. Nothing special. To smell. I might fall into a plate.
+- I tighten a screw here, a bolt there. The town never notices. Better that way.
+- I walk slow. I'm heavy. It's muscle and stew.
+- I straightened that lamppost. Had a bad neck from staring at the ground.
+- Marta's not with me. Feels like missing a paw. Let's keep it short.
+- A little one asked me for a sword. I made them a spoon with a lot of attitude.
+- If you hear a squeak, tell me where. I've got oil. I've always got oil.
+- The ground here sounds solid. Good town. Well seated.
+- I've been counting pot lids through the windows. Six stews on today.
+- A walk between two meals. Or two meals around a walk. Depends.
+- A strand of wool on my shoulder? The wind. The things it carries.
+@ casa
+- My place. Fire, straw bed, bread. Don't know what else folks put in one.
+- Sit. That chair will hold. I tested it myself. By jumping.
+- Don't look in the chest. There's... tools. Soft ones.
+- No hammering in here. In here we chew.
+- Plushies? What plushies? That's a cushion with eyes.
+- That door doesn't creak. You came in and never even heard it. You're welcome.
+- The curtains were made by... someone. Good stitching. Very good stitching.
+- Marta sleeps there, on the blue cushion. I get the straw. It's only fair.
+- There's soup. Don't ask how many it was for. It was for one.
+- Leave the cold by the fire. That corner there.
+- Everything in this house is heavy. Except the bread. It's never around long enough to weigh.
+- If you hear snoring, it's the chimney. Even if I happen to be asleep.
+@ actividad
+- What'll it be? Make it tougher or make it prettier? I do both.
+- Let's see that gear. Oof. Poor thing. Put it on the anvil.
+- Fire's ready. Marta's ready. Just need you and something to hit.
+- A helmet can be hard inside and have little ears outside. I don't judge. I melt.
+- Give me the ugly one and the pretty one. You get one back, no nonsense.
+- Improving gear is like a stew. Heat, patience, and keep your fingers out.
+- If your sword works fine but embarrasses you, we can fix that.
+- You come in here with scrap and leave with your chin up.
+- The steel's nice and soft, {m}. It's now or after lunch.
+- Show me those rivets. Hmm. Whoever did this was in a hurry.
+@ actividad_hecha
+- That's it for today. The furnace is yawning and so am I.
+- Everything's been hammered. Even the doormat.
+- Marta's gone to bed in her cloth. I don't work without her.
+- Nothing left to temper today. There's cheese left, if that helps.
+- The anvil needs to cool off. Come back tomorrow and we'll wake it.
+@ cotilleo
+- Pukla counts my plates out loud. Loses count at seven. I don't.
+- Fixed a pot of Pukla's. Dented from the inside. I asked. He gave me cake to stop asking.
+- Mogtaro came back with a chipped sword. A golem, he said. Later he said a door.
+- I made Mogtaro a compass. He returned it. Says it's wrong about where his house is.
+- Kupalo wanted a scale for weighing a pom. The pom went up.
+- Kupalo came to ask why coal burns. I told him. He's still outside, writing it down.
+- Momimo wanted a sheet-metal thunderclap for his show. Scared himself. Ordered another.
+- Momimo's paws shake before he goes on. I gave him iron soles. Now it sounds like tap dancing.
+- Pomkin brings my mail at a dead run. I put metal corners on his bag. Now he brakes even worse.
+- Pomkin knows I ordered wool. Iron, I mean. He knows I ordered iron.
+- Moppo ordered an everyday crown from me. The Sunday one pinches.
+- Moppo decreed no noise after dark. Read it to me very quietly and brought buns.
+- Relikupo asked me for an old nail. I gave him yesterday's. It has its own cushion now.
+- Relikupo cleans my anvil when he thinks I'm not looking. I let him think it.
+@ adios
+- Right. Bye. That was a lot of talking.
+- Go easy. Don't get dented for free.
+- Come back when something breaks. Or before.
+- See you, {m}. If you pass Pukla's kitchen, bring me back the smell.
+- Marta says goodbye. I say whatever she says.
+- Close the door behind you. Gently. That hinge loves me.
+- Well. Back to the iron. It never says goodbye.
+- See you around. Eat something. Blacksmith's orders.
+- Kupo. That means goodbye. Also means bread. It's all in the tone.
+- I'll be here. As always. Like an anvil, but hungry.
+- Wrap up warm. Or don't. Do what you like. But wrap up warm.
+- The iron's getting cold. Don't you do the same.
+@ repetida
+- You again? Good. I'm out of stories. Look, a nail.
+- You've used up my words for today. Only grunts left. Hmph. That was a nice one.
+- We could just be quiet, {m}. I'm terrific at it.
+- I already told you this one. And the next one, too.
+- If you're staying, grab the bellows. Less talk, more blow.
+- My tongue feels like an anvil. Stay if you like, but be furniture.
+- We've talked so much today that Marta's gotten jealous.
+- I'm out of topics. Have you eaten? There's always that one.
+- I'll tell you the same thing, only quieter. That way it sounds new.
+- Sit there and watch the fire with me. That counts as talking.
+@ regalo_encanta
+- This is... Hang on. Got soot in my eye. In both of them.
+- For me? When it's not even my birthday? Marta, look. Look at this.
+- It's going on the good shelf. The one that doesn't shake when I hammer.
+- Kupo. Kupo, kupo. There. It's passed. I'm fine.
+- You've melted me, {m}. Completely. Somebody fetch a mold.
+- I can't say pretty things. I can make hinges. You'll have the finest hinges.
+- I'll wrap it in Marta's cloth. She's scooting over. She never scoots over.
+@ regalo_gusta
+- Good weight. Good feel. Good present.
+- Hmph. That was one of the happy ones.
+- I'm keeping it close. Not too close to the fire.
+- You've got an eye, {m}. A blacksmith's eye, almost.
+- That straightens out my afternoon. It was coming out bent.
+- Thanks. I'm saying it quietly so it doesn't rust.
+- I sniffed it. Not food. I like it anyway. Imagine that.
+@ regalo_normal
+- Ah. A thing. Thanks. I have a box for things.
+- It'll come in handy. Everything does. I've got a drawer that proves it.
+- Hmm. No idea what it is, but I'm holding it with respect.
+- Well. It's just right for under the wobbly table. That's no small job.
+- I'll put it next to the other one I didn't understand.
+@ regalo_ya
+- Save it for tomorrow. You've softened me up enough for one day.
+- Not two presents in one day. My paint will flake off.
+- Tomorrow, {m}. That way I've got something to look forward to besides breakfast.
+- Hold on to that parcel. My paws are still full from the last one.
+@ recibe
+- From {v}? Hand it over. Both paws. Like that. Good.
+- Light. Whatever {v} sends always weighs less than it looks.
+- I'll open it later. No. Opening it now. Don't watch me.
+- {v} tied this with six knots. Kupo. I'll get the tongs.
+- It got here in one piece, {m}. In this town that's an achievement.
+@ invita
+- {v} wants me? Will there be snacks? Doesn't matter. It does matter. I'm coming anyway.
+- Tell {v} yes. I'll wash a paw and head out. Both paws, if it's serious.
+- Word from {v}. Got it. I'll nail it to this beam so I don't forget.
+- If it's {v}, I'm going. I'll bring bread. I'll come back without bread.
+@ perdidos
+- the iron lunch tin
+- the left welding glove
+- the ball of red yarn that isn't mine
+- the little Sunday file
+@ recado_paquete
+- This is for {v}. Don't shake it. It's not hot. Not anymore.
+- Take this parcel to {v}. If you're asked who did the sewing, cough.
+- Something of {v}'s broke. It's fixed. Would you drop it off, {m}?
+- Furnace is roaring, can't leave. Could you take this to {v}? It's heavy. It's honest.
+@ recado_perdido
+- I've lost {o}. Somewhere in town. Looked under Marta. Nothing.
+- I went out with {o} and came home without. My pocket feels too light.
+- Have you seen {o}? I'm asking calmly. I'm not calm.
+- I dropped {o} on my walk. You're closer to the ground than I am, {m}.
+@ recado_recoger
+- I need {c}. It's for a job. Odd, yes. I don't invent them.
+- Bring me {c} and I finish today. Otherwise I finish grumbling.
+- I could use {c}. That sort of thing lies around town. I step on it and break it.
+- Bring me {c}, {m}. No hitting anything. The hitting's my department.
+@ recado_charlar
+- Tell {v} and {w} their things are ready. I'd shout, but pictures fall off walls.
+- Warn {v} and {w}: I'm lighting the big furnace today. They should bring their washing in.
+- I've got something to tell {v} and {w}. It's nine words. I'm all out. You go.
+- Ask {v} and {w} whose pan this is. If it's nobody's, I'm having dinner in it.
+@ recado_pollito
+- The Paissa chick's gone. I'd put a tiny helmet on him. He's happy. He's very fast.
+- The chick I was minding got out. He was asleep in my glove. The glove is empty, {m}.
+- One Paissa chick. Yellow. Quick. I weigh ten times what he does and can't catch him. Help.
+- I sneezed. The chick took off like a shot. I didn't scold him. Tell him I'm not cross.
+@ recado_espera
+- Done? No? Fine. Steel doesn't come right first time either.
+- Still waiting. Had two meals in the meantime. No rush.
+- That job I gave you is still raw. Come back when it's cooked.
+- Don't run. Well. Run a little.
+- Not there yet, {m}. Marta's watching the door. I'm pretending not to.
+@ recado_gracias
+- Done, and done right. You don't see that every day.
+- Good. Very good. I owe you a solid favor. Solid all the way through.
+- You held like a rivet. That's no small thing.
+- Hmph. Thanks. My mouth's full, but I'm saying it.
+- Knew you could. Marta bet you would. So did I. Wasn't much of a bet.
+- I can breathe again, {m}. I'd been puffing with no bellows.
+- Kupo. You've lifted an anvil off me. And I know what they weigh.
+- Come by with something broken one day. I'll fix it with one fond look.
+@ objeto1
+- The fireplace is snoring softly. There's a potato hidden in the embers. Two. Five.
+- So toasty. My pom is browning on one side.
+- There's a heart-shaped hook on the mantel. I bet he'll say it's just a bent hook.
+@ objeto2
+- It's bigger than Mogferro. And it has a tag that says "mannequin". Nobody's buying that.
+- Squeeze... It smells of smoke and cookies. I think somebody hugs it at night.
+- It's wearing a new scarf. Last week's was blue. I didn't see a thing, kupo.
+@ objeto3
+- A straw bed. It has a blacksmith-shaped dent, with crumbs around the edges.
+- I'll just lie down a second. Bit prickly. Oh, it's a knitting needle. A what?
+- There's an emergency sandwich under the pillow. I'm leaving it right where it was.
+@ charla c01
+N: Forge rule number one. Nobody touches Marta.
+M: Who's Marta?
+N: The hammer. Dark handle. She's already had a look at you.
+? What if I touch her a tiny bit?
+N: Tiny is still touching. Pomkin did it once. He still looks startled on his rounds.
+? It's an honor, Marta
+N: ... She likes you. I can feel it in the handle.
+M: I can feel it too! I have no idea how, but I can feel it!
+@ charla c02
+M: Is that a plushie's ear sticking out from behind the coal?
+N: No.
+M: It has little eyes.
+N: It's a rag. A cleaning rag. The eyes are for spotting grime.
+? That's one advanced rag
+N: Top of the line. Now move along, she's getting cold... my iron. My iron's getting cold.
+? And what's the rag's name?
+N: Button. I mean, nothing. Rags don't have names. Kupo.
+@ charla c03 cuando=dia
+N: Forge schedule. Breakfast. Nails. Second breakfast. Hinges. Lunch.
+M: And after that?
+N: Letting lunch settle. Delicate stage. Then a snack, and a bit of iron.
+M: What if there's an urgent order?
+N: I do it chewing. Once I delivered a shield with a bite out of it.
+M: Did they complain?
+N: Came back for another just like it. Said it frightened people.
+@ charla c04
+N: Been past the post office? The mailbox is wearing a scarf. Stripes.
+M: Yes! It looks so good! Who do you think did it?
+N: No idea. Someone with time on their paws. Steady grip. Decent wool.
+? It must have been Momimo
+N: Him? He knits so loose his notes would fall through. I'd guess. I know nothing about it.
+? The stripes are a bit crooked
+N: Crooked? Where? Which ones? ... I don't care. The ones by the edge?
+? Was it you?
+N: I work iron. See any wool in here? Don't look behind the door.
+@ charla c05
+N: Moppo wants a faucet in the shape of his face.
+M: Where does the water come out?
+N: That's the trouble. He suggested the nose. I told him to sleep on it.
+? The mouth would be better
+N: Looks like he's spitting. Then again, fewer speeches that way. I'll write it down.
+? The nose is perfect
+N: He'd have a cold forever. Kids would travel for miles to see it.
+? From the crown, like a shower
+N: That's... that's good. You've got a smith's head, {m}. Hard, with ideas inside.
+@ charla c06
+N: Let's play something. Whoever stays quiet longest wins.
+M: Okay! I'm the best in the world at this! One time I almost made it to the end!
+N: ...
+? ...
+N: ... ... Fine. A tie. Nobody's ever tied me before.
+? Have we started yet?
+N: Yes. And you've lost. Lightning fast. That's a town record.
+? I smell stew!
+N: Where? ... That was cheating. Good cheating. Kupo.
+@ charla c07
+N: Mogtaro brought me his sword yesterday. Said it had dragon blood on it.
+M: Real dragon blood?
+N: I sniffed it. It was jam. Fig.
+M: He fought a fig?
+N: Turns out he butters toast with it. On a mountaintop. Then it was a hilltop.
+M: And in the end?
+N: In his kitchen. I sharpened one edge for dragons and left the other for figs.
+@ charla c08 cuando=lluvia
+N: There are three leaks in this roof. I'm not fixing them.
+M: Why not? You fix everything!
+N: Listen. Bucket, saucepan, helmet. Plink, plonk, clonk. They keep me company.
+? It needs a plate that goes splat
+N: Put that tray down. There. Bit to the left... Kupo. Now that's an orchestra.
+? Momimo would pay to hear this
+N: He came by. Cried, clapped for a bucket and asked it for an autograph. No reply.
+@ charla c09
+N: Marta has a name because she earned it. The tongs haven't.
+M: What did the tongs do?
+N: Pinched me. In an area. I won't say which.
+? Call them Nipper
+N: Nipper. Sounds like a pirate. Suits that old brute.
+? Forgive them, they're young
+N: They're thirty years old. But fine. I'll oil them today. No eye contact.
+? Did they get your pom?
+N: ... Visit's over. I'm joking. But don't tell anyone.
+@ charla c10 cuando=noche
+N: Look up. All that is sparks.
+M: The stars?
+N: Somebody hammered too hard, long ago. And never swept up.
+M: What a mess! And nobody told them off?
+N: You'd have to go up and ask. I'm too heavy. You've got wings.
+M: My wings go as high as the cookie shelf.
+N: Then you're more use down here than up there.
+@ charla c11
+N: This is my favorite nail.
+M: It looks just like the others.
+N: That's what I told it. But I bent it, straightened it, bent it again. Twelve times. Still here.
+M: So what's it going to hold up?
+N: Nothing. It's retired. Lives in this tin, with a window view.
+M: Good afternoon, Mister Nail.
+N: He's chatty today.
+@ charla c12
+N: This anvil came by mail.
+M: Pomkin brought it? Flying?
+N: Not flying. Rolling. Downhill. Shouting that it was urgent.
+? Was it on time?
+N: Eleven minutes early. Came in through the wall. That's why there's a window there.
+? How did Pomkin end up?
+N: Asking me to sign. Flat on his back, receipt in the air. A professional.
+@ charla c13 amistad=1
+N: Pukla says nobody can finish his big pot alone.
+M: The one the chicks use as a swimming pool?
+N: That one. I said, challenge accepted. He said it was a warning.
+? You can take that pot
+N: I can. I was halfway through when he brought out a second pot. He plays dirty.
+? You'll get a tummy ache!
+N: Already did. Pukla cured me with soup. I had three helpings. I think he won.
+? Can I help?
+N: You carry the napkin, {m}. It's the most trusted position on the team.
+@ charla c14 amistad=1 cuando=invierno
+N: Kupalo came in today to ask about a hinge. Two hours.
+M: Was it that complicated a hinge?
+N: There was no hinge. He was cold. Then Pomkin, asking about a screw.
+M: And did he have a screw?
+N: He had blue ears. Then Moppo came to inspect the fire. Very closely. With a blanket.
+M: I came to ask about a... um... nail?
+N: Sure. Sit there, that's the warm spot. And you don't need to invent a nail.
+@ charla c15 amistad=1
+M: There's a plush bunny here with a bandage on its ear.
+N: He's a customer.
+M: A customer?
+N: I repair things. Its ear broke. It's a... soft weld.
+? Will he be okay?
+N: Yes. Rest tonight. Tomorrow he can sit up. He was very brave.
+? And how did he pay you?
+N: By looking at me like that. With those eyes. Kupo, you have no idea.
+@ charla c16 amistad=1
+N: I made a weathervane. For Mogtaro's roof. Shaped like a chicken.
+M: But Mogtaro's terrified of chickens...
+N: I know that now. Nobody told me. He's been using the back window for two days.
+? Turn it into a dragon
+N: Good idea. A dragon he'd wave to every morning. Stick some horns on, done.
+? Give it a tiny hat
+N: A fancy chicken. Worse. He'd still be scared, and underdressed too.
+? Keep it yourself
+N: It's on my roof already. Always points to Pukla's. That's not the wind. That's me.
+@ charla c17 amistad=1
+M: Mogferro, there's pink thread stuck to your apron.
+N: It's wire.
+M: It's soft.
+N: Ripe wire.
+M: And there's a green one. And a yellow one with glitter.
+N: Order for Momimo. It's... chainmail. Party chainmail.
+M: I want party chainmail!
+N: What size? I mean. No. I don't make that. What's your neck measure?
+@ charla c18 amistad=1
+N: I dreamed the anvil was a ham.
+M: What a lovely dream!
+N: Awful. I had an order to finish. Every time I hit it, it smelled better.
+? Did you eat it?
+N: All of it. Woke up biting my mattress. Had straw in my teeth till noon.
+? What was Marta?
+N: A loaf of bread. She was looking at me. I apologized to her today, just in case.
+@ charla c19 amistad=1
+N: Relikupo took a rusty hinge out of my trash.
+M: What for?
+N: The museum. He wrote it a label: "Melancholy hinge. Tormented maker."
+M: Are you the tormented maker?
+N: I'd skipped my snack that day. He says it shows in the rust.
+M: Are you going to go see it?
+N: I went. Oiled it when nobody was looking. Couldn't stand hearing it suffer.
+@ charla c20 amistad=2 cuando=verano
+N: Pukla's banned me from getting in his icebox.
+M: Getting in? Your whole body?
+N: It was hot. It was me, a cheese and some peace. He found me asleep, hugging a melon.
+? What about the melon?
+N: He let me have it. Said he couldn't serve it now, it was in love.
+? Let's cool off at the fountain
+N: If I get in, the water gets out. Moppo would issue a decree. Just our feet. Come on.
+? You could turn off the furnace
+N: ... The things you say. Sit down. That's the heat talking.
+@ charla c21 amistad=2
+N: First thing I ever forged was a spoon. Came out crooked.
+M: Very crooked?
+N: It could serve soup around a corner. I threw it out three times. Went back for it three times.
+? Where is it now?
+N: Museum. Relikupo labeled it "Spoon, late yesterday". Dusts it more than I dust my house.
+? Would you eat with it again?
+N: Every year, on my birthday, I get to borrow it. I spill everything. Tastes wonderful.
+? I want a spoon like that
+N: Crooked? I can't make them anymore, {m}. I try and try. They come out straight.
+@ charla c22 amistad=2
+N: Kupalo tied twelve nuts to my pom. The metal kind. To see how much it lifts.
+M: How much does it lift?
+N: With twelve, it floated. Twenty, it stopped. Twenty-one, I dropped them on my foot.
+? Did he discover anything?
+N: That it floats less after a meal. So I got serious and helped science by eating all afternoon.
+? I want to try with mine!
+N: Start with a washer. A small one. And sit down, in case you take off when it's removed.
+@ charla c23 amistad=2
+N: Momimo came by one night. Lost his voice. Had a concert next day.
+M: Poor thing! What did you tell him?
+N: Nothing. I gave him a nail.
+M: A nail?
+N: Hammered it in by the second row. Told him: sing to that one, it has no opinions.
+M: Did it work?
+N: Three encores. At the end he bowed to the nail. The audience was very confused.
+@ charla c24 amistad=2
+M: What are these two long metal sticks?
+N: Skewers. For kebabs.
+M: But there's half a sleeve hanging off them.
+N: It's a... sleeve kebab.
+? Teach me to make kebabs?
+N: Someday. Not today. I'm counting stitches... tomatoes. You'll make me lose my place.
+? That's a gorgeous color
+N: Yeah? It was that or the mustard. ... The kind you spread. On the kebab. Kupo.
+@ charla c25 amistad=3
+N: Fine. You know already. They're not rags. They're not customers. They're plushies.
+M: I KNEW IT! How many do you have?
+N: The ones at home are easy. Button, Rivet, Lady Bolt, Biscuit. Then it goes on a while.
+? They're a beautiful family
+N: Lady Bolt's in charge. Biscuit won't sleep without a light. I just provide the roof.
+? Why were you hiding it?
+N: A smith who looks like an ogre, holding a bunny. They'd take away my beard. If I had one.
+? Can I hug one?
+N: Rivet. He's got strong seams. But warn him first, he's shy. Some of us are.
+@ charla c26 amistad=3 cuando=noche
+N: Some nights I can't sleep. I hear loose things around town.
+M: Loose things? Ghosts?
+N: Worse. Screws. A sign that swings. A shutter. I go out in my slippers and tighten them.
+? Next time I'm coming with you
+N: You bring the lantern. I bring the oil. Hot chocolate after. No loud slurping.
+? Does anybody know?
+N: The owl. And Relikupo, who saw me in my tasseled nightcap and filed me under "apparition".
+@ charla c27 amistad=3
+N: I got sick once. Fever. You could have fried food on my forehead.
+M: Did you?
+N: Just the one egg. Pukla planted himself here with broth. Three days. Scolded me every four minutes.
+M: That means he loves you a lot.
+N: When I got better I made him a ladle. Left it at his door. Didn't say who from.
+M: Did he figure it out?
+N: Don't think so. Uses it daily and yells: lovely weight, who was the big lump? See? No clue.
+@ charla c28 amistad=4
+N: Give me your paws. Here. Needle, needle, wool. It's not a kebab. It's knitting.
+M: You're really going to teach me?
+N: My grandmother taught me. In, around, pull. If you're cross, it comes out tighter.
+? Look, I made a knot!
+N: That's a knot, all right. A beauty. We'll leave it. It'll be a button on something.
+? Was your grandmother patient?
+N: She'd undo my rows at night and redo them just the same. I thought I was getting good.
+? I think I knitted my paw in
+N: I did that with my belly once. Don't move. I'll get the scissors and some cheese.
+@ charla c29 amistad=4
+N: Didn't swing the hammer once yesterday. All day.
+M: Did something break? Were you sick?
+N: A chick fell asleep on the anvil. It was warm. The anvil. The chick was too.
+? What about your orders?
+N: Put up a sign: "Closed due to chick". Nobody complained. They tiptoed in to look.
+? So what did you do all day?
+N: Held the door so it wouldn't creak. Eight hours. I'm sore today from all that hush.
+@ charla c30 amistad=5
+N: Shut the door. Sit. I'll say it once, and fast. The scarves around town. It's me. All of them.
+M: The mailbox one? The lamppost one? The one on the scarecrow?
+N: At night the town goes still and looks cold to me. Lampposts worst of all. So skinny.
+N: Then I hear everyone guessing who it is. And I laugh in here, with the door shut.
+? Who else knows?
+N: Pomkin. Caught me up on the mailbox before dawn. Hasn't told a soul. It must hurt.
+? Your secret's safe with me
+N: I know. You've been spotting wool for weeks and never told on me. Next one's your size.
+@ historia 1 inicio
+N: Close the door. No. Gently. Like that.
+N: I've got a delicate job on. For a friend. Don't ask who.
+M: Is your friend made of metal?
+N: ... She's someone I trust.
+N: I need minerals, {m}. The ones that poke up around town, in the grass.
+N: The ones in my drawer sound hollow. Find me some that ring like a bell.
+@ historia 1 espera
+- Any minerals? Look around town. They pretend to be asleep.
+- Still short of minerals. My friend's waiting. She's more patient than I am.
+@ historia 1 fin
+N: Let's see. This one sings. This one smells of storms. This... is a potato. I'm keeping it too.
+M: Now will you tell me who your friend is?
+N: Come closer. Here, by the handle. See that little line?
+M: It's Marta! She's cracked!
+N: Keep your voice down. I haven't told her yet.
+N: I'll melt this into new steel. Come back soon, {m}. I don't like looking at her on my own.
+? Tell Marta. She can already feel it.
+N: ... Could be. She's been quiet for days. Well, she's always quiet. But a different quiet. I'll tell her.
+? I'll help you hold her.
+N: Careful, from underneath. Like that. Here, there's metal left over. Helping to hold is a trade too.
+@ historia 2 inicio
+N: The steel's melted. Next it needs tempering. And look. Look at my paw.
+M: It's shaking a little.
+N: It never has before. Not even with that cauldron that weighed as much as Moppo in a cape.
+N: Marta can't strike. Any other hammer, I lose the beat. I need to hear it from someone.
+M: From me?
+N: Temper a piece here at the forge. Any one you like. I'll listen and not interfere. Much.
+@ historia 2 espera
+- Temper a piece at the forge. I'll bring the ears. The sandwich is also mine.
+- The beat, {m}. I need to hear that beat. Go to the anvil when you're ready.
+@ historia 2 fin
+N: Tap, tap, breath, tap. Did you notice? You breathe in right before the good one.
+M: That's because I'm scared of hitting my paw.
+N: My grandmother breathed like that. Different tool. Thinner.
+M: Did your grandmother work iron?
+N: Another day. You gave me back the beat. I'm tempering the new head right now.
+N: Look. Steady paw. Here, half my sandwich. Half, all right? I'm watching you.
+? Momimo likes hearing you work.
+N: Momimo? Me? ... Tomorrow I'll open the window. A bit. So it carries better.
+? Your grandmother breathed before every stitch too.
+N: Yes. You could hear it. I used to fall asleep to it. Here. Don't make me talk more, the iron's getting cold.
+@ historia 3 inicio
+N: The new head's done. I haven't put it on her.
+M: Why not?
+N: You don't get to know steel on a workbench. You get to know it on a bad day.
+N: Your piece and this one were tempered in the same bucket. They're cousins.
+N: Go adventuring and win some fights. Then tell me how it sounded.
+M: What if it sounds wrong?
+N: Then you run, and we have dinner here. I can make more steel. I can't make more of you.
+@ historia 3 espera
+- Win those fights and keep an ear out. I need to know if it goes clonk or clank.
+- Not yet? I've swept the forge four times. I'm not worried. I'm sweeping.
+@ historia 3 fin
+N: Tell me. Slowly. How did it sound?
+M: First, clonk! Then, clonk! And then the monster said sorry and went home.
+N: Clonk or clank? This matters.
+M: Clonk. Nice and round. Like Pukla's pot after you've emptied it.
+N: That's it. That's the sound. Then it'll hold.
+N: The hard part's left. Not today. Today I'm going to sit with her a while, just as she is.
+? I'll stay with you a while.
+N: There's another stool. It's been there since you first came. I didn't tell you. Sit.
+? I'll leave you two alone. See you tomorrow.
+N: Tomorrow. Good. Take this. And keep your back straight, you're bending from carrying other folks' things.
+@ historia 4 inicio
+N: She's got her new head on. Hits well. Better than ever.
+M: Then why is your pom so droopy?
+N: I don't recognize her. She's shiny. The notch from my first anvil is gone. And the soup stain.
+N: I pick her up and call her ma'am, {m}.
+M: One thing's steel with another thing's face! But you do that every day!
+N: ... With other folks' helmets. With my own, I'm scared of ruining it.
+N: So show me. Fuse the looks of two pieces at the forge. If yours turns out nice, Marta's next.
+N: First drop by the museum. Relikupo has a drawing of Marta when she was young. The real one. Ask to see it.
+@ historia 4 espera
+- Two pieces. One brings the muscle, one brings the face. Fuse them at the forge and we'll see.
+- Marta and I are still being formal with each other. Hurry. It's very awkward.
+- Relikupo keeps the drawing in a drawer. The third one. Ask. I don't dare look at it yet.
+@ historia 4 fin
+N: I was shaking all over and did it anyway. Come here. Look close.
+M: The notch! The soup stain! It's Marta!
+N: New steel, same old face. I took one swing and out it came: good morning, Grandma.
+M: Marta was your grandmother?
+N: She knitted. Said a stitch and a hammer blow are the same. One. Then another. Never mind the clock.
+N: Here. I made it myself. Don't open it in front of me, my eyes will rust.
+N: One more thing. Marta says you can hold her. Once. Both paws. There... Just like that, kupo.
+? We could hang Marta's drawing here.
+N: ... By the anvil. Where the fire reaches. Yes. I'll go and ask Relikupo. With bread. You're coming.
+? Good morning, Marta. I'm {m}.
+N: She says she knew that. That you've got a good paw. Here, from her. And from me, but mostly from her.
+
+@ historia 1 paso 2
+N: Five. Good. Put them on the table. No rush. Now, hush.
+N: One of these is the right one. The others are pretty. Not the same thing.
+
+@ historia 1 acertijo
+N: I give each one a tap. Which do you keep, to mend a friend?
+? The one that takes a while to go quiet.
+N: That one. The one still ringing when you've stopped hitting it. You can count on that one. Good ear.
+? The shiniest one.
+N: Shiny. And it snaps the first winter. I've known folks like that. Again.
+? The fattest one.
+N: That's for holding the door. Good door, mind you. Listen again.
+? The loudest one.
+N: It's loud because it's hollow. Like Mogtaro on a Monday. Listen to the end, not the hit.
+
+@ historia 1 eco
+- I told Marta about the crack. She made no sound. Then she went "ting", very softly. Took it well.
+- That day you helped me hold Marta. Not everyone puts a paw underneath. I remember.
+
+@ historia 2 paso 2
+N: I heard it. Tap, tap... and then something. There's a gap in the middle. I don't know what it is.
+N: Momimo knows about gaps. Calls them "rests" and charges for them. Ask what you do in there.
+
+@ historia 2 habla 2
+N: In the rest? Oh, {m}, everything happens in the rest! It's when the audience remembers to breathe.
+M: And whoever's doing the hammering?
+N: That one first of all! Without a breath it's not music, it's moving day. Tap, tap... aaah... tap.
+N: Tell Mogferro it's beautiful. I hear it from my house and I never ask for it to stop. Which is saying something.
+
+@ historia 2 eco
+- I open the window when I shape the iron. Momimo sings over it. We don't match at all. We do it every day.
+- Yesterday I fell asleep in the forge. I could hear someone breathing. It was me. But it sounded like her.
+
+@ historia 3 paso 2
+N: Twelve. Not bad. Sit down. Not on that bench, it wobbles.
+N: That's the trouble. I'm not putting Marta's head on at a bench that wobbles. I need four stones. Flat ones.
+M: Will ones off the ground do?
+N: Ones off the ground are best. They're already used to bearing things.
+
+@ historia 3 eco
+- The other stool's taken your shape. Sags a bit on the left. Don't fix it.
+- That night alone I told Marta half my life. She knew the other half, she was there.
+
+@ historia 4 habla 1
+N: A drawing of Marta? Yes. It isn't on display. I was made to promise there'd be no label.
+M: It's a lady knitting! And there's a hammer beside her.
+N: She knitted, and whenever the wool put up a fight she gave it a very stern look and picked up the hammer. She never had to use it.
+N: Look at the handle. The notch. The stain. Write them down, {m}. Mogferro thinks nobody else remembers them.
+
+@ historia 4 paso 2
+N: You saw it? Was the notch on the right? ... On the right. Good. I hadn't made it up.
+N: Then to the forge, {m}. Fuse the looks of two pieces. Show me you can change the inside and keep the face.
+
+@ historia 4 eco
+- Marta's drawing is by the fire. It moves a little when I hammer. Looks like it's nodding.
+- Marta's been asking after you. Well. I have. But I do it in her voice, it's less embarrassing.
+
+@ recado_rastro
+- {o}. Missing. There are tracks. I step hard, I'd break them. You step well, {m}. Follow them.
+- Somebody took {o}. I'm not angry. Well. A bit. The tracks start over there. Bring it back and we'll say no more.
+
+@ recado_reparar
+- I leaned on it. Just leaned. And it broke. {c} would make it firm. You do it, I'm leaning a lot today.
+- Something's broken out there. I can hear it from here. Broken things make noise, {m}. Take {c}.
+
+@ recado_esconder
+- Three little ones. Hidden. I don't fit behind the trees to look. You do.
+- I play hide and seek with the kids. They always find me. I never find them. Help me, I've got their snack.
+
+@ recado_caliente
+- Fresh bread for {v}. It burns. It has to arrive burning. Cold bread is just a brick with good intentions.
+- Forge soup for {v}. I heated it on the coals. Run, forge heat leaves without saying goodbye.
+
+@ recado_trueque
+- {v} has a file of mine. The good one. The price is {c}. Seems steep. But it's the good one.
+- Take {c} to {v} and you'll get some rivets. Count them. It's not mistrust. I just like it when they're counted.
+
+@ testigo
+- I saw something. Wasn't going to say. But if it's you asking, that's different.
+- Sit down. I don't talk much, so it comes all at once.
+
+@ confiesa
+- It was me. There. That was heavier than the anvil.
+- Yes. Me. I tried tiptoeing. I can't. Never could.
+
+@ niega
+- No. Not me. If it had been me, there'd be a broken door.
+- Wasn't me. I was with Marta. She won't say anything, but I was.
+@ historia termas 1
+N: ...
+M: ...
+N: Good water.
+M: Very good.
+N: Now that's a conversation. People overcomplicate it.
+@ historia termas 2
+N: Left Marta on the edge. Hammers don't swim.
+M: Does she mind?
+N: She's in the sun. Good for the handle.
+M: Hello, Marta!
+N: She heard you. She's in a good mood today.
+@ historia termas 3
+N: At the forge, water is what stops the iron burning.
+M: Do you come here to stop burning too?
+N: Hmph.
+N: ... Yes. Don't tell anyone.
+M: Tell anyone what?
+N: Exactly. Good moogle.
+@ termas
+- Shoulders. Creaking. Good sign.
+- That duck's well made. One piece. Clean edges.
+- Don't talk now. I'm listening to the water.
+- Forty degrees. At the forge we call that winter.
+- Smells of wet stone. I like wet stone.
+- Staying a while. A long one. Don't say I said so.
+@ charla c31 cuando=termas
+N: The pipes at the hot springs. I made them.
+M: I didn't know it had pipes!
+N: If they're made right, nobody knows they're there. That's the trade.
+? Well, now I know
+N: Hmph. That makes two of us. Two's enough.
+? They're beautiful pipes
+N: You haven't seen them. ... Thanks, though. They are.
+@ charla c32
+N: Iron gets tired too. Bend it too much and it snaps.
+M: What do you do then?
+N: Warm it slowly. Leave it alone. It comes back stronger.
+? Am I made of iron?
+N: You're made of wool. But the leaving-alone part still applies.
+? When do you ever stop?
+N: When Marta feels heavy. She tells time better than I do.
+@ historia picnic 1
+N: I made the basket.
+M: But it's wicker!
+N: I know. Don't tell the iron.
+M: It's beautiful.
+N: Hmph. Eat. The bread's getting cold.
+@ historia picnic 2
+N: Marta has her spot. There. In the shade.
+M: Shall I set her a plate?
+N: ...
+N: A small one.
+M: And a napkin?
+N: You're good people, {m}.
+@ picnic
+- Grass doesn't make noise. That's nice.
+- That knife's mine. Cuts the cheese without waking it.
+- Don't know what you're meant to say at picnics. Well. That.
+- A cloud. Looks like an anvil. They all look like anvils.
+@ historia hoguera 1
+N: A story. All right. There was a piece of iron that wouldn't bend.
+M: Why not?
+N: Pride. I hit it a thousand times. Nothing. I sat down next to it, tired.
+M: And then?
+N: Fell asleep. The fire kept going. By morning it was soft.
+M: What does it mean?
+N: Sometimes you don't hit harder. You just stay. The end.
+@ historia hoguera 2
+N: Some nights there's hammering in the forge. It isn't me.
+M: Who is it?
+N: Ting. Ting. Ting. I got up. All dark. Marta wasn't on her hook.
+M: Marta walks by herself!
+N: She was on the floor. Next to her, a finished horseshoe. Best I've ever seen.
+N: Never asked. I leave the fire lit on Thursdays. Just in case.
+@ hoguera
+- Good fire. Dry wood. You did well.
+- I know this heat. The kind that asks for nothing back.
+- Hmph. Another story. Any story. I'm in no hurry.
+- I made the sticks. Fine point. Nobody loses a marshmallow on my watch.

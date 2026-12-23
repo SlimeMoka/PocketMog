@@ -18,6 +18,7 @@ public static class BugPainter
     public static void Draw(Vg v, BugDef b, float t, float move = 1, bool silhouette = false)
     {
         v.Scale *= Size;
+        v.Flat |= silhouette;
         var p = new Pen(v, b, t, move, silhouette);
         switch (b.Shape)
         {

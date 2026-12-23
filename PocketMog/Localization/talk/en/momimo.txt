@@ -1,0 +1,860 @@
+@ hola
+- {m}! You came in right on time. On time for what? For coming in! What an entrance.
+- My audience! Small in number today, but of extraordinary quality.
+- Tra la, tra la... Oh, hello! You caught me mid-chorus.
+- This meeting is titled "Two Moogles and a Coincidence". It's a ballad.
+- A sight for sore eyes, {m}! And your ears needn't be jealous, their turn's coming.
+- What a joy to see you near! I nearly sang from ear to ear. ...That rhymed. I didn't mean it to.
+- Hello, hello, hello. The first was a sound check, the second a warm-up, and the third is for you.
+- Hello! I'm resting my voice. CAN YOU TELL? You can tell, can't you?
+- A spotlight for {m}, please! No spotlight? Then stand where the light is.
+- You've caught me between two sighs. I can squeeze you in for three.
+- {m}! I'd take a bow for you, but the last one kept me down there until Wednesday.
+- Shaking, me? I'm not shaking, I'm vibrating. We artists vibrate. Hello.
+- La la laaa... Wait, let me sing that again with your face in front. See? Better. Much better.
+- At last, someone with an ear for music! Two of them, in fact. Such luxury.
+- Kupo sharp, {m}. It's like a regular kupo, but it goes on until I run out of breath.
+- I've just said hello to a lamppost thinking it was you. It was rather cold. You're much better.
+
+@ hola_manana
+- Good morning. My voice is still in its bathrobe, don't look.
+- The sun's up! With no rehearsal, {m}, and such a well-rounded performance.
+- This morning I gargled in three acts. The second one went down the wrong way.
+- "Toast in C Major", first performed in my kitchen today. It crunched right on the beat.
+- The birds started without me. At five o'clock. You don't do that to a colleague.
+- Good morning. We artists don't rise early. We go to bed terribly late and bluff.
+
+@ hola_tarde
+- Good afternoon, {m}. The afternoon is one long intermission, with snacks.
+- What light! Stand there. No, there. Perfect. Now say "good afternoon" as if you'd survived a shipwreck.
+- I've had a rehearsal nap. The real one comes later.
+- Night is hours away and I can hear the curtain warming up already. It creaks in A, the old pro.
+- I've had a song stuck all afternoon. Really stuck: I spilled honey on the sheet music.
+- Said the afternoon to the rose... and I don't know what else it said, because I got hungry. Hello, {m}.
+
+@ hola_noche
+- Good evening. At this hour even the silence is in tune.
+- The night, {m}! The only one who wears more sequins than I do.
+- Shh. The crickets are in the second movement, and the one on the left is very touchy.
+- Good evening. I have a "Lullaby for the Not at All Sleepy". It lasts as long as your yawn.
+- The candles go out, one, two and three, and what lights up instead is me. A rhyme! They just fall out.
+- The moon comes on at a different time every night and nobody minds. I'm three minutes late and there's muttering.
+
+@ hola_amigo
+- There you are! My row one, my center seat, my {m}.
+- I can hear you coming from far away. You walk in three-four time, like a waltz.
+- I've composed something with you in mind. It's nine seconds long, but oh, what nine seconds.
+- I don't warm up my voice to talk to you, {m}. You get it cold. Nobody else gets it cold.
+- {m}! I don't do the grand entrance for you. I do the little one, the real one. Hi.
+- Today my audience was one single person, and they weren't here. And now they are! End of drama.
+- On days when you're away, the applause all comes out in a minor key.
+- I saved you the last cookie from my dressing room. It's bitten, but only from nerves. From hunger, I mean!
+- Hug me gently, I've got a high note in here that hasn't closed yet.
+- I tried singing to your empty seat. It's polite, but it doesn't laugh in the right places.
+- I have a special whistle just for calling you. So far, Pomkin has turned around twice.
+- You and I don't need a curtain, {m}. You've even seen my bedtime bangs.
+
+@ lluvia
+- Hear that? It's raining in six-eight. And without a conductor!
+- Rain always claps, {m}. Even on days when I don't sing.
+- It's called "Umbrella for Two", and in the second verse it turns inside out.
+- When it's damp my piano gets wistful, and the middle key refuses to come up.
+- A sudden shower, no crowd in sight... See? Soaked to the skin, I still rhyme all right!
+- Thunder is a bass drum that won't follow the score. I gave it its cue and it came in late.
+
+@ primavera
+- Spring always starts off out of tune, like all the greats. Give it a week.
+- There's a blackbird who steals my endings. He improves them, the scoundrel.
+- I sneezed in the middle of an aria and they shouted for an encore. Of the sneeze!
+- I'm working on my floral repertoire: "Hay Fever and Other Passions". You sing it with a hankie.
+
+@ verano
+- In this heat the notes stretch all by themselves. Yesterday a C lasted me until dinner.
+- The cicadas have done the same song for a month and they always sell out. I don't get it.
+- I've been fanning the piano. It hasn't fanned me back, not once.
+- "Watermelon in A Major". Two little taps and it tells you if it's ripe. What an instrument!
+
+@ otono
+- The leaves fall and nobody claps. So I follow along behind, telling each one "bravo!"
+- Autumn is one very long goodbye in gorgeous costumes. I feel thoroughly understood.
+- I practice percussion by stepping on dry leaves. Yesterday's solo ended in a puddle.
+- The wind sneaks into the theater without paying, {m}, and leaves before the end whistling something else.
+
+@ invierno
+- Today my voice comes out as little clouds. At last, people can see what I'm singing!
+- "My Paws Are Frozen", a bolero. You dance it in small hops, out of necessity.
+- Snow makes an excellent audience: it doesn't cough, it doesn't whisper, and it settles right in.
+- I have three scarves on: one for outdoors, one for rehearsal, and one so people ask about my scarves.
+
+@ calle
+- I'm out for a stroll so I can be seen. So far I've been seen by one pigeon. Very attentive.
+- I'm looking for inspiration. If you step on it, do shout.
+- This street has divine acoustics. Yoo-hooo! See? There's Moppo peeking out already.
+- I've signed three autographs today. Two were Pomkin's delivery slips, but I added a dedication.
+- I'm composing with my feet: "Neighbor Strolling for No Clear Reason", a slow march.
+- How's my walk? Natural? I've been rehearsing the natural walk for days.
+- Pomkin just overtook me in three notes: whee, whee, whee. The boy had melody.
+- Tell me, {m}, is this my good side? Whichever it is, so is the other one.
+- I went out for bread and I'm coming back with a chorus. It won't fill you up, but it won't go stale.
+- There's a door that squeaks in B flat, and I've been opening and closing it for a while. It isn't my door.
+- Don't look now, but I think that shrub has recognized me.
+- I came out humming, and now two cats and a duck are following me. I seem to be growing a choir.
+- I'm taking the long way to the theater. To arrive with mystery, not to put it off. What an idea!
+- The breeze, the street, the clouds sailing by... I just came to stretch, and I rhyme! Oh, why?
+
+@ casa
+- Come in and stand in the middle. It's where everything sounds best. And where you can see me best.
+- The ceilings are high because of my top notes. The old one has a crack shaped like an F.
+- Don't step on the red carpet. Well, do step on it. But step with meaning!
+- That mirror always agrees with me. It's my favorite critic.
+- I'd offer you the sofa, but it's taken up by some sheet music and half a nap.
+- I keep every flower that was ever thrown at me. And one tomato. It dried beautifully, that tomato.
+- This is where I compose, this is where I suffer, and this is where I snack. It's all the same chair.
+- If you hear banging on the wall, that's someone calling for an encore. I've read it that way for years.
+- My music box knows only one song and has never once apologized for it. I admire her.
+- Tea with honey? The first spoonful is for the voice. The second is for the drama.
+- Careful with the piano, {m}. Lean on that corner and it strikes up a polka by itself.
+- I sing without nerves at home. Same as at the theater, I mean, since I don't have any there either.
+
+@ actividad
+- Today's concert is about to start. Stay, {m}. Without you it's just a gentleman shouting.
+- Showtime, showtime! There's a solo today so long that I've put a chair in the middle.
+- Coming to the concert? There's room in front, at the back, and in my heart, which has balcony seating.
+- Sit wherever you like. But in row one. But in the center. Wherever you like.
+- Today I enter from the left. Last time I came in from the right, and there was a wall.
+- If you see me gazing at the ceiling, that's emotion. I'm not counting beams. There are fourteen.
+- On today's program: a sad one, a happy one, and one called "Depends How You Look at It".
+- The curtain rises by itself if you look at it lovingly. Or if you pull the rope, when there's a rush.
+- I'm perfectly calm. This? It's a glass of water. It always trembles, it's a very sensitive glass.
+- You tune your ears, {m}, and I'll tune the rest. Applause at the end. Sighs whenever you like.
+
+@ actividad_hecha
+- The curtain has fallen for today. Rail and all: it's on the floor. We'll hang it up tomorrow.
+- I've sung the lot. I've got half a note left, and I'm keeping it for emergencies.
+- The show's over, but if you clap again I'll act like I wasn't expecting it.
+- More tomorrow. Today my throat is titled "Sandpaper in G Minor".
+- The theater is asleep, {m}. If you get up close, you can hear the third seat snoring.
+
+@ cotilleo
+- Pukla gives me soup before I sing and soup after. That's why I'm a tenor with such good stock.
+- Pukla bangs his ladle on the pot and says it's to shake off the drips. It's a cha-cha, {m}!
+- Mogtaro ended up on my stage mid-show. He was looking for the exit. He got more applause than I did.
+- I wrote Mogtaro a hero's anthem with a cock-a-doodle-doo in the middle. He's yet to hear the end.
+- Kupalo corrects my lyrics. Where I put "a thousand stars" it now says "roughly two, depending on the night".
+- Kupalo always claps in the quiet bit in the middle. Then he apologizes, and that's even louder.
+- Pomkin asked me for a short song. I wrote him one of eleven seconds, and he left at eight.
+- I asked Pomkin if the postcards ever mention me. He said "I don't read them" and smiled. He smiled, {m}!
+- Moppo has commissioned an anthem. His name comes up thirty times, and the village's, half a time.
+- Moppo wears a crown to the theater and ducks so the ones behind can see. Don't tell him I know.
+- Mogferro claps twice and that's that. Boom, boom. On the second one, a spotlight fell down.
+- I offered Mogferro a duet for voice and anvil. "Marta doesn't work nights," he said. Such respect for an artist.
+- Relikupo has my first concert program on display: "Paper with stains of genius". They were coffee.
+- Relikupo asks me to sing softly in the museum. He says my high notes stir up the dust.
+
+@ adios
+- I leave the way the great voices do: little by little, coming back three times to bow.
+- Goodbye, {m}! ...Goodbye! ...There, that was the encore.
+- Don't say goodbye, say "to be continued". It draws a much bigger crowd.
+- This farewell is titled "Come Back Soon, I've Got Cookies".
+- Go now, I'm about to cry, and crying prettily without rehearsal is terribly hard.
+- Farewell, my audience. Please leave in an orderly manner and don't push yourself.
+- May a good tune go with you. If it's a bad one, hum it louder.
+- And off goes {m}, down the winding lane, leaving behind a sweet refrain... I wasn't trying to rhyme!
+- I'll wave you off with my handkerchief. It's a napkin, but from far away you'd never know.
+- And the curtain falls! Picture it. Red, with tassels. Beautifully fallen.
+- Until the next show, {m}. It could be in five minutes, my diary's empty.
+- Go, go. I'll count to three and gaze into the distance with great feeling.
+
+@ repetida
+- Another encore! You've asked for more today than the whole theater did all winter.
+- I'm out of anecdotes, {m}. I'm starting on other people's, with the names changed.
+- This isn't a chat anymore, it's a tour. Tomorrow we play the other side of the street.
+- Shall we go on? We shall. "Conversation in A Major, with Variations". We're on the variations.
+- I've talked so much today that my voice has asked for its own dressing room.
+- I've told you this one, haven't I? Well, now with gestures.
+- Stay, {m}. I've got nothing left to say, but I can hum it.
+- You know my lines better than I do by now. If I go blank, just carry on.
+- We're like one of those songs that end, and end, and then end again. Ta-da. ...Ta-da.
+- You've come back so often that I'm putting you in the cast. "{m}, in the role of {m}".
+
+@ regalo_encanta
+- Hold me, {m}, I'm going to faint! No, wait, hold the present first.
+- Bravo! Bravissimo! Bring out whoever chose this! It was you? Then come out again!
+- This deserves an aria. "Oh, Marvelous Thing I Did Not Expect", act one.
+- I'm going to cry in three-four time. One... two... Oh dear, I came in early.
+- I want it in my dressing room, on my stage and in my portrait! In that order, {m}.
+- I've had flowers thrown at me, and I've had a tomato. But something like this, handed to me? Never.
+- You've left me speechless, kupo. And believe me, others have tried.
+
+@ regalo_gusta
+- How lovely of you! It has rhythm, it has color, and it doesn't prickle like some bouquets.
+- Beautiful, {m}. It needs a title and a spot. The title first.
+- I like it enormously. I'm saying it quietly because I mean it.
+- Oh, a gift from my audience. I'm going to act as though this happens a lot.
+- It'll look wonderful beside the piano. The piano will be jealous, but it's good for him.
+- Thank you, thank you and thank you. Verse, chorus and verse.
+- This moment is titled "And It Wasn't Even My Birthday". Thank you, {m}.
+
+@ regalo_normal
+- Thank you, {m}. I can see it as part of the scenery. At the back. In dim light.
+- Ah, how... unexpected. Did you notice how well I did the pause?
+- Very kind. Every great play needs one object nobody can explain.
+- I thank you with a discreet round of applause. Two fingers, like so. Very elegant.
+- I've shaken it and it doesn't sound like anything. The gesture, though, rings lovely.
+
+@ regalo_ya
+- Two gifts in one day! No, no, save that one for tomorrow's show.
+- Hang on to it, {m}. If I get emotional twice today, I'll go on tomorrow with no tears left.
+- I've already used my surprised face today. Give me that tomorrow and I'll premiere a new one.
+- A gift is a solo, not a duet. Bring it tomorrow and I'll give it its moment.
+
+@ recibe
+- A parcel from {v}! Drumroll, please. No drumroll? I'll do it myself, with my tongue.
+- {v} thought of me? Hug me, {m}. Now the parcel. Now another hug.
+- It's here at last, from {v}! I'll open it later, all alone and to suspenseful music.
+- If it's from {v}, it goes on top of the piano, so that everyone who comes in will ask.
+- I must send {v} a thank-you note. An A, I think. A is such a friendly note.
+
+@ invita
+- {v} is asking for me? I'll be there! I'll arrive three minutes late, to give the entrance some sparkle.
+- Tell {v} that I accept, that I'm moved, and that if they need an audience, I'll bring mine.
+- A message from {v}! Say it in a deep voice. Not that deep. There, there.
+- From {v}, how thrilling. Will I have to sing? No? What a rel... what a pity, I meant.
+
+@ perdidos
+- the silver tuning fork
+- the opening-night scarf
+- the comb for my bangs
+- the old baton
+
+@ recado_paquete
+- Take this to {v}, I beg you. With a dramatic pause before letting go, if it's not too much to ask.
+- It's a parcel for {v}. Discreet on the outside. Inside, I've wrapped it all over again, with glitter.
+- I'd hand it to {v} myself, but I get emotional at deliveries and we both end up crying on the doormat.
+- Would you deliver this to {v}, {m}? It comes with a singing card. You're the one who sings it. Sorry.
+
+@ recado_perdido
+- A tragedy in one act! I've lost {o}, and I don't even know on which street.
+- I'm missing {o}, {m}. I was waving my way around the village, and something must have flown off.
+- I can't go on stage without {o}. It's not an excuse. Who said anything about an excuse?
+- Have you seen {o} anywhere? I'm so upset that today I even yawn in a minor key.
+
+@ recado_recoger
+- I need {c} for the scenery. I have plenty of cardboard; now I want something real.
+- Would you bring me {c}? I want to hear them go down a flight of stairs. It's for art.
+- Row two is complaining that row one is prettier, {m}. With {c} I can fix that.
+- I need {c} for a new instrument. I don't know yet if you strum it, blow it or apologize for it.
+
+@ recado_charlar
+- Tell {v} and {w} they're in my new song. I made them both taller, for the sake of the rhyme.
+- Could you warn {v} and {w}? I'm practicing high notes this week. Best move the glasses off the edge.
+- Tell {v} and {w} I must know if they cried the other day because of the song or because of the onion.
+- A message for {v} and for {w}: I forgive the whistling last time, if it was the good kind.
+
+@ recado_pollito
+- My Paissa chick ran away in the middle of rehearsal! I hit a high note and off it went.
+- I was minding a Paissa chick, and fame went to its head. Catch it, {m}, before it goes on tour!
+- Run, run, the Paissa chick's getting away! It cheeps in F, you can't miss it.
+- The Paissa chick saw the door open and left without so much as a bow. Can you catch it?
+
+@ recado_espera
+- Not yet? Perfect, that makes it suspenseful. Suspense looks marvelous on me.
+- Don't fret, {m}. I'll do the fretting, I have the stage presence for it.
+- I see the errand's still in its second act. That's usually the best one.
+- When it's done, come in with a flourish. I'll go "oh!" I've got it all ready.
+- While I wait, I'm composing "Not Yet, but Nearly". I'm up to verse twelve, I'm just saying.
+
+@ recado_gracias
+- Oh! What did you think of that "oh"? I'd been saving it all day. Thank you, {m}.
+- Everybody on your feet! It's only me here, so I'll stand up twice.
+- I knew it! I'd rehearsed two faces, just in case. This is the good one. You'll never see the other.
+- A happy ending, and the whole cast survived. Hardly anybody writes them like that now.
+- Thank you, with my paw on my heart. A little higher. There, that looks better.
+- Your name will be on the poster, {m}. In letters almost as big as mine. Almost.
+- What style, what spirit, a job without flaw! I take off my hat to you, here in my paw. ...I'm not wearing a hat.
+- You've saved the show. There wasn't a show today, but now I feel like one.
+
+@ objeto1
+- I played one key and it sounded good. I played another and decided to quit at the top.
+- Inside the piano there are three pencils, a candy and a note: "Remember to breathe".
+- If I run my paw from end to end, it sounds like a waterfall. One in a big hurry, kupo.
+
+@ objeto2
+- It plays a teeny tiny tune. When it stops, the ballerina looks at me. Okay, okay, I'll wind it up.
+- The ballerina spins and never gets dizzy. I spun along to keep her company, and now I see two boxes.
+- There's a little drawer full of old tickets, all from the same concert. One says "sorry", in pencil.
+
+@ objeto3
+- There are little notes stuck all around it: "Smile". "Shoulders". "Don't run". The last one's underlined.
+- I bowed, and so did my reflection. We've been at it a while now, out of politeness.
+- I make my artist face. I make my tragedy face. I make my someone's-coming face.
+
+@ charla c01
+N: Everything has a title, {m}. That cloud: "Unhurried Meringue". This moment: "Prelude with Neighbor".
+M: What about my walk today?
+N: That depends. How's it going?
+? Nice and peaceful
+N: "Andante with Daisies". There are no daisies, but the audience needn't know that.
+? It's a disaster
+N: "Stumble in D Minor". What a hit! Disasters always sell out.
+? I'm hungry
+N: "Overture for Solo Tummy". Mogferro performs the long version. It runs four hours.
+
+@ charla c02
+N: I'm rehearsing my bows. This is the "thank you" one, and this is the "no, thank YOU" one.
+M: And the one you're doing now?
+N: That's the one where my back has locked.
+N: Would you mind pushing me up a little? Artistically.
+? Push on the count of three
+N: One, two and... aaaaah! What a note! I want that one for the end of the concert.
+? Clap to cheer him on
+N: No, if you clap I bow lower! ...Now I've bowed lower.
+
+@ charla c03
+N: Someone fell asleep at my concert yesterday. In row three. Snoring and everything.
+M: Were you angry?
+N: I very nearly was! But he snored in time. By the end the whole theater was tapping along.
+N: He woke up to a standing ovation. It was Mogferro. He took a bow and asked if there was dinner.
+? Hire him
+N: Already done. He's paid in pies, and he rehearses constantly.
+? Sing louder
+N: I did, and he shushed me in his sleep. Me! In my own theater! And I obeyed!
+
+@ charla c04
+N: There's a board on my stage that creaks. The one with the knot, a little to the left.
+M: Why don't you fix it?
+N: It creaks in F, {m}! A gorgeous F. I've written two whole songs around it.
+N: But Moppo wants it nailed down. He's issued a decree against "unelected noises".
+? Sit on it
+N: I did that yesterday. For six hours. It creaked with gratitude, and when I got up we both creaked.
+? Give it a post in the choir
+N: A post! Moppo has enormous respect for posts. I'll make her a sash: "Madam Board, contralto".
+
+@ charla c05
+N: I've fought a duel with a cuckoo. He started it.
+M: What did he do?
+N: "Cuckoo." Two notes. I answered with an arpeggio. He went "cuckoo". I went through half an opera.
+M: And who won, kupo?
+N: By nightfall I'd lost my voice, and he was still on his two notes, fresh as a daisy.
+N: I left a flower at the foot of his tree. He accepted it. "Cuckoo," he said. What a way with words.
+
+@ charla c06 cuando=lluvia
+N: The theater has a leak. It drips into a bucket: plink, plink, plonk.
+M: That sounds nice, kupo.
+N: It sounds glorious! I've put out pots, cans and a chamber pot. Now I have a percussion section.
+N: The trouble is they only play when they feel like it, as the big stars do.
+? Make another hole
+N: I'll get the drill! ...Wait. Isn't that the exact opposite of a roof?
+? Use an upside-down umbrella
+N: A water gong! {m}, you've got a very strange ear, and I love it.
+
+@ charla c07
+N: I need help. I let a catchy tune loose, and it's infected half the village.
+M: How does it go?
+N: I can't tell you. It goes "dum dum, dee dum"... Oh no! Don't listen!
+M: Dum dum, dee dum...
+N: Too late. Pukla is already stirring soup to it, and Pomkin's delivering it door to door.
+? How do I get rid of it?
+N: With a catchier one. It's called "Oh, What Have I Done", and it starts... No. One epidemic at a time.
+? Don't take it away
+N: My greatest hit, and I haven't sold a single ticket! Come on, sing the second part with me.
+
+@ charla c08 cuando=verano
+N: I've got a new cape. Three yards of velvet. In the middle of summer.
+M: Isn't it hot?
+N: Dreadfully, but when I spin it goes "fwoosh". Yesterday I spun so much I got stuck inside.
+N: I spent half an hour center stage as a cannelloni. The audience took it for a metaphor.
+? Shorten it
+N: And lose the "fwoosh"? It'd be nothing but a "fip". One can't go on stage with a "fip".
+? A metaphor for what?
+N: For loneliness, said the discussion group. For cannelloni, said Pukla.
+
+@ charla c09
+N: All day I rhyme when I don't want to, and now that I need one, not a rhyme will come through.
+M: You just rhymed.
+N: But not with "silver"! Nothing rhymes with "silver". I've looked behind every word there is.
+? Pilfer
+N: Pilfer... almost. If I sing it with my mouth full, it'll pass. I'm off to find a bun.
+? Make it gold instead
+N: Gold. Bold, old, told, behold... {m}, you've struck it rich!
+? Leave it unrhymed
+N: One lone line, on top of a hill, all by itself. So sad. So handsome. It stays.
+
+@ charla c10
+N: Let me tell you my opera. Act one: a sock loses its other half.
+M: Oh, no.
+N: Act two: it searches seas, mountains and drawers. There are forty minutes of drawers.
+M: Does it find it?
+N: Act three: it finds another sock, of a different color. They gaze. They fold together. Curtain.
+M: Kupo... That's beautiful.
+N: Kupalo wept buckets. Then he looked at his feet and saw he was wearing the two leads.
+
+@ charla c11 cuando=noche
+N: Every night I sing something to the moon from my window.
+M: And the neighbors?
+N: Very involved. On Tuesday one of them threw me a boot. On Wednesday, the other one.
+N: Now that I have the pair, I can only take it as a gift.
+? Sing more quietly
+N: I tried, and they complained they couldn't make out the words. Such a demanding audience!
+? Do they fit you?
+N: They're enormous on me, but the resonance... I use them as maracas.
+
+@ charla c12
+N: Would you like an autograph? I'm signing superbly today. I've done the bread, the gate and Pomkin.
+M: Pomkin?
+N: He stood still for a second and I couldn't help myself.
+N: Moppo was cross about the gate. Then he saw it said "To Moppo", and now it's protected by decree.
+? Sign something for me
+N: Here! "To {m}, with all my voice." That bit at the end isn't a smudge, it's my voice cracking.
+? Let me sign one for you
+N: For me? Nobody's ever... Here, on my scarf. Nice and big. I'm never washing it again.
+
+@ charla c13 amistad=1
+N: There are seven kinds of applause, {m}. There's the polite kind, which sounds like a croquette frying.
+M: Pap, pap, pap.
+N: That's it. Then there's the "it's over at last" kind, which is loud and suspicious.
+M: And the best?
+N: The one that takes its time. A second of silence, nobody breathes, and then everyone at once.
+N: The thing is, that second lasts a year. I've planned entire house moves in there.
+M: I'll clap really fast, kupo.
+
+@ charla c14 amistad=1
+N: I'm giving a concert on Pukla's restaurant pots. The clay one is a soprano.
+M: Is Pukla letting you?
+N: On conditions: they arrive clean, they leave clean, and I don't cry in them.
+N: All that's left is to settle the grand finale.
+? They all fall down
+N: The greatest finale in history! And my last one, because Pukla will make mincemeat of me.
+? Soup comes out
+N: A concert that ends in dinner. {m}, you've just invented the only art with no bad reviews.
+
+@ charla c15 amistad=1
+N: I get letters from someone who admires my work. Unsigned. One every month.
+M: What do they say?
+N: The latest: "Your last high note shifted one of my fillings." Such sensitivity!
+N: Pomkin knows who it is, I can tell. I asked him and he started whistling. Terribly, by the way.
+? Do you suspect anyone?
+N: Everyone. I've been getting them all to sing "aah" so I can check their fillings.
+? Better not find out
+N: You're right. I'll call it "Whoever You Are", and sing it looking at each of them a little bit.
+
+@ charla c16 amistad=1 cuando=primavera
+N: By the theater there's a tulip that wouldn't open. I've been singing to it.
+M: Did it open?
+N: At the third verse. And the moment I stopped, it closed. One single flower, and it's demanding encores!
+N: Yesterday I couldn't get away. It took nine songs, and I had my snack standing up.
+? Find an understudy
+N: I hired a sparrow. He's a worse singer, and the tulip prefers him. I don't wish to discuss it.
+? I'll take over for you
+N: You'd do that? Start softly, it has delicate petals. And if it yawns, it isn't you.
+
+@ charla c17 amistad=1
+N: I once gave a concert of silence. Twenty minutes without a single note.
+M: Did it go well?
+N: Up to minute two. That's when Mogferro's stomach began to play.
+N: Softly at first. Then a full theme, with development. People closed their eyes to hear it better.
+M: Kupo! And what did you do?
+N: I bowed at the end, as if it were all my idea. He's convinced that nobody noticed.
+
+@ charla c18 amistad=1
+N: Yesterday the words left me in the middle of a song. I sang "chiriboo larah" for two verses.
+M: Did anyone notice?
+N: They said it was an exquisite language. Kupalo has asked me for the grammar.
+N: How do I tell him there isn't one? He's already put a nice cover on the notebook.
+? Tell him the truth
+N: I tried, but I was so nervous it came out in Chiriboo. He took notes.
+? Make up the grammar
+N: I've got one verb so far: I chiriboo, you chiriboo, he larahs. It's irregular, like me.
+
+@ charla c19 amistad=1
+N: I'm staging an adventure drama. Mogtaro plays Mogtaro, and he still gets the character wrong.
+M: Is there a dragon?
+N: A cardboard one, magnificent. Mogtaro doesn't blink. The trouble is the set for act two.
+N: I painted a farm. He saw the chickens and leapt into the stalls. They're only painted!
+? Paint mustaches on them
+N: Chickens in disguise! I told him, and now he wants to know what they're plotting.
+? Swap the farm for the sea
+N: Done. Now he gets lost at sea. But so naturally that it brings a tear to the eye.
+
+@ charla c20 amistad=2
+N: My first instrument was a cookie tin with three rubber bands. It had a note and a half.
+M: What did you play?
+N: Everything! All the great hits, on a note and a half. You had to imagine the rest.
+N: I still have it. When the piano gets above itself, I bring out the tin to humble it.
+? Play me something
+N: Toing. Toing. Tuck. ...That was a waltz. The "tuck" is where the skirts twirl.
+? What about the cookies?
+N: I ate them to make room for the music. It was my first sacrifice for art.
+
+@ charla c21 amistad=2
+N: {m}, I must confess something awful about those unsigned fan letters I get.
+M: What is it?
+N: I sent the first ones myself. Left-pawed, to make the writing wobbly. I wanted Pomkin to bring me some.
+N: But the latest ones aren't mine. I would never write "oxijen".
+? What did it say?
+N: "When you sing I run out of oxijen." I've read it so often it's come apart at the fold.
+? Who could it be?
+N: No idea. There was a crumb stuck to it. In this village that doesn't rule anyone out.
+
+@ charla c22 amistad=2 cuando=invierno
+N: In winter everyone comes to the theater in blankets. From the stage I see nothing but noses.
+M: Noses and pompoms.
+N: I can tell them all apart. The red one is Moppo's. The one sniffing for dinner is Mogferro's.
+N: Yesterday one sneezed in the big silence, and the rest said "bless you!" in chorus. Perfectly in tune.
+? Put it on the program
+N: "Cantata for a Head Cold". All I need is someone to sneeze on cue. I've got pepper.
+? What about your nose?
+N: Frozen. When I breathe hard it turns into a flute. I list it as my second instrument.
+
+@ charla c23 amistad=2
+N: I rehearse in front of the mirror, and my reflection always comes in slightly ahead of me.
+M: That can't be.
+N: That's what he says too, and at the same time as me, just to be annoying.
+N: Yesterday I caught him pulling a better face. I've had to let him have the high notes.
+? Put a sheet over him
+N: I already did. Then the ghost sang. It was the best rehearsal of the month.
+? Do a duet
+N: "Momimo and Momimo"! The snag is the dressing room: we both want the left side.
+
+@ charla c24 amistad=2
+N: One stormy night nobody could sleep, and they asked me for a lullaby for the whole village.
+M: Did you sing it?
+N: From the theater roof. At the second verse a window went dark. Then another. Then another.
+N: When I got to the end there were none left.
+M: So who clapped for you?
+N: No one. I've never had a better ending in my life. And then I fell asleep too, up on the roof.
+N: Mogferro got me down, with a ladder and a blanket. He said "cold". That was all. "Cold."
+
+@ charla c25 amistad=3
+N: Before I go on stage I always do the same: three little hops, a sip, and I touch the curtain.
+M: For luck?
+N: That's it. For luck. And to check the curtain's still there, in case one had to get behind it. For a bit.
+N: Why are you looking at me like that? It's a very cozy curtain.
+? Are you scared to go on?
+N: Scared, me? Ha! ...Hic! It's hiccups. I get them from sheer bravery.
+? I'd hide there with you
+N: Would you? It fits two if nobody breathes deeply. I've got cushions and a lantern. Just in case, {m}. For art.
+
+@ charla c26 amistad=3
+N: One day I wanted to give up the stage. I went off with Pomkin to deliver letters.
+M: How did it go, kupo?
+N: I delivered four all morning. I'd sing "maaail caaall!" and people came out, clapped and asked for another.
+N: Half the village got no mail, and they were delighted.
+? Did Pomkin fire you?
+N: In twelve seconds. Then he came back and asked me for a "maaail caaall!" of his own, nice and quiet.
+? Why did you want to quit?
+N: One night the stage felt terribly long. A doorstep, on the other hand, is a stage in your own size.
+
+@ charla c27 amistad=3
+N: I have a grave problem. I must write a sad song and it won't come out.
+M: Are you happy?
+N: Terribly happy! It's awful. I pictured a dog in the rain, and I gave it an umbrella and two friends.
+N: What do you think about to make yourself sad?
+? The very last bun
+N: The last one... there, on the tray... and another paw gets it first. Sniff! A pencil, quick!
+? I don't want you to be sad
+N: You see? It's hopeless, {m}. I'll end up with another happy one, and it's entirely your fault.
+
+@ charla c28 amistad=4
+N: You know the center seat in row one? I've put a little plaque on it.
+M: What does it say?
+N: It says "{m}". Moppo wanted one that said "Moppo", and I told him we'd run out of the letter O.
+N: When I sing, that's always where I look. If you haven't come, I look at the upholstery. It's good people.
+? I'll come whenever I can
+N: Don't promise, I'll get emotional. Just come when you feel like it and cough twice. I'll know it's you.
+? Why that seat?
+N: Because if I look at that one, I can't see the others. ...It's the angle, {m}. An acoustics thing.
+
+@ charla c29 amistad=4 cuando=noche
+N: The theater's empty at this hour. Close your eyes, {m}: you're up on the stage with me. It's your turn.
+M: Mine? Kupo... My paws are shaking.
+N: Look toward the back. Pick one single seat, and sing only to that one. That's what I do.
+N: I mean, that's what I've read that others do.
+? Sing very softly
+N: ...Shh. Three notes, and the last one was clinging to the banister. It's the best of the three.
+? Sing at full volume
+N: HA! Moppo's light just came on! Act natural, {m}, act natural! What a debut!
+? Let the seat sing
+N: Wait... Something creaked. Did you hear? In F! How generous of her, opening the show.
+
+@ charla c30 amistad=5
+N: I owe you the truth about my first concert, {m}. The one my posters call "legendary".
+M: The one with the full house?
+N: That one. The curtain opened, I saw all those eyes, and I jumped out of the dressing room window.
+N: I hid in a barrel. And from the barrel I heard ten minutes of applause. For the empty stage.
+M: They were clapping for nobody?
+N: They thought that was the show. They called it "Absence". Every night I go on thinking they liked that one more.
+? I like you more
+N: ...Hic! This time it isn't hiccups, {m}. It's the other thing. Lend me the curtain a moment.
+? Do you still want to jump?
+N: Every night. I even leave the window open. But then I look at row one and forget where it is.
+
+@ historia 1 inicio
+N: Calamity, {m}! I opened the window to let inspiration in, and one of my songs got out.
+M: It flew away?
+N: Note by note, all over the village. It's the only one of mine I've never sung in front of anyone.
+M: Why not?
+N: Because it has no ending. It always gets to the same spot and stops, like a donkey at a puddle.
+N: Will you help me find the notes? I'd go myself, but every time I bend down it turns into a bow.
+
+@ historia 1 espera
+- Have any more notes turned up? Try drafty spots. They're terribly vain, they love to flutter.
+- I heard a C behind a hedge. By the time I got there it was a D. Keep looking, {m}.
+
+@ historia 1 fin
+N: What an elegant line! This one's muddy, this one's been bitten, and this one comes with a snail.
+M: Does it sound good?
+N: Listen. Pom... pom, popom... pom. Ouch! It sounds like a wardrobe going downstairs.
+M: I like the wardrobe, kupo.
+N: Its rhythm fell off somewhere. And you can't pick rhythm up off the ground, {m}. It's far too proud.
+? Keep it as a wardrobe. With wheels.
+N: A wardrobe with wheels! That's nearly a waltz. You have an ear, {m}. And a very fine feeling for furniture.
+? The rhythm will be wherever you look at yourself least.
+N: Where I look least? My back, then. Here, for the advice. I'm off to fetch two mirrors.
+
+@ historia 2 inicio
+N: I've looked for rhythm everywhere. The clock is dull, the rain keeps changing its mind, and nobody can keep up with Pomkin.
+M: Where else is there rhythm?
+N: In you. When you play, your paw goes like this: tap, tap, tappa-tap. You don't even notice.
+N: It's just what my song is missing. Cheerful, a bit crooked, and not afraid of losing.
+M: So what do I have to do, kupo?
+N: Play. Any minigames you like. I'll be taking notes from afar, behind a flowerpot.
+
+@ historia 2 espera
+- Play a little more, {m}. I've got the "tap, tap, tappa-tap", but I don't know how it goes on.
+- When you play, don't think about your paw. Oh. Now you'll think about your paw. How clumsy of me.
+
+@ historia 2 fin
+N: I've got it! Tap, tap, tappa-tap, and that little yelp when you almost lose. The yelp carries the whole song!
+M: I yelp?
+N: In a crystal-clear G. Look, {m}: now the song walks all by itself. It's almost dancing!
+M: Then sing it!
+N: Now? Here? Of course, of course. Ahem. ...Hic! Oh dear, hiccups. What a shame. Another day.
+N: It's just that I get to the spot where it stops, and I stop too. The pair of us, staring at the puddle.
+? Mogferro should be on stage with you.
+N: With the anvil? We'll have to reinforce the floor! How marvelous. I'm going to ask. With feeling.
+? You cross a puddle by jumping, kupo.
+N: Jumping. In these shoes. ... Will you hold my paw when the moment comes? Just a little.
+
+@ historia 3 inicio
+N: I've had an idea that isn't cowardly at all: hiding the song inside my concerts.
+M: Hiding it?
+N: One little piece today, another tomorrow, between two ballads. Nobody will notice, and I'll slowly tame it.
+N: But meanwhile I need to see a friendly face. One that doesn't yawn, or that yawns with affection.
+M: Mine, kupo!
+N: Come to my concerts, {m}. And if you see me falter, touch your nose. It means nothing, but it'll help.
+
+@ historia 3 espera
+- Will you come to another concert? I've still got pieces to slip in. The last one was inside a polka.
+- I sing better when there's a nose on duty, {m}. I'll be waiting for you at the next show.
+
+@ historia 3 fin
+N: Did you notice? I've sung the whole thing! In bits, out of order and in a false mustache, but the whole thing.
+M: I touched my nose the entire time.
+N: I saw. Half the audience copied you. They think it's the latest fashion.
+M: Only the ending's missing.
+N: I've tried a drumroll, a blown kiss, and falling over. Falling over was the best.
+N: Never mind. I'll premiere it as it is, with no ending, before this strange bravery wears off.
+? The empty theater applauds you too.
+N: And if it's the echo? ... Well, an echo is somebody paying attention. Here, for dressing room flowers.
+? Come with me tonight and sing it.
+N: Just the two of us? No false mustache? All right. But you go in front. Or behind. You go all around.
+
+@ historia 4 inicio
+N: The premiere has its lights, its programs and three cakes. All it lacks is an audience.
+M: Didn't you invite them?
+N: I went door to door. They'd open, I'd say "lovely day", and I'd run away.
+N: You see, if I invite them, they come. Do you grasp the problem? They come, {m}! And they look.
+M: Then I'll go and get them.
+N: Would you? Talk to the neighbors and say there's cake. Mention the song last, and very quickly.
+
+@ historia 4 espera
+- Have you talked to any more neighbors? Not that I'm counting chairs. It's the same number as before.
+- Keep gathering my audience, {m}. I'm perfectly calm here, behind this curtain.
+
+@ historia 4 fin
+N: Did you hear, {m}? I got to the usual spot, saw all those faces, and went blank. Not one note.
+M: I hummed a little. It slipped out.
+N: The ending slipped out! Tap, tap, tappa-tap. Then Pukla with his spoon, Mogferro with his foot, and Mogtaro with a different song.
+N: All those years hunting for those notes under the piano, and they were in row one, touching their nose.
+M: So does it have a title now, kupo?
+N: "{m}, Row One". It doesn't rhyme with anything, and I won't change a single letter.
+N: Here. It's mine, and it's been on every stage with me. Now I want you to have it. And take a bow, they're still clapping!
+? I'll do the ending whenever you need it.
+N: Then there's no puddle anymore. There's a shore, {m}. And you on it, humming. Don't make me cry in makeup.
+? We have to tour the whole village!
+N: A tour! Posters! Three different capes! Here's an advance. We artists pay up front.
+
+@ historia 1 paso 2
+N: My notes! All of them! Come here and be hugged. Ouch, this one's prickly.
+M: What order did they go in?
+N: That's the tragedy! The wind shuffled them. But I have it right here, in my left ear.
+N: Listen to it and put them in place, {m}. I'll close my eyes, so as to suffer better.
+
+@ historia 1 eco
+- I'm still thinking about the wardrobe with wheels. I've called it "Moving Day Waltz". The neighbors downstairs don't care for it.
+- I looked for the rhythm on my back, with two mirrors. It wasn't there, but what a back, {m}.
+
+@ historia 2 paso 2
+N: Tap, tap, tappa-tap! It's right here, hopping about. But I lose it the moment I look in a mirror.
+N: I need somebody to hold on to it. Somebody who always strikes the same. Somebody with no mirrors.
+M: Mogferro?
+N: Mogferro. Ask to hear it on the anvil. I'm embarrassed to go: last time I requested hammering "with more feeling".
+
+@ historia 2 habla 2
+N: Tap, tap, tappa-tap. Like this? Clank. Clank. Clanka-clank.
+M: Exactly the same!
+N: It's easy. It's the one I do when the bread's just out and still burns.
+N: Tell Momimo to come whenever. I'll hammer with feeling. I've been practicing.
+
+@ historia 2 eco
+- Mogferro said yes to the anvil. We've put in two more beams. And a bucket, in case of tears.
+- I practiced jumping the puddle. With a puddle. I ruined a pair of shoes and it was worth it.
+
+@ historia 3 paso 2
+N: Two shows and not one swoon! But I must confess something very unartistic.
+N: At night I never walk past the theater. Empty, it frightens me. It's like a very large mouth.
+M: Do you want me to go?
+N: Would you? After dark. Stay by the door a while and tell me what you hear.
+
+@ historia 3 mira 2
+M: It's all dark. I can hear... nothing. A very big nothing.
+M: Pom... pom, popom... pom.
+M: It answered! The theater says it back, very softly, from the far end. It sounds nice. It sounds like it's waiting.
+
+@ historia 3 eco
+- Every night I say goodnight to the theater. It answers. In my voice, which is the part I like best.
+- Remember when we sang to the empty theater? Best audience I ever had. Followed closely by my mirror.
+
+@ historia 4 paso 2
+N: Six! Six guests! Who asked you to do it so well?
+N: Easy, Momimo. Breathe. Flowers. A premiere without flowers is a rehearsal with people.
+M: How many?
+N: Four wild ones. One for each time I nearly called it off this morning.
+
+@ historia 4 eco
+- Last night I got to the end of the song without stopping. I heard you humming. And you weren't there. Imagine, {m}.
+- The tour is a triumph. We've played the square, the bench in the square, and next to the bench.
+
+@ recado_rastro
+- {o} has been torn from me! Mid-bow! The ruffian left tracks, with no sense of rhythm whatsoever.
+- {o} is not on its cushion. There are footprints leading away. I can't follow, {m}: these are indoor shoes.
+
+@ recado_reparar
+- I was rehearsing a dramatic twirl and the village got in the way. {c} would fix it. Not my pride, but the rest.
+- Something in the street is broken and out of tune. Out of tune, {m}, I can feel it in my high notes. Take it {c}, I beg you.
+
+@ recado_esconder
+- Three little ones come for singing lessons and they've hidden. Every Tuesday. I'm beginning to suspect something.
+- Hide and seek! It was my turn to look and I found myself. You look for the little ones, they giggle in C major.
+
+@ recado_caliente
+- A consommé for the voice of {v}. Lukewarm won't do, it's for the throat! Run, {m}, run dramatically.
+- Take this hot chocolate to {v}. If it arrives cold, it's a sad ballad. If it arrives hot, it's operetta!
+
+@ recado_trueque
+- {v} has my tuning fork and demands {c}. A kidnapping! Pay up, {m}. I'll be fainting here in the meantime.
+- Swap {c} for the sheet music {v} has. If there are tears when it's handed over, it's good. If not, it's still good.
+
+@ testigo
+- Of course I saw something! I was at the window, lit from the side. No reason. I just was.
+- Sit down. I'll tell it with pauses, testimony without pauses is no fun at all.
+
+@ confiesa
+- Yes! It was I! Bring down the curtain! ... Did I hide it so badly? I wore a cape.
+- I admit it. And I'd do it again, but with better lighting.
+
+@ niega
+- ME? You wound me in C minor. At that hour I was rehearsing my innocent face. Look at it. This is it.
+- Never! If I'd done it, the whole village would know. There'd be a printed program.
+
+@ caso 5 inicio
+N: A mystery, {m}! The rhyming kind! Someone is slipping verses under the theater door. At night.
+M: Are they pretty?
+N: They're GORGEOUS. The last one rhymed "pompom" with "aplomb". I haven't slept for three days from sheer excitement.
+N: But they aren't signed. What if it's an admirer? What if it's two? What if it's the plumber?
+N: Investigate. Discreetly. I'll stroll past looking as if I know nothing.
+
+@ caso 5 fin
+N: You were too shy to tell me you liked the concert? ME? When I take praise so very well?
+N: Read me one. Out loud. Here. ... Oh. My good whisker is trembling.
+N: {m}, you've solved the loveliest case of my career. Here. And cover your ears, I'm about to cry in soprano.
+@ historia termas 1
+N: "Suite for Steam and Two Tummies". First movement: splashing.
+M: What do I play?
+N: The water. With your palm. Splish, splash... With feeling!
+M: Splash!
+N: Bravo. My fur's standing on end, and it's soaking wet.
+@ historia termas 2
+N: The singing in here is marvelous, {m}. The rocks do harmonies and never go flat.
+M: Sing something.
+N: "Oh, little duck adrift and free, you know more of life than me..."
+M: Sniff! How does it end?
+N: It doesn't. The duck's still going. It's a very realistic song.
+@ historia termas 3
+N: No song today. I've brought silence. A silence in C major.
+M: ...
+N: ...
+M: ...
+N: Did you hear that ending? I'm quite moved. It's called "The Two of Us, Not Talking".
+@ termas
+- The bamboo drip keeps time. Best drummer I've ever played with.
+- I rhymed "steam" with "pompom". It doesn't rhyme. In here nobody minds.
+- An audience in hot water can't leave. It's the perfect concert.
+- My lute is waiting on the edge, nice and dry. It's giving me jealous looks.
+- Shhh... the water's about to reach the chorus.
+- This bath is titled "Bard Soup". Best served warm.
+@ charla c31 cuando=termas
+N: I've written an anthem for the hot springs, {m}. It lasts as long as a bath: until someone goes wrinkly.
+M: What's it about?
+N: Someone who won't get out of the water. Twenty-six verses. In the last one, they get out.
+? Why do they get out?
+N: They smell dinner. It's the only thing that ever works. It's art, but it's also true.
+? Sing me a bit
+N: "Just a little longer, just a little longer..." Nineteen times like that. You can really feel it!
+@ charla c32
+N: Lullabies are the hardest music there is, {m}. If it goes well, nobody hears the end.
+M: How sad!
+N: Not at all. It's the only song that gets applause in snores.
+? Will you sing me one?
+N: "Sleep, little pompom, the moon's made of bread..." {m}? Ah. There we go. Another hit.
+? Which one sends you to sleep?
+N: None of them. I start improving it and suddenly it's three in the morning.
+@ historia picnic 1
+N: "Ode to the Cheese That Was Sweating". First verse: oh, cheese.
+M: And the second?
+N: Oh, more cheese. It's a very honest piece.
+M: It really moved my belly.
+N: That's where poetry is kept, {m}. Right next to the snacks.
+@ historia picnic 2
+N: Hear that little bird? It's stealing my chorus.
+M: Maybe you copied it first.
+N: ... Oh. I've been whistling someone else's song for a year.
+M: Will it be angry?
+N: I left it some crumbs. In the art world, that's a contract.
+@ picnic
+- The grass is singing backup. Listen: fffsss. It comes in late, but it means it.
+- Don't make me laugh with my mouth full, or I'll go flat through my nose.
+- This sandwich has rhythm. Bread, cheese, bread. Bread, cheese, bread.
+- I've dedicated a song to the blanket. It's a bit square.
+@ historia hoguera 1
+N: There's a seat in the theater, number seven, where nobody ever sits.
+M: Why not?
+N: Because every night, at the end, you can hear clapping from it. Clap. Clap. Clap.
+M: And nobody's there?
+N: Nobody. One night I sang terribly. Horribly. The worst concert of my life.
+M: And the seat?
+N: It clapped louder. I've left flowers on it ever since. It's my best audience.
+@ historia hoguera 2
+N: My lute lost a string in this sea. It fell off the pier, and we both cried.
+M: Did you look for it?
+N: Three days. And on the third night, with no wind, the sea played a note. An A. My A.
+M: It was playing?
+N: Practicing. So when something sounds pretty here, half the applause is mine.
+M: Shhh... I think I heard it.
+N: Yes. It's improved so much.
+@ hoguera
+- The fire crackles in three-four time. It's a waltz with warm feet.
+- I have a scary ballad. The scary part is the high note.
+- I won't sing tonight. All right. Just one. Or nine.
+- This silence deserves an encore.

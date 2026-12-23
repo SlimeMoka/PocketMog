@@ -1,0 +1,881 @@
+@ hola
+- ¡{m}! Tengo once segundos. Diez. ¿Qué tal? Nueve. Cuéntamelo todo.
+- ¡Correo! Ah, no, que eres tú. Mejor todavía: tú no necesitas firma.
+- Perdona que salude en marcha. Si me paro, la saca me adelanta.
+- ¡Hola, hola! El segundo hola es por si el primero llegaba con retraso.
+- No tengo nada para ti, {m}. Nada de nada. Lo he mirado cuatro veces, por si acaso.
+- ¿Me sujetas este paquete? Gracias. Ya está. He descansado dos segundos enteros.
+- ¡Kupo exprés! Es como un kupo normal, pero llega antes.
+- Vengo de la plaza, voy a la plaza. No preguntes. Me he dejado la gorra.
+- ¡{m}! Te he visto desde la esquina y he aprovechado para ir preparando el saludo.
+- Hoy llevo tres minutos de ventaja. ¡Tres! No sé qué hacer con ellos. ¿Hablamos?
+- Buenas. Frágil. Este lado arriba. Perdón, llevo todo el día leyendo cajas.
+- ¿Has visto pasar un sobre verde? No lo he perdido. Se me ha adelantado.
+- ¡Qué alegría verte! Apuntado: alegría, una, entregada en mano.
+- Cuatro puertas, dos escaleras y un felpudo traicionero. Así llevo el día. ¿Y tú?
+- Si oyes un silbato, soy yo. Si oyes un golpe, también.
+- ¡Huy! Casi te sello la frente. Es la costumbre: veo algo quieto y lo sello.
+
+@ hola_manana
+- ¡Buenos días! Bueno, para ti. Para mí ya es media tarde: salí antes que el sol.
+- El gallo canta cuando paso yo. Oye la gorra, se asusta y ya está el pueblo despierto.
+- Por la mañana las cartas pesan menos. Las he pesado. Pesan lo mismo, pero insisto.
+- ¿Ya en pie, {m}? Yo he desayunado en marcha. Creo que la tostada llevaba un sello.
+- Primer reparto hecho. Moppo me ha abierto en camisón y quiere que diga que era una capa.
+- Buenos días exprés: buenos, días. Hecho. Nos sobran dos segundos para bostezar.
+
+@ hola_tarde
+- Buenas tardes. A esta hora ya he dado la vuelta al pueblo seis veces. Siete, contigo.
+- Por la tarde reparto las cartas largas. La gente merienda y tiene más aguante.
+- ¡{m}! La saca va por la mitad. Es mi rato favorito: ya no tira ella de mí.
+- ¿Merendar? Claro. He reservado cuarenta segundos y una galleta sin migas.
+- Mi ala derecha dice que toca merendar. La izquierda, que llegamos tarde a merendar.
+- Pukla me ha dado un bocadillo para el camino. Me ha durado hasta el felpudo.
+
+@ hola_noche
+- Chis. Modo nocturno: reparto de puntillas y saludo bajito. Hola.
+- De noche los buzones parecen bostezar. Les doy la cena y se callan.
+- ¿Todavía por aquí, {m}? Yo estoy contando las cartas de mañana. Y luego, otra vez.
+- Llevo un farol, una galleta y una carta urgente. La galleta es la urgente.
+- Buenas noches. A estas horas bajo la velocidad: ahora solo soy rápido.
+- A oscuras me guío por el olor: barniz, el teatro; tomillo, Pukla; hierro, la fragua.
+
+@ hola_amigo
+- ¡{m}! Contigo he dejado de contar los segundos. Bueno, los cuento bajito.
+- Te he cambiado de sitio en la ruta. Ahora eres la última parada, para poder quedarme.
+- Deja eso en el suelo, que hoy toca abrazo certificado. Dos brazos y acuse de recibo.
+- Tu buzón es mi favorito. No se lo digas al de Relikupo, que se limpia para mí.
+- He llegado tarde a un sitio por venir a verte. ¡Tarde! ¡Yo! Y aquí me tienes, tan pancho.
+- Te he guardado el sello bonito del pliego. El del velero. No pega nada, pero míralo.
+- Le he puesto tu nombre a un atajo. Es el del charco grande. Te juro que es cariño.
+- Siéntate. Yo también. Fíjate: el cartero, sentado. No se lo va a creer nadie.
+- Tenía un mal minuto. Luego te he visto doblar la esquina y ha durado cuarenta segundos.
+- ¡Entrega especial! Soy yo. No hay paquete. Venía sin más.
+- Le contaría un chisme a cualquiera. A ti te cuento dos.
+- Si un día me ves quieto, no te asustes. Será que te estoy esperando.
+
+@ lluvia
+- Las cartas, en la gorra. La gorra, bajo el ala. Y yo, hecho una sopa. Prioridades.
+- Nueve segundos de toldo a toldo. Si estornudo, once.
+- ¿Paraguas? Con un paraguas pesco viento y acabo en el tejado de Kupalo. Otra vez.
+- Las postales se corren con el agua. Hoy he visto una playa volverse puré de guisantes.
+- Mis patas hacen chof. Llevo la cuenta de los chofs: cuatrocientos doce.
+- Con lluvia el correo llega igual. Más blando, pero llega.
+
+@ primavera
+- En primavera escribe todo el mundo. Abro la saca y huele a flores y a indecisión.
+- El polen me hace estornudar en los timbres. Llamo nueve veces y salen con cubos de agua.
+- Han anidado en el buzón de la plaza. Ahora llamo antes de echar nada dentro.
+- Me ha seguido una abeja toda la ruta. Creo que venía a hacer prácticas.
+
+@ verano
+- Con este calor los sellos se pegan a todo. Llevo uno en la espalda, ¿verdad?
+- Llegan postales de playa. No las leo. Pero el agua está buenísima, por lo visto.
+- En verano reparto por la sombra. Son catorce segundos más y mucho menos cartero frito.
+- He metido un helado en la saca. Ha sido una decisión breve y pegajosa.
+
+@ otono
+- Caen las hojas y yo corro detrás, por si alguna lleva dirección.
+- En otoño el viento también reparte. Mal. Sin uniforme y sin llamar.
+- He resbalado con las hojas y he llegado antes. Estoy valorando hacerlo siempre.
+- Huele a castañas y a cartas con excusas para no ir a sitios.
+
+@ invierno
+- Con guantes no separo los sobres; sin guantes no noto las patas. Así que llevo uno.
+- Los buzones amanecen congelados. Les echo el aliento y les digo cosas bonitas.
+- En la nieve se me ve la ruta entera. Qué vergüenza: cuatro veces por la cocina de Pukla.
+- He hecho un muñeco de nieve con gorra de cartero. Ya le han dejado dos cartas.
+
+@ calle
+- No estoy parado. Estoy corriendo muy despacio para que puedas seguirme.
+- Este adoquín baila. Lo piso siempre con la izquierda. Es nuestro saludo.
+- De aquí a la plaza, veintitrés pasos. Volando, siete aleteos y un susto.
+- Esa ventana se acaba de cerrar. Llevaba dos días abierta. No me meto, solo informo.
+- El banco de la plaza es muy cómodo, dicen. Yo solo lo he visto de pasada.
+- He saludado a una farola. Iba deprisa y ella llevaba un sombrero encima. No me juzgues.
+- Por ahí hay un atajo. Por ahí, otro. Por ahí vive Mogtaro, que los confunde todos.
+- ¿Ves esa marca en la pared? Frené ahí en mi segundo día. Le tengo cariño.
+- Voy con seis segundos de retraso. No pasa nada. Estoy tranquilo. ¡Seis!
+- El viento me debe una gorra y dos recibos. Cuando lo pille, hablaremos.
+- He doblado una esquina tan rápido que me he visto la espalda.
+- Al pasar por la cocina de Pukla ha salido un cucharón por la ventana. Era puré. Bien.
+- Caminemos. Tú anda normal, que yo voy dando vueltas alrededor.
+- El buzón rojo chirría en re. Momimo me ha prohibido engrasarlo.
+
+@ casa
+- ¡Pasa, pasa! El felpudo es un paquete devuelto, pero hace apaño.
+- Esta es mi casa. La vuelta completa son ocho segundos. Nueve con visitas.
+- Siéntate donde quieras. Menos en esa caja. Esa hace tictac. Será un reloj. Creo.
+- Ceno de pie junto a la puerta. No es prisa, es vocación.
+- ¿Té? Lo hago exprés: le enseño la bolsita al agua y ya está.
+- Tengo un timbre dentro de casa. Lo toco yo al salir, para irme con ilusión.
+- La cama de abajo es para las visitas. Y para los paquetes que han tenido mal día.
+- En ese cajón guardo cuerdas. En aquel, los nudos que no supe deshacer.
+- Perdona el desorden. Está ordenado por distritos.
+- Aquí dentro me quito la gorra. Debajo llevo otra más pequeña. Nunca se sabe.
+- Qué silencio, ¿verdad? En casa no corre nadie. Se me hace raro. Quédate un rato.
+- Me gusta que vengas. Normalmente el que llama a las puertas soy yo.
+
+@ actividad
+- ¡Hay paquetes! ¿Me echas un ala? Tú repartes, yo respiro. Trato hecho.
+- Tengo el mostrador lleno de cajas. Debajo hay un mostrador, te lo prometo.
+- Regla uno: con cariño. Regla dos: con prisa. Si chocan, gana el cariño por dos segundos.
+- Estos van para aquí cerca. Todo está aquí cerca si corres.
+- Coge la saca, {m}. Te sienta bien. A mí me da aire de champiñón.
+- No agites las cajas. Ya las he agitado yo. Dos son bizcochos. Eran.
+- ¿Reparto? El pueblo espera. Bueno, merienda, pero mirando a la puerta.
+- Si abre Momimo, aplaude y sal antes del bis. Si abre Kupalo, dile qué día es.
+- Buscaba a alguien de confianza y con las alas libres. He mirado alrededor y estabas tú.
+- Todo clasificado: grandes, pequeños y el que huele a queso. ¿Cuál quieres primero?
+
+@ actividad_hecha
+- ¡Saca vacía! Mira, mira dentro. Solo queda una pelusa, y no lleva remite.
+- Hoy ya está todo repartido. Voy tan al día que estoy a punto de alcanzar a mañana.
+- No quedan paquetes. He mirado bajo el mostrador, en la gorra y en la otra gorra.
+- Se acabó por hoy. Voy a ordenar las gomas elásticas por estado de ánimo.
+- Cero pendientes. ¡Cero! Dilo conmigo, despacito, que da gustito.
+
+@ cotilleo
+- Pukla echa pimienta hasta en los sobres. Si estornudo, ya sé que la carta es suya.
+- Pukla pide cucharones por catálogo y devuelve los que «no tienen carácter». Van cinco.
+- Mogtaro se manda postales a casa cuando se pierde. Hoy han llegado tres. De la calle de al lado.
+- Una gallina miró a Mogtaro el martes. Desde entonces recoge el correo por la ventana.
+- Kupalo ha contestado a una carta de hace dos inviernos. Con disculpas, índice y mapa estelar.
+- A Kupalo le meto el bocadillo en un sobre. Si no pone «urgente», no se lo come.
+- Momimo ensaya ante el espejo cómo abrir el correo. Con la factura de las velas lloró precioso.
+- Momimo me pidió que llamara a su puerta a ritmo de vals. Ahora no sé llamar normal.
+- Moppo mandó un telegrama urgentísimo a todo el pueblo. Ponía: «Buenos días. El alcalde».
+- Moppo ha encargado sellos con su cara. En la prueba salió bizco. Ha pedido cien.
+- A Mogferro le llegan paquetes blanditos. No pregunto. Pesan poco y uno hizo «cuic».
+- Mogferro firma los recibos con tanta fuerza que firma también el mostrador.
+- Relikupo me abre con guantes blancos. A la carta le da la bienvenida. A mí, el plumero.
+- Relikupo me ha etiquetado: «Cartero veloz, principios de hoy». La llevo dentro de la gorra.
+
+@ adios
+- ¡Me voy! Ya me he ido. Esto que oyes es el eco.
+- Hasta luego, {m}. Luego es dentro de cuatrocientos segundos, más o menos.
+- ¡Adiós! Si te dejas algo, te lo llevo yo. Es literalmente mi trabajo.
+- Si me necesitas, échame una nota al buzón. O un grito, que va más directo.
+- Me despido con la mano, con la gorra y con la saca. ¡Ay! Con la saca no.
+- Cuidado con el escalón. Yo lo descubrí el lunes. Y el martes.
+- Ha sido una charla de primera clase. Con matasellos y todo.
+- Vete despacio, {m}, tú que puedes. ¡Yo ya tenía que estar en tres sitios!
+- Te debo medio chisme. Pásate y te doy el final.
+- Nos vemos en la próxima vuelta. Paso por todas partes; es cuestión de esperar.
+- Me marcho sin mirar atrás. Una vez miré atrás y me comí el buzón.
+- Cierro la charla, la lacro y la archivo. En «agradables». ¡Kupo y hasta otra!
+
+@ repetida
+- ¡Otra vez tú! Qué bien. Se me han acabado las novedades. Invento una: ha volado un pan.
+- A este paso te pongo un casillero propio. Con cojín.
+- Hemos hablado tanto que mi cronómetro se ha echado la siesta.
+- No me quedan noticias. Las últimas eran tuyas y me las has contado tú.
+- Hoy te he visto más que a mi gorra. Y la llevo puesta.
+- Si seguimos así, habrá que encuadernar la charla por tomos.
+- ¿Más? Vale. Dato: los sobres tienen cuatro esquinas. Seis, si los dobla Mogtaro.
+- He gastado todas las palabras rápidas. Solo... me... quedan... estas.
+- Eres lo único que vuelve a la oficina una y otra vez y no lleva «dirección incorrecta».
+- Quédate, quédate. Yo clasifico y tú dices «ajá» de vez en cuando.
+
+@ regalo_encanta
+- ¿Para mí? ¿Sin recibo ni nada? Espera, que hoy el que firma soy yo. ¡Firmo!
+- ¡Kupooo! Me has parado el cronómetro. De verdad. Se me ha caído del salto.
+- Esto no va en la saca. Va en la gorra, pegado al pompón, con lo importante.
+- He batido un récord: de cero a llorar en dos segundos. Es precioso, {m}.
+- Voy a dar la vuelta al pueblo enseñándolo. Despacio. ¡Despacio, yo!
+- Tantos años entregando esto a otros. Así que esto es lo que se siente. Anda.
+- No lo sueltes aún. Repetimos la entrega: tú llamas a la puerta y yo hago de sorprendido.
+
+@ regalo_gusta
+- ¡Anda! Entrega perfecta: a tiempo, sin golpes y con lo que me gusta dentro.
+- Me viene de perlas. Y pesa poco, que mi espalda también opina.
+- Gracias, {m}. Ya tiene sitio: al lado de la puerta, para verlo al salir corriendo.
+- Muy buena elección. Dos aleteos de aprobación. Cuéntalos: uno, dos.
+- Me lo guardo para el descanso. Tengo uno. Dura lo que un estornudo, pero es mío.
+- ¡Qué detalle! Se lo voy a contar a cuatro puertas. Cinco, si Kupalo me oye.
+- Lo quería y no lo sabía. Me entero de lo de todos menos de lo mío.
+
+@ regalo_normal
+- ¡Gracias! Lo pongo en el casillero «cosas de {m}». Es el que más miro.
+- Mmm. Útil. Seguro. Dame tres segundos y te digo para qué.
+- Recibido en buen estado. Ni una abolladura. Se agradece el transporte.
+- Es... un objeto. Con todos sus lados. Muy bien, muy completo.
+- Me hará de pisapapeles. A mí los papeles se me escapan mucho. Digo, ¡nunca!
+
+@ regalo_ya
+- ¡Alto! Una entrega por día, normas de la oficina. Mañana te abro antes que a nadie.
+- Guárdalo hasta mañana, {m}. Así tengo algo que esperar. Siempre me esperan a mí.
+- Hoy ya me has traído una cosa y aún no he terminado de alegrarme. Mañana la otra.
+- Dos en un día no, que me acostumbro y empiezo a mirarte los bolsillos.
+
+@ recibe
+- ¿De {v}? ¿Para mí? ¿Y lo traes tú? El mundo al revés. ¡Me encanta!
+- Un paquete de {v}. Buen nudo, esquinas firmes. Te pongo un diez en reparto, {m}.
+- Sal y vuelve a llamar, que quiero vivirlo entero. ¿Quién es? ¡Un paquete de {v}!
+- {v} siempre aprieta demasiado la cuerda. Lo sé por... los nudos. Solo por los nudos.
+- ¡Has tardado menos que yo! No se lo digas a {v}. No se lo digas a nadie, kupo.
+
+@ invita
+- ¿{v} me invita? ¿A sentarme y todo? Voy a tener que entrenar.
+- Dile a {v} que sí. Que llegaré pronto. Tan pronto que igual ya estoy allí.
+- Una invitación de {v}... y sin abrir. Claro que sin abrir. ¿Por quién me tomas?
+- Apuntado en el calendario: {v}. Con dos círculos y un dibujo mío llegando.
+
+@ perdidos
+- el silbato de latón
+- la gorra de repuesto
+- el cronómetro abollado
+- el sello de «urgente»
+
+@ recado_paquete
+- ¡{m}! Esto es para {v} y yo voy en dirección contraria. ¿Se lo acercas?
+- Paquete para {v}. Frágil, urgente y con lacito. Hoy yo también soy las tres cosas.
+- Tengo la ruta a tope y {v} espera esto mirando por la ventana. ¿Me salvas nueve minutos?
+- Llévale esto a {v}, anda. Con las dos manos. Y si algo suena dentro, tú silba.
+
+@ recado_perdido
+- No ha pasado nada. Nada. Es que no encuentro {o}. Sería en una curva. ¿Miras tú?
+- He perdido {o}. ¡Una carta no, eh! Una carta, jamás. ¿Me ayudas a buscar por el pueblo?
+- Llevaba {o} en la saca y ahora llevo un hueco. Cayó en la ruta, o sea, en todas partes.
+- Si alguien pregunta, {o} está «en reparto». Entre tú y yo: ni idea. ¿Echas un ojo?
+
+@ recado_recoger
+- Necesito {c}. Es para un encargo con prisa. Todos lo son. ¿Te das una vuelta?
+- Me han pedido {c}, y yo sé llevar cosas, no encontrarlas. ¿Me ayudas por el pueblo?
+- Veo {c} cada día al pasar, pero si me agacho pierdo el ritmo. ¿Te agachas tú?
+- Hay un paquete que suena a maraca. Con {c} de relleno iría calladito. ¿Me ayudas a que se calle?
+
+@ recado_charlar
+- Recado sin sobre: diles a {v} y a {w} que mañana paso antes. Antes de ese antes.
+- ¿Avisas a {v} y a {w} de que hay carta en camino? El camino soy yo, y voy cargado.
+- Tengo que hablar con {v} y con {w} a la vez y solo tengo un par de alas. ¿Vas tú?
+- Creo que he dejado sin timbre a {v} y a {w} de tanto llamar. ¿Les pides perdón por mí?
+
+@ recado_pollito
+- ¡Se me ha escapado el pollito de Paissa! Iba en la saca, asomadito. ¡Corre más que yo! Casi.
+- Cuidaba un pollito de Paissa y se ha largado con mi lista de la ruta. ¿Lo alcanzas?
+- Abrí la puerta tres segundos. ¡Tres! Al pollito de Paissa le bastaron dos. ¡Ayuda!
+- El pollito de Paissa anda suelto. Va sin sello, sin dirección y sin remordimientos.
+
+@ recado_espera
+- ¿Ya? ¿Todavía no? Bien. Perfecto. Yo espero. Se me da fatal, pero espero.
+- Sin prisa, {m}. Lo he dicho. Me ha costado. Sin... prisa.
+- Van trescientos segundos desde que te lo pedí. No los cuento yo, se cuentan solos.
+- ¿Cómo va mi encargo? Lo pregunto porque ya he desgastado esta baldosa.
+- Tú a tu ritmo. Yo doy otra vuelta al pueblo y te lo vuelvo a preguntar.
+
+@ recado_gracias
+- ¡Hecho! ¡Y antes de lo previsto! Hoy el matasellos lo pongo con rúbrica.
+- ¡Qué rapidez! He mirado el reloj y el reloj te estaba mirando a ti.
+- Gracias, {m}. Me has regalado once minutos. Voy a gastar uno en darte las gracias.
+- Entregado, resuelto, archivado. Me dan ganas de darle un beso al mostrador.
+- Con tus alas y mi gorra, a este correo no lo para ni el felpudo de Relikupo.
+- ¡Perfecto! Lo voy a contar en todas las puertas, aunque no lleve carta.
+- Uf. Del alivio se me ha deshinchado el pompón. Gracias de verdad.
+- Si un día te pierdes, te encuentro yo. Por cuenta de Correos, kupo.
+
+@ objeto1
+- Cada día tiene una hora apuntada. Hasta el domingo pone: «descansar, 4 minutos».
+- Hay un día rodeado en azul, el mismo todos los años. No pone por qué.
+- Ya ha arrancado la hoja de mañana. Qué prisa, kupo.
+
+@ objeto2
+- La cama de arriba tiene las sábanas en postura de carrera. Duerme corriendo.
+- En la de abajo hay un paquete arropado hasta el lazo. Buenas noches, paquete.
+- La escalerilla está sin estrenar. Creo que sube de un salto y baja de una caída.
+
+@ objeto3
+- Un trenecito, una peonza, un barco de papel. Cada uno con su etiqueta: «Sin reclamar».
+- Hay una saca de correos en miniatura. Dentro, cartitas como uñas. ¡Y están escritas!
+- Si cierro la tapa deprisa, suena igual que un buzón. Seguro que por eso lo eligió.
+
+@ charla c01
+N: Doscientos catorce segundos. Eso tardo en dar la vuelta al pueblo entero.
+M: ¿Corriendo?
+N: Corriendo, saludando y esquivando el felpudo de Relikupo, que de tan limpio resbala.
+N: Mi sueño es bajar de doscientos. ¿De dónde quito los segundos que sobran?
+? De los saludos
+N: Lo probé un martes. Creyeron que me había enfadado y me trajeron bizcochos. Perdí una hora.
+? Del felpudo
+N: Saltarlo... ¡Claro! ¡Saltarlo! Y yo años derrapando como un tonto. Con estilo, pero tonto.
+M: De nada.
+
+@ charla c02
+N: Por cierto, Relikupo espera un plumero nuevo. Está nerviosísimo.
+M: ¿Te lo ha contado él?
+N: Claro. No. Lo ponía en una postal. ¡Que no he leído!
+N: Se me cayó boca arriba. Y yo tengo los ojos muy rápidos. Van por su cuenta.
+? Entonces sí las lees
+N: ¡Leer, no! Es mirar cuando hay letras delante. Es distintísimo. Está en el reglamento.
+N: No lo busques. El reglamento, digo. No lo busques.
+? ¿Y qué más ponía?
+N: Que lo quiere con mango de nogal y que no se entere Moppo, que querrá otro más grande.
+N: Ay. Esto no ha salido de mí. Ha salido de la postal.
+
+@ charla c03
+N: Mira qué dirección: «Para el moogle simpático del pueblo de los moogles».
+M: Eso es medio pueblo.
+N: ¡Medio pueblo! Moppo la aceptó antes de que yo acabara de leer. El sobre, digo. Solo el sobre.
+N: Luego aparecieron otros cuatro, con testigos de simpatía. ¿A quién se la doy?
+? Leedla entre todos
+N: ¡En la plaza, en voz alta! Era un anuncio de peines. Pero acabamos peinadísimos.
+? Quédatela tú, eres majo
+N: ¿Yo? ¿Majo? Huy. Huy, huy. Espera, que he perdido la cuenta de los segundos.
+M: Se te ha puesto rojo hasta el sello.
+
+@ charla c04 cuando=lluvia
+N: ¿Sabes por qué llueve siempre que llevo papel? Lo tengo estudiado. Es personal.
+M: ¿Y cómo mantienes secas las cartas?
+N: Me tumbo encima. Carta seca, cartero mojado. Técnica de la gallina clueca.
+N: Una vez estuve nueve minutos así en plena calle. Mogtaro me vio y huyó gritando «¡gallina!».
+M: ¿Y la carta?
+N: Sequísima. Y calentita. Casi me dio pena entregarla.
+
+@ charla c05
+N: Mogtaro me pidió que le enseñara a no perderse. Fácil. Le di un plano.
+M: ¿Y funcionó?
+N: Siguió una mancha de café durante dos horas. Volvió contentísimo. Dice que la descubrió él.
+N: Ahora quiere venir a repartir conmigo, para practicar. ¿Tú qué harías?
+? Dale una sola carta
+N: Eso hice. Una. Dirigida a él mismo. Tardó toda la tarde en encontrarse.
+? Átale una cuerda
+N: ¡Lo pensé! Pero hace nudos heroicos. Acabaríamos los dos en el fondo del pozo. Y no hay pozo.
+M: Lo encontraría él.
+
+@ charla c06
+N: Prueba este sello. Por detrás, digo. ¿A qué sabe?
+M: A... ¿pegamento triste?
+N: ¡Exacto! Por eso estoy inventando sellos de sabores. El correo entrará por la boca.
+N: Pukla me ayuda. Ya hay de canela y de «sopa del martes». Falta el bueno. ¿De qué lo hago?
+? De nuez de kupo
+N: Hecho. El primer pliego no ha llegado a los sobres. Me lo he cenado.
+? De queso
+N: Los ratones empezarían a cartearse. Más cartas... Más vueltas... ¡De queso!
+? De nada, déjalo
+N: Sabor a nada. Fino. Relikupo pediría una caja: «Vacío, finales de ayer».
+
+@ charla c07 cuando=noche
+N: De noche reparto una sola carta. La más callada.
+M: ¿Las cartas hacen ruido?
+N: Las de disculpas crujen de nervios. Esas las llevo en el bolsillo, para que se calmen.
+N: Y las de buenas noticias brillan un pelín por la esquina. No es verdad, pero a esta hora sí.
+M: ¿Y la de hoy?
+N: Es la factura de las velas de Momimo. Chis. La dejo en el buzón y que duerma tranquilo.
+
+@ charla c08
+N: Kupalo me ha dado una carta. Pesa como un melón. Un melón con estudios.
+M: ¿Qué cuenta?
+N: ¡No lo sé, que no las leo! Pero asoman notas al pie. Y esas notas tienen notas.
+N: Y es para la casa de enfrente. Nueve aleteos. Le dije que cruzara. Dijo: «¿Cruzar qué?».
+? Que le dé un poco el aire
+N: Lo saqué hasta la puerta. Vio una polilla, dijo «ajá» y volvió a por un cuaderno. Casi, casi.
+? Que la lance por la ventana
+N: ¿Lanzar una carta? ¿Sin cartero? {m}, acabas de clavarme un abrecartas en la gorra.
+M: Perdón. Retiro lo dicho.
+
+@ charla c09
+N: Ayer llegó una caja con agujeros. Dentro había un huevo. Hoy ya no hay un huevo.
+M: ¿Se rompió?
+N: Se mejoró. Ahora hay una pollita con un sello en la cabeza y mucho carácter.
+N: Y por fuera pone: «Para Mogtaro, recuerdo de sus aventuras». ¿Qué hago con ella?
+? Entrégasela con cuidado
+N: Llamé, la dejé y corrí. Él abrió, gritó y corrió más. Me adelantó. ¡A mí!
+? Quédatela en la oficina
+N: Eso quería oír. Se llama Certificada. Cloquea si una carta va mal franqueada. No falla.
+M: Kupo. Ya tienes jefa.
+
+@ charla c10
+N: ¿Cuánto dura un segundo, {m}? Sin mirar nada.
+M: ¿Esto?
+N: Eso han sido dos y un bostezo. Un segundo es lo que se tarda en decir «buzón rojo».
+M: Buzón rojo. Buzón rojo. Buuuzón...
+N: ¡No lo estires, que es de todos! A ver, ¿tú con qué palabra lo contarías?
+? Pompón gordo
+N: Pompón gordo. Pompón gordo. ¡Clavado! Y rebota al final. Queda registrado a tu nombre.
+? Croqueta
+N: Con croqueta me paro a pensar en croquetas. Ya he perdido veinte segundos contestándote.
+
+@ charla c11 cuando=otono
+N: Hoy he entregado once hojas de castaño. No me mires así. Tenían forma de carta.
+M: ¿Alguien se ha dado cuenta?
+N: Nadie. Momimo leyó la suya en voz alta y se emocionó. «De alguien muy seco», dijo.
+N: Mogferro contestó. En otra hoja. Con un dibujo de un bocadillo.
+M: ¿Y Relikupo?
+N: La ha enmarcado: «Carta de un árbol, sin responder». Ahora dudo si contestarle yo al árbol.
+
+@ charla c12
+N: Moppo se ha mandado una carta de felicitación a sí mismo. Con lacre y acuse de recibo.
+M: ¿Y qué hizo al recibirla?
+N: Sorprenderse. «¡Para mí! ¿De quién será?». Con su letra. Le dio la vuelta y todo.
+N: No sé si cobrarle el doble o darle un abrazo.
+? Dale el abrazo
+N: Se quedó tieso como un buzón. Decretó que no había pasado. Y luego, que pasara los jueves.
+? Escríbele una tú
+N: Hecho: «Alcalde, la cinta se le arrastra. Un saludo». Es que no sé escribir bonito.
+M: A mí me parece precioso.
+
+@ charla c13 amistad=1
+N: Hoy voy a descansar un minuto entero. Lo tengo apuntado. Empiezo... ya. ¿Cuánto llevo?
+M: Cuatro segundos.
+N: ¡Cuatro! ¿Y la gente hace esto a propósito? ¿En qué se entretienen?
+? Miran las nubes
+N: Nube. Nube. Otra. Esa va sin carga, la muy fresca. Oye, qué gorda es aquella... ¿Qué decías?
+M: Llevas tres minutos.
+? Piensan en sus cosas
+N: Ya he pensado en mis cosas. Son todas cartas. Una tenía un gato en el sello. Descansadísimo.
+? No hacen nada
+N: Nada. Nada. Nada. ¿Es así? He dicho nada tres veces y estoy agotado.
+
+@ charla c14 amistad=1
+N: Me preguntan mucho por la litera. Que si vivo solo, que para qué dos camas.
+M: ¿Y para qué dos camas?
+N: Arriba, yo. Abajo, el paquete que no pudo llegar a su casa. No lo voy a dejar en el suelo.
+N: Una noche se quedó un contrabajo. Roncaba cada vez que yo me daba la vuelta.
+? ¿Les das las buenas noches?
+N: ¡Qué va! Les digo: «Mañana sales tú primero». Es lo que yo querría oír si fuera un paquete.
+? ¿Puedo quedarme un día?
+N: ¿Tú? ¿Abajo? ¡Sí! Saco las sábanas buenas. Y prometo no ponerte sello hasta que amanezca.
+
+@ charla c15 amistad=1
+N: Momimo tiene un club de admiradores. De uno. Le escribe cada semana y nunca firma.
+M: ¿Y no se sabe quién es?
+N: El papel trae huellas de hollín, huele a hierro y tiene un mordisco. Yo no digo nada.
+M: ¿Mogf...?
+N: ¡Chis! La última decía: «Bonito. El final, más corto. Tenía hambre».
+N: Momimo la lleva en el bolsillo del pecho. Y ha recortado el final, kupo.
+
+@ charla c16 amistad=1 cuando=invierno
+N: Esta mañana el buzón de la plaza estaba congelado. Metí la cabeza para mirar. Error.
+M: ¿Te quedaste atascado?
+N: Un cuarto de hora. La gente, muy amable, me iba dejando las cartas en las orejas.
+N: Pasó Mogferro, dijo «frío» y echó el aliento. Huele a cebolla, pero funde lo que sea.
+M: ¿Y el reparto?
+N: Puntual. Lo hice por el hielo, de barriga. No lo recomiendo. Bueno, una vez sí.
+
+@ charla c17 amistad=1
+N: Relikupo me dio un paquete con guantes, manta y siete páginas de instrucciones.
+N: Página cuatro: «No respirar hacia el objeto». Fui todo el camino respirando de lado.
+M: ¿Qué era?
+N: Una miga de pan. Quería que Pukla le dijera de qué época es.
+? ¿Y qué dijo Pukla?
+N: Se la comió. «De anteayer», dijo. Él lo ha aceptado como peritaje, pero tuvo que sentarse.
+? ¿Llegó entera?
+N: ¡Enterísima! Cero pérdidas. Bueno, estornudé. Pero la encontré. Creo que era esa.
+
+@ charla c18 amistad=1
+N: ¡{m}, hoy bajo de doscientos! Viento a favor, gorra ajustada, felpudo localizado.
+M: ¿Qué hago yo?
+N: Contar. ¡Ya! ... ¡Fiu! ... ¡Hola, Pukla! ... ¡Ay! ... ¡Ya estoy! ¿Cuánto? ¿Cuánto?
+? Ciento noventa y nueve
+N: ¡CIENTO NOVENTA Y NUEVE! Lo bordo en la gorra. ¿Seguro que has contado bien?
+M: Buzón rojo, buzón rojo... Segurísimo.
+? Me distraje con una mariposa
+N: Con una... Ya. ¿Era bonita? Entonces el récord queda en «muchos menos uno». Me vale.
+? Doscientos uno
+N: Uno. ¡UNO! Ha sido en el «ay»: Pukla me metió una cuchara de puré a la carrera. Rico, eso sí.
+
+@ charla c19 amistad=1
+N: Tengo un día libre al año. Lo decretó Moppo cuando me dormí de pie en su despacho.
+M: ¿Y qué hiciste?
+N: Me levanté tardísimo, a las cinco y diez. Paseé. Casualmente por la ruta. Con la saca.
+N: Moppo me pilló en la tercera puerta y me confiscó la gorra. ¿Qué hago este año?
+? Vente a mi huerto
+N: ¿A mirar cómo crecen cosas? ¿Despacísimo? Suena espantoso. ¿A qué hora voy?
+? Reparte de incógnito
+N: ¡Con bigote! «Buenos días, soy un señor cualquiera con una carta para usted». Genial, kupo.
+
+@ charla c20 amistad=2
+N: Ayer la saca pesaba de más. Dentro dormía un pollito de Paissa, entre las certificadas.
+M: ¡Qué cosita!
+N: ¡Se había comido la esquina de un sobre! Y encima quería quedarse. Me ponía ojos de sello.
+N: ¿Qué hago, {m}? ¿Lo contrato?
+? ¡Contratado!
+N: En su primer día ha repartido una pluma y una siesta. Y Moppo le ha ascendido. ¡A él!
+? Que vuelva con su mamá
+N: Lo llevé yo mismo, en la gorra. La mamá me dio las gracias a picotazos. Once. Agradecidísima.
+
+@ charla c21 amistad=2 cuando=primavera
+N: Semana de cartas anónimas. Me las dan mirando al suelo: «No es mía, yo pasaba por aquí».
+M: ¿Y tú qué dices?
+N: Silbo. Hay uno del valle que dibuja siempre la misma flor. Y la lleva puesta en la oreja.
+N: Hoy le han contestado con otra flor dibujada. Casi me como una farola mirando el sobre.
+M: ¿No decías que no miras?
+N: La flor iba por fuera. Lo de fuera se puede. Y si no se podía, ya está hecho.
+
+@ charla c22 amistad=2
+N: ¿Has visto el baúl? Son juguetes sin dirección. Se les borró la etiqueta por el camino.
+N: Cada año escribo a todos los pueblos: «Tengo un trenecito rojo. ¿Alguien lo echa de menos?».
+M: ¿Y contestan?
+N: Una vez. Vino una abuela a por su peonza. La hizo bailar ahí mismo, en el mostrador.
+? ¿Y mientras tanto?
+N: Les doy cuerda los domingos, para que no se oxiden. No es jugar. Es mantenimiento.
+M: ¿Necesitas ayuda con el mantenimiento?
+? Podrías regalarlos
+N: Ya. Pero ¿y si al día siguiente llaman a la puerta y me preguntan por el tren?
+
+@ charla c23 amistad=2
+N: Servicio nuevo: cartas a uno mismo para dentro de un año. Yo las guardo y las entrego.
+N: La de Mogferro pone: «¿Comiste?». Kupalo ha mandado la respuesta y ha olvidado la pregunta.
+M: ¿Y la tuya?
+N: «Corre». Luego taché «corre» y puse «desayuna». ¿Tú qué escribirías?
+? «Espero que sigamos hablando»
+N: Eso no hace falta mandarlo por... Dame. Dame, que lo guardo antes de que se me moje.
+? «¿Dónde dejé la cuchara?»
+N: Práctico. Dentro de un año seguirá sin aparecer, pero la pregunta llegará a su hora.
+? Un dibujo
+N: ¿Eres tú? ¿Con tres alas? Bien pensado. Así llegas antes a dentro de un año.
+
+@ charla c24 amistad=2
+N: Ayer solo hubo cuatro cartas. Cuatro. Acabé tan pronto que ordené el cordel por largos.
+M: ¿Y eso es malo?
+N: Pensé: ¿y si un día no hay ninguna? ¿Qué es un cartero sin cartas? Un señor con gorra.
+? Un vecino con gorra
+N: Un vecino... Anda. Llamar a una puerta sin llevar nada. ¿Y me abrirían?
+M: Yo sí. Y pondría té.
+? Pues hoy escribo yo cuatro
+N: ¿Cuatro? ¿Hoy? ¿A quién? No me lo digas, que no las leo. ¿Pero a quién?
+
+@ charla c25 amistad=3
+N: El cartero de antes era don Timbrín. Repartía andando. ¡Andando! Y nunca llegaba tarde.
+M: ¿Cómo lo hacía?
+N: Salía antes. Me lo confesó el último día, al ponerme la gorra. Me tapaba hasta la nariz.
+N: Luego se fue a vivir a un faro, lejísimos. Decía que quería ver llegar cosas, para variar.
+? ¿Le echas de menos?
+N: Cuando algo sale bien, miro a la izquierda, que es donde se ponía. Un segundo. Y sigo.
+? ¿Ya te queda bien la gorra?
+N: La rellené con papel de periódico. Cada año quito una hoja. Ya solo queda una, kupo.
+
+@ charla c26 amistad=3
+N: Tú crees que cuento todos los chismes. Pues no. Cuento los de plumeros y gallinas.
+M: ¿Hay más?
+N: Hay postales que no repetiría ni boca abajo. Cuando alguien está triste, la letra se encoge.
+N: Esas las llevo despacio, llamo flojito y digo que tengo sed, para que me hagan pasar.
+? ¿Y te bebes el agua?
+N: Un día, nueve vasos. Volví a la oficina sonando como una pecera. Ella ya se reía.
+? Qué buen vecino eres
+N: Soy... rápido. Soy rápido. No me digas esas cosas sin avisar, que se me desordena la saca.
+
+@ charla c27 amistad=3 cuando=noche
+N: No puedo dormir. He contado ovejas, pero iban lentísimas y les he puesto una ruta.
+M: ¿Y qué tal?
+N: Muy eficaces. Ahora tengo doce ovejas repartiendo y estoy más despierto que antes.
+? Cuéntame tu ruta, despacito
+N: Puerta verde... tres escalones... el buzón que chirría... la farola con... som... brero...
+M: Buenas noches, Pomkin.
+? Dales el día libre
+N: ¿Ovejas de fiesta? Una se ha tumbado. Otra también. Se han quitado la gorra y... zzz.
+
+@ charla c28 amistad=4
+N: ¿Sabes qué no tengo nunca? Sorpresas. Si alguien me escribe, la carta pasa por mis manos.
+N: Me clasifico, me sello, me llamo a la puerta y ya sé lo que es. Abro por educación.
+M: Nunca te ha sorprendido un sobre.
+N: Ni uno. Al cartero el correo no le llega. Le pasa por encima.
+? ¿Y si lo lleva otra persona?
+N: ¿Sin pasar por la oficina? Eso es irregular. Es irregularísimo. ¿Lo harías?
+? Clasifica con ojos cerrados
+N: Lo intenté. Me envié a casa de Relikupo. Me puso en una vitrina y me trató muy bien.
+M: Habrá que pensar otra cosa, kupo.
+
+@ charla c29 amistad=4
+N: Había un sobre debajo de mi puerta. Sin matasellos. Sin pasar por la oficina.
+M: Qué raro. Ni idea.
+N: Trae una huella de mermelada, {m}. Como esa que llevas en el ala.
+N: Aún no lo he abierto. Es la primera vez que no sé qué hay dentro de algo que es mío.
+? Ábrelo, anda
+N: «Hola, Pomkin. Hoy no corras. Un abrazo». ... Voy a necesitar un minuto. De los largos.
+? Guárdalo sin abrir
+N: Bajo la almohada. Eso. Así mañana me despierto y todavía tengo correo.
+M: Puedo escribirte otra. Digo, puede quien haya sido.
+
+@ charla c30 amistad=5
+N: El cartel de la oficina dice «cero cartas perdidas». Es casi verdad. Casi. Fue una.
+N: Mi primer día. Salí con cuarenta y dos y solo llamé a cuarenta y una puertas.
+N: Pero hay algo que me pesa más. Don Timbrín me preguntó: «¿Todas?». Y yo dije: «Todas».
+M: Por eso lo cuentas todo.
+N: Los pasos, los segundos, las ovejas. Por si un día alguien me lo vuelve a preguntar.
+? ¿Todas?
+N: ... No. Todas menos una. Huy. Lo he dicho y no se ha caído el techo. Pregúntamelo otra vez.
+M: Cuarenta y una está muy bien para un primer día.
+? Eras muy pequeño
+N: La gorra me llegaba a la nariz. Repartí media calle de oído. Visto así... no fue tan mal.
+M: De oído, y solo fallaste una.
+
+@ historia 1 inicio
+N: ¡{m}! Necesito un favor grande y lo necesito hace un rato. Se me ha roto la saca.
+M: ¿La de siempre?
+N: La de siempre. Era de don Timbrín, el cartero de antes. Tiene más remiendos que saca.
+N: Mientras la coso no puedo salir, y hay paquetes en el mostrador. Me miran, {m}.
+M: ¿Los llevo yo?
+N: ¿Los repartes por el pueblo? Yo coso. Coso rapidísimo. ¡Ay! Demasiado rápido.
+
+@ historia 1 espera
+- ¿Quedan paquetes por repartir? Yo llevo tres puntadas y dos dedos vendados.
+- Reparte tranquilamente, que la saca tiene más agujeros de los que yo recordaba.
+
+@ historia 1 fin
+N: ¡Todo entregado! Y la saca, cosida. Me ha quedado torcida. Parece que sonríe.
+M: Tú no pareces muy contento.
+N: Es que le he dado la vuelta. El forro está roto por dentro. Desde hace años.
+N: Hay un hueco por donde se cuela un sobre fino y sale a la calle sin que te enteres.
+M: Kupo...
+N: Necesito sentarme. No, mejor correr. Vuelve luego, que tengo que contarte una cosa.
+? Mogferro dice que un remiendo es una medalla.
+N: ¿Una medalla? Entonces esta saca es general. O dos generales. Le llevo la aguja y un pan. ¡Corriendo!
+? Me gusta que sonría.
+N: ¿A que sí? Se ríe de lado, como don Timbrín. ... Toma. Es tu parte del reparto. Te la has ganado andando.
+
+@ historia 2 inicio
+N: He hecho cuentas. Por ese hueco han podido caer cartas en cualquier rincón. ¡Cartas!
+M: Pero tú nunca has perdido ninguna.
+N: ... Una. Perdí una, {m}. Mi primer día. Un sobre azul. No supe ni para quién era.
+N: Siempre pensé que había sido despiste mío. Igual fue el forro. Igual hubo más.
+N: ¿Buscas por el pueblo? Bajo los bancos, tras las macetas. A mí me tiemblan las patas.
+
+@ historia 2 espera
+- ¿Has mirado entre los setos? Un sobre se esconde muy bien cuando lleva años de práctica.
+- Si ves algo azul, grita. Si es el cielo, grita también, por si acaso.
+
+@ historia 2 fin
+N: Un folleto de peines, una receta, dos felicitaciones... y esta. Azul. Es esta.
+M: ¿Para quién es?
+N: Pone: «Para don Timbrín, de parte de todas las puertas». La firmó la ruta entera.
+N: Era su carta de despedida. Se fue al faro creyendo que nadie le había escrito.
+M: Todavía podemos llevársela.
+N: ¿Todavía? ... ¡Todavía! Vale. Vale, vale. Necesito un plan y una galleta.
+? No fue culpa tuya. Fue el forro.
+N: ... Dilo otra vez. No, no lo digas. Bueno, dilo. ... Gracias. Pesaba mucho, para ser un sobre tan fino.
+? Con lo que corres, se la llevas en un día.
+N: Corriendo no. Esta no. Esta hay que llevarla despacio, que ya se cayó una vez. Toma, de mi gorra. Son de volar.
+
+@ historia 3 inicio
+N: Decidido. La llevo yo. Don Timbrín vive en un faro, al otro lado de todo.
+M: ¿Y el correo del pueblo?
+N: Ese es el problema. No puedo irme con paquetes en el mostrador. Me lo diría la gorra.
+N: Ayúdame a dejar la oficina vacía, {m}. Tú repartes y yo hago la maleta.
+N: Ya está. La carta y otra gorra. He tardado seis segundos. ¿Y ahora qué hago con los nervios?
+
+@ historia 3 espera
+- Cada paquete que entregas me acerca al faro. Qué bien. Qué miedo. Qué bien.
+- He hecho y deshecho la maleta nueve veces. Voy mejorando el tiempo.
+
+@ historia 3 fin
+N: Oficina vacía. Maleta hecha. Gorra puesta. Ahí está la puerta. Me voy.
+M: ...
+N: Me voy ya.
+M: Pomkin, estás abrazando el buzón.
+N: ¿Y si ya no la quiere? ¿Y si abre y me pregunta por qué he tardado tanto?
+N: Dame un día para pensarlo. Un día entero. Ya ves cómo estoy, que pido días.
+? Moppo cuida las farolas. Puedes irte tranquilo.
+N: ¿Moppo? ¿Las mías? ... Le voy a dejar una lista. Con nombres. La tercera se llama Carmela.
+? Don Timbrín ya ha esperado. Un día más no pasa nada.
+N: Un día más. Sí. Un día se puede esperar. Yo una vez esperé un minuto y no me pasó nada.
+
+@ historia 4 inicio
+N: Lo he pensado. Una carta así no se entrega temblando. Se entrega bien.
+N: Y tú entregas bien, {m}. Te he visto. Llamas y te alegras antes de que abran.
+M: ¿Quieres que la lleve yo?
+N: Sal de aventura y llévala contigo hasta el faro. Va envuelta en mi bufanda, por el viento.
+N: Yo te espero aquí, contando. Segundos no. Farolas, que son menos.
+N: Ah, y otra cosa. No sé dónde está el faro. Pregúntale a Mogtaro. Se ha perdido por todos los caminos: sabe cuáles no son.
+
+@ historia 4 espera
+- ¿Se ve el faro desde donde has ido? Dicen que parpadea. Igual está saludando.
+- No la dobles, no la mojes y no corras. ¿He dicho yo «no corras»? Estoy fatal.
+- ¿Sabes ya por dónde se va al faro? Pregunta a Mogtaro. Y luego haz lo contrario. Bueno, casi lo contrario.
+
+@ historia 4 fin
+N: ¡Has vuelto! ¿La tiene? ¿Qué dijo? ¿Se enfadó? ¿Por qué traes tú un sobre?
+M: Es para ti. No ha pasado por la oficina.
+N: «Pomkin: llega con años de retraso y el sello ya no vale. La he leído cuatro veces».
+N: «Aquel día yo también conté. Me lo callé porque las otras cuarenta y una llegaron perfectas».
+N: «Ven a merendar al faro. Andando». ... Andando, dice. ¡Andando, kupo!
+M: ¿Y vas a ir?
+N: El domingo. Saldré antes. Toma, {m}: esto lo llevo encima desde mi primer día. Ahora es tuyo.
+? ¿Puedo ir contigo el domingo?
+N: ¿Conmigo? ¿A merendar? ¿Los dos andando? ... Eso no es un paseo, {m}. Eso es una entrega especial.
+? Tómate tu tiempo. Las cartas te esperan.
+N: Me esperan. Las cartas esperan. ¡Pues es verdad! ¡Son cartas! Toma. Hoy no pienso correr hasta la cena.
+
+@ historia 1 paso 2
+N: ¡Repartidos! ¡Ya! Yo voy por la puntada cuatro. La saca es de cuero viejo y se me doblan las agujas. Todas.
+N: Mogferro tiene una aguja de las gordas. La usa para... no sé para qué. No quiero saberlo.
+M: ¿Se la pido?
+N: ¡Sí! ¡Gracias! ¡Corre! Digo, anda. Anda deprisa.
+
+@ historia 1 habla 2
+N: ¿Una aguja gorda? Tengo esta. Era de mi abuela. Con ella cosía mantas. Y una vez, un barco.
+M: ¿Un barco?
+N: Pequeño. Con prisa. Llévasela a Pomkin. Y dile que un remiendo no es una herida. Es una medalla.
+
+@ historia 1 eco
+- Mogferro me ha cosido otra medalla en la saca. Ya casi no queda saca. ¡Es todo medalla!
+- La saca sigue sonriendo, {m}. Hoy le he sonreído yo a ella y me he comido una farola.
+
+@ historia 2 paso 2
+N: Cinco sobres. ¡Cinco! Y la lluvia ha borrado los nombres. Ay. Ay, ay. Hay que saber de quién son.
+
+@ historia 2 acertijo
+N: Este solo tiene una frase: «Trae pan. El bueno. Y no hagas ruido, que Marta duerme». ¿Quién lo escribió?
+? Mogferro.
+N: ¡Pues claro! ¡Marta! ¡El martillo! Qué bien. Una carta menos en el mundo sin dueño.
+? Pukla.
+N: No puede ser, Pukla no pide pan. Pukla ES el pan. Otra. Rápido. Sin prisa. Rápido.
+? Momimo.
+N: Momimo lo habría firmado. Dos veces. Con purpurina. No, no es.
+? Moppo.
+N: Moppo habría puesto «se decreta traer pan». Aquí no se decreta nada. Piensa, piensa.
+
+@ historia 2 eco
+- «Fue el forro». Me lo digo cada mañana, al ponerme la gorra. Hoy ya casi no me ha hecho falta.
+- He practicado lo de ir despacio. He tardado un minuto en cruzar la calle. ¡Un minuto entero, {m}!
+
+@ historia 3 paso 2
+N: ¡Mostrador vacío! ¡No queda ni un sello! Solo falta... Ah. El permiso. Un cartero no puede irse sin permiso.
+M: ¿Quién lo da?
+N: Moppo. Y si se lo pido yo, me pondré nervioso, se pondrá nervioso y acabaremos prohibiendo el faro.
+
+@ historia 3 habla 2
+N: ¿Un permiso para Pomkin? ¿De cuántos días? ¿Tres? ¿Una semana? ¡Que se lleve un mes!
+M: ¿Así, sin decreto?
+N: Ese cartero me trae cada mañana una carta. La escribo yo, {m}. Para que en el buzón haya algo.
+N: Y él la entrega con la misma cara que si fuera de un rey. Dile que se vaya tranquilo. Que yo cuido las farolas.
+
+@ historia 3 eco
+- Moppo ha saludado a Carmela. La farola. Me lo ha contado por carta. Certificada.
+- He esperado el día entero, como dijimos. He contado los adoquines. Dos veces. Hay uno nuevo.
+
+@ historia 4 habla 1
+N: ¿El faro? ¡Me lo sé de memoria! Fui a buscar setas y acabé allí. Tres veces. Una en barca.
+M: ¿Y por dónde se va?
+N: Mira: cuando creas que te has equivocado, sigue. Cuando estés segurísimo, da la vuelta. Sale solo.
+N: Y si ves a un viejecito con catalejo, dile que todavía le debo una sopa. Es muy simpático. Pregunta mucho por un cartero.
+
+@ historia 4 paso 2
+N: ¿Un viejecito con catalejo? ¿Que pregunta por... por un cartero? ¿Por cuál? ¿Por mí? ¿Hay más?
+N: Vale. Vale. Sal de aventura, {m}. La carta va en la bufanda. Y la bufanda va contigo.
+
+@ historia 4 eco
+- Don Timbrín pregunta por ti cada domingo. Dice que andas a buen paso. Viniendo de él, es un diploma.
+- He tardado un minuto y diez en cruzar la plaza. He visto un pájaro. ¿Tú sabías que había pájaros, {m}?
+
+@ recado_rastro
+- ¡Se han llevado {o}! ¡Hay huellas! ¡Muchas! ¡Frescas! Iría yo, pero corro tanto que las adelanto.
+- {o}. No está. Estaba y ya no está. Hay un rastro ahí fuera. ¿Vas tú? ¿Ya? ¿Ahora? Gracias.
+
+@ recado_reparar
+- Tomé una curva muy rápido y la curva era de alguien. Con {c} se arregla. ¿Puedes? Llego tarde a pedir perdón.
+- ¡Hay una cosa rota en la ruta! La esquivo catorce veces al día. Llévale {c}, {m}, y serán catorce esquives menos.
+
+@ recado_esconder
+- ¡Cuido a tres pequeños y se han escondido! He pasado corriendo por delante de los tres, seguro. Dos veces.
+- Escondite. Tres peques. He contado hasta cien en cuatro segundos y dicen que no vale. ¿Los buscas tú?
+
+@ recado_caliente
+- ¡Entrega urgente! ¡Caliente! ¡Para {v}! Es sopa. Tengo otras seis entregas. Esta es tuya. ¡Ya! ¡Ya, ya!
+- Paquete con vapor para {v}. No es correo, es estofado. Pero el sello es de «urgente» y yo respeto los sellos.
+
+@ recado_trueque
+- {v} guarda un sello mío rarísimo. Lo cambia por {c}. ¿Vas tú? Yo se lo cambiaría por la gorra, y luego lloro.
+- Cambio postal: {c} para {v}, y {v} te da lo mío. Sin acuse de recibo. ¡Qué nervios, sin acuse de recibo!
+
+@ testigo
+- ¡Sí! ¡Lo vi! Pasando. Muy deprisa. Pero lo vi. Creo que era una pista. O una farola. No, una pista.
+- Un cartero ve todas las puertas. Y quién las abre. Y cuándo. Escucha, que lo digo rápido.
+
+@ confiesa
+- ¡Fui yo! ¡Fui yo! ¡Ay, qué descanso! Llevaba tres días corriendo más de la cuenta.
+- Vale. Sí. Yo. Pensaba dejarlo todo en su sitio, pero sonó una campana y salí pitando.
+
+@ niega
+- ¿Yo? ¡No me da tiempo! ¿Has visto mi horario? Tengo doce segundos libres. Los jueves.
+- ¡No, no, no! Yo entrego cosas. ¡Entrego! Lo contrario me da urticaria.
+
+@ caso 3 inicio
+N: ¡{m}! ¡Cosa rara! ¡Rarísima! Esta mañana abro la saca y no hay cartas. Hay flores.
+M: ¿Y las cartas?
+N: ¡Entregadas! ¡Todas! ¡Alguien ha hecho mi ruta de noche! Sin equivocarse. Hasta la del buzón que muerde.
+N: ¿Quién hace eso? ¿Me quieren quitar el puesto? ¿O es un regalo? No sé recibir regalos. ¡Yo los llevo!
+N: Investiga tú. Yo tengo la mañana libre. ¡Libre! ¿Qué se hace con una mañana libre?
+
+@ caso 3 fin
+N: ¿Porque me viste bostezar? ¿Una vez? ¿Y has andado catorce calles de noche?
+N: ... ¿Llamaste antes de dejarlas? ¿Y te alegraste antes de que abrieran? Entonces está perfecto. No te falta nada.
+N: Toma, {m}. Creo que voy a echarme una siesta. Corta. De cuatro minutos. ¡De cinco!
+@ historia termas 1
+N: Llevo cuatro minutos sin moverme. Cuatro y medio. Es mi peor tiempo y me encanta.
+M: ¿Nadie te espera?
+N: Tres cartas y un paquete. Pero les he dicho que se sienten.
+M: ¿A las cartas?
+N: Están en la orilla, en fila, muy formales. Mira, la de Relikupo hasta se ha doblado bien.
+@ historia termas 2
+N: ¡{m}! ¿Hacemos una carrera hasta la otra piedra?
+M: Se supone que aquí se descansa.
+N: Una carrera de no llegar. Gana quien llegue el último.
+M: ...
+N: ¡Has ganado! No, espera. Yo aún no he salido. ¡He ganado yo!
+@ historia termas 3
+N: Una vez se me cayó una carta aquí dentro. Se borró entera menos una palabra.
+M: ¿Cuál?
+N: «Besos». La entregué igual. Nunca vi a nadie tan contento con una carta tan corta.
+M: ¿Y si no era para esa persona?
+N: Da lo mismo. Con esa palabra, todas las direcciones están bien.
+@ termas
+- Mis patas preguntan si pasa algo. Nunca habían parado tanto rato.
+- He dejado la saca en la orilla. Me sigue con la mirada.
+- El patito va a dos brazadas por minuto. Le he dado un consejo de profesional.
+- Correos informa: hoy el cartero llega con retraso y arrugado.
+- Si me duermo, no me firmes nada.
+- He cronometrado un suspiro. Ocho segundos. Récord del pueblo.
+@ charla c31 cuando=termas
+N: Reparto especial, {m}: he llevado una postal de las termas a cada vecino.
+M: ¡Si las termas están ahí!
+N: Por eso. Ha sido el reparto más rápido de mi vida. Me ha dado tiempo a leerlas todas.
+? ¿Y qué ponía?
+N: «Estoy aquí al lado. Se está muy bien». Doce veces. ¡Y me emocioné con las doce!
+? ¿A mí no me toca?
+N: La tuya te la doy en mano. Dice: «Hola». La he escrito yo. Con mi letra de correr.
+@ charla c32
+N: ¿Sabes cómo descanso entre reparto y reparto, {m}? Con té. Media hora justa y puedo tomar otro.
+M: ¿Y si tomas uno más fuerte?
+N: Uy. Con el éter volé dos calles. Pero luego me tocó esperar casi todo el día.
+? Entonces, mejor el té
+N: Poquito y a menudo. Es mi lema. Eso, y «cuidado con el escalón».
+? Mejor dormir
+N: ¡Dormir! Ya decía yo que se me olvidaba apuntar algo en la ruta.
+@ historia picnic 1
+N: ¡Entrega urgente! Un cartero hambriento para el mantel de {m}. Firma aquí.
+M: ¡Firmado!
+N: Tengo once minutos. Diez para comer y uno para decir «qué rico».
+M: ¿Y para mirar las nubes?
+N: Puedo decir «qué rico» mirando para arriba. ¡Todo está pensado!
+@ historia picnic 2
+N: Hoy he entregado una carta que solo decía: «Asómate a la ventana».
+M: ¿Y qué había en la ventana?
+N: Yo, con la carta. Me quedé un rato saludando, por si acaso.
+M: ¿Y era eso?
+N: No. Detrás de mí salía un arcoíris. Casi lo tapo entero.
+@ picnic
+- He comido andando tantos años que el bocadillo se marea si me siento.
+- Si las hormigas quisieran trabajo, las contrataba hoy mismo.
+- Nadie manda cartas con olor a queso. Qué oportunidad perdida.
+- Un minuto más. Ya van seis. Estoy hecho un rebelde.
+@ historia hoguera 1
+N: Hay una dirección que no existe: «Calle del Final, número cero». Me llegó una carta para allí.
+M: ¿Y la entregaste?
+N: Correos siempre entrega. Anduve toda la noche. La calle se iba haciendo estrecha, estrecha...
+M: ¿Y qué había al final?
+N: Una puerta. Llamé. Y abrió mi abuela, en zapatillas.
+M: ¿Tu abuela vive en la calle del Final?
+N: Vive en el piso de arriba. Le había dado la vuelta al sobre. Llevaba la cena dentro.
+@ historia hoguera 2
+N: Os cuento la de la saca que pesaba cada vez más. Yo repartía, repartía... y pesaba más.
+M: ¿Había algo dentro?
+N: Metí la mano. Y algo me la cogió.
+M: ¡KUPO!
+N: Blandito. Calentito. Y roncaba.
+N: Era el gato del molino. Lo entregué con acuse de recibo. Firmó con la pata.
+@ hoguera
+- El humo reparte noticias a todo el mundo a la vez. Qué envidia.
+- Mis patas y el fuego tienen cita todas las noches. Llegan puntuales.
+- Si alguien quiere mandar un beso al otro lado del corro, yo lo llevo.
+- Diecisiete chispas por minuto. Nadie firma ninguna. Un descontrol.

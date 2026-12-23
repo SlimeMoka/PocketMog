@@ -27,12 +27,16 @@ public sealed partial class MainWindow
         if (!low)
             DailyStatus();
 
-        var sub = new (FontAwesomeIcon, string)[]
+        var (prizes, pending) = Pending(DailyTab);
+        var tasksLabel = Loc.T("daily.tab_tasks");
+        var sub = new[]
         {
-            (FontAwesomeIcon.ListUl, Loc.T("daily.tab_tasks")),
-            (FontAwesomeIcon.Stamp, Loc.T("daily.tab_shop")),
+            prizes > 0
+                ? PendingTab(FontAwesomeIcon.ListUl, tasksLabel, 0, prizes, WithHint("daily", 0, pending))
+                : new TileTab(FontAwesomeIcon.ListUl, tasksLabel, TileColor(0), Tip: Hint("daily", 0)),
+            new TileTab(FontAwesomeIcon.Stamp, Loc.T("daily.tab_shop"), TileColor(1), Tip: Hint("daily", 1)),
         };
-        dailySub = PillTabs("dailytabs", sub, dailySub, tips: Hints("daily", sub.Length));
+        dailySub = TileTabs("dailytabs", sub, dailySub);
         UiKit.Line();
 
         using var child = ImRaii.Child("##dailylist", Vector2.Zero, false);
@@ -60,7 +64,7 @@ public sealed partial class MainWindow
         chips.Add(FontAwesomeIcon.Stamp, Vg.Col(255, 158, 190), Loc.T("daily.stamps", Sim.Profile.Stamps), StampColor);
         chips.Add(FontAwesomeIcon.HourglassHalf, Vg.Col(240, 200, 90), Loc.T("daily.reset_in", ResetText(left)), Gold);
         chips.Add(FontAwesomeIcon.Clock, Vg.Col(200, 190, 175), Loc.T("daily.reset_at", (DateTime.UtcNow + left).ToLocalTime().ToString("HH:mm")));
-        Bars.Progress(1 - (float)(left.TotalHours / 24), new Vector2(ImGui.GetContentRegionAvail().X, 6 * S), Vg.Col(240, 200, 90));
+        Bars.Progress(1 - (float)(left.TotalHours / 24), new Vector2(ImGui.GetContentRegionAvail().X, 8 * S), Vg.Col(240, 200, 90), Loc.T("bar.day", (int)((1 - (left.TotalHours / 24)) * 100)));
     }
 
     private static readonly Vector4 StampColor = new(1f, 0.62f, 0.75f, 1);
@@ -211,6 +215,7 @@ public sealed partial class MainWindow
             (FontAwesomeIcon.BowlingBall, Loc.T("bazaar.toys")),
             (FontAwesomeIcon.ShieldAlt, Loc.T("bazaar.adventure")),
             (FontAwesomeIcon.Fish, Loc.T("bazaar.tackle")),
+            (FontAwesomeIcon.Feather, Loc.T("bazaar.paissa")),
         };
         bazaarKind = PillTabs("bazaartabs", pills, bazaarKind, tips: Hints("bazaar", pills.Length));
         if (bazaarKind == kinds.Length)
@@ -222,6 +227,12 @@ public sealed partial class MainWindow
         if (bazaarKind == kinds.Length + 1)
         {
             DrawKupoTackle();
+            return;
+        }
+
+        if (bazaarKind == BazaarPaissa)
+        {
+            DrawPaissaShop();
             return;
         }
 

@@ -1,0 +1,872 @@
+@ hola
+- ¡Ah, {m}! Nos complace verte. Y a mí también, que somos el mismo.
+- Alto, que inauguro tu visita. Chas. Ya puedes pasar.
+- Te recibimos con honores. Los honores son esta galleta. Le falta un mordisco oficial.
+- ¿Vienes a ver al alcalde? Qué suerte. Hoy estoy yo.
+- ¡Excelencia! No, espera, excelencia soy yo. Tú eres {m}, que tiene más mérito.
+- Había ensayado un saludo solemne y al verte se me ha olvidado. Eh... ¡hola!
+- Que conste en acta: ha llegado {m} y el día ha subido dos puestos.
+- Nos estábamos ocupadísimos. Contábamos las borlas del cojín. Siguen siendo cuatro.
+- No hace falta que te inclines. Un poquito, si quieres. Bueno, no. Bueno, un poquito.
+- Bienvenida general. La particular te la doy en cuanto encuentre la cinta.
+- Justo pensaba en ti. Y en una fuente. Y en ti al lado de la fuente, admirándola.
+- Perdona, hablaba solo. En mi cargo se llama «consejo de gobierno».
+- ¿Has visto qué bien está hoy la plaza? Le he dado yo la orden de estar así.
+- Salve, {m}. Es un saludo antiguo. Cuando lo digo me siento con columnas.
+- Audiencia concedida. No la habías pedido, pero la agenda estaba muy blanca.
+- Llevo la banda torcida, ¿verdad? No me lo digas. Dímelo. ¿Me la colocas?
+
+@ hola_manana
+- Buenos días. El sol ha salido con mi permiso. Lo firmé anoche, por si madrugaba.
+- He izado la bandera. Es un mantel, pero desde abajo impone.
+- ¿Has desayunado? El desayuno es la primera reunión del día y la única con mermelada.
+- A esta hora recibo de pie. El trono aún está frío y tengo un trasero muy sincero.
+- Pomkin me ha visto en camisón. Era una capa. Que quede claro, {m}: una capa.
+- He pasado revista a las flores. Formadas, limpias y algo somnolientas.
+
+@ hola_tarde
+- Llegas a la merienda real. Real de realeza y real de que esta vez hay bizcocho.
+- Por la tarde dicto, firmo y me mancho. Casi siempre en ese orden.
+- La siesta ha sido larga y muy productiva: he soñado dos puentes.
+- ¡{m}! Siéntate cerca de la bandeja, que desde lejos no se gobierna el bizcocho.
+- Esta tarde hay pleno. Somos la tetera y yo. De momento vamos empatados.
+- He salido a que me viera el pueblo. Me ha visto una hormiga. Muy respetuosa.
+
+@ hola_noche
+- Buenas noches. He pedido al cielo que baje un poco la luz, para que luzcan las farolas.
+- De noche el Ayuntamiento cruje. Le contesto «se tomará nota» y se calma.
+- ¿Tú también en vela, {m}? Yo repaso lo que he prometido. Es una lista larga y preciosa.
+- La luna: redonda, brillante y a la vista de todos. Como idea de fuente no está mal.
+- Nos se retira ya a dormir. Yo me quedo un rato más, que hay compañía.
+- A estas horas no hay protocolo y voy en zapatillas. Son de conejo. Ni palabra.
+
+@ hola_amigo
+- ¡{m}! Iba a fingir que no te esperaba, pero ya había puesto dos tazas.
+- A ti no te recibe el alcalde. A ti te recibe Moppo. Pasa.
+- He revisado la agenda y sales todos los días. La letra es mía. No lo niego.
+- Contigo dejo de decir «nos». Bueno, no: nos, tú y yo. Mira, por fin tiene sentido.
+- Te he guardado el trozo de la guinda. No existe condecoración más alta.
+- Cuando llegas se me endereza sola la banda. Y el pompón. Qué indiscreto es.
+- Ven, que te enseño un secreto de Estado: ya casi me sale la voltereta.
+- Tengo un discurso para ti. Dice: «Hola». Taché lo demás porque sobraba.
+- Entre una estatua y una tarde contigo... ¿Puede haber estatua luego? Pues la tarde.
+- Le he hablado de ti al retrato. Está de acuerdo en todo.
+- Contigo no me sudan las patas. Es un hito. Lo haría festivo, pero me da apuro.
+- Kupo, qué alegría. Quería decirlo con más trompetas, pero me ha salido así.
+
+@ lluvia
+- Llueve sin licencia. Le he puesto una multa a la nube y se ha deshecho en el acto.
+- He mandado a los charcos ponerse en fila. Uno me ha salpicado. Habrá juicio.
+- Hoy no llevo las medallas. La de chocolate no resiste la humedad.
+- La lluvia friega las calles gratis. Le he ofrecido un puesto fijo.
+- Comparte mi paraguas, {m}. Es de Estado. Dos varillas rotas y muchísima dignidad.
+- Hay tres goteras en mi despacho. Las he ascendido a arroyos.
+
+@ primavera
+- Las flores han salido sin esperar al discurso. Lo he leído igual. Había una abeja atenta.
+- Declaro abierta la primavera. Ya estaba abierta, pero nadie había cortado la cinta.
+- He plantado mi retrato con tulipanes. De momento solo ha brotado la nariz.
+- Con el polen estornudo en mitad de los decretos. Ahora hay una calle que se llama Achís.
+
+@ verano
+- Hace calor para llevar banda, pero ¿quién soy sin banda? Un moogle fresquito.
+- He ordenado más sombra en la plaza. Los árboles crecen sin ningún sentido del deber.
+- Hoy la merienda real es helado. Reunión breve, que el tema se derrite.
+- Ojalá una fuente. Yo lo dejo caer. Con agua. Con mi cara. Fresquita.
+
+@ otono
+- Las hojas han abandonado sus puestos. Todas. Ni una carta de dimisión.
+- La plaza entera alfombrada en rojo y oro. No lo había pedido, pero lo acepto.
+- Si me ves una hoja en el pompón, es una insignia. No he saltado sobre ningún montón.
+- Llega la temporada del bizcocho de calabaza. Nos preparamos. Se nos hace la boca agua.
+
+@ invierno
+- He decretado que la nieve sea blanca. Por fin una norma que se cumple.
+- Alguien ha hecho un muñeco de nieve con banda. Es más alto que yo. Estamos negociando.
+- Se me ha helado el tintero. Hoy gobierno de palabra y con mitones.
+- Si nieva más, el banco de la plaza pasará a ser colina. Ya le busco nombre.
+
+@ calle
+- Paseo para dejarme ver. ¿Me has visto? Gracias. Ya podemos hablar con normalidad.
+- Mi fuente iría aquí. Justo aquí. Ponte ahí, {m}. Haz de chorro. Perfecto.
+- Esta farola la inauguré tres veces. Las dos primeras no se encendió, pero me aplaudí.
+- Saludo a los árboles por orden de altura. Aquel bajito me cae especialmente bien.
+- Camina a mi derecha, que es el lado de honor. Y el lado donde no tropiezo.
+- ¿Oyes? Es el pueblo funcionando. Bueno, es Mogferro comiendo. También cuenta.
+- He contado los adoquines. Hay uno de más. No diré cuál, para no señalarlo.
+- Una piedra suelta. Grave. Muy grave. Voy a nombrar una comisión. ¿Tienes un rato?
+- Allí pondría un banco. Y aquí otro, para mirar el banco.
+- Me han saludado desde una ventana y he saludado con mucho garbo. Era una cortina.
+- Un alcalde debería llevar séquito. ¿Te importa ser séquito? Solo hasta la esquina.
+- Cuando una chimenea echa humo pienso: ahí hay alguien en casa. Y me pongo tonto.
+- Le puse mi nombre a esa esquina. Pequeñito. Con tiza. Ayer llovió.
+- Cuando paso, la gente baja la voz. Por respeto, supongo. ¿Tú sabes algo?
+
+@ casa
+- Adelante. Este es el salón del trono. El trono está en el taller; de momento, diván.
+- Límpiate las patas, que la alfombra es roja. Lo era. Es una historia con mermelada.
+- Vivo y gobierno en el mismo edificio. Llego tarde igualmente.
+- Toca lo que quieras menos el bizcocho. No, espera: empieza por el bizcocho.
+- Las cortinas quedan cortas porque de ahí salió la banda. No mires las cortinas.
+- Aquí hay un eco muy leal. Digo «Moppo» y contesta «oppo». Trabajamos en ello.
+- Ese pedestal está vacío a propósito. A propósito de que no me llegó para la estatua.
+- Siéntate en el cojín de las visitas. Está nuevecito. Ejem. Muy poco usado. Siéntate.
+- Aquí firmo. Aquí sello. Aquí derramé el té sobre la ley del té.
+- La llave de la ciudad abre el armario de las galletas. Una coincidencia muy trabajada.
+- Qué grande se ve esto sin nadie. Contigo tiene el tamaño justo.
+- Mi despacho secreto es ese armario. Dentro hay una silla y una vela. Se piensa muy bien.
+
+@ actividad
+- ¡Obras! Mira estos planos. Del revés. Así. Ahora del otro revés. ¡Obras!
+- El pueblo pide crecer. Lo pide bajito, pero yo tengo orejas de alcalde.
+- ¿Qué levantamos hoy, {m}? He afilado el lápiz, las tijeras y el discurso.
+- Toda gran obra empieza por un ladrillo y termina en un bizcocho. Así está en el plano.
+- Llevo casco. No me hace falta, pero me pone cara de presupuesto aprobado.
+- Elige proyecto. Yo pongo la visión y la cinta; tú, casi todo lo demás. Gracias.
+- Relikupo pide obras elegantes. Mogferro, un horno en cada esquina. Desempata tú.
+- He dibujado el pueblo del futuro. Hay once fuentes. Puede que me dejara llevar.
+- Ven a la mesa de los planos. Cuidado: ese puente es una galleta.
+- Si lo construimos hay inauguración. Y si hay inauguración me tiembla todo. ¡Vamos!
+
+@ actividad_hecha
+- Por hoy, las obras descansan. Hasta los andamios tienen derecho a siesta.
+- No queda nada que construir. He probado a inaugurar la puerta otra vez. Sigue abriendo.
+- En la mesa de los planos solo hay migas, y las migas no necesitan permiso.
+- Hoy no cabe otra obra. Dejemos que el pueblo se acostumbre a estar tan guapo.
+- Obras al día. He firmado hasta la servilleta.
+
+@ cotilleo
+- Pukla probó mi decreto de meriendas. Con cuchara. Dictaminó que le faltaba limón.
+- Pukla no me llama excelencia. Me llama flacucho y me pone otro plato. Obedezco yo.
+- Mogtaro se perdió camino de mi despacho y acabó entre las escobas. Contó que era una cueva.
+- Nombré a Mogtaro guardián de la puerta grande. Lleva dos días guardando la del cobertizo.
+- Kupalo corrigió mi discurso. Quitó nueve comas y añadió un eclipse.
+- Pedí a Kupalo un informe de una página. Trajo la página. Y un carrito con las demás.
+- El himno que me compuso Momimo dura más que mi agenda. En el segundo verso hay que llorar.
+- Momimo y yo compartimos la bolsa de papel de los nervios. Nos turnamos. Chitón.
+- Pomkin sube mis escalones de tres en tres. Solo hay cuatro. No sé cómo lo hace.
+- Pregunté a Pomkin qué se dice de mí. «Nada, que no leo las postales». Sonreía mucho.
+- Mogferro me forjó una llave de la ciudad. Pesa como la ciudad.
+- Invité a Mogferro a la merienda real. Solo quedó la bandeja. Doblada.
+- Relikupo quiere mi banda para el museo: «Cortina ascendida». Casi me ofendo. Casi.
+- He visto a Relikupo pedir perdón a una silla antes de sentarse. Un ciudadano ejemplar.
+
+@ adios
+- Se levanta la sesión. Tú también puedes levantarte.
+- Ve con mi bendición. Y con un bizcocho en el bolsillo, que es más práctico.
+- Adiós, {m}. Saludaré desde el balcón hasta que no se te vea o me entre frío.
+- Que conste en acta que te vas. Que conste también que a mí no me apetecía.
+- Puedes retirarte. Uy, qué mal suena. Quería decir: vuelve pronto.
+- Te eximo de todo protocolo hasta la próxima visita. Bosteza, corre, come con las patas.
+- Hasta la vista. No es un decreto, es un ruego con buena letra.
+- Vuelve cuando quieras. La puerta está abierta. No cierra. La tengo apuntada en obras.
+- Yo me quedo aquí, gobernando. Mucho. Fortísimo. Adiós, kupo.
+- Si te preguntan, estabas con el alcalde. Si no te preguntan, menciónalo tú.
+- Gracias por venir sin que tuviera que tocar la campana.
+- He ensayado este saludo de despedida. Mira: muñeca, muñeca, pompón.
+
+@ repetida
+- ¡Otra audiencia! Vas a gastar la alfombra. Gástala, gástala.
+- Nos hemos quedado sin asuntos. Improviso uno: ¿las tortugas deberían tener calle propia?
+- Ya has oído mis tres discursos. Puedo leerte la etiqueta del té.
+- Con tantas visitas tuyas, el pueblo pensará que tengo ministros. No lo desmientas.
+- A estas horas ya no me quedan palabras de gala. Hola. Estoy bien. Me gusta el queso.
+- Si vienes una vez más, te pongo perchero propio. No es una amenaza. Es un perchero.
+- Orden del día: uno, charlar. Dos, charlar. Hemos sido eficacísimos.
+- ¿Nada nuevo? Yo tampoco. Qué gusto de reunión.
+- Se me han acabado los temas de Estado. Háblame de tu galleta favorita. Con detalle.
+- Quédate por aquí, que contigo delante parece que hay cola.
+
+@ regalo_encanta
+- ¿Es... para Moppo? ¿No para el alcalde? ¿Para Moppo? Ay. Ay, ay, ay.
+- ¡Que borren la fuente de los planos! ¡Que pongan ESTO en la plaza! Con foco.
+- Nos estamos... Estoy... Pásame la bolsa de papel. Es de alegría.
+- Queda proclamado mejor objeto del año. Los demás objetos pueden irse a casa.
+- Va al pedestal vacío. Resulta que no estaba vacío: lo estaba esperando.
+- Tenía preparado un «gracias» de once páginas y solo me sale un abrazo.
+- ¡Que suenen las trompetas! No tenemos. ¡Pues sueno yo! ¡Tararííí!
+
+@ regalo_gusta
+- Un obsequio digno de la vitrina. De la vitrina buena, la que tiene cristal.
+- Muy acertado, {m}. A nos le gusta. A mí también, y yo soy el exigente.
+- Esto tiene nivel. Lo enseñaré en la próxima merienda, como quien no quiere la cosa.
+- Aceptado por unanimidad. La tetera ha aplaudido con la tapa.
+- ¡Vaya! Se me ha levantado el pompón. En mi escala eso es un notable alto.
+- Qué detalle tan fino. Le pondría un lazo, pero luego me da pena cortarlo.
+- Lo apunto en el registro de tesoros. Es un cuaderno. Tu nombre sale mucho.
+
+@ regalo_normal
+- Gracias. Toda colección real necesita también... esto. Exacto. Esto.
+- Lo acepto en nombre del pueblo, que ahora mismo está mirando para otro lado.
+- Curioso. Sobrio. Muy... con forma. Te lo agradezco de corazón.
+- Será muy útil en alguna ceremonia. En cuanto la invente.
+- Has pensado en mí por el camino. Lo de dentro casi es lo de menos. Casi.
+
+@ regalo_ya
+- Hoy ya me has honrado una vez. Con dos honras me pongo colorado. Mañana.
+- El registro de obsequios cierra tras el primero. Guárdalo para mañana, te lo ruego.
+- Mañana, {m}. Así esta noche me duermo intentando adivinar qué es.
+- Otro regalo, no. El protocolo me obliga a llorar y acabo de secarme.
+
+@ recibe
+- ¿Un paquete de {v}? Que entre por la puerta grande. Es la única. Que entre.
+- De {v}, nada menos. Lo abriré con las tijeras de inaugurar. ¡Chas!
+- {v} se ha acordado de su alcalde. ¿Ha dicho «alcalde»? ¿Con qué tono?
+- Gracias por la escolta, {m}. Un paquete de {v} merecía guardia de honor.
+- Ay, qué ilusión, de {v}. Ejem. Quiero decir: procédase a dejarlo en la mesa.
+
+@ invita
+- ¿{v} me invita a mí? ¿Como vecino? ¿Sin tener que inaugurar nada?
+- Comunica a {v} que asistiré con séquito. El séquito eres tú, así que ve preparándote.
+- Una invitación de {v}. La enmarco y luego voy. No, primero voy. ¡Que llego tarde!
+- Dile a {v} que el alcalde mirará su agenda. Ya la he mirado. ¡Sí! ¡Que sí!
+
+@ perdidos
+- la banda de los domingos
+- el sello real de patata
+- la llave de la ciudad
+- el cojín de las medallas
+
+@ recado_paquete
+- Encargo oficial: llevar este paquete a {v}. Con paso firme. Si puede ser, desfilando.
+- {m}, esto es para {v}. No digas que lo he envuelto yo. Se nota, pero no lo digas.
+- Quiero que esto llegue hoy a {v}. Si voy yo, me sale un discurso. ¿Vas tú?
+- Un alcalde cuida a los suyos y hoy le toca a {v}. ¿Se lo llevas de mi parte?
+
+@ recado_perdido
+- Crisis de gobierno. No encuentro {o}. Actúa con naturalidad y busca por el pueblo.
+- Alguien ha escondido {o}. El principal sospechoso soy yo. ¿Investigas?
+- Me falta {o}. ¿Miras tú? Si me ven a mí debajo de un banco, habrá rumores.
+- ¿Qué es un alcalde sin sus símbolos? Yo, ahora mismo. He perdido {o}. Ayuda, kupo.
+
+@ recado_recoger
+- Las arcas públicas necesitan {c}. Es para una maqueta. Muy seria. Con arbolitos.
+- Para la ceremonia hacen falta {c}. La ceremonia aún no existe. Vamos por partes.
+- El pueblo pone {c} y tú pones las alas. ¿Me lo traes todo dando un paseo?
+- Quiero adornar la merienda real con {c}. Pukla dice que se enganchará en el bizcocho.
+
+@ recado_charlar
+- Avisa a {v} y a {w}: hay pleno, hay bizcocho y no hace falta traer opinión.
+- Pregunta a {v} y a {w} si están a gusto en el pueblo. Como cosa tuya. No digas que sudo.
+- Saluda a {v} y a {w} en mi nombre. Así: muñeca, muñeca, pompón. ¿Te sale?
+- Diles a {v} y a {w} que el alcalde pregunta por su salud. Y fíjate en la cara que ponen.
+
+@ recado_pollito
+- Un pollito de Paissa a mi cargo ha dimitido. Por la ventana. ¡Alcánzalo, te lo ruego!
+- Nombré consejero a un pollito de Paissa y se ha fugado con el bizcocho oficial.
+- ¡{m}, el pollito de Paissa! Lo cuidaba con mimo y protocolo. Creo que fue el protocolo.
+- Corre por ahí un pollito de Paissa con una cinta al cuello. La cinta es mía. El susto, también.
+
+@ recado_espera
+- ¿Novedades de mi encargo? No tengo prisa. Doy vueltas a la mesa por deporte.
+- Aún no, ¿verdad? Lo suponía. He aprovechado para preocuparme un poco.
+- Todo gran asunto lleva su tiempo. Este no es grande, pero también.
+- Sigue, sigue, {m}. Nos confiamos en ti. Yo también, y yo soy el nervioso.
+- He ido redactando la felicitación. Ahora solo falta el motivo.
+
+@ recado_gracias
+- ¡Magnífico! Te aplaudo yo, que es lo que hay. Clap. Clap. Clap.
+- Has servido al pueblo. Ahora mismo el pueblo soy yo, y está contentísimo.
+- Misión cumplida, {m}. Guardaré este rato en el cajón de los buenos.
+- Iba a leerte unas palabras. Eran veinte páginas. Resumen: ¡bravo!
+- Nos te lo agradecemos, y yo te lo agradezco más, que lo digo sin mirar la tarjeta.
+- Qué eficacia. Tendré que disimular, no sea que te hagan alcalde a ti.
+- Resuelto y sin un solo formulario. No sabía que se podía. Qué descubrimiento, kupo.
+- Qué peso me quitas. Sigo llevando la banda, la llave y las medallas, pero uno menos.
+
+@ objeto1
+- Tiene dosel, cuatro cojines y un escalón para subir. Debajo hay migas reales.
+- En el cabecero ha tallado «S. M. MOPPO». La última letra ya no cabía y va en la mesilla.
+- Hay un gorro de dormir con borla de gala. Y otro de diario. Kupo, qué nivel.
+
+@ objeto2
+- Se ha pintado más alto, con capa y un león. El león también sonríe.
+- Los ojos me siguen por toda la sala. Bueno, siguen a la bandeja de galletas.
+- En la esquina pone: «Autorretrato, intento 14». La nariz le ha quedado muy digna.
+
+@ objeto3
+- De frente es terciopelo. Por detrás es una caja de manzanas.
+- Me he recostado y me han entrado ganas de dictar algo. Decreto: otro cojín.
+- Entre los cojines hay una tarjeta: «Preguntar qué tal. IMPORTANTE: escuchar la respuesta».
+
+@ charla c01
+N: Redacto el decreto de la semana: «De la obligación de saludar a los patos».
+M: ¿Tenemos patos?
+N: Por eso corre prisa. Cuando lleguen, que no nos pillen sin norma.
+N: Me sobra una línea al final. Dicta tú algo, {m}. Con voz de ley.
+? Siesta obligatoria
+N: «Siesta para todos. Quien no duerma, que susurre». Firmado. Bostezado. En vigor.
+? Más galletas
+N: ¿Cuántas es «más»? Kupalo pedirá la cifra. Pongamos «hasta que alguien diga basta».
+M: Nadie va a decir basta.
+? Prohibido madrugar
+N: Entonces Pomkin tendría que repartir el día antes. Conociéndole, lo consigue.
+
+@ charla c02
+N: Te enseño un boceto. Confidencial. Es mi fuente. Yo, en mármol, mirando al futuro.
+M: ¿Y por dónde sale el agua?
+N: Eso divide a los expertos. Los expertos somos yo por la mañana y yo por la tarde.
+? Por la boca
+N: Parecería que hablo sin parar. Relikupo dice que eso le daría realismo. ¿Qué querrá decir?
+? Por el pompón
+N: ¡Por el pompón! Como una regadera con cargo público. Es perfecto. Es... Necesito sentarme.
+? Por la nariz
+N: No. No, no. Aunque en invierno sería exacta.
+
+@ charla c03 cuando=lluvia
+N: Tengo un anuncio. El charco de la plaza ha crecido tanto que lo he ascendido a lago.
+M: Pero si me llega al tobillo.
+N: Lago del Tobillo. ¡Qué buen nombre! Ya teníamos barco: una cáscara de nuez con bandera.
+N: Zarpó con discurso y naufragó en la segunda frase. El palo mayor era un palillo.
+M: ¿Había tripulación?
+N: Una mariquita. Está bien, pero muy seca de trato. Le he pedido disculpas por escrito.
+
+@ charla c04
+N: Mi sello real es una patata. Eso lo sabe todo el mundo. Lo nuevo es que ha echado brotes.
+M: ¿Y sigue sellando?
+N: Sella con raíces. El último permiso parecía firmado por un pulpo.
+N: Fui a pedirle otra a Pukla, y miró la mía con ojos de tortilla. Me la guardé en el pecho.
+? Plántala
+N: ¿Plantarla? ¡Una cosecha de sellos reales! Autoridad para todo el año. Y puré.
+? Dásela a Pukla
+N: Con todo lo que hemos firmado juntos... No puedo. Bueno. ¿Llevaría cebolla?
+M: Llevaría cebolla.
+
+@ charla c05
+N: Ayer inauguré un banco. Discurso, cinta, tijeras. Vino un caracol.
+M: Uno ya es público.
+N: ¡Y llegó puntual! Tuvo que salir de casa el lunes. Con la casa, además.
+N: Al acabar no se movía. No sabía si se iba o se quedaba. Estuvimos así hasta la noche.
+? ¿Y de qué hablasteis?
+N: De nada. Muy a gusto. Es el único que no carraspea cuando saco la tercera tarjeta.
+? La próxima, avísame
+N: ¿Vendrías? ¿A un banco? ¿Y si es el mismo banco? Te guardo sitio. En el banco.
+
+@ charla c06
+N: Un pueblo serio necesita un lema. He pedido ideas. Mogferro ha dicho: «Pan».
+M: No está mal.
+N: El de Kupalo tiene tres notas al pie. El de Momimo hay que cantarlo de rodillas. ¿Y el tuyo?
+? «Pasa, que hay té»
+N: Vaya. Me dan ganas de entrar y ya estoy dentro. Lo quiero encima de la puerta.
+? «Cuidado con el escalón»
+N: Útil, sincero y me habría salvado una rodilla. Mogtaro lo llevará bordado en la capa.
+? «Aquí manda Moppo»
+N: Me encanta. No puedo usarlo. Me pondría colorado cada vez que saliera a la calle. ¿Me lo apuntas?
+
+@ charla c07 cuando=noche
+N: Alto, ¿quién va? Ah, {m}. Menos mal. Hago la ronda nocturna. Sin miedo ninguno.
+M: Llevas tres faroles.
+N: Uno para ver, otro para que me vean y otro para que los dos primeros no estén solos.
+N: En ese árbol hay alguien que pregunta «¿tuuú?». Llevo un rato dándole explicaciones.
+M: Es un búho.
+N: Con razón preguntaba con tanta autoridad. ¿Me acompañas a la puerta? Por tu seguridad.
+
+@ charla c08 cuando=verano
+N: Pukla me hizo una estatua. Por fin. De mantequilla. Idéntica, con su papada de honor.
+M: ¿Y dónde está?
+N: La puse en la plaza. En verano. A mediodía. Dicho así, se ve venir.
+N: Primero se inclinó un poco. Creí que saludaba. Luego saludó del todo.
+M: Lo siento mucho, Moppo.
+N: Mogferro trajo pan. Luego vinieron los demás, con más pan. Mi mejor acto público, kupo.
+
+@ charla c09
+N: Hoy reparto medallas. Una a la farola, por constancia. Otra al felpudo, por aguantar.
+M: ¿Y a los vecinos?
+N: A Pukla, por la sopa. A Mogtaro, por volver. La de Pomkin se la tuve que lanzar en marcha.
+N: Me queda una sin grabar. ¿Qué has hecho hoy, {m}? Lo que sea.
+? Comerme un bollo
+N: «Al valor ante el bollo». Precioso. ¿Fue un combate largo? ¿Quedó algún superviviente?
+? Dormir hasta tarde
+N: «A la resistencia horizontal». Te lo digo con envidia institucional.
+? Póntela tú
+N: ¿Yo? ¿Por qué motivo? No me lo digas, que me lo creo. Bueno, dime uno. Pequeñito.
+
+@ charla c10
+N: He puesto normas de circulación. Los caracoles tienen preferencia.
+M: ¿Y hay mucho tráfico?
+N: Pomkin. Pomkin es todo el tráfico. Le escribí una multa y la entregó él mismo.
+N: Llegó antes de que yo pusiera el punto final. ¿Qué hago con un infractor así?
+? Perdónasela
+N: Ya está perdonada. Se lo comuniqué por carta. Me trajo la carta. Esto no tiene salida.
+? Hazle jefe de tráfico
+N: Se daría el alto, se reñiría, se pediría perdón y seguiría. Brillante. Y en tres segundos.
+
+@ charla c11
+N: ¿Qué ves en la bandera, {m}? Con total sinceridad.
+M: Un mantel con una mancha.
+N: ¡Un mantel con historia! Es chocolate de la primera merienda real. Ahora es el escudo.
+N: Momimo ve un cisne. Yo veo mi perfil. ¿Tú qué ves?
+? Un cisne
+N: Un cisne gordito. Con banda. Entonces soy yo disfrazado de cisne. Todos contentos.
+? Un bizcocho
+N: O sea, un bizcocho dibujado por un bizcocho. Voy a tener que tumbarme en el diván.
+? Hay que lavarla
+N: ¡Lavar el escudo! Siéntate. Respira. Y ahora pídele perdón al mantel.
+
+@ charla c12
+N: Lección de protocolo: en la merienda real se levanta el meñique. Así.
+M: No sé si tengo meñique.
+N: Yo tampoco. Levantamos lo que haya, con mucha seguridad.
+N: Y la galleta se moja tres segundos. Al cuarto se hunde y hay que guardarle luto.
+? ¿Cómo es el luto?
+N: Un minuto de silencio y una cuchara. La cuchara es la parte más solemne.
+? ¿Y si la mojo con la pata?
+N: ¿Hasta el fondo? Mogferro lo hace. Con el bizcocho entero. No sienta precedente.
+
+@ charla c13 amistad=1
+N: Se me han gastado las tijeras de inaugurar. Esta semana llevo catorce inauguraciones.
+M: ¿Catorce? ¿De qué?
+N: Un seto. Una escoba. La misma escoba, por el otro lado. Y un miércoles.
+N: Mogferro las afila, pero ha gruñido: «¿Hace falta?». ¿Hace falta, {m}?
+? Claro que sí
+N: ¡Gracias! Voy a inaugurar tu opinión. Chas. Mira qué bien cortan ahora.
+? Con una buena bastaría
+N: ¿Una sola? ¿Y si a esa no viene nadie? Con catorce, siempre me queda la escoba.
+
+@ charla c14 amistad=1 cuando=invierno
+N: Hay un muñeco de nieve en la plaza. Con zanahoria, bufanda y aires de candidato.
+M: Parece simpático.
+N: ¡Demasiado! No habla, sonríe siempre y no ha roto ni una promesa.
+N: Le reté a un debate. Me escuchó con tanta calma que me quedé sin argumentos.
+M: ¿Y quién ganó?
+N: Empate. Le he prestado mi segunda banda. No pienso mirar el día que salga el sol.
+
+@ charla c15 amistad=1
+N: Momimo ha terminado el himno. Empieza flojito, crece y hacia la mitad entra un gong.
+N: El problema es la letra. Con «Moppo» solo le rima «topo».
+M: ¿Y qué dice?
+N: «Oh, Moppo, oh, Moppo, más firme que un topo». ¿Es un elogio? ¿Los topos son firmes?
+? Firmísimos
+N: ¡Lo sabía! Sólidos, discretos y de buena postura. Que entre el gong.
+? Busca otra rima
+N: Propuse «salgo al galopo». Momimo cerró los ojos un rato largo y dijo que el topo se queda.
+
+@ charla c16 amistad=1
+N: He abierto el buzón de sugerencias. Hay una: «Más sopa». Huele a carbón y tiene un mordisco.
+M: Un misterio.
+N: La semana pasada ponía «Sopa». Se nota que va cogiendo confianza.
+N: Pero yo quería una queja. De las de verdad, con exclamaciones. ¿Tienes alguna, {m}?
+? Las farolas parpadean
+N: ¡Una queja! ¡Auténtica! La paso a limpio. ¿Te importaría enfadarte un poquito al firmarla?
+? No, está todo bien
+N: ¿Todo? ¿Bien, bien? No tengo casilla para eso. Espera, que la dibujo.
+
+@ charla c17 amistad=1
+N: Nombré embajador a Mogtaro. Misión: llevar un saludo al pueblo vecino.
+N: Salió al alba. A mediodía llegó a un pueblo precioso y pidió ver a su alcalde.
+M: ¿Y cómo era?
+N: Era yo, {m}. Había dado la vuelta. Me saludó muy formal y me dio recuerdos de mi parte.
+N: No tuve valor para decírselo. Firmamos un tratado de paz con nosotros mismos.
+M: ¿Y se cumple?
+N: A rajatabla. Nunca hemos estado tan en paz.
+
+@ charla c18 amistad=1
+N: Hoy bautizo calles. Esta, avenida del Alcalde. Aquella, travesía del Alcalde.
+M: ¿No se liará la gente?
+N: Pomkin vino llorando con un sobre para «calle del Alcalde, junto a la otra». Acepto ideas.
+? Calle de la Sopa
+N: Huele bien hasta escrita. Mogferro se empadronará en ella. En medio. Sentado.
+? Calle Sin Prisa
+N: La pondré donde más corre Pomkin. Pasará leyendo el letrero a toda velocidad. Je.
+? Calle de {m}
+N: Iba a proponerlo y me daba vergüenza. El letrero ya está hecho. Desde el jueves.
+
+@ charla c19 amistad=1 cuando=primavera
+N: Ceremonia de la primera flor. Tenía las tijeras, la cinta y nueve tarjetas.
+N: En la tarjeta dos se me posó una abeja en la nariz.
+M: ¿Y qué hiciste?
+N: Seguir. Bajito. Le leí nueve tarjetas a una abeja, bizco y sin respirar.
+M: ¿Le gustó?
+N: Me hizo un baile. Kupalo dice que indicaba dónde hay romero. Yo digo que era un bravo.
+
+@ charla c20 amistad=2
+N: Te presento al teniente de alcalde. Es ese pollito de Paissa que picotea el orden del día.
+M: ¿Y trabaja bien?
+N: Ayer despachó seis propuestas. Se las comió. En política a eso se le llama firmeza.
+N: Pero hoy le han consultado a él antes que a mí. Ha dicho «pío». Y les ha servido.
+? ¿Te has puesto celoso?
+N: ¿De una bola de plumón? Sí. Mucho. Luego se me durmió en la banda y ya no pude.
+? Consúltale tú también
+N: Le pregunté si lo hago bien. Dijo «pío». Me lo he apuntado y lo llevo en el bolsillo.
+
+@ charla c21 amistad=2
+N: ¿No hay nadie? Bien. Cuando hablo en público se me duermen las alas. Las dos.
+M: Pero si das discursos a todas horas.
+N: A ti, a la tetera, a un seto. Una mañana vinieron cuatro y me salió «buenas noches».
+N: Mañana tengo que decir cinco palabras delante de todos. ¿Qué hago?
+? Mírame solo a mí
+N: «Vecinos: queda abierta la valla». ¡Entero! ¡Me ha salido entero! Ponte en primera fila.
+? Imagínalos en camisón
+N: Lo he probado. Estaban todos elegantísimos y el que iba en camisón era yo.
+? Di solo «gracias»
+N: ¿Una palabra? Me sobran cuatro y casi todo el miedo. Lo pensaré. Gracias. ¡Anda, me sale!
+
+@ charla c22 amistad=2 cuando=otono
+N: No me has visto. Yo no estaba dentro de ese montón de hojas.
+M: Tienes una en la oreja.
+N: Es una inspección de mullidez. He tenido que saltar siete veces, por seguridad.
+M: ¿Y el resultado?
+N: Preocupantemente divertido. Hace falta una segunda opinión. Coge carrerilla, {m}.
+M: ¡Kupooo!
+N: Aprobado. Y ahora ayúdame, que ahí dentro he perdido una medalla y una zapatilla.
+
+@ charla c23 amistad=2
+N: {m}, el buzón de sugerencias. Hoy había dos papeles. Uno, el de la sopa. El otro... léelo.
+M: Pone: «Gracias».
+N: Solo eso. Sin queja detrás. Lo he mirado a contraluz, por si había letra pequeña.
+N: No sé en qué carpeta va. Tengo «goteras», «sopa» y «varios».
+? Haz una carpeta nueva
+N: «Cosas buenas». Le he puesto mi mejor letra. Tiene un papel y ya es mi favorita.
+? ¿Sabes de quién es?
+N: No. Así que hoy he sido amabilísimo con todos, por si acaso. Estoy molido. Repetiría.
+
+@ charla c24 amistad=2
+N: No te muevas, {m}. Te estoy pintando, que mi retrato se aburre solo en la pared.
+M: ¿Puedo pestañear?
+N: Con moderación. Las alas me han salido como panecillos. Pero panecillos nobles.
+N: Falta el fondo. En los grandes retratos siempre pasa algo detrás. ¿Qué te pongo?
+? Una montaña
+N: Ya está. Parece otro panecillo. Diremos que es la cordillera del Desayuno.
+? Al alcalde saludando
+N: ¿A mí? ¿En tu cuadro? Espera, que tiembla el pincel. Pequeñito, en la ventana. Ahí.
+? Tu fuente
+N: Terminada, con agua y con mi cara. En este cuadro ya existe. Qué bien nos sienta.
+
+@ charla c25 amistad=3
+N: Por mi cumpleaños no dije nada. ¿Puede un alcalde decretar su propia tarta? Lo miré: puede.
+N: Pero me dio apuro. Fui a apagar la luz del salón y había medio pueblo detrás del diván.
+M: ¿Cabían?
+N: Qué va. Se veían todas las orejas. Gritaron «¡sorpresa!» y yo grité «¡orden!».
+? ¿Quién los avisó?
+N: Pomkin. «Que conste que no lo leí en ninguna postal». Nadie se lo había preguntado.
+? ¿Qué te regalaron?
+N: Un cojín, una piedra con etiqueta y una tarta con un mordisco. Sé de quién era cada cosa.
+M: El año que viene quiero sitio detrás del diván.
+
+@ charla c26 amistad=3
+N: Preparé la primera merienda real para veinte. Veinte tazas. Un bizcocho de dos pisos.
+M: ¿Y cuántos vinieron?
+N: La tetera. Las invitaciones seguían en mi bolsillo. Me di cuenta al tercer día.
+N: Me dio tanta vergüenza que lo anuncié como «ensayo general».
+? ¿Y la segunda merienda?
+N: Pomkin repartió las invitaciones en cuatro minutos. ¡Y faltaron tazas! ¡Faltaron, {m}!
+? ¿Te comiste dos pisos?
+N: Piso y medio. El otro medio cayó en el mantel. Lo saludas cada mañana: es el escudo.
+
+@ charla c27 amistad=3 cuando=noche
+N: Antes de dormir doy una vuelta y miro las ventanas. Dentro no. Solo si hay luz.
+N: La de Kupalo, encendida. La de Mogferro, roja. La de Momimo, de colores.
+M: ¿Y si falta alguna?
+N: Me invento una inspección y llamo. Si están todas como siempre, ya puedo dormir.
+? ¿Y quién mira la tuya?
+N: ¿La mía? Pues... No sé. Es una ventana muy normal.
+M: Yo. Es la última en apagarse.
+? Te acompaño
+N: Entonces daremos la vuelta larga. Por rigor. Solo por rigor.
+
+@ charla c28 amistad=4
+N: Te confieso algo y luego hablamos del tiempo. A veces me escribo cartas. Felicitándome.
+M: No tenía ni idea.
+N: Mientes fatal. Gracias. Un día llegó una que no había escrito yo.
+N: «Alcalde, la cinta se le arrastra. Un saludo». Letra rapidísima. La tengo en la mesilla.
+? Qué poco cariñosa
+N: ¡Al contrario! Alguien se fijó en que podía tropezar. Ya casi no me escribo. Algún martes.
+? ¿Contestaste?
+N: Con once páginas. Las rompí y puse: «Gracias, ya la he cosido». Me quedó un borrón muy feliz.
+
+@ charla c29 amistad=4
+N: Ayer lavé la banda y salí sin ella. De incógnito. Nadie sabría quién era yo.
+M: ¿Y te reconocieron?
+N: Pukla me dijo: «Moppo, come». Mogferro me hizo así con la cabeza.
+N: Relikupo me quitó una miga del hombro. Todo igual, {m}. Sin banda. ¿Qué crees que significa?
+? Que te quieren a ti
+N: Yo iba a decir que a la banda le falta brillo. Pero lo tuyo... Repítelo. Para el acta.
+? Que la banda es pequeña
+N: ¡Eso me temía! Habrá que hacerla el doble de... Espera. ¿Y si no era por la banda?
+M: Kupo. Ahí quería yo llegar.
+
+@ charla c30 amistad=5
+N: ¿Sabes por qué me hice alcalde? La versión oficial es «por aclamación». Hay otra.
+N: Al llegar aquí no conocía a nadie. Por la noche oía las risas de las otras casas.
+N: Iba hasta una puerta, levantaba la pata y... ¿qué dices? «Hola, no quiero nada». Me volvía.
+N: Pero un alcalde sí puede llamar. Viene a contar las tejas, a lo que sea. Y corté la cortina.
+? ¿A qué puerta llamaste?
+N: A la que olía a sopa. Dije: «Inspección». Pukla me puso un plato y no preguntó de qué.
+? No te hace falta excusa
+N: Aún llevo una en el bolsillo, por si acaso. La de hoy pone: «Venía a verte». Es muy floja.
+M: Es la mejor que he oído.
+
+@ historia 1 inicio
+N: {m}, cierra la puerta. Asunto gravísimo. He releído el reglamento del pueblo.
+M: ¿Y qué dice?
+N: Artículo uno: «Al alcalde lo eligen los vecinos». Lo escribí yo. ¡Con lo bien que me quedó!
+N: Y a mí no me ha elegido nadie. Me elegí yo, un martes, por mayoría de uno.
+M: Pues hagamos una votación.
+N: Una vot... Sí. Con urna y papeletas. No tengo papel: se fue todo en borradores del himno.
+N: ¡Hojas! ¡Hojas de árbol! Recoge unas cuantas de las caídas por el pueblo. Bonitas, por favor.
+
+@ historia 1 espera
+- Mejor hojas planas. En las arrugadas, mi nombre parece «Mopo».
+- Ya casi tengo la urna. Era una sopera. No se lo digas a Pukla.
+
+@ historia 1 fin
+N: ¡Qué hojas! Doradas, crujientes, muy democráticas. Ya tenemos papeletas.
+M: ¿Entonces votamos hoy?
+N: ¡Hoy! Hoy es... pronto. Hoy tengo una oreja rara. Mira. Rarísima.
+M: Moppo...
+N: Es que si preguntas algo, {m}, van y te contestan. De eso no avisa nadie.
+N: Antes quiero terminar una obra. Una. Para que tengan algo que votar además de mi banda.
+? Momimo dice que ya ha votado.
+N: ¡¿Ya?! ¿Y qué cara tenía? ¿De voto a favor? ¿De voto con peros? Voy a pasar por su ventana. Por casualidad.
+? Las preguntas dan menos miedo de dos en dos.
+N: ¿De dos en dos? ¿Tú preguntas conmigo? Eso habría que ponerlo en el reglamento. Toma, fondos del Estado.
+
+@ historia 2 inicio
+N: He guardado las hojas en el libro gordo, para que no se doblen. Voy a verlas a ratos.
+M: ¿Y la obra?
+N: A eso iba. He prometido tantas cosas que ya hay promesas con goteras.
+N: Elige una obra del pueblo y terminémosla. Entera. Hasta el último clavo.
+N: Quiero oír a alguien decir: «Moppo ha acabado algo». Con eso me apaño un mes.
+
+@ historia 2 espera
+- ¿Cómo va la obra? Yo superviso desde aquí. Superviso fortísimo.
+- He soñado con la inauguración. La cinta me cortaba a mí.
+
+@ historia 2 fin
+N: ¡Terminada! ¡Y ha venido gente a verla! ¡Gente entera, con patas y todo!
+M: ¿Y tú dónde estabas?
+N: Detrás del árbol grande, con el discurso. No nos hemos atrevido ni él ni yo.
+N: Pero oí a alguien decir «qué bien ha quedado». Me lo he apuntado en la pata. No me la lavo.
+M: ¿Y ahora votamos?
+N: Falta una cosa. No te rías. No sé qué necesitan mis vecinos. Nunca se lo he preguntado.
+? Te han dejado un pan en la puerta.
+N: ¿A mí? ¿Un pan? ¿De los de verdad? ... No me lo voy a comer. Lo voy a poner en el despacho. Bueno, un pico.
+? La próxima vez, sal de detrás del árbol.
+N: El árbol y yo nos hemos cogido cariño. Pero lo intentaré. Media cara. Toma, sobraron de la obra.
+
+@ historia 3 inicio
+N: Mira: una lista con los vecinos y, al lado, lo que les hace falta. Esa columna está vacía.
+M: ¿Y por qué no se lo preguntas?
+N: Abren, me pongo nervioso y me sale un decreto. Ayer le prohibí los martes a Kupalo.
+N: Ve tú, {m}. Haz encargos para ellos, lo que te pidan. Y di que te manda el Ayuntamiento.
+N: No. No lo digas. Di que pasabas por ahí. Yo solo quiero llenar la columna.
+
+@ historia 3 espera
+- ¿Qué te han pedido? Ajá. ¿Y tenían buena cara? ¿Comían? ¿Se reían?
+- No me nombres. Y si me nombras sin querer, cuéntame qué cara ponen.
+
+@ historia 3 fin
+N: ¡Columna llena! Un paquete, un despiste, un recado... Así que era eso lo que querían.
+M: Todos sabían que era cosa tuya.
+N: ¿Cómo? ¡Si fui discretísimo!
+M: Estabas detrás de cada farola. Con la banda puesta.
+N: Ah. ... ¿Y dijeron algo?
+M: Que a ver cuándo llamas tú.
+? Llama tú hoy. A una puerta. A una.
+N: ¿A una? ¿Y qué digo? ¿«Hola»? ¿Solo «hola»? ¿Y eso vale? ... Lo apunto. «Hola». Que no se me olvide.
+? Un alcalde que escucha ya es bastante alcalde.
+N: Repítelo despacio, que lo bordo. En la banda no cabe. En la capa sí. Toma, por asesoría.
+
+@ historia 4 inicio
+N: Ya he colgado el cartel: «Votación». Primero sin fecha. Luego con fecha. Luego me he mareado.
+M: ¿En qué te ayudo?
+N: En las obras que faltan. No para que me voten. Las prometí, y tengo la lista delante.
+N: Salga quien salga, el pueblo se queda con ellas. Eso no hay papeleta que lo cambie.
+N: La sopera ya está en la plaza. Yo no miro. Miro un poco. No miro, kupo.
+
+@ historia 4 espera
+- Han echado hojas en la urna. Las he oído caer. Hacen «fis».
+- Sigamos con las obras. Con un plano delante me tiemblan menos las orejas.
+- La sopera está en la plaza y yo aquí. Es la distancia correcta. Recuérdales que voten, {m}.
+
+@ historia 4 fin
+N: Obras terminadas y votación cerrada. Abre tú la sopera. Yo me pongo de espaldas.
+M: «Moppo». «Moppo». «Moppo, le sobran comas». «Moppo», con un dibujo de un bocadillo...
+N: ¿Todas? ¿Todas, todas?
+M: Todas menos una. En esta pone... ¡{m}!
+N: Esa es la mía. Voté a quien puso los ladrillos. Yo solo puse la cinta.
+N: Hoy salgo al balcón sin tarjetas. Diré «gracias», y luego... luego ya veremos.
+N: Toma, {m}. Es de mi primer día de alcalde de mentira. El de verdad quiero empezarlo dándotelo.
+? ¡Viva el alcalde Moppo!
+N: Ay. Ay, que no llevo pañuelo. ¿Lo has dicho en alto? ¿Otra vez? ¡Que lo oiga el árbol!
+? La sopera era de Pukla, ¿lo sabe?
+N: ¡Se la devolví con una sopa dentro! La hice yo. Me ha dicho que la sopera, muy bien. De la sopa no ha dicho nada.
+
+@ historia 1 paso 2
+N: ¡Ocho hojas! ¡Ocho futuros votos! Ahora hay que escribir «papeleta» en cada una, con letra solemne.
+N: He probado yo. En esta pone «paleta». En esta, «pelota». Es el pulso del cargo.
+M: ¿Quién tiene buena letra?
+N: Momimo. Hace unas mayúsculas con sombrero. Pídeselo, {m}. Y no le digas para qué es, que lo canta.
+
+@ historia 1 habla 2
+N: ¿Rotular ocho hojas? ¿Con floritura o sin floritura? No contestes. Con floritura.
+M: Moppo dice que es secreto.
+N: ¿Lo de la votación? ¡Tesoro! Lleva una semana ensayando la cara de perder en mi espejo.
+N: Toma. Y dile que en la mía ya he escrito. No te digo qué. Pero lleva corazón.
+
+@ historia 1 eco
+- He pasado por la ventana de Momimo catorce veces. Dice que o entro o me cobra entrada.
+- «De dos en dos». Lo he añadido al reglamento. Artículo dos: «Si da miedo, avisad a {m}».
+
+@ historia 2 paso 2
+N: Está terminada. ¡TERMINADA! Y ahora no duermo. Anoche oí pasos delante del Ayuntamiento.
+M: ¿Gente enfadada?
+N: ¡O contenta! ¡No sé cuál me asusta más! Ve a mirar cuando sea de noche, {m}. Yo vigilo desde debajo de la mesa.
+
+@ historia 2 mira 2
+M: No hay nadie... ¡Ah! Hay cosas en el escalón. Un pan envuelto. Tres flores. Una piedra muy limpia con etiqueta.
+M: Y un papelito: «Para quien haya acabado la obra. Descansa un poco».
+M: No pone nombre. Pero la «o» de «obra» tiene sombrero, y el pan huele a casa de Pukla.
+
+@ historia 2 eco
+- Al final me comí el pan. Con corteza y todo. Ha sido mi mejor acto oficial.
+- Ayer saqué media cara de detrás del árbol y me saludaron. ¡A la media! Imagínate con la otra.
+
+@ historia 3 paso 2
+N: ¡Tres encargos! ¡Y ya tengo respuestas en la lista! Pero no apunté quién dijo qué. Con los nervios.
+
+@ historia 3 acertijo
+N: Aquí pone: «No me hace falta nada. Bueno, compañía. Y que se sacudan los pies al entrar». ¿Quién ha sido?
+? Relikupo.
+N: ¡El museo! ¡Los pies! Claro. Voy a ir a verle. Con los zapatos en la mano y sin discurso.
+? Kupalo.
+N: Kupalo no mira los pies. Una vez entré con una vaca y me preguntó si era lunes. Otro nombre.
+? Pukla.
+N: Pukla no pide compañía, te la sirve en un plato y no te deja irte. No, no es él.
+? Mogferro.
+N: Mogferro habría dicho «pan». Una palabra. Y con esa ya te da para una ley. Otro.
+
+@ historia 3 eco
+- Llamé a una puerta y dije «hola». Me salió «hola, queda inaugurado». Pero abrieron, {m}. ¡Abrieron!
+- Llevo tu frase bordada en la capa. Por dentro. No la ve nadie, pero abriga.
+
+@ historia 4 paso 2
+N: ¡Todo construido! ¡Todo prometido y todo hecho! Ya no me queda nada detrás de lo que esconderme.
+M: Pues toca votar.
+N: Toca. ¿Les recuerdas a los vecinos que es hoy? A cuatro, por lo menos. Que con uno solo ya sé lo que pasa.
+
+@ historia 4 eco
+- El árbol sigue saludándome cuando paso. Le he dado un cargo. Es concejal de sombra.
+- He hecho otra sopa para Pukla. Esta vez me ha dicho «mejor». ¡Mejor, {m}! Voy a ponerlo en el escudo.
+
+@ recado_rastro
+- ¡Alto secreto! Ha desaparecido {o}. Hay huellas. ¡Huellas en suelo municipal! Síguelas, {m}, con discreción de Estado.
+- Se han llevado {o}. Podría hacer un decreto en contra, pero ya se ha ido. Mejor sigue el rastro.
+
+@ recado_reparar
+- Ha habido un desperfecto urbano. No fui yo saludando con la capa. Bueno. Con {c} se arregla, {m}.
+- Hay algo roto en mi pueblo y he prometido arreglarlo. En un discurso. A nadie. ¿Tienes {c}?
+
+@ recado_esconder
+- He inaugurado el Gran Escondite Municipal con tres pequeños. Han ganado. No sé clausurarlo. ¡Búscalos!
+- Tres ciudadanos muy bajitos se han escondido. Los oigo reírse del alcalde. Del alcalde, {m}. Con razón.
+
+@ recado_caliente
+- Ponche oficial para {v}. Debe entregarse caliente y con una reverencia. Si no da tiempo, sin reverencia.
+- He cocinado. Yo. Es para {v}, y caliente se nota menos. ¡Deprisa, {m}, antes de que se note!
+
+@ recado_trueque
+- Asunto diplomático: {v} tiene mi sello oficial y pide {c}. El Ayuntamiento cede. Tú llevas la bandera blanca.
+- Firma este tratado: {c} para {v}, y para mí lo que te dé. Lo de «firma» es un decir. Tú ve.
+
+@ testigo
+- Yo no espío a los vecinos. Yo superviso desde los arbustos. Y supervisando, vi algo.
+- Lo tengo en acta, {m}. Bueno, en la pata. Es lo primero que encontré para apuntar.
+
+@ confiesa
+- Me declaro culpable. Por mayoría de uno. ¿Hay que hacer algo más? ¿Dimito? ¿Traigo pastas?
+- ¡He sido yo! ¡El alcalde! Qué escándalo. Qué alivio. ¿Puedo sentarme?
+
+@ niega
+- ¡Protesto! Yo estaba ensayando un discurso. El del árbol. El árbol te lo confirmará.
+- ¿Yo? ¿Con esta capa? ¡Si la oyen llegar en el pueblo de al lado! Fus, fus, fus.
+
+@ caso 1 inicio
+N: Cierra. Baja la persiana. {m}, ha pasado algo gravísimo. Me han robado la banda de alcalde.
+M: ¡Pero si la llevas puesta!
+N: ¡Exacto! Me la quitaron anoche y me la han devuelto esta mañana. Planchada. ¡Y sin la mancha de sopa!
+N: ¿Quién roba una mancha? ¿Es una amenaza? ¿Es un golpe de Estado muy limpio?
+N: Investígalo. Tienes plenos poderes. No sé cuáles son, pero los tienes todos.
+
+@ caso 1 fin
+N: ¿Porque mañana es el aniversario del pueblo? ¿Y querías que saliera guapo en la foto?
+N: Yo no me acordaba. ¡Yo! ¡Que lo fundé! O pasaba por allí, no está claro.
+N: Quedas perdonado, condecorado y abrazado. {m}, toma. Y tú sal también en la foto.
+@ historia termas 1
+N: En estas aguas, {m}, no somos alcalde ni vecino. Somos dos cabezas con toalla.
+M: ¿Y la banda de alcalde?
+N: Doblada en la orilla. Preside las sandalias.
+M: Qué responsabilidad.
+N: Se le da mejor que a mí. No interrumpe nunca.
+@ historia termas 2
+N: Queda abierto el pleno de las termas. Asistentes: tú, yo y el patito.
+M: ¡Presente! ¡Cuac!
+N: Punto único: quedarnos otro ratito. ¿Votos a favor?
+M: Dos. Y el patito ha cabeceado.
+N: Aprobado por unanimidad y media. Qué bien funciona la política en remojo.
+@ historia termas 3
+N: ¿Sabes qué es lo más difícil de mandar, {m}? Que nadie te diga «descansa».
+M: Descansa, Moppo.
+N: ...
+N: Vaya. Se me ha metido un poco de vapor en el ojo.
+M: Es que hay mucho vapor.
+@ termas
+- Decretamos que esta piedra es cómoda. Queda decretado.
+- He intentado inaugurar el agua, pero no hay dónde cortar la cinta.
+- El presupuesto de burbujas se ha disparado. Lo doy por bien gastado.
+- Un alcalde arrugado inspira confianza. Parece que ha pensado mucho.
+- Aquí no se admiten instancias. Solo suspiros, por triplicado.
+- Concedemos al patito las llaves del pueblo. Flotan.
+@ charla c31 cuando=termas
+N: Las termas, {m}. La mejor obra de este pueblo, y no lo digo por salir en la placa.
+M: ¿Sales en la placa?
+N: Todavía no hay placa. Pero cuando la haya, saldré con toalla.
+? ¿Y qué pondrá?
+N: «Aquí no pasa nada. Y menos mal». Es mi discurso más corto y el más aplaudido.
+? ¿Y si salgo yo también?
+N: Saldrás en grande. Tú trajiste las piedras. Yo traje las palabras, que pesan menos.
+@ charla c32
+N: Estudiamos poner un descanso oficial después de cada descanso.
+M: ¿Para descansar del descanso?
+N: Exacto. Hay quien llega agotado de tanto relajarse. Lo vi en un espejo.
+? ¡Voto que sí!
+N: Tomo nota. Tu voto cuenta doble porque lo has dicho bostezando.
+? ¿Y quién trabaja?
+N: Mogferro. Lo hemos consultado y ha dicho «hmpf». Lo tomamos como un sí.
+@ historia picnic 1
+N: Declaramos inaugurado este mantel. ¿Las tijeras?
+M: ¿Vas a cortar la cinta?
+N: El queso. Un alcalde corta lo que hay.
+M: ¡Bravo!
+N: Gracias, gracias. Pasemos al discurso: ñam. Fin del discurso.
+@ historia picnic 2
+N: Nos ha llegado una queja formal de las hormigas, {m}.
+M: ¿Qué piden?
+N: Una mesa más baja y menos pisotones. Nos parece razonable.
+M: ¿Y qué les has contestado?
+N: Que lo estudiaremos. Y les hemos dejado un trozo de tarta. Se llama diplomacia.
+@ picnic
+- La banda de alcalde también vale de servilleta. Que no conste en acta.
+- Este prado queda declarado Patrimonio de la Siesta.
+- Repartimos el postre a partes iguales. La nuestra es más igual.
+- Nos han votado para hacer cosas importantes. Pásanos el pan.
+@ historia hoguera 1
+N: En el ayuntamiento hay un cajón que no abre nadie. Ni nosotros.
+M: ¿Qué tiene dentro?
+N: Cada alcalde deja una nota para el siguiente: «No lo abras». Van catorce.
+M: ¿Y tú lo abriste?
+N: Una noche. Con esta mano. Estaba oscuro. Olía a... a antiguo.
+M: ¿Y qué había?
+N: Un bocadillo. Con otra nota: «Te lo dije». Hemos dejado la nuestra. Van quince.
+@ historia hoguera 2
+N: Hubo un año en que nadie se presentó a alcalde. Ni una candidatura.
+M: ¿Y quién mandó?
+N: Una silla vacía. Con su banda. Los vecinos le contaban los problemas.
+M: ¿Y los arreglaba?
+N: Al contarlos en voz alta, los demás los oían. Y se ayudaban entre todos.
+N: Fue el mejor año del pueblo, {m}. Tengo la silla en mi despacho, para no olvidarlo.
+@ hoguera
+- Damos la palabra al fuego. Crac. Muy bien expresado.
+- Queda prohibido marcharse antes del último cuento. Es una ley de hoy.
+- Si alguien pregunta, nuestra nube no se ha quemado. Es de color oficial.
+- Al oscurecer no somos alcalde. Somos alguien con un palo y mucha ilusión.

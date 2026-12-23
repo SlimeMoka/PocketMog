@@ -11,7 +11,7 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Parte Árboles de Huerto > Cultivar: los dos huecos de árbol frutal y los diez árboles.</summary>
+/// <summary>Parte Árboles de Huerto > Cultivar: los huecos de árbol frutal (de dos a seis, según el nivel del huerto) y los diez árboles.</summary>
 public sealed partial class MainWindow
 {
     private void CollectTree(int slot)
@@ -28,18 +28,24 @@ public sealed partial class MainWindow
     private void DrawOrchard()
     {
         var used = Garden.Orchard.Count(o => o.Tree != null);
-        if (Fold("trees", Loc.T("orchard.tab"), FontAwesomeIcon.Tree, Loc.T("garden.note_plots", used, GardenCatalog.OrchardSlots)))
+        if (Fold("trees", Loc.T("orchard.tab"), FontAwesomeIcon.Tree, Loc.T("garden.note_plots", used, Garden.OpenTrees)))
         {
-            using (var grid = Cards("##orchard", 262, GardenCatalog.OrchardSlots))
+            using (var grid = Cards("##orchard", 262))
             {
                 if (grid.Open)
                 {
-                    for (var slot = 0; slot < GardenCatalog.OrchardSlots; slot++)
+                    for (var slot = 0; slot < Garden.OpenTrees; slot++)
                     {
                         using var id = ImRaii.PushId("orch" + slot);
                         TreeCard(grid, slot);
                     }
                 }
+            }
+
+            if (Garden.OpenTrees < GardenCatalog.OrchardSlots)
+            {
+                var next = Enumerable.Range(Garden.OpenTrees, GardenCatalog.OrchardSlots - Garden.OpenTrees).Select(i => Loc.T("orchard.next_slot", i + 1, GardenCatalog.LevelForTree(i)));
+                ImGui.TextColored(Dim, Loc.T("orchard.next_slots", string.Join(", ", next)));
             }
 
             // Mover los huecos de árbol por la escena, como los muebles (también mueve los adornos).

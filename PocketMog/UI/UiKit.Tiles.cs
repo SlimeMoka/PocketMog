@@ -130,7 +130,7 @@ public static partial class UiKit
     public static int TileTabs(string id, IReadOnlyList<TileTab> tabs, int selected, bool sub = true)
     {
         if (Classic)
-            return SmallPills(id, tabs, selected);
+            return SmallPills(id, tabs, selected, true);
 
         var dl = ImGui.GetWindowDrawList();
         var pad = 7 * S;
@@ -156,7 +156,7 @@ public static partial class UiKit
             var smallH = Math.Max(smallCircle * 2, line) + (8 * S);
             var smallWidths = new float[tabs.Count];
             for (var i = 0; i < tabs.Count; i++)
-                smallWidths[i] = ImGui.CalcTextSize(tabs[i].Label).X + (smallCircle * 2) + (19 * S);
+                smallWidths[i] = ImGui.CalcTextSize(tabs[i].Label).X + (smallCircle * 2) + ((tabs[i].Badge > 0 ? 29 : 19) * S);
             var smallRows = BalancedRows(smallWidths, gap, inner, tabs);
             if (sub || smallRows.Count * (smallH + gap) < rows.Count * (h + gap))
             {
@@ -244,8 +244,7 @@ public static partial class UiKit
                 {
                     var dot = new Vector2(c.X + circle - (1 * S), c.Y - circle + (3 * S));
                     var dr = (4 + MathF.Sin(t * 5)) * S;
-                    dl.AddCircleFilled(dot, dr + (1.5f * S), Vg.Col(60, 20, 20, 220));
-                    dl.AddCircleFilled(dot, dr, Vg.Col(255, 90, 80));
+                    Bubble(dl, dot, dr);
                 }
 
                 if (tab.Badge > 0)
@@ -253,10 +252,9 @@ public static partial class UiKit
                     var txt = tab.Badge > 99 ? "99+" : tab.Badge.ToString();
                     var ts = ImGui.CalcTextSize(txt) * 0.85f;
                     var br = Math.Max(8 * S, (ts.X / 2) + (4 * S)) + (MathF.Sin(t * 4) * 0.6f * S);
-                    // Con el nombre al lado, el globo va a la izquierda para no taparlo.
-                    var bc = new Vector2(beside ? c.X - circle + (1 * S) : c.X + circle - (1 * S), c.Y - circle + (3 * S));
-                    dl.AddCircleFilled(bc, br + (1.5f * S), Vg.Col(60, 20, 20));
-                    dl.AddCircleFilled(bc, br, Vg.Col(230, 70, 60));
+                    // Con el nombre al lado, el globo va en la esquina de la ficha: no tapa ni el icono ni el nombre.
+                    var bc = beside ? new Vector2(p1.X - (br * 0.6f), p0.Y + (4 * S)) : new Vector2(c.X + circle - (1 * S), c.Y - circle + (3 * S));
+                    Bubble(dl, bc, br);
                     dl.AddText(ImGui.GetFont(), ImGui.GetFontSize() * 0.85f, bc - (ts / 2), Vg.Col(255, 255, 255), txt);
                 }
 
@@ -313,8 +311,10 @@ public static partial class UiKit
         var y = top;
         if (avail - x < ImGui.CalcTextSize(hint).X)
         {
+            // Debajo del título y del botón de ayuda: así tiene todo el ancho.
             x = titleX;
-            y = top + line + (3 * S);
+            y = help != null ? Math.Max(top + line + (3 * S), ImGui.GetFrameHeight() + (2 * S)) : top + line + (3 * S);
+            avail = full;
         }
 
         var wrap = Math.Max(60 * S, avail - x);

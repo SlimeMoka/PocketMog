@@ -207,7 +207,7 @@ internal sealed class GameFx
         {
             var age = w.Total - w.Life;
             var pop = age < 0.14f ? 0.6f + (age / 0.14f * 0.55f) : 1.15f - (Math.Min(1, (age - 0.14f) * 8) * 0.15f);
-            var px = ImGui.GetFontSize() * w.Size * pop;
+            var px = ImGui.GetFontSize() * GameHud.Zoom * w.Size * pop;
             var ts = UiKit.Measure(w.Text, px);
             var p = v.P(w.At) - (ts / 2);
             p.X = Math.Clamp(p.X, min.X + 4, Math.Max(min.X + 4, max.X - ts.X - 4));

@@ -44,6 +44,12 @@ public sealed partial class MainWindow
     /// <summary>Explicación de la pestaña y, debajo, lo que tiene pendiente.</summary>
     private static string WithHint(string menu, int sub, string? pending) => pending == null ? Hint(menu, sub) : Hint(menu, sub) + "\n\n" + pending;
 
+    /// <summary>Pestaña con algo esperando: brilla en dorado y lleva el globo rojo con cuántas cosas son.</summary>
+    private static TileTab PendingTab(FontAwesomeIcon icon, string label, int index, int count, string tip) => new(icon, label, TileColor(index), count, tip, true, $"{label} ({count})");
+
+    /// <summary>Frase de los premios del bestiario que faltan por recoger.</summary>
+    private static string PrizesText(int count) => count == 1 ? Loc.T("hint.pending_bestiary") : Loc.T("hint.pending_bestiary_n", count);
+
     /// <summary>Lo que hay pendiente en un menú: cuántas cosas y el texto que lo dice (nulo = nada).</summary>
     private (int Count, string? Text) Pending(int id)
     {
@@ -54,14 +60,16 @@ public sealed partial class MainWindow
                 var ripe = Enumerable.Range(0, Garden.OpenPlots).Count(Garden.IsRipe);
                 var trees = Garden.Orchard.Sum(o => o.Ready);
                 var points = GardenSkills.PointsFree(Garden.Data);
-                var text = string.Join("\n", new[] { ripe > 0 ? Loc.T("garden.tile_ripe", ripe) : null, trees > 0 ? Loc.T("hint.pending_trees", trees) : null, points > 0 ? Loc.T(points == 1 ? "now.points_1" : "now.points", points) : null }.OfType<string>());
+                var text = string.Join("\n", new[] { ripe > 0 ? Loc.T(ripe == 1 ? "now.ripe_1" : "garden.tile_ripe", ripe) : null, trees > 0 ? Loc.T(trees == 1 ? "now.trees_1" : "hint.pending_trees", trees) : null, points > 0 ? Loc.T(points == 1 ? "now.points_1" : "now.points", points) : null }.OfType<string>());
                 return (ripe + trees + points, text.Length > 0 ? text : null);
             }
 
             case TownTab:
             {
                 var ready = Garden.OrdersReady;
-                return (ready, ready > 0 ? OrdersTabLabel() : null);
+                var waiting = Town.Waiting;
+                var text = string.Join("\n", new[] { Farm.Waiting > 0 ? FarmWaiting() : null, ready > 0 ? OrdersTabLabel() : null, waiting > 0 ? Loc.T(waiting == 1 ? "hint.pending_town_1" : "hint.pending_town", waiting) : null }.OfType<string>());
+                return (ready + waiting + Farm.Waiting, text.Length > 0 ? text : null);
             }
 
             case DailyTab:
@@ -73,8 +81,9 @@ public sealed partial class MainWindow
 
             case AdventureTab:
             {
-                var news = new[] { Adv.OpenQuestion != null ? Loc.T("hint.pending_question", Sim.Pet.Name) : null, Adv.HasNews ? Loc.T("hint.pending_back", Sim.Pet.Name) : null, Adv.AnyBestiaryToClaim ? Loc.T("hint.pending_bestiary") : null }.OfType<string>().ToList();
-                return (news.Count, news.Count > 0 ? string.Join("\n", news) : null);
+                var prizes = Adv.BestiaryPrizes;
+                var news = new[] { Adv.OpenQuestion != null ? Loc.T("hint.pending_question", Sim.Pet.Name) : null, Adv.HasNews ? Loc.T("hint.pending_back", Sim.Pet.Name) : null, prizes > 0 ? PrizesText(prizes) : null }.OfType<string>().ToList();
+                return (news.Count + Math.Max(0, prizes - 1), news.Count > 0 ? string.Join("\n", news) : null);
             }
 
             default:
@@ -138,7 +147,7 @@ public sealed partial class MainWindow
             case DailyTab:
                 return (dailySub, Loc.T(dailySub == 0 ? "daily.tab_tasks" : "daily.tab_shop"));
             case TownTab:
-                return (townSub, Loc.T(townSub switch { 0 => "order.tab", 1 => "town.neighbors", LakePlaceSub => "lake.name", WoodsPlaceSub => "woods.name", _ => "town.place" }));
+                return (townSub, Loc.T(townSub switch { 0 => "order.tab", 1 => "town.neighbors", LakePlaceSub => "lake.name", WoodsPlaceSub => "woods.name", FarmSub => "farm.name", HarborSub => "sea.name", _ => "town.place" }));
             default:
                 return (0, null);
         }
@@ -152,10 +161,20 @@ public sealed partial class MainWindow
         var title = Loc.T(key) + (sub != null ? " » " + sub : string.Empty);
         var hint = sub != null ? Hint(TabName(id), index) : Loc.T("hint." + TabName(id));
         TrackHelp();
-        var texts = HelpTexts();
+        // Los textos de varios párrafos, uno a uno: así lo primero que se lee es corto.
+        var texts = HelpTexts().SelectMany(t => t.Split("\n\n", StringSplitOptions.RemoveEmptyEntries)).ToList();
         if (PageTitle(icon, TabColor(id), title, hint, message != null && DateTime.UtcNow < messageUntil ? message : null, texts.Count > 0 ? Loc.T("help.button") : null, helpOpen))
             ToggleHelp();
-        if (helpOpen && texts.Count > 0 && HelpBox(helpPage, texts, Loc.T("adv.back_ok")))
-            ToggleHelp();
+        if (!helpOpen || texts.Count == 0)
+            return;
+        switch (HelpBox(helpPage, texts, Loc.T("adv.back_ok"), helpShort && texts.Count > 1 ? Loc.T("help.more", texts.Count - 1) : null))
+        {
+            case HelpClick.Close:
+                ToggleHelp();
+                break;
+            case HelpClick.More:
+                helpShort = false;
+                break;
+        }
     }
 }

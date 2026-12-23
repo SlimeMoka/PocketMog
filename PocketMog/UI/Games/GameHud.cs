@@ -10,6 +10,15 @@ namespace PocketMog.UI.Games;
 /// <summary>Los marcadores de los minijuegos: tabla de arriba, consejo de abajo, cuenta atrás y resultado con estrellas. Se adaptan al ancho y a la letra.</summary>
 internal static class GameHud
 {
+    /// <summary>Cuánto crecen los letreros: en grande van con la escena; en el tamaño de siempre, 1.</summary>
+    public static float Zoom { get; private set; } = 1;
+
+    private static float U => UiKit.S * Zoom;
+
+    private static float Font => ImGui.GetFontSize() * Zoom;
+
+    public static void Fit(Vector2 size) => Zoom = Math.Clamp(size.Y / (460 * UiKit.S), 1, 1.6f);
+
     private static uint White => Vg.Col(255, 248, 232);
 
     /// <summary>Tabla (o losa), siempre opaca para que se lea encima de la escena.</summary>
@@ -30,8 +39,8 @@ internal static class GameHud
 
     public static void Bar(ImDrawListPtr dl, Vector2 min, Vector2 max, List<HudPart> parts, float left, GameDifficulty level, float t)
     {
-        var u = UiKit.S;
-        var font = ImGui.GetFontSize();
+        var u = U;
+        var font = Font;
         var chip = Loc.T("diff." + level.ToString().ToLowerInvariant());
         float Total(float px) => parts.Sum(p => (p.Icon == null ? 0 : px * p.Wide) + Wide(p.Text, px) + (px * 0.8f)) + Wide(chip, px) + (px * 0.7f);
         var room = max.X - min.X - (30 * u);
@@ -88,15 +97,15 @@ internal static class GameHud
     /// <summary>Abajo: lo que hay que hacer ahora.</summary>
     public static void Hint(ImDrawListPtr dl, Vector2 min, Vector2 max, string text)
     {
-        var u = UiKit.S;
-        var lines = UiKit.WrapToWidth(text, max.X - min.X - (40 * u));
-        var lh = ImGui.GetTextLineHeight();
-        var w = lines.Max(l => ImGui.CalcTextSize(l).X);
+        var u = U;
+        var lines = UiKit.WrapToWidth(text, (max.X - min.X - (40 * u)) / Zoom);
+        var lh = Font;
+        var w = lines.Max(l => Wide(l, lh));
         var h = (lines.Count * lh) + (6 * u);
         var a = new Vector2(((min.X + max.X) / 2) - (w / 2) - (9 * u), max.Y - h - (4 * u));
         dl.AddRectFilled(a, a + new Vector2(w + (18 * u), h), Vg.Col(20, 16, 22, 186), 6 * u);
         for (var i = 0; i < lines.Count; i++)
-            dl.AddText(new Vector2(((min.X + max.X) / 2) - (ImGui.CalcTextSize(lines[i]).X / 2), a.Y + (3 * u) + (i * lh)), Vg.Col(250, 244, 230), lines[i]);
+            UiKit.Write(dl, lines[i], lh, new Vector2(((min.X + max.X) / 2) - (Wide(lines[i], lh) / 2), a.Y + (3 * u) + (i * lh)), Vg.Col(250, 244, 230));
     }
 
     private static void Big(ImDrawListPtr dl, Vector2 c, string text, float px, uint col, float alpha)
@@ -127,7 +136,7 @@ internal static class GameHud
     {
         if (age <= 0)
             return;
-        var u = UiKit.S;
+        var u = U;
         var pop = age < 0.25f ? 1 - MathF.Pow(1 - (age / 0.25f), 3) : 1;
         dl.AddRectFilled(min, max, Vg.Col(18, 12, 26, (int)(118 * pop)));
 
@@ -137,7 +146,7 @@ internal static class GameHud
         var lines = new List<(string Text, uint Col, float Size, bool Nut)>();
         void Add(string text, uint col, float size, bool nut = false)
         {
-            foreach (var l in UiKit.WrapToWidth(text, (room - (30 * u)) / size))
+            foreach (var l in UiKit.WrapToWidth(text, (room - (30 * u)) / size / Zoom))
                 lines.Add((l, col, size, nut));
         }
 
@@ -152,11 +161,11 @@ internal static class GameHud
             Add(note, soft, 0.95f);
 
         // En ventanas pequeñas se encoge la letra para que quepa entera.
-        var lh = ImGui.GetTextLineHeight();
+        var lh = Font;
         var head = stars >= 0 ? 44 * u : 6 * u;
         var tall = lines.Sum(l => (l.Size * lh) + (3 * u)) + head + (18 * u);
         var fit = Math.Min(1, (max.Y - min.Y - (14 * u)) / tall);
-        var w = (Math.Min(room, Math.Max(lines.Max(l => Wide(l.Text, ImGui.GetFontSize() * l.Size) + (l.Nut ? lh * 1.5f : 0)) + (34 * u), 190 * u))) * fit;
+        var w = (Math.Min(room, Math.Max(lines.Max(l => Wide(l.Text, Font * l.Size) + (l.Nut ? lh * 1.5f : 0)) + (34 * u), 190 * u))) * fit;
         tall *= fit;
         var c = (min + max) / 2;
         var half = new Vector2(w, tall) / 2 * (0.8f + (0.2f * pop));
@@ -187,7 +196,7 @@ internal static class GameHud
         y += (head - (6 * u)) * fit;
         foreach (var (text, col, size, nut) in lines)
         {
-            var px = ImGui.GetFontSize() * size * fit;
+            var px = Font * size * fit;
             var tw = Wide(text, px) + (nut ? px * 1.4f : 0);
             var x = c.X - (tw / 2);
             if (nut)

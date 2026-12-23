@@ -92,6 +92,30 @@ public static unsafe partial class ScenePainter
         // Brillo del cielo junto a la otra orilla.
         c.Grad(LakeShore, LakeShore + 16, Vg.Col(255, 255, 255, 90), Vg.Col(255, 255, 255, 0));
 
+        if (Vg.Fine)
+        {
+            for (var i = 0; i < 16; i++)
+            {
+                var k = Rnd(i, 301);
+                var y = LakeShore + 14 + (k * k * 170);
+                var x = ((Rnd(i, 303) * (c.W + 160)) + (c.T * (1 + (k * 2)))) % (c.W + 160) - 80;
+                v.Soft(x, y, 40 + (k * 70), 3 + (k * 9), i % 2 == 0 ? Tone(Vg.Lighten(w.Shallow, 0.35f)) : Tone(Vg.Darken(w.Deep, 0.25f)), 0.34f);
+            }
+
+            var h = Hour;
+            var day = h is > 5.5f and < 19.5f;
+            var sx = 30 + ((day ? (h - 5.5f) / 14f : ((h + 24 - 19.5f) % 24) / 10f) * (c.W - 60));
+            var shine = (day ? Vg.Mix(Vg.Col(255, 180, 110), Vg.Col(255, 250, 214), c.Day) : Vg.Col(222, 230, 255));
+            var show = zone == "crystal" ? 0 : (1 - grey) * 0.8f;
+            for (var i = 0; i < 22 && show > 0.05f; i++)
+            {
+                var k = (i + 0.5f) / 22;
+                var half = (5 + (k * 34)) * (0.45f + (0.55f * MathF.Abs(MathF.Sin((c.T * 1.3f) + (i * 2.1f)))));
+                var x = sx + (MathF.Sin((c.T * 0.9f) + (i * 1.7f)) * (3 + (k * 13)));
+                v.Soft(x, LakeShore + 4 + (k * k * 160), half, 0.8f + (k * 2), shine, show * (0.75f - (k * 0.5f)), 0.3f);
+            }
+        }
+
         // Olas: más juntas y finas lejos, más largas cerca.
         var wind = now.Sky is FishSky.Wind or FishSky.Storm ? 2f : 1f;
         for (var row = 0; row < 11; row++)
@@ -176,12 +200,12 @@ public static unsafe partial class ScenePainter
                 // Farallón con la cascada y su arcoíris.
                 var x = c.W * 0.66f;
                 var rock = Vg.Col(112, 124, 128);
-                v.Poly(new Vector2[] { new(x - 140, s), new(x - 122, 52), new(x - 74, 26), new(x + 80, 20), new(x + 128, 44), new(x + 190, s) }, rock);
-                v.Poly(new Vector2[] { new(x - 110, s), new(x - 98, 66), new(x - 48, 42), new(x - 30, s) }, Vg.Darken(rock, 0.12f));
-                v.Poly(new Vector2[] { new(x + 40, s), new(x + 52, 44), new(x + 96, 58), new(x + 118, s) }, Vg.Darken(rock, 0.1f));
+                Crag(c, [new(x - 152, s), new(x - 124, 54), new(x - 92, 32), new(x - 60, 24), new(x - 26, 22), new(x + 28, 20), new(x + 66, 18), new(x + 98, 28), new(x + 130, 46), new(x + 196, s)], s, rock, 5);
                 for (var i = 0; i < 6; i++)
-                    v.Circle(x - 100 + (i * 38), (i is 0 or 5 ? 44 : 24) + (i % 2 * 3), 13, i % 2 == 0 ? Vg.Col(90, 160, 90) : Vg.Col(105, 175, 95));
-                v.Rect(x - 27, 26, x + 27, s + 4, Vg.Col(190, 232, 245));
+                    Foliage(v, x - 108 + (i * 41), (i is 0 or 5 ? 42 : 22) + (i % 2 * 3), 15, i % 2 == 0 ? Vg.Col(90, 160, 90) : Vg.Col(105, 175, 95), i, c.T);
+                v.Fan(new Vector2(x, 70), new Vector2[] { new(x - 25, 22), new(x - 12, 18), new(x + 12, 18), new(x + 25, 22), new(x + 28, 60), new(x + 32, s + 4), new(x - 32, s + 4), new(x - 28, 60) }, Vg.Col(190, 232, 245), Vg.Col(120, 172, 200), 1.2f);
+                foreach (var k in new[] { -0.7f, -0.25f, 0.2f, 0.62f })
+                    v.Stroke(x + (k * 23), 21, x + (k * 25), 66, x + (k * 30), s, Vg.Col(232, 248, 253, 200), 5, 0.4f);
                 for (var i = 0; i < 9; i++)
                 {
                     var fx = x - 24 + (i * 6);
@@ -211,7 +235,7 @@ public static unsafe partial class ScenePainter
                 {
                     // Rayos de sol entre las copas.
                     var x = c.W * (0.3f + (i * 0.18f));
-                    v.Poly(new Vector2[] { new(x, 0), new(x + 14, 0), new(x - 16, s), new(x - 44, s) }, Vg.Col(255, 246, 190, (int)(38 * c.Day)));
+                    v.Beam(x + 7, 0, 22, x - 30, s, 44, Vg.Col(255, 246, 190, (int)(80 * c.Day)));
                 }
 
                 MogHut(c, c.W * 0.84f, s, 0.62f);
@@ -244,15 +268,15 @@ public static unsafe partial class ScenePainter
             case "crystal":
                 for (var i = 0; i < c.W / 34; i++)
                     Stalactite(c, 14 + (i * 36), 22 + (i * 19 % 34), Vg.Col(56, 44, 92));
-                v.Poly(new Vector2[] { new(0, s), new(0, 74), new(60, 92), new(120, 100), new(200, s) }, Vg.Col(62, 50, 104));
-                v.Poly(new Vector2[] { new(c.W, s), new(c.W, 62), new(c.W - 60, 86), new(c.W - 150, 104), new(c.W - 210, s) }, Vg.Col(62, 50, 104));
+                Crag(c, [new(-8, 74), new(30, 80), new(60, 92), new(120, 100), new(200, s)], s, Vg.Col(62, 50, 104), 3);
+                Crag(c, [new(c.W - 210, s), new(c.W - 150, 104), new(c.W - 60, 86), new(c.W - 26, 72), new(c.W + 8, 62)], s, Vg.Col(62, 50, 104), 7);
                 for (var i = 0; i < 9; i++)
                     Crystal(c, 150 + (i * 33 % Math.Max(1, c.W - 160)), s + 1, 18 + (i * 23 % 34), 0.5f + (i * 0.055f), i);
                 c.Band(s - 2, s, Vg.Col(74, 62, 120));
                 break;
             case "springs":
                 Hills(c, s + 20, Vg.Col(196, 160, 140), Vg.Col(178, 140, 122), 66);
-                v.Poly(new Vector2[] { new(c.W * 0.5f, s), new(c.W * 0.6f, 44), new(c.W * 0.65f, 44), new(c.W * 0.79f, s) }, Vg.Col(150, 112, 104));
+                Crag(c, [new(c.W * 0.49f, s), new(c.W * 0.545f, 86), new(c.W * 0.585f, 56), new(c.W * 0.6f, 44), new(c.W * 0.65f, 44), new(c.W * 0.67f, 58), new(c.W * 0.72f, 88), new(c.W * 0.8f, s)], s, Vg.Col(150, 112, 104), 9);
                 v.Poly(new Vector2[] { new(c.W * 0.585f, 54), new(c.W * 0.6f, 44), new(c.W * 0.65f, 44), new(c.W * 0.668f, 54), new(c.W * 0.625f, 62) }, Vg.Col(240, 120, 70));
                 c.Light(c.W * 0.625f, 50, 6, Vg.Col(255, 140, 70));
                 c.Band(s - 5, s, Vg.Col(170, 140, 116));
@@ -297,8 +321,9 @@ public static unsafe partial class ScenePainter
                     var x = c.W * (0.42f + (i * 0.17f));
                     var y = 62 + (i * 29 % 38) + (MathF.Sin(c.T + i) * 3);
                     var r = 24 - (i % 2 * 7);
-                    v.Tri(x - r, y, x + r, y, x + 3, y + (r * 1.1f), Vg.Col(120, 96, 150));
-                    v.Ellipse(x, y, r, 5, Vg.Col(150, 200, 165));
+                    v.Fan(new Vector2(x, y + (r * 0.3f)), new Vector2[] { new(x - r, y), new(x - (r * 0.74f), y + (r * 0.36f)), new(x - (r * 0.42f), y + (r * 0.44f)), new(x - (r * 0.22f), y + (r * 0.94f)), new(x + 2, y + (r * 1.18f)), new(x + (r * 0.24f), y + (r * 0.72f)), new(x + (r * 0.58f), y + (r * 0.5f)), new(x + (r * 0.8f), y + (r * 0.24f)), new(x + r, y) }, Vg.Col(132, 106, 160), Vg.Col(70, 52, 96), 1.2f);
+                    v.Stroke(x - (r * 0.4f), y + 4, x - (r * 0.2f), y + (r * 0.5f), x, y + (r * 0.9f), Vg.Col(84, 64, 116, 170), 1.2f);
+                    v.Clump(x, y, r * 1.06f, 0.26f, i, new Vector3(x, y, r), Vg.Col(186, 228, 178), Vg.Col(146, 200, 160), Vg.Col(96, 150, 140));
                     if (i % 2 == 0)
                         Tree(c, x, y, 22, Vg.Col(200, 150, 225), Vg.Col(110, 80, 110));
                     else
@@ -341,10 +366,12 @@ public static unsafe partial class ScenePainter
             {
                 var rock = zone switch { "crystal" => Vg.Col(104, 88, 150), "springs" => Vg.Col(160, 146, 138), "stars" => Vg.Col(136, 112, 172), _ => Vg.Col(134, 146, 148) };
                 var line = Vg.Darken(rock, 0.4f);
-                v.Poly(new Vector2[] { new(-6, y - 4), new(end - 22, y - 4), new(end, y + 8), new(end + 4, y + 30), new(end - 20, H + 6), new(-6, H + 6) }, rock, line, 1.4f);
-                v.Poly(new Vector2[] { new(-6, y - 4), new(end - 22, y - 4), new(end, y + 8), new(end - 30, y + 14), new(-6, y + 12) }, Vg.Lighten(rock, 0.18f));
-                v.Line(30, y + 24, 52, y + 40, line, 1);
-                v.Line(80, y + 22, 72, y + 46, line, 1);
+                Crag(c, [new(-10, y + 9), new(end - 34, y + 11), new(end - 12, y + 9), new(end + 2, y + 18), new(end + 8, y + 40), new(end + 12, H + 6)], H + 6, Vg.Darken(rock, 0.06f), 3);
+                var top = Vg.Lighten(rock, 0.24f);
+                v.Fan(new Vector2(40, y + 4), new Vector2[] { new(-8, y - 5), new(30, y - 6), new(end - 26, y - 4), new(end - 6, y + 2), new(end + 3, y + 10), new(end - 8, y + 15), new(end - 34, y + 13), new(end * 0.45f, y + 16), new(-8, y + 13) }, top, line, 1.4f);
+                v.Soft(end * 0.4f, y + 1, end * 0.44f, 6, Vg.Lighten(top, 0.4f), 0.6f);
+                for (var i = 0; i < 6; i++)
+                    v.Ellipse(20 + (i * 19), y + 3 + (i * 37 % 8), 3.4f, 1.3f, Vg.Darken(top, 0.16f));
                 if (zone == "falls")
                 {
                     for (var i = 0; i < 4; i++)

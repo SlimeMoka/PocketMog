@@ -111,6 +111,7 @@ public sealed partial class MainWindow
             ItemKind.Toy => Catalog.Toys,
             ItemKind.Food => Catalog.Foods,
             ItemKind.Title => Catalog.Titles,
+            ItemKind.PaissaSkin => Catalog.PaissaSkins,
             _ => Catalog.Skins.Where(s => s.Part == item.Part),
         };
         return list.Where(CanPreview).ToArray();
@@ -225,6 +226,7 @@ public sealed partial class MainWindow
             {
                 ItemKind.Skin => Loc.T("part." + item.Part),
                 ItemKind.Title => Loc.T("prev.title_kind"),
+                ItemKind.PaissaSkin => Loc.T("paissa.kind"),
                 _ => ShopCategory(item.Kind),
             };
             ImGui.TextColored(Dim, kind);
@@ -273,6 +275,8 @@ public sealed partial class MainWindow
             yield return (Loc.T("bazaar.desc." + item.Id), white);
         else if (item.Kind == ItemKind.Furniture && Loc.Has("furn." + item.Id))
             yield return (Loc.T("furn." + item.Id), white);
+        else if (item.Kind == ItemKind.PaissaSkin)
+            yield return (Loc.T(item.Id + ".d"), white);
         if (item.Kind == ItemKind.Food)
             yield return (FoodStats(item), white);
         if (item.ShowsBonus)
@@ -299,6 +303,8 @@ public sealed partial class MainWindow
             yield return (Loc.T(item.Secret ? "shop.secret" : "shop.collector"), Collector);
         else if (item.AdvPlace != null)
             yield return (Loc.T("adv.furn_only", Loc.T("adv.place." + item.AdvPlace)), Dim);
+        else if (item.Smith)
+            yield return (Loc.T("town.smith.only"), Dim);
         else if (!item.Special && item.Price <= 0)
             yield return (Loc.T("prev.free"), Dim);
     }
@@ -367,6 +373,20 @@ public sealed partial class MainWindow
             else
                 ItemPainter.Food(v.At(new Vector2(x, -108 + bob), 0, 3.1f), item.Id, Time);
             Tag(x, Loc.T(item.NameKey), true);
+            return;
+        }
+
+        if (item.Kind == ItemKind.PaissaSkin)
+        {
+            // El Paissa como va ahora y, más grande, con el aspecto nuevo; a ratos canta y a ratos anda.
+            var pose = ((int)(Time / 4) % 3) switch { 0 => PaissaPainter.Pose.Idle, 1 => PaissaPainter.Pose.Walk, _ => PaissaPainter.Pose.Sing };
+            FittingRoom.Podium(v, -half * 0.5f, 66, false);
+            PaissaPainter.Draw(v.At(new Vector2(-half * 0.5f, -62), 0, 1.7f), PaissaPainter.Pose.Idle, Time, false, 0, null, 0, Garden.Data.ButlerSkin);
+            Tag(-half * 0.5f, Loc.T("bgprev.now"), false);
+            FittingRoom.Podium(v, half * 0.36f, 92, true);
+            PaissaPainter.Draw(v.At(new Vector2(half * 0.36f, -62), 0, 2.6f), pose, Time, false, 0, null, 0, item.Id);
+            Tag(half * 0.36f, Loc.T("prev.with"), true);
+            FittingRoom.Arrow(v, -half * 0.13f, -118, Time);
             return;
         }
 
@@ -465,6 +485,22 @@ public sealed partial class MainWindow
                     break;
                 }
 
+                case ItemKind.PaissaSkin:
+                {
+                    // Sin Paissa todavía no hay a quién ponérselo.
+                    if (!Garden.Data.Butler)
+                        break;
+                    var on = Garden.Data.ButlerSkin == item.Id;
+                    using (ImRaii.Disabled(on))
+                    {
+                        if (ActionButton(FontAwesomeIcon.Check, on ? Loc.T("prev.worn") : Loc.T("prev.wear"), !on))
+                            Garden.DressButler(item.Id);
+                    }
+
+                    ImGui.SameLine();
+                    break;
+                }
+
                 case ItemKind.Toy:
                     if (ActionButton(FontAwesomeIcon.BowlingBall, Loc.T("act.play"), true))
                         Show(Sim.Play(item.Id));
@@ -472,7 +508,7 @@ public sealed partial class MainWindow
                     break;
             }
         }
-        else if (!item.Found && item.Achievement == null && !item.CodeOnly && item.AdvPlace == null && (item.Special || item.Price > 0))
+        else if (!item.Found && item.Achievement == null && !item.CodeOnly && item.AdvPlace == null && !item.Smith && (item.Special || item.Price > 0))
         {
             ImGui.AlignTextToFramePadding();
             if (item.Special)

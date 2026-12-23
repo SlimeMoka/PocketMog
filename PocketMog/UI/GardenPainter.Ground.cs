@@ -12,7 +12,7 @@ public static partial class GardenPainter
     private static readonly uint Plank = Vg.Col(186, 130, 84);
     private static readonly uint Rock = Vg.Col(190, 188, 192);
 
-    private static float Rnd(int i, int k = 0) => ScenePainter.Rnd(i, k);
+    internal static float Rnd(int i, int k = 0) => ScenePainter.Rnd(i, k);
 
     /// <summary>De 0 (día) a 1 (noche): cuánto se encienden las ventanas.</summary>
     private static float Dark => 1 - ScenePainter.LightAt(ScenePainter.Hour).Item1;
@@ -34,6 +34,20 @@ public static partial class GardenPainter
     {
         var (s, c) = MathF.SinCos(angle);
         MogPainter.Feather(v, new Vector2(x, y), new Vector2(x + (c * len), y + (s * len)), len * 0.34f, col, Vg.Mix(L, col, 0.25f), 0.8f, Vg.Darken(col, 0.24f));
+        if (len * v.Scale < 16)
+            return;
+
+        // Los nervios que salen del central y la luz de media hoja.
+        Vector2 On(float k, float side) => new(x + (c * len * k) - (s * len * side), y + (s * len * k) + (c * len * side));
+        for (var i = 0; i < 3; i++)
+        {
+            var k = 0.24f + (i * 0.17f);
+            foreach (var side in new[] { -1f, 1f })
+            {
+                var (a, b, d) = (On(k, 0), On(k + 0.1f, side * 0.08f), On(k + 0.16f, side * (0.2f - (i * 0.035f))));
+                v.Stroke(a.X, a.Y, b.X, b.Y, d.X, d.Y, Vg.WithAlpha(side < 0 ? Vg.Lighten(col, 0.55f) : Vg.Darken(col, 0.3f), 0.75f), len * 0.045f);
+            }
+        }
     }
 
     private static uint L => MogPainter.Line;
@@ -572,7 +586,9 @@ public static partial class GardenPainter
     {
         if (id == null)
             return;
-        Craft.Round(v, x0 - 3, y0 + 1, x1 + 3, y1 + 2.4f, 8, Vg.Col(50, 88, 48, 80));
+        var flat = v;
+        flat.Flat = true;
+        Craft.Round(flat, x0 - 3, y0 + 1, x1 + 3, y1 + 2.4f, 8, Vg.Col(50, 88, 48, 80));
         switch (id)
         {
             case "gdec_path_stone":

@@ -127,6 +127,15 @@ internal static class TreePainter
             AbilityPainter.Locked(dl, min, size);
     }
 
+    /// <summary>Aún no se puede aprender: el icono en sombra, para que se vea lo que es, y un candado en la esquina.</summary>
+    public static void Closed(ImDrawListPtr dl, Vector2 min, float size)
+    {
+        dl.AddRectFilled(min, min + new Vector2(size), C(48, 42, 58, 138), size * 0.2f);
+        var c = min + new Vector2(size * 0.86f, size * 0.84f);
+        UiKit.Enamel(dl, c, size * 0.21f, C(92, 84, 104), size * 0.035f, 0.5f);
+        UiKit.RichIcon(dl, Dalamud.Interface.FontAwesomeIcon.Lock, c, size * 0.2f, C(255, 226, 150));
+    }
+
     /// <summary>Cadena entre dos habilidades: apagada, o encendida con luces que bajan.</summary>
     public static void Chain(ImDrawListPtr dl, Vector2 a, Vector2 b, float k, uint tint, bool lit, float t, float seed)
     {

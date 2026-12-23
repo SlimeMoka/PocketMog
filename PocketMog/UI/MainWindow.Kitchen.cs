@@ -18,8 +18,9 @@ public sealed partial class MainWindow
 {
     private void DrawKitchen()
     {
-        var known = CookingCatalog.Recipes.Count(Garden.KnowsRecipe);
-        if (!Fold("kitchen", Loc.T("cook.tab"), FontAwesomeIcon.Fire, Loc.T("cook.count", known, CookingCatalog.Recipes.Length, Garden.Data.Cooked)))
+        var book = Garden.Cookbook.ToArray();
+        var known = book.Count(Garden.KnowsRecipe);
+        if (!Fold("kitchen", Loc.T("cook.tab"), FontAwesomeIcon.Fire, Loc.T("cook.count", known, book.Length, Garden.Data.Cooked)))
             return;
 
         using var grid = Cards("##kitchen", 330);
@@ -29,7 +30,7 @@ public sealed partial class MainWindow
         var can = Garden.CanWork(CookingCatalog.CookEnergy);
 
         // Primero lo que se puede cocinar ya, luego el resto y al final las secretas.
-        foreach (var r in CookingCatalog.Recipes.OrderBy(r => !Garden.KnowsRecipe(r)).ThenBy(r => Garden.KnowsRecipe(r) && Garden.Portions(r) < 1))
+        foreach (var r in book.OrderBy(r => !Garden.KnowsRecipe(r)).ThenBy(r => Garden.KnowsRecipe(r) && Garden.Portions(r) < 1))
         {
             using var pid = ImRaii.PushId(r.Id);
             var knows = Garden.KnowsRecipe(r);
@@ -91,6 +92,6 @@ public sealed partial class MainWindow
             return new DotPart(Loc.T("cook.need", n.Count, IngredientName(n.Crop), have), have >= n.Count ? Good : Bad);
         }).ToArray());
         if (r.HasFish)
-            ImGui.TextColored(Dim, Loc.T("cook.fish_from"));
+            ImGui.TextColored(Dim, Loc.T(r.Sea ? "cook.fish_sea" : "cook.fish_from"));
     }
 }

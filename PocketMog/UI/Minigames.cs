@@ -20,8 +20,18 @@ public enum MinigameKind
     Cake,
     Memory,
     Whack,
+    Herd,
+    Truffle,
+    Race,
+    Surf,
+    Kites,
+    Climb,
+    Stars,
     Tennis,
     Hangman,
+    Cards,
+    Snow,
+    Fleet,
 }
 
 public enum GameDifficulty
@@ -64,10 +74,16 @@ public sealed class Minigames
         MinigameKind.Catch, MinigameKind.Cups, MinigameKind.Simon, MinigameKind.Flight, MinigameKind.Cake, MinigameKind.Memory, MinigameKind.Whack,
     };
 
-    /// <summary>Los que se juegan contra un rival.</summary>
-    public static readonly MinigameKind[] Versus = { MinigameKind.Tennis, MinigameKind.Hangman };
+    /// <summary>Los de la granja: se juegan desde allí.</summary>
+    public static readonly MinigameKind[] Farm = { MinigameKind.Herd, MinigameKind.Truffle, MinigameKind.Race };
 
-    public static bool IsVersus(MinigameKind kind) => kind is MinigameKind.Tennis or MinigameKind.Hangman;
+    /// <summary>Los de la playa, la colina y el árbol del pueblo.</summary>
+    public static readonly MinigameKind[] Outdoor = { MinigameKind.Surf, MinigameKind.Kites, MinigameKind.Climb, MinigameKind.Stars };
+
+    /// <summary>Los que se juegan contra un rival.</summary>
+    public static readonly MinigameKind[] Versus = { MinigameKind.Tennis, MinigameKind.Hangman, MinigameKind.Cards, MinigameKind.Snow, MinigameKind.Fleet };
+
+    public static bool IsVersus(MinigameKind kind) => kind >= MinigameKind.Tennis;
 
     public MinigameKind Active { get; private set; }
 
@@ -117,8 +133,11 @@ public sealed class Minigames
             Level = difficulty,
             Look = PlayLook(),
             Name = plugin.Service.Sim.Pet.Name,
+            Tractor = Ride(),
+            Sky = plugin.Service.Sim.Town.Data.Sky,
             Sound = plugin.Service.Sounds.Play,
             Note = plugin.Service.Sounds.PlayNote,
+            Voice = v => plugin.Service.Sounds.PlayFarm(v),
         };
         game = Create(kind, host);
         countdown = game is { CountsDown: true } ? 3 : 0;
@@ -135,8 +154,18 @@ public sealed class Minigames
         MinigameKind.Cake => new CakeGame(host),
         MinigameKind.Memory => new MemoryGame(host),
         MinigameKind.Whack => new WhackGame(host),
+        MinigameKind.Herd => new HerdGame(host),
+        MinigameKind.Truffle => new TruffleGame(host),
+        MinigameKind.Race => new RaceGame(host),
+        MinigameKind.Surf => new SurfGame(host),
+        MinigameKind.Kites => new KitesGame(host),
+        MinigameKind.Climb => new ClimbGame(host),
+        MinigameKind.Stars => new StarsGame(host),
         MinigameKind.Tennis => new TennisGame(host),
         MinigameKind.Hangman => new HangmanGame(host),
+        MinigameKind.Cards => new CardsGame(host),
+        MinigameKind.Snow => new SnowGame(host),
+        MinigameKind.Fleet => new FleetGame(host),
         _ => null,
     };
 
@@ -163,6 +192,9 @@ public sealed class Minigames
         var t = (float)plugin.Service.Now;
         dt = Math.Min(dt, 0.05f);
         host.Width = size.X / s;
+        GameHud.Fit(size);
+        host.Top = ((ImGui.GetFontSize() * 1.55f) + (10 * UiKit.S)) * GameHud.Zoom / s;
+        host.Low = 330 - ((ImGui.GetTextLineHeight() + (12 * UiKit.S)) * GameHud.Zoom / s);
         host.Look = PlayLook();
         var input = new GameInput(
             (ImGui.GetMousePos() - min) / s,
@@ -259,10 +291,14 @@ public sealed class Minigames
                 best++;
                 profile.GameBest[key] = best;
                 profile.BotWins++;
-                if (Active == MinigameKind.Tennis)
-                    profile.TennisWins++;
-                else
-                    profile.HangmanWins++;
+                switch (Active)
+                {
+                    case MinigameKind.Tennis: profile.TennisWins++; break;
+                    case MinigameKind.Hangman: profile.HangmanWins++; break;
+                    case MinigameKind.Cards: profile.CardWins++; break;
+                    case MinigameKind.Snow: profile.SnowWins++; break;
+                    case MinigameKind.Fleet: profile.FleetWins++; break;
+                }
             }
         }
         else
@@ -283,6 +319,15 @@ public sealed class Minigames
             profile.CatchBest = Math.Max(profile.CatchBest, end.Points);
         }
 
+        if (Farm.Contains(Active))
+            sim.Farm.Played(Active.ToString().ToLowerInvariant());
+        if (Outdoor.Contains(Active))
+        {
+            sim.Town.OutdoorPlayed(Active.ToString().ToLowerInvariant(), stars);
+            foreach (var figure in (game as StarsGame)?.Found ?? new List<string>())
+                sim.Town.FoundSky(figure);
+        }
+
         foreach (var flag in game!.Flags)
             profile.Flags.Add(flag);
 
@@ -295,6 +340,13 @@ public sealed class Minigames
         if (end.Won)
             fx.Party(host.Width, record || stars == 3 ? 110 : 50);
         plugin.Service.Sounds.Play(!end.Won ? SoundCue.Lose : record ? SoundCue.Win : SoundCue.Celebrate);
+    }
+
+    /// <summary>El tractor con el que se corre: el de la granja, con al menos el motor y las ruedas del primer arreglo.</summary>
+    private TractorLook Ride()
+    {
+        var k = TractorLook.Of(plugin.Service.Sim.Farm);
+        return k with { Engine = Math.Max(1, k.Engine), Wheels = Math.Max(1, k.Wheels) };
     }
 
     private MogLook PlayLook()

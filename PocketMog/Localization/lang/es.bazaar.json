@@ -1,7 +1,7 @@
 {
   "Strings": {
     "daily.tab_shop": "Bazar Kupo",
-    "daily.shop_intro": "El Bazar Kupo solo acepta sellos kupo, la moneda especial que ganas con las diarias. Aquí hay cosas que no se venden en la tienda normal.",
+    "daily.shop_intro": "El Bazar Kupo vende por sellos kupo, la moneda especial que ganas con las diarias y ayudando a los vecinos. Aquí hay cosas que no se venden en la tienda normal. En el apartado del Paissa, la ropa más sencilla se paga con nueces.",
     "bazaar.home": "Casa",
     "bazaar.garden": "Huerto",
     "bazaar.food": "Comida",
@@ -9,7 +9,7 @@
     "bazaar.toy_stats": "Alegría +{0} · Cansa {1}",
     "res.NoStamps": "No tienes sellos kupo suficientes.",
     "res.Special": "Eso solo se vende en el Bazar Kupo (pestaña Diarias).",
-    "ui.stamps_tip": "Sellos kupo: la moneda especial del Bazar Kupo.\nSe ganan con las tareas diarias (pestaña Diarias).",
+    "ui.stamps_tip": "Sellos kupo: la moneda especial del Bazar Kupo.\nSe ganan con las tareas diarias, los encargos, el pueblo, la torre y algunos logros.",
 
     "item.food_goldnut": "Nuez kupo de lujo",
     "item.food_starcandy": "Caramelo de estrellas",

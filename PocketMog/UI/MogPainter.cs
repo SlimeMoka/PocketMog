@@ -95,9 +95,9 @@ public sealed record MogLook(Stage Stage, Form Form, string Fur, string Pom, str
 /// <summary>Dibuja el moogle con formas vectoriales. Origen = entre los pies, en el suelo; y crece hacia abajo.</summary>
 public static partial class MogPainter
 {
-    public static readonly uint Line = Vg.Col(78, 58, 46);
+    public static readonly uint Line = Vg.Col(70, 46, 50);
     private static readonly uint BlushCol = Vg.Col(244, 160, 165, 150);
-    private static readonly uint EarIn = Vg.Col(242, 184, 192);
+    private static readonly uint EarIn = Vg.Col(244, 164, 176);
     private static readonly uint Gold = Vg.Col(246, 200, 70);
     private static readonly uint GoldDark = Vg.Col(190, 140, 40);
 
@@ -110,6 +110,9 @@ public static partial class MogPainter
         Stage.Teen => new(-21, 20, 17, -53, 31, 27, 20, 1.1f, 0.88f),
         _ => new(-23, 21, 19, -58, 31, 27, 22, 1.25f, 1f),
     };
+
+    /// <summary>Lo grande que es en cada etapa (adulto = 1).</summary>
+    public static float SizeOf(Stage stage) => GeoFor(stage == Stage.Egg ? Stage.Baby : stage).Size;
 
     /// <summary>Centro vertical y radios de la cabeza a escala 1 (ya multiplicados por el tamaño de la etapa).</summary>
     public static (float Y, float Rx, float Ry) HeadOf(MogLook look)
@@ -254,6 +257,7 @@ public static partial class MogPainter
 
     public static void Draw(Vg vg, MogLook look, MogPose pose, float time)
     {
+        vg.Rich = false;
         if (look.Stage == Stage.Egg)
         {
             DrawEgg(vg, look, pose, time);
@@ -300,7 +304,7 @@ public static partial class MogPainter
         shadow.Scale *= g.Size;
         var shrink = 1 - Math.Clamp(pose.Jump / 50, 0, 0.6f);
         var flat = Math.Clamp((MathF.Abs(pose.Tilt) - 0.6f) / 0.8f, 0, 1);
-        shadow.Ellipse(pose.X + (MathF.Sin(pose.Tilt) * 40 * flat), 1, (26 + (flat * 16)) * shrink, 5 * shrink, Vg.Col(40, 25, 15, 50));
+        shadow.Soft(pose.X + (MathF.Sin(pose.Tilt) * 40 * flat), 1, (31 + (flat * 18)) * shrink, 6.6f * shrink, Vg.Col(52, 30, 56), 0.5f, 0.15f);
 
         // Alas.
         var wingY = g.BodyY - (g.BodyRy * 0.55f);
@@ -333,6 +337,10 @@ public static partial class MogPainter
             AdventureGear.Body(vg, advBody.Base, advBody.Rarity, g.BodyY, g.BodyRx, g.BodyRy, line, time, g.HeadY + g.HeadRy - 3);
         else
             DrawOutfit(vg, look.Outfit, g, line, time);
+
+        // La cabeza da sombra en los hombros.
+        if (Vg.Fine)
+            vg.Soft(0, g.HeadY + g.HeadRy - 1, g.BodyRx * 0.8f, 9, Vg.Col(60, 30, 66), 0.5f, 0.2f);
 
         // Correas y bolsas, y lo que lleva en las manos.
         DrawStraps(vg, look, g, line, time);
@@ -389,7 +397,7 @@ public static partial class MogPainter
             if (pose.Spin != 0)
             {
                 face.Stretch.X *= 0.45f + (0.55f * Math.Max(0, facing));
-                pose.LookX = 0;
+                pose.LookX *= Math.Max(0, 1 - (MathF.Abs(turnX) * 3));
             }
 
             DrawFace(face, look, g, pose, line, fur, soft, time, fine);

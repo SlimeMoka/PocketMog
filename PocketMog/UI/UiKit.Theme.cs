@@ -152,11 +152,7 @@ public static partial class UiKit
 
         var knob = new Vector2(x0 + ((x1 - x0) * k), y);
         var kr = r + (2.2f * S);
-        dl.AddCircleFilled(knob + new Vector2(0, S), kr + (0.5f * S), Vg.Col(0, 0, 0, 110), 20);
-        dl.AddCircleFilled(knob, kr, Classic ? Vg.Col(176, 184, 198) : Vg.Col(222, 160, 82), 20);
-        dl.AddCircle(knob, kr, RimDark, 20, 1.2f * S);
-        dl.PathArcTo(knob, kr - (1.5f * S), 3.5f, 5.6f, 8);
-        dl.PathStroke(Classic ? Vg.Col(232, 238, 248) : Vg.Col(255, 226, 164), ImDrawFlags.None, 1.2f * S);
+        Knob(dl, knob, kr);
         if (hovered || held)
             WrapTip(tip);
         return Transparency != before;
@@ -201,18 +197,14 @@ public static partial class UiKit
         var track = new Vector2(pos.X, pos.Y + (h * 0.18f));
         var trackEnd = new Vector2(pos.X + w, pos.Y + (h * 0.82f));
         var r = (trackEnd.Y - track.Y) / 2;
-        dl.AddRectFilled(track, trackEnd, wood ? Vg.Col(58, 38, 25) : Vg.Col(30, 33, 40), r);
+        Fill(dl, track, trackEnd, r, wood ? Vg.Col(34, 20, 14) : Vg.Col(16, 18, 24), wood ? Vg.Col(84, 54, 34) : Vg.Col(52, 58, 70));
         if (wood)
             WoodGrain(dl, track + new Vector2(r, 2 * S), trackEnd - new Vector2(r, 2 * S), 3, 0.9f);
         else
             StoneGrain(dl, track + new Vector2(r, 2 * S), trackEnd - new Vector2(r, 2 * S), 3, 1, false);
         dl.AddRect(track, trackEnd, hovered ? ChosenEdge : RimDark, r, ImDrawFlags.None, 1.4f * S);
         var knob = new Vector2(wood ? trackEnd.X - r : track.X + r, pos.Y + (h / 2));
-        dl.AddCircleFilled(knob + new Vector2(0, S), r + (2 * S), Vg.Col(0, 0, 0, 110), 20);
-        dl.AddCircleFilled(knob, r + (1.5f * S), wood ? Vg.Col(222, 160, 82) : Vg.Col(176, 184, 198), 20);
-        dl.AddCircle(knob, r + (1.5f * S), RimDark, 20, 1.2f * S);
-        dl.PathArcTo(knob, r, 3.5f, 5.6f, 8);
-        dl.PathStroke(wood ? Vg.Col(255, 226, 164) : Vg.Col(232, 238, 248), ImDrawFlags.None, 1.2f * S);
+        Knob(dl, knob, r + (2 * S));
         CenteredIcon(dl, wood ? FontAwesomeIcon.Tree : FontAwesomeIcon.Mountain, knob, r * 1.35f, wood ? Vg.Col(84, 50, 24) : Vg.Col(52, 57, 68));
 
         if (hovered)
@@ -235,7 +227,7 @@ public static partial class UiKit
         var x = 0f;
         if (icon is { } ic)
         {
-            CenteredIcon(dl, ic, start + new Vector2(line * 0.6f, line / 2), line * 1.05f, gold);
+            RichIcon(dl, ic, start + new Vector2(line * 0.6f, line / 2), line * 1.05f, gold);
             x = (line * 1.2f) + (7 * S);
         }
 
@@ -246,7 +238,7 @@ public static partial class UiKit
         var textW = Math.Min(wrap, ImGui.CalcTextSize(text).X);
         dl.AddText(ImGui.GetFont(), ImGui.GetFontSize(), start + new Vector2(x, 0), gold, text, wrap);
         if (end is { } mark)
-            CenteredIcon(dl, mark, start + new Vector2(w - (line * 0.5f), line / 2), line * 0.8f, gold);
+            RichIcon(dl, mark, start + new Vector2(w - (line * 0.5f), line / 2), line * 0.8f, gold);
 
         if (!string.IsNullOrEmpty(note))
         {

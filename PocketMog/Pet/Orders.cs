@@ -90,9 +90,17 @@ public static class OrderCatalog
         new("pomkin", "Pomkin", Form.Courier, "fur_mint", "pom_orange", "wing_teal", LikesDishes: false),
         new("moppo", "Moppo", Form.Royal, "fur_lavender", "pom_gold", "wing_angel", LikesDishes: true),
         // El herrero del pueblo y el coleccionista, dueño del museo.
-        new("mogferro", "Mogferro", Form.Classic, "fur_gray", "pom_orange", "wing_bat", LikesDishes: true) { Hat = "hat_headband", Hungry = true },
+        new("mogferro", "Mogferro", Form.Classic, "fur_gray", "pom_orange", "wing_bat", LikesDishes: true) { Hat = "hat_headband", Outfit = "npc_apron", Hungry = true },
         new("relikupo", "Relikupo", Form.Classic, "fur_cream", "pom_gold", "wing_purple", LikesDishes: false) { Hat = "hat_tophat", Accessory = "acc_monocle", Outfit = "outfit_tuxedo", Picky = true },
     };
+
+    /// <summary>Quien vende en el puesto del Bazar Kupo: no pide encargos ni cuenta como vecino.</summary>
+    public static readonly NeighborDef Vendor = new(TownMap.Stallkeeper, "Bazamog", Form.Classic, "fur_sand", "pom_gold", "wing_purple", LikesDishes: false) { Hat = "npc_turban", Outfit = "npc_vest" };
+
+    /// <summary>El marinero del puerto y la enfermera de la caracola (que es una Paissa: su aspecto de aquí no se usa). Tampoco cuentan como vecinos.</summary>
+    public static readonly NeighborDef Sailor = new(SeaCatalog.Sailor, "Barbamog", Form.Classic, "fur_cream", "pom_blue", "wing_teal", LikesDishes: true) { Hat = "npc_captain", Outfit = "npc_sailor" };
+
+    public static readonly NeighborDef Nurse = new(SeaCatalog.Nurse, "Nacarina", Form.Classic, "fur_cream", "pom_red", "wing_pink", LikesDishes: false);
 
     public static NeighborDef? Neighbor(string? id) => Neighbors.FirstOrDefault(n => n.Id == id);
 }
@@ -129,7 +137,7 @@ public sealed partial class GardenSim
         var crops = GardenCatalog.Crops.Where(c => !c.Rare && !c.GivesNuts && c.Level <= Level && Seasons.InSeason(c)).ToList();
         if (crops.Count == 0)
             return;
-        var known = CookingCatalog.Recipes.Where(r => KnowsRecipe(r) && r.Needs.All(n => LakeCatalog.IsFishItem(n.Crop) ? sim.Lake.Data.Caught > 0 : GardenCatalog.Get(n.Crop) is { } c && Seasons.InSeason(c))).ToList();
+        var known = CookingCatalog.Recipes.Where(r => KnowsRecipe(r) && r.Needs.All(n => n.Crop == HiveCatalog.Honey ? Hives.Count > 0 : LakeCatalog.IsFishItem(n.Crop) ? (LakeCatalog.OfItem(n.Crop) is { Sea: true } s ? sim.Sea.RecordOf(s.Id) != null : sim.Lake.Data.Caught > 0) : GardenCatalog.Get(n.Crop) is { } c && Seasons.InSeason(c))).ToList();
         var neighbors = OrderCatalog.Neighbors.OrderBy(_ => r.Next()).Take(OrderCatalog.PerDay).ToList();
 
         // Una receta secreta como mucho al día, si hay alguna que se pueda cultivar entera con tu nivel.
@@ -142,6 +150,10 @@ public sealed partial class GardenSim
         var fishes = sim.Lake.Data.Caught > 0 && r.NextDouble() < OrderCatalog.FishChance
             ? LakeCatalog.Fish.Where(f => f.Asked && open.Contains(f.Zone) && f.Sky == FishSky.Any && f.Season == null).ToList()
             : new List<FishDef>();
+
+        // Y de alta mar, lo que ya se ha pescado alguna vez.
+        if (sim.Sea.Data.Caught > 0 && (fishes.Count > 0 || r.NextDouble() < OrderCatalog.FishChance))
+            fishes.AddRange(SeaCatalog.Fish.Where(f => f.Asked && f.Sky == FishSky.Any && sim.Sea.RecordOf(f.Id) != null));
         var fishAt = fishes.Count == 0 ? -1 : secret != null ? 1 + r.Next(neighbors.Count - 1) : r.Next(neighbors.Count);
 
         for (var i = 0; i < neighbors.Count; i++)

@@ -253,22 +253,23 @@ public sealed class DuoChat
             else
                 Add("duo_home_cozy", false, bgName, 2);
 
-            var mine = sim.Profile.Placed.Values.Where(id => !FindCatalog.IsFind(id)).ToList();
+            var mine = sim.Profile.Placed.Values.Where(id => !FindCatalog.IsFind(id) && Fits(id)).ToList();
             if (mine.Count > 0)
                 Add("duo_myitem", false, Name(mine[rng.Next(mine.Count)]), 3);
-            if (them.Furniture.Count > 0)
-                Add("duo_theiritem", true, Name(them.Furniture[rng.Next(them.Furniture.Count)]), 2);
+            var theirs = them.Furniture.Where(Fits).ToList();
+            if (theirs.Count > 0)
+                Add("duo_theiritem", true, Name(theirs[rng.Next(theirs.Count)]), 2);
             Add("duo_theirhome", true, Name(them.Background));
 
             // Ropa: cada uno alaba la del otro.
             var myLook = plugin.Service.Look();
-            if (them.Look.Hat != "hat_none")
+            if (them.Look.Hat != "hat_none" && Fits(them.Look.Hat))
                 Add("duo_hat", true, Name(them.Look.Hat), 2);
-            if (myLook.Hat != "hat_none")
+            if (myLook.Hat != "hat_none" && Fits(myLook.Hat))
                 Add("duo_hat", false, Name(myLook.Hat), 2);
-            if (them.Look.Outfit != "outfit_none")
+            if (them.Look.Outfit != "outfit_none" && Fits(them.Look.Outfit))
                 Add("duo_outfit", true, Name(them.Look.Outfit));
-            if (myLook.Outfit != "outfit_none")
+            if (myLook.Outfit != "outfit_none" && Fits(myLook.Outfit))
                 Add("duo_outfit", false, Name(myLook.Outfit));
 
             // Personalidad del que empieza.
@@ -297,6 +298,15 @@ public sealed class DuoChat
         mineFirst = mineFirstNow;
         talkingWith = peer.Address;
         lineTime = 0;
+    }
+
+    /// <summary>Las frases en español hablan en masculino singular («¡Qué X tan bonito!»): lo que se llama en femenino o en plural no se nombra.</summary>
+    private static bool Fits(string id)
+    {
+        if (Loc.Current != Language.Spanish)
+            return true;
+        var word = Name(id).Split(' ')[0];
+        return word is "Pijama" or "Mapa" or "Cactus" || !(word.EndsWith('a') || word.EndsWith('s') || word is "Fuente" or "Foto");
     }
 
     private static string Name(string id) => Catalog.Get(id) is { } def ? Loc.T(def.NameKey) : id;

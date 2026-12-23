@@ -1,0 +1,756 @@
+@ hola
+- ¡Alto ahí! Ah, si eres tú, {m}. Creía que venía un oso. Un oso majo, eso sí.
+- ¡Por mis botas, visita! Acabo de volver de un viaje de mil leguas. Bueno, de la esquina.
+- Qué suerte encontrarte. Dime, sin risas: ¿esta calle es la mía?
+- Hola, {m}. No te muevas, que te estoy usando de punto de referencia.
+- Llevo desde el alba buscando el norte. Lo tenía en la otra mochila, kupo.
+- ¿Has visto una gallina por aquí? No, por nada. Por saber hacia dónde no ir.
+- ¡Salve, {m}! He cruzado un río embravecido. Un charco. Pero muy embravecido.
+- Te saludaría con las dos manos, pero en una llevo el mapa y en la otra el mapa del mapa.
+- ¿Norte, sur o merienda? Tú dirás, que llevo cuerda para las tres.
+- Llegas a tiempo de oír lo de los treinta lobos. Once. Eran tres, y uno era un arbusto.
+- Se te ve cara de querer aventura. O de aguantarte un estornudo. Las distingo mal.
+- Si alguien pregunta, {m}, no me has visto entrar en Correos creyendo que era mi casa.
+- Mi brújula ha dado tres vueltas al verte. O se ha roto o le gustas.
+- Chist. Estoy siguiendo unas huellas muy extrañas. Vale, son mías.
+- Llegas en el momento justo. No sé en cuál: el reloj de sol se me ha quedado a la sombra.
+- ¡Por fin una cara conocida! Llevo media mañana hablando con un espantapájaros, kupo.
+@ hola_manana
+- ¡Buenos días! Me he levantado con el amanecer. Con el recuerdo del amanecer.
+- El sol sale por el este. Así que eso es el este. ¡Apúntalo antes de que se mueva!
+- Por la mañana estiro las piernas, la capa y la verdad, por ese orden.
+- Café de campamento, {m}. Hay que masticarlo, pero le abre los ojos a una piedra.
+- He dormido al raso, kupo. No recordaba dónde tenía la puerta.
+- Una gallina ha cacareado a las seis. Llevo en guardia desde entonces.
+@ hola_tarde
+- Buenas tardes. He cartografiado la siesta entera, sin dejar un rincón por explorar.
+- A esta hora las sombras son larguísimas y yo parezco altísimo. Mira, mira.
+- ¿Ya es por la tarde? Pues salí a por el pan esta mañana y aún no he llegado.
+- Iba a emprender una dura marcha hasta aquella silla. ¿Te apuntas?
+- Buen viento, buena luz y ninguna gallina a la vista. Tarde de primera, kupo.
+- Quedan horas de luz, {m}. Me sobran unas cuantas para llegar tarde a casa.
+@ hola_noche
+- De noche me oriento por las estrellas. Mira, la Osa. O el Cazo. O una farola.
+- Buenas noches, {m}. No temas a la oscuridad, que ya la he revisado yo.
+- Los búhos preguntan quién eres. Yo contesto siempre con nombre, apellido y hazañas.
+- He encendido una hoguera. Una vela. ¡Pero con dos piedras, kupo!
+- Las gallinas duermen. Es mi hora de pasear con la cabeza alta.
+- ¿Tú tampoco duermes? Yo hago guardia. No me lo ha pedido nadie, pero la hago.
+@ hola_amigo
+- ¡{m}! Contigo no exagero: me alegro el doble. El doble justo, lo he medido.
+- Tienes sitio junto a mi hoguera. Mi vela. Pero tu nombre en el banco lo tallé de verdad.
+- Desde que nos conocemos me pierdo mucho mejor, porque sé que alguien me busca.
+- A ti te enseño los mapas buenos. Los que tienen tachones.
+- He marcado tu casa en todos mis mapas, {m}. En dos cae en el mar, pero está.
+- Si me atrapa un gigante, quiero que lo cuentes tú. Ponme un poco más alto, kupo.
+- Hoy he dado contigo a la primera. ¿Me oyes? ¡A la primera! Que conste en algún sitio.
+- Ven, que te cuento la versión de verdad. A los demás les doy la del dragón grande.
+- Te he guardado medio bocadillo de expedición. La mitad grande, palabra de Mogtaro.
+- Con cualquiera salgo con cuerda. Contigo salgo hasta sin mapa. Bueno, con uno pequeño.
+- Si nos persigue una gallina, tú corres primero. Eso no se lo digo a nadie, {m}.
+- Tenía ensayado un saludo heroico para ti y se me ha olvidado entero. ¡Hola!
+@ lluvia
+- He sobrevivido a diluvios peores. A uno. Fue en la bañera, pero fue peor.
+- Se me corre la tinta de los mapas, {m}. Acaba de salirme un lago en la cocina.
+- ¿Oyes esa catarata atronadora? Yo también. Es el canalón.
+- Con lluvia, cada camino es un río. Y los ríos sí que saben adónde van.
+- Llevo capa, sombrero encerado y paraguas. Las botas me las he dejado en casa, kupo.
+- Las gallinas no salen cuando llueve. Adoro la lluvia.
+@ primavera
+- Marqué el sendero con una flor amarilla. Ha venido la primavera y ahora hay seis mil.
+- En primavera nacen los pollitos, {m}. Son monísimos. Y luego crecen. Piénsalo.
+- Huele a hierba nueva y a excursión. Ya tengo una bota puesta, me falta dar con la otra.
+- He seguido dos horas a una mariposa. Gran guía, kupo: hemos acabado donde empezamos.
+@ verano
+- Esta mañana he cruzado un desierto. La playa. Pero a mediodía y sin sandalias.
+- Con este calor se ven espejismos. Acabo de darle la mano a un buzón, {m}.
+- La cantimplora va llena de limonada. No es reglamentario, pero el reglamento lo escribí yo.
+- El verano es la única expedición que se hace entera en hamaca, kupo.
+@ otono
+- Las hojas han tapado los caminos. Por fin el resto del pueblo sabe lo que siento yo.
+- Oí algo enorme en la hojarasca y desenvainé. Era un erizo. Me miró fatal.
+- La niebla me favorece. Nadie me pregunta por qué vuelvo a pasar, porque nadie me ve.
+- Tiempo de capa larga y castañas. La capa me la he pisado cuatro veces, kupo.
+@ invierno
+- He escalado una cumbre helada para verte, {m}. Un montón de nieve. Pero lo escalé.
+- Con la nieve se ven mis huellas. Ahora todos saben que he pasado ocho veces por aquí.
+- Se me ha congelado el bigote. Yo no tengo bigote, así que algo se me ha pegado.
+- Las gallinas en el corral, la sopa en el fuego y yo de muy buen humor, kupo.
+@ calle
+- Estoy patrullando. O volviendo. A mitad de camino se parecen mucho.
+- He pasado tres veces por esta farola. Ya nos tuteamos.
+- Cuidado con esa esquina, {m}. Ayer me llevó a otra esquina.
+- Voy dejando migas para encontrar el camino. Las palomas llegan siempre. Yo, no.
+- Según mi mapa, aquí hay una ciénaga. Según el cartel, son las petunias de Moppo.
+- ¡Ni un paso más! ¿Eso es una gallina? ...Es una maceta. Sigamos con dignidad.
+- Busco mi casa. No me digas dónde está, solo dime frío o caliente, kupo.
+- Descubrí un atajo hasta la plaza. Se tarda dos días, pero qué vistas.
+- Este banco lo descubrí yo. Había alguien sentado, pero lo descubrí yo.
+- Aquel tejado es la cumbre más alta que he coronado este mes. Me bajó Mogferro, con una escalera.
+- ¿La izquierda por dónde queda? Es para un contrato.
+- Estoy midiendo el pueblo a pasos. Iba por dos mil y... hola, {m}. Uno, dos...
+- Les he puesto nombre a los adoquines. Este es Peñón Traicionero. Nos conocemos, kupo.
+- No me sigas, {m}, que no sé adónde voy. O sígueme, y así al menos charlamos.
+@ casa
+- ¡Adelante! Si encuentras el suelo debajo de los mapas, písalo sin miedo.
+- Esa puerta es un armario. Esa otra, también. La de salir está aún por descubrir.
+- La mancha del techo es un archipiélago. La cartografié entera desde la hamaca.
+- Aquí no hay mostrador, kupo. Hay contratos, una mesa y sillas que no se conocían entre sí.
+- He pintado señales en el suelo para ir a la cocina. Llevan a la hamaca, pero están muy bien pintadas.
+- ¿Ese rugido? La tetera. La rescaté de una cueva. De una tienda con poca luz.
+- ¿Ves el escudo mellado? Zarpazo de grifo. Vale, se me cayó al fregadero. Pero un grifo había.
+- Siéntate en ese baúl, {m}. Si gruñe, siéntate en el otro.
+- He colgado un mapa de mi propia casa. Pone «usted está aquí». Qué alivio da leerlo.
+- Esa ventana da a un corral. De ahí la cortina, la tabla y el armario delante.
+- Todo lo que ves lo he traído de mis viajes. Sobre todo, las piedrecitas. Venían en las botas.
+- En esta casa la despensa se llama «provisiones» y la bañera, «cascada del norte».
+@ actividad
+- Contrato del día, {m}. Peligro mortal. Peligro moderado. Vale, hay una cuesta.
+- Clavé el contrato en la pared con una daga. La daga era de Mogferro, así que ahora hay chincheta.
+- Se busca moogle con agallas, cantimplora y ganas. He pensado en ti por las tres, kupo.
+- El de hoy es de los que luego se cuentan con un pie encima de una roca.
+- Iría yo, pero la última vez que salí a por un contrato acabé en una boda. Te toca.
+- Este trabajo pide a alguien que sepa volver. Por eso yo solo los reparto.
+- La letra pequeña la escribí a lomos de una mula. Lo que parece un dragón es una coma.
+- ¿Aventura de la buena? Aquí la firma, aquí la huella y aquí una mancha, que es mía.
+- Me dieron el soplo en una taberna oscura. Era la cocina de Pukla con la luz apagada.
+- Lleva buenas botas y elige mal el camino, {m}. Así salen las mejores historias. ¿Firmas?
+@ actividad_hecha
+- Por hoy no queda contrato, {m}. Mañana clavo otro, si encuentro la pared.
+- Has dejado el tablón sin trabajo. Los monstruos se han cogido la tarde libre.
+- Solo queda la chincheta, kupo, y es de mi confianza. No la mando a ningún sitio.
+- Ni un contrato más. Descansa, sacúdete el polvo y exagera lo de hoy en la cena.
+- Mañana habrá peligro fresco. Hoy solo puedo ofrecerte una siesta de riesgo bajo.
+@ cotilleo
+- Pukla mide mis viajes en bocadillos. Al Pico del Trueno son cuatro. Yendo yo, once.
+- Le conté a Pukla que luché contra un kraken. Me preguntó si a la plancha o en salsa.
+- Kupalo ha calculado lo que me pierdo en un año. Dice que da para ir a la luna y pasarse.
+- Kupalo vino de guía una vez. Se paró a mirar un musgo y acabé rescatándolo yo. ¡Yo!
+- Momimo me compuso un himno. Dura nueve minutos y en ocho estoy buscando la puerta.
+- Vi a Momimo saludar cien veces a un perchero antes de salir a escena. Ensayaba al público, kupo.
+- Pomkin me entrega las cartas esté donde esté. Un día me encontró él antes que yo.
+- Si dices «carta perdida», a Pomkin le tiembla una ceja. Yo ya digo «carta en expedición».
+- Moppo me nombró Explorador Real. La banda era una cortina, pero la llevé toda la semana.
+- Moppo me encargó un mapa del pueblo con su casa en el centro. Es el único que me ha salido bien.
+- Mogferro me arregla la espada sin preguntar. Mira la mella, me mira a mí y suspira por la nariz.
+- Toqué a Marta, el martillo de Mogferro. Medio segundo, {m}. He visto dragones más comprensivos.
+- Relikupo expuso mi bota: «Calzado, siglo reciente, aroma original». La quiero de vuelta, kupo.
+- Le llevé a Relikupo un hueso antiquísimo. Era de la comida de Mogferro. Sigue en la vitrina.
+@ adios
+- ¡Parto hacia lo desconocido! Hacia mi casa. Hoy por hoy es lo mismo.
+- Hasta la vista, {m}. Si en tres días no me ves, mira en la plaza, dando vueltas.
+- Que el viento te lleve adonde quieras ir. A mí nunca me ha preguntado.
+- Adiós. Si te cruzas con una gallina, no le digas dónde vivo.
+- Me voy por aquí. No, por aquí. Tú asiente como si fuera el plan.
+- Buen camino, kupo. Y si sale malo, que sea largo de contar.
+- Te dejo, que tengo una cita con un barranco. Con una zanja. Pero hondita.
+- Saludo de explorador, {m}: puño al pecho, rodilla al suelo y... ayúdame a levantarme.
+- Nos vemos pronto. Yo pongo la intención y tú la dirección.
+- Si oyes un grito grave, es el de victoria. El agudo es el de gallinas. Acude al agudo.
+- Me marcho antes de que anochezca. ¿Anochece por la derecha?
+- Cuídate las botas, que todo lo demás va encima.
+@ repetida
+- Se me han acabado las hazañas, {m}. Dame hasta mañana y cometo alguna más.
+- Hemos hablado tanto que he perdido el hilo. Y mira que lo até a la puerta.
+- Otra vez en el mismo sitio, ¿eh? A mí me pasa a diario. Se le coge cariño.
+- No me quedan dragones por hoy. Me queda una lagartija, pero la cuento muy bien.
+- Puedo repetirte lo de la cueva, kupo. Esta vez sin oso, que libra.
+- Estoy reposando la voz épica. Esta es la de andar por casa. ¿Te gusta?
+- Miremos el mapa en silencio. Tú por ese lado y yo, si acierto, por el derecho.
+- Cuidado, {m}, que a estas alturas de charla se me escapan las verdades.
+- Ya no sé qué era exageración y qué era martes. Mañana lo ordeno.
+- Has venido tantas veces que te voy a poner en el mapa como accidente geográfico.
+@ regalo_encanta
+- ¡Por todos los barrancos! No lo cambio ni por el tesoro de un rey. Ni por el rey.
+- Fíjate bien, {m}, que voy a decirlo sin adornos: es el mejor regalo de mi vida.
+- Se viene conmigo a todas partes. A partir de hoy nos perdemos los dos, esto y yo.
+- Busco una hazaña con la que compararlo. Espera. No. No tengo ninguna tan buena, kupo.
+- Me tiembla la barbilla. Con el dragón no me tembló. Con esto, mírala, va sola.
+- Lo dibujaré en el centro del mapa, y que todo lo demás quede lejos de esto.
+- ¿Dónde lo encontraste? No me lo digas. Prefiero imaginar una cueva, dos trampas y a ti saltando.
+@ regalo_gusta
+- ¡Botín! Quiero decir, gracias. Es la costumbre.
+- Cabe en la mochila, pesa poco y no muerde. Material de primera, {m}.
+- Le daré un uso heroico. O lo pondré en la repisa, que también tiene su altura.
+- Buen hallazgo, colega. Tienes ojo de águila, y las águilas no regalan nada, kupo.
+- Me gusta. Y no es por quedar bien, que para eso siempre digo «colosal».
+- Con esto y una cuerda se sale de cualquier sitio. La cuerda ya la tengo.
+- Hoy en el diario: «Sin gallinas. Regalo estupendo». No recuerdo un día más completo.
+@ regalo_normal
+- Ajá. Un objeto misterioso. Lo estudiaré desde una distancia prudente, gracias.
+- No sé qué es, {m}, pero he vuelto de viajes con cosas más raras y menos limpias.
+- Me servirá para marcar el camino. Es el puesto más importante que doy yo a las cosas.
+- Esto... pesa. Eso es bueno. Lo que pesa no se lo lleva el viento.
+- Muy amable, kupo. Va a la caja de «ya se verá», que es la más grande que tengo.
+@ regalo_ya
+- Uno al día, {m}, que si no la mochila se me va de espaldas y yo con ella.
+- ¿Otro? Escóndelo hasta mañana, haz un mapa y no me lo enseñes a mí.
+- Hoy ya me has asaltado con un regalo. Mañana vuelvo a pasar por el mismo camino.
+- Guarda provisiones, kupo. En un buen campamento siempre queda algo para el día siguiente.
+@ recibe
+- ¿De {v}? ¡Por fin provisiones! Llevo sin noticias del mundo desde el desayuno.
+- Paquete de {v}. Compruebo si hay trampas... Un doble nudo. Muy astuto. ¿Tienes tijeras?
+- Has llegado hasta mí con un paquete a cuestas, {m}. Eso no lo consigo ni yo.
+- Le dije a {v} que lo enterrase al pie de un roble, como es debido. Pero así también vale, kupo.
+- ¡Lo de {v}! Lo abriré con la espada. Con los dientes. Vale, vale, con cuidado.
+@ invita
+- ¿{v} me convoca? Salgo ahora mismo y llego cuando quiera el destino.
+- Dile a {v} que allí estaré. Que deje una luz encendida y grite de vez en cuando.
+- ¿Habrá gallinas? Pregúntaselo a {v} como quien no quiere la cosa, {m}.
+- Dile a {v} que acepto la misión. La invitación. Llevaré la capa igualmente, kupo.
+@ perdidos
+- la brújula que señala al sur
+- el catalejo de bolsillo
+- la bota izquierda
+- el diario de expedición
+@ recado_paquete
+- Este paquete es para {v}. Lo llevaría yo, pero me gustaría que llegase este año.
+- Escolta este bulto hasta {v}. Terreno llano, pocos enemigos, alguna gallina. Por eso vas tú.
+- Le he traído un recuerdo de viaje a {v}. El viaje fue a la vuelta de la esquina, pero cuenta, kupo.
+- Dale esto a {v} en mano, {m}. Yo lo he intentado dos veces y las dos me lo he entregado a mí.
+@ recado_perdido
+- He perdido {o}. En mi defensa diré que en ese momento también estaba perdido yo.
+- ¿Has visto {o}? Lo último que recuerdo es una curva, un grito heroico y otra curva.
+- Se me cayó {o} en plena persecución, {m}. No preguntes quién perseguía a quién. Cacareaba.
+- He mirado en mis mapas y no sale {o}. Claro que los mapas los hago yo, kupo. ¿Buscas tú?
+@ recado_recoger
+- Para la próxima expedición necesito {c}. Lo pone la lista, y es mi letra. Algo sabría.
+- Todo gran viaje empieza por reunir {c}. Y por comer. Yo ya he comido, así que te toca, {m}.
+- Tráeme {c}. Quiero marcar un sendero con algo que no se coman las palomas.
+- Me faltan {c} y un poco de suerte. La suerte la busco yo, kupo.
+@ recado_charlar
+- Avisa a {v} y a {w} de que he vuelto. Si preguntan de dónde, levanta una ceja y vete.
+- Diles a {v} y a {w} que esta noche cuento lo del dragón. La versión corta, la de tres horas.
+- Busca a {v} y a {w}, {m}. Quedamos «en el sitio de siempre» y me da apuro preguntar cuál es.
+- Pregunta a {v} y a {w} si saben por dónde se sale del pueblo, kupo. Es para un amigo. Para mí.
+@ recado_pollito
+- Se me ha escapado un pollito de Paissa. Gallina no es, lo he consultado. ¡Corre, {m}!
+- Cuidaba de un pollito de Paissa para vencer mis miedos. Ha huido. Creo que ha vencido él.
+- ¡Pollito suelto! Yo bloqueo esta salida, que es la que está más lejos. Tú ve a por él, kupo.
+- El pollito dio un pasito hacia mí y salí corriendo. Él, también, hacia el otro lado. ¿Me lo traes?
+@ recado_espera
+- ¿Sigues en ruta? Buena señal. Las misiones cortas no tienen ni canción.
+- Aún falta un tramo, {m}. Lo sé porque yo siempre estoy en ese tramo.
+- Sin prisa. Yo di una vuelta tan larga una vez que me crucé conmigo a la ida.
+- ¿Nada todavía? Si te has perdido, quédate donde estés. No iré yo, pero irá alguien.
+- Tengo un encargo a medias desde hace cuatro inviernos, kupo. A mi lado vas volando.
+@ recado_gracias
+- ¡Misión cumplida! Lo contaré en todas las posadas. En una. Cuando la encuentre.
+- Ida y vuelta, y sin rodeos. Eso es magia, {m}, y de la que no enseñan.
+- Te haría un desfile, pero el último se metió por un callejón y seguimos esperándolo.
+- Te apunto en mi lista de leyendas, colega. Vas justo delante de mí. Sí, la lista la hago yo.
+- Has vuelto antes de que empezara a preocuparme. Bueno, había empezado. Un poquito, kupo.
+- ¡Ni un rasguño! Enséñame la técnica, que yo me hice tres firmando el encargo.
+- Te debo un favor del tamaño de una montaña. De una colina. Pero con vistas.
+- Toma, y no discutas. El código del aventurero manda repartir. Lo escribí yo, pero manda.
+@ objeto1
+- Hay una cruz, una calavera y una nota: «preguntar a alguien dónde está el norte».
+- Lo miro del derecho y del revés. Del revés sale un conejo clavado.
+- Alguien ha rodeado una gallina con tinta roja. Tres vueltas. Apretando mucho.
+@ objeto2
+- Dentro hay una cuerda, otra cuerda y un ovillo que de mayor quiere ser cuerda.
+- Pone «no abrir». Debajo pone «bueno, vale». Lo abro. Huele a montaña y a queso.
+- He metido la cabeza y casi me quedo a vivir. Hay eco y una mantita.
+@ objeto3
+- Me subo. Me caigo. Me subo. Aquí hasta la siesta es una aventura.
+- La sujetan nudos de marinero. Uno es un lazo de zapato con muchas ganas.
+- Se balancea como un barco. Si cierro los ojos, huelo el mar. Ah, no. Es un calcetín.
+@ charla c01
+N: ¿Te he contado lo del dragón? Cien metros de largo. Ochenta. Cabía en una cuadra.
+M: ¿Y lo venciste?
+N: Lo miré a los ojos y dije: «¡Atrás, bestia!». Y se echó atrás. Fue un estornudo. Pero hacia atrás.
+? ¿No te dio miedo?
+N: ¿Un dragón? Qué va. Los dragones son nobles, avisan. No como otras que yo me sé.
+M: ¿Las gallinas?
+? ¿Cuánto medía de verdad?
+N: Como un carro con su caballo. ¡Pero era grandísimo para su edad!
+@ charla c02
+N: En este pueblo hay una gallina que se sabe mi horario. Se llama Doña Crestas.
+M: ¿Y qué te hace?
+N: Nada. Se planta en el camino y me mira con un solo ojo. ¡Con uno! El otro se lo reserva.
+? Dale un poco de maíz
+N: Ya se lo di. Antes me miraba. Ahora además me espera.
+? ¡A mí también me da miedo!
+N: Fundemos un club, {m}. Nos reuniremos muy lejos y hablaremos bajito.
+? Las gallinas son buenas
+N: Eso pensaba yo de las ocas. Tengo una cicatriz y un poema.
+@ charla c03
+N: Ayer fui de mi puerta al restaurante de Pukla en solo cinco horas. Marca personal.
+M: ¡Pero si se ve desde aquí!
+N: Error de novato, {m}: fiarse de la vista. Yo fui rodeando.
+M: ¿Rodeando qué?
+N: La plaza. Una y otra vez. Al final salió Pukla con un plato y me cazó al vuelo.
+@ charla c04 cuando=noche
+N: Mira arriba, {m}. Esa es la constelación del Gran Explorador. La descubrí yo.
+M: ¿Cuál?
+N: Esas tres, y la que parpadea es su linterna. No, espera, es una luciérnaga. Se le ha ido la linterna.
+? Yo veo una sartén
+N: ¡La Sartén de Pukla! Aparece a la hora de cenar y no se friega sola. Queda bautizada.
+? Yo veo una gallina
+N: ...Vámonos dentro. Despacio. No la mires.
+@ charla c05
+N: Te presento a mis botas. Esta es Valentina. Y esta es La Otra.
+M: ¿Por qué La Otra?
+N: Porque Valentina siempre tira hacia delante y La Otra tiene dudas. Por eso ando en círculos.
+? Cómprate otra bota
+N: ¿Y abandonarla? Subió conmigo al Pico del Trueno. Subió quejándose, pero subió.
+? Ponle un nombre bonito
+N: ¿Tú crees que es eso? A ver... Prudencia. ¡Mira! Ha dado un pasito ella sola, kupo.
+@ charla c06
+N: Una vez luché toda la noche con un monstruo de lago. Cuerpo a cuerpo.
+M: ¿Cómo era?
+N: Duro, callado y cubierto de musgo. Al amanecer nos miramos con respeto. Yo, al menos.
+M: ¿Era un tronco?
+N: Era un tronco muy ágil, {m}. Ahora es mi perchero. Cuelga ahí la capa, que no guarda rencor.
+@ charla c07 cuando=lluvia
+N: ¡Bien, lluvia! Así pruebo mi barco. Me lo he hecho con la bañera y una sábana.
+M: ¿Flota?
+N: Flotar, flota. Lo que no le sale es ir a algún sitio. Ha salido al capitán.
+? ¡Me pido el timón!
+N: ¡Concedido! El timón es una sartén. Si gira solo, es que se ha ido el tapón.
+? ¿Cómo se llama el barco?
+N: El Indomable. Desde ayer, el Casi Indomable. Me conformo con que no acabe en submarino.
+@ charla c08
+N: ¿Sabes que una vez fui a asaltar un castillo y acabé en una boda?
+M: ¿Te equivocaste de puerta?
+N: De reino. Entré con la espada en alto, gritando, y pensaron que venía a hacer el brindis.
+? ¿Y qué dijiste?
+N: «¡De aquí no sale nadie!». Aplaudieron muchísimo. Y no salió nadie, duró dos días.
+? ¿Y el castillo?
+N: Cuando por fin llegué estaba en obras. Me pusieron a sujetar una viga.
+? ¿Había tarta?
+N: De cuatro pisos. La coroné yo. Con banderita y todo, que soy un profesional.
+@ charla c09
+N: Examen sorpresa, {m}. Vas a una cueva muy oscura y solo puedes llevar una cosa.
+M: ¿Una sola?
+N: Yo llevé un mapa. De otra cueva. No lo recomiendo.
+? Una linterna
+N: Sensato. Verías al oso. Yo preferí irlo intuyendo.
+? Un bocadillo
+N: ¡Ajá! Distrae al oso, te consuela a ti y no pesa a la vuelta. Sobresaliente.
+? A ti
+N: ¿A mí? Pero si yo... Vaya. Se me ha metido cueva en el ojo, kupo.
+@ charla c10 cuando=invierno
+N: He bajado la cuesta en trineo a la velocidad del rayo. De un rayo tranquilo.
+M: ¿Y el trineo?
+N: Es la bandeja buena de Pukla. Él todavía no lo sabe. Se ha quedado con mi forma.
+? Hay que decírselo
+N: Lo sé. He ensayado tres discursos y un desmayo. ¿Vienes conmigo y te pones delante?
+? ¡Quiero tirarme yo también!
+N: ¡Pues claro! Usa la tapa del barril, que frena peor y no tiene un dueño con cucharón.
+@ charla c11
+N: Kupalo ha estudiado mi brújula. Dice que no está rota, que señala lo que más deseo.
+M: ¿De verdad?
+N: No. Dijo que tenía un imán pegado. Pero mi versión se cuenta mejor.
+? ¿De dónde salió el imán?
+N: Se lo pegué yo, para no perder la brújula. Un plan redondo, como mis caminos.
+? ¿Hacia dónde señala ahora?
+N: Hacia La Marmita Feliz. Con imán o sin imán, {m}, la aguja tiene criterio.
+@ charla c12
+N: Siempre que llego a tierra desconocida planto una bandera. Aquí llevo cuarenta y dos.
+M: ¿En el mismo pueblo?
+N: Eso dijo Moppo. Me pidió que quitara la de su tejado, y luego que la pusiera más grande.
+? ¿De qué color son?
+N: Azules. Verdes. Vale, son calcetines. Por eso me falta siempre uno.
+? Planta una en mi huerto
+N: ¿Me dejas? Sería mi primera conquista con permiso. Me voy a poner nervioso, kupo.
+@ charla c13 amistad=1
+N: Mogferro me forjó esta espada. Le pedí que grabara una frase épica.
+M: ¿Y qué pone?
+N: Aquí abajo: «se coge por aquí».
+M: Es muy útil.
+N: Utilísimo. La primera semana lo consulté todas las mañanas. Ese herrero me conoce, {m}.
+@ charla c14 amistad=1
+N: Te leo mi diario. «Día uno: parto al alba. Día dos: parto al alba, esta vez de verdad».
+M: ¿Y el día tres?
+N: «Me he perdido. Un moogle muy amable me ofrece té. Creo que es mi vecino».
+? Lee el final
+N: «Descubro una aldea encantadora. Hay una casa con mi nombre. ¡Qué casualidad!».
+? ¿Salgo yo?
+N: Claro. «Hoy ha venido {m}. No ha pasado nada más. No hacía falta».
+M: Esa página la quiero en un marco.
+@ charla c15 amistad=1 cuando=verano
+N: Me voy a pasar el verano a una isla desierta. Tengo sombrero, coco y soledad.
+M: ¿Dónde está la isla?
+N: En mitad del estanque. Pukla me pasa la merienda con una caña desde la orilla.
+? ¿Puedo ir a verte?
+N: Entonces ya no será desierta. La llamaré Isla de Dos. Trae otro coco, {m}.
+? ¿No te aburrirás?
+N: Ayer probé. A la hora ya hablaba con el coco. A las dos horas el coco cambió de tema.
+@ charla c16 amistad=1
+N: He empezado a entrenarme contra las gallinas. En secreto. Primer día: una pluma.
+M: ¿Qué tal?
+N: La vigilé desde la otra punta del cuarto. Se movió. El cuarto se me quedó pequeño.
+N: Segundo día: un huevo. Estuvimos los dos en silencio. Creo que nos respetamos.
+? ¿Y el tercer día?
+N: El huevo hizo «crec». Del tercer día te hablo desde el tejado, si me sujetas la escalera.
+? Practica conmigo: ¡coc, coc!
+N: Bien. Más flojito. Ahora ladea la cabeza... ¡Demasiado real! ¡Demasiado real, {m}, para!
+@ charla c17 amistad=1
+N: Reté a Pomkin a una carrera. Hasta el puente y vuelta.
+M: ¿Quién ganó?
+N: Él tardó tres minutos. Yo llegué el jueves. ¡Pero con una cabra, dos canciones y un queso!
+? Entonces ganaste tú
+N: Eso sostengo. Pomkin dice que el queso no puntúa, y lo dice masticando.
+? ¿Una cabra?
+N: Primero me seguía ella. Luego la seguí yo. El pueblo lo encontró la cabra, la verdad.
+@ charla c18 amistad=1 cuando=primavera
+N: ¿Ves? Un nido de golondrinas en mi ventana. Cinco huevos. Cuatro, uno es una canica.
+M: ¿Y no te dan miedo?
+N: ¡Qué va! Vuelven de la otra punta del mundo y aciertan con mi casa a la primera.
+N: Las observo y tomo notas. De momento tengo: «mover los brazos con convicción».
+? Pregúntales el secreto
+N: Ya lo hice. Dijeron «pío». Kupalo lo está traduciendo y va por la primera sílaba.
+? Síguelas a ver qué pasa
+N: Las seguí ayer hasta el río. Ellas lo cruzaron por arriba. Yo, no.
+@ charla c19 amistad=1
+N: Relikupo me ha pedido un mapa para el museo. ¡Una pieza única en el mundo, dice!
+M: ¡Enhorabuena!
+N: Eso pensé yo. Luego leí la etiqueta: «Mapa. No coincide con ningún lugar conocido».
+? ¡Qué malo!
+N: ¡Pero si es mi mejor crítica! Hasta ahora solo me habían puesto «ilegible».
+? ¿De dónde era el mapa?
+N: De mi cocina. Le faltaba la puerta y le sobraba un volcán. El volcán era la tetera.
+@ charla c20 amistad=2
+N: ¿Sabes por qué empiezo todas las historias a lo grande, {m}?
+M: ¿Porque te gustan grandes?
+N: Porque la gente solo se para si oye «dragón». Y cuando ya se ha parado, me da apuro y lo encojo.
+? Cuéntame una pequeña
+N: Hoy he visto a una hormiga con una miga. Se le ha caído. Ha vuelto a por ella. Ya está.
+M: Me ha encantado.
+? Pues no la encojas
+N: Vale. Eran cien lobos. ¡Cien! ...Uy, qué vértigo. Dame la mano. Dos lobos.
+@ charla c21 amistad=2
+N: Moppo me dio una medalla por explorar los límites del pueblo. Con trompeta y alfombra.
+M: ¿Y dónde está?
+N: Era una galleta con un lazo. Me la comí a mitad del discurso. Es que fue larguísimo.
+? ¿Se enfadó?
+N: Se quedó mirando el lazo... y sacó otra del bolsillo. Llevaba una de repuesto. Qué alcalde.
+? ¿Encontraste los límites?
+N: Uno. Lo crucé con gran emoción. Era la valla del corral. Volví con más emoción todavía.
+@ charla c22 amistad=2
+N: Hay un valle donde el eco tarda un día. Grité «¿hay alguien?» y me quedé a esperar.
+M: ¿Y contestó?
+N: «¡Sí!». Corrí tres leguas. Media. Luego pensé que a lo mejor se sentía solo, y volví.
+N: Era otro explorador, al otro lado. Ahora somos muy amigos, con un día de retraso.
+? ¿Todavía habláis?
+N: Cada primavera. Él sabe lo de mis botas y yo sé lo de su rodilla.
+? ¿Y si grito yo?
+N: Grita «hola» y llévate una manta. La respuesta merece la pena, kupo.
+@ charla c23 amistad=2
+N: Novedades del entrenamiento, {m}. Doña Crestas se me sentó en el pie. Veinte minutos.
+M: ¿Y qué hiciste?
+N: Ser una roca. Las rocas no gritan. Yo grité un poco, pero sin moverme.
+N: Luego se durmió. Estaba calentita. Ni una palabra, que este miedo me ha costado años.
+? ¡Ya sois amigos!
+N: Amigos, no. Somos dos potencias en tregua. Una de ellas ronca.
+? ¿Y ahora qué?
+N: Ahora me siento yo a su lado. No pegado. A tres metros. A cuatro.
+@ charla c24 amistad=2
+N: ¿Te has fijado en las piedras pintadas de blanco que hay por el camino?
+M: Son muy monas.
+N: Aparecieron el invierno que tardé tres días en dar con mi casa. Nadie sabe quién las puso.
+N: He investigado. Una huele a canela, otra tiene hollín y otra lleva etiqueta de museo.
+? ¡Fueron los vecinos!
+N: Yo hago como que no las veo. Y ellos, como que no las repintan.
+? ¿Y funcionan?
+N: Casi. Llevan justo a mi puerta, pero a veces las sigo al revés y acabo en el río.
+@ charla c25 amistad=3
+N: En todos mis viajes llevo dos tazas. Nunca lo cuento.
+M: ¿Por si se rompe una?
+N: Eso digo yo. Pero es por si aparece alguien. En el monte, a veces, aparece alguien.
+M: ¿Y si no aparece?
+N: Lleno las dos igual y brindo con la mochila. Aguanta muy bien el té.
+? Pues llévame a mí
+N: ¿En serio? Mira que ronco, me pierdo y canto. Vale. Vale. Voy a sacarle brillo a esa taza.
+? ¿Quién fue el último?
+N: Un ermitaño. Me dijo «vienes por el lado que no es» y me dio la mitad de su queso.
+@ charla c26 amistad=3
+N: Mi abuelo Mogteo tampoco sabía nunca adónde iba. Lo llevamos en la familia.
+M: ¿También exageraba?
+N: Al revés. Cruzaba una cordillera entera y al volver decía: «había un poco de cuesta».
+N: A mí me daba rabia que nadie le aplaudiera, así que contaba yo sus viajes. Con más cordillera.
+? ¿Y por qué luego encoges?
+N: Porque lo oigo detrás de mí: «Moguito, eso era una cuesta». Y le hago caso.
+? ¿Te llevaba con él?
+N: A hombros. Desde ahí arriba no hace falta saber el camino. Qué vistas, {m}.
+@ charla c27 amistad=3
+N: Una vez encontré un tesoro enorme. Y esta vez no pienso encogerlo.
+M: ¿Y dónde está?
+N: Donde estaba. Tenía encima un dragoncito, acurrucado. Lo usaba de almohada.
+M: No lo despertaste.
+N: Le eché mi manta y me fui de puntillas. En la posada dije que no había encontrado nada.
+? Hiciste muy bien
+N: Pillé un catarro de una semana. Pero dormía con la boca abierta, {m}. Tendrías que haberlo visto.
+? ¿Y la manta?
+N: Allí sigue, espero. Lleva mi nombre bordado, por si algún día le queda pequeña.
+@ charla c28 amistad=4 cuando=noche
+N: Siéntate junto a la vela, {m}. Hoy no me apetece llamarla hoguera.
+M: ¿Qué te pasa?
+N: Mañana salgo a un viaje largo, y por primera vez me da pena. Antes no dejaba nada atrás.
+? Aquí te esperamos
+N: Ahí está lo raro. Antes daba igual cuándo volviera. Ahora se le enfría la sopa a alguien.
+? Pues no te vayas
+N: ¿Y si lo hago cortito? Hasta la colina. Miro el horizonte, lo saludo y vuelvo a desayunar.
+? Te hago un mapa de vuelta
+N: Con tu casa bien grande, por favor. Tengo mapas para ir a todas partes y ninguno para volver.
+@ charla c29 amistad=4
+N: ¿Te acuerdas del dragoncito de la manta? Ha crecido. Lo sé porque me ha escrito.
+M: ¿Los dragones escriben?
+N: Con letra enorme y el papel un poco tostado. Pomkin me trajo el sobre con unas pinzas.
+N: Dice que aún duerme con mi manta, aunque ya solo le tapa una uña. Y que le espantan las gallinas.
+? ¡Igual que a ti!
+N: ¿Lo ves? ¡Una bestia de cincuenta metros! De treinta. Y me entiende perfectamente, kupo.
+? ¿Qué le vas a contestar?
+N: Que venga cuando quiera y pregunte por mí. Pero que no pregunte en el corral.
+@ charla c30 amistad=5
+N: {m}, a todos les digo que elegí este pueblo entre mil. Quiero contarte cómo fue.
+M: ¿Entre cuántos lo elegiste?
+N: Entre ninguno. Iba a otro sitio. Me perdí, llovía y llamé a la primera puerta con luz.
+N: Pukla me puso una sopa y preguntó: «¿Has llegado bien?». Y yo, de pura vergüenza, dije que sí.
+N: Llevo años esperando a que alguien note que esto fue una equivocación.
+? Pues qué bien te equivocaste
+N: La mejor de mi carrera. Y mira que he trabajado duro en las demás.
+? ¿Y aquel otro sitio?
+N: Ya ni recuerdo cómo se llamaba. No sale en mis mapas. Este sale en todos, {m}. Hasta en los del mar.
+@ historia 1 inicio
+N: ¡{m}, el hallazgo del siglo! De la semana. ¡Un mapa antiquísimo, roto en pedazos!
+M: ¿Dónde estaba?
+N: En el forro de una mochila vieja. Lo firma una M enorme. ¡La M de Mogallanes, el gran explorador!
+M: ¿Y los pedazos?
+N: Los traía para enseñártelos. Entonces salió Doña Crestas de detrás de un seto.
+N: Digamos que los lancé como maniobra de distracción, kupo. ¿Me ayudas a buscarlos por el pueblo?
+@ historia 1 espera
+- Los trozos estarán cerca de donde grité. Grité en bastantes sitios, {m}.
+- Si el papel tiene una montaña, es del mapa. Si pone «nabos», es la lista de Pukla.
+@ historia 1 fin
+N: ¡Entero, después de tantos siglos! De tantos días. Qué raro, el mar me sale arriba.
+M: Lo tienes del revés.
+N: ¡Mogallanes, qué genio, dibujaba del revés! Vale, ya lo giro. Un camino, una montaña y una cruz.
+N: Y aquí avisa: «Cuidado con las bestias». Esto se pone serio. Me encanta.
+? Las bestias, para mí.
+N: ¡Así se habla! Yo me encargo de la retaguardia. Alguien tiene que mirar lo que ya ha pasado.
+? ¿Y si las bestias solo quieren jugar?
+N: ¿Jugar? Nunca se me ha ocurrido quedarme a preguntar. Ten unas plumas, por si hay que hacer cosquillas.
+@ historia 2 inicio
+N: He estudiado el mapa toda la noche. Un rato. Hay una bestia dibujada en cada curva.
+M: ¿Qué bestias?
+N: Con cuernos, con colmillos... y una tan tachada que Mogallanes rompió el papel.
+M: Esa le daba miedo.
+N: ¿Miedo, Mogallanes? ¡Jamás! Pero habrá que despejar el camino, y tu brazo llega a los sitios.
+N: Gana unos cuantos combates de aventura, {m}. Yo vigilo el mapa. Y la puerta. Por si cacarea.
+@ historia 2 espera
+- ¿Cómo van esos combates? Yo he derrotado a una polilla que venía a por el mapa.
+- Dales fuerte y vuelve con las dos orejas, que luego hay que contarlo.
+@ historia 2 fin
+N: ¡Camino despejado! Cuéntamelo todo. Despacio y haciendo los ruidos.
+M: Grrr. Zas. Plof. Y gané.
+N: Magistral. Mientras, he mirado al trasluz la bestia tachada. Tiene pico, {m}. Y cresta.
+M: ¡Es una gallina!
+N: El explorador más grande de la historia... era como yo. Déjame sentarme un momento.
+? Tener miedo y seguir andando también es de valientes.
+N: ... Eso me lo bordo en la mochila. Ten, cómprate algo. No me mires, que me ha entrado una gallina en el ojo.
+? Podríamos visitar a Doña Crestas con Pukla.
+N: ¿Visitarla? ¿Con ella dentro? Bueno. Con Pukla. Y con el escudo. Y luego merendamos lejos.
+@ historia 3 inicio
+N: El mapa nombra lugares muy raros: la Roca Narizota, el Árbol que Saluda, la Cuesta Mala.
+M: No suenan a gran explorador.
+N: Serían otros tiempos. Y todo lo mide en «pasitos». Hay que comprobarlo sobre el terreno.
+N: Saldría yo, pero luego hay que salir a por mí.
+M: ¿Y si me saluda un árbol?
+N: Le devuelves el saludo. Termina con éxito unas cuantas aventuras, {m}, y fíjate bien en todo.
+@ historia 3 espera
+- ¿Has visto ya una roca con nariz? Tú sigue acabando bien las aventuras, que aparecerá.
+- He medido la casa en pasitos y no me cuadra. El del mapa tenía las piernas cortísimas.
+@ historia 3 fin
+N: ¿Existe? ¿La roca con nariz? ¿Y está aquí al lado, donde los Bosques?
+M: Sí. Y el árbol saluda con una rama.
+N: Qué pasitos tan cortos... Espera. Aquí pone «tezoro», con zeta. Yo conozco esa falta.
+M: ¿De quién es?
+N: La M no es de Mogallanes, {m}. Es mía. Este mapa lo dibujé yo, a hombros de mi abuelo.
+? ¡Entonces el gran explorador eres tú!
+N: Era. Con cuatro años. Luego crecí y empecé a perderme. Igual me lo dejé todo ahí.
+? Tu abuelo debía de ser muy divertido.
+N: Se perdía aposta para que yo encontrara el camino. ... Aposta, {m}. Acabo de darme cuenta. Ten, de su colección.
+@ historia 4 inicio
+N: Lo había olvidado. El abuelo Mogteo me traía a acampar por aquí, cuando no había ni pueblo.
+M: ¿Y qué enterraste en la cruz?
+N: ¡Ni idea! Detrás hay una norma, con letra gordísima: «Prohibido cavar sin traer tesoros de verdad».
+N: Y ahí me he pillado yo solo. Con tanto que cuento, nunca he traído un tesoro a casa. Ninguno.
+M: Yo te ayudo.
+N: ¿De verdad? Encuentra tesoros de aventura, {m}. Hay un Mogtaro muy pequeño y muy estricto esperándolos.
+@ historia 4 espera
+- ¿Algún tesoro ya? Yo tengo la pala, el mapa y un nudo en la garganta. De marinero, kupo.
+- No he mirado dónde cae la cruz. Bueno, sí. Pero quiero que lo veas tú también.
+@ historia 4 fin
+N: Tesoros de verdad. La norma está cumplida. Ven, que la cruz cae... aquí. Delante de mi puerta.
+M: ¡Llevas años viviendo encima!
+N: Y yo creyendo que llegué a este pueblo por casualidad. A ver... Una cajita. Y un papel.
+M: ¿Qué pone?
+N: «Para quien se venga conmigo de aventuras. Todavía no sé quién es, pero que no corra mucho».
+N: Yo sí sé quién es. Has tardado un poco, {m}, y eso que el que se pierde soy yo.
+N: Lo de la caja es tuyo. Te esperaba desde antes de haber pueblo. Dame la mano, que hoy guías tú.
+? Enterremos otra caja para quien venga luego.
+N: ¡Con mapa! ¡Y con faltas de ortografía, que dan ambiente! Eres lo mejor que me he encontrado sin querer.
+? Vamos a por otro mapa, kupo.
+N: ¡Ya! ¡Ahora! ¡Sin desayunar! Bueno, desayunando. Toma, para los gastos de expedición.
+
+@ historia 1 paso 2
+N: ¡Los tienes todos! Eres el segundo mejor explorador que conozco. El primero aún no ha vuelto.
+M: ¿Los juntamos?
+N: Júntalos tú, {m}. A mí ya me sobraban piezas con el pijama. Yo te cubro la espalda. De frente.
+
+@ historia 1 eco
+- Dijiste «las bestias, para mí». Lo tengo apuntado en el sombrero, por si luego hay discusiones.
+- He practicado lo de jugar con las bestias. Con una almohada. Ha ganado la almohada.
+
+@ historia 2 paso 2
+N: ¡Ocho combates! Siéntate. No, mejor no, que hay novedades. He limpiado la tachadura con miga de pan.
+N: La bestia más temible tiene... cresta. Y un pico. Yo de crestas no quiero saber nada, {m}.
+M: ¿Quién sabe de crestas?
+N: Pukla. Las mira a los ojos. Llévale el dibujo y que te diga qué es. Y me lo cuentas tú, despacito.
+
+@ historia 2 habla 2
+N: A ver ese dibujo. Pico, cresta, patas de alambre... ¡Ja! Esto lo conozco yo muy bien.
+M: ¿Es muy peligrosa?
+N: Pone huevos, {m}. Pone unos huevos estupendos.
+N: Díselo con cariño y con él sentado. Que una vez se subió a mi tejado y tuve que bajarlo con sopa.
+
+@ historia 2 eco
+- Me bordé tu frase en la mochila. Me quedó torcida, así que también se ha perdido. Pero sigue andando.
+- Fuimos a ver a Doña Crestas. Me picó un cordón. Creo que es un principio de amistad, {m}.
+
+@ historia 3 paso 2
+N: ¡Aventuras terminadas y con las dos orejas! Pues atento, que he hecho cálculos. Con garbanzos.
+N: Si los pasitos son cortos, la Roca Narizota tiene que estar... a la entrada de los Bosques. ¡Aquí al lado!
+M: ¿Y por qué no vas tú?
+N: Porque si es verdad, me va a temblar el bigote. Mira tú primero, {m}.
+
+@ historia 3 mira 2
+M: A ver... «Junto a los Bosques, cuarenta pasitos». Uno, dos, tres...
+M: ¡Kupo! ¡Una roca con nariz! Y tiene musgo en el bigote.
+M: Hay algo rayado abajo, a mi altura. Una M y un sol con cara. Lo ha hecho alguien muy pequeño.
+
+@ historia 3 eco
+- Le he dicho a la Roca Narizota que era yo. No ha contestado, pero creo que ya lo sabía.
+- Mi abuelo se perdía aposta. Yo voy a decir que también, a partir de ahora.
+
+@ historia 4 paso 2
+N: ¡Tesoros! ¡Tesoros con todas las letras! Norma cumplida. ¡A cavar!
+N: ... {m}, se me ha partido la pala. Era la de la suerte. La mala, por lo visto.
+M: ¿Se puede arreglar?
+N: Con cuatro ramas y un nudo marinero. Tú pones las ramas. El nudo también, si no te importa.
+
+@ historia 4 eco
+- La caja que enterramos sigue en su sitio. Voy a mirar cada mañana. Discretamente. Con la pala.
+- Tengo otro mapa, {m}. Lo he dibujado esta noche. No me acuerdo de qué, así que será emocionante.
+
+@ recado_rastro
+- ¡Un robo! ¡{o}! Pero el muy novato ha dejado huellas. Yo te diría que las sigas al revés, así que haz lo contrario.
+- Alguien se ha llevado {o}, {m}. Hay pisadas frescas. Iría yo, pero las borraría todas buscándolas.
+
+@ recado_reparar
+- Ayer me peleé con una sombra muy grande. Resultó que era del pueblo. Con {c} se arregla, {m}.
+- Hice una demostración de voltereta y hay... daños. ¿Tienes {c}? Tú arreglas y yo cuento que fue un dragón.
+
+@ recado_esconder
+- Enseño a tres pequeños a esconderse como exploradores. Me ha salido tan bien que no los encuentro.
+- ¡El escondite! Juego contra tres peques y me ganan por paliza. Encuéntralos tú, que yo ya he mirado en mi sombrero.
+
+@ recado_caliente
+- Rancho de campamento para {v}. Caliente es una delicia. Frío es argamasa. ¡Aprieta el paso, {m}!
+- Le prometí a {v} mi estofado de aventurero, y se enfría que da miedo. ¡Por el camino corto, no por el mío!
+
+@ recado_trueque
+- {v} tiene una brújula mía de rehén. Quiere {c}. Negocia tú, que yo la última vez salí sin gorro.
+- Trueque de los de antes, {m}: le das {c} a {v} y te da lo mío. Miradas largas y pocas palabras.
+
+@ testigo
+- Lo vi con estos ojos. Con este, sobre todo, que el otro lo tenía cerrado por táctica.
+- Un explorador se fija en todo. Menos en el norte. Escucha.
+
+@ confiesa
+- ¡Me rindo! He sido yo. Pero reconoce que el sigilo ha sido de primera. ¿No? ¿Ni un poquito?
+- Confieso. En mi defensa diré que me perdí y que una cosa llevó a la otra.
+
+@ niega
+- ¿Yo? ¡Pero si no encontraría el sitio ni con mapa! Es la coartada más triste que he dado nunca.
+- ¡Inocente! Esa noche me vigilaba una gallina. Pregúntale. Desde lejos.
+@ historia termas 1
+N: Descubrí estas termas en una expedición de tres semanas, {m}. ¡Entre fieras!
+M: Pero si están a cinco minutos del pueblo.
+N: Ya. Es que fui por el otro lado.
+M: ¿Y las fieras?
+N: Una capibara. Me miró. Fue muy intenso.
+@ historia termas 2
+N: Una vez crucé un lago hirviendo a nado. ¡Tan caliente que los peces salían cocidos!
+M: ¿De verdad?
+N: Bueno. Era una bañera. Y el pez era de goma.
+M: ¿Y estaba caliente?
+N: ¡Muchísimo! Eso es verdad. Todo lo demás es ambiente.
+@ historia termas 3
+N: Shhh. ¿Has oído eso? Un cacareo.
+M: Es el patito, kupo.
+N: ¿Seguro? ¿No es una gallina disfrazada?
+M: Es de goma.
+N: Eso es exactamente lo que diría una gallina disfrazada. Me quedo de este lado de la poza.
+@ termas
+- Dejo la mochila en la orilla. Pesa menos cuando no la llevo. Es un descubrimiento.
+- El mapa se me ha mojado. Ahora hay un mar donde antes había una panadería.
+- Aquí no me pierdo. El borde va en redondo: siempre acabo donde estaba.
+- Un explorador se conoce por sus cicatrices. Esta es de un armario.
+- Si ves plumas flotando, me lo dices bajito y salgo por allí.
+- He navegado mares peores. Más fríos. Y sin merienda.
+@ charla c31 cuando=termas
+N: Te propongo una expedición, {m}. Destino: las termas. Equipo: una toalla.
+M: Es ahí mismo, subiendo la escalera.
+N: ¡Los sitios de aquí al lado son los más peligrosos! Nadie se prepara para ellos.
+? ¡Me apunto, capitán!
+N: ¡Valiente! Tú delante. Yo cubro la retaguardia y pregunto el camino.
+? ¿Qué puede salir mal?
+N: La última vez me senté en una piedra, y la piedra bostezó. Era la capibara.
+@ charla c32 cuando=playa
+N: En la playa hay una hamaca, {m}. He cruzado desiertos con menos esfuerzo que subirme a ella.
+M: ¿Te caíste?
+N: Tres veces. A la cuarta me quedé dentro, pero mirando al suelo.
+? ¿Y dormiste algo?
+N: Como un lirón. Un lirón del revés. Me desperté con un cangrejo dándome los buenos días.
+? Hay que ir con la ola
+N: ¿Con la ola? ¡Yo iba contra la ola! Claro. Por eso ella ganaba siempre.
+@ historia picnic 1
+N: ¡Alto! No te sientes ahí. Podría ser arena movediza.
+M: Es un cojín.
+N: Un cojín movedizo. He perdido a dos compañeros así. Se quedaron dormidos.
+M: ¿Y volvieron?
+N: A la hora de la merienda. ¡Unos valientes!
+@ historia picnic 2
+N: Este prado lo descubrí yo, {m}. Puse una bandera ahí mismo.
+M: Eso es una margarita.
+N: Ya. La bandera no me cabía en la mochila, por la merienda.
+M: ¿Y qué nombre le pusiste?
+N: «Territorio Cómodo». Límites: al norte, la cesta. Al sur, la siesta.
+@ picnic
+- He explorado la cesta hasta el fondo. Hay queso. Volveré con refuerzos.
+- Esa hormiga lleva un mapa mejor que el mío.
+- ¿Has oído un cloqueo? No. Bien. Sigue comiendo. Yo vigilo.
+- Un explorador nunca come en el camino. Por eso me siento cada diez minutos.
+@ historia hoguera 1
+N: Era una noche sin luna. Yo, solo, en el bosque más negro de Eorzea...
+M: ¿Y qué viste?
+N: Dos ojos. Amarillos. ¡Quietos! Me miraban sin parpadear.
+M: ¡Kupo! ¿Y qué hiciste?
+N: Hablarles. Toda la noche. Les conté mi vida entera, para que no atacaran.
+M: ¿Y al amanecer?
+N: Eran dos setas. Muy buenas oyentes. Todavía les escribo.
+@ historia hoguera 2
+N: Os contaré la verdad sobre las gallinas. Bajad la voz.
+M: ¿Qué verdad?
+N: Fue en una granja. Entré a por un huevo. Uno. La puerta se cerró sola.
+M: ¡Ay!
+N: Me rodearon. Ninguna decía nada. Solo ladeaban la cabeza. Así. Y así.
+N: Salí al alba, con doce huevos y sin sombrero. A veces veo mi sombrero. Lo lleva ella.
+@ hoguera
+- Me siento de espaldas al mar para vigilar la tierra. Y de cara al azúcar.
+- Una vez encendí fuego con dos piedras y una maldición. Funcionó la maldición.
+- Si oís un crujido, no soy yo. Si lo repite, tampoco. Yo ya estaré lejos.
+- El norte está por allí. O eso dice el humo, que se pierde menos que yo.

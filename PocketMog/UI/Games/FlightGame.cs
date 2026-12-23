@@ -358,10 +358,7 @@ internal sealed class FlightGame : SoloGame
         if (sunY < 360)
         {
             var sun = Vg.Mix(Vg.Col(255, 246, 190), Vg.Col(255, 170, 110), Math.Min(1, Trip * 2));
-            for (var i = 3; i > 0; i--)
-                v.Circle(W * 0.76f, sunY, 24 + (i * 13), Vg.WithAlpha(sun, 0.13f));
-            v.Circle(W * 0.76f, sunY, 24, sun);
-            v.Circle((W * 0.76f) - 5, sunY - 5, 16, Vg.Lighten(sun, 0.35f));
+            ScenePainter.SunDisc(v, W * 0.76f, sunY, 24, Vg.Mix(sun, Vg.Col(255, 206, 90), 0.45f), 1, t);
         }
 
         if (night > 0)

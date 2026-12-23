@@ -12,12 +12,14 @@ public static partial class ScenePainter
 
     /// <summary>
     /// Fondo del huerto: cielo con la hora (gris si llueve), montes, el bosquecillo, la casita con su sendero
-    /// y la hierba, que cambian con la estación.
+    /// y la hierba, que cambian con la estación. <paramref name="side"/>: lo que mide el prado de cada lado, fuera de la vista;
+    /// <paramref name="cam"/>: lo que se ha corrido la vista (los montes se mueven menos que la hierba, por la distancia).
     /// </summary>
-    public static void GardenSky(ImDrawListPtr dl, Vector2 min, Vector2 max, float time, bool raining)
+    public static void GardenSky(ImDrawListPtr dl, Vector2 min, Vector2 max, float time, bool raining, float side = 0, float cam = 0)
     {
         Lights.Clear();
         var c = new Ctx(dl, min, max, time, Hour);
+        var core = c.W;
         var hz = GardenHorizon;
         var season = Seasons.Now;
         var snow = season == Season.Winter;
@@ -30,14 +32,15 @@ public static partial class ScenePainter
 
         // Montes y colinas.
         var hill = season switch { Season.Spring => Vg.Col(148, 202, 128), Season.Summer => Vg.Col(126, 186, 112), Season.Autumn => Vg.Col(206, 174, 104), _ => Vg.Col(204, 222, 226) };
-        Hills(c, hz, hill, Vg.Darken(hill, 0.1f), 70);
+        Hills(Wider(c, side * 0.35f, cam * 0.35f), hz, hill, Vg.Darken(hill, 0.1f), 70);
+        c = Wider(c, side, cam);
 
         // Bosquecillo del fondo: copas de colores según la estación, y algún pino.
         var n = Math.Max(6, (int)(c.W / 46));
         for (var i = 0; i < n; i++)
         {
             var x = (c.W * (i + 0.3f) / n) + (Rnd(i, 301) * 16);
-            if (MathF.Abs(x - (c.W * 0.64f)) < 42)
+            if (MathF.Abs(x - side - (core * 0.64f)) < 42 || !c.Vg.Sees(x, hz - 20, 60))
                 continue;
             var size = 24 + (Rnd(i, 302) * 13);
             if (i % 4 == 2)
@@ -57,7 +60,7 @@ public static partial class ScenePainter
         }
 
         // La casita, con su valla de setos y la chimenea encendida.
-        var hx = c.W * 0.64f;
+        var hx = side + (core * 0.64f);
         House(c, hx, hz - 1, 42, 25, Vg.Col(250, 234, 206), Vg.Col(222, 108, 90), 18);
         foreach (var s in new[] { -1, 1 })
         {
@@ -73,12 +76,52 @@ public static partial class ScenePainter
 
         // Hierba con flores (o escarcha y nieve en invierno).
         var grass = season switch { Season.Spring => Vg.Col(140, 206, 106), Season.Summer => Vg.Col(124, 190, 98), Season.Autumn => Vg.Col(182, 184, 96), _ => Vg.Col(172, 206, 172) };
-        Meadow(c, hz - 2, grass, season switch { Season.Spring => 40, Season.Summer => 28, Season.Autumn => 12, _ => 0 }, 34);
+        var many = c.W / core;
+        Meadow(c, hz - 2, grass, (int)(season switch { Season.Spring => 40, Season.Summer => 28, Season.Autumn => 12, _ => 0 } * many), (int)(34 * many));
         GardenTrail(c, hx, hz);
         if (season == Season.Autumn)
             FallenLeaves(c, hz);
         else if (snow)
             SnowPatches(c, hz);
+    }
+
+    /// <summary>El mismo sitio, pero ancho: con <paramref name="side"/> unidades más a cada lado y corrido <paramref name="cam"/>.</summary>
+    private static Ctx Wider(Ctx c, float side, float cam) => side <= 0
+        ? c
+        : new Ctx(c.Dl, new Vector2(c.Min.X - ((side + cam) * c.S), c.Min.Y), new Vector2(c.Max.X + ((side - cam) * c.S), c.Max.Y), c.T, Hour);
+
+    /// <summary>Los dos extremos del prado: árboles grandes y matas que lo cierran, con un farolillo colgado.</summary>
+    public static void GardenEnds(ImDrawListPtr dl, Vector2 min, Vector2 max, float time, float side, float cam)
+    {
+        var c = Wider(new Ctx(dl, min, max, time, Hour), side, cam);
+        var season = Seasons.Now;
+        var leaf = season switch { Season.Spring => Vg.Col(140, 206, 112), Season.Summer => Vg.Col(88, 164, 92), Season.Autumn => Vg.Col(236, 150, 72), _ => Vg.Col(208, 226, 230) };
+        var bloom = season switch { Season.Spring => Vg.Col(255, 180, 206), Season.Summer => Vg.Col(255, 226, 120), Season.Autumn => Vg.Col(226, 92, 74), _ => Vg.Col(255, 255, 255) };
+        foreach (var end in new[] { -1, 1 })
+        {
+            var x = end < 0 ? 0f : c.W;
+            if (!c.Vg.Sees(x, 220, 130))
+                continue;
+            float In(float d) => x - (end * d);
+            Tree(c, In(4), 178, 74, leaf, Vg.Col(140, 98, 76));
+            Bush(c, In(26), 186, 12, leaf, bloom);
+            Bush(c, In(6), 204, 15, Vg.Darken(leaf, 0.08f), bloom);
+            Bush(c, In(-2), 272, 16, leaf, bloom);
+            Bush(c, In(8), 300, 13, Vg.Lighten(leaf, 0.1f), bloom);
+            Bush(c, In(0), 328, 18, Vg.Darken(leaf, 0.06f), bloom);
+
+            // Un farolillo de papel que se mece en la rama.
+            var v = Stand(c, In(27), 138);
+            var sway = MathF.Sin((time * 1.2f) + end) * 0.12f;
+            v = v.At(Vector2.Zero, sway);
+            v.Line(0, -10, 0, 4, Vg.Col(110, 80, 70), 1);
+            Craft.Round(v, -5.4f, 4, 5.4f, 15, 4.6f, Vg.Mix(Vg.Col(255, 176, 120), Vg.Col(255, 222, 140), c.Night), Craft.L, 1.2f);
+            foreach (var k in new[] { -2.4f, 0, 2.4f })
+                v.Line(k, 4.6f, k, 14.4f, Vg.Col(226, 120, 86, 160), 0.7f);
+            Craft.Round(v, -3.2f, 2.8f, 3.2f, 4.6f, 0.8f, Vg.Col(150, 88, 70), Craft.L, 0.8f);
+            Craft.Round(v, -3.2f, 14.4f, 3.2f, 16, 0.8f, Vg.Col(150, 88, 70), Craft.L, 0.8f);
+            AddLight(v.P(0, 9.6f), 5 * v.Scale, Vg.Col(255, 206, 130));
+        }
     }
 
     /// <summary>Senderito que baja de la puerta de la casa y se pierde tras la valla.</summary>
@@ -95,7 +138,7 @@ public static partial class ScenePainter
     private static void FallenLeaves(Ctx c, float hz)
     {
         Span<uint> cols = [Vg.Col(240, 148, 66), Vg.Col(222, 96, 70), Vg.Col(248, 206, 96), Vg.Col(186, 114, 74)];
-        for (var i = 0; i < 44; i++)
+        for (var i = 0; i < (int)(c.W / 14); i++)
         {
             var k = Rnd(i, 322);
             var v = c.Vg.At(new Vector2(Rnd(i, 321) * c.W, hz + 6 + (k * (H - hz - 10))), Rnd(i, 323) * 6, 0.7f + (k * 0.5f));
@@ -106,7 +149,7 @@ public static partial class ScenePainter
     /// <summary>Manchas de nieve sobre la hierba, con su sombra azulada.</summary>
     private static void SnowPatches(Ctx c, float hz)
     {
-        for (var i = 0; i < 26; i++)
+        for (var i = 0; i < (int)(c.W / 24); i++)
         {
             var k = Rnd(i, 332);
             var (x, y) = (Rnd(i, 331) * c.W, hz + 5 + (k * (H - hz - 8)));
@@ -116,7 +159,7 @@ public static partial class ScenePainter
             c.Vg.Ellipse(x + (r * 0.5f), y - (r * 0.06f), r * 0.6f, r * 0.15f, Vg.Col(246, 251, 255));
         }
 
-        for (var i = 0; i < 22; i++)
+        for (var i = 0; i < (int)(c.W / 28); i++)
         {
             var tw = MathF.Max(0, MathF.Sin((c.T * 1.8f) + (i * 1.9f)));
             c.Vg.Circle(Rnd(i, 341) * c.W, hz + 8 + (Rnd(i, 342) * (H - hz - 12)), 0.9f * tw, Craft.White);

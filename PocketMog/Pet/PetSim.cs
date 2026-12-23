@@ -88,6 +88,9 @@ public sealed class PetSim
         Adventure = new AdventureSim(this, this.rng);
         Lake = new LakeSim(this, this.rng);
         Woods = new WoodsSim(this, this.rng);
+        Town = new TownSim(this, this.rng);
+        Farm = new FarmSim(this, this.rng);
+        Sea = new SeaSim(this, this.rng);
         foreach (var id in Catalog.StarterItems)
             Profile.Owned.Add(id);
         FixPlacedSlots();
@@ -122,8 +125,16 @@ public sealed class PetSim
     /// <summary>El Lago Moguri: peces, zonas del día y álbum.</summary>
     public LakeSim Lake { get; }
 
+    public SeaSim Sea { get; }
+
     /// <summary>Los Bosques Moguris: bichos, bosques del día y álbum.</summary>
     public WoodsSim Woods { get; }
+
+    /// <summary>El pueblo: vecinos, recados, historias, obras, museo y fragua.</summary>
+    public TownSim Town { get; }
+
+    /// <summary>La granja: animales, campo grande y tractor.</summary>
+    public FarmSim Farm { get; }
 
     /// <summary>Está de aventura: no se le puede cuidar ni trabajar en el huerto.</summary>
     public bool Away => Adventure.Away;
@@ -152,7 +163,13 @@ public sealed class PetSim
     public bool HasPlaced(string furnitureId) => Profile.Placed.ContainsValue(furnitureId);
 
     /// <summary>Cuánto más rápido recupera energía durmiendo con los muebles que hay puestos (camas, sofás, cojines).</summary>
-    public float SleepMultiplier => 1f + FurnitureSpots.BestPerSpot(Profile.Placed.Values, d => d.SleepBonus).Sum();
+    public float BedMultiplier => 1f + FurnitureSpots.BestPerSpot(Profile.Placed.Values, d => d.SleepBonus).Sum();
+
+    /// <summary>Cuánto más rápido recupera energía durmiendo, contando también al Paissa.</summary>
+    public float SleepMultiplier => BedMultiplier + (Cuddles ? RestCatalog.Cuddle : 0);
+
+    /// <summary>Tiene al mayordomo Paissa: por la noche duermen juntos.</summary>
+    public bool Cuddles => Garden.Data.Butler;
 
     /// <summary>Lo que gasta de energía despierto con los muebles puestos (1 = normal; los sofás lo bajan).</summary>
     public float AwakeMultiplier => FurnitureSpots.BestPerSpot(Profile.Placed.Values, d => d.AwakeSave).Aggregate(1f, (m, save) => m * (1 - save));
@@ -201,7 +218,7 @@ public sealed class PetSim
     {
         var hours = seconds / 3600;
         Profile.TotalHours += hours;
-        var today = Clock().ToLocalTime().ToString("yyyy-MM-dd");
+        var today = Clock().ToLocalTime().ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
         Profile.DaysSeen.Add(today);
         if (Pet.Created && Pet.LastDay != today)
         {
@@ -313,6 +330,15 @@ public sealed class PetSim
         (Personality.Tidy, "hygiene") => 0.7f,
         _ => 1f,
     };
+
+    /// <summary>Lo que más disfrutan los glotones comiendo y los juguetones jugando.</summary>
+    private const float Delight = 1.2f;
+
+    /// <summary>Felicidad que le da comer algo: al glotón, un 20 % más.</summary>
+    internal float MealJoy(float happy) => happy > 0 && Pet.Personality == Personality.Glutton ? happy * Delight : happy;
+
+    /// <summary>Felicidad que le da un juguete o un minijuego: al juguetón, un 20 % más.</summary>
+    internal float PlayJoy(float happy) => happy > 0 && Pet.Personality == Personality.Playful ? happy * Delight : happy;
 
     /// <summary>Suma cariño (a los tímidos les cuesta más cogerte cariño).</summary>
     internal void Love(float amount)
@@ -489,7 +515,7 @@ public sealed class PetSim
             (Form.Scholar, (Pet.SleepCount * 2) + (Pet.CleanCount * 1.5) + (HasPlaced("furn_bookshelf") ? 6 : 0)),
             (Form.Adventurer, (Pet.Duties * 4) + (Pet.LevelUps * 3)),
             (Form.Bard, (Pet.MusicCount * 3) + (HasPlaced("furn_orchestrion") ? 8 : 0)),
-            (Form.Dreamer, (Pet.SleepCount * 1.6) + (Pet.Personality == Personality.Sleepy ? 10 : 0) + (SleepMultiplier > 1 ? 4 : 0)),
+            (Form.Dreamer, (Pet.SleepCount * 1.6) + (Pet.Personality == Personality.Sleepy ? 10 : 0) + (BedMultiplier > 1 ? 4 : 0)),
             (Form.Courier, Pet.DaysWith * 6),
             (Form.Mage, (Pet.HardGames * 4) + (Pet.MinigamesPlayed * 0.5)),
             (Form.Gardener, Pet.GardenWork * 0.6),
@@ -584,6 +610,7 @@ public sealed class PetSim
         RedeemCodes.GrantItems(this);
         tickAccumulator = sampleAccumulator = 0;
         Garden.ResetButlerWalk();
+        Town.Reloaded();
         Changed?.Invoke();
     }
 
@@ -595,6 +622,7 @@ public sealed class PetSim
             Profile.Owned.Add(id);
         tickAccumulator = sampleAccumulator = 0;
         Garden.ResetButlerWalk();
+        Town.Reloaded();
         Emit(PetEventKind.NewEgg);
         Changed?.Invoke();
     }
@@ -635,7 +663,7 @@ public sealed class PetSim
         Garden.TakeFromBasket(key);
         var (hunger, happy, health) = CropFood(crop, quality);
         Pet.Hunger = Clamp(Pet.Hunger + hunger);
-        Pet.Happiness = Clamp(Pet.Happiness + happy);
+        Pet.Happiness = Clamp(Pet.Happiness + MealJoy(happy));
         Pet.Health = Math.Min(Pet.Sick ? 60 : 100, Clamp(Pet.Health + health));
         Adventure.CareInjury(health);
         if (crop.Buff is { } cropBuff)
@@ -681,7 +709,7 @@ public sealed class PetSim
                 Profile.Flags.Add("boost_rescue");
         }
 
-        Pet.Happiness = Clamp(Pet.Happiness + food.Happy);
+        Pet.Happiness = Clamp(Pet.Happiness + MealJoy(food.Happy));
         Pet.Health = Math.Min(Pet.Sick ? 60 : 100, Clamp(Pet.Health + food.Health));
         Adventure.CareInjury(food.Health);
         Pet.Energy = Clamp(Pet.Energy + food.Energy);
@@ -715,7 +743,7 @@ public sealed class PetSim
 
         if (foodId == Pet.FavoriteFood)
         {
-            Pet.Happiness = Clamp(Pet.Happiness + 10);
+            Pet.Happiness = Clamp(Pet.Happiness + MealJoy(10));
             Love(3);
             Pet.FavoriteKnown = true;
             Profile.Flags.Add("favorite");
@@ -759,7 +787,7 @@ public sealed class PetSim
         }
 
         var happy = toy.Happy * (HasPlaced("furn_toybox") ? 1.2f : 1f);
-        Pet.Happiness = Clamp(Pet.Happiness + happy);
+        Pet.Happiness = Clamp(Pet.Happiness + PlayJoy(happy));
         Pet.Energy = Clamp(Pet.Energy - toy.Energy);
         Pet.Hunger = Clamp(Pet.Hunger - 3);
         Love(3);
@@ -792,13 +820,27 @@ public sealed class PetSim
         return ActionResult.Ok;
     }
 
-    /// <summary>Caricia. Al pompón (huevo) le da calor y lo hace eclosionar antes.</summary>
+    /// <summary>Lo que falta para poder acariciarlo otra vez, de 1 (recién acariciado) a 0.</summary>
+    public float CaressWait
+    {
+        get
+        {
+            // Si el reloj del sistema se ha atrasado, no se queda esperando para siempre.
+            var past = Clock() - Pet.LastPetUtc;
+            return past < TimeSpan.Zero ? 0 : (float)Math.Clamp(1 - (past / PetCooldown), 0, 1);
+        }
+    }
+
+    /// <summary>Los segundos que quedan para poder acariciarlo otra vez.</summary>
+    public int CaressSeconds => (int)Math.Ceiling(CaressWait * PetCooldown.TotalSeconds);
+
+    /// <summary>Caricia, una cada 20 segundos. Al pompón (huevo) le da calor y lo hace eclosionar antes.</summary>
     public ActionResult Caress()
     {
         if (Away)
             return ActionResult.Away;
         var now = Clock();
-        if (now - Pet.LastPetUtc < PetCooldown)
+        if (CaressWait > 0)
             return ActionResult.Cooldown;
         Pet.LastPetUtc = now;
         Profile.TotalPets++;
@@ -1005,7 +1047,7 @@ public sealed class PetSim
         Profile.MinigamesPlayed++;
         if (!IsEgg)
         {
-            Pet.Happiness = Clamp(Pet.Happiness + happy);
+            Pet.Happiness = Clamp(Pet.Happiness + PlayJoy(happy));
             Pet.Energy = Clamp(Pet.Energy - GameEnergy);
             Pet.Hunger = Clamp(Pet.Hunger - GameHunger);
         }
@@ -1024,7 +1066,7 @@ public sealed class PetSim
     {
         if (Catalog.Get(id) is not { } item)
             return ActionResult.NoItem;
-        if (item.Achievement != null || item.CodeOnly || item.AdvPlace != null)
+        if (item.Achievement != null || item.CodeOnly || item.AdvPlace != null || item.Smith)
             return ActionResult.Locked;
         if (item.Special)
             return ActionResult.Special;

@@ -50,13 +50,13 @@ public sealed partial class MainWindow
     }
 
     /// <summary>Sobre la escena de la casa: recuadros de los muebles y el arrastre.</summary>
-    private void DecorOverlay(Vector2 min, Vector2 size)
+    private void DecorOverlay(Vector2 min, Vector2 size, bool busy)
     {
         var max = min + size;
         var s = size.Y / 330f;
         var dl = ImGui.GetWindowDrawList();
         var mouse = ImGui.GetMousePos();
-        var inside = ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem) && ImGui.IsMouseHoveringRect(min, max);
+        var inside = !busy && !bigHeld && ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem) && ImGui.IsMouseHoveringRect(min, max);
         var layout = ScenePainter.FurnitureLayout(min, max, Sim.Profile.Placed, Sim.Profile.Moved, wide: true);
 
         // El de más arriba (el último que se dibuja) es el que se coge.

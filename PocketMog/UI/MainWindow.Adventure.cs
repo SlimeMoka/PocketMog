@@ -55,24 +55,39 @@ public sealed partial class MainWindow
             return;
         }
 
-        if (Adv.HasNews && Adv.Data.Last is { } last)
-            AdventureResultBox(last);
-
-        var sub = new (FontAwesomeIcon, string)[]
+        // La pestaña que tiene algo esperando brilla y lleva su globo rojo, como en el menú.
+        var prizes = Adv.BestiaryPrizes;
+        var asks = Adv.OpenQuestion != null;
+        var sub = new (FontAwesomeIcon Icon, string Label)[]
         {
             (FontAwesomeIcon.Compass, Loc.T(Adv.Away ? "adv.sub_trip" : "adv.sub_go")),
             (FontAwesomeIcon.IdCard, Loc.T("adv.sub_sheet")),
             (FontAwesomeIcon.ProjectDiagram, Loc.T("adv.sub_skills")),
             (FontAwesomeIcon.Briefcase, Loc.T("adv.sub_bag")),
-            (FontAwesomeIcon.Paw, Loc.T(Adv.AnyBestiaryToClaim ? "adv.sub_bestiary_new" : "adv.sub_bestiary")),
+            (FontAwesomeIcon.Paw, Loc.T("adv.sub_bestiary")),
             (FontAwesomeIcon.Dungeon, Loc.T(Adv.Data.Tower != null ? "tower.sub_on" : "tower.sub")),
             (FontAwesomeIcon.History, Loc.T("adv.sub_history")),
         };
-        advSub = PillTabs("advtabs", sub, advSub, tips: Hints("adventure", sub.Length));
+        var tiles = new TileTab[sub.Length];
+        for (var i = 0; i < sub.Length; i++)
+        {
+            tiles[i] = i switch
+            {
+                0 when Adv.HasNews => PendingTab(sub[i].Icon, sub[i].Label, i, 1, WithHint("adventure", i, Loc.T("hint.pending_back", Sim.Pet.Name))),
+                0 when asks => PendingTab(sub[i].Icon, sub[i].Label, i, 1, WithHint("adventure", i, Loc.T("hint.pending_question", Sim.Pet.Name))),
+                4 when prizes > 0 => PendingTab(sub[i].Icon, sub[i].Label, i, prizes, WithHint("adventure", i, PrizesText(prizes))),
+                _ => new TileTab(sub[i].Icon, sub[i].Label, TileColor(i), Tip: Hint("adventure", i)),
+            };
+        }
+
+        advSub = TileTabs("advtabs", tiles, advSub);
         ImGui.Spacing();
         switch (advSub)
         {
             case 0:
+                // Lo que ha traído, en la misma pestaña desde la que salió.
+                if (Adv.HasNews && Adv.Data.Last is { } last)
+                    AdventureResultBox(last);
                 if (Adv.Away)
                     AdventureProgress();
                 else
@@ -136,18 +151,13 @@ public sealed partial class MainWindow
         var role = Adv.Data.Role;
         if (tryOn != null)
         {
-            look = tryOn.Slot switch
-            {
-                GearSlot.Head => look with { AdvHead = (tryOn.Base, tryOn.Rarity) },
-                GearSlot.Body => look with { AdvBody = (tryOn.Base, tryOn.Rarity) },
-                _ => look,
-            };
+            look = AdventureView.Wear(look, tryOn);
             if (tryOn.Role is { } r)
                 role = r;
         }
 
         MogPainter.Draw(new Vg(dl, feet, scale), look, pose, t);
-        var weapon = tryOn is { Slot: GearSlot.Weapon } ? tryOn : AdventureView.WeaponOf(Adv, role);
+        var weapon = tryOn is { Slot: GearSlot.Weapon } ? AdventureView.Seen(tryOn) : AdventureView.WeaponOf(Adv, role);
         AdventureView.HeldItem(new Vg(dl, feet, scale), role, Adv.Spec(role), pose, look, weapon?.Base, weapon?.Rarity ?? Rarity.Common, t);
         dl.PopClipRect();
 
@@ -176,6 +186,8 @@ public sealed partial class MainWindow
         if (g.Role is { } r)
             tip += " · " + Loc.T("adv.only_role", Loc.T("adv.role." + r));
         tip += "\n" + Loc.T("adv.stats_line", g.Atk, g.Mag, g.Def, g.Hp, g.Luck);
+        if (ForgeNote(g) is { } forged)
+            tip += "\n" + forged;
         if (BazaarGearCatalog.Get(g.Kupo) is { } kd)
         {
             tip += "\n" + Loc.T("kgear.perk");

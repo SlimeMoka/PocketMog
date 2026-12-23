@@ -1,0 +1,66 @@
+@ historia 1 inicio
+N: {m}, tengo un problema con Relikupo. Hace tres años me prestó un libro.
+M: ¿Y se lo devolviste?
+N: Ese es el problema. Creo que sí. Él cree que no. Y yo, cuando creo algo, normalmente me equivoco.
+N: Desde entonces me saluda con la ceja. Con una. Antes eran las dos.
+N: ¿Le preguntas cuánto de enfadado está? En una escala del uno al diez. O en tazas de té, como prefiera.
+
+@ historia 1 habla 1
+N: ¿Enfadado? Jamás. Simplemente he escrito diecisiete cartas de reclamación que no he enviado.
+M: ¿Por qué no?
+N: Porque la primera empezaba con «Estimado señor» y la última, con «Querido Kupalo: ¿por qué ya no vienes?». El tono se me fue de las patas.
+N: El libro me da igual, {m}. Es sobre musgos. Pero venía a comentarlo cada tarde. Y desde que lo perdió, no viene.
+N: Eso no se lo digas. Dile que siete. Sobre diez.
+
+@ historia 1 paso 2
+N: ¡Siete! Es mucho. En tazas de té son... tampoco lo sé. Tengo que encontrar ese libro.
+N: Recuerdo haberlo devuelto de noche, para no molestar. Lo dejé... en algún sitio del museo. Por fuera. Creo que me pareció buena idea.
+M: ¿Hace tres años?
+N: ¿Miras tú, cuando esté oscuro? Quiero que las condiciones del experimento sean las mismas.
+
+@ historia 1 mira 2
+M: De noche, en la puerta del museo... Si yo fuera Kupalo, lleno de sueño y con un libro... ¿dónde lo pondría?
+M: ¡En el buzón de sugerencias! Está atascado. Tira... tira... ¡plop!
+M: Un libro de musgos. Y dentro hay una carta, en trocitos. La humedad se ha comido el pegamento.
+
+@ historia 1 paso 3
+N: ¡El buzón de sugerencias! ¡Claro! Yo quería sugerir que era un libro muy bueno.
+N: Y esa es mi carta. La escribí yo. No me acuerdo de qué decía. ¿La montamos? Tengo curiosidad por saber qué opinaba.
+
+@ historia 1 orden
+- «Querido Relikupo: te devuelvo el libro de los musgos.»
+- «El capítulo cuatro me ha parecido húmedo.»
+- «No lo he entendido, pero me gustó cómo me lo explicaste.»
+- «¿Puedo seguir viniendo por las tardes, aunque ya no tenga libro?»
+- «Si te parece bien, no contestes, y vendré.»
+
+@ historia 1 paso 4
+N: ... «Si te parece bien, no contestes». Y no contestó.
+M: ¡Porque no la leyó!
+N: Pero yo tampoco fui. Se me olvidó que se lo había preguntado. Tres años, {m}. Por un buzón y por mi cabeza.
+N: Llévasela tú. Corre. Bueno, no corras, que es muy frágil. Yo ya lo he sido bastante.
+
+@ historia 1 habla 4
+N: ¿Una sugerencia? El buzón lleva cerrado desde... Dame eso.
+N: ... «Húmedo». Ha escrito «húmedo». Es el peor chiste que he leído nunca. Voy a ponerlo en una vitrina.
+M: ¿Ya no son siete?
+N: Nunca fueron siete. Dile que he puesto la tetera. Y que traiga pan, que el mío es de atrezo.
+
+@ historia 1 fin
+relikupo: Llegas tarde.
+N: Tres años y veinte minutos. Me he parado a mirar una nube.
+relikupo: ... ¿Era buena?
+N: Buenísima. Te la he traído dibujada. Creo que es una nube. O es el pan.
+relikupo: Siéntate. He sacado otro libro. Es de líquenes. Es todavía peor.
+N: ¿Con dibujos? ¿Me lo vas a explicar?
+relikupo: Capítulo a capítulo. No tengo ninguna prisa.
+? Yo llevo la cuenta de los libros prestados.
+relikupo: Te nombro bibliotecario. Conlleva una silla y ninguna autoridad.
+N: Pues a mí me parece muchísima autoridad, una silla.
+? Dejad el buzón abierto, por si acaso.
+relikupo: Ya está abierto. Hay una sugerencia nueva: «más té». La letra es de Kupalo.
+N: La eché al entrar. No quería molestar.
+
+@ historia 1 eco
+- Vamos por el capítulo seis de los líquenes. Relikupo levanta ya las dos cejas. A veces hasta tres.
+- He echado otra sugerencia en el buzón. Pone «gracias». Relikupo la ha contestado con un sello de caucho y todo.

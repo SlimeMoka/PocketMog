@@ -109,17 +109,19 @@ internal static class NeedPainter
         v.Ellipse(-r * 0.46f, -r * 0.44f, r * 0.24f, r * 0.16f, Vg.Lighten(col, 0.7f));
     }
 
+    /// <summary>El dibujito de la necesidad, suelto, para la ventana pequeña.</summary>
+    public static void Small(ImDrawListPtr dl, Vector2 c, float r, int index, float t)
+    {
+        dl.AddCircleFilled(c, r, Vg.Col(255, 248, 234), 20);
+        dl.AddCircle(c, r, L, 20, 1.2f);
+        Icon(new Vg(dl, c, r / 10.5f), index, t);
+    }
+
     /// <summary>Medallón con el dibujo de la necesidad: aro de latón o de piedra y el fondo de su color.</summary>
     private static void Medal(ImDrawListPtr dl, Vector2 c, float r, int index, uint accent, float t)
     {
-        dl.AddCircleFilled(c + new Vector2(0, 1.4f * S), r + (0.6f * S), Vg.Col(0, 0, 0, 100), 28);
-        dl.AddCircleFilled(c, r, Classic ? Vg.Col(116, 123, 137) : Vg.Col(198, 142, 70), 28);
-        dl.AddCircle(c, r, Classic ? RimDark : L, 28, 1.3f * S);
-        dl.PathArcTo(c, r - (1.5f * S), 3.5f, 5.6f, 10);
-        dl.PathStroke(Classic ? Vg.Col(206, 213, 226) : Vg.Col(255, 224, 150), ImDrawFlags.None, 1.3f * S);
         var inner = r - (2.4f * S);
-        dl.AddCircleFilled(c, inner, Vg.Mix(accent, Vg.Col(255, 252, 244), 0.62f), 26);
-        dl.AddCircle(c, inner, Vg.Darken(accent, 0.45f), 26, 1.1f * S);
+        UiKit.Enamel(dl, c, r, Vg.Mix(accent, Vg.Col(255, 252, 244), 0.55f), 2.4f * S);
         Icon(new Vg(dl, c, inner / 9.2f), index, t);
     }
 
@@ -163,13 +165,13 @@ internal static class NeedPainter
 
         // Funda de madera o piedra y el hueco por dentro.
         dl.AddRectFilled(a + new Vector2(0, 1.4f * S), b + new Vector2(0, 1.4f * S), Vg.Col(0, 0, 0, 80), r);
-        dl.AddRectFilled(a, b, Classic ? Vg.Col(104, 111, 124) : Vg.Col(132, 90, 54), r);
+        UiKit.Fill(dl, a, b, r, Classic ? Vg.Col(168, 178, 196) : Vg.Col(206, 148, 92), Classic ? Vg.Col(66, 72, 86) : Vg.Col(84, 50, 32));
         if (fat)
             dl.AddLine(new Vector2(a.X + r, a.Y + (1.1f * S)), new Vector2(b.X - r, a.Y + (1.1f * S)), Classic ? Vg.Col(196, 204, 218, 170) : Vg.Col(244, 194, 130, 160), S);
         dl.AddRect(a, b, Classic ? RimDark : L, r, ImDrawFlags.None, 1.1f * S);
         var (p, q) = (a + new Vector2(rim), b - new Vector2(rim));
         var ir = (q.Y - p.Y) / 2;
-        dl.AddRectFilled(p, q, Classic ? Vg.Col(26, 28, 35) : Vg.Col(36, 23, 17), ir);
+        UiKit.Fill(dl, p, q, ir, Classic ? Vg.Col(12, 14, 20) : Vg.Col(18, 9, 9), Classic ? Vg.Col(46, 51, 63) : Vg.Col(66, 42, 30));
 
         var from = p.X + lead;
         var x = fraction <= 0 ? p.X : from + ((q.X - from) * fraction);
@@ -177,8 +179,10 @@ internal static class NeedPainter
         {
             x = Math.Max(x, p.X + (ir * 2));
             var end = new Vector2(x, q.Y);
-            dl.AddRectFilled(p, end, Vg.Darken(col, 0.2f), ir);
-            dl.AddRectFilled(p, new Vector2(x, q.Y - ((q.Y - p.Y) * 0.24f)), col, ir * 0.76f);
+            // El líquido: claro por arriba, su color en medio y una sombra honda abajo.
+            UiKit.Fill(dl, p, end, ir, Vg.Lighten(col, 0.16f), Vg.Darken(col, 0.34f));
+            if (fat)
+                UiKit.Rim(dl, p + new Vector2(0.8f * S), end - new Vector2(0.8f * S), ir - (0.6f * S), 1.4f * S, Vg.WithAlpha(Vg.Lighten(col, 0.7f), 0.7f), Vg.WithAlpha(Vg.Darken(col, 0.6f), 0.6f));
             if (fat)
             {
                 // Burbujas que van hacia el final del líquido.
@@ -210,13 +214,13 @@ internal static class NeedPainter
         }
 
         if (q.Y - p.Y >= 4 * S)
-            dl.AddRectFilled(p + new Vector2(ir, (q.Y - p.Y) * 0.14f), new Vector2(q.X - ir, p.Y + ((q.Y - p.Y) * 0.36f)), Vg.Col(255, 255, 255, fraction > 0 ? 62 : 24), ir * 0.2f);
+            UiKit.Fill(dl, p + new Vector2(ir * 0.6f, (q.Y - p.Y) * 0.12f), new Vector2(q.X - (ir * 0.6f), p.Y + ((q.Y - p.Y) * 0.46f)), ir * 0.32f, Vg.Col(255, 255, 255, fraction > 0 ? 120 : 44), Vg.Col(255, 255, 255, 12));
         if (!fat)
             return;
 
         // Remate de latón o de hierro en la punta.
         var cap = new Vector2(b.X - (r * 0.95f), a.Y - (0.6f * S));
-        dl.AddRectFilled(cap, new Vector2(b.X, b.Y + (0.6f * S)), Classic ? Vg.Col(134, 142, 156) : Vg.Col(206, 150, 74), r * 0.8f, ImDrawFlags.RoundCornersRight);
+        UiKit.Fill(dl, cap, new Vector2(b.X, b.Y + (0.6f * S)), r * 0.8f, Classic ? Vg.Col(222, 229, 241) : Vg.Col(255, 222, 146), Classic ? Vg.Col(92, 100, 116) : Vg.Col(158, 96, 42), ImDrawFlags.RoundCornersRight);
         dl.AddRect(cap, new Vector2(b.X, b.Y + (0.6f * S)), Classic ? RimDark : L, r * 0.8f, ImDrawFlags.RoundCornersRight, 1.1f * S);
         dl.AddLine(cap + new Vector2(2.4f * S, 2.4f * S), new Vector2(cap.X + (2.4f * S), b.Y - (4 * S)), Classic ? Vg.Col(214, 221, 233) : Vg.Col(255, 226, 154), 1.2f * S);
     }

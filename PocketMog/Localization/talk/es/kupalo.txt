@@ -1,0 +1,884 @@
+@ hola
+- ¡Ah, {m}! Justo estaba pensando en... en... Bueno, ya no. Pero hola.
+- Hola, {m}. Llegas en el minuto exacto en que se me ha ido una idea. Quizá la hayas visto salir.
+- ¿Sabías que un pompón sano se balancea once veces por minuto? El tuyo va a doce. Buenas noticias.
+- Perdona, estaba contando algo. Iba por mil trescientos. Da igual, era gravilla.
+- ¡{m}! Te buscaba para una cosa importantísima. ¿O me buscabas tú a mí?
+- Que nadie se mueva, que llevo una teoría en equilibrio. Ya está. Hola.
+- Me alegro de verte. He consultado qué cara se pone al alegrarse y creo que es esta.
+- Espera, no me digas tu nombre... ¡{m}! ¡Ja! Lo tenía apuntado en el dorso de la pata.
+- ¿Qué hora es? No, mejor dime qué día. No, mejor no me lo digas.
+- ¿Llevo un lápiz detrás de la oreja? Hace un buen rato que lo busco. ¿En las dos? Ah.
+- Un dato para empezar: las hormigas también saludan. Un dato para seguir: hola.
+- Precisamente tú. Necesito que alguien me diga si esto que mastico es pan o un marcapáginas.
+- ¡Hola! Te he saludado dos veces, pero la primera solo la he pensado.
+- Ah, una visita. O un encuentro. Depende de quién estuviera antes. ¿Quién estaba antes?
+- Hola, {m}. He descubierto algo asombroso y en cuanto encuentre el papel te lo cuento.
+- Kupo. Es un saludo antiquísimo. Significa «hola», «ay» y «¿eso es queso?», según el tono.
+
+@ hola_manana
+- Buenos días. En rigor solo puedo hablarte de este; los demás los supongo buenos.
+- ¿Ya es de día? Entonces esa luz tan bonita no era mi vela. Con razón no se apagaba.
+- Buenos días, {m}. He desayunado dos capítulos y media tostada. Los capítulos estaban más tiernos.
+- El rocío pesa menos de lo que parece. Llevo una hora pesando la hierba.
+- ¡Buenos días! El gallo canta a las seis y cuatro, no a las seis. Alguien tiene que decírselo.
+- Esta mañana he ordenado mis notas. Ha salido una que dice «ordenar notas». Es de hace tres años.
+
+@ hola_tarde
+- Buenas tardes. ¿He comido? Tengo una miga aquí, pero podría ser de ayer.
+- La tarde empieza a las doce y un segundo, {m}. Nadie celebra ese segundo como merece.
+- ¡{m}! A esta hora tu sombra es más alta que tú. No te lo tomes a mal, le pasa a todo el mundo.
+- Buenas tardes. Iba a merendar, pero he leído la etiqueta del bote y una cosa ha llevado a la otra.
+- Qué tarde tan buena para estudiar. Eso lo digo también de las malas, no me hagas caso.
+- Hace un rato he salido a que me diera el aire. Me ha dado de lleno. Nornoroeste, muy educado.
+
+@ hola_noche
+- Buenas noches. He contado las estrellas y salen dos menos que ayer. Voy a repetirlo antes de alarmar a nadie.
+- ¿Todavía en pie, {m}? Yo también. Bueno, yo creía que eran las cinco.
+- De noche se piensa mejor: hay menos gente usando las ideas.
+- La luna siempre nos enseña la misma cara. Relikupo opina que es por buena educación.
+- Buenas noches. He puesto agua a calentar para un té. A mediodía. Ay, el agua.
+- A los búhos les faltan noventa grados para dar la vuelta entera al cuello. Se lo comenté a uno y no le gustó.
+
+@ hola_amigo
+- ¡{m}! He oído tus pasos y he cerrado el libro. Sin marcar la página. Fíjate hasta dónde hemos llegado.
+- Te he guardado un dato. Llevo dos días sin contárselo a nadie y casi reviento.
+- Qué bien que estés aquí. Te tengo en mi lista de cosas que no se me olvidan. Es una lista corta.
+- Mi pompón ha subido medio dedo al verte. No digo nada, solo lo anoto.
+- Solo a ti te dejo doblar una esquina de mis libros, {m}. Una. Pequeña.
+- Hoy he comido, {m}. A mi hora y en un plato. Sabía que te gustaría saberlo.
+- Tengo dos tazas. Antes tenía una. No voy a extenderme sobre el tema, pero tengo dos tazas.
+- Estaba hablando contigo en voz alta y entonces has llegado. Continúo: y por eso los patos no se mojan.
+- Le he puesto tu nombre a una mancha de tinta. Es mi mancha favorita, parece que saluda.
+- He venido tan deprisa a saludarte que me he dejado una frase a medias en alguna parte.
+- Cuando tardas en aparecer, leo peor. He hecho la prueba con el mismo párrafo.
+- Te he citado en mi cuaderno, {m}. A pie de página, que es donde pongo a la gente importante.
+
+@ lluvia
+- Las gotas no tienen forma de lágrima, sino de panecillo. Pukla me dio la razón sin levantar la vista.
+- Con lluvia, un pompón se hunde cuatro milímetros. El mío va por cinco. Será que olvidé el paraguas.
+- Estoy calculando si uno se moja más andando o corriendo. De momento gana quedarse parado a calcularlo.
+- ¿Hueles eso? El olor a tierra mojada tiene nombre, y es... es... Lo tengo en la punta del pompón.
+- Llevo el paraguas cerrado para no gastarlo. Ahora que lo digo en voz alta, creo que lo entendí mal.
+- La lluvia no me molesta. Me molesta que no caiga toda a la vez y acabemos antes con las cuentas.
+
+@ primavera
+- Una abeja visita mil flores al día y no recuerda ninguna. A mí me pasa con las tazas de té.
+- Han brotado tres margaritas junto a mi puerta. Las he numerado. La segunda protesta.
+- La primavera empezó un martes, a media tarde. La gente dice «ya hace buenecito» y se queda tan tranquila.
+- El polen me hace estornudar en series de siete. Siempre siete. Llevo cuatro. No te alejes mucho. O sí.
+
+@ verano
+- Con el calor el aire sube y los pompones con él. El de Moppo casi se le escapa en un discurso.
+- Los grillos cantan más deprisa cuanto más calor hace. Si paran de golpe, es que te han visto.
+- He metido un libro en agua para leer al fresco. Ni el libro ni yo lo repetiremos.
+- El helado se derrite por arriba, por abajo y por los lados. Tomé nota de todo y me quedé sin helado.
+
+@ otono
+- Las hojas no se vuelven amarillas: ya lo eran y el verde no nos dejaba verlo. Me tiene sin dormir.
+- Clasifiqué por formas las hojas de mi puerta. Luego sopló el viento y las clasificó por vecinos.
+- Una castaña tarda un segundo y pico en caer del árbol. Yo tardo bastante más en apartarme.
+- El otoño huele a libro viejo. O mis libros huelen a otoño. Llevo dos páginas intentando decidirlo.
+
+@ invierno
+- Cada copo de nieve es distinto. He revisado cuarenta y dos y voy a tener que fiarme del resto.
+- El frío encoge las cosas. Por eso los días son más cortos. No, eso no es por eso. Olvídalo.
+- Uso de bufanda un marcapáginas muy largo. De marcapáginas, una bufanda muy corta. Todo encaja.
+- Mi aliento hace nubes, {m}. Pequeñas, pero propias. Una tenía forma de Moppo.
+
+@ calle
+- He salido a por tinta y llevo una hora mirando a una hormiga con una miga. Va ganando la miga.
+- De mi puerta a La Marmita Feliz hay ciento doce pasos. De vuelta, ciento treinta, porque vuelvo lleno.
+- No estoy perdido. Estoy comprobando un camino alternativo que ha resultado ser el mismo.
+- El suelo se inclina un pelín hacia el este. Si sueltas una nuez, acaba en la puerta de Mogferro. Siempre.
+- ¿Ves aquel pájaro? Tiene... no, ya se ha ido. Tenía algo fascinante, {m}. Luego te lo dibujo.
+- Camino para pensar. El problema es que luego pienso y se me olvida caminar.
+- He venido a por algo. Lo llevo escrito aquí: «ir a por algo». Gracias, Kupalo de ayer.
+- ¿Puedes apartarte un poquito? Tienes una corriente de aire preciosa justo encima de la cabeza.
+- Dice Moppo que el pueblo mide lo que diga el alcalde. Yo he traído una cuerda.
+- Ese árbol es el más viejo del pueblo. No se lo digas a Relikupo, que le cuelga una etiqueta.
+- Llevo media hora observando el mismo charco. Ya nos tuteamos.
+- Si ves un papel volando, es mío. Si ves dos, el segundo es la conclusión.
+- Estoy midiendo la velocidad de Pomkin. Necesito que pase otra vez, ahora que he sacado el lápiz.
+- Chss. Esa mariposa está a punto de posarse. Lleva a punto un buen rato.
+
+@ casa
+- Siéntate donde veas silla. Si no ves ninguna, mira debajo de la geometría.
+- Cuidado con esa pila de libros. Está colocada por orden de caída.
+- ¿Te hago un té? Elige taza. Esa no, esa es tinta. Esa tampoco, esa no sé qué es.
+- Huele a quemado, ¿verdad? Es una tostada de investigación. Quería saber cuándo se quema. Ya lo sé.
+- Por esa ventana se ven cuarenta y una estrellas. Cuarenta si se posa la polilla.
+- Ayer encontré la cama. Estaba exactamente debajo de donde la dejé.
+- No te fijes en el desorden, {m}. O sí, fíjate, y avísame si ves un compás.
+- He leído todos estos libros menos uno. El problema es que no sé cuál.
+- En mi casa no hay polvo, hay sedimento. Desde que se lo expliqué, Relikupo no pasa del felpudo.
+- Escucha... ¿Lo oyes? Es una estantería cediendo muy despacio. Según mis cálculos, nos da para el té.
+- El globo terráqueo gira solo los jueves. Sospecho de la corriente. O del jueves.
+- Toca lo que quieras, {m}, menos aquel cuaderno. Y ese. Toca la silla, la silla está muy bien.
+
+@ actividad
+- Tengo las preguntas del día recién afiladas. ¿Te atreves con ellas?
+- No son difíciles. Bueno, una me costó hasta a mí, y la he puesto por venganza.
+- ¿Jugamos a que yo pregunto y tú sabes? Es mi juego favorito y siempre me falta la otra mitad.
+- Si aciertas, apunto un palito. Si fallas, apunto otro más torcido. Me gustan los dos.
+- Necesito una mente despierta, {m}. La mía se ha quedado en el capítulo nueve.
+- Hoy hay una pregunta buenísima. No te digo cuál. La reconocerás porque me temblará el pompón.
+- Piensa con calma. La última vez que me metí prisa contesté «martes» a una suma.
+- Pomkin contestó antes de que yo preguntara. Acertó, pero no pienso consentirlo otra vez.
+- Endereza el pompón para pensar. Un poco más. Así. Ahora pareces una enciclopedia con patas.
+- Las respuestas están en la hoja que tapo con el codo. No mires el codo.
+
+@ actividad_hecha
+- Se acabaron las preguntas por hoy. He rebuscado hasta en el cajón de los «¿y si...?».
+- Ya no me quedan preguntas, solo respuestas sueltas. Toma una: cuarenta y seis. De nada.
+- Mañana tendré preguntas nuevas. Esta noche las dejo en remojo.
+- Por hoy tu cabeza ha cumplido, {m}. Déjala enfriar en un sitio sin corrientes.
+- He vaciado el tintero preguntándote. Mañana lo relleno y pienso en algo retorcido.
+
+@ cotilleo
+- Quedé con Pukla a la hora de «dos huevos duros». Llegué tardísimo: yo los hago muy hechos.
+- Pukla me deja la cena con una nota: «Esto se come». Un día olvidó la nota y archivé la croqueta.
+- Mogtaro me trajo un mapa para que le dijera de qué isla era. Era del pueblo. Lo tenía del revés.
+- Mogtaro venció a un dragón de treinta metros. Saqué la cinta y se quedó en once, contando la sombra.
+- Momimo me dedicó una canción: «El sabio que salió en camisón». Es buenísima y además es verdad.
+- Le expliqué a Momimo que su grito más famoso es un si bemol. Ahora lo saluda por su nombre.
+- Pomkin no lee las postales. Me lo juró justo después de contarme qué tal está mi prima.
+- He cronometrado a Pomkin: tarda nueve segundos en explicar que no tiene ni un segundo.
+- Moppo ha nombrado mi casa «Zona de Silencio Ilustre». Vino a inaugurarla con una trompeta.
+- Moppo me pidió calcular cuánta agua saldría de una fuente por su nariz. Más de lo que parece digno.
+- Mogferro me arregló el compás y no quiso nada a cambio. Miraba mi bocadillo. Lo entendí a la tercera.
+- Le pregunté a Mogferro a qué temperatura se funde el hierro. «Caliente», dijo. Es correcto, pero me dejó inquieto.
+- Relikupo etiquetó mi paraguas: «Bastón con falda, época lluviosa». Ahora me da apuro abrirlo.
+- Relikupo y yo debatimos tres horas sobre el origen de una cuchara. Era la de su café.
+
+@ adios
+- Hasta luego, {m}. O hasta pronto. Luego es más tarde que pronto, así que hasta pronto.
+- Ve con cuidado. El suelo está por todas partes.
+- Adiós. Me vuelvo a mi párrafo, que lo he dejado con el verbo en la boca.
+- ¿Te vas? Entonces esta es la parte en la que agito la pata. Mira, la agito.
+- Espera, iba a decirte algo importantísimo. No. Era «adiós». Adiós.
+- Hasta la próxima, {m}. Anoto la hora, por si algún día le interesa a alguien.
+- Que te vaya bien. Según mis tablas, es lo más frecuente.
+- Adiós, {m}. Si te cruzas con mi lápiz, dile que no estoy enfadado.
+- Cepíllate el pompón de abajo arriba, nunca al revés. Al revés se ofende.
+- Te acompaño hasta... ¡anda, una oruga! Ve yendo tú.
+- Si al alejarte oyes un golpe, soy yo leyendo mientras ando. Tú sigue.
+- Kupo y adiós. Es la despedida más corta que conozco. Era. Ya la he alargado.
+
+@ repetida
+- Otra vez tú. Estupendo: con tantos encuentros ya puedo hacer una gráfica.
+- Hemos hablado tanto hoy que he gastado los datos pares. Me quedan los impares.
+- {m}, ya te he contado todo lo que sé hoy. ¿Seguimos con lo que no sé? Hay muchísimo.
+- Llevamos tantas conversaciones que he tenido que ponerles índice.
+- ¿Por dónde íbamos? Ah, sí: por el final. Quedémonos un rato en el final, se está bien.
+- Tengo la lengua seca y la pluma también. Qué día tan bien gastado.
+- Creo que esto ya me lo habías dicho. O te lo había dicho yo. Uno de los dos tenía razón.
+- El récord de visitas en un día lo tenía una polilla. Acabas de batirlo. No se lo ha tomado bien.
+- Si dejamos de charlar, me voy a acordar de que no he comido. Sigamos, sigamos.
+- He empezado a contestarte antes de que hables, {m}. Y lo peor es que acierto.
+
+@ regalo_encanta
+- ¡Pero si es...! Un momento, que me siento. No hay silla. ¡Da igual! ¡Es maravilloso, {m}!
+- Voy a escribir un tratado sobre esto. Con dibujos. ¡Con dibujos a color!
+- Tengo tres preguntas, dos hipótesis y un nudo en la garganta. Gracias, {m}.
+- ¿Para mí? ¿Has comprobado el destinatario? Kupalo... ¡Sí, soy yo! ¡Kupo!
+- Esto va a la estantería buena. La que no se cae.
+- Se me ha ido la palabra. La que se dice en estos casos. Espera... ¡Gracias! Era esa. Qué corta se queda.
+- ¡Mira mi pompón, está dando vueltas! Apunta tú la hora, que a mí me tiembla la pata.
+
+@ regalo_gusta
+- Oh, qué detalle. Interesante por delante y todavía más por detrás.
+- Me gusta. Y no lo digo por cortesía; por cortesía digo «vaya».
+- Gracias, {m}. Lo pondré donde pueda mirarlo cuando no me salga una frase.
+- Buen peso, buen color y no es un libro que tenía que devolver. Me encantan las sorpresas así.
+- Justo me faltaba algo entre la lupa y la tetera. Ese hueco llevaba años esperando.
+- Lo acepto en nombre de la ciencia, pero me lo quedo yo.
+- ¡Anda! No sabía que quería esto hasta que lo he visto. Qué fenómeno tan curioso.
+
+@ regalo_normal
+- Gracias. Es un objeto. De los mejores objetos que me han dado hoy.
+- Ah, muy amable. Lo pondré con mis otras cosas, que también son cosas.
+- Vaya. Quiero decir, qué bien. ¿Se me ha notado el «vaya»?
+- Algún uso tendrá, {m}. Si se lo encuentro, te mando un informe.
+- Muchas gracias. Sujetará papeles, que en mi casa es un puesto de responsabilidad.
+
+@ regalo_ya
+- ¿Otro? No, no, guárdalo para mañana. Mi estantería aguanta un regalo al día.
+- Todavía estoy estudiando el de antes, {m}. Dame este mañana y lo recibiré con el pompón peinado.
+- Hoy ya me has dado uno. Lo sé porque lo apunté dos veces. Mañana, mañana.
+- Si acepto dos en un día, se me mezclan las emociones y no sé cuál anotar. Mejor mañana.
+
+@ recibe
+- ¿Un paquete de {v}? Pesa menos de lo que promete y suena más de lo que debería. ¡Qué intriga!
+- Ah, {v} se ha acordado. Yo no recordaba haberlo pedido, así que es doble sorpresa.
+- Lo manda {v}, ¿verdad? Se nota en el nudo. Voy a tardar una hora en no romperlo.
+- Dile a {v} que ha llegado entero. Lo voy a abrir yo, así que más vale decírselo ya.
+- ¡Por fin lo de {v}! Llevo esperándolo desde... ¿qué día es? Pues desde hace mucho. O muy poco.
+
+@ invita
+- ¿Que {v} cuenta conmigo? Dile que sí. ¿A qué? Ya me enteraré allí. Que sí.
+- Un recado de {v}, qué bien. Repítelo despacio, que lo apunto en el margen de los asuntos urgentes.
+- Dile a {v} que allí estaré. Si no aparezco, que me busque entre dos libros.
+- ¿De parte de {v}? Me ato un hilo al dedo para no olvidarlo. Uy, ya había uno. ¿De qué sería?
+
+@ perdidos
+- el lápiz mordido de pensar
+- la lupa grande
+- el cuaderno de dudas
+- el calcetín de los jueves
+
+@ recado_paquete
+- ¿Le llevarías esto a {v}? Lo he envuelto en un mapa viejo, así que si te pierdes, desenvuélvelo.
+- Tengo este paquete para {v} desde hace tanto que le he cogido cariño. Llévatelo antes de que le ponga nombre.
+- Iba yo a dárselo a {v}, pero por el camino había un escarabajo. ¿Lo entregas tú, {m}?
+- Esto es para {v}. No lo agites. O agítalo un poco y me cuentas a qué suena.
+
+@ recado_perdido
+- He perdido {o} por el pueblo. Recuerdo el momento exacto, pero no el sitio.
+- ¿Has visto {o}? Lo último que recuerdo es una nube con forma de tetera. Iba mirando hacia arriba.
+- {m}, me falta {o}. He buscado por orden alfabético y no está ni en la zeta.
+- Sin {o} no puedo terminar el capítulo. Tiene que andar por el pueblo, porque hoy he salido a leer andando.
+
+@ recado_recoger
+- Necesito {c} para un experimento. No es peligroso. El anterior tampoco lo era, en principio.
+- ¿Me recogerías {c} por el pueblo? Yo salgo a buscar, me distraigo y vuelvo con una rama.
+- Estoy haciendo una maqueta del cielo y me faltan {c}. No preguntes qué estrella es cada cosa.
+- Tengo que contar, pesar y oler {c}, {m}. Lo difícil es la parte de antes: ¿me echas una pata?
+
+@ recado_charlar
+- ¿Puedes decirles a {v} y a {w} que la respuesta es que no? Ellos sabrán la pregunta. Yo la he perdido.
+- Diles a {v} y a {w} que el eclipse no es hoy. Se lo anuncié con tanta ilusión que igual siguen mirando al cielo.
+- Que {v} y {w} sepan que sus pompones están sanos. Dije «qué curioso» al medirlos y se quedaron pálidos.
+- Tengo un recado para {v} y otro para {w}. Son el mismo, pero me hace ilusión que parezcan dos.
+
+@ recado_pollito
+- ¡Se me ha escapado el pollito de Paissa! Le leía en voz alta y ha salido corriendo en lo más interesante.
+- Cuidaba un pollito de Paissa y he parpadeado. Una vez. Corre más de lo que dicen los libros, {m}. ¡Alcánzalo!
+- El pollito de Paissa anda suelto por el pueblo. Responde al nombre de Apéndice. Bueno, no responde.
+- ¿Puedes alcanzar a un pollito de Paissa? Se ha llevado una página en el pico. La del índice, menos mal.
+
+@ recado_espera
+- Sin prisa. Esperar se me da muy bien, lo hago mientras pienso en otra cosa.
+- ¿Aún no? Mejor. Así me da tiempo a acordarme de qué te había pedido.
+- Ah, el recado. Ya decía yo que estaba pendiente de algo. Creía que era un estornudo.
+- No pasa nada, {m}. Una vez tardé cuatro años en devolver un libro y volvió con más anotaciones.
+- Tómate tu tiempo. Yo mientras me preocupo un poquito, pero en silencio y por orden.
+
+@ recado_gracias
+- ¡Lo has hecho! Y entero. Yo siempre dejo un trozo para otro día.
+- Gracias, {m}. Voy a tacharlo de la lista. ¿Y la lista? Voy a apuntar «buscar lista» en otra lista.
+- Eficacia, rapidez y ningún incendio. Me dejas sin nada que corregir.
+- Te debo una. Exactamente una. Lo llevo apuntado con un palito.
+- ¡Magnífico! Ya puedo volver a preocuparme por cosas más grandes, como la luna.
+- Qué alivio. Tenía un nudo en el estómago. O hambre. Voy a investigarlo.
+- Lo apunto en «Sucesos favorables», {m}. Empieza a ser un capítulo casi entero sobre ti.
+- Yo habría tardado una semana y habría acabado en otro pueblo. Muchísimas gracias.
+
+@ objeto1
+- Hay un libro titulado «Cómo ordenar una estantería». Está en el suelo.
+- He sacado uno al azar. Dentro hay una croqueta aplastada, con fecha y número de archivo.
+- Los libros están ordenados por... ¿por lo simpáticos que son? Este me cae bien, kupo.
+
+@ objeto2
+- Le he dado una vuelta y me he mareado. El mundo gira muy deprisa para lo quieto que está todo.
+- Hay una chincheta en el pueblo y otra en medio del mar. En la del mar pone «aquí perdí el sombrero».
+- Busco mi casa en el globo. Creo que la tapa una mancha de té.
+
+@ objeto3
+- He jugado a no parpadear contra una estrella. Ha parpadeado ella primero.
+- En el cristal hay rayitas de lápiz. Kupalo ha unido las estrellas y le ha salido una tetera.
+- He echado vaho en el cristal y he dibujado un pompón. Ahora hay una constelación más.
+
+@ charla c01
+N: No te muevas, {m}. Voy a medirte el pompón.
+M: ¿Duele, kupo?
+N: Solo a la cinta, que es muy vergonzosa. Uno, dos... Espera, que anoto el uno antes de que se me olvide.
+N: Ya está. Mide lo mismo que una mandarina contenta.
+? ¿Eso es mucho?
+N: Una mandarina triste mide menos. Lo demás es opinión.
+? ¿Y el tuyo cuánto mide?
+N: No lo sé. Cada vez que me giro para medirlo, él también se gira.
+
+@ charla c02
+N: Buscaba el capítulo siete y he encontrado un bocadillo entre las páginas.
+M: ¿Lo usaste de marcapáginas?
+N: Eso parece. Lo curioso es que el capítulo trata de cómo conservar alimentos.
+N: No ha funcionado. Lo he hecho constar en el margen.
+? ¿Te lo vas a comer?
+N: ¡Es una prueba! Además, el queso ya ha empezado a tener opiniones.
+? ¿De qué era?
+N: De queso, según mis notas. De historia antigua, según mi nariz.
+
+@ charla c03
+N: He corregido el último decreto de Moppo. Tenía cuatro faltas y una mentira.
+M: ¿Se ha enfadado?
+N: Me ha dado las gracias con otro decreto. Con cinco faltas.
+N: Ahora no sé si es un descuido o una forma de que vuelva a visitarlo.
+? Corrígelo otra vez
+N: Ya lo he hecho. En verde, que en rojo parece que le riño. Me ha contestado con seis.
+? Será que quiere compañía
+N: Entonces llevaré pastas. Y el lápiz verde, por si hay menú escrito.
+
+@ charla c04 cuando=dia
+N: Hola. No me hagas gesticular, que estoy siendo un reloj de sol.
+M: ¿Y qué hora eres?
+N: Según mi sombra, las once. Según mi estómago, las cuatro. Hay una discrepancia.
+N: Lo malo es que si me rasco la oreja, el pueblo entero se adelanta media hora.
+? Te sujeto el pompón
+N: ¡Gracias! Iba marcando los segundos y es lo que más cansa.
+? Quédate hasta la noche
+N: De noche un reloj de sol no sirve para nada. Vaya. Eso me ha dolido un poco.
+? Tienes un pájaro encima
+N: ¿Sobre qué número? Si está en las doce, me voy a comer.
+
+@ charla c05
+N: Hoy he descartado la teoría de los suspiros.
+M: ¿Qué teoría era?
+N: Que los pompones flotan porque se llenan de suspiros. Puse a Momimo a suspirar toda una tarde.
+N: Suspiró tan bien que se apagaron tres velas y Pukla vino corriendo con sopa.
+M: ¿Y el pompón?
+N: Ni un milímetro. Pero salió una balada, así que lo hemos archivado como éxito parcial.
+
+@ charla c06 cuando=noche
+N: Allí, {m}. Entre la Cazuela y el Paissa Cojo. ¿Ves esa estrella pequeñita?
+M: ¿La que tiembla?
+N: Esa. No sale en ningún libro. He mirado en todos, incluido el de recetas.
+N: Lleva siglos ahí y nadie le ha puesto nombre. Qué descuido tan grande.
+? Ponle tu nombre
+N: ¿Kupalo? No, no. Se despistaría y saldría de día.
+? Llámala Croqueta
+N: Estrella Croqueta... Lo anoto como provisional. Pukla se va a poner insoportable.
+? Salúdala y ya está
+N: Buenas noches, señora. ...¡Ha parpadeado! ¡{m}, me ha contestado!
+
+@ charla c07
+N: He resuelto lo del huevo y la gallina. Fue primero el huevo.
+M: ¿De verdad, kupo?
+N: De verdad. Iba a explicárselo a Mogtaro, pero oyó «gallina» y se subió a un árbol.
+N: Lleva allí desde la primera frase. La demostración tiene once.
+? Cuéntamela a mí
+N: Punto uno: el huevo. Punto dos: un bicho que aún no era del todo gallina. Punto tres... ¡anda, una pluma!
+? Vamos a bajarlo del árbol
+N: Ya lo intenté. Le juré que no había gallinas cerca y me lo pidió por escrito.
+
+@ charla c08 cuando=lluvia
+N: Mira, {m}. Saqué un cubo para medir la lluvia y se ha mudado una rana dentro.
+M: ¿Y qué mides ahora?
+N: Litros y rana. He tenido que añadir una columna.
+N: Canta más fuerte cuanto más llueve. Es mucho mejor instrumento que el cubo.
+? ¿Cómo se llama?
+N: Decilitra. Es pequeña, pero muy exacta.
+? ¿Y si deja de llover?
+N: Se irá, supongo. He dejado otro cubo lleno, por casualidad. Por pura casualidad.
+
+@ charla c09
+N: Falta una palabra, {m}. Una para cuando entras en un sitio y no sabes a qué has ido.
+M: ¿Despiste?
+N: Eso es por fuera. Yo digo por dentro: ese rato de mirar las paredes con muchísimo interés.
+N: Estoy haciendo un diccionario de palabras que faltan. Voy por la A y ya son tres tomos.
+? Paredear
+N: Paredear. «Ayer paredeé media hora en la cocina». ¡Es perfecta! Tomo cuatro.
+? Kupolvido
+N: Kupolvido... Suena a enfermedad, pero de las que se curan con sopa. Admitida.
+? «Hacer un Kupalo»
+N: ¿Un...? Vaya. Lo malo es que lo entendería todo el pueblo a la primera.
+
+@ charla c10
+N: Ayer iba leyendo por el museo y choqué con un señor muy serio. Le pedí perdón.
+M: ¿Y qué te dijo?
+N: Nada. Me pareció una grosería, así que estuve un cuarto de hora explicándole los buenos modales.
+N: Era una estatua. Relikupo lo oyó todo desde detrás de una vitrina.
+M: ¿Se rio mucho?
+N: Peor. Ha puesto una etiqueta: «Aquí perdió Kupalo una discusión».
+
+@ charla c11
+N: Mi reloj va hacia atrás desde que lo limpié. He decidido no limpiar nada más.
+M: ¿Y cómo sabes la hora?
+N: Restando. Solo falla cuando me pongo a pensar en otra cosa, que es siempre.
+N: Ayer llegué a cenar a casa de Pukla antes de que hubiera cena. Me puso a pelar patatas.
+? Límpialo otra vez, al revés
+N: ¿De espaldas y con el trapo en la otra pata? Es absurdo. Voy a por el trapo.
+? Quédatelo así
+N: Eso pensaba. Según mis cuentas, si sigue así, el jueves me toca empezar la escuela.
+
+@ charla c12
+N: Tengo una polilla que solo come poesía.
+M: ¿Y los demás libros?
+N: Ni los prueba. Le abrí uno de aritmética y se marchó andando. Andando, {m}, con lo que le cuesta.
+N: Ya se ha comido dos sonetos y medio. El medio lo dejó por una rima fácil.
+? ¿No la vas a echar?
+N: ¿Echar a la única de esta casa que termina los libros que empieza? Jamás.
+? Dale una letra de Momimo
+N: Se la di. Pasó la noche dando vueltas a la vela con un ala en la frente. Exageradísima.
+
+@ charla c13 amistad=1
+N: ¿Te acuerdas de mi polilla, la que come poesía? Ya tiene nombre: Errata.
+M: ¿Porque sale en todos los libros?
+N: ¡Exacto! Y porque me cambia los finales. A un poema tristísimo le ha comido todos los «no».
+N: Ahora el barco vuelve, ella lo espera en el puerto y el perro está bien.
+M: Me gusta más así, kupo.
+N: A mí también. Se lo he mandado al autor, con una mota de polvo de Errata a modo de firma.
+
+@ charla c14 amistad=1
+N: Teoría catorce: los pompones flotan por el calor. Puse el mío encima de una olla de Pukla.
+M: ¿Y flotó más?
+N: Subió un dedo entero. También subió el resto de mí, porque Pukla venía con el cucharón.
+N: Dice que en su caldo no entra nada sin pelar.
+M: ¿Y la teoría?
+N: Descartada. Pero huelo a laurel desde el lunes y la gente me pregunta qué hay de comer.
+
+@ charla c15 amistad=1
+N: Anoche no podía dormir, así que conté ovejas. Fue un error.
+M: ¿Te equivocaste al contar?
+N: Saltaban a ritmos distintos. Hice la media, luego una tabla, y a las cuatro una saltó hacia atrás.
+N: Me levanté a buscar por qué. No sale en ningún libro de ovejas, y tengo tres.
+? Cuenta patos
+N: Los patos van en fila. ¡En fila, {m}! Eso me ahorra la tabla entera.
+? Leche caliente y a la cama
+N: Lo probé. La leche hizo un remolino con la cuchara y lo estuve mirando hasta el amanecer.
+? Quizá quería saludarte
+N: ...No lo había considerado. Esta noche me siento junto a la valla y espero.
+
+@ charla c16 amistad=1
+N: Me mando cartas a mí mismo para acordarme de las cosas. Pomkin las trae en cuatro minutos.
+M: ¿Y funciona?
+N: Regular. Ayer recibí una que decía: «Ya sabes lo que tienes que hacer».
+N: Me pareció muy misterioso por mi parte. He contestado pidiendo detalles.
+? ¿Y te has respondido?
+N: Con evasivas. Empiezo a pensar que me oculto algo.
+? Pregúntale a Pomkin
+N: Jura que no lee las cartas, pero que eran las lentejas. ...¡Las lentejas!
+
+@ charla c17 amistad=1 cuando=verano
+N: Anoche quise leer a la luz de las luciérnagas. Las invité formalmente, con una nota.
+M: ¿Vinieron?
+N: Once. Muy educadas, pero se apagan en las partes aburridas.
+N: Así he sabido que mi tratado sobre la grava tiene catorce páginas a oscuras.
+? Quita esas páginas
+N: Ya está. Ahora tiene dos, pero deslumbran.
+? Léeles un cuento
+N: Les leí uno de piratas. Brillaron tanto que vino Moppo a multarme por amanecer sin permiso.
+
+@ charla c18 amistad=1
+N: He encontrado un eco que me lleva la contraria.
+M: ¿Un eco puede hacer eso?
+N: Grité «¡hola!» y contestó «¡sola!». Grité «¡Kupalo!» y dijo «¡qué malo!».
+N: Le expliqué que un eco repite, no opina. Me respondió «pepina».
+? ¿No sería Mogtaro perdido?
+N: ...Eso explicaría por qué luego el eco me preguntó por dónde se iba al pueblo.
+? Grítale una adivinanza
+N: Lo hice. Se lo está pensando. He quedado en volver mañana a la misma piedra.
+
+@ charla c19 amistad=1
+N: Sé todo lo que hay que saber sobre volar: el ángulo, la corriente, la inclinación del pompón.
+M: Entonces volarás genial, kupo.
+N: Vuelo como un cajón. Un cajón muy bien documentado.
+N: Esta semana he aterrizado en un seto, en un tendedero y en Moppo.
+M: ¿En Moppo?
+N: Se ha declarado a sí mismo pista oficial. Solo pide que avise antes y que suelte los libros.
+
+@ charla c20 amistad=2
+N: ¿Te enseño mi mayor vergüenza? Es la primera línea de mi primer libro.
+M: ¿Qué pone?
+N: «La luna es un huevo». Iba a decir «redonda como un huevo», pero me distraje a mitad de frase.
+N: Pukla me mandó una sartén gigante. Mogtaro no ha vuelto a mirar la luna de frente.
+? ¿Lo corregiste?
+N: En la segunda edición. No la quiso nadie. Todos piden la del huevo.
+? Pues parece un huevo
+N: De perfil, no. De frente... un poco. No se lo digas a mi editor, que soy yo.
+
+@ charla c21 amistad=2 cuando=otono
+N: Guardo una hoja de cada otoño dentro del libro que leía ese año.
+M: ¿Para no perder la página?
+N: Al principio, sí. Luego les cogí cariño. Esta es del año de los volcanes, por eso está chamuscada.
+N: Me falta la de este otoño y no consigo elegir.
+? Toma esta, la roja
+N: Tiene un agujero con forma de... ¡de {m}! Bueno, de mordisco. Pero se te da un aire.
+? La más fea de todas
+N: ¡Claro! Las bonitas ya las guarda todo el mundo. Ven, arrugada, que te presento a los cometas.
+? ¿Qué estás leyendo?
+N: Uno de repostería. Así que me vale cualquiera, mientras no traiga hormigas.
+
+@ charla c22 amistad=2
+N: Mi abuela no me preguntaba qué había aprendido, sino qué no había entendido.
+M: ¿Y tú qué le decías?
+N: Al principio, nada. Luego le llevaba una lista. Se nos enfriaba la sopa por la duda número veinte.
+N: Nunca me contestó ninguna. Decía «uy, qué buena» y me ponía más pan.
+? ¿Sabía las respuestas?
+N: Ni una. Tardé cuarenta libros en darme cuenta. Me lo había tragado con el pan.
+? Dime una de la lista
+N: «¿Por qué la tostada cae del lado de la mantequilla?». Sigo en ello. Tengo el suelo fatal.
+
+@ charla c23 amistad=2
+N: Teorías descartadas: aire caliente, suspiros, orgullo, magia y «porque sí».
+M: ¿La del orgullo cómo la probaste?
+N: Elogié a Moppo durante una hora. Su pompón ni se movió, pero él se quedó encantado.
+N: Necesito una nueva para el lunes. ¿Alguna idea?
+? Cosquillas por dentro
+N: ¿Cosquillas? Eso explicaría... ¡eso explicaría los estornudos! ¡Un papel, deprisa, el que sea!
+? Quieren ver mejor
+N: Pompones curiosos. No tengo ni una prueba, {m}, pero qué ganas de tenerla.
+? Se han olvidado de caer
+N: Despistados, dices. ...De pronto me siento muy unido al mío.
+
+@ charla c24 amistad=2
+N: He conseguido una silla.
+M: Ya tenías una, kupo.
+N: Esa es la de leer. Esta es la de... la de que haya otra silla.
+M: ¿Para las visitas?
+N: Para la visita. En singular. Viene a menudo y se me sentaba en la Enciclopedia de los Moluscos.
+M: Era una enciclopedia muy cómoda.
+N: Lo sé, {m}. Por eso he puesto el tomo cuatro de cojín.
+
+@ charla c25 amistad=3
+N: El otro día se te cerraron los ojos mientras te leía lo de las mareas.
+M: ¡Perdona! Era muy interesante, kupo.
+N: No, no, fue estupendo. Seguí cuarenta páginas más, bajito, para que no se notara el silencio.
+N: Resulta que las mareas quedan muy bien en voz baja. Nunca lo había probado.
+? ¿Ronqué?
+N: Un poco. En re. Se lo conté a Momimo y me ha pedido la partitura.
+? ¿Cómo acababa?
+N: El agua se va y luego vuelve. Tranquilidad, no te perdiste ningún giro. Mañana te lo leo otra vez.
+
+@ charla c26 amistad=3
+N: Voy a contarte algo y luego tienes que olvidarlo. Yo te enseño, se me da muy bien.
+M: Prometido.
+N: Relikupo me pidió que examinara su piedra. La primera de su colección, la que guarda como un tesoro.
+N: Es una piedra, {m}. Normal. Normalísima. De las que se te meten entre los dedos.
+? ¿Le dijiste la verdad?
+N: Le dije que no existe otra igual. Es exacto: no hay dos piedras iguales. Soy un científico serio.
+? Dime que disimulaste
+N: Redacté un informe de nueve páginas sin una sola mentira. Me costó más que el de los volcanes.
+
+@ charla c27 amistad=3
+N: A veces pienso qué pasará el día que descubra por qué flotan los pompones.
+M: ¡Fiesta, kupo!
+N: Sí, sí, fiesta. ¿Y al día siguiente? Me levanto, hago té y... ¿qué miro?
+N: Una vez me vi tan cerca que cerré el cuaderno y me fui a contar patos.
+? Habrá otra pregunta
+N: Es verdad que quedó pendiente lo de los patos. Salían trece y el último llevaba sombrero.
+? Pues no lo descubras aún
+N: En ello estoy. Avanzo muy despacio y los viernes me equivoco a propósito.
+? Ese día meriendas conmigo
+N: Espera, que lo apunto en el plan. «Día uno: descubrimiento. Día dos: {m}, con bollos». Ya me gusta más.
+
+@ charla c28 amistad=4
+N: He terminado un libro. Mío. Se titula «Breve historia de lo que flota» y tiene seiscientas páginas.
+M: ¿Breve?
+N: He quitado los barcos. Solo me falta la dedicatoria, y llevo tres semanas con ella.
+N: Probé con «A la ciencia», pero la ciencia nunca me ha traído galletas.
+? Dedícaselo a tu abuela
+N: «A mi abuela, que no sabía ni una respuesta». Sí. Se habría reído y me habría puesto más pan.
+? Dedícaselo a tu polilla
+N: «A Errata, con el ruego de que no se lo coma». Sentido y práctico a la vez.
+? ¿A quien trae galletas?
+N: Esa es la que ya tenía escrita. Me daba apuro enseñártela. Pone «{m}» y luego un borrón. El borrón soy yo.
+
+@ charla c29 amistad=4 cuando=noche
+N: ¿Te acuerdas de la estrella pequeñita que no salía en los libros? Ya sale en uno. En el mío.
+M: ¿Con nombre?
+N: Con nombre. Lo escribí a lápiz, lo repasé con tinta y luego cerré el libro muy deprisa.
+N: Se llama {m}. Sale tarde, tiembla un poco y es la primera que busco.
+? ¿No es muy pequeña?
+N: Es que está lejísimos. De cerca es descomunal. Lo he calculado tres veces.
+? ¿Y la de al lado?
+N: Esa se olvida de salir una noche de cada cuatro. No tiene nombre, pero sospecho cuál le tocaría.
+M: ¡Hola, Kupalo! ¡Mira, ha parpadeado!
+
+@ charla c30 amistad=5
+N: Acércate, {m}. Te voy a enseñar un alambre. No se lo he enseñado a nadie.
+M: ¿Para qué sirve?
+N: De pequeño, mi pompón no flotaba. Colgaba como un higo. Lo sostuve con esto dos años, para que no se notara.
+N: Y un día flotó. Me vi en el reverso de una cuchara y ahí estaba, arriba, tan tranquilo.
+M: ¿Qué estabas haciendo cuando pasó?
+N: No lo apunté. Me puse tan contento que no lo apunté, y llevo toda la vida intentando averiguarlo.
+? ¿Por eso lo investigas?
+N: Por eso. El gran erudito Kupalo busca una nota que se le olvidó tomar. Ya somos dos los que lo sabemos.
+? Los higos son bonitos
+N: ...Eso mismo decía mi abuela. Perdona. Se me ha metido un dato en el ojo.
+M: Te presto mi pompón para secártelo, kupo.
+
+@ historia 1 inicio
+N: {m}, llevo años estudiando por qué flotan los pompones y por fin he visto mi error.
+M: ¿Cuál?
+N: Que solo he estudiado uno. El mío. Y además se distrae.
+N: Necesito datos de todo el pueblo: cuándo les flota más alto y qué estaban haciendo.
+M: ¿Y por qué no les preguntas tú?
+N: Lo intenté. Salí a preguntar por los pompones y volví sabiendo muchísimo de quesos.
+N: ¿Me harías la encuesta? Habla con los vecinos, y mira más el pompón que la boca.
+
+@ historia 1 espera
+- ¿Qué tal la encuesta? Pregunta a más vecinos, que con esto no me sale ni media gráfica.
+- Si alguien te contesta con una receta, apúntala también. Será Pukla.
+
+@ historia 1 fin
+M: ¿Y qué hacemos con las demás, kupo?
+N: A ver... «Cuando algo sale bien a la primera». «Al oír que me llaman». «Los domingos, si hay siesta».
+N: Qué raro. Ni una temperatura, ni una corriente de aire. ¿Dónde pongo yo una siesta en la tabla?
+M: ¿He preguntado mal?
+N: Has preguntado muy bien, y eso es lo inquietante. Creo que llevo años midiendo lo que no era.
+N: Voy a empezar por algo más pequeño que un vecino. Algo con alas y sin opiniones.
+? Apunta la siesta en «Otros».
+N: «Otros». Qué columna tan elegante. No sé si es rigurosa, pero descansa mucho la vista.
+? Ponle una columna para ella sola.
+N: ¡Una columna entera para la siesta! La llamaré «Zzz». Toma, tu primer sueldo de ayudante.
+
+@ historia 2 inicio
+N: Los bichos también se sostienen en el aire, {m}, y no le dan tantas vueltas. Las polillas sí. El resto no.
+M: ¿Vas a estudiar bichos?
+N: Fui a los Bosques Moguris con una red. Vi una seta a rayas y se me hizo de noche.
+M: ¿Quieres que te los traiga a casa?
+N: ¡No, no! El último se comió la bibliografía. Me basta con que me cuentes cómo vuelan.
+N: Atrapa unos cuantos en los Bosques Moguris y fíjate en qué hacen para no caerse. Y en qué hace tu pompón.
+
+@ historia 2 espera
+- ¿Has ido ya a los Bosques Moguris? Yo he estudiado un bicho aquí mismo, pero era una pelusa.
+- Cuando atrapes alguno, fíjate en las alas. Y en las antenas. Y en si te mira él a ti.
+
+@ historia 2 fin
+M: Los bichos aletean todo el rato. Si paran, bajan.
+N: Lo sospechaba. ¿Y tu pompón, mientras los perseguías?
+M: Muy arriba. Sobre todo cuando casi se me escapaba el gordo.
+N: ¡Casi! Entonces no hace fuerza ni gasta viento. Hay algo que lo sube y no se cansa.
+N: Y otra cosa. El mío acaba de subir tres milímetros mientras me lo contabas. No corre ni pizca de aire.
+N: Eso viene de dentro de la cabeza, {m}. Y para asomarse a una cabeza solo conozco un método.
+? A lo mejor la polilla también busca a alguien.
+N: Nueve vueltas y luego una pata. Sí. Eso no cabe en una tabla, pero cabe en una ventana. Toma, son de estudio.
+? A lo mejor mira las estrellas, como tú.
+N: Je. Entonces no está perdida. Está ocupadísima. Es lo que digo yo siempre, kupo.
+
+@ historia 3 inicio
+N: El método son las preguntas. Tú contestas y yo te observo el pompón con disimulo.
+M: Me lo acabas de contar.
+N: Vaya. Pues sin disimulo. Con un cuaderno.
+N: Sospecho que da un saltito justo cuando sabes la respuesta, antes de que la digas.
+M: ¿Y si fallo, kupo?
+N: Me sirve para otra tabla. Para esta necesito aciertos. Contesta bien a mis preguntas y yo voy midiendo.
+
+@ historia 3 espera
+- Todavía me faltan aciertos para la tabla. Tengo el lápiz afilado y la regla caliente.
+- Prometo no mirarte el pompón fijamente mientras piensas. Lo miraré de lado.
+
+@ historia 3 fin
+N: Ya tengo los datos. Tu pompón da un saltito al acertar, como yo decía.
+M: ¡Entonces está resuelto!
+N: No, porque hay otra columna. Medí también el mío, para comparar.
+N: El mío subía antes que el tuyo. Antes incluso de que yo hiciera la pregunta.
+M: ¿Y eso qué significa?
+N: Que tengo una tabla preciosa y no la entiendo. Hay que consultar a alguien que sepa más que yo de no entender.
+? Pregunta a Momimo a quién mira él.
+N: ¿También eso? Lo de la letra pequeña me ha parecido grandísimo. Iré al próximo concierto. En la fila que me vea.
+? ¿Quién llegaba cuando se te subía el tuyo?
+N: ¿Quién llegaba? No tengo esa columna. Qué raro, no tenerla. Toma, por la pregunta. Me ha dejado inquieto.
+
+@ historia 4 inicio
+N: Mi abuela también investigó los pompones, {m}. Su cuaderno está en el museo, en un cajón de Relikupo.
+M: ¡Pues vamos a leerlo!
+N: Relikupo dice que no abre cajones mientras las vitrinas estén tan vacías. Le da vergüenza ajena, pero suya.
+N: Intenté ayudar. Doné una tostada de tres años y no quiso ni ponerle etiqueta.
+M: ¿Y si le llevo yo algo mejor?
+N: ¿Lo harías? Dona unas piezas al museo. Que no estén mordidas, si puede ser. En eso insistió mucho.
+
+@ historia 4 espera
+- ¿Cómo van esas piezas para el museo? He soñado con el cajón. Dentro había otro cajón.
+- Relikupo dice que con alguna donación más abre el cuaderno. Lo dijo limpiándose el monóculo, así que va en serio.
+
+@ historia 4 fin
+N: Relikupo ha abierto el cajón. Lee la última página de mi abuela, {m}. Yo no puedo, se me mueven las letras.
+M: «Causa: ni idea. Pero hoy ha venido Kupalo a cenar y me ha subido dos dedos».
+N: He vuelto corriendo a mi tabla. Al lado de cada subida, en el margen, pone siempre lo mismo: «llega {m}».
+N: Lo tenía apuntado yo. Con mi letra, con la hora. Y lo había dejado fuera por no ser un dato.
+M: El mío también está arriba, kupo.
+N: Ya lo veo. Y no pienso medirlo. Voy a escribir «Causa: ni idea» y a firmar debajo de ella.
+N: Toma. Es mío y quiero que lo tengas tú. Y quédate, que he hecho cena para dos. ¿Huele a quemado? Es la cena.
+? Podrías leerle el cuaderno a Relikupo.
+N: Tiene razón, lo ha guardado veinte años sin mirar. Eso sí que es rigor. Le llevaré la página de la cena.
+? ¿Y tu próxima investigación, kupo?
+N: He pensado en el sueño. Tengo muchísimas horas de prácticas. Tú cronometras.
+
+@ historia 1 paso 2
+N: ¡Cuatro encuestas! Siéntate, que voy a limpiar los datos. Con este paño.
+N: Tres respuestas se parecen y una no pinta nada. Un científico tiene que saber quitar lo que sobra.
+
+@ historia 1 acertijo
+N: ¿Cuál no tiene que ver con las otras? «Lo tengo alto cuando...»
+? «...piso una castaña.»
+N: ¡Exacto! Eso no es flotar, es un susto. Fuera de la tabla. La castaña me la quedo para merendar.
+? «...me esperan para cenar.»
+N: No, esta se parece mucho a otras dos. No sé en qué, pero se parece. Mira bien.
+? «...alguien se ríe de mi chiste.»
+N: No la quites, no la quites, que esta es de las repetidas. Prueba otra vez.
+? «...vuelve alguien que tardaba.»
+N: Esta sale tres veces, con letra distinta. No puede sobrar. Otra.
+
+@ historia 1 eco
+- La columna «Otros» ya ocupa cuatro hojas. Empiezo a pensar que es la importante.
+- He estudiado a fondo la columna «Zzz». Muy a fondo. Me he despertado a las cinco.
+
+@ historia 2 paso 2
+N: ¡Seis especímenes, y ninguno en mi bibliografía! Maravilloso. Falta el caso raro: la polilla.
+M: ¿Qué le pasa?
+N: Que da vueltas a los faroles del lago sin motivo. De noche. Yo a esas horas voy y me siento a mirar... otras cosas.
+N: ¿Vas tú al lago cuando oscurezca? Y mírate el pompón de reojo.
+
+@ historia 2 mira 2
+M: Hay una polilla dando vueltas al farol. Una, dos, nueve veces...
+M: Se ha parado. Se ha posado en mi pata. No hace nada. Solo está.
+M: ¡Kupo! ¡Mi pompón se ha ido para arriba! Y no corre aire.
+
+@ historia 2 eco
+- La polilla del lago ha venido a mi ventana. He dejado la luz encendida, por si buscaba a alguien.
+- Desde que me comparaste con la polilla, duermo mejor. Ella no, creo.
+
+@ historia 3 paso 2
+N: ¡Cinco aciertos y cinco saltitos! Pero un buen experimento necesita comparar.
+N: He pensado en Momimo. Cuando canta le sube el pompón. Pregúntale qué piensa justo en ese momento.
+M: ¿Y si dice que en aplausos?
+N: Entonces lo apuntamos en «Otros».
+
+@ historia 3 habla 2
+N: ¿Que en qué pienso cuando se me sube el pompón? ¡En la gloria! En el foco. En mi perfil bueno.
+M: ¿De verdad?
+N: ... No. Busco una cara conocida entre las sillas. Y cuando la encuentro, se me sube.
+N: Dile a Kupalo que lo de la gloria va primero. Y que lo otro, en letra pequeña.
+
+@ historia 3 eco
+- Fui a ver a Momimo y me senté donde pudiera verme. Le subió el pompón y a mí el mío. No llevé la regla.
+- Sigo dándole vueltas a tu pregunta. La de quién llegaba. Tengo la respuesta delante y no la veo. Me pasa mucho.
+
+@ historia 4 paso 2
+N: ¡Diez piezas! Relikupo no ha podido decir que no. Ha dicho «hum», que es peor pero vale.
+N: Ve tú a por el cuaderno, {m}. Yo me quedo aquí ordenando los lápices. Por tamaños. Y luego por miedo.
+
+@ historia 4 habla 2
+N: El cuaderno de la abuela de Kupalo. Veinte años en ese cajón, y no lo he abierto ni una vez.
+M: ¿Por qué no?
+N: Porque lleva una nota: «Para mi nieto, cuando pregunte». Y nunca preguntó. Venía a hablarme de quesos.
+N: Llévaselo. Con las dos patas. Y dile que «hum» quería decir que me alegro.
+
+@ historia 4 eco
+- Relikupo y yo leímos el cuaderno. Se le empañó el monóculo. Yo apunté «vapor». Los dos sabíamos que no.
+- La investigación del sueño avanza muy bien. Me quedo dormido antes de escribir la primera conclusión.
+
+@ recado_rastro
+- {o}: no está. Huellas: sí están. Conclusión: alguien ha andado. Hasta ahí llego, {m}. ¿Las sigues tú?
+- Se han llevado {o} mientras yo pensaba. No sé cuánto rato he pensado. Las huellas parecen recientes.
+
+@ recado_reparar
+- He comprobado la resistencia de un objeto del pueblo. Era poca. Haría falta {c}, {m}, y no decírselo a Moppo.
+- Hay algo roto ahí fuera y no puedo concentrarme sabiéndolo. Con {c} quedaría bien. Lo he calculado.
+
+@ recado_esconder
+- Tres pequeños se han escondido para mi estudio sobre la risa contenida. El estudio ha terminado. Ellos no lo saben.
+- Me he quedado contando hasta cien y me he dormido en el cuarenta. ¿Buscas tú a los pequeños, {m}?
+
+@ recado_caliente
+- Infusión para {v}, a la temperatura exacta. Dentro de un rato será inexacta. Date prisa, por favor.
+- He hecho cacao para {v}. Pierde calor a cada paso, lo he medido. Así que da pocos, pero rápidos.
+
+@ recado_trueque
+- {v} tiene mi lente buena y pide {c} por ella. No he entendido el razonamiento, pero me parece justo.
+- Necesito que cambies {c} por un frasco que guarda {v}. No preguntes qué hay dentro. Yo tampoco lo sé, por eso.
+
+@ testigo
+- Sí, lo anoté. Al lado de «comprar pan». Déjame buscar la hoja.
+- Observé algo, {m}. Sin querer, que es como mejor se observa.
+
+@ confiesa
+- He sido yo. Quería comprobar si alguien se daba cuenta. Resultado: sí. En muy poco tiempo.
+- Confieso. Tenía una hipótesis muy bonita y se me fue de las patas.
+
+@ niega
+- Yo no he sido. Lo habría apuntado. Mira: «martes, no he sido yo». Ah, no, eso es de hoy.
+- Imposible. A esa hora estaba demostrando que estaba despierto. No lo conseguí, pero lo intentaba.
+
+@ caso 4 inicio
+N: {m}, ha ocurrido algo rigurosamente imposible. Alguien ha corregido mi pizarra.
+M: ¿Y está mal?
+N: ¡Está bien! Eso es lo grave. Llevaba dos meses con esa cuenta y me la han resuelto de noche, con tiza rosa.
+N: Al lado pone «de nada», y un dibujo de una nube. No puedo citar una nube como autora.
+N: Averigua quién ha sido. Hay huellas y hay testigos. Yo no toco nada. Bueno, he tocado la tiza.
+
+@ caso 4 fin
+N: ¿Viste la luz encendida toda la noche y entraste a ayudar? ¿Y yo dónde estaba?
+N: Dormido encima de la mesa. Claro. Por eso tenía una manta. Yo no tengo mantas en el estudio.
+N: Voy a firmar el trabajo con los dos nombres. Gracias, {m}. Este caso me ha subido el pompón dos dedos.
+@ historia termas 1
+N: Interesante. El agua está a cuarenta grados y yo a treinta y ocho. Uno de los dos se equivoca.
+M: ¿Y eso es malo?
+N: Al contrario. En un rato estaremos de acuerdo. Se llama termodinámica. O amistad.
+M: Me quedo con amistad.
+N: Lo apunto. ¿Dónde está mi libreta? Ah. Flotando.
+@ historia termas 2
+N: ¿Por qué se arrugan las patitas en el agua? Tengo once teorías.
+M: Dime la mejor.
+N: Se ríen, {m}. Las patitas se ríen, y esas son las arrugas de la risa.
+M: ¿Y la segunda mejor?
+N: Se me ha olvidado de tanto que me gusta la primera.
+@ historia termas 3
+N: He medido la flotación de tu pompón. Es de cero coma nueve patitos.
+M: ¿Es mucho?
+N: Es casi un patito entero. Hay que respetar un pompón así.
+M: ¿Y el tuyo cuánto da?
+N: Uno coma dos. Pero creo que se me ha metido el patito debajo.
+@ termas
+- Mis mejores ideas llegan en el agua. Las peores también. Aquí se mezclan.
+- El vapor es agua que se ha acordado de una cosa y sube a mirar.
+- He traído un termómetro. Dice «ay».
+- Si dejo de moverme, ¿sigo existiendo? Voy a comprobarlo. ... Sí.
+- Llevaba dos calcetines al entrar. Es un misterio con dos finales posibles.
+- Cuarenta y una burbujas por minuto. No, espera. He contado dos veces la bonita.
+@ charla c31 cuando=termas
+N: {m}, necesito un voluntario. Hay que sentarse en agua caliente y no hacer nada.
+M: ¿Eso es ciencia?
+N: De la más difícil. Los anteriores se durmieron y tuve que darlos por contentos.
+? Me ofrezco
+N: Magnífico. Anota lo que sientas. Si te sale «mmm», ponlo con tres emes.
+? ¿Y qué se investiga?
+N: Adónde va el cansancio. Yo creo que al patito. Míralo: siempre tan serio.
+@ charla c32
+N: Estuve calculando cuánto descansa un moogle dormido, {m}. Unos treinta puntos cada hora.
+M: ¿Y si duerme en un sofá?
+N: El sofá ahorra cuando uno está despierto. La cama trabaja cuando uno no está. Admirables, los dos.
+? ¿Y si me caigo de la cama?
+N: Entonces descansa el suelo. Pero habría que preguntarle a él.
+? ¿Y tú cuánto duermes?
+N: Dos horas. O doce. Depende de dónde estuviera el reloj cuando me caí encima.
+@ historia picnic 1
+N: Estoy estudiando por qué la comida sabe mejor en el suelo. Muestra número uno: ñam.
+M: ¿Y el resultado?
+N: Rico. Necesito otra muestra, por rigor. Ñam. Y otra.
+M: Yo también quiero hacer ciencia.
+N: ¡Un colega! Toma. Apunta «ñam» donde ponga «conclusiones».
+@ historia picnic 2
+N: Mira esa nube. Pesa lo que cien chocobos y no se cae. ¿Por qué?
+M: ¿Porque nadie se lo ha dicho?
+N: ... {m}, eso es mejor que mi teoría de cuarenta páginas.
+M: ¡Perdón!
+N: No, no. Voy a tacharlas. Pero hablemos bajito, por si nos oye.
+@ picnic
+- He clasificado las migas por tamaño. La mediana me ha guiñado un ojo.
+- El triángulo es la forma natural del bocadillo. El cuadrado es un bocadillo asustado.
+- Una hormiga carga diez veces su peso. Yo no puedo ni con el lunes.
+- ¿Dónde he puesto las gafas? Ah, estoy mirando con ellas.
+@ historia hoguera 1
+N: Esta es la historia de una estrella que se apagó hace mil años.
+M: Qué triste.
+N: Espera. Su luz viajaba tan despacio que aún no nos ha llegado la noticia.
+M: ¿Entonces la seguimos viendo?
+N: Cada noche. Es aquella, la pequeña. No lo sabe nadie más que vosotros.
+M: ¿Se lo decimos?
+N: No. Está brillando muy bien. Déjala que termine.
+@ historia hoguera 2
+N: Una noche oí pasos en mi biblioteca. Toc. Toc. Toc.
+M: ¡Un fantasma!
+N: Eso pensé. Dejé harina en el suelo, para ver las huellas. Método científico.
+M: ¿Y había huellas?
+N: Las mías. Dormía de pie y andaba buscando un libro.
+M: ¿Y lo encontraste?
+N: Sí. Se titulaba «Cómo dejar de andar dormido». Iba por la página doscientos.
+@ hoguera
+- El fuego es una pregunta que se contesta sola. Hace calor. Qué maravilla.
+- He calculado la distancia perfecta de la nube: un palmo y tres suspiros.
+- Las chispas suben porque nadie les ha explicado la gravedad.
+- Tomaría notas, pero la última libreta la usamos para encender.

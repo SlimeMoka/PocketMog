@@ -565,6 +565,7 @@ internal sealed class CatchGame : SoloGame
         var nut = v.At(new Vector2(X, Top - 8), 0, 0.85f * pulse);
         v.Circle(X, Top - 8, 13, Vg.Col(74, 44, 34, 225), Vg.Col(255, 224, 150, 220), 1.6f);
         ItemPainter.Food(nut, "kupo_nut", t);
+        UiKit.BarName(v, new Vector2(X - 7, Bottom + 4), 0, 0, T("bar.party"));
     }
 
     private static void Squirrel(Vg v, float dir, float t)
@@ -599,7 +600,7 @@ internal sealed class CatchGame : SoloGame
         for (var i = 0; i < 4; i++)
         {
             var bx = (w * (0.12f + (i * 0.26f))) + (MathF.Sin((t * 0.3f) + i) * 8);
-            v.Poly(new Vector2[] { new(bx, 20), new(bx + 30, 20), new(bx + 86, 250), new(bx + 24, 250) }, Vg.Col(255, 252, 200, 26));
+            v.Beam(bx + 15, 10, 36, bx + 58, 262, 76, Vg.Col(255, 250, 190, 70));
         }
 
         GameArt.Ground(v, w, x0 => 196 + (MathF.Sin(x0 * 0.018f) * 12), 260, Vg.Col(170, 212, 162), Vg.Col(142, 190, 142));
@@ -607,9 +608,7 @@ internal sealed class CatchGame : SoloGame
         {
             var bx = (i * 38) + (MathF.Sin(i * 3.1f) * 9);
             var r = 17 + (MathF.Abs(MathF.Sin(i * 1.7f)) * 9);
-            v.Rect(bx - 2.4f, 208, bx + 2.4f, 232, Vg.Col(136, 124, 112));
-            v.Circle(bx, 204, r, Vg.Col(130, 184, 136));
-            v.Circle(bx - (r * 0.25f), 204 - (r * 0.25f), r * 0.66f, Vg.Col(152, 202, 148));
+            ScenePainter.DistantTree(v, bx, 236, 34, r, Vg.Col(140, 194, 142), i);
         }
 
         GameArt.Ground(v, w, x0 => 238 + (MathF.Sin((x0 * 0.013f) + 2) * 7), 350, Vg.Col(146, 202, 108), Vg.Col(108, 166, 88), 1.8f);

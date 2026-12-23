@@ -836,11 +836,21 @@ internal sealed class TowerView
     /// <summary>Lo que ocupa el letrero del piso, para poner al lado el del ataque.</summary>
     private float titleWidth;
 
+    /// <summary>Lo que ocupa el botón de agrandar arriba a la derecha: ahí no se pone ningún letrero.</summary>
+    public float Reserve { get; set; }
+
     private void Title(ImDrawListPtr dl, Vector2 min, Vector2 size, string title, string sub)
     {
         var s = UiKit.S;
         var px = ImGui.GetFontSize() * 1.25f;
         var (a, b) = (UiKit.Measure(title, px), ImGui.CalcTextSize(sub));
+        var room = size.X - Reserve - (18 * s);
+        if (a.X + (22 * s) > room)
+        {
+            px *= Math.Max(0.6f, (room - (22 * s)) / a.X);
+            a = UiKit.Measure(title, px);
+        }
+
         var w = MathF.Max(a.X, b.X) + (22 * s);
         var h = a.Y + b.Y + (11 * s);
         titleWidth = w + (9 * s);
@@ -858,7 +868,7 @@ internal sealed class TowerView
         var px = ImGui.GetFontSize() * (b.Limit ? 1.55f : 1.25f);
         var ts = UiKit.Measure(b.Text, px);
         // A la derecha del letrero del piso, para no tapar a nadie.
-        var max = size.X - titleWidth - (20 * s);
+        var max = size.X - titleWidth - Reserve - (20 * s);
         var icon = ts.Y + (12 * s);
         if (ts.X + icon + (30 * s) > max)
         {
@@ -868,7 +878,7 @@ internal sealed class TowerView
 
         var w = ts.X + icon + (30 * s);
         var h = Math.Max(icon + (4 * s), ts.Y + (12 * s));
-        var p = min + new Vector2(titleWidth + ((size.X - titleWidth - w) / 2), (11 * s) - ((1 - k) * 12 * s));
+        var p = min + new Vector2(titleWidth + ((size.X - titleWidth - Reserve - w) / 2), (11 * s) - ((1 - k) * 12 * s));
         var tint = b.Foe ? Vg.Col(150, 58, 62) : b.Limit ? Vg.Col(196, 138, 50) : Vg.Darken(b.Skill != null ? AbilityPainter.Tint(b.Skill) : Vg.Col(90, 110, 160), 0.42f);
         dl.AddRectFilled(p + new Vector2(0, 3 * s), p + new Vector2(w, h + (3 * s)), Vg.Col(16, 10, 22, (int)(110 * k)), h / 2);
         dl.AddRectFilled(p, p + new Vector2(w, h), Vg.WithAlpha(tint, 0.94f * k), h / 2);

@@ -23,8 +23,7 @@ public sealed partial class MainWindow
 
     private static string GameKey(MinigameKind kind) => kind switch
     {
-        MinigameKind.Tennis => "duo.Tennis",
-        MinigameKind.Hangman => "duo.Hangman",
+        >= MinigameKind.Tennis => "duo." + kind,
         _ => "game." + kind.ToString().ToLowerInvariant(),
     };
 
@@ -38,25 +37,62 @@ public sealed partial class MainWindow
         return new Vector2(w, Math.Clamp(w / 1.45f, w / 1.82f, Math.Max(w / 1.82f, room)));
     }
 
+    /// <summary>El juego en grande: todo el ancho libre, con la misma proporción de siempre y sin que los botones de debajo se salgan.</summary>
+    private static Vector2 BigGameSize(float rest)
+    {
+        var room = Math.Max(210 * S, ImGui.GetContentRegionAvail().Y - UiKit.GameButtonHeight - (18 * S));
+        var w = Math.Min(rest, room * 1.82f);
+        return new Vector2(w, Math.Min(room, w / 1.45f));
+    }
+
+    /// <summary>A la izquierda se ve la casa en una pantalla donde manda ella: ahí se puede agrandar. En la tienda y las listas, no, que necesitan el sitio.</summary>
+    private bool HomeOnScreen => tab is CareTab or WardrobeTab or HomeTab;
+
+    /// <summary>Con el ancho que hay, la torre puede verse más grande.</summary>
+    private bool towerCanGrow;
+
+    /// <summary>Se ha pulsado agrandar y todavía no se ha soltado el ratón: ese clic no es para la escena.</summary>
+    private bool bigHeld;
+
+    /// <summary>El botón de agrandar, arriba a la derecha de una escena. Devuelve si el ratón está encima. <paramref name="why"/>: por qué no se puede ahora.</summary>
+    private bool BigToggle(Vector2 min, Vector2 size, bool hovered, bool big, string what, string? why, Action flip)
+    {
+        var r = WorldHud.BigRect(min, size, big);
+        var over = hovered && WorldHud.Inside(ImGui.GetMousePos(), r);
+        WorldHud.DrawBig(ImGui.GetWindowDrawList(), r, big, over, why ?? Loc.T(big ? "big.small_tip" : "big." + what), why == null);
+        if (over && why == null && ImGui.IsMouseClicked(ImGuiMouseButton.Left))
+        {
+            flip();
+            bigHeld = true;
+            Config.Save();
+        }
+
+        return over;
+    }
+
+    /// <summary>El mismo botón en la fila de debajo de la escena, donde no se pulsa sin querer mientras se juega.</summary>
+    private bool BigGameButton(string id, bool big, string what, Vector2 size, bool named) =>
+        UiKit.GameButton(id, big ? FontAwesomeIcon.CompressArrowsAlt : FontAwesomeIcon.ExpandArrowsAlt, named ? Loc.T(big ? "garden.small" : "garden.big") : string.Empty, UiKit.PlainColor, size, tip: Loc.T(big ? "big.small_tip" : "big." + what));
+
     /// <summary>Hasta cuándo espera el segundo clic que confirma la salida, y cuándo se pulsó por última vez fuera del juego.</summary>
     private double exitAsk;
     private double strayClick = -9;
 
     /// <summary>Hay una partida en marcha en la escena, del tipo que sea.</summary>
-    private bool InGame => (games.Active != MinigameKind.None && games.Result == null) || fishing != null || hunting != null || gardenView is { GameActive: true } || towerFight != null;
+    private bool InGame => (games.Active != MinigameKind.None && games.Result == null) || fishing != null || hunting != null || gardenView is { GameActive: true } || towerFight != null || ((concert != null || puzzle != null) && TownOnScreen) || AwayOnScreen;
 
     /// <summary>
     /// Mientras se juega, la cabecera, el menú y la pantalla de la derecha quedan tapados: un clic perdido no toca nada.
     /// Solo responden la escena y los botones que tiene debajo.
     /// </summary>
-    private void LockRest(Vector2 head, Vector2 body, float navWidth, Vector2 min, Vector2 max)
+    private void LockRest(Vector2 head, Vector2 body, float navWidth, Vector2 min, Vector2 max, bool page = true)
     {
         var shake = Math.Max(0, 0.45f - (float)(Service.Now - strayClick));
         var garden = gardenView is { GameActive: true } && games.Active == MinigameKind.None;
         var hit = UiKit.Shield("head", head, new Vector2(max.X, body.Y - (3 * S)));
         hit |= UiKit.Shield("nav", body, new Vector2(body.X + navWidth, max.Y));
-        if (towerFight == null)
-            hit |= UiKit.Shield("page", min, max, Loc.T("games.locked"), Loc.T(garden ? "games.locked_garden" : "games.locked_tip"), shake);
+        if (towerFight == null && page)
+            hit |= UiKit.Shield("page", min, max, Loc.T(rest != null ? "rest.locked" : "games.locked"), Loc.T(concert != null ? "games.locked_concert" : puzzle != null ? "games.locked_puzzle" : voyage != null ? "games.locked_sea" : rest != null ? "games.locked_rest" : garden ? "games.locked_garden" : "games.locked_tip"), shake);
         if (hit)
             strayClick = Service.Now;
     }
@@ -70,8 +106,14 @@ public sealed partial class MainWindow
         if (games.Result == null)
         {
             var sure = Service.Now < exitAsk;
-            var size = new Vector2(Math.Min(width, 250 * S), h);
-            ImGui.SetCursorPosX(ImGui.GetCursorPosX() + ((width - size.X) / 2));
+            var bigSize = new Vector2(Math.Min(170 * S, (width - gap) * 0.45f), h);
+            var size = new Vector2(Math.Min(width - gap - bigSize.X, 230 * S), h);
+            ImGui.SetCursorPosX(ImGui.GetCursorPosX() + ((width - size.X - gap - bigSize.X) / 2));
+            var row = ImGui.GetCursorPos();
+            ImGui.SetCursorPosX(row.X + size.X + gap);
+            if (BigGameButton("gamebig", Config.GamesBig, "games", bigSize, true))
+                FlipGames();
+            ImGui.SetCursorPos(row);
             if (!UiKit.GameButton("gameexit", FontAwesomeIcon.DoorOpen, Loc.T(sure ? "game.exit_sure" : "game.exit"), sure ? Vg.Lighten(UiKit.ExitColor, 0.12f) : UiKit.ExitColor, size, sure, tip: sure ? null : Loc.T("game.exit_tip")))
                 return;
             exitAsk = sure ? 0 : Service.Now + 3;
@@ -81,14 +123,24 @@ public sealed partial class MainWindow
         }
 
         exitAsk = 0;
-        var half = new Vector2((width - gap) / 2, h);
+        var half = new Vector2((width - h - (gap * 2)) / 2, h);
         var can = Sim.CanPlayMinigame;
         var again = UiKit.GameButton("gameagain", FontAwesomeIcon.Redo, Loc.T("game.again"), UiKit.AgainColor, half, true, can, can ? null : Loc.T(Sim.Away ? "res.Away" : "game.tired", Sim.Pet.Name));
         ImGui.SameLine(0, gap);
-        if (UiKit.GameButton("gameexit", FontAwesomeIcon.DoorOpen, Loc.T("game.exit"), UiKit.ExitColor, half))
+        var leave = UiKit.GameButton("gameexit", FontAwesomeIcon.DoorOpen, Loc.T("game.exit"), UiKit.ExitColor, half);
+        ImGui.SameLine(0, gap);
+        if (BigGameButton("gamebig", Config.GamesBig, "games", new Vector2(h), false))
+            FlipGames();
+        if (leave)
             games.Stop();
         else if (again)
             games.Start(games.Active, games.Difficulty);
+    }
+
+    private void FlipGames()
+    {
+        Config.GamesBig = !Config.GamesBig;
+        Config.Save();
     }
 
     private void DrawGames()
@@ -109,10 +161,20 @@ public sealed partial class MainWindow
         if (gamesSub == SoloSub)
         {
             GameCards(Minigames.Solo, 262, 3);
+            Section(Loc.T("farm.games"), FontAwesomeIcon.Tractor);
+            if (Farm.Open)
+                GameCards(Minigames.Farm, 262, 3);
+            else
+                ImGui.TextColored(Dim, Loc.T("farm.games_shut"));
+            Section(Loc.T("club.games"), FontAwesomeIcon.UmbrellaBeach);
+            if (OutdoorOpen.Length > 0)
+                GameCards(OutdoorOpen, 262, 3);
+            if (OutdoorOpen.Length < Minigames.Outdoor.Length)
+                ImGui.TextColored(Dim, Loc.T(OutdoorOpen.Length > 0 ? "club.games_some" : "club.games_shut"));
             return;
         }
 
-        GameCards(Minigames.Versus, 300, 2);
+        GameCards(Minigames.Versus, 300, 3);
         ImGui.Spacing();
         DrawPartySection();
     }
@@ -128,13 +190,13 @@ public sealed partial class MainWindow
             WrapTip(Loc.T("games.pay_tip", PetSim.FullPayGames, PetSim.FullPayGames * 2));
         if (chips.Add(FontAwesomeIcon.Bolt, Vg.Col(120, 190, 240), Loc.T("games.cost", PetSim.GameEnergy, PetSim.GameHunger)))
             WrapTip(Loc.T("games.cost_tip", Sim.Pet.Name, PetSim.GameMinEnergy));
-        Bars.Progress(1 - (full / (float)PetSim.FullPayGames), new Vector2(ImGui.GetContentRegionAvail().X, 6 * S), Vg.Col(240, 200, 90));
+        Bars.Progress(1 - (full / (float)PetSim.FullPayGames), new Vector2(ImGui.GetContentRegionAvail().X, 8 * S), Vg.Col(240, 200, 90), Loc.T("bar.pay", PetSim.FullPayGames - full, PetSim.FullPayGames));
     }
 
     /// <summary>Rejilla de juegos: todas las tarjetas de una fila igual de altas y con los botones a la misma altura.</summary>
     private void GameCards(MinigameKind[] kinds, float minWidth, int max)
     {
-        using var grid = Cards("##games" + gamesSub, minWidth, max);
+        using var grid = Cards("##games" + kinds[0], minWidth, max);
         if (!grid.Open)
             return;
         for (var i = 0; i < kinds.Length; i++)

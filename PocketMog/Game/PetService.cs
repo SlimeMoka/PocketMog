@@ -289,6 +289,7 @@ public sealed class PetService : IDisposable
         gardenTimer = 0;
         Weather = clientState.IsLoggedIn ? GameWeather.Current() : (byte)0;
         Sim.Garden.Update(DateTime.UtcNow, Raining, UI.ScenePainter.Hour);
+        Sim.Farm.Update(DateTime.UtcNow, Raining);
         Sim.Lake.Sky = GameWeather.SkyOf(Weather);
         Sim.Lake.Hour = (float)GameClock.EorzeaHour;
     }
@@ -320,6 +321,12 @@ public sealed class PetService : IDisposable
             case GardenEventKind.ButlerJoined or GardenEventKind.ButlerUpgraded:
                 Sounds.Play(SoundCue.Celebrate);
                 break;
+            case GardenEventKind.HiveBought:
+                Sounds.Play(SoundCue.Celebrate);
+                break;
+            case GardenEventKind.HoneyCollected:
+                Sounds.PlayFarm("bees", now: true);
+                break;
             case GardenEventKind.CompostCollected or GardenEventKind.PestsCleared:
                 Sounds.Play(SoundCue.Coin);
                 break;
@@ -338,6 +345,7 @@ public sealed class PetService : IDisposable
             GardenEventKind.GotSick => "h_sick",
             GardenEventKind.GotPests => "h_pests",
             GardenEventKind.CompostReady => "h_compost",
+            GardenEventKind.HoneyReady => "h_honey",
             GardenEventKind.TreeFruit => "h_tree",
             GardenEventKind.TreeGrown => "h_tree_grown",
             // Si con el juego cerrado solo regó (no había nada maduro), lo cuenta así.

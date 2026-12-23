@@ -50,6 +50,7 @@
     "act.play": "Jugar",
     "act.clean": "Bañar y limpiar",
     "act.pet": "Acariciar",
+    "act.pet_wait": "Espera {0} s",
     "act.sleep": "Apagar la luz",
     "act.wake": "Despertar",
     "act.medicine": "Medicina",
@@ -68,6 +69,7 @@
     "res.Owned": "Ya lo tienes.",
     "res.Locked": "Eso se consigue con un logro.",
     "res.Cooldown": "{0} acaba de recibir mimos. Espera un poquito.",
+
 
     "shop.food": "Comida",
     "shop.toys": "Juguetes",
@@ -448,8 +450,8 @@
     "achv.rich": "Colchón de nueces de oro",
     "achv.rich.desc": "Ten 3000 nueces de oro a la vez.",
     "achv.furniture_all": "Casa de revista",
-    "achv.furniture_all.desc": "Consigue todos los muebles.",
-    "achv.backgrounds_all": "Trotamundos",
+    "achv.furniture_all.desc": "Consigue todos los muebles (sin contar los de aventura ni los del pueblo).",
+    "achv.backgrounds_all": "Mil paisajes",
     "achv.backgrounds_all.desc": "Consigue todos los fondos.",
     "achv.days_3": "Tres días juntos",
     "achv.days_3.desc": "Visita a tu moogle 3 días distintos.",

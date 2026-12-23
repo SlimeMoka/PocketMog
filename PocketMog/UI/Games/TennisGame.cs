@@ -619,17 +619,14 @@ internal sealed class TennisGame : SoloGame
         var w = W;
         var sp = GameArt.Spare;
         GameArt.Grad(v, -sp, -sp, w + sp, 130, Vg.Col(108, 186, 238), Vg.Col(206, 236, 248));
-        v.Circle(w * 0.86f, 56, 34, Vg.Col(255, 250, 200, 70));
-        v.Circle(w * 0.86f, 56, 20, Vg.Col(255, 246, 190));
+        ScenePainter.SunDisc(v, w * 0.86f, 56, 19, Vg.Col(255, 226, 130), 1, t);
         for (var i = 0; i < 4; i++)
             GameArt.Cloud(v, ((i * 190f) + (t * 4)) % (w + 140) - 70, 52 + (i % 2 * 20), 0.6f + (i % 3 * 0.12f), Vg.Col(255, 255, 255), Vg.Col(212, 230, 244), 0);
         v.Rect(-sp, 120, w + sp, 160, Vg.Col(76, 138, 88));
         for (var i = 0; i < (w / 40) + 2; i++)
         {
             var (x, r) = (i * 40f, 17 + (i * 13 % 9));
-            v.Circle(x, 122, r + 1.6f, Vg.Col(54, 108, 74));
-            v.Circle(x, 122, r, Vg.Col(92, 160, 98));
-            v.Circle(x - 4, 117, r * 0.6f, Vg.Col(124, 186, 110));
+            ScenePainter.Foliage(v, x, 120, r * 1.2f, Vg.Col(98, 168, 102), i, t);
         }
 
         // Gradas: dos filas de público que salta con los puntos.

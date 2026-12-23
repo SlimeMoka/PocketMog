@@ -273,7 +273,7 @@ public sealed partial class WoodsSim
     private void Tire(float energy, float happy)
     {
         sim.Pet.Energy = Math.Max(0, sim.Pet.Energy - energy);
-        sim.Pet.Happiness = Math.Min(100, sim.Pet.Happiness + happy);
+        sim.Pet.Happiness = Math.Min(100, sim.Pet.Happiness + sim.PlayJoy(happy));
         sim.Touch();
     }
 

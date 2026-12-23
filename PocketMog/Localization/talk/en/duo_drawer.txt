@@ -1,0 +1,66 @@
+@ historia 1 inicio
+N: {m}, I have a problem with Relikupo. Three years ago I borrowed a book.
+M: And did you give it back?
+N: That's the problem. I believe so. Relikupo believes not. And when I believe something, I'm usually wrong.
+N: Since then I'm greeted with an eyebrow. One. It used to be both.
+N: Would you ask how angry, exactly? On a scale of one to ten. Or in cups of tea, whichever is easier.
+
+@ historia 1 habla 1
+N: Angry? Never. I have merely written seventeen letters of complaint and not sent them.
+M: Why not?
+N: Because the first began "Dear Sir or Madam", and the last, "Dear Kupalo: why don't you come anymore?" The tone got away from me.
+N: I don't care about the book, {m}. It's about mosses. But we used to discuss it every afternoon. And since it was lost, nobody comes.
+N: Don't pass that on. Say seven. Out of ten.
+
+@ historia 1 paso 2
+N: Seven! That's a lot. In cups of tea it's... I don't know either. I must find that book.
+N: I remember returning it at night, so as not to disturb. I left it... somewhere at the museum. On the outside. I think it seemed like a good idea.
+M: Three years ago?
+N: Would you look, once it's dark? I want the conditions of the experiment to be the same.
+
+@ historia 1 mira 2
+M: Night, at the museum door... If I were Kupalo, very sleepy and holding a book... where would I put it?
+M: In the suggestion box! It's jammed. Pull... pull... plop!
+M: A book about mosses. And there's a letter inside, in bits. The damp has eaten the glue.
+
+@ historia 1 paso 3
+N: The suggestion box! Of course! I wanted to suggest that it was a very good book.
+N: And that's my letter. I wrote it. I don't remember what it said. Shall we put it together? I'm curious to know what I thought.
+
+@ historia 1 orden
+- "Dear Relikupo: here is your book about mosses."
+- "I found chapter four rather damp."
+- "I didn't understand it, but I liked how you explained it."
+- "May I keep coming in the afternoons, even without a book?"
+- "If that's all right, don't answer, and I'll come."
+
+@ historia 1 paso 4
+N: ... "If that's all right, don't answer." And there was no answer.
+M: Because nobody ever read it!
+N: But I didn't go either. I forgot I'd asked. Three years, {m}. Because of a box and because of my head.
+N: You take it. Run. Well, don't run, it's very fragile. I've been fragile enough for both of us.
+
+@ historia 1 habla 4
+N: A suggestion? That box has been shut since... Give me that.
+N: ... "Damp". It says "damp". It's the worst joke I have ever read. I'm putting it in a glass case.
+M: So it isn't seven anymore?
+N: It was never seven. Tell Kupalo I've put the kettle on. And to bring bread, mine is only for display.
+
+@ historia 1 fin
+relikupo: You're late.
+N: Three years and twenty minutes. I stopped to look at a cloud.
+relikupo: ... Was it a good one?
+N: Excellent. I've brought you a drawing of it. I think it's the cloud. Or it's the bread.
+relikupo: Sit down. I've got out another book. It's about lichens. It's even worse.
+N: With pictures? Will you explain it to me?
+relikupo: Chapter by chapter. I'm in no hurry at all.
+? I'll keep track of who borrows what.
+relikupo: I appoint you librarian. It comes with a chair and no authority.
+N: It seems to me a chair is a great deal of authority.
+? Leave the box open, just in case.
+relikupo: It's open already. There's a new suggestion: "more tea". I know that handwriting.
+N: I dropped it in on my way. I didn't want to disturb.
+
+@ historia 1 eco
+- We're on chapter six of the lichens. I'm greeted with both eyebrows now. Sometimes as many as three.
+- I put another suggestion in the box. It says "thank you". I got a reply, rubber stamp and all.

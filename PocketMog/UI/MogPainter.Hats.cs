@@ -39,20 +39,65 @@ public static partial class MogPainter
     private static float HatRise(string hat) => hat switch
     {
         "hat_party" => 24,
+        "npc_turban" => 17,
+        "npc_captain" => 12,
         "hat_wizard" or "form_mage" => 28,
         "hat_witch" => 22,
         "hat_tophat" => 20,
         "hat_chef" => 23,
         "hat_jester" => 21,
         "hat_bunny" => 12,
+        "hat_antennae" => 10,
+        "hat_diver" or "hat_dodo" => 19,
+        "hat_sleuth" => 15,
+        "hat_curator" => 14,
         "hat_graduation" => 14,
-        "hat_viking" or "hat_miner" or "hat_mushroom" or "hat_explorer" => 14,
+        "hat_viking" or "hat_miner" or "hat_mushroom" or "hat_acorn" or "hat_explorer" => 14,
         "hat_beanie" or "hat_santa" or "hat_nightcap" => 13,
         "hat_straw" or "hat_gardener" or "form_gardener" or "hat_bucket" or "hat_feather" or "hat_cowboy" => 14,
         "hat_pirate" => 14,
         "hat_beret" or "form_bard" or "hat_cap" or "form_courier" => 9,
         _ => 0,
     };
+
+    /// <summary>La barba del marinero: mechones blancos que siguen la mandíbula, bigote y pipa. Origen, lo alto de la cabeza.</summary>
+    private static void SailorBeard(Vg v, uint line, float time)
+    {
+        var hair = Vg.Col(250, 250, 252);
+        var shade = Vg.Col(206, 214, 230);
+        var sway = MathF.Sin(time * 1.5f) * 0.5f;
+        Span<Vector2> root = stackalloc Vector2[] { new(-20.4f, 21), new(-18.6f, 27), new(-14.4f, 32), new(-8.4f, 35), new(0, 36), new(8.4f, 35), new(14.4f, 32), new(18.6f, 27), new(20.4f, 21) };
+        foreach (var pass in new[] { 0, 1 })
+        {
+            for (var i = 0; i < root.Length; i++)
+            {
+                var u = (i - 4) / 4f;
+                var tip = root[i] + new Vector2((u * 6.4f) + (sway * (1 - MathF.Abs(u))), 9.6f - (MathF.Abs(u) * 6.4f));
+                var mid = root[i] - new Vector2(u * 2, 4);
+                Feather(v, mid, tip, pass == 0 ? 6.6f : 5.4f, pass == 0 ? shade : hair, line, pass == 0 ? 1.6f : 0.7f);
+            }
+        }
+
+        // El bigote, por debajo de la nariz.
+        foreach (var s in new[] { -1, 1 })
+        {
+            Feather(v, new Vector2(s * 1.4f, 27.6f), new Vector2(s * 13.6f, 31 + (MathF.Sin((time * 1.5f) + s) * 0.4f)), 4.8f, hair, line, 1.1f);
+            v.Curve(s * 3, 27.6f, s * 8, 27.4f, s * 11.6f, 30, shade, 0.8f);
+        }
+
+        // La pipa, con su humo.
+        var wood = Vg.Col(150, 88, 56);
+        v.Stroke(6, 31.6f, 13, 35, 18.6f, 33.4f, line, 3.8f, 0.7f);
+        v.Stroke(6, 31.6f, 13, 35, 18.6f, 33.4f, Vg.Col(60, 46, 50), 2.2f, 0.7f);
+        Craft.Round(v, 16.4f, 26.4f, 23.4f, 35, 2.2f, wood, line, 1.2f);
+        v.Ellipse(19.9f, 26.4f, 3.5f, 1.3f, Vg.Col(255, 150, 70), line, 0.9f);
+        v.Line(18, 28.6f, 18, 32.6f, Vg.Lighten(wood, 0.4f), 1);
+        for (var i = 0; i < 4; i++)
+        {
+            var f = ((time * 0.28f) + (i * 0.25f)) % 1;
+            v.Circle(20 + (MathF.Sin((f * 6) + i) * 3.4f), 24 - (f * 24), 1.6f + (f * 3.4f), Vg.Col(255, 255, 255, (int)(150 * MathF.Sin(f * MathF.PI))));
+        }
+    }
 
     /// <summary>Copa redonda, con la base curvada hacia delante.</summary>
     internal static void Dome(Vg v, float rx, float y0, float h, uint col, uint line, float lean = 0, float square = 1)
@@ -124,6 +169,20 @@ public static partial class MogPainter
     /// <summary>Cascabel.</summary>
     internal static void Jingle(Vg v, float x, float y, float r, uint line)
     {
+        if (Vg.Fine)
+        {
+            v.Circle(x, y - (r * 1.02f), r * 0.34f, 0, line, r * 0.46f);
+            v.Circle(x, y - (r * 1.02f), r * 0.34f, 0, Gold, r * 0.2f);
+            v.Circle(x, y, r, Vg.Col(246, 184, 58), line, 1.1f);
+            v.Soft(x, y + (r * 0.62f), r * 0.7f, r * 0.34f, Vg.Col(150, 78, 24), 0.55f);
+            v.Stroke(x - (r * 0.95f), y - (r * 0.06f), x, y + (r * 0.36f), x + (r * 0.95f), y - (r * 0.06f), Vg.Col(120, 64, 30), r * 0.24f, 0.7f);
+            v.Stroke(x - (r * 0.92f), y + (r * 0.12f), x, y + (r * 0.54f), x + (r * 0.92f), y + (r * 0.12f), Vg.Col(255, 230, 146), r * 0.13f, 0.6f);
+            v.Circle(x, y + (r * 0.52f), r * 0.2f, Vg.Col(70, 34, 30));
+            v.Line(x, y + (r * 0.55f), x, y + (r * 0.92f), Vg.Col(70, 34, 30), r * 0.15f);
+            v.Soft(x - (r * 0.36f), y - (r * 0.46f), r * 0.38f, r * 0.26f, Vg.Col(255, 255, 240), 1, 0.3f);
+            return;
+        }
+
         v.Circle(x, y, r, GoldDark, line, 1.1f);
         v.Circle(x - (r * 0.12f), y - (r * 0.16f), r * 0.78f, Gold);
         v.Ellipse(x - (r * 0.3f), y - (r * 0.38f), r * 0.28f, r * 0.2f, Vg.Col(255, 250, 220));
@@ -179,6 +238,66 @@ public static partial class MogPainter
                     v.Circle(x, y, 0.9f, White);
                 for (var i = -4; i <= 4; i++)
                     v.Circle(i * 2.9f, 3.6f + (1.4f * (1 - (i * i / 16f))), 2, i % 2 == 0 ? Vg.Col(255, 130, 170) : Vg.Col(255, 222, 92), line, 0.8f);
+                break;
+            }
+
+            case "npc_captain":
+            {
+                // Gorra de capitán, con su ancla y sus galones, y la barba blanca que le da el nombre.
+                var navy = Vg.Col(38, 62, 104);
+                var white = Vg.Col(252, 250, 244);
+                SailorBeard(v, line, time);
+                Solid(v, new Vector2(0, -8), new Vector2[] { new(-17, 0), new(-23, -8), new(-19, -15.4f), new(-8, -18.6f), new(5, -18), new(18, -14.4f), new(23, -7.4f), new(17, 0), new(0, 3) }, white, Vg.Col(208, 214, 226), line, 1.5f, 0.92f, -0.6f, -0.7f);
+                v.Curve(-18, -12, -6, -8.6f, 14, -12.4f, Vg.Col(196, 204, 220), 1.1f);
+                v.Curve(-14, -14.6f, -5, -17, 4, -16.4f, Snow, 1.6f);
+                Hoop(v, 3.4f, 17.4f, 18, 7.4f, navy, line);
+                foreach (var y in new[] { -3f, 1.6f })
+                    v.Curve(-17.4f, y, 0, y + 5.2f, 17.4f, y, Vg.Darken(Gold, 0.06f), 1.1f);
+
+                // Visera de charol.
+                Solid(v, new Vector2(0, 7.6f), new Vector2[] { new(-15.4f, 3.6f), new(0, 6.4f), new(15.4f, 3.6f), new(14, 8.6f), new(7, 11), new(0, 11.8f), new(-7, 11), new(-14, 8.6f) }, Vg.Col(48, 46, 62), Vg.Col(30, 28, 42), line, 1.4f, 0.92f);
+                v.Curve(-11, 7.6f, -4, 9.6f, 3, 9.4f, Vg.Col(170, 176, 206), 1.3f);
+
+                // El escudo: un ancla entre laureles.
+                v.Circle(0, -0.6f, 5, Gold, line, 1.1f);
+                v.Line(0, -3.4f, 0, 2.2f, navy, 1.3f);
+                v.Line(-1.8f, -2, 1.8f, -2, navy, 1.1f);
+                v.Arc(0, -0.4f, 2.8f, 2.8f, 0.3f, MathF.PI - 0.3f, navy, 1.3f);
+                foreach (var s in new[] { -1, 1 })
+                {
+                    for (var i = 0; i < 3; i++)
+                        v.Ellipse(s * (6.6f + (i * 1.3f)), 1.4f - (i * 2.2f), 1.7f, 1, Gold, line, 0.5f);
+                }
+
+                break;
+            }
+
+            case "npc_turban":
+            {
+                // Turbante de feria: la tela da varias vueltas y se cierra con un broche y una pluma.
+                var col = Vg.Col(206, 62, 78);
+                var low = Vg.Col(250, 236, 208);
+                Plume(v, new Vector2(3, -6), new Vector2(17 + (MathF.Sin(time * 1.6f) * 1.2f), -27), -6, 4.6f, Vg.Col(96, 186, 190), line);
+                Dome(v, 17.4f, 3, 19, col, line);
+                for (var i = 0; i < 4; i++)
+                {
+                    var u = i / 3f;
+                    v.Curve(-16.6f + (i * 4.4f), 1 - (i * 5), -4 + (i * 4), -13 - (u * 5), 13.6f - (u * 7), -8 - (u * 6.6f), Vg.Darken(col, 0.32f), 1.1f);
+                    v.Curve(-15.6f + (i * 4.4f), -0.4f - (i * 5), -4 + (i * 4), -14.6f - (u * 5), 12.6f - (u * 7), -9.6f - (u * 6.6f), Vg.WithAlpha(Vg.Lighten(col, 0.4f), 0.7f), 0.9f);
+                }
+
+                // La vuelta de abajo, trenzada en dos tonos.
+                for (var i = -4; i <= 4; i++)
+                {
+                    var y = 3.6f + (2 * (1 - (i * i / 16f)));
+                    var p = v.At(new Vector2(i * 4.5f, y), i * 0.06f);
+                    p.Fan(Vector2.Zero, new Vector2[] { new(-3.4f, -2.6f), new(0.6f, -4.2f), new(3.8f, -2.8f), new(3.4f, 1.8f), new(-0.4f, 3.4f), new(-3.8f, 2.2f) }, i % 2 == 0 ? low : Vg.Lighten(col, 0.12f), line, 1);
+                    p.Curve(-2, 1.4f, 0.4f, 0.6f, 2.4f, -1.6f, Vg.WithAlpha(Vg.Darken(i % 2 == 0 ? low : col, 0.35f), 0.8f), 0.8f);
+                }
+
+                v.Circle(0, 1.4f, 4.4f, Gold, line, 1.1f);
+                v.Circle(0, 1.4f, 2.8f, Vg.Col(84, 196, 206), Vg.Darken(Gold, 0.3f), 0.7f);
+                v.Ellipse(-0.9f, 0.4f, 1, 0.7f, Vg.Col(255, 255, 255, 230));
                 break;
             }
 
@@ -695,6 +814,194 @@ public static partial class MogPainter
                 break;
             }
 
+            case "hat_antennae":
+            {
+                // Antenas de bicho en una diadema: se balancean y las puntas brillan.
+                v.Curve(-19, 3, 0, -13.6f, 19, 3, line, 5);
+                v.Curve(-19, 3, 0, -13.6f, 19, 3, Vg.Col(96, 178, 110), 3);
+                foreach (var s in new[] { -1f, 1f })
+                {
+                    var sway = MathF.Sin((time * 2.6f) + s) * 2;
+                    var tip = new Vector2((s * 19) + sway, -23 + MathF.Abs(sway * 0.5f));
+                    v.Curve(s * 7, -4.6f, s * 8, -20, tip.X, tip.Y, line, 3.4f);
+                    v.Curve(s * 7, -4.6f, s * 8, -20, tip.X, tip.Y, Vg.Col(130, 206, 130), 1.7f);
+                    v.Circle(tip.X, tip.Y, 7, Vg.Col(255, 226, 120, (int)(70 + (40 * MathF.Sin(time * 3)))));
+                    v.Circle(tip.X, tip.Y, 4.2f, Vg.Col(255, 212, 96), line, 1.3f);
+                    v.Circle(tip.X - 1.3f, tip.Y - 1.4f, 1.3f, Vg.Col(255, 255, 255, 220));
+                }
+
+                var lady = v.At(new Vector2(0, -6.6f), MathF.Sin(time * 1.4f) * 0.15f);
+                lady.Ellipse(0, 0, 4.6f, 3.6f, Vg.Col(232, 82, 76), line, 1.1f);
+                lady.Line(0, -3.4f, 0, 3.4f, line, 0.9f);
+                lady.Circle(0, -3.4f, 1.9f, line);
+                foreach (var (x, y) in new[] { (-2.2f, -0.6f), (2.2f, -0.6f), (-1.8f, 1.7f), (1.8f, 1.7f) })
+                    lady.Circle(x, y, 0.8f, line);
+                break;
+            }
+
+            case "hat_sleuth":
+            {
+                // Gorra de detective: paño a cuadros, dos viseras, las orejeras atadas arriba y una lupa en la cinta.
+                var tweed = Vg.Col(186, 142, 98);
+                var dark = Vg.Col(128, 86, 66);
+                foreach (var s in new[] { -1f, 1f })
+                {
+                    var flap = new Vector2[] { new(s * 12, 5), new(s * 23, 3), new(s * 30, 8.4f), new(s * 27, 11), new(s * 17, 9.6f) };
+                    v.Fan(new Vector2(s * 21, 7), flap, Vg.Darken(tweed, 0.16f), line, 1.5f);
+                    v.Curve(s * 15, 7.4f, s * 22, 6.6f, s * 27.4f, 9.4f, Vg.Lighten(tweed, 0.3f), 1.1f);
+                }
+
+                Dome(v, 20, 4, 19, tweed, line, 0, 0.9f);
+                for (var i = -2; i <= 2; i++)
+                {
+                    var x = i * 7.2f;
+                    var top = 4 - (18 * MathF.Sqrt(MathF.Max(0, 1 - (x * x / 380))));
+                    v.Curve(x * 1.08f, 3.4f, x * 1.04f, (top + 4) / 2, x * 0.62f, top + 1.6f, Vg.WithAlpha(dark, 0.55f), 1.3f);
+                }
+
+                foreach (var (y, w) in new[] { (-1f, 18.4f), (-6f, 16.4f), (-10.6f, 12.6f) })
+                    v.Curve(-w, y, 0, y + 3.4f, w, y, Vg.WithAlpha(dark, 0.55f), 1.3f);
+                v.Curve(-14, -7, -9, -13, -2, -14.4f, Vg.Col(255, 240, 214, 130), 2);
+                v.Curve(-20, 3.6f, 0, 8.4f, 20, 3.6f, line, 4.6f);
+                v.Curve(-20, 3.6f, 0, 8.4f, 20, 3.6f, dark, 2.8f);
+
+                // Las orejeras, dobladas y con su lazo.
+                foreach (var s in new[] { -1f, 1f })
+                {
+                    v.Fan(new Vector2(s * 9, -9), new Vector2[] { new(s * 17, -3), new(s * 14.6f, -11), new(s * 7, -16.4f), new(s * 1.6f, -16), new(s * 5, -9), new(s * 11, -3.4f) }, Vg.Lighten(tweed, 0.1f), line, 1.4f);
+                    v.Curve(s * 14, -5, s * 11, -11, s * 4.6f, -14.4f, Vg.WithAlpha(dark, 0.6f), 1);
+                }
+
+                foreach (var s in new[] { -1f, 1f })
+                {
+                    v.Fan(new Vector2(s * 4, -17.4f), new Vector2[] { new(0, -16.4f), new(s * 6.4f, -20.4f), new(s * 7.4f, -16), new(s * 5.4f, -13.8f) }, Vg.Col(214, 84, 78), line, 1.2f);
+                    v.Line(0, -16, s * 4.4f, -10.6f, line, 2.6f);
+                    v.Line(0, -16, s * 4.4f, -10.6f, Vg.Col(214, 84, 78), 1.3f);
+                }
+
+                v.Circle(0, -16.4f, 2.2f, Vg.Col(236, 112, 100), line, 1.1f);
+
+                // La lupa, con su destello de vez en cuando.
+                var lens = v.At(new Vector2(12.6f, 3), 0.3f);
+                lens.Line(2.4f, 3.4f, 5.4f, 8.4f, line, 3.6f);
+                lens.Line(2.4f, 3.4f, 5.4f, 8.4f, Vg.Col(150, 96, 62), 2);
+                lens.Circle(0, 0, 5, Vg.Col(255, 206, 96), line, 1.2f);
+                lens.Circle(0, 0, 3.4f, Vg.Col(178, 226, 246), line, 0.9f);
+                lens.Arc(0, 0, 2.2f, 2.2f, 3.3f, 4.6f, White, 1.1f);
+                var wink = MathF.Max(0, MathF.Sin(time * 1.7f));
+                if (wink > 0.7f)
+                    lens.Star(2.6f, -3.6f, 4 * wink, Vg.Col(255, 255, 255, 230), time);
+                break;
+            }
+
+            case "hat_acorn":
+            {
+                // La caperuza de una bellota gigante, con su rabito y dos hojas de roble.
+                var shell = Vg.Col(150, 98, 62);
+                foreach (var (a, len) in new[] { (-1.05f, 15f), (0.95f, 13f) })
+                    MogPainter.Leaf(v.At(new Vector2(0, -15), a + (MathF.Sin((time * 1.1f) + a) * 0.06f)), new Vector2(0, -len), 5.4f, Vg.Col(122, 178, 88), line);
+                v.Curve(0, -14, 1, -20, 5, -23, line, 6);
+                v.Curve(0, -14, 1, -20, 5, -23, Vg.Darken(shell, 0.12f), 3.4f);
+                Dome(v, 20, 1, 17, shell, line);
+                for (var row = 0; row < 4; row++)
+                {
+                    var y = -1.6f - (row * 3.9f);
+                    var half = 17.4f * MathF.Sqrt(MathF.Max(0, 1 - MathF.Pow((y - 1) / -17.6f, 2)));
+                    var n = 7 - row;
+                    for (var i = 0; i < n; i++)
+                    {
+                        var x = -half + ((i + 0.5f) * 2 * half / n);
+                        v.Curve(x - (half / n), y, x, y + 3.6f, x + (half / n), y, Vg.Darken(shell, 0.3f), 1.2f);
+                        v.Line(x - 1, y - 0.6f, x + 1, y - 0.6f, Vg.Lighten(shell, 0.26f), 1);
+                    }
+                }
+
+                v.Curve(-15, -6, -11, -12, -4, -14, Vg.Col(255, 230, 190, 150), 2);
+                v.Ellipse(0, 1.6f, 21, 4.2f, Vg.Lighten(shell, 0.12f), line, 1.6f);
+                v.Curve(-17, 1, -8, 3, 0, 3, Vg.Lighten(shell, 0.36f), 1.3f);
+                break;
+            }
+
+            case "hat_dodo":
+            {
+                // Un nido de paja con un pollito de dodo que se asoma y pía.
+                var straw = Vg.Col(232, 188, 98);
+                var peep = MathF.Max(0, MathF.Sin(time * 1.3f));
+                var chick = v.At(new Vector2(0, -7 - (peep * 2.4f)), MathF.Sin(time * 0.8f) * 0.08f);
+                var fluff = Vg.Col(158, 178, 226);
+                foreach (var a in new[] { -0.5f, 0f, 0.5f })
+                    MogPainter.Leaf(chick.At(new Vector2(0, -11), a), new Vector2(0, -8), 2.6f, Vg.Lighten(fluff, 0.3f), line);
+                chick.Ellipse(0, 0, 11.4f, 12, fluff, line, 1.5f);
+                chick.Ellipse(-3.6f, -4.6f, 4, 3.2f, Vg.Lighten(fluff, 0.3f));
+                foreach (var s in new[] { -1, 1 })
+                {
+                    chick.Circle(s * 5.2f, -2.6f, 1.9f, line);
+                    chick.Circle((s * 5.2f) - 0.6f, -3.3f, 0.7f, White);
+                    chick.Ellipse(s * 7.6f, 1.4f, 2, 1.2f, Vg.Col(250, 150, 170, 190));
+                }
+
+                var open = MathF.Max(0, MathF.Sin(time * 7)) * peep * 2.2f;
+                chick.Ellipse(0, 3 + open, 3.2f, 2.2f, Vg.Col(226, 130, 60), line, 1);
+                chick.Ellipse(0, 0.8f, 4.4f, 2.8f, Vg.Col(255, 178, 84), line, 1.1f);
+                v.Ellipse(0, 2, 20, 6.6f, Vg.Darken(straw, 0.12f), line, 1.6f);
+                for (var i = 0; i < 9; i++)
+                {
+                    var x = -17 + (i * 4.2f);
+                    var y = 2.4f + (MathF.Sqrt(MathF.Max(0, 1 - (x * x / 400))) * 3);
+                    v.Line(x - 3.4f, y - 1.6f, x + 3.6f, y + ((i % 3) - 1), i % 2 == 0 ? Vg.Lighten(straw, 0.28f) : Vg.Darken(straw, 0.26f), 1.5f);
+                }
+
+                v.Line(-19, 1, -24, -3, line, 2.6f);
+                v.Line(-19, 1, -24, -3, straw, 1.4f);
+                v.Line(18, 0, 24, -1.6f, line, 2.6f);
+                v.Line(18, 0, 24, -1.6f, straw, 1.4f);
+                break;
+            }
+
+            case "hat_diver":
+            {
+                // Casco de buzo antiguo, levantado como una visera, con un pececillo dentro.
+                var brass = Vg.Col(226, 170, 84);
+                Brim(v, 3.6f, 22, 5, Vg.Darken(brass, 0.12f), line);
+                Dome(v, 19.4f, 2.6f, 21, brass, line, 0, 0.86f);
+                foreach (var x in new[] { -17f, -9f, 9f, 17f })
+                    v.Circle(x, 5.4f - (MathF.Abs(x) * 0.08f), 1.4f, Vg.Lighten(brass, 0.4f), line, 0.8f);
+                v.Circle(0, -7, 9.6f, Vg.Darken(brass, 0.18f), line, 1.4f);
+                v.Circle(0, -7, 7, Vg.Col(120, 200, 236), line, 1.2f);
+                var swim = MathF.Sin(time * 1.6f) * 2.4f;
+                var fish = v.At(new Vector2(swim, -6));
+                fish.Tri(-3, 0, -6, -2.4f, -6, 2.4f, Vg.Col(255, 150, 80), line, 0.7f);
+                fish.Ellipse(0, 0, 3.6f, 2.4f, Vg.Col(255, 170, 96), line, 0.9f);
+                fish.Circle(1.7f, -0.5f, 0.6f, line);
+                v.Arc(0, -7, 5.2f, 5.2f, 3.6f, 4.6f, Vg.Col(255, 255, 255, 220), 1.5f);
+                foreach (var s in new[] { -1f, 1f })
+                {
+                    v.Circle(s * 14.6f, -7, 3.6f, Vg.Darken(brass, 0.1f), line, 1.2f);
+                    v.Circle(s * 14.6f, -7, 1.9f, Vg.Col(120, 200, 236), line, 0.8f);
+                }
+
+                break;
+            }
+
+            case "hat_curator":
+            {
+                // Bombín de Relikupo con lupa, entrada del museo y una pluma de pavo real.
+                var felt = Vg.Col(72, 118, 122);
+                MogPainter.Leaf(v.At(new Vector2(12, -2), 0.12f + (MathF.Sin(time * 1.8f) * 0.05f)), new Vector2(7, -23), 7, Vg.Col(80, 176, 150), line);
+                v.Circle(17.6f, -19.6f, 3.4f, Vg.Col(246, 206, 96), line, 0.9f);
+                v.Circle(17.6f, -19.6f, 1.7f, Vg.Col(66, 110, 210));
+                Brim(v, 3.4f, 25, 5.4f, Vg.Darken(felt, 0.06f), line);
+                Dome(v, 16.6f, 2.4f, 15.6f, felt, line, 0, 0.82f);
+                Hoop(v, 2.6f, 17, 16.4f, 4.8f, Vg.Col(196, 66, 82), line);
+                var ticket = v.At(new Vector2(-9.6f, -3.4f), -0.24f);
+                ticket.Rect(-4.6f, -4.6f, 4.6f, 4.4f, Vg.Col(252, 240, 206), line, 1);
+                ticket.Star(0, -0.4f, 2.4f, Vg.Col(240, 180, 70));
+                v.Line(7, 1, 11, 6, line, 2.6f);
+                v.Circle(4.4f, -2, 4.4f, Vg.Col(196, 234, 250, 210), Vg.Col(246, 206, 96), 1.7f);
+                v.Arc(4.4f, -2, 2.8f, 2.8f, 3.5f, 4.6f, Vg.Col(255, 255, 255, 230), 1);
+                break;
+            }
+
             case "hat_explorer":
             {
                 // Salacot de explorador, con una mariposa que no se quiere ir.
@@ -868,11 +1175,28 @@ public static partial class MogPainter
                 var col = hat == "form_band" ? Vg.Col(246, 134, 52) : Vg.Col(80, 150, 238);
                 if (hat == "hat_headband")
                 {
-                    var f = MathF.Sin(time * 4) * 1.4f;
                     var x = -g.HeadRx + 1;
                     var y = g.HeadY - (g.HeadRy * 0.42f);
-                    vg.Poly(new Vector2[] { new(x + 2, y - 2), new(x - 10, y - 4 + f), new(x - 8, y + f), new(x - 11, y + 2 + f), new(x + 2, y + 2) }, col, line, 1.1f);
-                    vg.Poly(new Vector2[] { new(x + 2, y), new(x - 7, y + 5 - f), new(x - 5, y + 8 - f), new(x - 8, y + 11 - f), new(x + 3, y + 3) }, Vg.Darken(col, 0.16f), line, 1.1f);
+                    foreach (var (dy, len, fall, ph) in new[] { (2.2f, 15f, 9f, 0.9f), (-0.4f, 17f, 1.5f, 0f) })
+                    {
+                        Vector2 L(float u) => new(x - (u * len), y + dy + (u * fall) + (MathF.Sin((u * 5) - (time * 4) + ph) * 2 * u));
+                        Span<Vector2> tail = stackalloc Vector2[13];
+                        for (var i = 0; i < 6; i++)
+                        {
+                            var q = i / 5f;
+                            var d = Vector2.Normalize(L(q + 0.05f) - L(q - 0.05f));
+                            var n = new Vector2(d.Y, -d.X) * (1.4f + (1.3f * q));
+                            (tail[i], tail[12 - i]) = (L(q) - n, L(q) + n);
+                        }
+
+                        tail[6] = L(0.82f);
+                        vg.Fan(L(0.45f), tail, ph > 0 ? Vg.Darken(col, 0.14f) : col, line, 1.1f);
+                        var (a, b, c) = (L(0.06f), L(0.4f), L(0.78f));
+                        vg.Stroke(a.X, a.Y, b.X, b.Y, c.X, c.Y, Snow, 1.2f, 0.5f);
+                    }
+
+                    vg.Ellipse(x - 0.6f, y - 0.4f, 2.8f, 3.4f, col, line, 1.1f);
+                    vg.Stroke(x + 0.8f, y - 2, x - 1.2f, y - 0.2f, x + 0.7f, y + 1.4f, Vg.Darken(col, 0.4f), 0.8f);
                 }
 
                 // Cinta de deporte: cruza la frente siguiendo la curva de la cabeza, de borde a borde.
@@ -885,12 +1209,23 @@ public static partial class MogPainter
                 }
 
                 var inset = g.HeadRy * 0.32f;
-                vg.Fan(new Vector2(0, g.HeadY - g.HeadRy + inset), pts, Vg.Darken(col, 0.18f), line, 1.4f);
+                vg.Fan(new Vector2(0, g.HeadY - g.HeadRy + inset), pts, Vg.Fine ? col : Vg.Darken(col, 0.18f), line, 1.4f);
                 Span<Vector2> mid = stackalloc Vector2[13];
                 for (var i = 0; i < 13; i++)
                     mid[i] = (pts[i] + pts[25 - i]) / 2;
-                vg.Outline(mid[1..12], col, 4.6f, false);
-                vg.Outline(mid[1..12], Snow, 1.5f, false);
+                if (!Vg.Fine)
+                    vg.Outline(mid[1..12], col, 4.6f, false);
+                vg.Outline(Vg.Fine ? mid : mid[1..12], Vg.Col(240, 246, 255), Vg.Fine ? 2.1f : 1.5f, false);
+                if (vg.Scale > 1.2f)
+                {
+                    for (var i = 0; i < 24; i++)
+                    {
+                        var (p, q) = (Vector2.Lerp(pts[i / 2], pts[Math.Min(12, (i / 2) + 1)], i % 2 * 0.5f), Vector2.Lerp(pts[25 - (i / 2)], pts[25 - Math.Min(12, (i / 2) + 1)], i % 2 * 0.5f));
+                        var next = Vector2.Normalize(pts[Math.Min(12, (i / 2) + 1)] - pts[i / 2]) * 1.2f;
+                        foreach (var s in new[] { Vector2.Lerp(p, q, 0.16f), Vector2.Lerp(p, q, 0.86f) })
+                            vg.Line(s.X, s.Y, s.X + next.X, s.Y + next.Y, Vg.WithAlpha(Vg.Lighten(col, 0.55f), 0.8f), 0.55f);
+                    }
+                }
                 if (hat == "form_band")
                 {
                     vg.Star(0, g.HeadY - g.HeadRy + inset, 4.6f, line, MathF.Sin(time) * 0.2f);

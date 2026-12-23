@@ -16,7 +16,7 @@ internal static class Craft
     /// <summary>Pasa una curva suave y cerrada por los puntos dados (para telas y cosas mullidas).</summary>
     public static Vector2[] Soft(params Vector2[] p)
     {
-        const int n = 4;
+        const int n = 7;
         var o = new Vector2[p.Length * n];
         for (var i = 0; i < p.Length; i++)
         {
@@ -34,8 +34,7 @@ internal static class Craft
     /// <summary>Sombra en el suelo.</summary>
     public static void Shadow(Vg v, float x, float y, float rx, float ry = 3.6f)
     {
-        v.Ellipse(x, y, rx, ry, Vg.Col(40, 24, 30, 46));
-        v.Ellipse(x, y, rx * 0.86f, ry * 0.7f, Vg.Col(40, 24, 30, 40));
+        v.Soft(x, y, rx * 1.14f, ry * 1.2f, Vg.Col(44, 24, 44), 0.4f, 0.25f);
     }
 
     /// <summary>Rectángulo de esquinas redondeadas.</summary>
@@ -65,8 +64,9 @@ internal static class Craft
     public static void Block(Vg v, float x0, float y0, float x1, float y1, float r, uint col, float thick = 1.5f, bool shine = true)
     {
         var d = MathF.Min(2.4f, MathF.Min(x1 - x0, y1 - y0) * 0.16f);
-        Round(v, x0, y0, x1, y1, r, Vg.Darken(col, 0.2f), L, thick);
-        Round(v, x0 + 0.7f, y0 + 0.7f, x1 - d, y1 - d, r, col);
+        Round(v, x0, y0, x1, y1, r, Vg.Fine ? col : Vg.Darken(col, 0.2f), L, thick);
+        if (!Vg.Fine)
+            Round(v, x0 + 0.7f, y0 + 0.7f, x1 - d, y1 - d, r, col);
         if (shine && x1 - x0 > 7 && y1 - y0 > 4)
             v.Line(x0 + r + 1.4f, y0 + 1.7f, x0 + r + 1.4f + ((x1 - x0 - (r * 2)) * 0.55f), y0 + 1.7f, Vg.Lighten(col, 0.34f), 1);
     }
@@ -276,12 +276,19 @@ internal static class Craft
             var hh = h * k * (0.92f + (0.08f * MathF.Sin((t * 11) + s)));
             var tip = x + (MathF.Sin((t * 6) + s) * ww * 0.3f);
             Span<Vector2> b = stackalloc Vector2[7] { new(x - (ww * 0.5f), y), new(x - ww, y - (hh * 0.2f)), new(x - (ww * 0.6f), y - (hh * 0.55f)), new(tip, y - hh), new(x + (ww * 0.64f), y - (hh * 0.5f)), new(x + ww, y - (hh * 0.18f)), new(x + (ww * 0.5f), y) };
-            v.Fan(new Vector2(x, y - (hh * 0.25f)), b, col);
+            if (v.Rich && Vg.Fine && ww * v.Scale > 3)
+                v.Fan(new Vector2(x, y - (hh * 0.25f)), Soft(b.ToArray()), col);
+            else
+                v.Fan(new Vector2(x, y - (hh * 0.25f)), b, col);
         }
 
+        if (v.Rich && w * v.Scale > 5)
+            v.Soft(x, y - (h * 0.4f), w * 1.9f, h * 0.86f, Vg.Col(255, 150, 60), 0.34f);
         Tongue(1, Vg.Col(244, 108, 58), seed);
         Tongue(0.7f, Vg.Col(255, 178, 76), seed + 0.8f);
         Tongue(0.4f, Vg.Col(255, 242, 176), seed + 1.9f);
+        if (v.Rich && w * v.Scale > 5)
+            v.Soft(x, y - (h * 0.1f), w * 0.42f, h * 0.16f, Vg.Col(255, 255, 240), 0.9f);
     }
 
     /// <summary>Vela con su gota de cera; la mecha queda en y - h. Devuelve dónde está la llama.</summary>

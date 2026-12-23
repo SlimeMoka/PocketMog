@@ -15,6 +15,9 @@ public enum ItemKind
 
     /// <summary>Árbol frutal del huerto (se planta en uno de los dos huecos de árbol).</summary>
     GardenTree,
+
+    /// <summary>Aspecto del mayordomo Paissa.</summary>
+    PaissaSkin,
 }
 
 /// <summary>Hueco de la habitación donde va un mueble (uno por hueco).</summary>
@@ -142,6 +145,12 @@ public sealed record ItemDef(string Id, ItemKind Kind, int Price)
     /// <summary>Mueble único de aventura: solo lo trae el moogle de un sitio concreto (ni se vende ni se gana con logros).</summary>
     public string? AdvPlace { get; init; }
 
+    /// <summary>Se gana en el pueblo: no cuenta para «todos los muebles».</summary>
+    public bool Town { get; init; }
+
+    /// <summary>Mueble de forja: solo sale a veces en la estantería de Mogferro, en La Fragua.</summary>
+    public bool Smith { get; init; }
+
     /// <summary>Solo de la Edición Coleccionista (se consigue con un código de canje): se ve en la tienda, pero no se compra.</summary>
     public bool Collector { get; init; }
 
@@ -188,7 +197,7 @@ public static class Catalog
         new("pudding", ItemKind.Food, 30) { Hunger = 15, Happy = 12, Sweet = true },
         new("cake", ItemKind.Food, 45) { Hunger = 20, Happy = 15, Health = -2, Sweet = true },
         new("feast", ItemKind.Food, 150) { Hunger = 80, Happy = 25, Health = 10, Energy = 5 },
-        new("medicine", ItemKind.Food, 60) { Health = 25, Happy = -5, Medicine = true },
+        new("medicine", ItemKind.Food, 40) { Health = 25, Happy = -5, Medicine = true },
 
         // Bebidas de energía: recuperan mucha energía, pero comparten una espera larga para que no se abuse.
         new("coffee", ItemKind.Food, 60) { Hunger = 2, Happy = 3, Energy = 30, CooldownHours = 4 },
@@ -268,6 +277,46 @@ public static class Catalog
         new("furn_beast_case", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, Achievement = "bestiary_gold" },
         new("furn_tower_model", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "tower_30" },
         new("furn_treasure", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, Achievement = "adv_treasures_all" },
+
+        // Del pueblo: el regalo de cada vecino al acabar su historia, las piezas del museo y las fotos firmadas.
+        new("furn_town_pot", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "story_pukla", HungerSave = 0.05f, Town = true },
+        new("furn_town_tent", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, Achievement = "story_mogtaro", HappySave = 0.05f, Town = true },
+        new("furn_town_lectern", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, Achievement = "story_kupalo", HappySave = 0.04f, Town = true },
+        new("furn_town_harp", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, Achievement = "story_momimo", HappySave = 0.06f, Town = true },
+        new("furn_town_mailbox", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "story_pomkin", LoveBoost = 0.04f, Town = true },
+        new("furn_town_throne", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, Achievement = "story_moppo", AwakeSave = 0.25f, SleepBonus = 0.2f, Town = true },
+        new("furn_town_anvil", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "story_mogferro", HealthBoost = 0.05f, Town = true },
+        new("furn_town_paw", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, Achievement = "story_relikupo", LoveBoost = 0.04f, Town = true },
+        // De forja: los vende Mogferro cuando le salen.
+        new("furn_smith_armor", ItemKind.Furniture, 520) { Slot = Slot.FloorLeft, HappySave = 0.04f, Town = true, Smith = true },
+        new("furn_smith_sword", ItemKind.Furniture, 680) { Slot = Slot.FloorBack, LoveBoost = 0.05f, Town = true, Smith = true },
+        new("furn_smith_brazier", ItemKind.Furniture, 420) { Slot = Slot.FloorRight, HealthBoost = 0.05f, Town = true, Smith = true },
+        new("furn_smith_shield", ItemKind.Furniture, 460) { Slot = Slot.WallLeft, HappySave = 0.04f, Town = true, Smith = true },
+        new("furn_smith_horseshoe", ItemKind.Furniture, 340) { Slot = Slot.WallRight, LoveBoost = 0.03f, Town = true, Smith = true },
+        new("furn_smith_lamp", ItemKind.Furniture, 560) { Slot = Slot.Ceiling, HappySave = 0.05f, Town = true, Smith = true },
+        new("furn_museum_tank", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, Achievement = "museum_30", HappySave = 0.05f, Town = true },
+        new("furn_museum_dragon", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, Achievement = "museum_100", HappySave = 0.05f, Town = true },
+        new("furn_museum_urn", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "museum_230", HygieneSave = 0.05f, Town = true },
+        new("furn_museum_statue", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "museum_300", LoveBoost = 0.06f, Town = true },
+        new("furn_farm_tractor", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "farm_tractor_max", HappySave = 0.06f, Town = true },
+        new("furn_farm_rug", ItemKind.Furniture, 0) { Slot = Slot.Rug, Achievement = "farm_beasts_all", LoveBoost = 0.04f, Town = true },
+        new("furn_farm_churn", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, Achievement = "farm_goods_100", HungerSave = 0.04f, Town = true },
+        new("furn_farm_vane", ItemKind.Furniture, 0) { Slot = Slot.WallRight, Achievement = "farm_crows_30", HappySave = 0.03f, Town = true },
+        new("furn_club_castle", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "sand_castle", HappySave = 0.04f, Town = true },
+        new("furn_club_globe", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, Achievement = "sky_all", LoveBoost = 0.05f, Town = true },
+        new("furn_duo_oven", ItemKind.Furniture, 0) { Slot = Slot.WallLeft, Achievement = "duo_oven", HungerSave = 0.03f, Town = true },
+        new("furn_duo_race", ItemKind.Furniture, 0) { Slot = Slot.WallRight, Achievement = "duo_race", HappySave = 0.03f, Town = true },
+        new("furn_duo_drawer", ItemKind.Furniture, 0) { Slot = Slot.WallLeft, Achievement = "duo_drawer", LoveBoost = 0.03f, Town = true },
+        new("furn_duo_anthem", ItemKind.Furniture, 0) { Slot = Slot.WallRight, Achievement = "duo_anthem", HappySave = 0.03f, Town = true },
+        new("furn_case_board", ItemKind.Furniture, 0) { Slot = Slot.WallLeft, Achievement = "case_6", HappySave = 0.04f, Town = true },
+        new("furn_photo_pukla", ItemKind.Furniture, 0) { Slot = Slot.WallLeft, Achievement = "heart_pukla", LoveBoost = 0.01f, Town = true },
+        new("furn_photo_mogtaro", ItemKind.Furniture, 0) { Slot = Slot.WallRight, Achievement = "heart_mogtaro", LoveBoost = 0.01f, Town = true },
+        new("furn_photo_kupalo", ItemKind.Furniture, 0) { Slot = Slot.WallLeft, Achievement = "heart_kupalo", LoveBoost = 0.01f, Town = true },
+        new("furn_photo_momimo", ItemKind.Furniture, 0) { Slot = Slot.WallRight, Achievement = "heart_momimo", LoveBoost = 0.01f, Town = true },
+        new("furn_photo_pomkin", ItemKind.Furniture, 0) { Slot = Slot.WallLeft, Achievement = "heart_pomkin", LoveBoost = 0.01f, Town = true },
+        new("furn_photo_moppo", ItemKind.Furniture, 0) { Slot = Slot.WallRight, Achievement = "heart_moppo", LoveBoost = 0.01f, Town = true },
+        new("furn_photo_mogferro", ItemKind.Furniture, 0) { Slot = Slot.WallLeft, Achievement = "heart_mogferro", LoveBoost = 0.01f, Town = true },
+        new("furn_photo_relikupo", ItemKind.Furniture, 0) { Slot = Slot.WallRight, Achievement = "heart_relikupo", LoveBoost = 0.01f, Town = true },
         new("furn_banner", ItemKind.Furniture, 0) { Slot = Slot.WallRight, Achievement = "raid_10" },
         new("furn_rug_round", ItemKind.Furniture, 160) { Slot = Slot.Rug },
         new("furn_rug_star", ItemKind.Furniture, 260) { Slot = Slot.Rug, HappySave = 0.02f },
@@ -469,6 +518,12 @@ public static class Catalog
         new("hat_jester", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "form_playful" },
         new("hat_bucket", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "lake_zones" },
         new("hat_explorer", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "woods_zones" },
+        new("hat_antennae", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "museum_10" },
+        new("hat_sleuth", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "case_1" },
+        new("hat_dodo", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "farm_love" },
+        new("hat_acorn", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "club_5" },
+        new("hat_diver", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "museum_60" },
+        new("hat_curator", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "museum_160" },
         new("hat_feather", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "adv_trips_25" },
         new("hat_seasons", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "season_all" },
         new("hat_headband", ItemKind.Skin, 0) { Part = SkinPart.Hat, Achievement = "whack_40" },
@@ -587,6 +642,25 @@ public static class Catalog
         new("gdec_fence_bamboo", ItemKind.GardenDecor, 200) { GardenSlot = GardenSlot.Fence },
         new("gdec_path_wood", ItemKind.GardenDecor, 170) { GardenSlot = GardenSlot.Path },
     };
+    /// <summary>Aspectos del mayordomo Paissa: unos los da un logro y otros se compran en el Bazar Kupo del pueblo, con nueces o con sellos.</summary>
+    public static readonly ItemDef[] PaissaSkins =
+    {
+        new("paissa_none", ItemKind.PaissaSkin, 0),
+        new("paissa_berry", ItemKind.PaissaSkin, 700),
+        new("paissa_bee", ItemKind.PaissaSkin, 950),
+        new("paissa_chocobo", ItemKind.PaissaSkin, 1300),
+        new("paissa_pirate", ItemKind.PaissaSkin, 0) { StampPrice = 25 },
+        new("paissa_night", ItemKind.PaissaSkin, 0) { StampPrice = 32 },
+        new("paissa_tonberry", ItemKind.PaissaSkin, 0) { StampPrice = 40 },
+        new("paissa_gala", ItemKind.PaissaSkin, 0) { Achievement = "garden_butler_100" },
+        new("paissa_fisher", ItemKind.PaissaSkin, 0) { Achievement = "lake_100" },
+        new("paissa_explorer", ItemKind.PaissaSkin, 0) { Achievement = "woods_100" },
+        new("paissa_snow", ItemKind.PaissaSkin, 0) { Achievement = "days_30" },
+        new("paissa_knight", ItemKind.PaissaSkin, 0) { Achievement = "tower_30" },
+        new("paissa_moogle", ItemKind.PaissaSkin, 0) { Achievement = "town_work_all" },
+        new("paissa_gold", ItemKind.PaissaSkin, 0) { Achievement = "garden_level_12" },
+    };
+
     public static readonly ItemDef[] Titles =
     {
         new("title_none", ItemKind.Title, 0),
@@ -655,6 +729,7 @@ public static class Catalog
         new("title_steady", ItemKind.Title, 0) { Achievement = "daily_streak_7" },
         new("title_stamper", ItemKind.Title, 0) { Achievement = "stamps_500" },
         new("title_farmmaster", ItemKind.Title, 0) { Achievement = "farm_level_25" },
+        new("title_greattree", ItemKind.Title, 0) { Achievement = "club_all" },
         new("title_nophica", ItemKind.Title, 0) { Achievement = "skill_capstone" },
         new("title_bazaar", ItemKind.Title, 0) { Achievement = "special_all" },
         new("title_duo", ItemKind.Title, 0) { Achievement = "duo_win_10" },
@@ -700,6 +775,13 @@ public static class Catalog
         new("dish_lemon_trout", ItemKind.Food, 0) { Homemade = true, Hunger = 45, Happy = 20, Health = 14 },
         new("dish_salmon_pie", ItemKind.Food, 0) { Homemade = true, Hunger = 70, Happy = 22, Health = 4 },
         new("dish_captain_stew", ItemKind.Food, 0) { Homemade = true, Hunger = 80, Happy = 28, Health = 10, Energy = 10 },
+        new("dish_honey_carrots", ItemKind.Food, 0) { Homemade = true, Hunger = 34, Happy = 16, Health = 12 },
+        new("dish_honey_lemonade", ItemKind.Food, 0) { Homemade = true, Hunger = 8, Happy = 18, Health = 6, Energy = 26, CooldownHours = 3 },
+        new("dish_honey_apples", ItemKind.Food, 0) { Homemade = true, Hunger = 36, Happy = 30, Health = 6, Sweet = true },
+        new("dish_harbor_casserole", ItemKind.Food, 0) { Homemade = true, Hunger = 72, Happy = 26, Health = 12, Energy = 8 },
+        new("dish_squid_rings", ItemKind.Food, 0) { Homemade = true, Hunger = 34, Happy = 26, Energy = 4 },
+        new("dish_reef_paella", ItemKind.Food, 0) { Homemade = true, Hunger = 84, Happy = 34, Health = 8, Energy = 12 },
+        new("dish_honey_cake", ItemKind.Food, 0) { Homemade = true, Hunger = 48, Happy = 42, Energy = 6, Sweet = true },
         new("dish_eggplant_gratin", ItemKind.Food, 0) { Homemade = true, Hunger = 60, Happy = 22, Health = 14, Energy = 8 },
         new("dish_royal_parfait", ItemKind.Food, 0) { Homemade = true, Hunger = 25, Happy = 45, Health = 5, Energy = 8, Sweet = true },
         new("dish_mandrake_curry", ItemKind.Food, 0) { Homemade = true, Hunger = 85, Happy = 30, Health = 18, Energy = 45, CooldownHours = 6 },
@@ -715,7 +797,7 @@ public static class Catalog
     public static IEnumerable<ItemDef> PantryFoods => Foods.Concat(Dishes);
 
     public static readonly IReadOnlyDictionary<string, ItemDef> ById =
-        Foods.Concat(Dishes).Concat(Toys).Concat(Furniture).Concat(Backgrounds).Concat(Skins).Concat(Titles).Concat(GardenDecor).Concat(GardenTrees)
+        Foods.Concat(Dishes).Concat(Toys).Concat(Furniture).Concat(Backgrounds).Concat(Skins).Concat(Titles).Concat(PaissaSkins).Concat(GardenDecor).Concat(GardenTrees)
             .GroupBy(i => i.Id).ToDictionary(g => g.Key, g => g.First()); // un id repetido no debe impedir que cargue el plugin
 
     public static ItemDef? Get(string? id) => id == null ? null : ById.TryGetValue(id, out var def) ? def : FindCatalog.Item(id);
@@ -735,7 +817,7 @@ public static class Catalog
 
     /// <summary>Objetos (no comida) que tienes desde el principio.</summary>
     public static IEnumerable<string> StarterItems =>
-        Toys.Concat(Furniture).Concat(Backgrounds).Concat(Skins).Concat(Titles).Concat(GardenDecor).Where(i => i.Starter).Select(i => i.Id);
+        Toys.Concat(Furniture).Concat(Backgrounds).Concat(Skins).Concat(Titles).Concat(PaissaSkins).Concat(GardenDecor).Where(i => i.Starter).Select(i => i.Id);
 
     /// <summary>Objetos que regala un logro.</summary>
     public static IEnumerable<ItemDef> RewardsOf(string achievementId) => ById.Values.Where(i => i.Achievement == achievementId);

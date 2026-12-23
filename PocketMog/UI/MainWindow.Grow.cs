@@ -69,12 +69,13 @@ public sealed partial class MainWindow
         var ripe = Enumerable.Range(0, Garden.OpenPlots).Count(Garden.IsRipe);
         var trees = Garden.Orchard.Sum(o => o.Ready);
         var points = GardenSkills.PointsFree(Garden.Data);
-        var ready = string.Join("\n", new[] { ripe > 0 ? Loc.T("garden.tile_ripe", ripe) : null, trees > 0 ? Loc.T("hint.pending_trees", trees) : null }.OfType<string>());
+        var honey = Garden.HoneyReady;
+        var ready = string.Join("\n", new[] { ripe > 0 ? Loc.T(ripe == 1 ? "now.ripe_1" : "garden.tile_ripe", ripe) : null, trees > 0 ? Loc.T(trees == 1 ? "now.trees_1" : "hint.pending_trees", trees) : null, honey > 0 ? Loc.T(honey == 1 ? "now.honey_1" : "now.honey", honey) : null }.OfType<string>());
         var grow = Loc.T("garden.tab_grow");
         var upgrades = Loc.T("garden.tab_upgrades");
         var tiles = new TileTab[]
         {
-            new(FontAwesomeIcon.Seedling, grow, Vg.Col(110, 190, 90), ripe + trees, WithHint("garden", GrowSub, ready.Length > 0 ? ready : null), Old: ripe + trees > 0 ? $"{grow} ({ripe + trees})" : null),
+            new(FontAwesomeIcon.Seedling, grow, Vg.Col(110, 190, 90), ripe + trees + honey, WithHint("garden", GrowSub, ready.Length > 0 ? ready : null), Old: ripe + trees + honey > 0 ? $"{grow} ({ripe + trees + honey})" : null),
             new(FontAwesomeIcon.Store, Loc.T("garden.tab_shop"), Vg.Col(235, 185, 80), Tip: Hint("garden", ShopSub)),
             new(FontAwesomeIcon.ShoppingBasket, Loc.T("garden.tab_food"), Vg.Col(240, 145, 60), Tip: Hint("garden", BasketSub)),
             new(FontAwesomeIcon.PaintBrush, Loc.T("garden.tab_decor"), Vg.Col(230, 130, 175), Tip: Hint("garden", DecorSub)),
@@ -166,6 +167,7 @@ public sealed partial class MainWindow
         }
 
         DrawOrchard();
+        DrawHives();
     }
 
     /// <summary>
@@ -237,6 +239,16 @@ public sealed partial class MainWindow
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             WrapTip((treeWait ? Loc.T("tree.wait", GardenView.GardenTime(wait.TotalHours)) + "\n\n" : string.Empty) + Loc.T("tree.tip", (int)GardenSim.TreeCooldownHours));
+
+        if (Town.PicnicDone)
+        {
+            not.Add(Loc.T("rest.picnic_not"));
+            why.Add(GardenView.PicnicTip(Town));
+        }
+        else if (!playing && Do(FontAwesomeIcon.Utensils, Loc.T("rest.picnic_do", RestCatalog.PicnicEnergy), GardenView.PicnicTip(Town), Town.CanPicnic() == RestResult.Ok))
+        {
+            GoPicnic();
+        }
 
         if (Garden.CompostBin is { } bin)
         {
@@ -409,7 +421,7 @@ public sealed partial class MainWindow
             var health = p.Health < 100;
             DotLine(
                 leftW,
-                new DotPart(ripe ? Loc.T("garden.ripe") : GardenView.GardenTime(need - p.Growth), ripe ? Gold : Dim),
+                new DotPart(ripe ? Loc.T("garden.ripe") : Loc.T("bar.ripe_in", GardenView.GardenTime(need - p.Growth)), ripe ? Gold : Dim),
                 new DotPart(ripe ? string.Empty : Loc.T("garden.water", (int)(p.Water * 100)), p.Water < 0.3f ? Bad : Dim),
                 new DotPart(p.Sick ? Loc.T("garden.sick") : string.Empty, Bad),
                 new DotPart(p.Pests > 0 ? Loc.T("garden.pests_short", p.Pests) : string.Empty, Bad, Loc.T("garden.pests_hint")),

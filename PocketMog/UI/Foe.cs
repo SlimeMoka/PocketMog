@@ -36,11 +36,18 @@ internal readonly struct Foe
         return new Foe(v, T, Fade, Hurt, Line | 0xFF000000);
     }
 
-    public void Shadow(float rx, float x = 0) => V.Ellipse(x, 0.5f, rx, rx * 0.13f, C(30, 20, 40, 55));
+    public void Shadow(float rx, float x = 0) => V.Soft(x, 0.5f, rx * 1.15f, rx * 0.17f, C(40, 22, 46), 0.42f, 0.2f);
 
     /// <summary>Bola con volumen.</summary>
     public void Ball(float x, float y, float rx, float ry, uint col, float thick = 1.4f)
     {
+        if (Vg.Fine)
+        {
+            V.Ellipse(x, y, rx, ry, col, Line, thick);
+            V.Soft(x - (rx * 0.34f), y - (ry * 0.46f), rx * 0.4f, ry * 0.26f, Vg.Lighten(col, 0.7f), 0.6f * Fade);
+            return;
+        }
+
         V.Ellipse(x, y, rx, ry, Vg.Darken(col, 0.2f), Line, thick);
         V.Ellipse(x - (rx * 0.07f), y - (ry * 0.08f), rx * 0.86f, ry * 0.85f, col);
         V.Ellipse(x - (rx * 0.3f), y - (ry * 0.42f), rx * 0.4f, ry * 0.26f, Vg.WithAlpha(Vg.Lighten(col, 0.55f), 0.6f));
@@ -75,6 +82,12 @@ internal readonly struct Foe
         if (!volume)
         {
             V.Fan(mid, pts, col);
+            return;
+        }
+
+        if (Vg.Fine)
+        {
+            V.Fan(mid, pts, col, Line, thick);
             return;
         }
 

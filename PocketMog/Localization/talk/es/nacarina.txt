@@ -1,0 +1,250 @@
+@ hola
+- Pii. Pasa, pasa. ¿Vienes con pupa o de visita?
+- Hola, {m}. A ver esa lengüita. Rosa. Muy bien, pii.
+- Pii, pii. Límpiate las patitas, que acabo de fregar la caracola.
+- ¡Qué ojitos más despiertos! ¿Has dormido bien, pii?
+- Hola, corazón. Aquí siempre hay una camita hecha.
+- Pii. Si oyes el mar, no te asustes. Vive en las paredes.
+- Te esperaba. Bueno, espero a todo el mundo. Es mi trabajo, pii.
+- Hola, {m}. Acércate, que te toco la nariz. Fresquita. Perfecto.
+- Pasa sin llamar. Las caracolas no tienen puerta, tienen curva.
+- Pii. Estaba enrollando vendas. ¿Me sujetas este extremo?
+- ¡Uy, cuánta arena! Traes media playa en el pompón, pii.
+- Hola, hola. ¿Te duele algo? ¿Nada? Qué alegría me das.
+@ hola_manana
+- Buenos días, pii. He puesto las vendas al sol. Así abrigan más.
+- Mañana fresquita. Buena para las narices y mala para las orejas.
+- ¿Has desayunado, {m}? No es una pregunta de cortesía, pii. Es una pregunta médica.
+- Pii... Perdona el bostezo. Un pollito ha tosido a las cinco.
+@ hola_tarde
+- Buenas tardes. Hora de la infusión, pii. ¿Menta o más menta?
+- Por la tarde vienen los de las rodillas peladas. Hoy llevo cuatro.
+- Hola, {m}. Siéntate un ratito, que las tardes también cansan, pii.
+- He hecho galletas de algas. Son sanísimas. Lo siento mucho, pii.
+@ hola_noche
+- Pii, qué tarde. ¿No puedes dormir? Pasa, que aquí se duerme solo.
+- Buenas noches. La luz la dejo encendida, por si alguien vuelve mojado.
+- Habla bajito, {m}. La caracola guarda todos los ruidos y luego los repite.
+- De noche late más fuerte el corazón, pii. No es que pase nada. Es que se le oye.
+@ hola_amigo
+- ¡{m}! ¡Pii, pii! Ven, que te doy un abrazo de los que curan.
+- Tu camita es la de la ventana. Le he puesto tu nombre, pii.
+- Sé que estás sano. Pero déjame mirarte igual, que me quedo tranquila.
+- Hoy he preparado la infusión con miel. La de las visitas buenas, pii.
+- Te he guardado una venda con estrellitas. No hace falta que te hagas daño para llevarla.
+- Oigo tus pasos desde la duna, {m}. La caracola se pone contenta y yo también.
+@ lluvia
+- Pii, sacúdete antes de entrar. Así, como los perritos.
+- Con lluvia, pies secos y sopa caliente. Eso no lo dice un libro, lo digo yo.
+- Hoy el mar suena fuera y dentro. Es como vivir en una nana, pii.
+- Si sales a la mar con este tiempo, avísame. Voy hirviendo vendas.
+@ primavera
+- Primavera, pii. Todos vienen a estornudar aquí. Yo digo «salud» en fila.
+- Han florecido los botes. Se me cayó una semilla en la menta.
+@ verano
+- ¡Sombrero, {m}! El pompón también se quema, pii.
+- En verano curo picaduras de medusa y corazones de vacaciones.
+@ otono
+- Otoño, pii. Es la temporada de los mocos. Tengo tres cestas de pañuelos.
+- Las hojas caen y no se hacen daño. Ojalá todos fueran así de listos.
+@ invierno
+- Trae esas patitas, que te las caliento. Pii, qué hielo.
+- He puesto bolsas de agua caliente en todas las camas. Por si acaso, pii.
+@ calle
+- He salido a por menta. Vuelvo en un pii.
+- No corráis por el muelle, que luego os coso yo.
+@ casa
+- Dentro de la caracola siempre es la misma hora. La de descansar, pii.
+- Los frascos están por colores. El que no tiene color es el de los besos.
+- Si te tumbas y cierras los ojos, la camita se mece. No sé por qué. Nunca lo he preguntado, pii.
+- Aquí no se grita ni se corre. Reír, sí. Reír, muchísimo.
+@ actividad
+- Pii, siéntate en la camita y cuéntame dónde.
+- Si te duele, se cura. Si no te duele, se merienda.
+- Las heridas de aventura también las hago, pii. Traen más arena, pero se dejan.
+- No te hagas el valiente conmigo, {m}. Aquí los valientes también llevan tirita.
+@ actividad_hecha
+- Las vendas se están secando, pii. Un poquito de paciencia.
+- Descansa mientras tanto. Descansar es la mitad de curarse, y la mitad más barata.
+- Hasta dentro de un rato no puedo, pii. Pero la infusión la tengo lista.
+@ cotilleo
+- Barbamog viene por un chichón y se queda por la charla. El chichón ya ni lo tiene, pii.
+- A Mogtaro le puse una tirita en la espada. Me lo pidió muy serio.
+- Pomkin tiene las patitas llenas de ampollas. Le receté sentarse. No sabía cómo se hacía, pii.
+- Mogferro se quemó un dedo y lloró un poquito. Yo no te he dicho nada.
+- Moppo me pidió un certificado de que es muy alto. Le medí con cariño, pii.
+- Kupalo se toma el pulso solo y me trae los resultados en una gráfica. Está perfecto.
+- Momimo perdió la voz una tarde. El pueblo estuvo muy raro. Le di miel y volvió la música.
+- Relikupo tiene alergia al polvo. Dirige un museo. Pii.
+- Pukla manda sopa para mis enfermos. Hay quien finge la tos, y no le culpo.
+@ adios
+- Pii. Ve despacito y mira por dónde pisas.
+- Abrígate, {m}. Y vuelve aunque no te duela nada.
+- Agua, sueño y un abrazo al día. Esa es la receta, pii.
+- Adiós, corazón. No corras. ¡Que no corras!
+- Que no te vea por aquí en una semana. De enfermo, digo. De visita, mañana.
+- Pii, pii. Eso es «hasta luego» y también «ponte bufanda».
+@ repetida
+- Ya te he mirado dos veces, {m}. Sigues igual de sano, pii.
+- Me encanta hablar, pero esa lengüita también tiene que descansar.
+- Pii... Ahora escuchamos la caracola un ratito, ¿vale?
+- Si sigues viniendo, te doy una bata y te pongo a enrollar vendas.
+@ regalo_encanta
+- ¡Pii, pii, pii! ¡Es precioso! Ay, que ahora la que necesita sentarse soy yo.
+- ¿Para mí? Nadie le trae regalos a la enfermera. Bueno, tú sí, {m}.
+- Lo pongo en la ventana, para que lo vean los que están tristes, pii.
+- Se me ha acelerado el corazón. Es bueno. Lo sé porque lo he comprobado.
+@ regalo_gusta
+- ¡Pii! Qué detalle. Esto cura más que un jarabe.
+- Me gusta mucho. Le voy a hacer un sitio entre los frascos.
+- Gracias, {m}. Así da gusto trabajar, pii.
+@ regalo_normal
+- Ah, pii. Lo pasaré por agua hervida y seguro que sirve.
+- Gracias, corazón. Lo guardo con las tiritas raras.
+- Qué curioso. ¿No pincha? Entonces, bien.
+@ regalo_ya
+- Uno al día, pii. Como las vitaminas.
+- Mañana, {m}. Las alegrías también tienen dosis.
+@ recibe
+- ¿De {v}? Pii, qué ilusión. ¿Y está bien? ¿Come? ¿Duerme?
+@ invita
+- ¿{v} me llama? Cojo el maletín. Por si acaso, pii.
+@ testigo
+- Algo vi, pii. Las enfermeras vemos mucho y contamos poquito.
+@ confiesa
+- Fui yo, pii. Me late muy deprisa, ¿lo oyes?
+@ niega
+- Yo no fui, pii. Estaba poniendo una tirita. Tengo testigo. Lleva tirita.
+@ charla c01
+N: Pii. ¿Te cuento por qué vivo en una caracola?
+M: ¡Sí, porfa!
+N: Porque aquí dentro nadie está solo. Si te callas, el mar te habla. Si lloras, te lo mece.
+? ¿De quién era la caracola?
+N: De un caracol muy grande que se hizo mayor y quiso ver mundo. Me dejó las llaves y una planta.
+? Se está muy bien
+N: Eso dicen todos. Luego se duermen y tengo que ir de puntillas.
+@ charla c02
+N: ¿Sabes cuál es la medicina que más doy?
+M: ¿El jarabe?
+N: Sentarme al lado. No falla casi nunca, y no se acaba, pii.
+? ¿Y a ti quién te cuida?
+N: Pii... Eso no me lo preguntan mucho. Hoy, por ejemplo, tú.
+? Yo prefiero las tiritas de estrellas
+N: Pues las dos cosas. Estás de suerte, hoy hay oferta.
+@ charla c03
+N: Todas las Paissas hablamos, pii. Lo que pasa es que casi siempre decimos lo mismo.
+M: ¿Y qué decís?
+N: «Tengo hambre», «qué blandito» y «te quiero». Con eso hay para casi todo.
+? ¡Los moogles igual!
+N: ¿Ves? Y luego dicen que las especies son muy distintas.
+? ¿Y mi Paissa qué dice?
+N: Que barres poco y que abrazas bien. En ese orden, pii.
+@ charla c04 cuando=noche
+N: Cuando hay marejada no me acuesto. Me quedo en la entrada con un farol.
+M: ¿Esperando a alguien?
+N: A quien sea. Es muy distinto volver mojado a oscuras que volver mojado con luz, pii.
+? Yo te hago compañía
+N: Pues toma, manta y taza. Los turnos de dos se pasan volando.
+? ¿Y si no viene nadie?
+N: Entonces ha sido una noche estupenda, {m}. La mejor de todas.
+@ charla c05
+N: Un cangrejo vino ayer con el corazón roto.
+M: ¿Y se puede curar eso?
+N: Se puede acompañar. Le puse una venda en la pinza, aunque no le dolía ahí.
+? ¿Por qué en la pinza?
+N: Para que tuviera algo que enseñar. A veces lo que duele no se ve, pii.
+? ¡Pobre cangrejo!
+N: Hoy ha pasado por delante bailando. De lado, claro.
+@ charla c06 amistad=1
+N: De pequeña me caí de una duna. Rodé, rodé y rodé.
+M: ¿Te hiciste daño?
+N: Un rasguño. Me lo curó una moogle viejecita, con saliva y una canción.
+N: Pensé: «Yo quiero hacer eso». Lo de la canción. Lo de la saliva lo cambié por agua, pii.
+? ¿Te acuerdas de la canción?
+N: Pii, pii, piii... Se me olvida la letra, pero las rodillas se la saben.
+? Pues ahora curas a todos
+N: A todos no. A Mogtaro, tres veces al día. Cuenta como varios.
+@ charla c07 amistad=1
+N: Abre la boca. Di «kupooo».
+M: Kupooooo.
+N: Muy bien. No hacía falta, pero me encanta cómo suena, pii.
+? ¡Kupooooooo!
+N: ¡Ay, que ha contestado la caracola! Ahora tendremos kupos hasta la hora de cenar.
+? Ahora di tú «pii»
+N: Pii. ¿Qué tal? ¿Sana? Qué alivio, nunca me había hecho una revisión.
+@ charla c08 amistad=2
+N: Barbamog dice que no le teme a nada. ¿Sabes qué hizo cuando saqué la aguja?
+M: ¿Desmayarse?
+N: Preguntar si podía sujetarle la pata a alguien. La mía. Con lo grande que es, pii.
+? ¡Qué tierno!
+N: Los más duros por fuera son como las caracolas. Dentro, todo mar.
+? Yo tampoco quiero agujas
+N: A ti te curo con miel, {m}. Pero come verdura y tenemos un trato.
+@ charla c09 amistad=2
+N: Tengo un frasco que pone «paciencia». Mira, queda un dedito.
+M: ¿Quién la gasta tanto?
+N: Los que dicen «no es nada» con el pie del revés, pii.
+? ¿Y dónde se compra más?
+N: No se compra. Se rellena sola por la mañana, si se ha dormido bien.
+? Yo a veces digo «no es nada»
+N: Ya lo sé, {m}. Por eso te lo cuento.
+@ charla c10 amistad=3
+N: Hoy se ha ido un pollito que llegó sin poder andar. Se ha ido corriendo.
+M: ¡Qué bien! ¿Y por qué tienes esa carita?
+N: Porque se ha ido corriendo, pii. Es lo más bonito y lo más triste de este trabajo.
+? Volverá a verte
+N: Dejó una huella en la arena, junto a la puerta. No pienso barrerla.
+? Yo no me voy corriendo
+N: Tú vienes corriendo, {m}. Que es justo al revés. No sabes el bien que hace.
+@ charla c11 amistad=4
+N: He apuntado todas las veces que te he visto. ¿Sabes cuántas eran por estar malo?
+M: ¿Muchas?
+N: Muy poquitas. Las demás eran porque sí. Es mi página favorita del cuaderno, pii.
+? La mía también
+N: Entonces la dejo sin acabar. A propósito.
+? ¿Y pone algo más?
+N: Pone «vigilar que siga sonriendo». De momento, todo en orden.
+@ charla c12 amistad=5
+N: Te voy a contar un secreto, {m}. La caracola no suena a mar.
+M: ¿Ah, no?
+N: Suena a tu propio corazón, que rebota en las paredes. Por eso aquí todos se calman. Se oyen, pii.
+? Entonces el mío suena muy bien
+N: El tuyo suena a campanillas. Lo reconocería entre mil. Bum, tilín. Bum, tilín.
+? ¿Y cuando estamos los dos?
+N: Entonces suena a olas. ¿No lo oyes? Ahí tienes tu mar, pii.
+@ charla c13
+N: Tienes los hombros a la altura de las orejas, {m}. Eso es cansancio con patas, pii.
+M: ¿Y se cura?
+N: Con un masaje. Te tumbas, aprieto seis nudos y sales de estreno. Lo aprendí de mi abuela, que apretaba siete.
+? ¿Y no duele?
+N: ¡Pii! Cruje un poquito, como una galleta. Y luego se te olvida hasta dónde dolía.
+? ¿Puedo venir cada día?
+N: Cada cuarto de hora, si hace falta. Pero deja que la espalda se acuerde de mí entre uno y otro.
+@ charla c14 amistad=1
+N: Hay cinco cansancios, {m}: de patas, de cabeza, de trabajo, de lunes y de echar de menos.
+M: ¿Y se curan igual?
+N: No, pii. Las patas quieren agua caliente. La cabeza, mar. El trabajo, cama. El lunes, té.
+? ¿Y el de echar de menos?
+N: Ese solo se cura en compañía. Por eso los Paissas dormimos pegaditos.
+? Yo hoy tengo los cinco
+N: ¡Pii, pobre mío! Entonces ven aquí, que empezamos por un abrazo y luego ya iremos por orden.
+@ historia hoguera 1
+N: Pii. La mía es cortita. Una ola pequeña tenía miedo de llegar a la orilla.
+M: ¿Por qué?
+N: Porque las olas, en la orilla, se acaban. Se lo contó a su abuela, que era muy grande.
+M: ¿Y qué le dijo?
+N: «Tú no eres una ola, cielo. Tú eres mar. Las olas solo son cómo saluda».
+M: ...
+N: Y llegó, dijo hola con mucha espuma y se volvió a casa. Pii.
+@ historia hoguera 2
+N: Una noche llamaron a mi caracola. Toc, toc. Abrí y no había nadie.
+M: ¡Uy!
+N: Solo una huella mojada. Y una tirita usada, muy bien doblada.
+M: ¿De quién era?
+N: De un cangrejo al que curé de pequeño. Había crecido y venía a devolvérmela.
+N: Me escondí a llorar un poquito. De las buenas. La tengo en un marco, pii.
+@ hoguera
+- Los paissas no tostamos bien. Nos distraemos dando de comer a los demás, pii.
+- Sopla antes de morder, tesoro. No quiero lengüitas quemadas esta noche.
+- Tengo tiritas con dibujo de llama. Por si acaso. Son muy monas.
+- Pii... qué calentito. Se me cierran las plumas.

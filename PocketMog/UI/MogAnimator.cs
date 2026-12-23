@@ -70,6 +70,8 @@ public sealed class MogAnimator
     /// <summary>Otro (el huerto) lo mueve: anda y mira hacia este lado (-1 o 1). 0 = quieto.</summary>
     public float ExternalWalk { get; set; }
 
+    private readonly Gait outside = new();
+
     /// <summary>Está ocupado con otra cosa (trabajando en el huerto): no hace sus rutinas.</summary>
     public bool Hold { get; set; }
 
@@ -235,7 +237,7 @@ public sealed class MogAnimator
         if (pet.Stage != Stage.Egg && !pet.Sleeping && Current == Anim.Idle)
             ChooseIdle(dt, pet, afk);
         else
-            Walking = false;
+            StopWalking();
 
         Pose = Compute(pet, afk);
         var ease = Math.Clamp((Time - fromAt) / 0.2f, 0, 1);
@@ -265,12 +267,15 @@ public sealed class MogAnimator
         // Pasear por la habitación.
         if (AllowWander && !pet.Sick)
         {
+            Walker.Gait.Size = MogPainter.SizeOf(pet.Stage);
             Walker.Update(dt, RoomWalker.Zeal(pet));
             Walking = Walker.Walking;
         }
         else
         {
             Walking = !AllowWander && ExternalWalk != 0;
+            outside.Size = MogPainter.SizeOf(pet.Stage);
+            outside.Update(dt, new Vector2(Walking ? ExternalWalk : 0, 0));
         }
 
         nextIdle -= dt;
@@ -359,14 +364,14 @@ public sealed class MogAnimator
 
         if (pet.Sleeping)
             return Asleep(t);
-        if (Walking)
-            return AllowWander ? Stride(Walker, t, pet) : Walk(t, MathF.Sign(ExternalWalk), pet);
         var still = Standing(t, pet, afk);
-        return AllowWander ? Gaze(still, Walker.Face) : still;
+        if (AllowWander)
+            return Walker.Gait.Pose(Gaze(still, Walker.Face), pet);
+        return outside.Pose(still, pet);
     }
 
     /// <summary>Un parpadeo cada pocos segundos, y a veces dos seguidos.</summary>
-    private static bool Blinking(float t)
+    internal static bool Blinking(float t)
     {
         var k = t % 3.7f;
         return k < 0.12f || ((int)(t / 3.7f) % 3 == 1 && k is > 0.26f and < 0.37f);
@@ -475,19 +480,11 @@ public sealed class MogAnimator
         return p;
     }
 
-    /// <summary>Anda por la casa: el paso va con lo que avanza y, si tiene prisa, da saltitos.</summary>
-    internal static MogPose Stride(RoomWalker w, float t, PetData pet)
+    private void StopWalking()
     {
-        var p = Walk(w.Step / 0.9f, w.Face, pet, 0.9f);
-        p.Eyes = Blinking(t) ? Eyes.Closed : Eyes.Open;
-        p.Jump *= 1 + (w.Rush * 2.4f);
-        p.Tilt += w.Face * w.Rush * 0.09f;
-        p.FootL *= 1 + (w.Rush * 0.5f);
-        p.FootR *= 1 + (w.Rush * 0.5f);
-        p.Wing *= 1 + (w.Rush * 1.6f);
-        if (w.Rush > 0.4f && pet.Happiness >= 25)
-            p.Mouth = Mouth.Open;
-        return p;
+        Walking = false;
+        Walker.Gait.Stop();
+        outside.Stop();
     }
 
     /// <summary>De pie mirando hacia un lado: mueve los ojos y ladea un poco la cabeza.</summary>
@@ -500,32 +497,8 @@ public sealed class MogAnimator
         return p;
     }
 
-    /// <summary>Anda: levanta un pie y luego el otro, y balancea los brazos al contrario.</summary>
-    private static MogPose Walk(float t, float side, PetData pet, float beat = 9)
-    {
-        var p = MogPose.Neutral;
-        var s = MathF.Sin(t * beat);
-        p.Eyes = Blinking(t) ? Eyes.Closed : Eyes.Open;
-        p.Mouth = pet.Happiness < 25 ? Mouth.Frown : Mouth.Smile;
-        p.Spin = side * 0.045f;
-        p.Jump = MathF.Abs(s) * 2.2f;
-        p.Squash = (0.5f - MathF.Abs(s)) * 0.035f;
-        p.Tilt = (side * 0.04f) + (s * 0.045f);
-        p.HeadTilt = -s * 0.03f;
-        p.HeadX = side * 1.4f;
-        p.LookX = side;
-        p.FootL = new Vector2(side * s * 4, -MathF.Max(0, MathF.Cos(t * beat)) * 5);
-        p.FootR = new Vector2(-side * s * 4, -MathF.Max(0, -MathF.Cos(t * beat)) * 5);
-        p.HandL = new Vector2(-21 - (side * s * 3.4f), -24 - (MathF.Abs(s) * 2));
-        p.HandR = new Vector2(21 + (side * s * 3.4f), -24 - (MathF.Abs(s) * 2));
-        p.ReachL = p.ReachR = 1;
-        p.Wing = MathF.Sin(t * beat) * 0.2f;
-        p.Sway = (-side * 0.25f) + (MathF.Sin((t * beat) - 1) * 0.2f);
-        return p;
-    }
-
     /// <summary>Dormido: sentadito, con la cabeza ladeada, respirando hondo.</summary>
-    private static MogPose Asleep(float t)
+    internal static MogPose Asleep(float t)
     {
         var p = MogPose.Neutral;
         var breath = MathF.Sin(t * 1.2f);

@@ -1,6 +1,6 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.5.3</Version>
+    <Version>0.1.6.0</Version>
     <Description>A pocket moogle to raise: feed it, play with it and watch it grow, kupo!</Description>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IsPackable>false</IsPackable>
@@ -20,5 +20,8 @@
   <!-- Textos y frases de cada idioma. -->
   <ItemGroup>
     <EmbeddedResource Include="Localization\lang\*.json" LogicalName="PocketMog.lang.%(Filename).json" />
+    <!-- Charlas de los vecinos del pueblo. -->
+    <EmbeddedResource Include="Localization\talk\es\*.txt" LogicalName="PocketMog.talk.es.%(Filename).txt" />
+    <EmbeddedResource Include="Localization\talk\en\*.txt" LogicalName="PocketMog.talk.en.%(Filename).txt" />
   </ItemGroup>
 </Project>

@@ -377,6 +377,13 @@ public static partial class UiKit
     }
 
     /// <summary>Fila «icono, texto y botón a la derecha». El texto se parte en líneas si no cabe. Devuelve si se ha pulsado el botón.</summary>
+    /// <summary>Lo que mide de alto una fila de <see cref="ActionRow"/>.</summary>
+    public static float ActionRowHeight(string text, string button, float width)
+    {
+        var bw = ImGui.CalcTextSize(button).X + (ImGui.GetStyle().FramePadding.X * 2) + (6 * S);
+        return Math.Max(ImGui.GetFrameHeight(), ImGui.CalcTextSize(text, false, Math.Max(50 * S, width - (26 * S) - bw - (10 * S))).Y);
+    }
+
     public static bool ActionRow(FontAwesomeIcon icon, uint accent, string text, string button, bool gold, float width)
     {
         var dl = ImGui.GetWindowDrawList();
@@ -399,11 +406,22 @@ public static partial class UiKit
         return clicked;
     }
 
+    /// <summary>Lo que se ha pulsado en el recuadro de ayuda.</summary>
+    public enum HelpClick
+    {
+        None,
+        Close,
+        More,
+    }
+
+    /// <summary>Separa el título de una explicación de su texto: el título se ve en dorado.</summary>
+    public const char HelpTitle = '\u0001';
+
     /// <summary>
-    /// Explicaciones de la pantalla, enteras. Si son muy largas para la ventana, se desplazan dentro del recuadro.
-    /// Devuelve true al pulsar el botón de cerrar.
+    /// Explicaciones de la pantalla. Si son muy largas para la ventana, se desplazan dentro del recuadro. La primera vez que se entra
+    /// sale solo la primera, con el botón <paramref name="more"/> para leer las demás (nulo: ya están todas).
     /// </summary>
-    public static bool HelpBox(string id, IReadOnlyList<string> texts, string close)
+    public static HelpClick HelpBox(string id, IReadOnlyList<string> texts, string close, string? more = null)
     {
         var avail = ImGui.GetContentRegionAvail();
         var pad = 10 * S;
@@ -411,34 +429,64 @@ public static partial class UiKit
         var bar = ImGui.GetStyle().ScrollbarSize;
         var wrap = Math.Max(60 * S, avail.X - (pad * 2) - bar);
         var button = ImGui.GetFrameHeight();
+        var count = more != null ? 1 : texts.Count;
         var h = 0f;
-        foreach (var text in texts)
-            h += ImGui.CalcTextSize(text, false, wrap).Y + gap;
+        for (var i = 0; i < count; i++)
+            h += ImGui.CalcTextSize(HelpLine(texts[i]).Text, false, wrap).Y + gap;
         var frame = (pad * 2) + button;
-        var textH = Math.Min(h, Math.Max(60 * S, (avail.Y * 0.45f) - frame));
+        var textH = Math.Min(h, Math.Max(60 * S, (avail.Y * 0.5f) - frame));
         var start = ImGui.GetCursorPos();
+        var corner = ImGui.GetCursorScreenPos();
         var size = new Vector2(avail.X, textH + frame);
-        CardBack(ImGui.GetCursorScreenPos(), size, true);
+        CardBack(corner, size, true);
 
-        // El texto se desplaza si no cabe; el botón se ve siempre.
+        // El texto se desplaza si no cabe; los botones se ven siempre.
         ImGui.SetCursorPos(start + new Vector2(pad));
         using (var child = ImRaii.Child("##help" + id, new Vector2(wrap + bar, textH), false))
         {
             if (child)
             {
-                using var lines = ImRaii.TextWrapPos(wrap);
                 using var spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(8 * S, gap));
-                foreach (var text in texts)
-                    ImGui.TextUnformatted(text);
+                var dl = ImGui.GetWindowDrawList();
+                for (var i = 0; i < count; i++)
+                {
+                    var (title, text) = HelpLine(texts[i]);
+                    var at = ImGui.GetCursorScreenPos();
+                    using (ImRaii.TextWrapPos(wrap))
+                        ImGui.TextUnformatted(text);
+                    if (title != null && ImGui.CalcTextSize(title).X < wrap)
+                        dl.AddText(at, ImGui.ColorConvertFloat4ToU32(Gold), title);
+                }
+
+                // Si queda texto por debajo, el último renglón se desvanece en vez de salir cortado.
+                if (ImGui.GetScrollY() < ImGui.GetScrollMaxY() - 1)
+                {
+                    var (p, q) = (ImGui.GetWindowPos(), ImGui.GetWindowPos() + new Vector2(wrap + (4 * S), textH));
+                    var (clear, solid) = (BoardColor & 0x00FFFFFF, BoardColor | 0xFF000000);
+                    dl.AddRectFilledMultiColor(new Vector2(p.X, q.Y - (30 * S)), q, clear, clear, solid, solid);
+                }
             }
         }
 
         ImGui.SetCursorPos(start + new Vector2(pad, pad + textH));
-        var clicked = UiKit.Button(close + "##closehelp");
+        var clicked = UiKit.Button(close + "##closehelp") ? HelpClick.Close : HelpClick.None;
+        if (more != null)
+        {
+            ImGui.SameLine(0, 8 * S);
+            if (UiKit.Button(more + "##morehelp"))
+                clicked = HelpClick.More;
+        }
+
         ImGui.SetCursorPos(start);
         ImGui.Dummy(size);
         ImGui.Spacing();
         return clicked;
+    }
+
+    private static (string? Title, string Text) HelpLine(string line)
+    {
+        var cut = line.IndexOf(HelpTitle);
+        return cut < 0 ? (null, line) : (line[..cut] + ":", line[..cut] + ": " + line[(cut + 1)..]);
     }
 
     /// <summary>
@@ -469,9 +517,8 @@ public static partial class UiKit
         Plate(dl, pos, pos + size, open || hovered ? BeamColor : BoardColor, key, open ? ChosenEdge : 0, open ? 1.6f : 1.2f, 7, 0.8f);
         var r = size.Y * 0.36f;
         var c = new Vector2(pos.X + (8 * S) + r, pos.Y + (size.Y / 2));
-        dl.AddCircleFilled(c, r + (1.4f * S), Vg.Col(34, 18, 20, 170), 24);
-        CenteredIcon(dl, icon, c, r * 1.25f, Vg.Col(255, 212, 96), 1.2f);
-        CenteredIcon(dl, open ? FontAwesomeIcon.ChevronDown : FontAwesomeIcon.ChevronRight, new Vector2(pos.X + size.X - (16 * S), c.Y), 12 * S, Vg.Col(255, 212, 96), 1);
+        IconMedal(dl, icon, c, r + S, Vg.Col(216, 142, 56), true, false);
+        RichIcon(dl, open ? FontAwesomeIcon.ChevronDown : FontAwesomeIcon.ChevronRight, new Vector2(pos.X + size.X - (16 * S), c.Y), 12 * S, Vg.Col(255, 212, 96), 1);
         var fs = ImGui.GetFontSize();
         var left = c.X + r + (9 * S);
         var room = pos.X + size.X - (28 * S) - left;

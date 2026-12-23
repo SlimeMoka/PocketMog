@@ -1,0 +1,790 @@
+@ hola
+- Ah, {m}. Entra, entra. Con los pies limpios, a ser posible.
+- Buenas. Permíteme que me ajuste el monóculo... Sí, eres tú. Excelente.
+- Qué oportunidad. Justo estaba hablando con una vasija y se estaba acabando el tema.
+- «Visita inesperada, época actual, buen estado de conservación». Un placer.
+- Saludos, {m}. No te muevas. Tenías una mota en el hombro. Ya no.
+- Mi distinguida visita. Pasa y no respires muy fuerte sobre nada.
+- Kupo. Disculpa la confianza, es que me alegra verte.
+- ¿Has oído eso? Es el silencio de un sitio bien barrido. Hola.
+- Hoy he descubierto una hebilla del montón. ¡Del montón, {m}! ¡Qué montón!
+- Bienhallada sea tu visita. La anotaré con tinta de la buena.
+- Un momento, que cierro este cajón. Si lo dejo abierto se hacen ideas.
+- Buenas, {m}. ¿Traes algo viejo? ¿Algo roto? ¿Un botón con pasado?
+- Saluda a la concurrencia. A tu izquierda, un candil. A tu derecha, otro que no le habla.
+- Llegas en un momento histórico. Todos lo son, pero este lo he apuntado.
+- Por favor, considera esta alfombra una frontera. Sacúdete. Ahora sí: hola.
+- Encantado. ¿Ese pompón es original o restaurado? Original. Se nota en la caída.
+@ hola_manana
+- Buenos días. He desempolvado hasta el amanecer, que venía algo turbio.
+- Una mañana espléndida. La catalogaría, pero no para quieta.
+- Buenos días, {m}. Té en taza de diario. La de porcelana está descansando.
+- Me pillas cepillando el monóculo. Sin él, eres una mancha encantadora.
+- Madrugar es ver las cosas antes de que las toque nadie. Y tú ya has tocado el pomo.
+- Hoy me ha despertado una idea para una etiqueta. Se me ha ido. Era magnífica.
+@ hola_tarde
+- Buenas tardes. A esta hora la luz entra de lado y todo parece más caro.
+- La hora del té, {m}. Té de hoy, galletas de ayer. Un maridaje entre épocas.
+- Buenas tardes. Llevo desde el almuerzo indeciso entre «vetusto» y «añejo».
+- Tarde de inventario. He contado las cucharas dos veces y me sobra una emoción.
+- Bienvenida sea tu sombra, que llega antes que tú y no mancha.
+- Buenas tardes. Hoy un visitante ha preguntado dónde estaba el baño. Qué curiosidad la suya.
+@ hola_noche
+- Buenas noches. Habla bajito: los tapices tienen el sueño ligero.
+- De noche todo parece una antigüedad. Hasta tú, {m}, dicho con el mayor respeto.
+- Buenas noches. Estoy arropando un ánfora. No es lo que parece. Es exactamente eso.
+- La luna está en cuarto creciente. O le falta un trozo y nadie lo ha denunciado.
+- ¿Todavía en pie? Yo hago la última ronda. La anterior también era la última.
+- Noche clara, vitrinas en calma y ni una mota a la vista. Casi da vértigo.
+@ hola_amigo
+- {m}. He tachado mis compromisos. Eran dos, y uno eras tú.
+- Tu banqueta sigue con el cordón puesto. Nadie más puede sentarse en ella.
+- ¡Ah! He reconocido tus pasos. Los tengo descritos en una ficha, con dibujos.
+- Pasa sin sacudirte. ... No, perdona. Sacúdete. Pero con todo mi cariño.
+- Hoy he guardado silencio tres horas para tener algo que contarte.
+- Siéntate donde quieras, {m}. Es una frase que no le he dicho a nadie jamás.
+- «Pieza única. No se presta, no se cambia». Hablaba de ti. No te pongas colorete.
+- Kupo, kupo. Mira cómo me pones, repitiéndome como un catálogo.
+- Has tardado. He escrito «ausencia de {m}, periodo larguísimo». Fue desde ayer.
+- Te he comprado una taza. Es nueva. Me ha costado muchísimo que fuera nueva.
+- Te dejo mirar por mi monóculo. Con las dos patas. Sin pestañear. Confío en ti.
+- Qué alegría. La estatua también se alegra, pero tarda siglos en demostrarlo.
+@ lluvia
+- Llueve. Agua sobre polvo es barro, {m}. Barro. No puedo ni pensarlo.
+- El paraguas, en el paragüero. El paragüero, por favor, sin tocarlo.
+- La humedad encoge los pergaminos y me riza el bigote. Un día catastrófico.
+- Escucha cómo cae. «Aguacero, técnica de goteo, autoría desconocida».
+- He puesto toallas en la puerta. Son tres. Una por pata y otra por si acaso.
+- Hay quien dice que la lluvia limpia el aire. Entonces, ¿dónde deja lo que limpia? ¿Dónde?
+@ primavera
+- Primavera. Todo es nuevo. Qué falta de carácter.
+- El polen, {m}. Polvo amarillo que además presume de florecer.
+- He visto un brote en el jardín. «Hoja, siglo de mañana». Estoy conmovido.
+- Los pájaros anidan en la cornisa. Les he pedido un plano de la obra.
+@ verano
+- Con este calor sudan hasta los bustos. Voy pasando con un pañuelito.
+- Verano. Vienen visitantes con arena en los zapatos. Arena. Es polvo con ambición.
+- He bajado las persianas para que no se destiñan los tapices. Ni yo.
+- Un helado cerca de una vitrina es un acto de guerra. Cómetelo ahí. Más allá. Gracias.
+@ otono
+- Otoño. Por fin una estación que sabe envejecer con elegancia.
+- Las hojas se ponen en tono sepia ellas solas. Qué consideración.
+- He guardado la mejor hoja del año entre dos libros. No diré cuáles. Lo he olvidado.
+- Huele a papel antiguo ahí fuera. He salido a pasear y me he sentido en casa.
+@ invierno
+- Invierno. La nieve lo cubre todo y, por una vez, no es polvo. Lo he comprobado.
+- He puesto calcetines a la estatua. Si alguien pregunta, son de época.
+- Pasa junto al brasero, {m}. A dos palmos. A uno ya chamuscas la historia.
+- «Aliento visible, hacia las cuatro, frío intenso». Sopla otra vez, que me ha salido movido.
+@ calle
+- Paseo de investigación. Hoy he examinado tres adoquines y uno me ha impresionado.
+- Mira ese banco. «Asiento público, escuela de Moppo, astilla original».
+- ¡Cuidado! No pises ahí. Era una huella muy bonita. De Pomkin, por lo separadas que están.
+- He traído el plumero de paseo. El aire libre está lleno de sitios sin limpiar.
+- Aquella tapia tiene una grieta deliciosa. No permitas que nadie la arregle.
+- Fíjate en ese pomo, {m}. Miles de patas lo han pulido y nadie le ha dado las gracias.
+- Una carreta ha levantado polvo. Llevo un cuarto de hora detrás de esta esquina.
+- He encontrado un botón. Tengo que sentarme.
+- ¿Ese guijarro? No, no. Muy bonito, pero mi corazón ya tiene guijarro.
+- Voy sin prisa. Las prisas son demasiado modernas para mí.
+- Kupo, qué farola. Mira esos remaches. Esa pieza tiene la firma del que no firma.
+- Ayer aquí había una lata. Hoy no está. Así desaparecen las civilizaciones.
+- Me gusta pasear a esta hora. La luz le echa cien años a todo, y todos se lo agradecen.
+- Si ves algo tirado en el suelo, avísame antes de llamarlo basura.
+@ casa
+- Mi humilde morada. No es un museo. El museo es más pequeño que mis dudas sobre dónde ponerlo todo.
+- Siéntate en el sillón, si gustas. El otro es del siglo pasado y está ofendido.
+- Aquí guardo lo que aún no tiene sala. Y lo que me daría pena ver con visitas.
+- ¿Una galleta? «Mantequilla, hornada de esta mañana». Sobre el plato. SOBRE el plato.
+- Hay siete plumeros en esa percha. Uno por día. El del domingo es de adorno.
+- No tengas reparo en mirar. Mirar no desgasta. Lo he medido.
+- Esta alfombra tiene doscientos años, {m}. La mancha, once. Es de té y tiene nombre.
+- Mi cama está detrás del biombo. El biombo está detrás de nada. Es mi pieza más misteriosa.
+- Esa puerta es el armario de los trapos. Trapos para limpiar los trapos, al fondo.
+- La estatua te estaba esperando. No lo dirá. Es muy suya.
+- Si oyes un tictac, no hay reloj. Es un cofre. Llevo años sin querer preguntarle.
+- Ponte a gusto. No demasiado a gusto. Así. Exactamente ese punto.
+@ actividad
+- ¿Vienes a donar? Déjame ver. Despacio. Quiero sentir la sorpresa.
+- Tengo un hueco en la vitrina que me mira cada noche. Quizá tú puedas consolarlo.
+- Toda pieza cuenta, {m}. Hasta las feas. Las feas suelen tener mejor conversación.
+- Pasa a ver las colecciones. Las patas atrás, la nariz a un palmo y el asombro libre.
+- ¿Qué traes en los bolsillos? No me digas que nada. Nadie lleva nada.
+- Dónalo y tendrá vitrina, cojín y una etiqueta escrita con mi mejor letra.
+- Hoy las salas están impecables. Me he caído dos veces en el suelo encerado, y con gusto.
+- Una colección a medias es como un estornudo que no llega. Ayúdame, por favor.
+- Enséñame ese trasto. ¿Trasto? Perdón. Ese testimonio de una época.
+- Adelante, {m}. La visita guiada la doy yo, y el eco repite lo importante.
+@ actividad_hecha
+- Por hoy está todo colocado. Déjame disfrutar de estas líneas rectas.
+- He guardado los guantes blancos. Mañana, con guantes limpios, seguimos.
+- Las piezas nuevas tienen que habituarse a las viejas. Hoy cenan juntas. Mejor dejarlas solas.
+- Hoy ya no cabe un asombro más en la sala. He tenido que abrir una ventana.
+- Cerrado por contemplación, {m}. Mañana reabrimos con el mismo temblor en las patas.
+@ cotilleo
+- Pukla me prestó una sopera del siglo pasado. Me la prestó llena. Qué mal rato, y qué rica.
+- Le pedí a Pukla su primera olla para una vitrina. Se puso pálido y me habló del tiempo.
+- Mogtaro me trajo la llave de un castillo sumergido. Abre su despensa. Ya la echaba de menos.
+- Mogtaro se perdió en mi museo. Son tres salas. Lo encontré saludando a un espejo.
+- Kupalo me corrige las etiquetas a lápiz. Lo peor es que casi siempre tiene razón.
+- Kupalo se quedó mirando un astrolabio y le pusimos cartel. Dos visitas lo felicitaron por el realismo.
+- Momimo cantó en la sala grande por la acústica. Vibraron las copas. Vibré yo.
+- Momimo quiere que le exponga una lágrima. Le dije que la trajera. Se le secó de camino. Lloró otra.
+- Pomkin entra corriendo, y corre bien, pero trae el polvo de tres caminos distintos.
+- Enmarqué un sobre vacío y Pomkin no podía mirarlo. Cambió de color. Algo hay ahí, {m}.
+- Moppo ha donado su retrato. Y otro. Y otro, por si el segundo se siente a solas.
+- Moppo viene a pasear por el museo cuando está cerrado. Finjo que olvido echar la llave.
+- Mogferro tiene patas de oso y remendó un tapiz del que no se atrevía nadie. No preguntes cómo aprendió.
+- Mogferro cree que no sé quién engrasa mis bisagras. Deja migas. Son firma suficiente.
+@ adios
+- Hasta pronto, {m}. Sal por donde entraste, si puede ser, pisando lo mismo.
+- «Despedida, tarde o temprano, pieza que se repite». Vuelve.
+- Ve con cuidado. No se fabrican repuestos de ti.
+- Adiós, adiós. Cierra sin corriente, que se me vuelan las etiquetas.
+- Si encuentras algo antiguo, piensa en mí. Si encuentras polvo, no me lo cuentes.
+- Que tengas un día digno de anotarse. Yo lo anotaré igualmente.
+- Te acompaño a la puerta. Está a dos pasos, pero es puerta de época.
+- Hasta la vista, {m}. Literalmente: sin el monóculo ya no te distingo.
+- Vuelve cuando quieras. Las piezas preguntan. Bueno, pregunto yo en su nombre.
+- Kupo. Es la despedida más antigua que se conserva. Sigue funcionando.
+- Una reverencia. Así, sin forzar, que tengo el chaleco recién planchado.
+- Me despido con la pata limpia y el corazón algo revuelto. Buen camino.
+@ repetida
+- Otra vez tú, y sigo encontrándote matices. Eso solo pasa con las buenas piezas.
+- Ya no me quedan anécdotas, {m}. Tengo una sobre un clavo, pero es de reserva.
+- Hoy hemos hablado tanto que el eco me ha pedido descanso.
+- Esta conversación ya es la quinta de la serie. La completa se vende con estuche.
+- «Charla repetida, copia fiel del original». Tiene su encanto.
+- Si vas a quedarte, sostén esto. No es nada. Es para que no toques lo demás.
+- ¿Te he contado lo de la hebilla? ¿Sí? ¿Y con la voz de la hebilla?
+- Me repito, lo sé. En mi oficio eso se llama tradición.
+- Podemos mirar juntos esa pared. Tiene más conversación de la que parece.
+- Se me ha secado la voz. Me la van a tener que conservar en vitrina.
+@ regalo_encanta
+- Esto... Espera. Guantes. No. Los guantes de las grandes ocasiones.
+- ¡Kupo! Se me ha caído el monóculo. Nunca se me cae. Lo llevo con cordón y se me ha caído.
+- ¿Para mí? ¿No para el museo? ¿Para mí de verdad?
+- «Regalo de {m}. Colección privada. No se expone porque el dueño no lo suelta».
+- He rescatado tesoros de tres desvanes y ninguno me había dejado sin adjetivos.
+- Voy a colocarlo junto a mi piedra. No sabes lo que acabo de decir. Yo sí.
+- Retrocedo dos pasos para verlo bien. Y ahora los vuelvo a dar, que lo echo de menos.
+@ regalo_gusta
+- Encantador. Tiene proporciones, tiene intención y no suelta polvo.
+- Muy buen gusto, {m}. Ese ojo tuyo merecería un monóculo.
+- Lo pondré en la balda de media altura, que es la de las cosas que uno mira al pasar.
+- «Obsequio, finales de hoy, muy bien elegido». Gracias.
+- Oh. Oh, qué detalle. Mira cómo le da la luz. Míralo.
+- Lo acepto con las dos patas y una ligera inclinación de cabeza.
+- Me gusta. Y ya sabes que yo a la mayoría de las cosas solo las respeto.
+@ regalo_normal
+- Interesante. Es una palabra que uso mucho. Hoy la uso con cariño.
+- Bien. Dentro de cien años será fascinante. Tendremos paciencia.
+- «Objeto». A veces una etiqueta corta lo dice todo.
+- Muchas gracias, {m}. Lo pondré en el estudio, donde se decide el futuro de las cosas.
+- No tenía ninguno como este. Ahora tengo uno. Así empiezan las colecciones.
+@ regalo_ya
+- Dos obsequios en un día descabalan el registro. Guárdalo para mañana, te lo ruego.
+- Hoy ya me has regalado algo y sigo buscándole sitio. Mañana, con calma.
+- Consérvalo hasta mañana. Lugar seco, sin sol directo y lejos de Mogferro si es comestible.
+- La página de hoy está completa, {m}. Mañana estreno página, y me hará ilusión.
+@ recibe
+- ¡Un envío de {v}! No lo rasgues. El papel también es historia.
+- De {v}, dices. Veamos el nudo... Nervioso, pero sincero. Muy propio.
+- «Paquete, remitente {v}, llegada impecable». El mérito es del transporte, {m}.
+- ¿{v} me manda algo a mí? Dame un momento. Voy a abrirlo muy despacio, que dure.
+- Sin abolladuras ni huellas. Kupo, {v} ha escogido bien a quien lo trae.
+@ invita
+- ¿{v} solicita mi presencia? Necesitaré el chaleco bueno y un cuarto de hora de dudas.
+- Dile a {v} que asistiré. Y pregunta, con tacto, si habrá sido barrido el local.
+- Un recado de {v}, de viva voz. Tradición oral, {m}. Ya casi nadie la practica.
+- Qué amable, {v}. Llegaré puntual, que es llegar tarde al revés.
+@ perdidos
+- la lupa de leer letra pequeña
+- el plumero de bolsillo
+- el cordón de seda del monóculo
+- el cartelito de «No tocar»
+@ recado_paquete
+- Este paquete es para {v}. Horizontal, por favor. No, más horizontal.
+- ¿Podrías llevarle esto a {v}? Está envuelto en siete capas. La cuarta es sentimental.
+- Debo a {v} una devolución y me da apuro la tardanza. Entrégaselo con cara de puntualidad.
+- Confío a tus patas este envío para {v}, {m}. Imagina que es un huevo. Un huevo célebre.
+@ recado_perdido
+- ¡Una tragedia, {m}! He perdido {o} en alguna parte del pueblo.
+- Salí a pasear con {o} y he regresado con un vacío. ¿Podrías buscar por el pueblo?
+- Falta {o}. He abierto todos los cajones, incluso los que me dan miedo.
+- Perder {o} a mi edad y con mis fichas... Ayúdame a encontrar lo perdido antes que el polvo.
+@ recado_recoger
+- Para un estudio comparativo preciso {c}. Andan por el pueblo, sin catalogar, a la intemperie.
+- ¿Me traerías {c}? Cada ejemplar es distinto. Lo afirmo antes de verlos, por experiencia.
+- Me faltan {c} para llenar un cajón que me mira con reproche.
+- Busco {c}, {m}. Cógelo todo con delicadeza y mentalmente pídele permiso.
+@ recado_charlar
+- Comunica a {v} y a {w} que mañana encero el suelo. Que vengan en calcetines o no vengan.
+- Avisa a {v} y a {w}: busco objetos que ya no quieran. Y que no digan «trastos» delante de ellos.
+- Quisiera saber si {v} y {w} recuerdan de qué color era antes esta puerta. Hay un debate. Conmigo.
+- Diles a {v} y a {w}, por favor, que sus tazas favoritas ya son históricas. Que las cuiden, {m}.
+@ recado_pollito
+- Cuidaba un pollito de Paissa y se me ha fugado. Suelta plumón, {m}. Plumón por todo el pueblo.
+- El pollito se sentó en un cojín de vitrina, posó un rato y se marchó. No puedo exponer un hueco.
+- «Pollito de Paissa, amarillo, en paradero desconocido». Detesto esa etiqueta. Tráelo, te lo ruego.
+- Le puse al pollito un lazo de terciopelo y ha salido a presumir. No hay quien lo alcance.
+@ recado_espera
+- ¿Ya está? ¿No? Descuida. Estoy hecho a esperar siglos. Una tarde se me da regular.
+- El encargo sigue pendiente. Lo tengo escrito aquí, en letra cada vez más grande.
+- Aún falta aquello, {m}. Mientras tanto he ordenado los clips por carácter.
+- Sin prisa. Bueno, he puesto una sillita junto a la puerta. Sin prisa.
+- No lo veo en tus patas, así que deduzco que aún no. Soy muy bueno deduciendo.
+@ recado_gracias
+- Impecable. Lo digo poco. Lo dije una vez de un jarrón.
+- Has salvado la tarde, la sala y mis nervios, en ese orden de antigüedad.
+- «Favor, factura exquisita, sin restaurar». Va directo al archivo.
+- Kupo, qué eficacia. ¿Ni un rasguño? ¿Ni una mota? Voy a emocionarme.
+- Muchísimas gracias, {m}. He sacado la porcelana. La que nunca saco.
+- Te recordarán los anales. Los escribo yo, así que es seguro.
+- Con lo que he sufrido, y tú lo resuelves con ese paso tan ligero.
+- Cumplido y con elegancia. Permíteme estrecharte la pata. Limpia, veo. Magnífico.
+@ objeto1
+- Es un moogle de piedra muy antiguo. Tiene cara de haber oído un chiste hace mil años.
+- Me pongo en la misma postura que la estatua. Aguanto... aguanto... Ella gana.
+- Le falta un trocito de pompón. Lleva un cartel que pone «No le preguntes».
+@ objeto2
+- Es una piedra por fuera y una noche llena de estrellas por dentro.
+- Si acerco el ojo, me veo la cara en cien trocitos morados. Hola, hola, hola, kupo.
+- Brilla solita. Al lado hay una nota: «Dar las buenas noches». Buenas noches, piedra.
+@ objeto3
+- Un sillón enorme. Me hundo... Me hundo... Aquí abajo hay otra galleta. Y un marcapáginas.
+- En el brazo hay un paño, y encima del paño, otro paño que protege el paño.
+- Hay un libro abierto por «Botones, tomo nueve». Voy a leer solo una pági... zzz.
+@ charla c01
+N: Quieto el aire. Estoy redactando tu etiqueta. «Moogle, época actual, origen adorable».
+M: ¿Me vas a poner en una vitrina?
+N: Solo la etiqueta. Falta el material. ¿Qué dirías que llevas por dentro?
+? Algodón
+N: Eso explica el sonido que haces al sentarte. «Interior mullido». Perfecto.
+? Nueces de kupo
+N: «Relleno comestible». No, tacho eso. No quiero que lo lea Mogferro.
+? Es un secreto
+N: «Interior: consultar a su dueño, que no contesta». Es mi favorita hasta la fecha.
+@ charla c02
+N: Voy a enseñarte mi primera piedra. Contén el aliento. Que se empaña.
+M: Es... una piedra.
+N: Correcto. Gris. Redondita por un lado, menos redondita por el otro.
+? ¿Es mágica?
+N: No. La sometí a nueve pruebas. Es normal en todas, con una constancia admirable.
+? ¿Puedo tocarla?
+N: Con un dedo. Suave... Ya. Has sido la tercera pata de la historia. Voy a anotarlo.
+? He visto muchas como esa
+N: Baja la voz, que te oye. Muchas, dices. ¿Y a cuántas les has dado las buenas noches?
+@ charla c03 cuando=dia
+N: ¿Ves ese rayo de sol? Lo odio. Y no puedo dejar de mirarlo.
+M: ¡Hay puntitos dorados bailando!
+N: Son polvo, {m}. Está ahí siempre. El sol es el único con el descaro de señalarlo.
+M: ¡Pues bailan muy bien!
+N: Esta mañana intenté cazarlos uno a uno. Con pinzas. Cacé siete.
+M: ¿Y qué hiciste con ellos?
+N: Los guardé en un frasquito. Se han escapado al abrirlo para contarlos.
+@ charla c04
+N: El martes se me cayó el monóculo en la sopa de Pukla.
+M: ¡Oh, no! ¿Y qué hiciste?
+N: Sin él no veía el plato. Y dentro del plato no veía el monóculo. Un problema circular.
+M: ¿Y cómo lo encontraste?
+N: Pukla me hizo terminar la sopa. Dijo que al final aparece todo.
+M: ¿Y apareció?
+N: En la tercera ración, y él sabía perfectamente que estaba en la primera.
+@ charla c05
+N: Ha llegado un paquete, y qué paquete. Mira ese cartón. Ese cordel. Esa esquina vencida.
+M: ¿Y qué hay dentro?
+N: No me metas prisa. Llevo dos horas con el sello.
+? ¡Ábrelo ya!
+N: Está bien, está bien... Era cartón de relleno. ¡Cartón de otra época, {m}! ¡Qué día!
+? Expón la caja cerrada
+N: «Paquete, contenido probable: maravillas». Será la pieza más visitada. Eres brillante.
+? Huele a queso
+N: Queso. Lo encargué yo. En mayo. ... Abre la ventana, y luego la otra.
+@ charla c06
+N: Hoy ensayo la visita guiada. A su izquierda, una pared. A su derecha, la salida.
+M: ¿Ya está?
+N: Es la versión corta, para Pomkin. ¿Qué te gustaría oír en la larga?
+? Un misterio
+N: En la sala dos, cada noche, una silla se gira hacia la ventana. Soy yo. Pero no lo digo.
+? Algo con piratas
+N: Este cuenco perteneció a un pirata. A un pirata que comía cereales, por lo visto.
+? Dónde está el baño
+N: Es la pregunta más hecha en la historia de este museo. Estoy por ponerle una placa.
+@ charla c07
+N: Contempla. «Cuchara, siglo de ayer». La forjó Mogferro en su juventud.
+M: Está torcidísima.
+N: Está decidida. Decidió ir hacia allá. Fíjate en la curva. Yo la llamo «la duda».
+? ¿Funciona como cuchara?
+N: Con una técnica especial de codo, sí. El autor la domina. Los manteles, no tanto.
+? A mí me salen iguales
+N: ¿Haces cucharas? ¿Torcidas? ¡No las endereces! ¡No tires ninguna! ¿Dónde están?
+@ charla c08 cuando=lluvia
+N: Hoy, con esta lluvia, he recibido catorce visitas. ¡Catorce! He contado las huellas de barro.
+M: ¡Qué bien! ¿Les ha gustado el museo?
+N: Miraban mucho por la ventana. Decían: ¿ha parado ya? Supongo que hablaban del arte.
+? Seguro que alguien volverá
+N: Uno me preguntó por la hebilla. Dos preguntas, {m}. Le regalé un paraguas de época. Goteaba.
+? Pon una maceta en la puerta
+N: ¿Tierra? ¿A propósito? ¿Dentro? Voy a sentarme hasta que se me pase esa imagen.
+@ charla c09
+N: Moppo quiere saber por qué su retrato no está en la sala principal.
+M: ¿Y dónde está?
+N: Detrás del helecho. Le dije que así sus ojos te siguen entre las hojas.
+? ¿Y se lo creyó?
+N: Decretó que el helecho es real. El helecho, desde entonces, crece con mucha soberbia.
+? Pobre, ponlo donde se vea
+N: Tienes razón. Lo moveré junto a la ventana. Le dará el sol y a él le hará ilusión.
+? Pon otro helecho
+N: ¡Qué maldad más bien compuesta! No. Bueno. Uno pequeñito.
+@ charla c10
+N: Mi estatua ha perdido la punta de la nariz. Hace unos novecientos años, no ha sido hoy.
+M: ¿Y por qué no se la arreglas?
+N: Tengo tres propuestas de nariz en este cajón y no me decido. Ayúdame.
+? La nariz respingona
+N: Hm. Parece que esté oliendo una tarta lejana. Me gusta. Le da un propósito.
+? La nariz grande
+N: Santo cielo. Ahora es la nariz la que tiene una estatua.
+? Está bien sin nariz
+N: ... Sí. Novecientos años sin una sola queja. Guardo el cajón. Gracias de su parte.
+@ charla c11 cuando=primavera
+N: Ha entrado polen en la sala tres. He evacuado los tapices.
+M: ¡Atchís!
+N: ¡No! ¡Eso no! ¡Hacia la puerta, {m}! ¡Estornuda hacia la puerta!
+M: ¡A... a... achís! Perdón. Le he dado a un jarrón.
+N: Un momento. Mira. Has levantado el polen... y debajo hay un dibujo. ¡Peces! ¡No lo conocía!
+M: ¿He descubierto algo?
+N: «Hallazgo por estornudo». Es la primera vez que me gusta esa palabra. No lo repitas.
+@ charla c12
+N: Normas del museo. No tocar, no correr, no lamer.
+M: ¿Alguien ha lamido algo?
+N: Las normas se escriben cuando ya es tarde. Fue la geoda. No diré nombres. Tenía hambre.
+? ¿Fue Mogferro?
+N: Dijo que parecía de uva. Le ofrecí una uva. Me dijo que no era lo mismo.
+? ¿Y a qué sabía?
+N: A piedra con un final largo, me informó. Lo añadí a la ficha. Es un dato.
+? ¿Se puede suspirar?
+N: Hacia arriba y sin humedad. En la sala dos se recomienda.
+@ charla c13 amistad=1
+N: Mogtaro me ha donado un colmillo de dragón. Curvo, dorado, con vetas.
+M: ¡Hala! ¿Lo puedo ver?
+N: Obsérvalo de cerca. Más. Huele. Es un cruasán. De cierta edad.
+? Díselo con cariño
+N: Lo hice. Me contó que lo arrancó de un horno en llamas. Técnicamente, era cierto.
+? Expón el cruasán
+N: Ya tiene sala. «Colmillo de dragón, según su cazador». Viene todos los días a saludarlo.
+? ¿Está bueno?
+N: Suelta eso, {m}. Es más viejo que mi chaleco. Y cruje igual.
+@ charla c14 amistad=1
+N: Kupalo ha vuelto a corregirme. «Siglo cuarto», escribí yo. «Miércoles», ha escrito él.
+M: ¿Y quién tiene razón?
+N: Encontró el recibo debajo. De un miércoles. Pero hay maneras de decirlo.
+? Corrígele tú algo a él
+N: Fui a su casa con un lápiz. Ordenó mal las tazas. Lo escribí en un papel y salí corriendo.
+? Ponedlo juntos en la etiqueta
+N: «Cuenco. Antiguo según uno, del miércoles según otro». Kupo. Es la mejor que tengo.
+@ charla c15 amistad=1 cuando=noche
+N: Chist. Estamos en plena ronda nocturna. Zapatillas de fieltro, farol, media galleta.
+M: ¿Y si hay un ladrón?
+N: Le haría una visita guiada. La larga. Nadie ha llegado despierto a la sala tres.
+? ¿Qué ha sido ese crujido?
+N: El armario del siglo pasado. Cruje a esta hora desde que está aquí. Yo le contesto: «Ya».
+? Me da un poco de miedo
+N: Coge el farol. Y mi pata, si quieres. Yo a la primera ronda vine con tres faroles y cantando.
+@ charla c16 amistad=1
+N: Compré este arcón en una subasta. «Contenido: se ignora». Pujé con las dos patas.
+M: ¿Y qué tenía dentro?
+N: No lo sé. Hace seis años de aquello. Mientras esté cerrado puede ser cualquier cosa.
+? ¡Hay que abrirlo!
+N: ¿Y si es un calcetín? Llevo seis años imaginando una corona. Déjame unos días más.
+? Vamos a agitarlo un poco
+N: Con suavidad... Hace «flop». Kupo. Las coronas no hacen «flop», ¿verdad?
+? Mejor déjalo cerrado
+N: Eso digo yo. Aunque a veces, por la noche, le pongo la oreja. Por educación.
+@ charla c17 amistad=1
+N: Momimo me pidió una silla antigua para una escena. Tenía que desmayarse en ella.
+M: ¿Y se la dejaste?
+N: Con un contrato de cuatro páginas. Un desmayo. Uno. Ligero.
+M: ¿Y cumplió?
+N: Se desmayó tres veces, resucitó, saludó y volvió a desmayarse para la fila de atrás.
+M: ¿Y la silla?
+N: Intacta. Recibió flores. Ahora mira a las otras sillas de una manera que no me gusta nada.
+@ charla c18 amistad=1
+N: Hoy casi ocurre una catástrofe. Yo, con la torre de tazas. Y un cosquilleo en la nariz.
+M: ¡No! ¿Estornudaste?
+N: Empecé. El a... el aaa... Y me quedé ahí. Con la boca abierta. Un cuarto de hora.
+M: ¿Y nadie te ayudó?
+N: Entró una familia. Creyeron que era una escultura. El pequeño dijo: «Qué feo, me encanta».
+M: ¿Y el estornudo?
+N: Sigue dentro, {m}. Vivo con él. Hablemos bajito.
+@ charla c19 amistad=1
+N: Ayer se te cayó un pelito del pompón en mi alfombra.
+M: ¡Uy, perdón! ¿Lo barriste?
+N: ¿Barrerlo? Lleva número. «Fragmento de {m}, hallado en contexto doméstico».
+? ¿Quieres otro?
+N: ¡No te lo arranques! Se espera a que caiga. El buen coleccionismo consiste en esperar debajo.
+? ¿Tienes de los demás vecinos?
+N: De Moppo, tres. Me los dio él mismo, en un cofre, con una carta explicando su importancia.
+@ charla c20 amistad=2 cuando=otono
+N: Me propuse catalogar las hojas caídas. Todas. No hay dos iguales, así que era justo.
+M: ¿Cuántas llevas?
+N: Paré en la cuatrocientos doce. Sopló el viento y me devolvió la uno.
+? ¿Cuál es la más bonita?
+N: La doscientos seis. Tiene un mordisquito de oruga en forma de sonrisa. Le he hecho un marco.
+? ¿Y si saltamos en el montón?
+N: ¿Saltar? ¿En el archivo? ... ¿De qué lado se salta? Sujétame el monóculo. Rápido.
+@ charla c21 amistad=2
+N: Tengo que contarte un escándalo. El jarrón milenario de la sala dos es falso.
+M: ¿Cómo lo sabes?
+N: Se me ocurrió darle la vuelta. Por debajo pone: «Hecho con cariño, no meter en el horno».
+? ¿Lo vas a quitar?
+N: Iba a hacerlo. Pero alguien fingió mil años en una tarde. Eso exige oficio. Se queda.
+? ¿Y quién lo hizo?
+N: Tengo mis sospechas. Momimo se puso a silbar muy fuerte cuando pregunté.
+? ¿Cambiarás la etiqueta?
+N: «Falsificación auténtica». He dormido como un tronco desde entonces.
+@ charla c22 amistad=2
+N: {m}, he abierto el arcón de la subasta. El de «contenido: se ignora».
+M: ¿Y qué era? ¿Una corona? ¿Un calcetín?
+N: Otra caja. Con una nota: «Yo tampoco pude resistirme. Suerte».
+M: ¿Y dentro de esa caja?
+N: Otra. Y otra nota, de otra letra. Van cinco dueños, cinco curiosos y cinco cajas.
+M: ¿Y la última?
+N: No la he abierto. He puesto mi nota y he cerrado todo. Alguien tendrá un día estupendo.
+@ charla c23 amistad=2
+N: Anoche soñé que estaba expuesto. Yo. En una vitrina. Con una luz muy favorecedora.
+M: ¿Y te gustaba?
+N: Al principio, muchísimo. Luego me picó la espalda. Y ahí no hay espacio para rascarse.
+? ¿Qué ponía tu etiqueta?
+N: ¡No alcanzaba a leerla! Se la pregunté a una niña. Me dijo: «Señor bajito, no tocar».
+? ¿Fue alguien a verte?
+N: Tú. Pegaste la nariz al cristal y dejaste un cerco. Me desperté buscando un paño.
+@ charla c24 amistad=2
+N: Pukla me ha invitado a un pícnic. En el campo. Con hierba. Sentados en ella.
+M: ¡Qué divertido!
+N: He preparado un mantel, un mantel para el mantel y un plano de evacuación.
+? Lo importante es la comida
+N: Pukla lleva doce fiambreras. Le he pedido que las rotule. Me ha dado un cucharazo.
+? ¿Y si te ensucias?
+N: He pensado en ello con los ojos cerrados. He llegado hasta la rodilla. Es un progreso.
+? ¡Voy contigo!
+N: ¿Sí? Entonces guardo el plano. Bueno, lo llevo doblado, pero en otro bolsillo.
+@ charla c25 amistad=3
+N: Prométeme que no se lo dirás a nadie. He encontrado una pelusa... y no la he barrido.
+M: ¿Tú? ¿Te encuentras bien?
+N: Estaba bajo la cama. Redonda. Me miraba. No tiene ojos, pero me miraba. Se llama Bruma.
+? ¿Puedo conocerla?
+N: Está bajo esta campana de cristal. Acércate sin hacer viento. Bruma, saluda. ... Es tímida.
+? ¿Ya no te da miedo el polvo?
+N: El polvo en general, espantosamente. Bruma en particular, no. A Bruma le leo.
+? ¿Y si crece?
+N: Ya he comprado una campana más grande. Llevo la cuenta de todo, menos de mi cordura.
+@ charla c26 amistad=3
+N: Ha llegado carta de un museo inmenso de la ciudad. Quieren llevarse mi colección entera.
+M: ¿Entera? ¿Y tú también te irías?
+N: Con despacho, chimenea y cuarenta salas sin una mota. Me hablan de usted en cada línea.
+? No te vayas, por favor
+N: He contestado esta mañana. Una sola palabra, y bien grande. Me sobró muchísimo papel.
+? ¿Te hacía ilusión?
+N: Un ratito. Luego leí la lista. Habían tachado la cuchara torcida. Y la hebilla. Qué gente.
+@ charla c27 amistad=3 cuando=invierno
+N: Esta mañana mi estatua tenía una bufanda. A rayas. Yo no se la puse.
+M: ¡Le queda muy bien! ¿Has investigado?
+N: Punto prieto, lana buena, una miga de empanada y hollín en el borde. No diré más.
+M: Entonces, ¿sabes quién...?
+N: He escrito: «Bufanda, autoría anónima». Un buen experto también sabe cuándo callarse.
+M: ¿Y ya está?
+N: He dejado una bandeja de empanadillas junto a la estatua. Anónimas, por supuesto.
+@ charla c28 amistad=4
+N: Toma el monóculo. Póntelo. Mira aquella esquina y dime qué notas.
+M: Pues... se ve igual que sin él.
+N: Es cristal de ventana. No aumenta nada. Lo compré para parecer alguien que entiende.
+M: ¿Y entonces ves bien sin monóculo?
+N: Fatal. Pero del otro ojo. Me di cuenta cuando ya tenía el cordón y todo a juego.
+? ¿Por qué no te lo cambias?
+N: ¿De lado? ¿Después de veinte años? Pensarían que soy mi hermano. Y ese nunca paga la entrada.
+? Pero tú sí que entiendes
+N: Ahora sí. Al principio, no. Al principio me lo quitaba para mirar las cosas de verdad.
+@ charla c29 amistad=4
+N: Estoy escribiendo el gran catálogo del museo. Seiscientas páginas. Tú sales en la noventa.
+M: ¿Yo? ¿Al lado de qué?
+N: Entre un farol y un tambor. Puse: «{m}. Suele llegar a la hora del té». Me falta una línea.
+? Pon que me gustan las galletas
+N: «Consume galletas sin dejar migas». Es mentira, {m}. Pero la historia será amable contigo.
+? Pon que somos buena compañía
+N: ... Ya está. Con tinta. La página noventa se queda un rato abierta, hasta que seque.
+? ¿Puedo dibujar algo?
+N: ¿En el original? Toma. Ahí. Vaya... ¿Soy yo? Me has puesto el monóculo en la oreja. Se queda.
+@ charla c30 amistad=5
+N: Este es el primer libro de visitas. Ábrelo. Lee las firmas.
+M: Don Anselmo. La marquesa de Allá. Un tal Pepón... Todos hacen igual la letra e.
+N: Son todas mías. Cuarenta y tres. El primer invierno no vino nadie, y cada tarde firmaba una.
+N: Se posaba el polvo en el pomo, {m}. Ni una pata lo tocaba. Desde entonces no lo soporto.
+? ¿Y quién firmó de verdad?
+N: Aquí, la cuarenta y cuatro: una mancha de mermelada. Mogtaro. Buscaba su casa.
+? Quiero firmar yo también
+N: Tengo la pluma preparada desde que te conozco. Aquí. Aprieta. Que se note en la hoja de debajo.
+@ historia 1 inicio
+N: Detente ahí, {m}. ¿Qué ves en el centro de la sala?
+M: Una vitrina vacía. Muy limpia.
+N: Vacía desde que abrí. A las visitas les digo que la pieza está de gira.
+M: ¿Y está de gira?
+N: No existe. Nada me ha parecido digno de ese cojín. Y mi piedra... en fin. Es una piedra.
+N: Dona piezas al museo, te lo ruego. Rodeado de cosas buenas, quizá vea cuál falta.
+@ historia 1 espera
+- La vitrina central continúa «de gira». Dona alguna pieza más y pensaremos juntos.
+- Necesito más piezas alrededor para ver bien ese hueco. Los huecos también se miran.
+@ historia 1 fin
+N: Exquisitas. Las he limpiado dos veces cada una, y una tercera por puro vicio.
+M: ¿Alguna va a la vitrina del centro?
+N: Las probé todas. El cojín sigue con cara de esperar a otro.
+N: Pero al mover una peana ha aparecido esto: un trocito de roca con unas rayitas.
+M: ¡Parecen arrugas!
+N: Un fósil, {m}. Con el borde roto. Y donde hay un borde roto, hay otro pedazo echándolo de menos.
+? Moppo la dejó ahí porque hacía bonito.
+N: ¿Moppo? ¿Criterio estético? Acabo de tener que sentarme. Le invitaré a una visita guiada. De una hora. Dos.
+? Hay que encontrar el otro pedazo.
+N: «Hay que». Qué bien suena en plural. Toma esto, es lo que barrí de la peana. Barrido con mucho cuidado.
+@ historia 2 inicio
+N: No he dormido. He medido el fragmento con regla, con compás y con una zanahoria.
+N: Moppo removió tierra por todo el pueblo para sus bancos. El resto debe de andar por ahí.
+M: ¿Y qué bicho era?
+N: Un monstruo, sin duda. Garras, colmillos, mal despertar. Ya he encargado una barandilla.
+M: ¿Y si era pequeñito?
+N: Busca los trozos del fósil por el pueblo y saldremos de dudas. Sin soplarles, por favor.
+@ historia 2 espera
+- ¿Más trozos del fósil? ¿Aún no? Mira por el suelo del pueblo, donde nadie mira.
+- He dejado sitio en la mesa para los pedazos que faltan. Mucho sitio. Era un monstruo enorme.
+@ historia 2 fin
+N: Encajan. ¡Kupo, encajan todos! Ese, arriba. Ese, un pelo a la izquierda...
+M: No tiene colmillos. Ni garras.
+N: No. Es una patita cerrada. De moogle, {m}. Más pequeña que la tuya.
+M: ¡Está agarrando algo!
+N: Con todas sus fuerzas. Pero lo que hay en el puño también es piedra y no distingo qué es.
+N: Anula la barandilla. Y acércame esa silla. Esa no. Da igual. Esa.
+? Lo que agarra tiene que ser importante.
+N: ¿Verdad que sí? Nadie aprieta así una cosa cualquiera. O a lo mejor la importancia se la dio apretando.
+? ¿Le da miedo que la sueltes?
+N: Pues mira, a mí también me lo daría. Voy a acercarle la lámpara. Para que no esté a oscuras. Toma, por preguntar.
+@ historia 3 inicio
+N: He mirado ese puño hasta que se me ha quedado marcado el monóculo.
+N: ¿Qué apretaría así un moogle de hace miles de años? ¿Una joya? ¿Una llave?
+M: ¿La última galleta?
+N: Mogferro ha dicho lo mismo, y con lágrimas en los ojos.
+N: Necesito comparar. Dona más piezas al museo y las iré poniendo a su lado, una por una.
+M: ¿Y si era una tontería?
+N: Mira esos deditos. Para quien los cerró, no lo era.
+@ historia 3 espera
+- Sigo comparando el puño con todo. Dona más piezas, que ya he llegado a los cubiertos.
+- No es una llave. No es un dado. Tampoco un rábano. Tráeme más piezas, {m}.
+@ historia 3 fin
+N: Siéntate. He comparado el puño con cada pieza que has traído. Ninguna encajaba.
+M: Oh... ¿Entonces no lo sabremos nunca?
+N: Anoche, por no dejar una casilla en blanco, le acerqué mi piedra. La primera.
+M: ¿Y...?
+N: Iguales. Un guijarro, {m}. Gris. Del camino. Lo más corriente del mundo.
+N: Lo recogió alguien pequeño y no lo soltó jamás. Disculpa. Se me ha empañado el monóculo. Por dentro.
+? Pukla lo sabía. Era algo encontrado sin ayuda.
+N: Tiene más ojo que mi lupa. Le llevaré una silla cómoda para cuando venga. Y no miraré si trae harina en los pies.
+? Entonces tu piedra también es de museo.
+N: ¿Mi...? No. Es una piedra. Gris. La recogí el día que... ... Toma. Vete un momento. Vuelve luego. Se me ha metido algo en el monóculo.
+@ historia 4 inicio
+N: Decidido. La vitrina del centro se abre al público, y ya sé quién va en ella.
+M: ¿La patita?
+N: El primer coleccionista de la historia. No puedo recibirle con las baldas a medias.
+N: Quiero que vea una colección entera. Sin un hueco. Él lo entendería mejor que nadie.
+M: ¿Y la etiqueta?
+N: Veintitrés borradores, todos demasiado largos. Completa una colección y te enseño el bueno.
+@ historia 4 espera
+- Falta completar una colección. El invitado de honor lleva miles de años esperando, pero yo no sé.
+- He planchado el cojín del centro cuatro veces. Una colección completa, {m}, y abrimos.
+@ historia 4 fin
+N: Ni un hueco. He recorrido la balda con el dedo y he temblado de gusto. Ven. Ya puedes mirar.
+M: La patita... ¡Y al lado está tu piedra! ¡En el cojín!
+N: Lee la etiqueta. En voz alta, si haces el favor.
+M: «Dos piedras normales. Las primeras».
+N: Ayer un crío pegó la cara al cristal, salió corriendo y volvió con un guijarro en la pata.
+N: No le pedí que se sacudiera los pies. Ni me di cuenta, kupo.
+N: Toma, {m}. Es de mi estante privado. Va sin etiqueta. Esa la escribes tú.
+? Yo escribiría: «Encontrada andando con Relikupo».
+N: ... No cabe una fecha. Ni un número. Ni falta que hace. Es la mejor etiqueta del museo y no es mía.
+? ¿Puedo traerte yo otra piedra?
+N: Puedes traerme todas las que quieras. Grises, por favor. De las corrientes. Toma, para bolsillos más grandes.
+
+@ historia 1 paso 2
+N: Tres piezas nuevas. Permíteme un momento de emoción contenida. ... Ya.
+N: Y aun así, el hueco sigue ahí. He pensado que quizá la pieza que falta no haya entrado nunca. Quizá ya estaba.
+M: ¿Debajo del museo?
+N: Pregunta a Moppo qué había en este solar. Yo no puedo: la última vez me enseñó los planos durante cinco horas.
+
+@ historia 1 habla 2
+N: ¿El solar del museo? ¡Uy! Ahí no había nada. Hierba. Y un montón de piedras que apartamos para plantar mis bancos.
+M: ¿Y qué hicisteis con ellas?
+N: Las repartí por ahí. Con mucho criterio. Con el pie. ¿Por qué? ¿Eran importantes? ¡No me digas que eran importantes!
+N: Dile a Relikupo que debajo de la peana grande quedó una con rayitas. La dejé porque me pareció que hacía bonito.
+
+@ historia 1 eco
+- Le hice a Moppo la visita guiada. Aplaudió en cada sala. Incluso en la del extintor.
+- Dijiste «hay que encontrarlo», en plural. Llevo años hablando en singular, {m}. Resulta que es incomodísimo.
+
+@ historia 2 paso 2
+N: Seis pedazos con el mío. Tengo pinzas, tengo pincel y tengo las patas hechas un flan.
+M: ¿Lo intento yo?
+N: Te lo ruego. En la mesa, sin apretar. Yo me pondré de espaldas y sufriré en silencio.
+
+@ historia 2 eco
+- «La importancia se la dio apretando». Lo escribí en un papel. Es la primera etiqueta que me sale sin pensar.
+- Le dejo la lámpara encendida por la noche. A la patita. No figura en ningún protocolo de conservación.
+
+@ historia 3 paso 2
+N: Doce comparaciones, doce fracasos. No es joya, ni herramienta, ni cubierto. Me faltan conocimientos prácticos.
+N: Necesito a alguien que haya visto muchos puños pequeños cerrados. Pukla ha criado a medio pueblo. ¿Le preguntas?
+
+@ historia 3 habla 2
+N: ¿Un puñito así, cerrado del todo? Uy, eso me lo sé. No es comida. La comida te la enseñan antes de comérsela.
+M: ¿Y entonces?
+N: Cuando aprietan así es una tontería, {m}. Un botón. Una castaña. Un chinarro del camino.
+N: Algo que han encontrado solos y que es suyo. Prueba a quitárselo y verás qué museo monta.
+
+@ historia 3 eco
+- Pukla ya tiene su silla en la sala dos. Vino con harina. He puesto un cordón alrededor de las huellas. Son buenas.
+- He sacado mi piedra del cajón. La tengo en la mesa. La miro mientras ceno. Por ahora no hablamos, {m}.
+
+@ historia 4 paso 2
+N: Una colección completa. ... Discúlpame. Necesito mirarla otra vez. Y otra.
+N: Mañana abro la vitrina y debo decir unas palabras. Las tengo escritas, pero las he movido tanto que ya no sé cómo iban.
+M: ¿Las ordenamos?
+N: Con guantes, {m}. Es broma. Es la primera que hago. Ordénalas.
+
+@ historia 4 orden
+- «Vecinos: gracias por sacudirse los pies.»
+- «Llevo años enseñando una vitrina vacía.»
+- «Les decía que la pieza estaba de gira. Mentía.»
+- «Buscaba algo digno, y resultó que era algo querido.»
+- «Pueden acercarse. Pueden incluso respirar encima.»
+
+@ historia 4 eco
+- «Encontrada andando con Relikupo». Los visitantes preguntan quién es Relikupo. Les digo que un amigo de {m}.
+- Ya tengo una balda de guijarros traídos por los pequeños. Todos iguales. Todos distintos. Un horror. Me encanta.
+
+@ recado_rastro
+- {o}. Ausente de su cojín. Observo pisadas en dirección a la calle. Sigue el rastro, {m}, y no pises las pruebas.
+- Han sustraído {o}. Mantengo la calma. ¿Ves cómo la mantengo? Las huellas, {m}. ¡Las huellas!
+
+@ recado_reparar
+- Un bien del patrimonio está roto en plena vía pública. Requiere {c} y alguien con buen pulso. No me mires a mí.
+- He visto algo partido en la calle y he tenido que volver a casa a tumbarme. Llévale {c}, por favor.
+
+@ recado_esconder
+- Tres pequeños han entrado, han salido y se han escondido. He revisado las urnas. Dos veces. Búscalos fuera.
+- Me han nombrado «el que la liga». Desconozco el cargo. Encuentra a los tres pequeños y recupera mi dignidad.
+
+@ recado_caliente
+- Té para {v}, a la temperatura correcta. La temperatura correcta dura muy poco. Como todo lo correcto. Ve.
+- He preparado una crema para {v}. Caliente es del siglo de oro. Fría es prehistoria. No te entretengas, {m}.
+
+@ recado_trueque
+- {v} posee una pieza que busco desde hace años y la cede por {c}. Es un disparate. Ve antes de que lo piense mejor.
+- Un intercambio entre coleccionistas: {c} por lo que te dé {v}. Envuélvelo. Y no me cuentes si se ha caído.
+
+@ testigo
+- Tengo por norma fijarme en los detalles, {m}. Es una condena. Escucha.
+- Lo observé con el monóculo. Y luego sin él, para contrastar.
+
+@ confiesa
+- Admito la autoría. Dejé la escena limpia, clasificada y con luz indirecta. Es superior a mis fuerzas.
+- Fui yo. Pensé en dejar una etiqueta explicativa, pero me pareció contraproducente.
+
+@ niega
+- ¿Yo? Me ofende. Habría dejado un recibo.
+- Imposible. Estaba quitando el polvo. A otro polvo. Es un trabajo sin horario, {m}.
+
+@ caso 2 inicio
+N: {m}. Respira hondo, que yo no puedo. Alguien ha cambiado las etiquetas del museo. Todas.
+M: ¿Las ha roto?
+N: Peor. Las ha mejorado. Donde ponía «Vasija, periodo tardío» ahora pone «Aquí bebía alguien que tenía sed».
+N: ¡Y los visitantes se paran a leerlas! ¡Sonríen! ¡En MI sala de cerámica!
+N: Quiero un nombre. No sé si para denunciarlo o para contratarlo. Averígualo, te lo ruego.
+
+@ caso 2 fin
+N: ¿Porque viste a un pequeño bostezar delante de una vasija? ¿Y te dio pena la vasija?
+N: ... A mí también me la daba. Llevo años dándole los periodos y nunca le di una historia.
+N: Se quedan. Todas. La de «sed» la voy a enmarcar. Toma, {m}. Y cierra la puerta despacio, que quiero releerlas.
+@ historia termas 1
+N: Permíteme que pula el monóculo... Se ha empañado. Lo pulo otra vez... Empañado.
+M: ¿Y si te lo quitas?
+N: ¿Quitármelo? ¿Y quién miraría las cosas con el debido respeto?
+M: Yo miro por los dos.
+N: Qué oferta tan generosa. Acepto. Descríbeme el patito, por favor. Con detalle.
+@ historia termas 2
+N: Esta piedra en la que apoyas la espalda tiene setecientos años.
+M: ¡Perdón, señora piedra!
+N: No te disculpes. Lleva siete siglos esperando que alguien se apoye bien.
+M: ¿Y yo me apoyo bien?
+N: Con mucho criterio. Le pondré una etiqueta: «Piedra, por fin útil».
+@ historia termas 3
+N: He frotado la orilla antes de entrar. Dos veces. Por si acaso.
+M: ¡Pero si aquí se viene a descansar!
+N: Frotar me descansa. Cada cual tiene sus termas, {m}.
+M: ¿Y ahora qué haces?
+N: Nada. Mira. No estoy haciendo nada. ... ¿Eso de ahí es una pelusa?
+@ termas
+- Agua, siglo presente, excelente estado de conservación.
+- Por favor, no salpiques la pieza de la derecha. La pieza de la derecha soy yo.
+- Me siento como un jarrón recién lavado. Es la mejor sensación que conozco.
+- La capibara es, posiblemente, anterior al pueblo. No me atrevo a preguntarle.
+- He doblado todas las toallas por fecha de fabricación.
+- Diez minutos más. Las antigüedades necesitamos remojo.
+@ charla c31 cuando=termas
+N: ¿Sabías, {m}, que en las termas aparecen objetos perdidos muy notables?
+M: ¿Tesoros?
+N: Un calcetín. Dos horquillas. Un poema de Momimo, por suerte ilegible.
+? ¿Y los vas a exponer?
+N: El calcetín, sí. «Prenda de baño, autor distraído, pareja en paradero desconocido».
+? El calcetín es de Kupalo
+N: Lo sé. Se lo he devuelto cuatro veces. Ya es una exposición itinerante.
+@ charla c32
+N: Las piezas de museo se conservan porque reposan, {m}. Nadie las hace correr.
+M: Yo corro todo el día.
+N: Y así no llegarás a los dos mil años con el esmalte intacto.
+? ¿Cómo se reposa bien?
+N: Luz apagada, manta sin arrugas y nadie dando golpecitos en el cristal.
+? Yo no quiero estar en una vitrina
+N: No hace falta. Con una siesta al día se te conserva igual. Y puedes salir a merendar.
+@ historia picnic 1
+N: Traigo un mantel de respeto para poner debajo del mantel. Por si se mancha.
+M: ¿Y si se mancha el de debajo?
+N: Traigo otro. Y una mantita para que el tercero no coja frío.
+M: ¡Relikupo!
+N: Tienes razón. Vivamos peligrosamente. Sírveme con salsa.
+@ historia picnic 2
+N: En esta misma hierba almorzó una reina, {m}. Hace cuatrocientos años.
+M: ¿Y qué comió?
+N: Un bocadillo. Está documentado. Se dejó las cortezas.
+M: ¡Las cortezas! ¿Y las tienes?
+N: Vitrina seis. No se las enseño a cualquiera. A ti, sí.
+@ picnic
+- Me ha caído una miga en el chaleco. Mantengamos la calma. Mantengamos la calma.
+- Un pícnic es un museo que se come. Admirable concepto.
+- Ese plato tiene una grieta finísima. Le da mucha personalidad.
+- He contado los hilos del mantel. Es bueno. Podemos apoyarnos.
+@ historia hoguera 1
+N: En mi tienda hay un reloj parado a las tres y diez. Un día, de madrugada, lo oí andar.
+M: ¿Qué hora era?
+N: Las tres y diez, naturalmente. Hizo tic. Y luego, tac. Y se paró otra vez.
+M: ¿Solo un segundo?
+N: Un segundo cada noche. Ahorra, el pobre. Lleva así ciento doce años.
+M: ¿Y para qué ahorra?
+N: Eso me gusta pensar: para el día en que alguien necesite un segundo más.
+@ historia hoguera 2
+N: Compré un espejo antiguo. Precioso. Pero el reflejo llegaba un poco tarde.
+M: ¿Cómo que tarde?
+N: Yo levantaba la mano. Y él... al ratito. Un día sonreí, y él no.
+M: ¡Ay, ay, ay!
+N: Me acerqué. Se acercó. Y le vi una manchita en la nariz. ¡Se la limpié!
+N: Era polvo del cristal. Sonrió enseguida. Solo quería que lo limpiaran bien.
+@ hoguera
+- Procuro que el humo no toque el chaleco. El chaleco procura lo mismo.
+- Esta leña tiene unos ochenta años. Se despide con mucha elegancia.
+- Una nube tostada por los cuatro lados. Es una pieza de museo efímera.
+- Los cuentos son la única antigüedad que mejora al manosearla.

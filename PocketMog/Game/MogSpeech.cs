@@ -157,7 +157,7 @@ public sealed class MogSpeech
         if (pet.Sleeping)
         {
             if (rng.Next(3) == 0)
-                Say("sleeptalk", pet, now);
+                Say(sim.Cuddles && sim.Garden.ButlerTarget < 0 && rng.Next(3) > 0 ? "sleeptalk_paissa" : "sleeptalk", pet, now);
             return;
         }
 

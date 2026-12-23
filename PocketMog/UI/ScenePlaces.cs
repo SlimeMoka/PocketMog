@@ -409,7 +409,18 @@ public static partial class ScenePainter
             // ---------- Ciudad del bosque ----------
             case "gridania":
                 Sky(c, Vg.Col(146, 206, 230), Vg.Col(228, 244, 226));
-                for (var i = 0; i < 9; i++)
+                for (var i = 0; i < 12 && Vg.Fine; i++)
+                    DistantTree(c, (i + 0.3f + (Rnd(i, 311) * 0.5f)) * w / 11, F + 2, 60 + (Rnd(i, 313) * 34), 24 + (Rnd(i, 315) * 8), Vg.Mix(Vg.Col(204, 230, 212), Vg.Col(130, 180, 142), 0.35f + (Rnd(i, 317) * 0.3f)), i);
+                for (var i = 0; i < 7 && Vg.Fine; i++)
+                {
+                    var far = Vg.Mix(Vg.Col(190, 220, 200), Vg.Col(120, 160, 130), 0.5f + (Rnd(i) * 0.3f));
+                    var x = (i + 0.2f + (Rnd(i, 319) * 0.6f)) * w / 6.6f;
+                    var r = 6 + (Rnd(i, 321) * 5);
+                    vg.Fan(new Vector2(x, F * 0.5f), new Vector2[] { new(x - r, -4), new(x + r, -4), new(x + (r * 0.8f), F * 0.6f), new(x + (r * 1.2f), F - 14), new(x + (r * 2.3f), F + 3), new(x - (r * 2.3f), F + 3), new(x - (r * 1.2f), F - 14), new(x - (r * 0.8f), F * 0.6f) }, far);
+                    vg.Stroke(x - (r * 0.4f), 0, x - (r * 0.2f), F * 0.5f, x - (r * 0.6f), F - 8, Vg.WithAlpha(Vg.Lighten(far, 0.4f), 0.6f), r * 0.34f, 0.5f);
+                }
+
+                for (var i = 0; i < 9 && !Vg.Fine; i++)
                     vg.Rect((i * w / 8) - 7, 0, (i * w / 8) + 6 + (i % 3 * 3), F, Vg.Mix(Vg.Col(190, 220, 200), Vg.Col(120, 160, 130), 0.4f + (Rnd(i) * 0.25f)));
                 if (!b)
                 {

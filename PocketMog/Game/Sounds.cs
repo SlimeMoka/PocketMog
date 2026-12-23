@@ -44,6 +44,8 @@ public sealed class Sounds : IDisposable
     private readonly Random rng = new();
     private GCHandle playing;
     private DateTime lastPlayed = DateTime.MinValue;
+    private DateTime busyUntil = DateTime.MinValue;
+    private bool chatting;
 
     public Sounds(Configuration config, IPluginLog log)
     {
@@ -140,6 +142,60 @@ public sealed class Sounds : IDisposable
         }
     }
 
+    /// <summary>La voz de un animal de la granja, el perro o el tractor (ver <see cref="FarmVoice"/>). De fondo suena más bajito y nunca corta a otro sonido.</summary>
+    public void PlayFarm(string id, bool soft = false, float level = 1, bool now = false)
+    {
+        if (!config.Sounds || config.SoundVolume <= 0 || !Plugin.InGame)
+            return;
+        var quiet = (DateTime.UtcNow - lastPlayed).TotalSeconds;
+        if (!now && quiet < (soft ? 1.05 : 0.25))
+            return;
+        try
+        {
+            PlayWav(FarmVoice.Render(id, config.SoundVolume / 100f * (soft ? 0.32f : 0.85f) * level, rng));
+            lastPlayed = DateTime.UtcNow;
+        }
+        catch (Exception ex)
+        {
+            log.Warning(ex, $"No se pudo reproducir la voz {id}");
+        }
+    }
+
+    /// <summary>
+    /// Un vecino dice <paramref name="text"/> con su propia voz (ver <see cref="NeighborVoice"/>), durante <paramref name="seconds"/> segundos como mucho.
+    /// </summary>
+    public void PlayNeighbor(string id, string text, float seconds = NeighborVoice.Longest, bool force = false)
+    {
+        if (!config.Sounds || (!config.NeighborVoices && !force) || config.SoundVolume <= 0 || !Plugin.InGame)
+            return;
+        try
+        {
+            if (NeighborVoice.Render(id, text, seconds, config.SoundVolume / 100f * 0.8f, rng) is not { } wav)
+                return;
+            PlayWav(wav);
+            lastPlayed = DateTime.UtcNow;
+            chatting = true;
+        }
+        catch (Exception ex)
+        {
+            log.Warning(ex, $"No se pudo reproducir la voz de {id}");
+        }
+    }
+
+    /// <summary>Calla al vecino que esté hablando (se ha pasado de página o cerrado la charla).</summary>
+    public void Hush()
+    {
+        if (!chatting)
+            return;
+        chatting = false;
+        if (busyUntil > DateTime.UtcNow)
+            PlaySound(IntPtr.Zero, IntPtr.Zero, 0);
+        busyUntil = DateTime.MinValue;
+    }
+
+    /// <summary>Todavía suena algo que no es la voz de un vecino.</summary>
+    public bool Busy => !chatting && DateTime.UtcNow < busyUntil;
+
     /// <summary>El «¿mm-pi?» del tomberi de la guarida: grave, corto y con la punta hacia arriba, como una pregunta.</summary>
     public void PlayTonberry()
     {
@@ -197,6 +253,8 @@ public sealed class Sounds : IDisposable
     /// </summary>
     private void PlayWav(byte[] wav)
     {
+        chatting = false;
+        busyUntil = DateTime.UtcNow.AddSeconds((wav.Length - 44) / 2f / KupoVoice.Rate);
         var handle = GCHandle.Alloc(wav, GCHandleType.Pinned);
         PlaySound(handle.AddrOfPinnedObject(), IntPtr.Zero, SndMemory | SndAsync | SndNoDefault);
         if (playing.IsAllocated)

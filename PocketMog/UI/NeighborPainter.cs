@@ -27,6 +27,8 @@ public static class NeighborPainter
         "moppo" => (Vg.Col(246, 232, 214), Vg.Col(184, 72, 92)),
         "mogferro" => (Vg.Col(96, 76, 84), Vg.Col(120, 102, 104)),
         "relikupo" => (Vg.Col(108, 132, 142), Vg.Col(172, 124, 92)),
+        SeaCatalog.Sailor => (Vg.Col(150, 210, 236), Vg.Col(190, 142, 98)),
+        SeaCatalog.Nurse => (Vg.Col(255, 218, 206), Vg.Col(246, 226, 204)),
         _ => (Vg.Col(206, 196, 226), Vg.Col(176, 156, 196)),
     };
 
@@ -50,12 +52,100 @@ public static class NeighborPainter
             case "moppo": Palace(v, t); break;
             case "mogferro": Forge(v, t); break;
             case "relikupo": Museum(v, t); break;
+            case SeaCatalog.Sailor: Quay(v, t); break;
+            case SeaCatalog.Nurse: Infirmary(v, t); break;
         }
 
         v.Ellipse(0, 1, 27, 4, Vg.WithAlpha(Vg.Darken(floor, 0.6f), 0.4f));
     }
 
     // ---------------- Rincones ----------------
+
+    /// <summary>El muelle, con el mar detrás y la barca a lo lejos.</summary>
+    private static void Quay(Vg v, float t)
+    {
+        for (var i = 0; i < 3; i++)
+            v.Ellipse(-34 + (i * 32) + (MathF.Sin((t * 0.2f) + i) * 5), -112 + (i % 2 * 13), 15, 4.6f, Vg.Col(255, 255, 255, 220));
+        for (var i = 0; i < 7; i++)
+        {
+            var y = -62 + (i * 6.8f);
+            v.Rect(-Half, y, Half, y + 7.4f, Vg.Mix(Vg.Col(112, 200, 222), Vg.Col(50, 132, 184), i / 6f));
+        }
+
+        for (var i = 0; i < 11; i++)
+        {
+            var (x, y) = (-Half + (((i * 0.618f) % 1) * Half * 2), -56 + (i * 3.6f));
+            v.Curve(x - 6, y, x, y - 2.4f + MathF.Sin(t + i), x + 6, y, Vg.Col(255, 255, 255, 170), 1.3f);
+        }
+
+        BoatPainter.Whole(v.At(new Vector2(-35, -57 + MathF.Sin(t * 1.2f)), MathF.Sin(t) * 0.03f, 0.27f), BoatLook.Plain, 4, t, 0.9f);
+        foreach (var x in new[] { -47f, 46f })
+        {
+            Craft.Wood(v, x - 4.4f, -48, x + 4.4f, -13, Craft.Walnut, 1.6f, true, 1.3f);
+            v.Ellipse(x, -48, 4.4f, 1.8f, Vg.Lighten(Craft.Walnut, 0.24f), Craft.L, 1);
+        }
+
+        v.Curve(-47, -40, 0, -27, 46, -40, Craft.L, 3.6f);
+        v.Curve(-47, -40, 0, -27, 46, -40, Vg.Col(236, 214, 170), 2.2f);
+        BoatPainter.Gull(v.At(new Vector2(44, -49), 0, 0.5f), t, false, false);
+    }
+
+    /// <summary>La consulta: nácar, un estante de frascos y una perla encendida.</summary>
+    private static void Infirmary(Vg v, float t)
+    {
+        for (var k = 0; k < 5; k++)
+            v.Arc(k * 6, -20, 92 - (k * 17), 104 - (k * 19), MathF.PI, MathF.Tau, Vg.WithAlpha(k % 2 == 0 ? Vg.Col(246, 160, 156) : Craft.White, 0.7f), 7);
+        Craft.Wood(v, -52, -84, -16, -80, Vg.Col(246, 190, 170), 1, false, 1.1f);
+        foreach (var (x, col) in new[] { (-46f, Vg.Col(240, 110, 120)), (-34f, Vg.Col(120, 190, 230)), (-22f, Vg.Col(150, 214, 150)) })
+        {
+            v.Fan(new Vector2(x, -88), Craft.Soft(new(x - 5, -85), new(x - 4, -92), new(x - 1.6f, -95), new(x + 1.6f, -95), new(x + 4, -92), new(x + 5, -85)), col, Craft.L, 1.1f);
+            Craft.Round(v, x - 2, -99, x + 2, -94, 0.8f, Craft.Oak, Craft.L, 0.9f);
+            v.Ellipse(x - 1.8f, -89, 1, 2, Vg.Col(255, 255, 255, 200));
+        }
+
+        ScenePainter.Coral(v.At(new Vector2(44, -14), 0, 0.9f), Vg.Col(246, 130, 130), 2, t);
+        v.Line(38, -124, 38, -108, Vg.Col(232, 208, 160), 1.6f);
+        v.Soft(38, -102, 20, 20, Vg.Col(255, 246, 214), 0.8f, 0.1f);
+        v.Circle(38, -102, 6, Vg.Col(255, 252, 244), Vg.Col(206, 170, 190), 1.1f);
+        for (var i = 0; i < 5; i++)
+            v.Star(-40 + (((i * 0.618f) % 1) * 80), -118 + (i * 9), 2.2f * MathF.Max(0, MathF.Sin((t * 1.4f) + (i * 2))), Craft.White, i);
+    }
+
+    /// <summary>Chaquetón de marinero: cuello ancho, doble botonadura de latón y camiseta a rayas.</summary>
+    internal static void PeaCoat(Vg v)
+    {
+        var navy = Vg.Col(48, 78, 126);
+        var dark = Vg.Darken(navy, 0.45f);
+
+        // La camiseta que asoma.
+        Skin(v, Vg.Col(252, 250, 244), 1.1f, new(-8, -35), new(8, -35), new(8, -22), new(0, -8), new(-8, -22));
+        for (var i = 0; i < 5; i++)
+            v.Curve(-7.4f + (i * 0.9f), -31 + (i * 4.2f), 0, -29 + (i * 4.2f), 7.4f - (i * 0.9f), -31 + (i * 4.2f), Vg.Col(70, 130, 190), 1.7f);
+        foreach (var s in new[] { -1, 1 })
+        {
+            Skin(v, navy, 1.5f, new(s * 8, -36), new(s * 14.6f, -32), new(s * 18, -22), new(s * 17.4f, -8), new(s * 14.6f, -2.4f), new(s * 1.4f, -0.6f), new(s * 1.4f, -12), new(s * 5, -24));
+            Skin(v, Vg.Lighten(navy, 0.14f), 1.3f, new(s * 6, -37), new(s * 14, -33.4f), new(s * 15.4f, -26), new(s * 10, -21.4f), new(s * 4.4f, -17), new(s * 7, -27));
+            v.Curve(s * 13, -31, s * 13.6f, -26, s * 7, -21, Vg.Col(255, 246, 226), 1);
+            for (var i = 0; i < 3; i++)
+            {
+                v.Circle(s * 5.6f, -14 + (i * 4.6f), 1.5f, Craft.Gold, dark, 0.8f);
+                v.Circle((s * 5.6f) - 0.4f, -14.4f + (i * 4.6f), 0.5f, Craft.White);
+            }
+
+            Craft.Round(v, (s * 12.4f) - 2.6f, -11.4f, (s * 12.4f) + 2.6f, -9.4f, 0.8f, Vg.Darken(navy, 0.2f), dark, 0.8f);
+        }
+
+        // Pañuelo rojo al cuello.
+        Skin(v, Vg.Col(222, 72, 76), 1.2f, new(-6.4f, -36), new(6.4f, -36), new(3.4f, -30), new(0, -28), new(-3.4f, -30));
+        Skin(v, Vg.Col(222, 72, 76), 1, new(-1.4f, -30), new(1.4f, -30), new(4, -23.4f), new(0, -25), new(-4, -23.4f));
+    }
+
+    /// <summary>El retrato de la enfermera, que no es un moogle. El origen es el suelo.</summary>
+    public static void Nurse(Vg v, float t, bool talk = false)
+    {
+        Behind(v, SeaCatalog.Nurse, t);
+        PaissaPainter.Nurse(v.At(Vector2.Zero, 0, 1.5f), talk, t, false);
+    }
 
     private static void Kitchen(Vg v, float t)
     {
@@ -395,17 +485,52 @@ public static class NeighborPainter
 
     // ---------------- Lo que llevan ----------------
 
-    /// <summary>Cómo coloca las manos para sujetar lo suyo.</summary>
-    public static void Hold(ref MogPose pose, string id, float t)
+    /// <summary>Dónde se le ve: en su retrato (con un yunque pequeño), por la calle o en su fragua (con el yunque de verdad).</summary>
+    public enum Place
     {
+        Portrait,
+        Street,
+        Forge,
+    }
+
+    /// <summary>Dónde da el martillo en el yunque de la fragua, en sus medidas.</summary>
+    private static readonly Vector2 ForgeHit = new(52, -52);
+
+    /// <summary>Cómo coloca las manos para sujetar lo suyo.</summary>
+    public static void Hold(ref MogPose pose, string id, float t, Place place = Place.Portrait)
+    {
+        if (place == Place.Street && (id is "mogferro" or "pomkin" or "relikupo"))
+        {
+            // Por la calle lo llevan más bajo, para no taparse la cara al andar.
+            pose.HandR = id switch { "mogferro" => new Vector2(23, -31), "pomkin" => new Vector2(26, -29), _ => new Vector2(26, -28) };
+            pose.ReachR = 1;
+            return;
+        }
+
         switch (id)
         {
+            case TownMap.Stallkeeper:
+            {
+                // Enseña el género con una mano, y con la otra saluda de vez en cuando.
+                pose.HandR = new Vector2(30, -45 + (MathF.Sin(t * 2.2f) * 2.4f));
+                pose.ReachR = 1;
+                var wave = t % 7;
+                if (wave < 1.8f)
+                {
+                    var k = MathF.Sin(wave / 1.8f * MathF.PI);
+                    pose.HandL = Vector2.Lerp(new Vector2(-22, -28), new Vector2(-29 + (MathF.Sin(t * 13) * 3), -52), MathF.Min(1, k * 2));
+                    pose.ReachL = MathF.Min(1, k * 2);
+                }
+
+                break;
+            }
+
             case "mogferro":
             {
                 // Un martillazo de vez en cuando.
                 var k = (t * 0.55f) % 1;
                 var up = k < 0.5f ? MathF.Sin(k * 2 * MathF.PI) : 0;
-                pose.HandR = new Vector2(25, -30 - (up * 12));
+                pose.HandR = place == Place.Forge ? new Vector2(27, -36 - (up * 18)) : new Vector2(25, -30 - (up * 12));
                 pose.ReachR = 1;
                 break;
             }
@@ -433,12 +558,83 @@ public static class NeighborPainter
         }
     }
 
-    /// <summary>Lo que lleva puesto o en la mano, por delante.</summary>
-    public static void Front(Vg v, MogLook look, MogPose pose, string id, float t)
+    private static void HammerAt(Vg h)
+    {
+        h.Line(0, 9, 0, -17, Craft.L, 5);
+        h.Line(0, 9, 0, -17, Craft.Oak, 3);
+        Craft.Block(h, -9, -25, 9, -14, 1.6f, Steel, 1.5f);
+        Craft.Round(h, -10.6f, -26, -7, -13, 1, Vg.Darken(Steel, 0.14f), Craft.L, 1.2f);
+        Craft.Round(h, 7, -26, 10.6f, -13, 1, Vg.Darken(Steel, 0.14f), Craft.L, 1.2f);
+    }
+
+    /// <summary>Mandil de cuero con peto, bolsillo y remaches: es ropa, así que va con el cuerpo y por debajo de los brazos.</summary>
+    internal static void Apron(Vg v)
+    {
+        var dark = Vg.Darken(Leather, 0.45f);
+        v.Line(-9, -33, -13, -37, dark, 2.6f);
+        v.Line(9, -33, 13, -37, dark, 2.6f);
+        Skin(v, Leather, 1.4f, new(-9.4f, -34), new(9.4f, -34), new(11.4f, -25), new(16, -21), new(15.4f, -9), new(8, -6.4f), new(-8, -6.4f), new(-15.4f, -9), new(-16, -21), new(-11.4f, -25));
+        Craft.Round(v, -7, -19, 7, -10, 1.4f, Vg.Darken(Leather, 0.14f), dark, 1.1f);
+        v.Line(-7, -16.6f, 7, -16.6f, Vg.Lighten(Leather, 0.35f), 1);
+        foreach (var s in new[] { -1, 1 })
+        {
+            v.Circle(s * 8, -32, 1.4f, Craft.Gold, dark, 0.7f);
+            v.Line(s * 14, -20, s * 13.6f, -10, Vg.WithAlpha(Vg.Lighten(Leather, 0.4f), 0.8f), 1);
+        }
+    }
+
+    /// <summary>Chaleco abierto de feriante, con ribete dorado, fajín y su borla.</summary>
+    internal static void Vest(Vg v)
+    {
+        var col = Vg.Col(94, 68, 140);
+        var dark = Vg.Darken(col, 0.45f);
+        foreach (var s in new[] { -1, 1 })
+        {
+            Skin(v, col, 1.4f, new(s * 8, -35), new(s * 14, -31), new(s * 17, -22), new(s * 16.4f, -9), new(s * 7, -7), new(s * 5, -18), new(s * 4.4f, -28));
+            v.Curve(s * 7.6f, -34, s * 3.4f, -24, s * 7, -8, Vg.Darken(Craft.Gold, 0.4f), 2.4f);
+            v.Curve(s * 7.6f, -34, s * 3.4f, -24, s * 7, -8, Craft.Gold, 1.3f);
+            v.Star(s * 11.4f, -23, 2.3f, Vg.Col(255, 232, 150), 0.2f);
+            v.Circle(s * 11.6f, -15.4f, 1, Vg.Col(255, 232, 150));
+        }
+
+        var sash = Vg.Col(206, 62, 78);
+        Skin(v, sash, 1.3f, new(-16.6f, -12), new(0, -9.4f), new(16.6f, -12), new(16, -6.4f), new(0, -3.6f), new(-16, -6.4f));
+        v.Curve(-15, -9, 0, -6, 15, -9, Vg.WithAlpha(dark, 0.6f), 0.9f);
+        Skin(v, sash, 1.2f, new(-9, -7), new(-5.4f, -6.4f), new(-6, 2), new(-10.6f, 1.4f));
+        v.Line(-10.4f, 1.6f, -6, 2, Craft.Gold, 1.6f);
+        v.Circle(-7.4f, -7.4f, 2.5f, Craft.Gold, dark, 0.9f);
+    }
+
+    /// <summary>Lo que va enseñando quien atiende el bazar, por turnos.</summary>
+    private static readonly string[] Shown = { "food_starcandy", "toy_wand", "food_pomcake", "toy_rocket", "food_goldnut" };
+
+    /// <summary>Lo que lleva en la mano, por delante.</summary>
+    public static void Front(Vg v, MogLook look, MogPose pose, string id, float t, Place place = Place.Portrait)
     {
         var (left, right, r) = MogPainter.HandsAt(look, pose);
         switch (id)
         {
+            case TownMap.Stallkeeper:
+            {
+                // Lo que vende, en alto; cada pocos segundos saca otra cosa, con un destello.
+                var turn = t / 6;
+                var u = turn % 1 * 6;
+                var pop = u < 0.35f ? 0.3f + (u / 0.35f * 0.9f) : u < 0.5f ? 1.2f - ((u - 0.35f) / 0.15f * 0.2f) : 1;
+                var e = v.At(right + new Vector2(1, -12), MathF.Sin(t * 2.2f) * 0.1f, 0.72f * pop);
+                ItemPainter.Icon(e, Shown[(int)turn % Shown.Length], t);
+                if (u < 0.6f)
+                {
+                    for (var i = 0; i < 6; i++)
+                    {
+                        var (s, c) = MathF.SinCos(i * MathF.Tau / 6);
+                        v.Star(right.X + (c * (9 + (u * 22))), right.Y - 12 + (s * (9 + (u * 22))), 3.4f * (1 - (u / 0.6f)), Vg.Col(255, 240, 170), u * 2);
+                    }
+                }
+
+                TacklePainter.Fist(v, look, right, r, t);
+                break;
+            }
+
             case "pukla":
             {
                 // Cuchara de palo con un poco de salsa.
@@ -485,46 +681,43 @@ public static class NeighborPainter
 
             case "mogferro":
             {
-                // Mandil de cuero con peto, bolsillo y remaches.
-                var dark = Vg.Darken(Leather, 0.45f);
-                v.Line(-9, -33, -13, -37, dark, 2.6f);
-                v.Line(9, -33, 13, -37, dark, 2.6f);
-                Skin(v, Leather, 1.4f, new(-9.4f, -34), new(9.4f, -34), new(11.4f, -25), new(16, -21), new(15.4f, -9), new(8, -6.4f), new(-8, -6.4f), new(-15.4f, -9), new(-16, -21), new(-11.4f, -25));
-                Craft.Round(v, -7, -19, 7, -10, 1.4f, Vg.Darken(Leather, 0.14f), dark, 1.1f);
-                v.Line(-7, -16.6f, 7, -16.6f, Vg.Lighten(Leather, 0.35f), 1);
-                foreach (var s in new[] { -1, 1 })
+                if (place == Place.Street)
                 {
-                    v.Circle(s * 8, -32, 1.4f, Craft.Gold, dark, 0.7f);
-                    v.Line(s * 14, -20, s * 13.6f, -10, Vg.WithAlpha(Vg.Lighten(Leather, 0.4f), 0.8f), 1);
+                    // De paseo, el martillo al hombro.
+                    var s = v.At(right, 0.5f + pose.Tilt);
+                    HammerAt(s);
+                    TacklePainter.Fist(v, look, right, r, t);
+                    break;
                 }
 
                 // Yunque con una espada al rojo encima.
                 var iron = Vg.Col(116, 122, 142);
+                if (place == Place.Portrait)
+                {
                 Craft.Wood(v, 27, -10, 53, 3, Craft.Oak);
                 v.Ellipse(40, -10, 13, 2.6f, Vg.Lighten(Craft.Oak, 0.24f), Craft.L, 1.2f);
                 Skin(v, iron, 1.5f, new(25, -26), new(31, -30), new(55, -30), new(55, -25), new(47, -22), new(46, -15), new(51, -11), new(29, -11), new(34, -15), new(33, -22));
                 v.Line(32, -28.4f, 53, -28.4f, Vg.Lighten(iron, 0.55f), 1.4f);
+                }
+
                 var k = (t * 0.55f) % 1;
                 var hot = Vg.Mix(Vg.Col(240, 95, 40), Vg.Col(255, 214, 110), 0.5f + (0.5f * MathF.Sin(t * 4)));
-                v.Poly(new Vector2[] { new(28, -34), new(50, -34), new(55, -32), new(50, -30), new(28, -30) }, hot, Vg.Darken(hot, 0.45f), 1.1f);
+                if (place == Place.Portrait)
+                    v.Poly(new Vector2[] { new(28, -34), new(50, -34), new(55, -32), new(50, -30), new(28, -30) }, hot, Vg.Darken(hot, 0.45f), 1.1f);
                 if (k is > 0.5f and < 0.72f)
                 {
                     var f = (k - 0.5f) / 0.22f;
+                    var o = place == Place.Forge ? ForgeHit : new Vector2(38, -34);
                     for (var i = 0; i < 7; i++)
                     {
                         var a = -0.3f - (i * 0.42f);
-                        v.Line(38 + (MathF.Cos(a) * (4 + (f * 12))), -34 + (MathF.Sin(a) * (4 + (f * 12))), 38 + (MathF.Cos(a) * (8 + (f * 15))), -34 + (MathF.Sin(a) * (8 + (f * 15))), Vg.Col(255, 226, 120, (int)(255 * (1 - f))), 1.5f);
+                        v.Line(o.X + (MathF.Cos(a) * (4 + (f * 12))), o.Y + (MathF.Sin(a) * (4 + (f * 12))), o.X + (MathF.Cos(a) * (8 + (f * 15))), o.Y + (MathF.Sin(a) * (8 + (f * 15))), Vg.Col(255, 226, 120, (int)(255 * (1 - f))), 1.5f);
                     }
                 }
 
                 // Martillo.
                 var up = k < 0.5f ? MathF.Sin(k * 2 * MathF.PI) : 0;
-                var h = v.At(right, 0.86f - (up * 0.9f));
-                h.Line(0, 9, 0, -17, Craft.L, 5);
-                h.Line(0, 9, 0, -17, Craft.Oak, 3);
-                Craft.Block(h, -9, -25, 9, -14, 1.6f, Steel, 1.5f);
-                Craft.Round(h, -10.6f, -26, -7, -13, 1, Vg.Darken(Steel, 0.14f), Craft.L, 1.2f);
-                Craft.Round(h, 7, -26, 10.6f, -13, 1, Vg.Darken(Steel, 0.14f), Craft.L, 1.2f);
+                HammerAt(v.At(right, (place == Place.Forge ? 1.25f : 0.86f) - (up * 0.9f)));
                 TacklePainter.Fist(v, look, right, r, t);
                 break;
             }

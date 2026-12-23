@@ -120,6 +120,7 @@ public sealed partial class GardenView
         job = null;
         working = false;
         pestOn = true;
+        look = null;
     }
 
     private void UpdateGame(float dt, float width, PetSim sim, Vector2 mouse, bool inside)
@@ -132,13 +133,17 @@ public sealed partial class GardenView
         UpdatePests(dt, width, sim, mouse, inside);
 
         // El moogle corre hacia donde está la acción.
+        mx = Math.Clamp(mx, width * 0.1f, width * 0.9f);
+        target = Math.Clamp(target, width * 0.1f, width * 0.9f);
+        my += (FeetY - my) * Math.Min(1, dt * 8);
+        (walkTo, stroll, marker) = (null, null, null);
         var walk = 0f;
         var d = target - mx;
         const float speed = 200;
         if (Math.Abs(d) > 1.5f)
         {
             mx += MathF.Sign(d) * MathF.Min(MathF.Abs(d), speed * dt);
-            walk = MathF.Sign(d);
+            walk = MathF.Sign(d) * speed;
         }
 
         anim.ExternalWalk = walk;

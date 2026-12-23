@@ -23,6 +23,9 @@ public sealed record RecipeDef(string Id, (string Crop, int Count)[] Needs, Dish
 
     /// <summary>Lleva pescado del lago.</summary>
     public bool HasFish => Needs.Any(n => LakeCatalog.IsFishItem(n.Crop));
+
+    /// <summary>Lleva pescado de alta mar: no se sabe nada de ella hasta que se abre el puerto.</summary>
+    public bool Sea => Needs.Any(n => LakeCatalog.OfItem(n.Crop) is { Sea: true });
 }
 
 public static class CookingCatalog
@@ -50,6 +53,17 @@ public static class CookingCatalog
         new("lemon_trout", new[] { ("fish_spray_trout", 1), ("sun_lemon", 1) }, DishStyle.Plate),
         new("salmon_pie", new[] { ("fish_foam_salmon", 1), ("popoto", 2), ("noscean_lettuce", 1) }, DishStyle.Plate),
         new("captain_stew", new[] { ("fish_sauna_crab", 1), ("fish_salt_sardine", 2), ("ruby_tomato", 2) }, DishStyle.Bowl),
+
+        // Con miel de las colmenas.
+        new("honey_carrots", new[] { ("coerthas_carrot", 3), ("honey", 1) }, DishStyle.Plate),
+        new("honey_lemonade", new[] { ("sun_lemon", 2), ("honey", 1) }, DishStyle.Glass),
+        new("honey_apples", new[] { ("mirror_apple", 2), ("honey", 1) }, DishStyle.Plate),
+        new("honey_cake", new[] { ("honey", 3), ("honey_strawberry", 1), ("popoto", 1) }, DishStyle.Plate),
+
+        // Con pescado de alta mar.
+        new("harbor_casserole", new[] { ("fish_deck_mackerel", 1), ("fish_anchor_crab", 1), ("popoto", 2), ("garlean_garlic", 1) }, DishStyle.Bowl),
+        new("squid_rings", new[] { ("fish_moon_squidlet", 2), ("sun_lemon", 1) }, DishStyle.Plate),
+        new("reef_paella", new[] { ("fish_imperial_shrimp", 1), ("fish_coral_snapper", 1), ("ruby_tomato", 1), ("garlean_garlic", 1) }, DishStyle.Plate),
 
         // Secretas: las enseñan los vecinos.
         new("eggplant_gratin", new[] { ("wizard_eggplant", 2), ("garlean_garlic", 1), ("frost_turnip", 1) }, DishStyle.Plate, Secret: true),
@@ -92,7 +106,10 @@ public sealed partial class GardenData
 
 public sealed partial class GardenSim
 {
-    public bool KnowsRecipe(RecipeDef r) => !r.Secret || (Data.Recipes?.Contains(r.Id) ?? false);
+    public bool KnowsRecipe(RecipeDef r) => r.Sea ? sim.Sea.Open : !r.Secret || (Data.Recipes?.Contains(r.Id) ?? false);
+
+    /// <summary>Las recetas de las que ya se puede hablar: las de alta mar no salen hasta que hay puerto.</summary>
+    public IEnumerable<RecipeDef> Cookbook => CookingCatalog.Recipes.Where(r => !r.Sea || sim.Sea.Open);
 
     /// <summary>Cuántas tiene en la cesta de un cultivo, de cualquier calidad.</summary>
     public int CropCount(string crop) =>
@@ -151,7 +168,7 @@ public sealed partial class GardenSim
             if (LakeCatalog.IsFishItem(crop))
             {
                 var used = sim.Lake.Use(crop, count);
-                extra += (used.GetValueOrDefault(FishQuality.Gold) * CookingCatalog.GoldExtra) + (used.GetValueOrDefault(FishQuality.Silver) * CookingCatalog.SilverExtra);
+                extra += ((used.GetValueOrDefault(FishQuality.Gold) + used.GetValueOrDefault(FishQuality.Platinum)) * CookingCatalog.GoldExtra) + (used.GetValueOrDefault(FishQuality.Silver) * CookingCatalog.SilverExtra);
                 continue;
             }
 

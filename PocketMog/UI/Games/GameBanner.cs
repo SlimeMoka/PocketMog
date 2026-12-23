@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using PocketMog.Pet;
@@ -23,8 +24,18 @@ internal static class GameBanner
             case MinigameKind.Cake: Cake(v, w, look, lit, t); break;
             case MinigameKind.Memory: Memory(v, w, look, lit, t); break;
             case MinigameKind.Whack: Whack(v, w, look, lit, t); break;
+            case MinigameKind.Herd: HerdGame.Banner(v, w, look, lit, t); break;
+            case MinigameKind.Truffle: TruffleGame.Banner(v, w, look, lit, t); break;
+            case MinigameKind.Race: RaceGame.Banner(v, w, look, lit, t); break;
+            case MinigameKind.Surf: SurfGame.Banner(v, w, look, lit, t); break;
+            case MinigameKind.Kites: KitesGame.Banner(v, w, look, lit, t); break;
+            case MinigameKind.Climb: ClimbGame.Banner(v, w, look, lit, t); break;
+            case MinigameKind.Stars: StarsGame.Banner(v, w, look, lit, t); break;
             case MinigameKind.Tennis: Tennis(v, w, look, lit, t); break;
             case MinigameKind.Hangman: Hangman(v, w, look, lit, t); break;
+            case MinigameKind.Cards: Triad(v, w, look, lit, t); break;
+            case MinigameKind.Snow: Snowfight(v, w, look, lit, t); break;
+            case MinigameKind.Fleet: Airships(v, w, look, lit, t); break;
         }
 
         dl.PopClipRect();
@@ -37,16 +48,14 @@ internal static class GameBanner
     {
         GameArt.Grad(v, 0, 0, w, 80, Vg.Col(250, 196, 140), Vg.Col(255, 236, 190));
         for (var i = 0; i < 3; i++)
-            v.Circle(w * (0.2f + (i * 0.32f)), 92, 34, Vg.Col(232, 164, 92));
+            ScenePainter.DistantTree(v, w * (0.24f + (i * 0.32f)), 82, 26, 19, Vg.Col(236, 172, 104), i);
         GameArt.Ground(v, w, x => 80 + (MathF.Sin(x * 0.05f) * 1.6f), 112, Vg.Col(196, 176, 92), Vg.Col(130, 112, 60), 1.4f);
 
         // Nogal a un lado.
         var bark = Vg.Col(146, 98, 70);
         v.Fan(new Vector2(18, 60), new Vector2[] { new(10, 20), new(26, 20), new(25, 72), new(34, 88), new(2, 88), new(11, 72) }, bark, Vg.Darken(bark, 0.5f), 1.6f);
         foreach (var (x, y, r) in new[] { (0f, 18f, 21f), (24f, 6f, 24f), (46f, 16f, 18f) })
-            v.Circle(x, y, r, Vg.Col(214, 128, 56), Vg.Col(140, 74, 40), 1.5f);
-        foreach (var (x, y, r) in new[] { (-3f, 14f, 14f), (21f, 1f, 17f), (43f, 12f, 12f) })
-            v.Circle(x, y, r, Vg.Col(240, 164, 74));
+            ScenePainter.Foliage(v, x, y, r * 1.16f, Vg.Col(232, 146, 62), (int)x, t);
         for (var i = 0; i < 4; i++)
         {
             var y = ((t * (lit ? 44 : 26)) + (i * 34)) % 118 - 10;
@@ -161,8 +170,7 @@ internal static class GameBanner
     private static void Flight(Vg v, float w, MogLook look, bool lit, float t)
     {
         GameArt.Grad(v, 0, 0, w, 100, Vg.Col(98, 176, 240), Vg.Col(222, 242, 252));
-        v.Circle(w * 0.86f, 20, 20, Vg.Col(255, 250, 200, 90));
-        v.Circle(w * 0.86f, 20, 12, Vg.Col(255, 246, 190));
+        ScenePainter.SunDisc(v, w * 0.86f, 20, 12, Vg.Col(255, 226, 130), 1, t);
         for (var i = 0; i < 4; i++)
         {
             var x = w + 50 - (((t * (lit ? 34 : 18)) + (i * (w + 100) / 4)) % (w + 100));
@@ -261,7 +269,7 @@ internal static class GameBanner
     {
         GameArt.Grad(v, 0, 0, w, 60, Vg.Col(166, 222, 226), Vg.Col(232, 246, 206));
         for (var i = 0; i < (w / 24) + 1; i++)
-            v.Circle(i * 24, 40, 17 + (i * 7 % 8), i % 2 == 0 ? Vg.Col(120, 184, 140) : Vg.Col(98, 164, 120));
+            ScenePainter.DistantTree(v, i * 24, 58, 20 + (i * 7 % 8), 17, i % 2 == 0 ? Vg.Col(126, 190, 144) : Vg.Col(104, 172, 126), i);
         GameArt.Grad(v, 0, 44, w, 100, Vg.Col(164, 214, 118), Vg.Col(104, 170, 92));
         for (var i = 0; i < 3; i++)
         {
@@ -287,7 +295,7 @@ internal static class GameBanner
         GameArt.Cloud(v, w * 0.3f, 18, 0.5f, Vg.Col(255, 255, 255), Vg.Col(212, 230, 244), 0);
         GameArt.Cloud(v, w * 0.76f, 13, 0.42f, Vg.Col(255, 255, 255), Vg.Col(212, 230, 244), 0);
         for (var i = 0; i < (w / 22) + 1; i++)
-            v.Circle(i * 22, 50, 12 + (i * 5 % 5), i % 2 == 0 ? Vg.Col(92, 160, 98) : Vg.Col(112, 176, 104));
+            ScenePainter.Foliage(v, i * 22, 46, 14 + (i * 5 % 5), i % 2 == 0 ? Vg.Col(92, 160, 98) : Vg.Col(112, 176, 104), i, t);
         v.Rect(0, 48, w, 64, Vg.Col(62, 122, 104), Vg.Col(34, 70, 66), 1.4f);
         GameArt.Grad(v, 0, 64, w, 100, Vg.Col(226, 138, 92), Vg.Col(192, 98, 66));
         v.Line(0, 94, w, 94, Vg.Col(255, 250, 240), 2.4f);
@@ -314,6 +322,101 @@ internal static class GameBanner
         var hands = MogPainter.HandsAt(look, p);
         TennisGame.Racket(m.At(hands.Right, hit ? 1.1f : 0.4f, 1.15f), right ? Vg.Col(94, 150, 232) : Vg.Col(232, 88, 92));
         TacklePainter.Fist(m, look, hands.Right, hands.R, t);
+    }
+
+    private static void Triad(Vg v, float w, MogLook look, bool lit, float t)
+    {
+        GameArt.Grad(v, 0, 0, w, 60, Vg.Col(92, 52, 84), Vg.Col(160, 92, 100));
+        for (var i = 0; i < (w / 13) + 1; i++)
+            v.Star(i * 13, 8 + (i % 3 * 13), 1.8f, Vg.Col(255, 214, 150, 70));
+        GameArt.Garland(v, new Vector2(0, 3), new Vector2(w, 3), 9, t, true, 15);
+        GameArt.Mog(v, w * 0.15f, 92, 0.62f, look, Pose(lit, t), t, shadow: false);
+        GameArt.Mog(v, w * 0.85f, 92, 0.62f, GameArt.Friend(43, "fur_lavender", "pom_green"), Pose(lit, t, 2), t, shadow: false);
+        v.Rect(-2, 76, w + 2, 104, Vg.Col(52, 112, 92), MogPainter.Line, 1.6f);
+        v.Line(0, 79, w, 79, Craft.Gold, 1.4f);
+
+        // Tres cartas; la del centro se da la vuelta de un bando a otro.
+        string[] who = { "wolf", "drake", "jelly" };
+        for (var i = 0; i < 3; i++)
+        {
+            var card = CardDeck.All.First(c => c.Id == who[i]);
+            var m = v.At(new Vector2((w / 2) + ((i - 1) * 45), 53 + (i == 1 ? -3 : 1)), (i - 1) * 0.1f, 0.72f);
+            var side = i == 0 ? 0 : 1;
+            if (i == 1)
+            {
+                var a = (t * (lit ? 1.1f : 0.55f)) % 2;
+                var turn = Math.Clamp((a % 1) * 4, 0, 1);
+                m.Stretch *= new Vector2(Math.Max(0.06f, MathF.Abs(MathF.Cos(turn * MathF.PI))), 1);
+                side = (a < 1) == (turn < 0.5f) ? 1 : 0;
+            }
+
+            CardsGame.Card(m, card, side, 0, t + i);
+        }
+    }
+
+    private static void Snowfight(Vg v, float w, MogLook look, bool lit, float t)
+    {
+        GameArt.Grad(v, 0, 0, w, 90, Vg.Col(74, 76, 146), Vg.Col(246, 184, 180));
+        for (var i = 0; i < 12; i++)
+            v.Star((i * 41f) % w, 5 + (i * 17 % 34), 1.4f + (0.8f * MathF.Sin((t * 2) + i)), Vg.Col(255, 250, 224, 210));
+        for (var i = 0; i < 5; i++)
+        {
+            var x = w * (0.04f + (i * 0.23f));
+            v.Tri(x - 34, 84, x + 34, 84, x, 34 + (i * 7 % 13), Vg.Col(138, 134, 192), Vg.Col(112, 110, 170), 1.1f);
+            v.Tri(x - 10, 49 + (i * 7 % 13), x + 10, 49 + (i * 7 % 13), x, 34 + (i * 7 % 13), Vg.Col(248, 250, 255));
+        }
+
+        for (var i = 0; i < 6; i++)
+            SnowGame.Fir(v, w * (0.32f + (i * 0.075f)), 82 + (i % 2 * 3), 22 + (i * 5 % 9), t);
+        GameArt.Ground(v, w, x => 84 - (9 * MathF.Exp(-MathF.Pow((x - (w / 2)) / 34, 2))) + (MathF.Sin(x * 0.07f) * 1.2f), 112, Vg.Col(246, 251, 255), Vg.Col(116, 140, 194), 1.6f);
+        foreach (var s in stackalloc[] { -1, 1 })
+        {
+            for (var k = 0; k < 3; k++)
+                SnowGame.Brick(v, (w / 2) + (s * w * 0.2f), 80 - (k * 8), 10, 8);
+        }
+
+        // La bola va y viene.
+        var a = (t * (lit ? 0.8f : 0.5f)) % 2;
+        var go = a < 1 ? a : 2 - a;
+        var from = w * 0.19f;
+        var to = w * 0.81f;
+        SnowGame.Missile(v.At(new Vector2(from + ((to - from) * go), 40 - (MathF.Sin(go * MathF.PI) * 30))), SnowAmmo.Ball, 0, t);
+        foreach (var right in stackalloc[] { false, true })
+        {
+            var throws = right ? a is > 1 and < 1.3f : a < 0.3f;
+            var p = GameArt.Idle(t, right ? 2 : 0);
+            (p.ReachL, p.ReachR, p.Free) = (1, 1, true);
+            p.HandL = new Vector2(-25, -34);
+            p.HandR = throws ? new Vector2(32, -52) : new Vector2(18, -74);
+            p.LookX = 0.8f;
+            p.Mouth = throws ? Mouth.Shout : Mouth.Smile;
+            GameArt.Mog(v, w * (right ? 0.87f : 0.13f), 93, 0.62f, right ? GameArt.Friend(12, "fur_peach", "pom_blue") : look, p, t, flip: right);
+        }
+
+        for (var i = 0; i < 16; i++)
+            v.Circle((i * 37.7f) + (MathF.Sin(t + i) * 5), ((t * 14) + (i * 23)) % 108 - 4, 1.2f, Vg.Col(255, 255, 255, 210));
+    }
+
+    private static void Airships(Vg v, float w, MogLook look, bool lit, float t)
+    {
+        GameArt.Grad(v, 0, 0, w, 100, Vg.Col(100, 116, 204), Vg.Col(255, 196, 176));
+        ScenePainter.SunDisc(v, w * 0.5f, 72, 16, Vg.Col(255, 218, 150), 1, t);
+        for (var k = 0; k < 2; k++)
+        {
+            for (var i = 0; i < (w / 19) + 3; i++)
+                v.Circle((i * 19) - 19 + ((t * (3 + (k * 3))) % 19), 88 + (k * 10), 13 + (i * 5 % 5), k == 0 ? Vg.Col(240, 204, 222) : Vg.Col(255, 246, 244));
+        }
+
+        var bob = MathF.Sin(t * 1.4f) * 2;
+        FleetGame.Ship(v.At(new Vector2(w * 0.4f, 30 + bob), -0.06f, 0.9f), 4, 0, false, t);
+        FleetGame.Ship(v.At(new Vector2(w * 0.62f, 62 - bob), MathF.PI + 0.08f, 0.8f), 3, 0, false, t);
+        for (var i = 0; i < 5; i++)
+            FleetGame.Fog(v.At(new Vector2((w * 0.68f) + (i * 15) + (lit ? MathF.Sin(t * 2) * 5 : 0), 27 + (i % 2 * 8)), 0, 1.1f), i, t);
+        var fly = (t * (lit ? 0.9f : 0.5f)) % 1;
+        var ball = Vector2.Lerp(new Vector2(w * 0.17f, 56), new Vector2(w * 0.76f, 27), fly) - new Vector2(0, MathF.Sin(fly * MathF.PI) * 22);
+        MogPainter.DrawPom(v, PomShape.Round, Vg.Col(232, 92, 92), ball, 4.6f, MogPainter.Line, t * 6);
+        GameArt.Mog(v, w * 0.12f, 98, 0.62f, look, Pose(lit, t), t, shadow: false);
+        GameArt.Mog(v, w * 0.89f, 98, 0.62f, GameArt.Friend(37, "fur_gray", "pom_yellow"), Pose(lit, t, 2), t, shadow: false);
     }
 
     private static void Hangman(Vg v, float w, MogLook look, bool lit, float t)

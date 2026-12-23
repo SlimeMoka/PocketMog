@@ -9,7 +9,7 @@ namespace PocketMog;
 [Serializable]
 public sealed class Configuration : IPluginConfiguration
 {
-    public int Version { get; set; } = 2;
+    public int Version { get; set; } = 3;
 
     /// <summary>Idioma de la interfaz (null = el de Dalamud la primera vez).</summary>
     public Language? Language { get; set; }
@@ -19,6 +19,9 @@ public sealed class Configuration : IPluginConfiguration
 
     /// <summary>Ya ha abierto la guía alguna vez (si no, el icono de información parpadea).</summary>
     public bool GuideSeen { get; set; }
+
+    /// <summary>Apartados de la guía de sitios desbloqueados que ya se han enseñado.</summary>
+    public List<string> GuideKnown { get; set; } = new();
 
     /// <summary>Última versión cuyas novedades se han abierto (si no es la instalada, el botón de novedades parpadea).</summary>
     public string? NewsSeen { get; set; }
@@ -91,6 +94,9 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>Tono de la voz (0.7 grave - 1.4 aguda).</summary>
     public float VoicePitch { get; set; } = 1f;
 
+    /// <summary>Los vecinos del pueblo hablan cada uno con su voz.</summary>
+    public bool NeighborVoices { get; set; } = true;
+
     /// <summary>Efecto de sonido del chat (&lt;se.N&gt;, 1-16) al conseguir un logro; 0 = sin sonido.</summary>
     public int AchievementSound { get; set; } = 6;
 
@@ -111,6 +117,24 @@ public sealed class Configuration : IPluginConfiguration
 
     /// <summary>Estilo de la interfaz: false = Rústico (madera), true = Simple (piedra).</summary>
     public bool ClassicHud { get; set; }
+
+    /// <summary>La escena del huerto se ve en grande.</summary>
+    public bool GardenBig { get; set; }
+
+    /// <summary>El pueblo y la granja se ven en grande.</summary>
+    public bool TownBig { get; set; }
+
+    /// <summary>La casa se ve en grande (en Cuidar, Armario y Casa).</summary>
+    public bool HomeBig { get; set; }
+
+    /// <summary>La torre se ve en grande.</summary>
+    public bool TowerBig { get; set; }
+
+    /// <summary>Los minijuegos se ven en grande.</summary>
+    public bool GamesBig { get; set; }
+
+    /// <summary>El lago y los bosques se ven en grande.</summary>
+    public bool WildBig { get; set; }
 
     /// <summary>Ya ha visto el cartel que explica el interruptor de estilo (sale la primera vez).</summary>
     public bool StyleHintSeen { get; set; }

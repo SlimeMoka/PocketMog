@@ -1,0 +1,881 @@
+@ hola
+- {m}! I've got eleven seconds. Ten. How are you? Nine. Tell me everything.
+- Mail! Oh, no, it's you. Even better: you don't need a signature.
+- Sorry for the moving hello. If I stop, the mailbag overtakes me.
+- Hello, hello! The second one's in case the first got delayed.
+- Nothing for you today, {m}. Not a thing. I checked four times, just in case.
+- Hold this parcel a moment? Thanks. Done. That was two whole seconds of rest.
+- Express kupo! Same as a regular kupo, but it gets there sooner.
+- Just came from the square, now off to the square. Don't ask. I left my cap.
+- {m}! I spotted you from the corner, so I've had time to warm up this hello.
+- I'm three minutes ahead today. Three! No idea what to do with them. Chat?
+- Hello there. Fragile. This side up. Sorry, I've been reading boxes all day.
+- Seen a green envelope go by? I haven't lost it. It's just ahead of me.
+- So good to see you! Noted: joy, one item, delivered by hand.
+- Four doors, two staircases and one treacherous doormat. That's my day. Yours?
+- If you hear a whistle, that's me. If you hear a crash, also me.
+- Whoops! Nearly stamped your forehead. Habit: if it's standing still, I stamp it.
+
+@ hola_manana
+- Good morning! For you, anyway. I left before the sun, so I'm on mid-afternoon.
+- The rooster crows when I go by. Sees the cap, panics, and the whole village is up.
+- Letters weigh less in the morning. I've weighed them. They don't, but I stand by it.
+- Up already, {m}? I had breakfast on the move. I think my toast had a stamp on it.
+- First round done. Moppo answered in his nightshirt and wants it known it was a cape.
+- Express good morning: good, morning. Done. That leaves two seconds for a yawn.
+
+@ hola_tarde
+- Good afternoon. I've been round the village six times by now. Seven, counting you.
+- Afternoons are for the long letters. Folks have cake, so they've got more stamina.
+- {m}! The bag's half empty. My favorite part: it's finally stopped dragging me.
+- A snack? Sure. I've set aside forty seconds and one crumb-free cookie.
+- My right wing says it's snack time. My left wing says we're late for snack time.
+- Pukla gave me a sandwich for the road. It lasted as far as the doormat.
+
+@ hola_noche
+- Shh. Night mode: I deliver on tiptoe and say hello very small. Hello.
+- At night the mailboxes look like they're yawning. I feed them and they settle.
+- Still about, {m}? I'm counting tomorrow's letters. And after that, again.
+- One lantern, one cookie, one urgent letter. The cookie's the urgent one.
+- Good evening. I slow down at this hour. Now I'm merely fast.
+- In the dark I go by smell: varnish, theater; thyme, Pukla; iron, the forge.
+
+@ hola_amigo
+- {m}! I've stopped counting seconds around you. Well, I count them quietly.
+- I moved you on my route. You're the last stop now, so I get to stay.
+- Put that down, today you're getting a registered hug. Two arms, proof of delivery.
+- Your mailbox is my favorite. Don't tell Relikupo's, it gets polished for me.
+- I was late somewhere because I came to see you. Late! Me! And look, I'm fine.
+- I saved you the pretty stamp off the sheet. The little boat. Won't stick, but look at it.
+- I named a shortcut after you. It's the one with the big puddle. I swear that's affection.
+- Sit down. Me too. Look at that: the postman, sitting. Nobody's going to believe it.
+- I was having a bad minute. Then you came round the corner, and it only lasted forty seconds.
+- Special delivery! It's me. There's no parcel. I just came.
+- Anyone else gets one piece of gossip. You get two.
+- If you ever see me standing still, don't worry. It means I'm waiting for you.
+
+@ lluvia
+- Letters in the cap. Cap under the wing. Me, soaked to the pompom. Priorities.
+- Nine seconds from awning to awning. Eleven if I sneeze.
+- An umbrella? With an umbrella I catch wind and end up on Kupalo's roof. Again.
+- Postcards run in the rain. Today I watched a beach turn into pea soup.
+- My paws go squelch. I'm keeping count of the squelches: four hundred and twelve.
+- Rain or not, the mail gets there. Softer, but it gets there.
+
+@ primavera
+- Everybody writes in spring. I open the bag and it smells of flowers and dithering.
+- Pollen makes me sneeze on doorbells. Nine rings later they run out with buckets of water.
+- Somebody's nested in the mailbox on the square. I knock now before I drop anything in.
+- A bee followed me the whole route. I think it's here on work experience.
+
+@ verano
+- In this heat stamps stick to everything. There's one on my back, isn't there?
+- Beach postcards are coming in. I don't read them. But the water's lovely, apparently.
+- In summer I deliver along the shade. Fourteen seconds longer, much less fried postman.
+- I put an ice cream in the mailbag. It was a brief and sticky decision.
+
+@ otono
+- The leaves fall and I chase them, in case one's got an address on it.
+- The wind makes deliveries in autumn too. Badly. No uniform and it never knocks.
+- I slipped on some leaves and got there early. I'm considering doing it every time.
+- It smells of chestnuts and letters full of excuses for not going to things.
+
+@ invierno
+- Gloves on, I can't part the envelopes. Gloves off, no paws. So I wear one.
+- The mailboxes wake up frozen. I breathe on them and tell them they're doing great.
+- Snow shows my whole route. Mortifying: past Pukla's kitchen four separate times.
+- I built a snowman and gave it a postman's cap. It's already been handed two letters.
+
+@ calle
+- I'm not standing still. I'm running very slowly so you can keep up.
+- This cobblestone wobbles. I always tap it with my left. It's our handshake.
+- From here to the square, twenty-three steps. Flying, seven flaps and a fright.
+- That window just closed. It's been open for two days. I'm not prying, only reporting.
+- They say the bench on the square is comfy. I've only ever seen it going past.
+- I said hello to a lamppost. I was rushing and somebody had left a hat on it. Don't judge.
+- Shortcut that way. Another one that way. And there's Mogtaro's, who mixes up both.
+- See that mark on the wall? That's where I braked on my second day. I'm fond of it.
+- I'm running six seconds late. It's fine. I'm calm. Six!
+- The wind owes me a cap and two receipts. When I catch it, we'll be having words.
+- I took a corner so fast I saw my own back.
+- A ladle came out of Pukla's window as I ran by. It was mashed potato. No complaints.
+- Let's walk. You go at a normal pace and I'll do laps around you.
+- The red mailbox squeaks in D. Momimo has forbidden me to oil it.
+
+@ casa
+- Come in, come in! The doormat's a returned parcel, but it does the job.
+- This is my place. A full lap takes eight seconds. Nine with company.
+- Sit anywhere. Not on that box. That one's ticking. It'll be a clock. I think.
+- I eat dinner standing by the door. That's not hurry, that's a calling.
+- Tea? I make it express: I show the water the teabag and that's that.
+- I've got a doorbell on the inside. I ring it on my way out, so leaving feels special.
+- Bottom bunk's for guests. And for parcels that have had a rough day.
+- That drawer's for string. The other one's for knots I couldn't undo.
+- Pardon the mess. It's sorted by district.
+- I take my cap off in here. There's a smaller cap underneath. You never know.
+- Quiet, isn't it? Nobody's running in here. Feels odd. Stay a bit.
+- I like it when you come over. Usually I'm the one doing the knocking.
+
+@ actividad
+- We've got parcels! Lend me a wing? You deliver, I breathe. Deal.
+- My counter's buried in boxes. There is a counter under there, I promise.
+- Rule one: with care. Rule two: with speed. In a tie, care wins by two seconds.
+- These are all going nearby. Everywhere's nearby if you run.
+- Take the bag, {m}. Suits you. I wear it and look like a mushroom.
+- Don't shake the boxes. I've already shaken them. Two are sponge cakes. Were.
+- Up for a round? The village is waiting. Well, snacking, but facing the door.
+- If Momimo answers, clap and get out before the encore. If it's Kupalo, tell him what day it is.
+- I needed somebody trustworthy with free wings. I looked around and there you were.
+- All sorted: big ones, small ones and the one that smells of cheese. Which first?
+
+@ actividad_hecha
+- Empty bag! Look, look inside. Just one bit of fluff, and no return address.
+- Everything's delivered. I'm so on top of today I can nearly touch tomorrow.
+- No parcels left. I looked under the counter, in my cap and in my other cap.
+- That's it for today. I'm off to sort the rubber bands by mood.
+- Nothing pending. Nothing! Say it with me, slowly. Ooh, that's nice.
+
+@ cotilleo
+- Pukla gets pepper even on the envelopes. If I sneeze, I know who it's from.
+- Pukla orders ladles by catalog and sends back any that "lack character". Five so far.
+- When Mogtaro gets lost he mails himself postcards. Three came today. From the next street over.
+- A hen looked at Mogtaro on Tuesday. He's been taking his mail through the window since.
+- Kupalo just answered a letter from two winters ago. With an apology, an index and a star chart.
+- I put Kupalo's sandwich in an envelope. Unless it says "urgent" he won't eat it.
+- Momimo rehearses opening his mail in the mirror. He wept beautifully over the candle bill.
+- Momimo asked me to knock in waltz time. Now I've forgotten how to knock normally.
+- Moppo sent the whole village an urgent telegram. It said: "Good morning. The Mayor."
+- Moppo ordered stamps with his face on. In the proof he's cross-eyed. He wants a hundred.
+- Mogferro gets squishy parcels. I don't ask. They weigh nothing and one went "squeak".
+- Mogferro signs for things so hard that he signs my counter too.
+- Relikupo opens the door in white gloves. The letter gets a welcome. I get the duster.
+- Relikupo labeled me: "Swift postman, early today period". I keep it inside my cap.
+
+@ adios
+- I'm off! I've already gone. What you're hearing is the echo.
+- See you later, {m}. Later is in four hundred seconds, give or take.
+- Bye! If you leave anything behind, I'll bring it over. It's literally my job.
+- If you need me, drop a note in the mailbox. Or shout, it's more direct.
+- I wave goodbye with my hand, my cap and my bag. Ow! Not the bag.
+- Mind the step. I discovered it on Monday. And on Tuesday.
+- That was a first-class chat. Postmark and everything.
+- Take it slow, {m}, since you can. I should be in three places already!
+- I owe you half a rumor. Drop by and I'll give you the ending.
+- See you next lap. I go past everywhere eventually; you just have to wait.
+- I leave without looking back. I looked back once and ate a mailbox.
+- Chat closed, sealed and filed. Under "pleasant". Kupo and so long!
+
+@ repetida
+- You again! Lovely. I'm out of news, so I'll invent some: a loaf of bread took flight.
+- At this rate I'm giving you your own pigeonhole. With a cushion.
+- We've talked so much my stopwatch has gone for a nap.
+- No news left. The latest was about you, and you're the one who told me.
+- I've seen more of you today than of my cap. And I'm wearing it.
+- Keep this up and we'll have to bind the conversation in volumes.
+- More? Fine. Fact: envelopes have four corners. Six if Mogtaro folds them.
+- I've used up all the fast words. I'm... only... left... with... these.
+- You're the only thing that keeps coming back here without "wrong address" on it.
+- Stay, stay. I'll sort and you say "uh-huh" every so often.
+
+@ regalo_encanta
+- For me? No receipt or anything? Wait, today I'm the one who signs. Signed!
+- Kupooo! You stopped my stopwatch. Really. I jumped and dropped it.
+- This isn't going in the bag. It's going in my cap, by the pompom, with the important stuff.
+- New record: zero to tears in two seconds. It's beautiful, {m}.
+- I'm doing a lap of the village to show it off. Slowly. Slowly! Me!
+- All these years handing this feeling to other people. So that's what it's like. Huh.
+- Don't let go yet. Let's redo the delivery: you knock, and I'll act surprised.
+
+@ regalo_gusta
+- Oh! Perfect delivery: on time, no dents, and something I like inside.
+- Just what I needed. And it's light, which my back would also like to praise.
+- Thanks, {m}. It's got a spot already: by the door, so I see it as I run out.
+- Excellent choice. Two flaps of approval. Count them: one, two.
+- I'm saving it for my break. I get one. It's as long as a sneeze, but it's mine.
+- How thoughtful! I'm telling four doors about this. Five, if Kupalo hears me.
+- I wanted this and had no idea. I know everyone's business except my own.
+
+@ regalo_normal
+- Thanks! Into the pigeonhole marked "things from {m}". It's the one I check most.
+- Hmm. Useful. Definitely. Give me three seconds and I'll tell you what for.
+- Received in good condition. Not one dent. My compliments to the carrier.
+- It's... an object. All its sides are there. Very good, very complete.
+- It'll make a paperweight. Papers are always getting away from me. I mean, never!
+
+@ regalo_ya
+- Halt! One delivery a day, office rules. Tomorrow I'll open for you before anyone.
+- Keep it till tomorrow, {m}. Then I get to wait for something. Folks always wait for me.
+- You already brought me one thing and I'm not done being happy. Tomorrow, the other.
+- Not two in one day, or I'll get used to it and start eyeing your pockets.
+
+@ recibe
+- From {v}? For me? And you brought it? The world's upside down. I love it!
+- A parcel from {v}. Good knot, firm corners. Full marks for delivery, {m}.
+- Go out and knock again, I want the full experience. Who is it? A parcel from {v}!
+- {v} always ties the string too tight. I know from... the knots. Only the knots.
+- You were quicker than me! Don't tell {v}. Don't tell anyone, kupo.
+
+@ invita
+- {v} is inviting me? With sitting down and everything? I'll have to train for it.
+- Tell {v} yes. Tell them I'll be early. So early I might be there now.
+- An invitation from {v}... and unopened. Of course unopened. What do you take me for?
+- It's on the calendar: {v}. Two circles, and a little drawing of me arriving.
+
+@ perdidos
+- the brass whistle
+- the spare cap
+- the dented stopwatch
+- the "urgent" stamp
+
+@ recado_paquete
+- {m}! This is for {v}, and I'm headed the opposite way. Could you drop it off?
+- Parcel for {v}. Fragile, urgent and tied with a bow. Today, so am I. All three.
+- My route's packed, and {v} is waiting for this at the window. Save me nine minutes?
+- Take this to {v}, would you? Both hands. And if something rattles, just whistle.
+
+@ recado_perdido
+- Nothing's wrong. Nothing. I just can't find {o}. Probably took a corner too fast. Help?
+- I've lost {o}. Not a letter, mind! Never a letter. Help me search the village?
+- I had {o} in the bag, and now I have a gap. It fell on my route, meaning everywhere.
+- If anyone asks, {o} is "out for delivery". Between us: no clue. Keep an eye out?
+
+@ recado_recoger
+- I need {c}. It's for a rush order. They all are. Fancy a stroll round the village?
+- Someone wants {c}, and I carry things, I don't find them. Help me look around?
+- I pass {c} every day, but if I bend down I lose my rhythm. Would you bend down for me?
+- One parcel sounds like a maraca. Pack it with {c} and it'd hush. Shall we go looking?
+
+@ recado_charlar
+- No envelope for this one: tell {v} and {w} I'll be early tomorrow. Earlier than that early.
+- Could you warn {v} and {w} there's mail on the way? I'm the way, and I'm loaded.
+- I need to talk to {v} and {w} at once, and I've only got one pair of wings. Would you?
+- I think I wore out the doorbells of {v} and {w}. Would you say sorry for me?
+
+@ recado_pollito
+- The Paissa chick got away! It was riding in my bag, peeking out. It's faster than me! Nearly.
+- I was minding a Paissa chick and it's run off with my route list. Can you catch it?
+- I opened the door for three seconds. Three! The Paissa chick only needed two. Help!
+- There's a Paissa chick on the loose. No stamp, no address and no remorse.
+
+@ recado_espera
+- Done? Not yet? Good. Perfect. I'll wait. I'm terrible at it, but I'll wait.
+- No rush, {m}. There, I said it. It wasn't easy. No... rush.
+- It's been three hundred seconds since I asked. I'm not counting, they count themselves.
+- How's my errand going? I only ask because I've worn a dip in this paving stone.
+- Go at your own pace. I'll do another lap of the village and ask you again.
+
+@ recado_gracias
+- Done! And ahead of schedule! Today's postmark gets a fancy flourish.
+- So quick! I looked at the clock and the clock was looking at you.
+- Thanks, {m}. You've given me eleven minutes. I'm spending one of them on this thank-you.
+- Delivered, sorted, filed. I could kiss the counter.
+- With your wings and my cap, not even Relikupo's doormat can stop this mail.
+- Perfect! I'm telling every door about it, even the ones with no letters.
+- Phew. I'm so relieved my pompom's gone flat. Thank you, really.
+- If you're ever lost, I'll find you. Courtesy of the Post Office, kupo.
+
+@ objeto1
+- Every day has a time written on it. Even Sunday says: "rest, 4 minutes".
+- One day is circled in blue, the same one every year. It doesn't say why.
+- He's already torn off tomorrow's page. Always in a hurry, kupo.
+
+@ objeto2
+- The top bunk's sheets are in a sprinting position. He runs in his sleep.
+- There's a parcel in the bottom bunk, tucked in up to its bow. Good night, parcel.
+- The ladder's never been used. I think he jumps up and falls down.
+
+@ objeto3
+- A little train, a spinning top, a paper boat. Each one has a tag: "Unclaimed".
+- There's a tiny toy mailbag. Inside are letters as big as a fingernail. With writing!
+- If I shut the lid fast it sounds just like a mailbox. I bet that's why he picked it.
+
+@ charla c01
+N: Two hundred and fourteen seconds. That's my time for one full lap of the village.
+M: Running?
+N: Running, saying hello and dodging Relikupo's doormat. It's so clean it's slippery.
+N: My dream is to get under two hundred. Where do I trim the extra seconds?
+? Skip the hellos
+N: Tried it one Tuesday. They all thought I was upset and brought me cake. Lost an hour.
+? Skip the doormat
+N: Jump it... Of course! Jump it! All these years, skidding like a fool. A stylish fool, but still.
+M: You're welcome.
+
+@ charla c02
+N: By the way, Relikupo's expecting a new feather duster. He's a bundle of nerves.
+M: Did he tell you that?
+N: Yes. No. It was on a postcard. Which I did not read!
+N: It fell face up. And I've got very fast eyes. They go off on their own.
+? So you do read them
+N: Not read! I look, and there happen to be words. Completely different. It's in the rulebook.
+N: Don't go looking for it. The rulebook, I mean. Don't look for it.
+? What else did it say?
+N: That he wants a walnut handle, and not to tell Moppo, or he'll want a bigger one.
+N: Oh no. That didn't come from me. That came from the postcard.
+
+@ charla c03
+N: Get a load of this address: "To the nice moogle in the moogle village."
+M: That's half the village.
+N: Half the village! Moppo accepted it before I finished reading. The envelope. Only the envelope.
+N: Then four more turned up, with witnesses to their niceness. Who gets it?
+? Read it all together
+N: On the square, out loud! It was an ad for combs. But we've never been so well groomed.
+? Keep it, you're nice
+N: Me? Nice? Oh. Oh my. Hang on, I've lost count of the seconds.
+M: Even your stamps are blushing.
+
+@ charla c04 cuando=lluvia
+N: Know why it always rains when I'm carrying paper? I've studied it. It's personal.
+M: So how do you keep the letters dry?
+N: I lie down on them. Dry letter, wet postman. The broody hen technique.
+N: I once did nine minutes like that mid-street. Mogtaro saw me and fled yelling "Hen!"
+M: And the letter?
+N: Bone dry. And nice and warm. I was almost sorry to hand it over.
+
+@ charla c05
+N: Mogtaro asked me to teach him not to get lost. Easy. I gave him a street map.
+M: Did it work?
+N: He followed a coffee stain for two hours. Came back thrilled. Says he discovered it.
+N: Now he wants to join me on my rounds, for practice. What would you do?
+? Give him just one letter
+N: That's what I did. One. Addressed to himself. It took him all afternoon to find him.
+? Tie a rope to him
+N: I thought of that! But he ties heroic knots. We'd both end up down the well. We have no well.
+M: He'd find one.
+
+@ charla c06
+N: Taste this stamp. The back of it, I mean. What do you get?
+M: Um... sad glue?
+N: Exactly! That's why I'm inventing flavored stamps. Mail you can look forward to licking.
+N: Pukla's helping. We've got cinnamon and "Tuesday soup". Now for the big one. What flavor?
+? Kupo nut
+N: Done. The first sheet never made it to the envelopes. I had it for dinner.
+? Cheese
+N: The mice would start writing to each other. More letters... More laps... Cheese it is!
+? Nothing, leave it
+N: Nothing flavor. Classy. Relikupo would take a box: "Void, late yesterday period".
+
+@ charla c07 cuando=noche
+N: At night I only deliver one letter. The quietest one.
+M: Letters make noise?
+N: Apologies crackle with nerves. Those ride in my pocket until they calm down.
+N: And good news glows a tiny bit at the corner. That's not true, but at this hour it is.
+M: And tonight's?
+N: It's Momimo's candle bill. Shh. I'll slip it in the box and let the poor fellow sleep.
+
+@ charla c08
+N: Kupalo gave me a letter. It weighs as much as a melon. A melon with a degree.
+M: What's it about?
+N: No idea, I don't read them! But there are footnotes poking out. And those have footnotes.
+N: It's for the house across the street. Nine flaps. I told him to cross. He said, "Cross what?"
+? He could use some air
+N: I got him to the door. He saw a moth, said "aha" and went back for a notebook. So close.
+? He could toss it across
+N: Throw a letter? With no postman? {m}, you've just put a letter opener through my cap.
+M: Sorry. I take it back.
+
+@ charla c09
+N: Yesterday a box came with holes in it. Inside was an egg. Today there is no egg.
+M: Did it break?
+N: It improved. Now there's a little hen with a stamp on her head and strong opinions.
+N: And the label says: "For Mogtaro, a memento of his adventures." What do I do with her?
+? Deliver her gently
+N: I knocked, set her down and ran. He opened, screamed and ran faster. He passed me. Me!
+? Keep her at the office
+N: I was hoping you'd say that. Her name's Registered. She clucks at bad postage. Never wrong.
+M: Kupo. You've got a boss now.
+
+@ charla c10
+N: How long is a second, {m}? No peeking at anything.
+M: This?
+N: That was two and a yawn. A second is as long as it takes to say "big red box".
+M: Big red box. Big red box. Biiig...
+N: Don't stretch it, we all have to share! What would you use to count one?
+? Fat fluffy pom
+N: Fat fluffy pom. Fat fluffy pom. Spot on! And it bounces. I'm registering it in your name.
+? Croquette
+N: If I say croquette I stop to think about croquettes. That's twenty seconds gone already.
+
+@ charla c11 cuando=otono
+N: I delivered eleven chestnut leaves today. Don't look at me like that. They were letter-shaped.
+M: Did anybody notice?
+N: Nobody. Momimo read his aloud and welled up. "From someone very dry," he said.
+N: Mogferro wrote back. On another leaf. With a drawing of a sandwich.
+M: And Relikupo?
+N: Framed it: "Letter from a tree, unanswered". Now I wonder if I should write to the tree.
+
+@ charla c12
+N: Moppo mailed himself a letter of congratulations. Wax seal, proof of delivery, the works.
+M: What did he do when it came?
+N: Acted surprised. "For me! Whoever could it be?" In his handwriting. He even checked the back.
+N: I can't decide whether to charge him double or give him a hug.
+? Give him the hug
+N: He went stiff as a mailbox. Decreed it never happened. Then decreed it for Thursdays.
+? Write him one yourself
+N: Done: "Mayor, your sash is dragging. Regards." I'm no good at fancy writing.
+M: I think it's lovely.
+
+@ charla c13 amistad=1
+N: Today I'm going to rest for one whole minute. It's scheduled. Starting... now. How long was that?
+M: Four seconds.
+N: Four! And people do this on purpose? How do they pass the time?
+? They watch the clouds
+N: Cloud. Cloud. Another. That one's carrying nothing, the cheek. Ooh, look at the fat one... What?
+M: That's three minutes.
+? They think about things
+N: I've thought about my things. They're all letters. One had a cat on the stamp. Fully rested.
+? They do nothing
+N: Nothing. Nothing. Nothing. Is this right? I've said it three times and I'm exhausted.
+
+@ charla c14 amistad=1
+N: People always ask about the bunk bed. You live alone, they say, why two beds?
+M: So why two beds?
+N: Top one's mine. Bottom one's for any parcel that didn't make it home. The floor's no place for it.
+N: A double bass stayed over once. It snored every time I rolled over.
+? Do you say good night?
+N: Of course not! I say, "You're first out tomorrow." It's what I'd want to hear, as a parcel.
+? Can I sleep over sometime?
+N: You? Bottom bunk? Yes! I'll get out the good sheets. And no stamping you before sunrise.
+
+@ charla c15 amistad=1
+N: Momimo has a fan club. Of one. Writes to him every week and never signs.
+M: Does nobody know who it is?
+N: The paper's got sooty prints, smells of iron and has a bite out of it. I'm saying nothing.
+M: Mogf...?
+N: Shh! The last one said: "Nice. Make the ending shorter. I was hungry."
+N: Momimo keeps it in his breast pocket. And he's trimmed the ending, kupo.
+
+@ charla c16 amistad=1 cuando=invierno
+N: The mailbox on the square was frozen this morning. I stuck my head in to look. Mistake.
+M: Did you get stuck?
+N: A quarter of an hour. Everybody was very kind and tucked their letters behind my ears.
+N: Mogferro walked by, said "cold" and breathed on it. Smells of onion, but it melts anything.
+M: And the deliveries?
+N: On time. I did them on the ice, on my belly. I don't recommend it. Well, once.
+
+@ charla c17 amistad=1
+N: Relikupo gave me a parcel with gloves, a blanket and seven pages of instructions.
+N: Page four: "Do not breathe toward the object." I breathed sideways the whole way.
+M: What was it?
+N: A breadcrumb. He wanted Pukla to tell him what period it's from.
+? What did Pukla say?
+N: Swallowed it. "Day before yesterday." Relikupo accepted the expert opinion. Sitting down.
+? Did it arrive in one piece?
+N: In perfect condition! Zero losses. Well, I sneezed. But I found it. I think it was that one.
+
+@ charla c18 amistad=1
+N: {m}, today I'm breaking two hundred! Tailwind, tight cap, doormat located.
+M: What do I do?
+N: Count. Go! ... Whoosh! ... Hi, Pukla! ... Ow! ... I'm back! How long? How long?
+? A hundred and ninety-nine
+N: A HUNDRED AND NINETY-NINE! I'm sewing it on my cap. Are you sure you counted right?
+M: Big red box, big red box... Positive.
+? I got distracted by a butterfly
+N: By a... I see. Was it a pretty one? Then the record is "lots, minus one". I'll take it.
+? Two hundred and one
+N: One. ONE! It was the "ow": Pukla got a spoonful of mash in me mid-sprint. Tasty, though.
+
+@ charla c19 amistad=1
+N: I get one day off a year. Moppo decreed it after I fell asleep standing in his office.
+M: What did you do with it?
+N: Slept in till ten past five. Took a stroll. Along my route, as it happens. With the bag.
+N: Moppo caught me at the third door and confiscated my cap. What do I do this year?
+? Come see my garden
+N: And watch things grow? Extremely slowly? Sounds dreadful. What time should I come?
+? Deliver in disguise
+N: With a mustache! "Good day, I'm just some fellow with a letter for you." Genius, kupo.
+
+@ charla c20 amistad=2
+N: The bag felt heavy yesterday. There was a Paissa chick asleep in the registered mail.
+M: Aww, tiny thing!
+N: It ate the corner off an envelope! And then it wanted to stay. It gave me postage-stamp eyes.
+N: What do I do, {m}? Do I hire it?
+? Hired!
+N: On its first day it delivered one feather and one nap. And Moppo promoted it. It!
+? It should go home to mom
+N: I took it back myself, in my cap. Its mom thanked me by pecking. Eleven times. So grateful.
+
+@ charla c21 amistad=2 cuando=primavera
+N: It's anonymous letter week. They hand them over staring at the floor: "Not mine, just passing."
+M: What do you say?
+N: I whistle. There's a fellow in the valley who always draws the same flower. And wears it, too.
+N: Today he got an answer: another drawn flower. I nearly ate a lamppost staring at it.
+M: I thought you didn't look?
+N: The flower was on the outside. Outside's allowed. And if it wasn't, too late now.
+
+@ charla c22 amistad=2
+N: Did you see the chest? Those are toys with no address. Their labels rubbed off on the way.
+N: Every year I write to all the villages: "I have a little red train. Is anybody missing one?"
+M: Do they answer?
+N: Once. A grandmother came for her spinning top. She set it dancing right there on the counter.
+? And in the meantime?
+N: I wind them up on Sundays so they don't rust. That's not playing. That's maintenance.
+M: Need any help with the maintenance?
+? You could give them away
+N: I could. But what if there's a knock the very next day, and somebody asks about the train?
+
+@ charla c23 amistad=2
+N: New service: letters to yourself, one year from now. I look after them, then deliver.
+N: Mogferro's says: "Did you eat?" Kupalo mailed the answer and forgot the question.
+M: What about yours?
+N: "Run." Then I crossed out "run" and put "have breakfast". What would you write?
+? "Hope we're still talking"
+N: You don't have to mail that, it's... Give it here. Quick, before I get it wet.
+? "Where did I leave my spoon?"
+N: Practical. A year from now it'll still be missing, but the question will be right on time.
+? Just a drawing
+N: Is that you? With three wings? Smart. You'll get to next year sooner.
+
+@ charla c24 amistad=2
+N: There were only four letters yesterday. Four. I had time to sort the string by length.
+M: Is that bad?
+N: I thought: what if one day there are none? What's a postman with no letters? A man in a cap.
+? A neighbor in a cap
+N: A neighbor... Huh. Knocking on a door with nothing to deliver. Would they let me in?
+M: I would. And I'd put tea on.
+? Then I'll write four today
+N: Four? Today? Who to? Don't tell me, I don't read them. But who to?
+
+@ charla c25 amistad=3
+N: The postman before me was Old Timbrin. He did his rounds walking. Walking! And never late.
+M: How did he manage it?
+N: He left earlier. He told me on his last day, putting this cap on me. It came down to my nose.
+N: Then he went to live in a lighthouse, miles off. Said he'd like to watch things arrive for once.
+? Do you miss him?
+N: When something goes right I look to my left, where he used to stand. One second. Then on I go.
+? Does the cap fit you now?
+N: I stuffed it with newspaper. I take out one sheet a year. There's just one left, kupo.
+
+@ charla c26 amistad=3
+N: You think I tell all the gossip. I don't. I tell the bits about dusters and hens.
+M: There's more?
+N: There are postcards I wouldn't repeat upside down. When somebody's sad, their writing shrinks.
+N: Those I carry slowly. I knock softly and say I'm thirsty, so they'll ask me in.
+? Do you drink the water?
+N: Nine glasses, one day. I sloshed back to the office like a fishbowl. She was laughing by then.
+? You're a good neighbor
+N: I'm... fast. I'm fast. Don't say things like that without warning, you'll unsort my bag.
+
+@ charla c27 amistad=3 cuando=noche
+N: I can't sleep. I tried counting sheep, but they were so slow I gave them a route.
+M: How did that go?
+N: Very efficiently. Now I've got twelve sheep on deliveries and I'm wide awake.
+? Tell me your route, slowly
+N: Green door... three steps... the mailbox that squeaks... the lamppost with the... h... hat...
+M: Good night, Pomkin.
+? Give them the day off
+N: Sheep on holiday? One's lying down. So is another. They've taken off their caps and... zzz.
+
+@ charla c28 amistad=4
+N: Know what I never get? Surprises. If anyone writes to me, the letter goes through my hands.
+N: I sort me, I stamp me, I knock on my own door and I already know. I open it to be polite.
+M: You've never been surprised by an envelope.
+N: Not one. Mail doesn't come to the postman. It goes past him.
+? What if someone else took it?
+N: Without going through the office? That's irregular. That's wildly irregular. Would you?
+? Sort with your eyes shut
+N: I tried. I mailed myself to Relikupo's. He put me in a display case and was very kind about it.
+M: We'll have to think of something else, kupo.
+
+@ charla c29 amistad=4
+N: There was an envelope under my door. No postmark. It never went through the office.
+M: How odd. No idea.
+N: There's a jam print on it, {m}. Like that jam on your wing.
+N: I haven't opened it. It's the first time I haven't known what's inside something of mine.
+? Go on, open it
+N: "Hello, Pomkin. Don't run today. Hugs." ... I'm going to need a minute. One of the long ones.
+? Keep it sealed
+N: Under my pillow. Yes. Then I'll wake up tomorrow and still have mail.
+M: I could write you another. I mean, whoever it was could.
+
+@ charla c30 amistad=5
+N: The sign at the office says "zero letters lost". That's nearly true. Nearly. It was one.
+N: My first day. I set out with forty-two and only knocked on forty-one doors.
+N: But there's a heavier bit. Old Timbrin asked me, "All of them?" And I said, "All of them."
+M: That's why you count everything.
+N: Steps, seconds, sheep. In case somebody ever asks me again.
+? All of them?
+N: ... No. All but one. Oh. I said it and the roof's still up. Ask me again.
+M: Forty-one is really good for a first day.
+? You were so little
+N: The cap was down to my nose. I did half the street by ear. Put like that... not so bad.
+M: By ear, and you only missed one.
+
+@ historia 1 inicio
+N: {m}! I need a big favor and I needed it a while ago. My mailbag's split open.
+M: The usual one?
+N: The usual one. It was Old Timbrin's, the postman before me. It's more patch than bag.
+N: I can't go out till it's sewn, and there are parcels on the counter. They're staring, {m}.
+M: Should I take them?
+N: Would you deliver them round the village? I'll sew. I sew very fast. Ow! Too fast.
+
+@ historia 1 espera
+- Any parcels left to deliver? I'm at three stitches and two bandaged fingers.
+- Take your time out there. This bag has more holes than I remembered.
+
+@ historia 1 fin
+N: All delivered! And the bag's sewn. Came out crooked. Looks like it's smiling.
+M: You don't look very happy.
+N: It's just that I turned it inside out. The lining's torn. It has been for years.
+N: There's a gap where a thin envelope could slip right out and you'd never notice.
+M: Kupo...
+N: I need to sit down. No, I need to run. Come back later, there's something I have to tell you.
+? Mogferro says a patch is a medal.
+N: A medal? Then this bag's a general. Or two generals. I'm taking the needle back with a loaf. Running!
+? I like that it smiles.
+N: Doesn't it? It smiles sideways, like Old Timbrin. ... Here. Your share of the round. You earned it walking.
+
+@ historia 2 inicio
+N: I've done the sums. Letters could've dropped through that gap all over the place. Letters!
+M: But you've never lost one.
+N: ... One. I lost one, {m}. My first day. A blue envelope. I never even knew who it was for.
+N: I always thought I'd been careless. Maybe it was the lining. Maybe there were more.
+N: Will you search the village? Under benches, behind flowerpots. My legs won't stop shaking.
+
+@ historia 2 espera
+- Did you try the hedges? An envelope hides very well once it's had years of practice.
+- If you see anything blue, shout. If it's the sky, shout anyway, just in case.
+
+@ historia 2 fin
+N: A leaflet for combs, a recipe, two greeting cards... and this. Blue. This is the one.
+M: Who's it for?
+N: It says, "For Old Timbrin, from all the doors." The whole route signed it.
+N: It was his farewell letter. He went off to that lighthouse thinking nobody had written.
+M: We can still get it to him.
+N: Still? ... Still! Right. Right, right, right. I need a plan and a cookie.
+? It wasn't your fault. It was the lining.
+N: ... Say it again. No, don't. Well, do. ... Thanks. It was awfully heavy for such a thin envelope.
+? The way you run, you'll get it there in a day.
+N: Not running. Not this one. This one goes slowly, it's been dropped once already. Here, off my cap. They're for flying.
+
+@ historia 3 inicio
+N: That settles it. I'll take it myself. Old Timbrin lives in a lighthouse, the far side of everything.
+M: What about the village mail?
+N: That's the trouble. I can't leave with parcels on the counter. The cap would never forgive me.
+N: Help me empty the office, {m}. You deliver and I'll pack.
+N: Packed. The letter and another cap. Took six seconds. Now what do I do with my nerves?
+
+@ historia 3 espera
+- Every parcel you deliver gets me closer to the lighthouse. Good. Scary. Good.
+- I've packed and unpacked nine times. My time's getting better.
+
+@ historia 3 fin
+N: Office empty. Bag packed. Cap on. There's the door. Off I go.
+M: ...
+N: I'm going now.
+M: Pomkin, you're hugging the mailbox.
+N: What if he doesn't want it anymore? What if he opens up and asks what took me so long?
+N: Give me a day to think. A whole day. See the state I'm in? I'm asking for days.
+? Moppo's minding the lampposts. You can go.
+N: Moppo? Minding mine? ... I'll leave a list. With names. The third one's called Carmela.
+? Old Timbrin has waited this long. One more day won't hurt.
+N: One more day. Yes. You can wait a day. I waited a minute once and nothing happened to me.
+
+@ historia 4 inicio
+N: I've thought about it. You don't deliver a letter like this shaking. You deliver it right.
+N: And you do it right, {m}. I've watched you. You knock and you're glad before they even open.
+M: You want me to take it?
+N: Go out on an adventure and carry it to the lighthouse. It's wrapped in my scarf, for the wind.
+N: I'll wait here, counting. Not seconds. Lampposts. There are fewer of them.
+N: Oh, and another thing. I don't know where the lighthouse is. Ask Mogtaro. Nobody's been lost on more roads: that rules out most of them.
+
+@ historia 4 espera
+- Could you see the lighthouse from where you went? They say it blinks. Maybe it's waving.
+- Don't bend it, don't wet it and don't run. Did I just say "don't run"? I'm in a bad way.
+- Do you know the way to the lighthouse yet? Ask Mogtaro. Then do the opposite. Well, nearly the opposite.
+
+@ historia 4 fin
+N: You're back! Has he got it? What did he say? Was he cross? Why have you got an envelope?
+M: It's for you. It didn't go through the office.
+N: "Pomkin: this is years late and the stamp has expired. I have read it four times."
+N: "I counted too, that day. I kept quiet because the other forty-one arrived perfectly."
+N: "Come to the lighthouse for tea. Walk." ... Walk, he says. Walk, kupo!
+M: Are you going?
+N: On Sunday. I'll leave early. Here, {m}: I've carried this since my first day. It's yours now.
+? Can I come with you on Sunday?
+N: With me? For tea? Both of us, walking? ... That's not a stroll, {m}. That's a special delivery.
+? Take your time. The letters will wait for you.
+N: They'll wait. Letters wait. That's true! They're letters! Here. I'm not running again until dinner.
+
+@ historia 1 paso 2
+N: Delivered! Already! I'm on stitch four. The bag's old leather and my needles keep bending. All of them.
+N: Mogferro has one of those thick needles. It's for... I don't know what for. I don't want to know.
+M: Shall I ask for it?
+N: Yes! Thanks! Run! I mean, walk. Walk fast.
+
+@ historia 1 habla 2
+N: A thick needle? I've got this one. It was my grandmother's. She sewed blankets with it. And once, a boat.
+M: A boat?
+N: A small one. In a hurry. Take it to Pomkin. And say a patch isn't a wound. It's a medal.
+
+@ historia 1 eco
+- Mogferro sewed another medal on my bag. There's hardly any bag left. It's all medal!
+- The bag's still smiling, {m}. Today I smiled back and walked straight into a lamppost.
+
+@ historia 2 paso 2
+N: Five envelopes. Five! And the rain's washed the names off. Oh. Oh dear, oh dear. We need to know whose they are.
+
+@ historia 2 acertijo
+N: This one's just one line: "Bring bread. The good kind. And keep quiet, Marta's asleep." Who wrote it?
+? Mogferro.
+N: Of course! Marta! The hammer! Good. One less letter in the world without an owner.
+? Pukla.
+N: Can't be, Pukla doesn't ask for bread. Pukla IS bread. Another. Quick. No rush. Quick.
+? Momimo.
+N: Momimo would've signed it. Twice. In glitter. No, it isn't.
+? Moppo.
+N: Moppo would've written "it is hereby decreed: bread". Nothing's being decreed here. Think, think.
+
+@ historia 2 eco
+- "It was the lining." I say it every morning when I put my cap on. Today I hardly needed to.
+- I've been practicing going slowly. It took me a minute to cross the street. A whole minute, {m}!
+
+@ historia 3 paso 2
+N: Counter's empty! Not a stamp left! All I need is... Ah. Leave. A postman can't go without permission.
+M: Who gives it?
+N: Moppo. And if I ask, I'll get nervous, then Moppo will get nervous, and we'll end up banning the lighthouse.
+
+@ historia 3 habla 2
+N: Leave for Pomkin? How many days? Three? A week? Take a month!
+M: Just like that, no decree?
+N: That postman brings me a letter every morning. I write it myself, {m}. So there's something in the mailbox.
+N: And it's handed over every time as if it came from a king. Tell Pomkin to go with an easy mind. I'll mind the lampposts.
+
+@ historia 3 eco
+- Moppo said hello to Carmela. The lamppost. I was told by letter. Registered mail.
+- I waited the whole day, like we said. I counted the cobblestones. Twice. There's a new one.
+
+@ historia 4 habla 1
+N: The lighthouse? I know it by heart! I went for mushrooms and ended up there. Three times. Once by boat.
+M: So how do you get there?
+N: Like this: when you think you've gone wrong, keep going. When you're dead certain, turn around. It just turns up.
+N: And if you see an old fellow with a spyglass, tell him I still owe him a soup. Lovely chap. Keeps asking after some postman.
+
+@ historia 4 paso 2
+N: An old fellow with a spyglass? Asking about... about a postman? Which one? Me? Are there others?
+N: Right. Right. Go on that adventure, {m}. The letter's in the scarf. And the scarf's with you.
+
+@ historia 4 eco
+- Old Timbrin asks after you every Sunday. Says you walk at a good pace. Coming from him, that's a diploma.
+- It took me a minute and ten to cross the square. I saw a bird. Did you know there were birds, {m}?
+
+@ recado_rastro
+- Somebody took {o}! There are tracks! Lots! Fresh ones! I'd go, but I run so fast I overtake them.
+- {o}. Gone. It was there and now it isn't. There's a trail outside. Will you go? Now? Right now? Thanks.
+
+@ recado_reparar
+- I took a corner too fast and the corner belonged to someone. {c} would fix it. Can you? I'm late to go and say sorry.
+- There's something broken on my route! I dodge it fourteen times a day. Take it {c}, {m}, and that's fourteen fewer dodges.
+
+@ recado_esconder
+- I'm minding three little ones and they've hidden! I must have run past all three. Twice.
+- Hide and seek. Three kids. I counted to a hundred in four seconds and they say it doesn't count. Will you look?
+
+@ recado_caliente
+- Urgent delivery! Hot! For {v}! It's soup. I've got six more to do. This one's yours. Now! Now, now!
+- Steaming package for {v}. It isn't mail, it's stew. But the stamp says "urgent", and I respect a stamp.
+
+@ recado_trueque
+- {v} has a very rare stamp of mine and will swap it for {c}. Will you go? I'd trade my cap for it and then cry.
+- Postal exchange: {c} for {v}, and you get my thing back. No proof of delivery. Oh, my nerves, no proof of delivery!
+
+@ testigo
+- Yes! I saw it! Going past. Very fast. But I saw it. I think it was a clue. Or a lamppost. No, a clue.
+- A postman sees every door. And who opens it. And when. Listen, I'll say it quickly.
+
+@ confiesa
+- It was me! It was me! Oh, what a relief! I've been running more than usual for three days.
+- Fine. Yes. Me. I meant to put everything back, but a bell rang and off I shot.
+
+@ niega
+- Me? I haven't got time! Have you seen my schedule? I have twelve free seconds. On Thursdays.
+- No, no, no! I deliver things. Deliver! The other way round brings me out in a rash.
+
+@ caso 3 inicio
+N: {m}! Strange thing! Very strange! I open my bag this morning and there's no mail. There are flowers.
+M: And the letters?
+N: Delivered! All of them! Somebody did my whole route in the night! No mistakes. Even the mailbox that bites.
+N: Who does that? Does somebody want my job? Or is it a present? I don't know how to get presents. I bring them!
+N: You investigate. I've got the morning off. Off! What do you do with a morning off?
+
+@ caso 3 fin
+N: Because you saw me yawn? Once? And you walked fourteen streets in the dark?
+N: ... Did you knock before you left them? And were you glad before they opened? Then it's perfect. You've got it all.
+N: Here, {m}. I think I'll take a nap. A short one. Four minutes. Five!
+@ historia termas 1
+N: I haven't moved for four minutes. Four and a half. It's my worst time ever and I love it.
+M: Isn't anyone waiting for you?
+N: Three letters and a parcel. But I told them to take a seat.
+M: The letters?
+N: They're lined up on the edge, very well behaved. Look, Relikupo's even folded itself properly.
+@ historia termas 2
+N: {m}! Race you to the other rock?
+M: We're supposed to be resting.
+N: A race to not arrive, then. Last one there wins.
+M: ...
+N: You won! No, wait. I haven't even set off yet. I won!
+@ historia termas 3
+N: I dropped a letter in here once. It all washed off except one word.
+M: Which one?
+N: "Love". I delivered it anyway. I've never seen anyone so happy with such a short letter.
+M: What if it wasn't meant for them?
+N: Doesn't matter. With that word, every address is the right one.
+@ termas
+- My feet are asking if something's wrong. They've never stopped for this long.
+- I left the mailbag on the edge. It's following me with its eyes.
+- The duck does two strokes a minute. I gave it some professional advice.
+- Notice from the post office: today's mail will be late and wrinkled.
+- If I fall asleep, don't sign anything for me.
+- I timed a sigh. Eight seconds. Village record.
+@ charla c31 cuando=termas
+N: Special delivery, {m}: I took every neighbor a postcard from the hot springs.
+M: But the hot springs are right there!
+N: Exactly. Fastest round of my life. I had time to read them all.
+? What did they say?
+N: "I'm just next door. It's lovely." Twelve times. And I teared up all twelve!
+? Don't I get one?
+N: Yours is hand-delivered. It says "Hello". I wrote it. In my running handwriting.
+@ charla c32
+N: Know how I rest between rounds, {m}? Tea. Half an hour on the dot and I can have another.
+M: What if you have something stronger?
+N: Whoa. On ether I flew two whole streets. But then I had to wait most of a day.
+? Tea it is, then
+N: Little and often. That's my motto. That and "mind the step".
+? Sleep is better
+N: Sleep! I knew I'd left something off my route.
+@ historia picnic 1
+N: Urgent delivery! One hungry mail carrier for {m}'s blanket. Sign here.
+M: Signed!
+N: I've got eleven minutes. Ten to eat and one to say "delicious".
+M: And to look at the clouds?
+N: I can say "delicious" while looking up. I've thought of everything!
+@ historia picnic 2
+N: Today I delivered a letter that only said: "Look out of the window".
+M: What was at the window?
+N: Me, with the letter. I stood there waving for a while, just in case.
+M: Was that it?
+N: No. There was a rainbow coming out behind me. I nearly blocked the whole thing.
+@ picnic
+- I've eaten on the run for so long that my sandwich gets dizzy when I sit.
+- If those ants want a job, I'd hire them today.
+- Nobody sends letters that smell of cheese. What a missed opportunity.
+- One more minute. That makes six. I'm such a rebel.
+@ historia hoguera 1
+N: There's an address that doesn't exist: "End Street, number zero". I once got a letter for it.
+M: Did you deliver it?
+N: The mail always gets through. I walked all night. The street got narrower and narrower...
+M: What was at the end?
+N: A door. I knocked. And my grandma opened it, in her slippers.
+M: Your grandma lives on End Street?
+N: She lives upstairs. I'd had the envelope the wrong way up. It had dinner in it.
+@ historia hoguera 2
+N: Here's the one about the mailbag that kept getting heavier. The more I delivered, the more it weighed.
+M: Was something inside?
+N: I put my hand in. And something took hold of it.
+M: KUPO!
+N: Soft. Warm. And snoring.
+N: It was the cat from the mill. I delivered it with proof of receipt. It signed with a paw.
+@ hoguera
+- Smoke delivers news to everyone at once. I'm so jealous.
+- My feet and the fire have a date every night. They're always on time.
+- If anyone wants to send a kiss across the circle, I'll carry it.
+- Seventeen sparks a minute. Not one of them signed for. Chaos.

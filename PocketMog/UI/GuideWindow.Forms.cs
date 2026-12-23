@@ -33,6 +33,7 @@ public sealed partial class GuideWindow
     private void FormsTables()
     {
         var look = FormBaseLook();
+        PersonalityTable(look);
 
         ImGui.Spacing();
         ImGui.TextColored(Gold, Loc.T("guide.forms.young"));
@@ -88,6 +89,82 @@ public sealed partial class GuideWindow
         }
     }
 
+    /// <summary>
+    /// Las seis personalidades: cómo es cada una, y en verde y en rojo lo bueno y lo malo que tiene.
+    /// Los números están en PetSim (PersonalityFactor, StageHunger, MealJoy, PlayJoy, Love, Caress y Decay): si cambian ahí, hay que cambiar los textos.
+    /// </summary>
+    private void PersonalityTable(MogLook look)
+    {
+        ImGui.Spacing();
+        ImGui.TextColored(Gold, Loc.T("guide.pers.title"));
+        ImGui.TextWrapped(Loc.T("guide.pers.note"));
+        using var table = ImRaii.Table("##pers", 3, FormsTableFlags);
+        if (!table)
+            return;
+        ImGui.TableSetupColumn("##pic", ImGuiTableColumnFlags.WidthFixed, FormPicture.X);
+        ImGui.TableSetupColumn(Loc.T("guide.pers.col_like"), ImGuiTableColumnFlags.WidthStretch, 1f);
+        ImGui.TableSetupColumn(Loc.T("guide.pers.col_effect"), ImGuiTableColumnFlags.WidthStretch, 1.3f);
+        ImGui.TableHeadersRow();
+        foreach (var who in Enum.GetValues<Personality>())
+        {
+            var mine = Sim.Pet.Created && Sim.Pet.Personality == who;
+            ImGui.TableNextRow();
+            ImGui.TableNextColumn();
+            DrawForm(look, who);
+            ImGui.TableNextColumn();
+            ImGui.TextColored(mine ? Good : Gold, Loc.T("pers." + who));
+            if (mine)
+                ImGui.TextColored(Good, Loc.T("guide.pers.mine"));
+            ImGui.TextWrapped(Loc.T("guide.pers.like." + who));
+            ImGui.TableNextColumn();
+            Effect(Loc.T("guide.pers.good." + who), Good);
+            Effect(Loc.T("guide.pers.bad." + who), Bad);
+        }
+
+        static void Effect(string text, Vector4 color)
+        {
+            // Los que empiezan por «Sin» (o «No» en inglés) no son un efecto: van apagados.
+            using (ImRaii.PushColor(ImGuiCol.Text, text[0] is '+' or '-' ? color : Dim))
+                ImGui.TextWrapped(text);
+        }
+    }
+
+    /// <summary>El gesto del dibujo de cada personalidad.</summary>
+    private static void PersonalityPose(ref MogPose pose, Personality who, float time)
+    {
+        switch (who)
+        {
+            case Personality.Sleepy:
+                pose.Eyes = Eyes.Closed;
+                pose.Mouth = Mouth.Ooh;
+                pose.HeadTilt = 0.1f + (MathF.Sin(time * 1.2f) * 0.04f);
+                break;
+            case Personality.Glutton:
+                pose.Eyes = Eyes.Happy;
+                pose.Mouth = Mouth.Tongue;
+                break;
+            case Personality.Playful:
+                pose.Eyes = Eyes.Star;
+                pose.Mouth = Mouth.Grin;
+                pose.Bob = -MathF.Abs(MathF.Sin(time * 4)) * 4;
+                break;
+            case Personality.Shy:
+                pose.Eyes = Eyes.Half;
+                pose.Mouth = Mouth.Wavy;
+                pose.Blush = 1;
+                pose.LookX = -1;
+                break;
+            case Personality.Tidy:
+                pose.Eyes = Eyes.Open;
+                pose.Mouth = Mouth.Smirk;
+                break;
+            default:
+                pose.Eyes = Eyes.Happy;
+                pose.Mouth = Mouth.Open;
+                break;
+        }
+    }
+
     private static Vector2 FormPicture => new Vector2(58, 70) * S;
 
     /// <summary>Tu moogle de adulto, sin ropa ni accesorios (así se ve lo que lleva cada forma).</summary>
@@ -122,7 +199,7 @@ public sealed partial class GuideWindow
         ImGui.TableNextColumn();
     }
 
-    private static void DrawForm(MogLook look)
+    private static void DrawForm(MogLook look, Personality? who = null)
     {
         var size = FormPicture;
         var pos = ImGui.GetCursorScreenPos();
@@ -134,6 +211,8 @@ public sealed partial class GuideWindow
         var time = (float)ImGui.GetTime();
         var pose = MogPose.Neutral;
         pose.Sway = MathF.Sin(time + (int)look.Form) * 0.2f;
+        if (who is { } like)
+            PersonalityPose(ref pose, like, time);
         dl.PushClipRect(pos, pos + size, true);
         MogPainter.Draw(new Vg(dl, pos + new Vector2(size.X / 2, size.Y - (5 * S)), 0.46f * S), look, pose, time);
         dl.PopClipRect();

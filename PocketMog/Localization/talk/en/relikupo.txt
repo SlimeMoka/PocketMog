@@ -1,0 +1,790 @@
+@ hola
+- Ah, {m}. Do come in. With clean feet, if at all possible.
+- Good day. Allow me to adjust my monocle... Yes, it's you. Excellent.
+- How timely. I was chatting with a vase and we'd just run out of subject.
+- "Unexpected visitor, present day, well preserved." A pleasure.
+- Greetings, {m}. Don't move. You had a speck on your shoulder. Had.
+- My distinguished visitor. Step in, and try not to breathe hard on anything.
+- Kupo. Forgive the familiarity, I'm simply glad to see you.
+- Do you hear that? The hush of a properly swept room. Hello.
+- I discovered a run-of-the-mill buckle today. From an actual mill, {m}! What a mill!
+- What a welcome sight. I shall record you in the good ink.
+- One moment while I shut this drawer. Leave it open and it gets ideas.
+- Good day, {m}. Anything old on you? Anything broken? A button with a past?
+- Say hello to everyone. On your left, a lamp. On your right, the lamp it isn't speaking to.
+- You arrive at a historic moment. They all are, but I wrote this one down.
+- Kindly think of this rug as a border. Shake off. There. Now then: hello.
+- Charmed. Is that pom original or restored? Original. It's all in the droop.
+@ hola_manana
+- Good morning. I've been dusting since before dawn, which arrived rather smudged.
+- A splendid morning. I'd catalog it, but it won't hold still.
+- Good morning, {m}. Tea in the everyday cups. The porcelain is having a lie-in.
+- You catch me polishing my monocle. Without it, you're a delightful blur.
+- Rising early means seeing things before anyone touches them. And you've touched the doorknob.
+- I woke up with an idea for a label. It's gone now. It was magnificent.
+@ hola_tarde
+- Good afternoon. The light comes in sideways at this hour and makes everything look expensive.
+- Teatime, {m}. Today's tea, yesterday's cookies. A pairing across the ages.
+- Good afternoon. I've been torn since lunch between "aged" and "venerable".
+- Inventory day. I've counted the spoons twice and I have one emotion left over.
+- Do welcome your shadow in. It got here first and it never leaves a mark.
+- Good afternoon. A visitor asked me where the bathroom was today. Such a curious mind.
+@ hola_noche
+- Good evening. Speak softly, tapestries are light sleepers.
+- Everything looks like an antique at night. Even you, {m}, and I mean that most respectfully.
+- Good evening. I'm tucking in an urn. It's not what it looks like. It's exactly that.
+- The moon is a crescent. Or a piece is missing and nobody has reported it.
+- Still up? I'm on my last round. So was the previous one.
+- Clear night, calm cases, not a speck in sight. It's almost dizzying.
+@ hola_amigo
+- {m}. I've cleared my schedule. There were two items on it, and one was you.
+- Your stool still has its velvet rope. Nobody else is allowed to sit on it.
+- Ah! I recognized your footsteps. I have them on file, with drawings.
+- Come in, no need to shake off. ... No, forgive me. Shake off. But with all my affection.
+- I kept quiet for three hours today so I'd have something to tell you.
+- Sit wherever you like, {m}. I have never said that sentence to anyone before.
+- "One of a kind. Not for loan, not for trade." I meant you. Don't make a fuss.
+- Kupo, kupo. Look what you do to me. I'm printing duplicates.
+- You took your time. I wrote "absence of {m}, a very long period". It was since yesterday.
+- I bought you a cup. A new one. You can't imagine how hard it was to buy it new.
+- You may look through my monocle. Both paws. No blinking. I trust you.
+- What a joy. The statue is happy too, but it takes centuries to show it.
+@ lluvia
+- It's raining. Water on dust makes mud, {m}. Mud. I can't even think about it.
+- Umbrella in the umbrella stand, please. And please don't touch the umbrella stand.
+- Damp shrinks the parchments and curls my whiskers. A catastrophic day.
+- Listen to it fall. "Downpour, drip technique, artist unknown."
+- I've laid towels by the door. Three. One per foot and one for luck.
+- They say rain cleans the air. Then where does it put what it cleaned off? Where?
+@ primavera
+- Spring. Everything is new. Such a lack of character.
+- Pollen, {m}. Yellow dust that brags about the flowers.
+- I found a sprout in the garden. "Leaf, early tomorrow." I'm quite moved.
+- Birds are nesting on the cornice. I've asked them for a floor plan.
+@ verano
+- In this heat even the marble busts perspire. I go round with a little hankie.
+- Summer. Visitors come with sand in their shoes. Sand. It's dust with ambition.
+- I've lowered the blinds so the tapestries won't fade. Or me.
+- Ice cream near a display case is an act of war. Eat it there. Further. Thank you.
+@ otono
+- Autumn. Finally, a season that knows how to age gracefully.
+- The leaves go sepia all by themselves. How considerate.
+- I pressed the year's best leaf between two books. I won't say which. I've forgotten.
+- It smells of old paper out there. I went for a walk and felt right at home.
+@ invierno
+- Winter. Snow covers everything and, for once, it isn't dust. I checked.
+- I've put socks on the statue. If anyone asks, they're period socks.
+- Come near the brazier, {m}. Two paws away. Any closer and you'll singe history.
+- "Visible breath, about four o'clock, bitter cold." Do it again, that one came out blurry.
+@ calle
+- A research stroll. I've examined three cobblestones and one of them impressed me.
+- Look at that bench. "Public seating, school of Moppo, original splinter."
+- Careful! Don't step there. It was a lovely footprint. Pomkin's, judging by the stride.
+- I brought the duster along. The outdoors is simply full of places nobody cleans.
+- That wall has a delicious crack. Don't let anybody fix it.
+- Look at that doorknob, {m}. Polished by a thousand paws, and not one thank-you.
+- A cart went by and raised dust. I've been behind this corner for a quarter of an hour.
+- I've found a button. I need to sit down.
+- That pebble? No, no. Very pretty, but my heart already has a pebble.
+- I'm in no hurry. Hurrying is far too modern for me.
+- Kupo, what a lamppost. Those rivets! Signed all over by someone who never signs.
+- Yesterday there was a tin can here. Today it's gone. This is how civilizations vanish.
+- I love to walk at this hour. The light makes it all look a century older, and it suits them.
+- If you see something lying on the ground, tell me before you call it trash.
+@ casa
+- My humble abode. It isn't a museum. The museum has fewer doubts about where to put things.
+- Do take the armchair. The other one is from last century and it's offended.
+- This is where I keep what has no gallery yet. And what I'd hate to see with visitors.
+- A cookie? "Butter, this morning's batch." Over the plate. OVER the plate.
+- Seven dusters on that rack. One for each day. Sunday's is only for show.
+- Look all you like. Looking doesn't wear things out. I've measured.
+- This rug is two hundred years old, {m}. The stain is eleven. It's tea, and it has a name.
+- My bed is behind the screen. The screen is behind nothing. It's my most mysterious piece.
+- That door is the cloth cupboard. Cloths for cleaning the cloths are at the back.
+- The statue was expecting you. It won't say so. It's very private.
+- If you hear ticking, there's no clock. It's a chest. For years I've been too polite to ask.
+- Make yourself comfortable. Not too comfortable. There. Exactly that much.
+@ actividad
+- Here to donate? Let me see. Slowly. I want to feel the surprise.
+- There's a gap in the display case that stares at me at night. Perhaps you could console it.
+- Every piece counts, {m}. Even the ugly ones. The ugly ones tend to be better company.
+- Do see the collections. Paws behind you, nose at a distance, amazement unrestricted.
+- What's in your pockets? Don't say nothing. Nobody ever has nothing.
+- Donate it and it gets a case, a cushion and a label in my very best handwriting.
+- The galleries are spotless. I've slipped on the waxed floor twice today, and gladly.
+- An unfinished collection is like a sneeze that won't come. Help me, please.
+- Show me that old junk. Junk? Pardon me. That witness to an era.
+- This way, {m}. I give the tour myself, and the echo repeats the important parts.
+@ actividad_hecha
+- Everything's in its place for today. Let me enjoy these straight lines.
+- I've put away the white gloves. Tomorrow, with clean ones, we go on.
+- The new pieces need to settle in with the old. They dine together tonight. Let's give them privacy.
+- Not one more marvel will fit in this room today. I had to open a window.
+- Closed for admiring, {m}. We reopen tomorrow with the same trembling paws.
+@ cotilleo
+- Pukla lent me a last-century soup tureen. He lent it full. Such an ordeal. So tasty.
+- I asked Pukla for his very first pot, for a display. He went pale and discussed the weather.
+- Mogtaro brought me the key to a sunken castle. It opens his pantry. He'd been missing it.
+- Mogtaro got lost in my museum. It has three rooms. I found him greeting a mirror.
+- Kupalo corrects my labels in pencil. The worst part is that he's nearly always right.
+- Kupalo stood staring at an astrolabe so long we labeled him. Two visitors praised the realism.
+- Momimo sang in the great hall for the acoustics. The goblets trembled. So did I.
+- Momimo wants a tear of his on display. I said bring it. It dried on the way. He cried another.
+- Pomkin comes in running, and runs well, but he brings the dust of three separate roads.
+- I framed an empty envelope and Pomkin couldn't look at it. Went quite white. Curious, {m}.
+- Moppo donated his portrait. And another. And another, in case the second one gets lonely.
+- Moppo likes to stroll through the museum after closing. I pretend I forgot to lock up.
+- Mogferro has paws like a bear and mended a tapestry no one else dared touch. Don't ask how.
+- Mogferro thinks I don't know who oils my hinges. He leaves crumbs. That's signature enough.
+@ adios
+- Until next time, {m}. Leave the way you came, ideally in the same footprints.
+- "Farewell, sooner or later, a recurring piece." Do come back.
+- Take care of yourself. They don't make spare parts for you.
+- Goodbye, goodbye. Mind the draft with that door, my labels fly off.
+- If you find something ancient, think of me. If you find dust, don't tell me.
+- May your day be worth writing down. I'll write it down regardless.
+- I'll see you to the door. It's two steps away, but it's a period door.
+- I'll be seeing you, {m}. Literally: past that point, without the monocle, I won't.
+- Come back whenever you like. The pieces ask after you. Well, I ask on their behalf.
+- Kupo. The oldest goodbye on record. Still in working order.
+- A bow. Just a small one, I've only now ironed this waistcoat.
+- I part from you with clean paws and a slightly untidy heart. Safe travels.
+@ repetida
+- You again, and I'm still spotting new details. That only happens with good pieces.
+- I'm out of anecdotes, {m}. There's one about a nail, but it's the reserve one.
+- We've talked so much today that the echo has asked for a break.
+- This is conversation number five in the series. The full set comes in a case.
+- "Repeated chat, faithful copy of the original." It has a certain charm.
+- If you're staying, hold this. It's nothing. It's so you won't touch the rest.
+- Have I told you about the buckle? I have? And in the buckle's voice?
+- I'm repeating myself, I know. In my trade we call that tradition.
+- We could look at that wall together. It's better company than you'd think.
+- My voice has dried up. They'll have to preserve it behind glass.
+@ regalo_encanta
+- This is... Wait. Gloves. No. The gloves for grand occasions.
+- Kupo! My monocle fell off. It never falls off. It's on a cord and it fell off.
+- For me? Not for the museum? Actually for me?
+- "Gift of {m}. Private collection. Not on display because the owner won't let go."
+- I've rescued treasures from three attics and none of them ever left me out of adjectives.
+- I'm putting it next to my stone. You don't know what I just said. I do.
+- I'll step back twice to see it properly. And now forward again, I missed it.
+@ regalo_gusta
+- Delightful. It has proportion, it has purpose, and it doesn't shed.
+- Very good taste, {m}. That eye of yours deserves a monocle.
+- It's going on the middle shelf, where I keep things one likes to glance at in passing.
+- "Present, late today, very well chosen." Thank you.
+- Oh. Oh, how thoughtful. Look how the light catches it. Just look.
+- I accept it with both paws and a slight tilt of the head.
+- I like it. And you know I merely respect most things.
+@ regalo_normal
+- Interesting. It's a word I use a great deal. Today I say it fondly.
+- Good. In a hundred years it will be fascinating. We'll be patient.
+- "Object." Sometimes a short label says it all.
+- Many thanks, {m}. It goes to my study, where the future of things is decided.
+- I didn't have one of these. Now I have one. That's how collections start.
+@ regalo_ya
+- Two gifts in one day would upset the register. Save it for tomorrow, I beg you.
+- You've already given me something today and I'm still finding it a home. Tomorrow, calmly.
+- Keep it until tomorrow. Somewhere dry, out of the sun, and away from Mogferro if it's edible.
+- Today's page is full, {m}. Tomorrow I start a fresh one, and that would be a lovely first line.
+@ recibe
+- A delivery from {v}! Don't tear it. The paper is history too.
+- From {v}, you say. Let's see the knot... Nervous, but sincere. How very like him.
+- "Parcel, sender {v}, immaculate arrival." The credit is all the courier's, {m}.
+- {v} sent something to me? Give me a moment. I'll open it very slowly, to make it last.
+- Not a dent, not a smudge. Kupo, {v} chose the right pair of paws for this.
+@ invita
+- {v} requests my presence? I'll need the good waistcoat and a quarter hour of doubts.
+- Tell {v} I shall attend. And do ask, tactfully, whether the place has been swept.
+- A message from {v}, by word of mouth. Oral tradition, {m}. Hardly anyone does it now.
+- How kind of {v}. I'll be punctual, which is like being late but backwards.
+@ perdidos
+- the magnifying glass for small print
+- the pocket duster
+- the silk cord for the monocle
+- the "Do Not Touch" sign
+@ recado_paquete
+- This parcel is for {v}. Keep it level, please. No, more level.
+- Could you take this to {v}? It's wrapped in seven layers. The fourth is sentimental.
+- I owe {v} a return and I'm ashamed how late it is. Deliver it with a punctual face.
+- I entrust this delivery for {v} to your paws, {m}. Imagine it's an egg. A famous egg.
+@ recado_perdido
+- A tragedy, {m}! I've lost {o} somewhere in town.
+- I went for a stroll with {o} and came home with a void. Could you search the town?
+- I can't find {o}. I've opened every drawer, even the ones that frighten me.
+- To lose {o}, at my age, with my filing system... Help me find it before the dust does.
+@ recado_recoger
+- For a comparative study I require {c}. They're out there in town, uncataloged, in the open air.
+- Would you bring me {c}? No two are alike. I say so before seeing them, from experience.
+- I'm short {c} to fill a drawer that keeps giving me reproachful looks.
+- I'm after {c}, {m}. Pick them up gently and, in your head, ask their permission.
+@ recado_charlar
+- Inform {v} and {w} that I'm waxing the floor tomorrow. Socks on, or not at all.
+- Tell {v} and {w} I'll take any objects they no longer want. And not to say "junk" in front of them.
+- I'd like to know if {v} and {w} remember what color this door used to be. There's a debate. With me.
+- Please tell {v} and {w} their favorite mugs are now historic. They must look after them, {m}.
+@ recado_pollito
+- I was minding a Paissa chick and it's escaped. It sheds fluff, {m}. Fluff, all over town.
+- The chick sat on a display cushion, posed for a while and left. I can't exhibit a gap.
+- "Paissa chick, yellow, whereabouts unknown." I detest that label. Bring it back, I beg you.
+- I tied a velvet bow on the chick and it's gone out to show off. There's no catching it.
+@ recado_espera
+- Is it done? No? Never mind. I'm used to waiting centuries. Afternoons I'm less good at.
+- The errand is still pending. I have it written here, in larger and larger letters.
+- Still missing that little matter, {m}. Meanwhile I've sorted the paper clips by temperament.
+- No rush. Well, I have put a small chair next to the door. No rush.
+- I don't see it in your paws, so I deduce not yet. I'm very good at deducing.
+@ recado_gracias
+- Impeccable. I seldom say that. I once said it about a vase.
+- You've saved the afternoon, the gallery and my nerves, in order of age.
+- "Favor, exquisite workmanship, unrestored." It's going straight into the archive.
+- Kupo, how efficient. Not a scratch? Not a speck? I may get emotional.
+- Thank you ever so much, {m}. I've brought out the porcelain. The one I never bring out.
+- You'll go down in the annals. I write them, so it's guaranteed.
+- All that suffering of mine, and you solve it with such a light step.
+- Done, and with elegance. Allow me to shake your paw. Clean, I see. Magnificent.
+@ objeto1
+- It's a very old stone moogle. It looks like it heard a joke a thousand years ago.
+- I'm doing the same pose as the statue. Holding it... holding it... The statue wins.
+- There's a bit missing from its pom. The sign says "Please don't ask it about this".
+@ objeto2
+- It's a rock on the outside and a night full of stars on the inside.
+- If I put my eye up close I see my face in a hundred purple bits. Hi, hi, hi, kupo.
+- It glows all by itself. There's a note: "Say good night to it". Good night, rock.
+@ objeto3
+- A huge armchair. I'm sinking... I'm sinking... There's another cookie down here. And a bookmark.
+- There's a cloth on the armrest, and on the cloth, another cloth to protect the cloth.
+- A book's open at "Buttons, Volume Nine". I'll read just one pa... zzz.
+@ charla c01
+N: Nobody disturb the air. I'm writing your label. "Moogle, present day, adorable origin."
+M: Are you putting me in a display case?
+N: Only the label. I still need the materials. What would you say is inside you?
+? Cotton
+N: That explains the sound you make when you sit down. "Plush interior." Perfect.
+? Kupo nuts
+N: "Edible filling." No, I'm crossing that out. I don't want Mogferro to read it.
+? It's a secret
+N: "Interior: ask the owner, who isn't telling." My favorite one to date.
+@ charla c02
+N: I'm going to show you my first stone. Hold your breath. It fogs.
+M: It's... a stone.
+N: Correct. Gray. Roundish on one side, less roundish on the other.
+? Is it magic?
+N: No. I put it through nine tests. It was ordinary in all of them, with admirable consistency.
+? Can I touch it?
+N: One finger. Gently... There. You're the third paw in history. I'm making a note of it.
+? I've seen lots like that
+N: Keep your voice down, it can hear you. Lots, you say. And how many did you wish good night?
+@ charla c03 cuando=dia
+N: See that sunbeam? I loathe it. And I can't stop looking at it.
+M: There are little golden dots dancing!
+N: That's dust, {m}. It's always there. Only the sun is rude enough to point it out.
+M: Well, they dance really well!
+N: This morning I tried to catch them one by one. With tweezers. I caught seven.
+M: What did you do with them?
+N: I put them in a little jar. They escaped when I opened it to count them.
+@ charla c04
+N: On Tuesday my monocle fell into Pukla's soup.
+M: Oh no! What did you do?
+N: Without it I couldn't see the bowl. In the bowl I couldn't see it. A circular problem.
+M: So how did you find it?
+N: Pukla made me finish the soup. He said everything turns up in the end.
+M: And did it?
+N: In the third helping. He knew perfectly well it had been in the first.
+@ charla c05
+N: A parcel has arrived, and what a parcel. That cardboard. That string. That dented corner.
+M: What's inside?
+N: Don't rush me. I've been two hours on the stamp.
+? Open it already!
+N: Very well, very well... It was packing cardboard. Vintage cardboard, {m}! What a day!
+? Exhibit the box unopened
+N: "Parcel, probable contents: wonders." It'll be our most popular piece. You're brilliant.
+? It smells like cheese
+N: Cheese. I ordered it myself. In May. ... Open that window, and then the other one.
+@ charla c06
+N: I'm rehearsing the guided tour. On your left, a wall. On your right, the exit.
+M: Is that all?
+N: That's the short one, for Pomkin. What would you like to hear in the long one?
+? A mystery
+N: Every night in room two, a chair turns to face the window. It's me. But I don't mention that.
+? Something with pirates
+N: This bowl belonged to a pirate. A pirate who ate cereal, by the look of it.
+? Where the bathroom is
+N: The most asked question in the history of this museum. I'm tempted to give it a plaque.
+@ charla c07
+N: Behold. "Spoon, late yesterday." Forged by Mogferro in his youth.
+M: It's really crooked.
+N: It's decisive. It decided to go that way. Note the curve. I call it "the doubt".
+? Does it work as a spoon?
+N: With a special elbow technique, yes. The artist has mastered it. The tablecloths haven't.
+? Mine come out like that too
+N: You make spoons? Crooked ones? Don't straighten them! Don't throw any out! Where are they?
+@ charla c08 cuando=lluvia
+N: In all this rain I had fourteen visitors today. Fourteen! I counted the muddy footprints.
+M: That's great! Did they like the museum?
+N: They kept looking out the window. "Has it stopped yet?" they said. About the art, I assume.
+? I bet one will come back
+N: One asked about the buckle. Two questions, {m}. I gave him a period umbrella. It leaked.
+? Put a flowerpot by the door
+N: Soil? On purpose? Indoors? I'm going to sit down until that picture goes away.
+@ charla c09
+N: Moppo wishes to know why his portrait isn't in the main hall.
+M: Where is it?
+N: Behind the fern. I told him that way his eyes follow you through the leaves.
+? Did he believe you?
+N: He decreed it a royal fern. It's been growing with tremendous arrogance ever since.
+? Poor him, put it in view
+N: You're right. I'll move it by the window. It'll get some sun, and he'll get a thrill.
+? Add another fern
+N: What beautifully composed wickedness! No. Well. A little one.
+@ charla c10
+N: My statue has lost the tip of its nose. Some nine hundred years ago, not today.
+M: Why don't you fix it?
+N: I have three candidate noses in this drawer and I can't decide. Help me.
+? The upturned nose
+N: Hm. It looks as if it's smelling a distant pie. I like that. It gives it a purpose.
+? The big nose
+N: Good heavens. Now the nose has a statue.
+? It's fine without a nose
+N: ... Yes. Nine hundred years and not one complaint. I'll shut the drawer. It says thank you.
+@ charla c11 cuando=primavera
+N: Pollen has got into room three. I've evacuated the tapestries.
+M: Achoo!
+N: No! Not that! Toward the door, {m}! Sneeze toward the door!
+M: Ah... ah... CHOO! Sorry. I got a vase.
+N: One moment. Look. You've blown the pollen off, and there's a picture under it. Fish! I never knew!
+M: Did I discover something?
+N: "Discovered by sneeze." It's the first time I've liked that word. Please don't do it again.
+@ charla c12
+N: Museum rules. No touching, no running, no licking.
+M: Did somebody lick something?
+N: Rules are always written too late. It was the geode. I'll name no names. He was hungry.
+? Was it Mogferro?
+N: He said it looked like grape. I offered him a grape. He told me it wasn't the same.
+? What did it taste like?
+N: Rock with a long finish, I was informed. I added it to the file. Data is data.
+? Is sighing allowed?
+N: Upward, and without moisture. In room two it's encouraged.
+@ charla c13 amistad=1
+N: Mogtaro has donated a dragon's fang. Curved, golden, finely grained.
+M: Wow! Can I see it?
+N: Look closely. Closer. Now sniff. It's a croissant. Of a certain age.
+? Break it to him gently
+N: I did. He told me he'd torn it from a fiery oven. Which, technically, was true.
+? Put the croissant on display
+N: It has its own room. "Dragon's fang, according to its hunter." He says hello to it daily.
+? Does it taste good?
+N: Put that down, {m}. It's older than my waistcoat. And creaks just the same.
+@ charla c14 amistad=1
+N: Kupalo has corrected me again. "Fourth century", I wrote. "Wednesday", he wrote.
+M: So who's right?
+N: He found the receipt underneath. Dated Wednesday. But there are ways of putting things.
+? Go correct something of his
+N: I went to his house with a pencil. His mugs were out of order. I left a note and ran.
+? Put both on the label
+N: "Bowl. Ancient according to one, Wednesday according to another." Kupo. My finest yet.
+@ charla c15 amistad=1 cuando=noche
+N: Shh. This is the night round. Felt slippers, lantern, half a cookie.
+M: What if there's a burglar?
+N: I'd give him the tour. The long one. Nobody has ever reached room three awake.
+? What was that creak?
+N: The old wardrobe. It has creaked at this hour ever since it came. I tell it: "I know".
+? I'm a little bit scared
+N: Take the lantern. And my paw, if you like. On my first round I had three lanterns and sang.
+@ charla c16 amistad=1
+N: I bought this chest at an auction. "Contents: unknown." I bid with both paws.
+M: What was in it?
+N: I don't know. That was six years ago. As long as it's shut, it could be anything.
+? We have to open it!
+N: What if it's a sock? I've spent six years picturing a crown. Give me a few more days.
+? Let's shake it a little
+N: Gently... It goes "flop". Kupo. Crowns don't go "flop", do they?
+? Better leave it closed
+N: My view exactly. Though some nights I do put an ear to it. Out of politeness.
+@ charla c17 amistad=1
+N: Momimo asked me for an antique chair for a scene. He was to faint in it.
+M: Did you lend it to him?
+N: With a four-page contract. One faint. One. A light one.
+M: Did he stick to it?
+N: He fainted three times, came back to life, bowed, and fainted again for the back row.
+M: And the chair?
+N: Unharmed. It got flowers. Now it looks at the other chairs in a way I don't care for.
+@ charla c18 amistad=1
+N: We nearly had a catastrophe today. Me, a tower of teacups, and a tickle in my nose.
+M: No! Did you sneeze?
+N: I began to. The ah... the aaah... And there I stayed. Mouth open. A quarter of an hour.
+M: Didn't anyone help you?
+N: A family came in. They took me for a sculpture. The little one said: "It's so ugly, I love it."
+M: What about the sneeze?
+N: Still in there, {m}. I live with it. Let's keep our voices down.
+@ charla c19 amistad=1
+N: Yesterday a tiny hair from your pom fell on my rug.
+M: Oops, sorry! Did you sweep it up?
+N: Sweep it? It has a number. "Fragment of {m}, found in a domestic setting."
+? Do you want another one?
+N: Don't pull it out! One waits for it to fall. Good collecting means waiting underneath.
+? Do you have the neighbors' too?
+N: Three of Moppo's. He gave them to me himself, in a casket, with a letter on their importance.
+@ charla c20 amistad=2 cuando=otono
+N: I set out to catalog the fallen leaves. All of them. No two are alike, so it was only fair.
+M: How many have you done?
+N: I stopped at four hundred and twelve. The wind blew and brought me back number one.
+? Which one is the prettiest?
+N: Two hundred and six. A caterpillar bit a little smile into it. I've had it framed.
+? What if we jump in the pile?
+N: Jump? Into the archive? ... Which side does one jump from? Hold my monocle. Quickly.
+@ charla c21 amistad=2
+N: I have a scandal to report. The thousand-year-old vase in room two is a fake.
+M: How do you know?
+N: It occurred to me to turn it over. Underneath it says: "Made with love, not oven safe".
+? Are you taking it away?
+N: I was going to. But someone faked a thousand years in one afternoon. That's skill. It stays.
+? Who made it?
+N: I have my suspicions. When I asked around, Momimo began whistling very loudly.
+? Will you change the label?
+N: "Genuine forgery." I've slept like a log ever since.
+@ charla c22 amistad=2
+N: {m}, I opened the chest from the auction. The "contents: unknown" one.
+M: What was it? A crown? A sock?
+N: Another box. With a note: "I couldn't resist either. Good luck."
+M: And inside that box?
+N: Another. And another note, different handwriting. Five owners, five snoops, five boxes.
+M: And the last one?
+N: I left it shut. I added my own note and closed it all up. Someone's in for a wonderful day.
+@ charla c23 amistad=2
+N: Last night I dreamed I was an exhibit. Me. In a case. Under very flattering light.
+M: Did you like it?
+N: At first, enormously. Then my back itched. There's no room to scratch in there.
+? What did your label say?
+N: I couldn't reach to read it! I asked a little girl. She said: "Short gentleman, do not touch."
+? Did anyone come see you?
+N: You did. You pressed your nose to the glass and left a smudge. I woke up reaching for a cloth.
+@ charla c24 amistad=2
+N: Pukla has invited me to a picnic. In a field. With grass. One sits on it.
+M: That sounds fun!
+N: I've packed a tablecloth, a tablecloth for the tablecloth and an evacuation plan.
+? The food's what matters
+N: Pukla's bringing twelve lunch boxes. I asked him to label them. He bopped me with a ladle.
+? What if you get dirty?
+N: I've been picturing it with my eyes shut. I've gotten as far as the knee. It's progress.
+? I'm coming with you!
+N: You are? Then I'll put the plan away. Well, I'll bring it folded, in a different pocket.
+@ charla c25 amistad=3
+N: Promise you won't tell a soul. I found a dust bunny... and I didn't sweep it up.
+M: You? Are you feeling all right?
+N: It was under the bed. Round. Looking at me. It has no eyes, but it looked. Her name is Misty.
+? Can I meet her?
+N: She's under this glass dome. Come close, don't make a breeze. Misty, say hello. ... She's shy.
+? Dust doesn't scare you now?
+N: Dust in general, dreadfully. Misty in particular, no. I read to Misty.
+? What if she grows?
+N: I've already bought a bigger dome. I keep track of everything here except my sanity.
+@ charla c26 amistad=3
+N: A letter came from an enormous museum in the city. They want my entire collection.
+M: All of it? Would you go too?
+N: An office, a fireplace, and forty rooms without a speck. They call me "esteemed" on every line.
+? Please don't go
+N: I answered this morning. One single word, nice and large. There was so much paper left over.
+? Were you excited?
+N: Briefly. Then I read the list. They'd crossed out the crooked spoon. And the buckle. Honestly.
+@ charla c27 amistad=3 cuando=invierno
+N: This morning my statue was wearing a scarf. Striped. I didn't put it there.
+M: It looks great! Did you investigate?
+N: Tight stitches, good wool, one pie crumb, and soot along the edge. I'll say no more.
+M: So you know who...?
+N: I wrote: "Scarf, artist anonymous." A good expert also knows when to hush.
+M: And that's it?
+N: I left a tray of little pies next to the statue. Anonymous ones, naturally.
+@ charla c28 amistad=4
+N: Take my monocle. Put it on. Look at that corner and tell me what you notice.
+M: Um... it looks the same as without it.
+N: It's window glass. It magnifies nothing. I bought it to look like someone who knows things.
+M: So you see fine without it?
+N: Terribly. But with the other eye. By the time I noticed, I had the cord and it all matched.
+? Why not switch sides?
+N: After twenty years? They'd think I was my brother. And he never pays for his ticket.
+? But you do know things
+N: Now I do. I didn't at first. Back then I took it off whenever I really wanted to see.
+@ charla c29 amistad=4
+N: I'm writing the museum's grand catalog. Six hundred pages. You're on page ninety.
+M: Me? Next to what?
+N: Between a lantern and a drum. I put: "{m}. Tends to arrive at teatime." I'm one line short.
+? Say that I like cookies
+N: "Eats cookies without leaving crumbs." That's a lie, {m}. But history will be kind to you.
+? Say we're good company
+N: ... Done. In ink. I'll leave page ninety open for a while, until it dries.
+? Can I draw something?
+N: In the original? Here. There. My... is that me? You put the monocle on my ear. It stays.
+@ charla c30 amistad=5
+N: This is the first visitors' book. Open it. Read the signatures.
+M: Sir Anselm. The Marchioness of Yonder. One Peppin... They all write the letter E the same way.
+N: They're mine. Forty-three of them. Nobody came that first winter, so I signed one every evening.
+N: Dust settled on the doorknob, {m}. Not one paw touched it. I haven't been able to bear it since.
+? Who was the first real one?
+N: Here, number forty-four: a smear of jam. Mogtaro. He was looking for his house.
+? I want to sign it too
+N: I've had the pen ready since I met you. Here. Press hard. I want it to show on the next page.
+@ historia 1 inicio
+N: Stop right there, {m}. What do you see in the middle of the room?
+M: An empty display case. Very clean.
+N: Empty since the day I opened. I tell visitors the piece is on tour.
+M: Is it on tour?
+N: It doesn't exist. Nothing seemed worthy of that cushion. And my stone... well. It's a stone.
+N: Donate some pieces to the museum, I beg you. Among good things, I may see which one is missing.
+@ historia 1 espera
+- The central case is still "on tour". Donate another piece or so and we'll put our heads together.
+- I need more pieces around that gap to see it properly. One can look at gaps too, you know.
+@ historia 1 fin
+N: Exquisite. I've cleaned each one twice, and a third time out of sheer vice.
+M: Do any of them go in the middle case?
+N: I tried them all. The cushion still looks like it's expecting someone else.
+N: But when I moved a pedestal, this turned up: a little chip of rock with some fine lines.
+M: They look like wrinkles!
+N: A fossil, {m}. With a broken edge. And wherever there's a broken edge, another bit is missing it.
+? Moppo left it there because it looked nice.
+N: Moppo? Aesthetic judgment? I have just had to sit down. There shall be an invitation to a guided tour. One hour. Two.
+? We have to find the other piece.
+N: "We". How well that sounds in the plural. Take this, I swept it up from the pedestal. Swept very carefully.
+@ historia 2 inicio
+N: I haven't slept. I've measured the fragment with a ruler, a compass and a carrot.
+N: Moppo dug up earth all over town for his benches. The rest must be scattered about out there.
+M: What kind of creature was it?
+N: A monster, clearly. Claws, fangs, not a morning person. I've already ordered a safety railing.
+M: What if it was tiny?
+N: Search the town for the pieces of the fossil and we'll find out. Don't blow on them, please.
+@ historia 2 espera
+- More fossil pieces? Not yet? Try the ground around town, wherever nobody looks.
+- I've cleared space on the table for the missing bits. A lot of space. It was a huge monster.
+@ historia 2 fin
+N: They fit. Kupo, they all fit! That one on top. That one, a hair to the left...
+M: It has no fangs. Or claws.
+N: No. It's a little closed paw. A moogle's, {m}. Smaller than yours.
+M: It's holding something!
+N: With all its might. But whatever is in that fist is stone as well, and I can't make it out.
+N: Cancel the railing. And bring me that chair. Not that one. Never mind. That one.
+? Whatever it's holding must be important.
+N: Mustn't it? Nobody grips just anything like that. Or perhaps it became important by being gripped.
+? Is it afraid someone will let go?
+N: Do you know, I would be too. I'll bring the lamp closer. So it isn't in the dark. Here, for asking.
+@ historia 3 inicio
+N: I've stared at that fist until my monocle left a mark.
+N: What would a moogle hold so tightly, thousands of years ago? A jewel? A key?
+M: The last cookie?
+N: Mogferro said the same, with tears in his eyes.
+N: I need to compare. Donate more pieces and I'll set them beside it, one by one.
+M: What if it was just some silly thing?
+N: Look at those little fingers. It wasn't silly to whoever closed them.
+@ historia 3 espera
+- I'm still comparing the fist with everything. Donate more pieces, I've gotten to the cutlery.
+- Not a key. Not a die. Not a radish either. Bring me more pieces, {m}.
+@ historia 3 fin
+N: Sit down. I compared the fist with every piece you've brought. None of them fit.
+M: Oh... So we'll never know?
+N: Last night, just to avoid leaving a blank box, I held up my stone. The first one.
+M: And...?
+N: Identical. A pebble, {m}. Gray. Off the road. The most common thing in the world.
+N: Someone small picked it up and never let go. Pardon me. My monocle's fogged up. From the inside.
+? Pukla knew. It was something found all alone.
+N: A better eye than my magnifying glass. I'll set out a comfortable chair for the next visit. And I won't check for flour underfoot.
+? Then your stone belongs in the museum too.
+N: My...? No. It's a stone. Gray. I picked it up the day that... ... Here. Go away a moment. Come back later. There's something in my monocle.
+@ historia 4 inicio
+N: It's settled. The central case is opening to the public, and I know who belongs in it.
+M: The little paw?
+N: The first collector in history. I can't receive a guest like that with half-empty shelves.
+N: I want them to see one whole collection. Not a single gap. Nobody would appreciate it more.
+M: What about the label?
+N: Twenty-three drafts, all far too long. Complete a collection and I'll show you the good one.
+@ historia 4 espera
+- One collection still to complete. Our guest of honor can wait thousands of years. I can't.
+- I've ironed the central cushion four times. One complete collection, {m}, and we open.
+@ historia 4 fin
+N: Not one gap. I ran a finger along the shelf and shivered with joy. Come. You can look now.
+M: The little paw... And your stone's right next to it! On the cushion!
+N: Read the label. Out loud, if you'd be so kind.
+M: "Two ordinary stones. The first ones."
+N: Yesterday a child pressed their face to the glass, ran out, and came back clutching a pebble.
+N: I never asked them to wipe their feet. I didn't even notice, kupo.
+N: Here, {m}. It's from my private shelf. It has no label. That one's yours to write.
+? I'd write: "Found on a walk with Relikupo".
+N: ... There's no room for a date. Or a number. Nor any need. It's the best label in the museum and it isn't mine.
+? Can I bring you another stone?
+N: You may bring me as many as you like. Gray ones, please. The common sort. Here, for bigger pockets.
+
+@ historia 1 paso 2
+N: Three new pieces. Allow me a moment of restrained emotion. ... There.
+N: And yet the gap is still there. It occurs to me that the missing piece may never have come in. Perhaps it was already here.
+M: Under the museum?
+N: Ask Moppo what used to be on this plot. I can't: last time I was shown the plans for five hours.
+
+@ historia 1 habla 2
+N: The museum plot? Ooh! There was nothing there. Grass. And a heap of stones we moved to plant my benches.
+M: What did you do with them?
+N: Spread them about. With great judgment. With my foot. Why? Were they important? Don't tell me they were important!
+N: Tell Relikupo there's one with little lines still under the big pedestal. I left it because it looked nice there.
+
+@ historia 1 eco
+- I gave Moppo the guided tour. There was applause in every room. Even the one with the fire extinguisher.
+- "We have to find it", you said, in the plural. I've spoken in the singular for years, {m}. It turns out to be most uncomfortable.
+
+@ historia 2 paso 2
+N: Six fragments, counting mine. I have tweezers, I have a brush, and my paws are pure jelly.
+M: Shall I try?
+N: I implore you. On the table, no pressing. I'll turn my back and suffer in silence.
+
+@ historia 2 eco
+- "It became important by being gripped." I wrote it down. It's the first label I've ever produced without thinking.
+- I leave the lamp on at night. For the little paw. It isn't in any conservation protocol.
+
+@ historia 3 paso 2
+N: Twelve comparisons, twelve failures. Not jewelry, not a tool, not cutlery. I lack practical knowledge.
+N: I need somebody who has seen a great many small closed fists. Pukla has raised half the village. Would you ask?
+
+@ historia 3 habla 2
+N: A little fist, shut tight like that? Oh, I know that one. It isn't food. Food they show you before they eat it.
+M: Then what?
+N: When they grip like that it's some silly thing, {m}. A button. A chestnut. A pebble off the road.
+N: Something they found all by themselves, and it's theirs. Try taking it away and see what a museum you get.
+
+@ historia 3 eco
+- Pukla now has a chair in room two. There was flour. I put a rope around the footprints. They're good ones.
+- I took my stone out of its drawer. It's on the table. I look at it over dinner. We aren't speaking yet, {m}.
+
+@ historia 4 paso 2
+N: A complete collection. ... Excuse me. I need to look at it again. And again.
+N: Tomorrow I open the case and must say a few words. I have them written, but I've moved them about so much I no longer know how they went.
+M: Shall we put them in order?
+N: With gloves, {m}. That's a joke. It's my first one. Do put them in order.
+
+@ historia 4 orden
+- "Neighbors: thank you for wiping your feet."
+- "For years I have shown you an empty case."
+- "I told you the piece was on tour. That was a lie."
+- "I was looking for something worthy, and it turned out to be something loved."
+- "You may come closer. You may even breathe on it."
+
+@ historia 4 eco
+- "Found on a walk with Relikupo." Visitors ask who Relikupo is. I tell them: a friend of {m}'s.
+- I now have a shelf of pebbles brought in by the little ones. All the same. All different. Dreadful. I love it.
+
+@ recado_rastro
+- {o}. Absent from its cushion. I observe footprints heading for the street. Follow the trail, {m}, and don't tread on the evidence.
+- {o} has been taken. I am staying calm. See how calm I'm staying? The tracks, {m}. The tracks!
+
+@ recado_reparar
+- An item of our heritage lies broken in the public street. It requires {c} and a steady paw. Don't look at me.
+- I saw something snapped in the street and had to go home and lie down. Take it {c}, please.
+
+@ recado_esconder
+- Three little ones came in, went out and hid. I've checked the cases. Twice. Look for them outside.
+- I've been appointed "it". I'm not familiar with the post. Find the three little ones and restore my dignity.
+
+@ recado_caliente
+- Tea for {v}, at the correct temperature. The correct temperature lasts very briefly. Like everything correct. Go.
+- I've made a cream soup for {v}. Hot, it's a golden age. Cold, it's prehistory. Don't dawdle, {m}.
+
+@ recado_trueque
+- {v} owns a piece I've sought for years and will part with it for {c}. It's madness. Go before there's time to think twice.
+- An exchange between collectors: {c} for whatever {v} hands you. Wrap it up. And don't tell me if it was dropped.
+
+@ testigo
+- I make a point of noticing details, {m}. It's a curse. Listen.
+- I observed it with my monocle. And then without, for comparison.
+
+@ confiesa
+- I admit authorship. I left the scene clean, catalogued and softly lit. I can't help myself.
+- It was me. I considered leaving an explanatory label, but it seemed counterproductive.
+
+@ niega
+- Me? I'm offended. I'd have left a receipt.
+- Impossible. I was dusting. Other dust. It's a job with no set hours, {m}.
+
+@ caso 2 inicio
+N: {m}. Take a deep breath, because I can't. Somebody has swapped the museum labels. All of them.
+M: Are they broken?
+N: Worse. Improved. Where it said "Vessel, late period", it now says "Somebody thirsty drank from this".
+N: And visitors stop to read them! They smile! In MY ceramics room!
+N: I want a name. I don't know whether to report them or hire them. Find out, I beg you.
+
+@ caso 2 fin
+N: Because you saw a little one yawn in front of a vessel? And you felt sorry for the vessel?
+N: ... So did I. For years I've given it periods, and never once a story.
+N: They stay. All of them. I'm framing the thirsty one. Here, {m}. And close the door gently, I want to read them again.
+@ historia termas 1
+N: Allow me to polish my monocle... Fogged up. Polishing again... Fogged.
+M: What if you take it off?
+N: Take it off? Then who would look at things with proper respect?
+M: I'll look for both of us.
+N: What a generous offer. I accept. Describe the duck to me, please. In detail.
+@ historia termas 2
+N: That rock you're leaning on is seven hundred years old.
+M: Sorry, Madam Rock!
+N: Don't apologize. It's waited seven centuries for somebody to lean on it properly.
+M: And am I doing it properly?
+N: With great judgment. I shall label it: "Rock, useful at last".
+@ historia termas 3
+N: I scrubbed the edge before getting in. Twice. Just in case.
+M: But we come here to rest!
+N: Scrubbing is restful. To each their own hot spring, {m}.
+M: And what are you doing now?
+N: Nothing. Look. I'm doing nothing at all. ... Is that a bit of fluff over there?
+@ termas
+- Water, present century, excellent state of preservation.
+- Kindly don't splash the piece on the right. I am the piece on the right.
+- I feel like a freshly washed vase. It's the best feeling I know.
+- The capybara may well be older than the village. I daren't ask.
+- I've folded all the towels in order of manufacture.
+- Ten more minutes. We antiques need a good soak.
+@ charla c31 cuando=termas
+N: Did you know, {m}, that some remarkable lost property turns up at the hot springs?
+M: Treasure?
+N: One sock. Two hairpins. A poem by Momimo, mercifully illegible.
+? Are you going to exhibit them?
+N: The sock, yes. "Bathing garment, absent-minded maker, partner whereabouts unknown."
+? That sock is Kupalo's
+N: I know. I've returned it four times. It's a traveling exhibition by now.
+@ charla c32
+N: Museum pieces last because they rest, {m}. Nobody makes them run about.
+M: I run about all day.
+N: Then you won't reach two thousand years with your glaze intact.
+? What's the proper way to rest?
+N: Lights out, no creases in the blanket and nobody tapping on the glass.
+? I don't want to live in a display case
+N: No need. A nap a day preserves you just as well. And you can pop out for a snack.
+@ historia picnic 1
+N: I brought a spare blanket to go under the blanket. In case of stains.
+M: What if the one underneath gets stained?
+N: I brought another. And a throw, so the third one doesn't catch cold.
+M: Relikupo!
+N: You're right. Let us live dangerously. I'll have mine with sauce.
+@ historia picnic 2
+N: A queen had lunch on this very grass, {m}. Four hundred years ago.
+M: What did she eat?
+N: A sandwich. It's documented. She left the crusts.
+M: The crusts! Do you have them?
+N: Display case six. I don't show them to just anyone. But I'll show you.
+@ picnic
+- A crumb has fallen on my waistcoat. Let us stay calm. Let us stay calm.
+- A picnic is a museum you can eat. An admirable concept.
+- That plate has the finest little crack. It gives it such character.
+- I've counted the threads in this blanket. It's a good one. We may lean.
+@ historia hoguera 1
+N: In my shop there's a clock stopped at ten past three. One night, I heard it move.
+M: What time was it?
+N: Ten past three, naturally. It went tick. And then, tock. And stopped again.
+M: Only one second?
+N: One second every night. It's saving up, poor thing. It's been a hundred and twelve years.
+M: Saving for what?
+N: I like to think it's for the day someone needs one more second.
+@ historia hoguera 2
+N: I bought an old mirror. Exquisite. But the reflection arrived a little late.
+M: Late how?
+N: I'd raise my hand. And it would... after a moment. One day I smiled, and it didn't.
+M: Oh no, oh no, oh no!
+N: I leaned in. It leaned in. And I saw a smudge on its nose. I wiped it off!
+N: It was dust on the glass. It smiled at once. It only wanted a proper cleaning.
+@ hoguera
+- I'm trying to keep the smoke off my waistcoat. My waistcoat is trying too.
+- This wood is some eighty years old. It's saying goodbye with great elegance.
+- A marshmallow toasted on all four sides. A fleeting museum piece.
+- Stories are the only antiques that get better with handling.

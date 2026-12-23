@@ -27,6 +27,7 @@ public static partial class AdventureGear
         }
 
         // La primera vez se mide lo que ocupa.
+        using var whole = Vg.Whole();
         var dl = v.Dl;
         var from = dl.VtxBuffer.Size;
         Piece(v, g, t);

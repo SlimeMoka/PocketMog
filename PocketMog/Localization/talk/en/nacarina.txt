@@ -1,0 +1,250 @@
+@ hola
+- Pii. Come in, come in. Are you hurt or just visiting?
+- Hello, {m}. Let me see that little tongue. Pink. Very good, pii.
+- Pii, pii. Wipe your paws, I just mopped the conch.
+- Such bright eyes! Did you sleep well, pii?
+- Hello, sweetheart. There's always a bed made up here.
+- Pii. If you hear the sea, don't worry. It lives in the walls.
+- I was expecting you. Well, I expect everyone. It's my job, pii.
+- Hello, {m}. Come closer, let me touch your nose. Nice and cool. Perfect.
+- No need to knock. Conches don't have doors, they have curves.
+- Pii. I was rolling bandages. Would you hold this end?
+- Oh, so much sand! You've got half the beach in your pompom, pii.
+- Hello, hello. Does anything hurt? Nothing? You've made my day.
+@ hola_manana
+- Good morning, pii. I put the bandages out in the sun. They're cozier that way.
+- A crisp morning. Good for noses, bad for ears.
+- Have you had breakfast, {m}? I'm not being polite, pii. It's a medical question.
+- Pii... Excuse the yawn. A chick coughed at five o'clock.
+@ hola_tarde
+- Good afternoon. Tea time, pii. Mint, or more mint?
+- Afternoons are for scraped knees. Four so far today.
+- Hello, {m}. Sit down a while, afternoons are tiring too, pii.
+- I baked seaweed cookies. They're very healthy. I'm so sorry, pii.
+@ hola_noche
+- Pii, it's so late. Can't sleep? Come in, sleep comes by itself here.
+- Good evening. I leave the light on, in case somebody comes back wet.
+- Speak softly, {m}. The conch keeps every sound and then repeats it.
+- Hearts beat louder at night, pii. Nothing is wrong. You can just hear them better.
+@ hola_amigo
+- {m}! Pii, pii! Come here, let me give you one of my healing hugs.
+- Your bed is the one by the window. I put your name on it, pii.
+- I know you're healthy. But let me check anyway, for my own peace of mind.
+- I made the tea with honey today. The one for special visitors, pii.
+- I saved you a bandage with little stars. You don't need to get hurt to wear it.
+- I can hear your steps from the dune, {m}. The conch gets happy, and so do I.
+@ lluvia
+- Pii, shake yourself off before you come in. That's it, like a puppy.
+- When it rains: dry feet and hot soup. No book says that, I say that.
+- The sea can be heard outside and inside today. It's like living in a lullaby, pii.
+- If you're sailing in this weather, let me know. I'll start boiling bandages.
+@ primavera
+- Spring, pii. Everyone comes here to sneeze. I say "bless you" down the line.
+- My jars have bloomed. I dropped a seed in the mint.
+@ verano
+- Hat on, {m}! Pompoms get sunburnt too, pii.
+- In summer I treat jellyfish stings and holiday hearts.
+@ otono
+- Autumn, pii. Sniffle season. I've got three baskets of handkerchiefs.
+- The leaves fall and don't get hurt. I wish everyone were that clever.
+@ invierno
+- Give me those paws, I'll warm them up. Pii, like ice.
+- I put hot water bottles in all the beds. Just in case, pii.
+@ calle
+- I came out for some mint. Back in a pii.
+- No running on the dock, or I'll be the one stitching you up.
+@ casa
+- Inside the conch it's always the same time. Time to rest, pii.
+- The jars are sorted by color. The one with no color is for kisses.
+- If you lie down and close your eyes, the bed rocks. I don't know why. I never asked, pii.
+- No shouting or running in here. Laughing is fine. Lots of laughing.
+@ actividad
+- Pii, sit on the bed and tell me where.
+- If it hurts, we heal it. If it doesn't, we have a snack.
+- I treat adventure injuries too, pii. They come with more sand, but they behave.
+- No need to act tough with me, {m}. Brave ones wear bandages here too.
+@ actividad_hecha
+- The bandages are drying, pii. A little patience.
+- Rest in the meantime. Resting is half of healing, and it's the cheap half.
+- I can't for a while yet, pii. But the tea is ready.
+@ cotilleo
+- Barbamog comes in with a bump and stays for the chat. The bump is long gone, pii.
+- I put a bandage on Mogtaro's sword. He asked me very seriously.
+- Pomkin's little paws are full of blisters. I prescribed sitting down. He didn't know how, pii.
+- Mogferro burnt a finger and cried a little. You didn't hear it from me.
+- Moppo asked for a certificate saying he's very tall. I measured him with affection, pii.
+- Kupalo takes his own pulse and brings me the results on a chart. He's in perfect health.
+- Momimo lost his voice one afternoon. Town felt very strange. I gave him honey and the music came back.
+- Relikupo is allergic to dust. He runs a museum. Pii.
+- Pukla sends soup for my patients. Some of them fake the cough, and I don't blame them.
+@ adios
+- Pii. Go slowly and watch your step.
+- Keep warm, {m}. And come back even if nothing hurts.
+- Water, sleep and one hug a day. That's the prescription, pii.
+- Goodbye, sweetheart. Don't run. I said don't run!
+- I don't want to see you here for a week. As a patient, I mean. As a visitor, tomorrow.
+- Pii, pii. That means "see you later" and also "wear a scarf".
+@ repetida
+- I've checked you twice already, {m}. You're just as healthy, pii.
+- I love talking, but that little tongue needs a rest too.
+- Pii... Now let's listen to the conch for a bit, all right?
+- If you keep coming, I'll give you a coat and put you to work rolling bandages.
+@ regalo_encanta
+- Pii, pii, pii! It's beautiful! Oh, now I'm the one who needs to sit down.
+- For me? Nobody brings presents to the nurse. Well, you do, {m}.
+- I'll put it in the window, so the sad ones can see it, pii.
+- My heart is racing. It's a good thing. I know because I checked.
+@ regalo_gusta
+- Pii! How thoughtful. This heals better than syrup.
+- I like it very much. I'll make room for it among the jars.
+- Thank you, {m}. You make work a pleasure, pii.
+@ regalo_normal
+- Ah, pii. I'll rinse it in boiled water and I'm sure it will be useful.
+- Thank you, sweetheart. I'll keep it with the odd bandages.
+- How curious. It doesn't prick? Good, then.
+@ regalo_ya
+- One a day, pii. Like vitamins.
+- Tomorrow, {m}. Joy comes in doses too.
+@ recibe
+- From {v}? Pii, how exciting. And are they well? Eating? Sleeping?
+@ invita
+- {v} is calling me? I'll get my bag. Just in case, pii.
+@ testigo
+- I saw something, pii. We nurses see a lot and tell very little.
+@ confiesa
+- It was me, pii. My heart is beating so fast, can you hear it?
+@ niega
+- It wasn't me, pii. I was putting on a bandage. I have a witness. The witness has a bandage.
+@ charla c01
+N: Pii. Shall I tell you why I live in a conch?
+M: Yes, please!
+N: Because nobody is alone in here. If you go quiet, the sea talks to you. If you cry, it rocks you.
+? Whose conch was it?
+N: It belonged to a very big snail who grew up and wanted to see the world. He left me the keys and a plant.
+? It's so nice in here
+N: That's what they all say. Then they fall asleep and I have to tiptoe around.
+@ charla c02
+N: Do you know which medicine I give the most?
+M: Syrup?
+N: Sitting beside someone. It hardly ever fails, and it never runs out, pii.
+? And who looks after you?
+N: Pii... I don't get asked that often. Today, for example, you do.
+? I prefer the star bandages
+N: Have both, then. You're in luck, there's a special offer today.
+@ charla c03
+N: All Paissas can talk, pii. It's just that we almost always say the same things.
+M: What do you say?
+N: "I'm hungry", "so soft" and "I love you". That covers nearly everything.
+? Moogles are the same!
+N: See? And they say our species are so different.
+? What does my Paissa say?
+N: That you don't sweep much and you hug well. In that order, pii.
+@ charla c04 cuando=noche
+N: When the sea is rough I don't go to bed. I stay at the entrance with a lantern.
+M: Waiting for someone?
+N: For anyone. Coming back wet in the dark is very different from coming back wet to a light, pii.
+? I'll keep you company
+N: Here then, a blanket and a mug. Shifts for two fly by.
+? And if nobody comes?
+N: Then it was a wonderful night, {m}. The best of all.
+@ charla c05
+N: A crab came in yesterday with a broken heart.
+M: Can you heal that?
+N: You can keep it company. I put a bandage on his claw, even though that's not where it hurt.
+? Why the claw?
+N: So he'd have something to show. Sometimes what hurts can't be seen, pii.
+? Poor crab!
+N: He danced past the door today. Sideways, of course.
+@ charla c06 amistad=1
+N: When I was little I fell off a dune. I rolled and rolled and rolled.
+M: Did you get hurt?
+N: Just a scratch. A little old moogle healed it with spit and a song.
+N: I thought: "I want to do that". The song part. I swapped the spit for water, pii.
+? Do you remember the song?
+N: Pii, pii, piii... I forget the words, but my knees know them.
+? And now you heal everyone
+N: Not everyone. Mogtaro, three times a day. He counts as several.
+@ charla c07 amistad=1
+N: Open wide. Say "kupooo".
+M: Kupooooo.
+N: Very good. There was no need, but I love how it sounds, pii.
+? Kupooooooo!
+N: Oh, the conch answered! Now we'll have kupos until dinner time.
+? Now you say "pii"
+N: Pii. How was it? Healthy? What a relief, I'd never had a check-up.
+@ charla c08 amistad=2
+N: Barbamog claims to fear nothing. Do you know what happened when I took out the needle?
+M: Fainted?
+N: Asked to hold somebody's paw. Mine. And such a big sailor, pii.
+? How sweet!
+N: The ones who are toughest outside are like conches. Inside, they're all sea.
+? I don't want needles either
+N: I heal you with honey, {m}. But eat your vegetables and we have a deal.
+@ charla c09 amistad=2
+N: I have a jar labeled "patience". Look, there's barely a drop left.
+M: Who uses it all up?
+N: The ones who say "it's nothing" with a foot on backwards, pii.
+? Where do you buy more?
+N: You don't. It fills up again in the morning, if you slept well.
+? I say "it's nothing" sometimes
+N: I know, {m}. That's why I'm telling you.
+@ charla c10 amistad=3
+N: A chick left today. It couldn't walk when it arrived. It left running.
+M: That's great! Then why the long face?
+N: Because it left running, pii. That's the loveliest and the saddest part of this job.
+? It'll come back to see you
+N: It left a footprint in the sand by the door. I'm not going to sweep it away.
+? I won't leave running
+N: You arrive running, {m}. Which is just the opposite. You don't know how much good it does.
+@ charla c11 amistad=4
+N: I wrote down every time I've seen you. Do you know how many were because you were sick?
+M: A lot?
+N: Very few. The rest were just because. It's my favorite page in the notebook, pii.
+? Mine too
+N: Then I'll leave it unfinished. On purpose.
+? Does it say anything else?
+N: It says "make sure they keep smiling". So far, all in order.
+@ charla c12 amistad=5
+N: I'll tell you a secret, {m}. The conch doesn't sound like the sea.
+M: It doesn't?
+N: It sounds like your own heart, echoing off the walls. That's why everyone calms down here. They hear themselves, pii.
+? Then mine sounds very nice
+N: Yours sounds like little bells. I'd know it among a thousand. Boom, ting. Boom, ting.
+? What about when we're both here?
+N: Then it sounds like waves. Can't you hear it? There's your sea, pii.
+@ charla c13
+N: Your shoulders are up around your ears, {m}. That's tiredness with legs, pii.
+M: Can it be cured?
+N: With a massage. You lie down, I press six knots and you get up brand new. Grandma taught me, and she pressed seven.
+? Does it hurt?
+N: Pii! It crunches a little, like a cookie. And then you forget where it was sore.
+? Can I come every day?
+N: Every quarter of an hour, if you need it. But let your back miss me a little in between.
+@ charla c14 amistad=1
+N: There are five kinds of tired, {m}: legs, head, work, Mondays, and missing someone.
+M: Is the cure the same?
+N: No, pii. Legs want hot water. Heads want the sea. Work wants a bed. Mondays want tea.
+? And missing someone?
+N: Only company cures that one. That's why we Paissas sleep all snuggled up.
+? I've got all five today
+N: Pii, poor thing! Then come here. We'll start with a hug and take the rest in order.
+@ historia hoguera 1
+N: Pii. Mine's a short one. A little wave was afraid of reaching the shore.
+M: Why?
+N: Because waves end at the shore. She told her grandma, who was very big.
+M: What did she say?
+N: "You're not a wave, dear. You're the sea. Waves are just how it says hello."
+M: ...
+N: So she got there, said hello with lots of foam and went back home. Pii.
+@ historia hoguera 2
+N: One night there was a knock at my shell. Knock, knock. I opened and nobody was there.
+M: Eek!
+N: Just a wet footprint. And a used bandage, folded very neatly.
+M: Whose was it?
+N: A crab I'd patched up when it was tiny. It had grown, and it came to give it back.
+N: I hid and cried a little. The good kind. I keep it in a frame, pii.
+@ hoguera
+- We Paissas don't toast very well. We get distracted feeding everyone else, pii.
+- Blow before you bite, sweetheart. I don't want any burnt tongues tonight.
+- I have bandages with little flames on them. Just in case. They're very cute.
+- Pii... so nice and warm. My feathers are nodding off.

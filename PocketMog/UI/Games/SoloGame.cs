@@ -36,12 +36,26 @@ internal sealed class GameHost
 
     public string Name { get; set; } = "Mog";
 
+    /// <summary>El tractor de la granja, para la carrera.</summary>
+    public TractorLook Tractor { get; init; } = new("old", 1, 1, 0, 0, 0, 0);
+
+    /// <summary>Las constelaciones que ya están en el atlas.</summary>
+    public IReadOnlyCollection<string> Sky { get; init; } = Array.Empty<string>();
+
     public Action<SoundCue> Sound { get; init; } = _ => { };
 
     public Action<int> Note { get; init; } = _ => { };
 
+    /// <summary>Las voces de la granja (ver FarmVoice).</summary>
+    public Action<string> Voice { get; init; } = _ => { };
+
     /// <summary>Ancho de la escena en unidades (alto = 330). Cambia con la ventana.</summary>
     public float Width { get; set; } = 480;
+
+    /// <summary>Hasta dónde bajan los marcadores de arriba y dónde empieza el consejo de abajo, en unidades de la escena.</summary>
+    public float Top { get; set; } = 34;
+
+    public float Low { get; set; } = 304;
 
     public bool Easy => Level == GameDifficulty.Easy;
 
@@ -123,6 +137,26 @@ internal static class GameStars
         (MinigameKind.Whack, GameDifficulty.Easy) => (28, 52),
         (MinigameKind.Whack, GameDifficulty.Normal) => (35, 65),
         (MinigameKind.Whack, _) => (40, 75),
+        (MinigameKind.Herd, GameDifficulty.Easy) => (14, 25),
+        (MinigameKind.Herd, GameDifficulty.Normal) => (20, 36),
+        (MinigameKind.Herd, _) => (22, 38),
+        (MinigameKind.Truffle, GameDifficulty.Easy) => (60, 95),
+        (MinigameKind.Truffle, GameDifficulty.Normal) => (60, 100),
+        (MinigameKind.Truffle, _) => (55, 95),
+        (MinigameKind.Race, GameDifficulty.Easy) => (30, 52),
+        (MinigameKind.Race, GameDifficulty.Normal) => (32, 60),
+        (MinigameKind.Race, _) => (30, 58),
+        (MinigameKind.Surf, GameDifficulty.Easy) => (48, 74),
+        (MinigameKind.Surf, GameDifficulty.Normal) => (52, 80),
+        (MinigameKind.Surf, _) => (54, 80),
+        (MinigameKind.Kites, GameDifficulty.Easy) => (90, 122),
+        (MinigameKind.Kites, GameDifficulty.Normal) => (105, 148),
+        (MinigameKind.Kites, _) => (105, 158),
+        (MinigameKind.Climb, GameDifficulty.Easy) => (26, 42),
+        (MinigameKind.Climb, _) => (28, 45),
+        (MinigameKind.Stars, GameDifficulty.Easy) => (24, 35),
+        (MinigameKind.Stars, GameDifficulty.Normal) => (26, 40),
+        (MinigameKind.Stars, _) => (24, 42),
         _ => (1, 2),
     };
 

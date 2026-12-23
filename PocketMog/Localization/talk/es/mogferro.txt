@@ -1,0 +1,781 @@
+@ hola
+- Hola. Pasa. No pises las chispas.
+- {m}. Bien. Ya iba siendo hora.
+- Hmpf. Eso era un saludo. De los largos.
+- Buenas. ¿Traes algo de comer? ¿No? Buenas igualmente.
+- Te he oído venir. Pisas como un clavo pequeño.
+- Cuidado con el yunque. Él no se va a apartar.
+- Hola. Marta también saluda. Hoy está de buenas.
+- ¿Eso que huele es pan? Ah. Eres tú. Bueno. Hola.
+- Saluda sin tocar nada. Así. Muy bien.
+- Kupo. Corto y al rojo, como me gustan los saludos.
+- Espera. Un golpe más... Ya. Hola.
+- Tengo hollín hasta en el pompón. Abrazo no. Hola sí.
+- Llegas a tiempo. El hierro y yo nos habíamos quedado sin tema.
+- Traes buena cara, {m}. Bien templada.
+- Hoy llevaba tres palabras dichas. Contigo me arruino.
+- Si vienes a por silencio, tengo de sobra. De charla, ando justo.
+@ hola_manana
+- Buenos días. El horno ya está despierto. Yo, a medias.
+- Mañana fría, hierro terco. Dame un rato.
+- He desayunado dos veces. Con la tercera ya podré hablar.
+- El gallo canta tarde. Yo llevo ya cuarenta clavos.
+- Buenos días, {m}. Hay café. Está negro. Se puede forjar.
+- ¿Tan pronto? Me gusta. A esta hora el yunque aún suena limpio.
+@ hola_tarde
+- Buenas tardes. Estoy entre la merienda y la otra merienda.
+- La tarde está al rojo cereza. Es el color bueno.
+- Llevo todo el día con una bisagra. Va ganando ella.
+- Tarde tranquila. Solo he gritado a unas tenazas.
+- Entra a la sombra, {m}. Aquí calienta el fuego, no el sol.
+- Me pillas soplándome una pata. No ha sido nada. Au.
+@ hola_noche
+- Buenas noches. Baja la voz. Marta ya está en su paño.
+- De noche el fuego habla más que yo. Escúchale a él.
+- ¿Tú tampoco duermes? Hay brasas. Hay queso. Siéntate.
+- Las ascuas ya bostezan. Yo casi.
+- Es tarde para martillear. Los vecinos tiran zapatillas.
+- Noche cerrada. Si has oído un clic clic, eran... grillos. Grillos de metal.
+@ hola_amigo
+- {m}. Te he guardado el taburete que no cojea.
+- Ah, eres tú. Puedes tocar cosas. Algunas. Dos.
+- He puesto dos platos. Uno es tuyo si llegas antes que yo.
+- Marta ha dado un saltito. Yo no, eh. Marta.
+- Contigo hablo más que en todo el mes. Me duele la mandíbula.
+- Pasa, pasa. He barrido las chispas de tu sitio.
+- Hoy el hierro salía torcido. Ya sé por qué. Faltabas tú.
+- He colgado un gancho a tu altura. Para tus cosas. No digas nada.
+- Kupo... quiero decir, hola. Se me ha escapado contento.
+- Te he oído desde la esquina y he puesto leche a calentar.
+- Si alguien pregunta, estoy serio y ocupado. Ven, siéntate.
+- Media empanada para ti. Media. ¿Sabes lo que significa eso?
+@ lluvia
+- Llueve. Todo lo que quiero se oxida con esto.
+- Sécate bien, {m}. Las bisagras del cuello son delicadas.
+- Oye cómo tamborilea en el tejado. No lleva el compás.
+- He metido dentro la veleta, dos cubos y un caracol. Se quedan.
+- Lluvia fuera, fuego dentro. Hoy no salgo ni por un asado. Bueno. Por un asado sí.
+- El agua templa el acero. A mí solo me encoge el pelo.
+@ primavera
+- Hay flores en la puerta. No las he regado yo. Las he regado sin querer.
+- Primavera. Todos quieren regaderas. Llevo nueve pitorros hoy.
+- Se me ha posado una mariposa en Marta. He esperado una hora.
+- Este polen me hace estornudar. Con mi estornudo se enciende el horno.
+@ verano
+- Verano. La fragua por dentro es un horno. Bueno, es que es un horno.
+- He frito un huevo en el yunque. Y luego otro. Y luego cuatro.
+- Sudo tanto que chisporroteo. No te sientes ahí.
+- Si buscas fresco, detrás del cubo de templar hay un sitio. Es el mío. Cabemos.
+@ otono
+- Las hojas tienen color de óxido. Bonito óxido, de ese que no hay que lijar.
+- Otoño. Castañas en la pala del carbón. No es un mal uso. Es el mejor.
+- Ha entrado una hoja y se ha posado en el yunque. Le he dado forma de hoja.
+- Todos traen sartenes a arreglar. Huele a guiso futuro.
+@ invierno
+- Entra y cierra, que se escapa el calor. Y el calor no vuelve.
+- Hoy he recibido a media calle. Nadie traía nada roto. Solo las patas frías.
+- Hace frío. Llevas el cuello al aire. Alguien debería hacer algo. No sé quién.
+- Nieve en el tejado, sopa en el fuego. No me muevas hasta abril.
+@ calle
+- He salido a tomar el aire. Sabe raro. Le falta hollín.
+- ¿Ves esa verja? Es mía. No de mi propiedad. De mi martillo.
+- Ese banco cojea. Lo oigo desde aquí. No voy a poder dormir.
+- Voy a casa de Pukla. A nada. A oler. A lo mejor me caigo en un plato.
+- Aprieto un tornillo aquí, otro allá. El pueblo no se entera. Mejor.
+- Camino despacio. Peso. Es músculo y estofado.
+- Esa farola la enderecé yo. Tenía el cuello de mirar al suelo.
+- No llevo a Marta encima. Me siento sin pata. Hablemos rápido.
+- Un crío me ha pedido una espada. Le he hecho una cuchara con mucho carácter.
+- Si oyes un chirrido, dime dónde. Llevo aceite. Siempre llevo aceite.
+- El suelo de aquí suena macizo. Buen pueblo. Bien asentado.
+- He contado las tapas de las ollas por las ventanas. Hoy hay seis guisos.
+- Paseo entre dos comidas. O dos comidas entre un paseo. Depende.
+- ¿Una hebra de lana en mi hombro? El viento. Qué cosas trae.
+@ casa
+- Mi casa. Hay fuego, jergón y pan. No sé qué más pone la gente.
+- Siéntate. Esa silla aguanta. La probé yo mismo, saltando.
+- No mires en el arcón. Hay... herramientas. Blandas.
+- Aquí no se martillea. Aquí se mastica.
+- ¿Peluches? ¿Qué peluches? Ese es un cojín con ojos.
+- La puerta no chirría. Entraste y ni la oíste. De nada.
+- Las cortinas las hizo... alguien. Con buen punto. Muy buen punto.
+- Marta duerme ahí, en el cojín azul. Yo en el jergón. Es lo justo.
+- Hay sopa. No preguntes para cuántos era. Era para uno.
+- Quítate el frío junto al fuego. Déjalo en ese rincón.
+- Todo lo de esta casa pesa. Menos el pan. El pan no dura ni para pesarlo.
+- Si oyes ronquidos, es la chimenea. Aunque yo esté dormido.
+@ actividad
+- ¿Qué toca hoy? ¿Que aguante más o que se vea mejor? Hago las dos cosas.
+- Saca ese equipo. Uy. Pobrecillo. Déjamelo en el yunque.
+- Fuego listo. Marta lista. Faltas tú y algo que golpear.
+- Un casco puede ser duro por dentro y tener orejitas por fuera. No juzgo. Fundo.
+- Dame la pieza fea y la bonita. Te devuelvo una sola, sin tonterías.
+- Mejorar equipo es como un guiso. Calor, paciencia y no meter el dedo.
+- Si tu espada te sirve pero te da vergüenza, eso tiene arreglo.
+- Aquí se entra con chatarra y se sale con la cabeza alta.
+- El acero está blandito, {m}. Es ahora o después de comer.
+- Enséñame los remaches. Hmm. Quien hizo esto tenía prisa.
+@ actividad_hecha
+- Por hoy no hay más. El horno bosteza y yo también.
+- Ya está todo martilleado. Hasta el felpudo.
+- Marta se ha ido a su paño. Sin ella no trabajo.
+- Hoy no queda nada por templar. Queda queso, si te sirve.
+- El yunque necesita enfriarse. Vuelve mañana y lo despertamos.
+@ cotilleo
+- Pukla cuenta mis platos en voz alta. Pierde la cuenta en el séptimo. Yo no.
+- Arreglé una olla de Pukla abollada desde dentro. Pregunté. Me dio pastel para que no preguntara.
+- Mogtaro volvió con la espada mellada. Un golem, dijo. Luego dijo que una puerta.
+- A Mogtaro le hice una brújula. Me la devolvió. Dice que señala mal su casa.
+- Kupalo me pidió una balanza para pesar un pompón. El pompón se fue hacia arriba.
+- Kupalo vino a preguntar por qué arde el carbón. Le contesté. Sigue ahí fuera, apuntando.
+- Momimo quería un trueno de chapa para su función. Se asustó él. Pidió otro igual.
+- A Momimo le tiemblan las patas antes de salir. Le puse suelas de hierro. Ahora suena a claqué.
+- Pomkin me trae el correo a la carrera. Le he herrado la bolsa. Ahora frena peor.
+- Pomkin sabe que he pedido lana. Digo hierro. Que he pedido hierro.
+- Moppo me ha encargado una corona de diario. La de los domingos le aprieta.
+- El decreto de Moppo dice que el ruido acaba al anochecer. Lo leyó flojito y me trajo bollos.
+- Relikupo me pidió un clavo viejo. Le di uno de ayer. Le ha puesto cojín.
+- Relikupo limpia mi yunque cuando cree que no miro. Yo dejo que lo crea.
+@ adios
+- Vale. Adiós. Ha sido mucha charla.
+- Ve con cuidado. No te melles gratis.
+- Vuelve cuando algo se rompa. O antes.
+- Hasta luego, {m}. Si pasas por la cocina de Pukla, tráeme el olor.
+- Marta dice adiós. Yo digo lo que ella diga.
+- Cierra al salir. Suave. Que esa bisagra me quiere.
+- Hala. Vuelvo al hierro. Él no se despide nunca.
+- Nos vemos. Come algo. Es una orden de herrero.
+- Kupo. Significa adiós. También significa pan. Según el tono.
+- Me quedo aquí. Como siempre. Como un yunque, pero con hambre.
+- Abrígate. O no. Haz lo que quieras. Pero abrígate.
+- Se enfría el hierro. Tú no te enfríes.
+@ repetida
+- ¿Otra vez tú? Bien. Ya no sé qué contarte. Mira, un clavo.
+- Me has gastado las palabras de hoy. Quedan gruñidos. Hmpf. Ese era bueno.
+- Podemos estar en silencio, {m}. Se me da de miedo.
+- Esto ya te lo he dicho. Y lo que voy a decir, también.
+- Si te quedas, coge el fuelle. Charla menos y sopla más.
+- Tengo la lengua como un yunque. Quédate si quieres, pero en modo mueble.
+- Hoy hemos hablado tanto que Marta se ha puesto celosa.
+- Ya no me quedan temas. ¿Has comido? Ese siempre queda.
+- Voy a contarte lo mismo, pero más bajito. Así parece nuevo.
+- Siéntate ahí y mira el fuego conmigo. Eso cuenta como hablar.
+@ regalo_encanta
+- Esto... Espera. Tengo hollín en un ojo. En los dos.
+- ¿Para mí? ¿Sin ser mi cumpleaños? Marta, mira. Mira lo que hay.
+- Va a la repisa buena. La que no tiembla cuando martilleo.
+- Kupo. Kupo, kupo. Ya. Ya se me ha pasado.
+- Me has fundido, {m}. Del todo. Trae un molde.
+- No sé decir cosas bonitas. Sé hacer bisagras. Tendrás las mejores bisagras.
+- Lo envuelvo en el paño de Marta. Ella se hace a un lado. Nunca lo hace.
+@ regalo_gusta
+- Buen peso. Buen tacto. Buen regalo.
+- Hmpf. Ese ha sido de los contentos.
+- Me lo quedo cerca. No muy cerca del fuego.
+- Tienes ojo, {m}. De herrero, casi.
+- Esto me arregla la tarde. Y venía torcida.
+- Gracias. Lo digo bajito para que no se oxide.
+- Lo he olido. No se come. Aun así me gusta. Imagínate.
+@ regalo_normal
+- Ah. Una cosa. Gracias. Tengo una caja para cosas.
+- Servirá. Todo sirve. Tengo un cajón que lo demuestra.
+- Hmm. No sé qué es, pero lo voy a sujetar con respeto.
+- Bueno. Calza justo la mesa coja. Eso ya es mucho.
+- Lo pongo junto al otro que tampoco entendí.
+@ regalo_ya
+- Guárdalo para mañana. Hoy ya me has ablandado bastante.
+- Dos regalos en un día no. Me descascarillo.
+- Mañana, {m}. Así tengo algo que esperar además del desayuno.
+- Quieto ese paquete. Ya tengo las patas llenas del de antes.
+@ recibe
+- ¿De {v}? Dámelo. Con dos patas. Así. Ya.
+- Pesa poco. Lo de {v} siempre pesa menos de lo que parece.
+- Lo abro luego. No. Lo abro ya. No me mires.
+- {v} lo ha atado con seis nudos. Kupo. Voy a por las tenazas.
+- Ha llegado entero, {m}. Eso en este pueblo tiene mérito.
+@ invita
+- ¿{v} me llama a mí? ¿Hay merienda? Da igual. Bueno, no da igual. Pero voy.
+- Dile a {v} que sí. Me lavo una pata y salgo. Las dos, si es serio.
+- Un recado de {v}. Oído. Lo dejo clavado aquí, en la viga, para no olvidarlo.
+- Si es de {v}, voy. Llevaré pan. Volveré sin pan.
+@ perdidos
+- la fiambrera de hierro
+- el guante izquierdo de soldar
+- el ovillo rojo que no es mío
+- la lima pequeña de los domingos
+@ recado_paquete
+- Esto es para {v}. No lo sacudas. No quema. Ya no quema.
+- Llévale este paquete a {v}. Si pregunta quién lo ha cosido, tose.
+- A {v} se le rompió algo. Está arreglado. ¿Se lo acercas, {m}?
+- Tengo el horno a tope y no puedo salir. ¿Le llevas esto a {v}? Pesa. Es honesto.
+@ recado_perdido
+- He perdido {o}. Por el pueblo. He mirado debajo de Marta y nada.
+- Salí con {o} y volví sin nada. Me falta peso en el bolsillo.
+- ¿Has visto {o}? Lo pregunto tranquilo. No estoy tranquilo.
+- Se me ha caído {o} dando una vuelta. Tú miras más cerca del suelo que yo, {m}.
+@ recado_recoger
+- Necesito {c}. Es para un encargo. Raro, sí. No soy yo quien los inventa.
+- Si me traes {c}, acabo hoy. Si no, acabo refunfuñando.
+- Me hacen falta {c}. Andan sueltas cosas así por el pueblo. Yo piso y las rompo.
+- Trae {c}, {m}. Sin golpear nada. De eso me encargo yo.
+@ recado_charlar
+- Diles a {v} y a {w} que lo suyo está listo. Yo gritaría, pero se caen los cuadros.
+- Avisa a {v} y a {w}: hoy enciendo el horno grande. Que quiten la ropa tendida.
+- Tengo que decirles algo a {v} y a {w}. Son nueve palabras. No me quedan. Ve tú.
+- Pregunta a {v} y a {w} de quién es esta sartén. Si no es de nadie, ceno en ella.
+@ recado_pollito
+- El pollito de Paissa se ha ido. Le tenía puesto un casquito. Va contento. Corre mucho.
+- Se me ha escapado el pollito que cuidaba. Dormía en mi guante. El guante está vacío, {m}.
+- Un pollito de Paissa. Amarillo. Rápido. Peso diez veces más que él y no lo alcanzo. Ayuda.
+- Estornudé. El pollito salió disparado. No le he reñido, eh. Dile que no le he reñido.
+@ recado_espera
+- ¿Ya? ¿No? Bien. El acero tampoco sale a la primera.
+- Sigo esperando. He comido dos veces mientras tanto. Sin prisa.
+- Lo que te pedí aún está crudo. Vuelve cuando esté hecho.
+- No corras. Bueno. Un poco sí.
+- Todavía falta, {m}. Marta mira la puerta. Yo hago como que no.
+@ recado_gracias
+- Hecho y bien hecho. Eso no se ve todos los días.
+- Bien. Muy bien. Te debo un favor macizo.
+- Has cumplido como un remache. No es poca cosa.
+- Hmpf. Gracias. Lo digo con la boca llena, pero lo digo.
+- Sabía que podías. Marta apostó que sí. Yo también. No hubo apuesta.
+- Ya respiro, {m}. Llevaba un rato soplando sin fuelle.
+- Kupo. Me has quitado un yunque de encima. Y sé lo que pesa.
+- Ven un día con algo roto. Te lo arreglo mirándolo con cariño.
+@ objeto1
+- La chimenea ronca bajito. Hay una patata escondida en las brasas. Dos. Cinco.
+- Qué calorcito. Se me está tostando el pompón por un lado.
+- En la repisa hay un gancho con forma de corazón. Seguro que dirá que es un gancho torcido.
+@ objeto2
+- Es más grande que Mogferro. Y tiene una etiqueta que pone «maniquí». No cuela.
+- Achucho... Huele a humo y a galletas. Creo que alguien lo abraza por las noches.
+- Lleva bufanda nueva. La semana pasada era azul. Yo no he visto nada, kupo.
+@ objeto3
+- Un jergón de paja. Tiene un hueco con forma de herrero y migas a los lados.
+- Me tumbo un segundo. Pincha un poco. Ah, no, es una aguja de tejer. ¿Una qué?
+- Debajo de la almohada hay un bocadillo de emergencia. Lo dejo donde estaba.
+@ charla c01
+N: Regla uno de la fragua. A Marta no se la toca.
+M: ¿Quién es Marta?
+N: El martillo. La del mango oscuro. Ella ya te ha visto a ti.
+? ¿Y si la toco un poquito?
+N: Un poquito es tocar. Pomkin lo hizo una vez. Aún reparte cartas con cara de susto.
+? Es un honor, Marta
+N: ... Le ha caído bien. Lo noto en el mango.
+M: ¡Yo también lo noto! ¡No tengo ni idea, pero lo noto!
+@ charla c02
+M: ¿Eso que asoma detrás del carbón es una oreja de peluche?
+N: No.
+M: Tiene ojitos.
+N: Es un trapo. Un trapo de limpiar. Con ojos para ver la mugre.
+? Vaya trapo más avanzado
+N: Lo mejor en trapos. Venga, circula, que se le enfría la... que se me enfría el hierro.
+? ¿Y cómo se llama el trapo?
+N: Botón. Digo, nada. Los trapos no tienen nombre. Kupo.
+@ charla c03 cuando=dia
+N: Horario de la fragua. Desayuno. Clavos. Almuerzo. Bisagras. Comida.
+M: ¿Y después?
+N: Reposo de la comida. Es delicado. Luego merienda, y un poco de hierro.
+M: ¿Y si llega un encargo urgente?
+N: Lo atiendo masticando. Una vez entregué un escudo con un mordisco.
+M: ¿Y se quejaron?
+N: Volvieron a por otro igual. Decían que daba miedo.
+@ charla c04
+N: ¿Has pasado por Correos? El buzón lleva bufanda. De rayas.
+M: ¡Sí! ¡Le queda genial! ¿Quién se la habrá puesto?
+N: Ni idea. Alguien con mucho tiempo. Y buen pulso. Y lana de la buena.
+? Habrá sido Momimo
+N: ¿Ese? Teje tan flojo que se le caerían las notas. Digo yo. Que no entiendo.
+? Las rayas están un poco torcidas
+N: ¿Torcidas? ¿Dónde? ¿Cuáles? ... Me da igual. ¿Las del borde?
+? ¿Has sido tú?
+N: Yo hago hierro. ¿Ves lana aquí? No mires detrás de la puerta.
+@ charla c05
+N: Moppo quiere que le haga un grifo con su cara.
+M: ¿Y por dónde sale el agua?
+N: Ese es el problema. Propuso la nariz. Le dije que lo pensara en casa.
+? Mejor por la boca
+N: Parecería que escupe. Aunque así le oiríamos menos discursos. Lo apunto.
+? Por la nariz es perfecto
+N: Tendría un resfriado eterno. Los niños vendrían de lejos a verlo.
+? Por la corona, como una ducha
+N: Eso... eso es bueno. Tienes cabeza de herrero, {m}. Dura y con ideas dentro.
+@ charla c06
+N: Juguemos a algo. Gana quien esté más rato en silencio.
+M: ¡Vale! ¡Soy lo mejor del mundo en esto! ¡Una vez aguanté casi hasta el final!
+N: ...
+? ...
+N: ... ... Vale. Empate. Nadie me había empatado nunca.
+? ¿Hemos empezado ya?
+N: Sí. Y has perdido. Rapidísimo. Es una marca del pueblo.
+? ¡Huele a estofado!
+N: ¿Dónde? ... Eso ha sido trampa. Buena trampa. Kupo.
+@ charla c07
+N: Ayer Mogtaro me trajo su espada. Decía que tenía sangre de dragón.
+M: ¿De dragón de verdad?
+N: La olí. Era mermelada. De higo.
+M: ¿Había peleado contra un higo?
+N: Confesó que untaba tostadas con ella. En la cima de una montaña. Luego, en una colina.
+M: ¿Y al final?
+N: En su cocina. Le afilé un lado para dragones y le dejé el otro para higos.
+@ charla c08 cuando=lluvia
+N: Hay tres goteras. No las arreglo.
+M: ¿Por qué no? ¡Si tú arreglas todo!
+N: Escucha. Cubo, cazo, casco. Plin, plon, clonc. Me hacen compañía.
+? Falta un plato que haga plas
+N: Pon esa bandeja. Ahí. Más a la izquierda... Kupo. Ahora sí que tenemos orquesta.
+? Momimo pagaría por esto
+N: Ya vino. Lloró, aplaudió a un cubo y le pidió un autógrafo. El cubo no contestó.
+@ charla c09
+N: Marta tiene nombre porque se lo ha ganado. Las tenazas, no.
+M: ¿Qué han hecho las tenazas?
+N: Pellizcarme. En una zona. No voy a decir cuál.
+? Llámalas Pinzona
+N: Pinzona. Suena a pirata. Le pega. La muy bruta.
+? Perdónalas, son jóvenes
+N: Tienen treinta años. Pero vale. Hoy las engraso. Sin mirarlas a los ojos.
+? ¿Te pellizcó el pompón?
+N: ... Se acabó la visita. Es broma. Pero no se lo cuentes a nadie.
+@ charla c10 cuando=noche
+N: Mira arriba. Todo eso son chispas.
+M: ¿Las estrellas?
+N: Alguien martilleó muy fuerte hace mucho. Y no barrió.
+M: ¡Qué desastre! ¿Y nadie le regañó?
+N: Habría que subir a preguntar. Yo peso demasiado. Tú tienes alas.
+M: Mis alas llegan hasta la estantería de las galletas.
+N: Con eso ya haces más falta aquí que ahí arriba.
+@ charla c11
+N: Este es mi clavo favorito.
+M: Es igual que los demás.
+N: Eso le dije yo. Pero lo doblé, lo enderecé, lo doblé otra vez. Doce veces. Aquí sigue.
+M: ¿Y qué va a clavar?
+N: Nada. Está jubilado. Vive en esta lata, con vistas a la ventana.
+M: Buenas tardes, señor clavo.
+N: Hoy está hablador.
+@ charla c12
+N: Este yunque llegó por correo.
+M: ¿Lo trajo Pomkin? ¿Volando?
+N: Volando, no. Rodando. Cuesta abajo. Gritando que era urgente.
+? ¿Llegó puntual?
+N: Once minutos antes. Entró por la pared. Por eso ahí hay una ventana.
+? ¿Y Pomkin cómo acabó?
+N: Pidiéndome que firmara. Tumbado, pero con el recibo en alto. Un profesional.
+@ charla c13 amistad=1
+N: Pukla dice que nadie puede comerse su olla grande entera.
+M: ¿La que usan los pollitos de piscina?
+N: Esa. Le dije que era un reto. Me dijo que era una advertencia.
+? Tú puedes con ella
+N: Puedo. Iba por la mitad cuando sacó una segunda olla. Juega sucio.
+? ¡Que te va a doler la tripa!
+N: Ya me dolió. Pukla me curó con sopa. Repetí tres veces. Creo que ganó él.
+? ¿Yo puedo ayudar?
+N: Tú llevas la servilleta, {m}. Es el puesto de más confianza.
+@ charla c14 amistad=1 cuando=invierno
+N: Hoy ha venido Kupalo a preguntar por una bisagra. Dos horas.
+M: ¿Tan complicada era la bisagra?
+N: No tenía bisagra. Tenía frío. Luego Pomkin, a preguntar por un tornillo.
+M: ¿Y tenía tornillo?
+N: Tenía las orejas azules. Moppo vino a inspeccionar el fuego. Muy de cerca. Con manta.
+M: Yo venía a preguntar por... un... ¿clavo?
+N: Ya. Siéntate ahí, que es donde da mejor. Y no hace falta que inventes el clavo.
+@ charla c15 amistad=1
+M: Aquí hay un conejito de peluche con la oreja vendada.
+N: Es un cliente.
+M: ¿Un cliente?
+N: Reparo cosas. Se le rompió una oreja. Es... soldadura blanda.
+? ¿Se pondrá bien?
+N: Sí. Esta noche, reposo. Mañana ya puede sentarse. Ha sido muy valiente.
+? ¿Y cómo te ha pagado?
+N: Mirándome así. Con esos ojos. Kupo, no sabes lo que es eso.
+@ charla c16 amistad=1
+N: He hecho una veleta. Para el tejado de Mogtaro. Con forma de gallina.
+M: Pero si a Mogtaro le dan pánico las gallinas...
+N: Lo sé ahora. Nadie me avisó. Lleva dos días entrando por la ventana de atrás.
+? Conviértela en un dragón
+N: Buena idea. A ese le saludaría cada mañana. Le pongo cuernos y listo.
+? Ponle un sombrerito
+N: Una gallina elegante. Peor. Ahora le daría miedo y, además, vergüenza.
+? Quédatela tú
+N: Ya está en mi tejado. Señala siempre hacia Pukla. No sopla el viento. Soy yo.
+@ charla c17 amistad=1
+M: Mogferro, tienes un hilo rosa pegado en el delantal.
+N: Es alambre.
+M: Es blandito.
+N: Alambre maduro.
+M: Y ahí tienes otro verde. Y uno amarillo con purpurina.
+N: Un encargo de Momimo. Una... cota de malla. De fiesta.
+M: ¡Yo quiero una cota de malla de fiesta!
+N: ¿Qué talla? O sea. No. No hago de esas. ¿De cuello cómo andas?
+@ charla c18 amistad=1
+N: He soñado que el yunque era un jamón.
+M: ¡Qué sueño más bonito!
+N: Terrible. Yo tenía que terminar un encargo. Y cada vez que golpeaba, olía mejor.
+? ¿Y te lo comiste?
+N: Entero. Desperté mordiendo el jergón. Tenía paja en los dientes hasta el mediodía.
+? ¿Y Marta qué era?
+N: Una barra de pan. Me miraba. Hoy le he pedido disculpas por si acaso.
+@ charla c19 amistad=1
+N: Relikupo se llevó una bisagra oxidada de mi basura.
+M: ¿Para qué?
+N: Para el museo. Le ha escrito una etiqueta: «Bisagra melancólica. Autor atormentado».
+M: ¿El autor atormentado eres tú?
+N: Ese día no había merendado. Se nota en el óxido, dice.
+M: ¿Y vas a ir a verla?
+N: Fui. Le puse aceite cuando nadie miraba. No soporto oírla sufrir.
+@ charla c20 amistad=2 cuando=verano
+N: Pukla me ha prohibido entrar en su nevera.
+M: ¿Entrar? ¿Con el cuerpo entero?
+N: Hacía calor. Estaba yo, un queso y un poco de paz. Me encontró dormido abrazado a un melón.
+? ¿Y el melón?
+N: Me lo regaló. Dijo que ya no lo podía servir, que estaba enamorado.
+? Vamos a la fuente, que refresca
+N: Si me meto yo, se sale el agua. Moppo haría un decreto. Mejor los pies. Ven.
+? Podrías apagar el horno
+N: ... Qué cosas dices. Anda, siéntate, que el calor te está hablando por la boca.
+@ charla c21 amistad=2
+N: Lo primero que forjé fue una cuchara. Salió torcida.
+M: ¿Muy torcida?
+N: Servía sopa a la vuelta de la esquina. La tiré tres veces. Tres veces fui a buscarla.
+? ¿Dónde está ahora?
+N: En el museo. Relikupo le puso «Cuchara, siglo de ayer». La limpia más que yo mi casa.
+? ¿Comerías otra vez con ella?
+N: Cada año, por mi cumpleaños, me la prestan. Me mancho entero. Me sabe a gloria.
+? Yo quiero una cuchara así
+N: ¿Torcida? Ya no me salen, {m}. Lo intento y no hay manera.
+@ charla c22 amistad=2
+N: Kupalo me ató doce tuercas al pompón. Para medir cuánto sube.
+M: ¿Y cuánto sube?
+N: Con doce, flotaba. Con veinte, se quedó quieto. Con veintiuna, me di en el pie.
+? ¿Descubrió algo?
+N: Que después de comer flota menos. Me puse serio y ayudé a la ciencia comiendo toda la tarde.
+? ¡Quiero probar con el mío!
+N: Empieza por una arandela. Pequeña. Y siéntate, por si despegas al quitarla.
+@ charla c23 amistad=2
+N: Momimo vino una noche. No le salía la voz. Y cantaba al día siguiente.
+M: ¡Pobrecillo! ¿Y qué le dijiste?
+N: Nada. Le di un clavo.
+M: ¿Un clavo?
+N: Lo puse en la madera del escenario, en la segunda fila. Le dije: canta para ese, que no opina.
+M: ¿Y funcionó?
+N: Tres bises. Al final le hizo una reverencia al clavo. El público no entendió nada.
+@ charla c24 amistad=2
+M: ¿Qué son estos dos palitos largos de metal?
+N: Pinchos. Para brochetas.
+M: Pero hay media manga colgando de ellos.
+N: Una brocheta... de manga.
+? ¿Me enseñas a hacer brochetas?
+N: Un día. Hoy no. Hay que contar puntos... digo, tomates. Me despistas y los pierdo.
+? El color te ha quedado precioso
+N: ¿Sí? Dudaba entre ese y el mostaza. ... Mostaza de untar. En la brocheta. Kupo.
+@ charla c25 amistad=3
+N: Vale. Ya lo sabes. No son trapos. No son clientes. Son peluches.
+M: ¡LO SABÍA! ¿Cuántos tienes?
+N: Los de casa son fáciles de contar. Botón, Remache, Doña Tuerca, Bizcocho. Luego sigo.
+? Son una familia preciosa
+N: Doña Tuerca manda. Bizcocho no duerme sin luz. Yo solo pongo el techo.
+? ¿Y por qué lo escondías?
+N: Un herrero con pinta de ogro y un conejo en brazos. Me quitarían la barba. Si tuviera barba.
+? ¿Puedo abrazar a uno?
+N: A Remache. Tiene costuras fuertes. Pero avísale antes, que es tímido. Como otros.
+@ charla c26 amistad=3 cuando=noche
+N: Hay noches que no duermo. Oigo cosas flojas por el pueblo.
+M: ¿Cosas flojas? ¿Fantasmas?
+N: Peor. Tornillos. Un cartel que baila. Una contraventana. Salgo con zapatillas y los aprieto.
+? La próxima vez, te acompaño
+N: Tú llevas el farol. Yo, el aceite. Y a la vuelta, chocolate. Sin hacer ruido al sorber.
+? ¿Lo sabe alguien?
+N: El búho. Y Relikupo, que me vio con el gorro de borlas y lo clasificó como «aparición».
+@ charla c27 amistad=3
+N: Una vez me puse malo. Fiebre. Podías freír en mi frente.
+M: ¿Y lo hiciste?
+N: Un huevo solo. Pukla se plantó aquí con caldo. Tres días. Me regañaba cada cuatro minutos.
+M: Eso es que te quiere mucho.
+N: Cuando me curé le hice un cucharón. Se lo dejé en la puerta sin decir de quién era.
+M: ¿Y se enteró?
+N: No creo. Lo usa a diario y grita: ¡qué bien pesa, quién sería el bruto! Ya ves. Ni idea tiene.
+@ charla c28 amistad=4
+N: Dame las patas. Toma. Aguja, aguja, lana. No es brocheta. Es punto.
+M: ¿Me vas a enseñar de verdad?
+N: Me enseñó mi abuela. Pasas, enganchas, tiras. Si te enfadas, sale más apretado.
+? ¡Mira, he hecho un nudo!
+N: Eso es un nudo, sí. Uno precioso. Lo dejamos. Será el botón de algo.
+? ¿Tu abuela era paciente?
+N: Deshacía mis filas de noche y las rehacía iguales. Yo creía que me salían bien a mí.
+? Creo que me he tejido la pata
+N: A mí me pasó con la barriga. No te muevas. Voy a por las tijeras y a por queso.
+@ charla c29 amistad=4
+N: Ayer no di ni un martillazo. En todo el día.
+M: ¿Se rompió algo? ¿Te pusiste malo?
+N: Un pollito se durmió en el yunque. Estaba tibio. El yunque. Y el pollito también.
+? ¿Y los encargos?
+N: Puse un cartel: «Cerrado por pollito». Nadie protestó. Venían de puntillas a mirar.
+? ¿Y qué hiciste todo el día?
+N: Sujetar la puerta para que no chirriara. Ocho horas. Hoy tengo agujetas de estar callado.
+@ charla c30 amistad=5
+N: Cierra. Siéntate. Lo digo una vez y deprisa. Las bufandas del pueblo. Fui yo. Todas.
+M: ¿La del buzón? ¿La de la farola? ¿La del espantapájaros?
+N: De noche el pueblo se queda quieto y parece que tiene frío. Las farolas más. Tan flacas.
+N: Luego oigo a todos inventarse quién será. Y me río aquí dentro, con la puerta cerrada.
+? ¿Quién más lo sabe?
+N: Pomkin. Me pilló de madrugada subido al buzón. No ha dicho nada. Le tiene que doler.
+? Tu secreto está a salvo
+N: Lo sé. Llevas semanas viendo lana y no me has delatado. La próxima es de tu talla.
+@ historia 1 inicio
+N: Cierra la puerta. No. Con cuidado. Así.
+N: Tengo un trabajo delicado. Para una amiga. No preguntes quién.
+M: ¿La amiga es de metal?
+N: ... Es de confianza.
+N: Necesito minerales, {m}. De los que asoman por el pueblo, entre la hierba.
+N: Los de mi cajón suenan a hueco. Búscame de los que suenan a campana.
+@ historia 1 espera
+- ¿Y los minerales? Mira por el pueblo. Se hacen los dormidos.
+- Aún faltan minerales. Mi amiga espera. Tiene más paciencia que yo.
+@ historia 1 fin
+N: A ver. Este canta. Este huele a tormenta. Este... este es una patata. Me la quedo también.
+M: ¿Ahora me dices quién es tu amiga?
+N: Acércate. Aquí, junto al mango. ¿Ves esa rayita?
+M: ¡Es Marta! ¡Tiene una grieta!
+N: Baja la voz. Aún no se lo he dicho.
+N: Con esto fundiré acero nuevo. Vuelve pronto, {m}. No me gusta mirarla a solas.
+? Díselo a Marta. Ella ya lo nota.
+N: ... Puede ser. Lleva días callada. Bueno, siempre está callada. Pero de otra manera. Se lo diré.
+? Yo te ayudo a sujetarla.
+N: Con cuidado por debajo. Así. Toma, ha sobrado metal. Ayudar a sujetar también es un oficio.
+@ historia 2 inicio
+N: El acero está fundido. Toca templarlo. Y mira. Mira mi pata.
+M: Te tiembla un poquito.
+N: Nunca me ha temblado. Ni con aquel caldero que pesaba como Moppo con capa.
+N: Marta no puede golpear. Con otro martillo pierdo el compás. Necesito oírselo a alguien.
+M: ¿A mí?
+N: Templa una pieza en la fragua. La que quieras. Yo escucho sin meterme. Casi sin meterme.
+@ historia 2 espera
+- Templa una pieza en la fragua. Yo pongo el oído. Y el bocadillo, para mí.
+- El compás, {m}. Me falta oír ese compás. Ve al yunque cuando quieras.
+@ historia 2 fin
+N: Tac, tac, respiro, tac. ¿Te has fijado? Respiras justo antes del golpe bueno.
+M: Es que me da miedo darme en la pata.
+N: Mi abuela respiraba igual. Con otra herramienta. Más fina.
+M: ¿Tu abuela trabajaba el hierro?
+N: Eso, otro día. Tú me has dado el compás. Voy a templar la cabeza nueva ahora mismo.
+N: Mira. Pata quieta. Toma medio bocadillo. Medio, ¿eh? Que te estoy viendo.
+? A Momimo le gusta oírte trabajar.
+N: ¿A Momimo? ¿A mí? ... Mañana abro la ventana. Un poco. Para que le llegue mejor.
+? Tu abuela también respiraba antes de cada puntada.
+N: Sí. Se le oía. Yo me dormía con eso. Toma. No me hagas hablar más, que se enfría el hierro.
+@ historia 3 inicio
+N: La cabeza nueva está hecha. No se la he puesto.
+M: ¿Por qué no?
+N: Un acero no se conoce en el banco. Se conoce el día que vienen mal dadas.
+N: Tu pieza y esta se templaron en el mismo cubo. Son primas.
+N: Sal de aventura y gana combates. Luego me cuentas cómo sonaba.
+M: ¿Y si suena mal?
+N: Entonces sales corriendo y cenamos aquí. El acero se repite. Tú no.
+@ historia 3 espera
+- Gana esos combates y pon la oreja. Quiero saber si hace clonc o clanc.
+- ¿Aún no? He barrido la fragua cuatro veces. No me preocupo. Barro.
+@ historia 3 fin
+N: Cuenta. Despacio. ¿Cómo sonaba?
+M: Primero ¡clonc! Luego ¡clonc! Y luego el bicho se marchó pidiendo perdón.
+N: ¿Clonc o clanc? Es importante.
+M: Clonc. Redondito. Como la olla de Pukla cuando la dejas vacía.
+N: Ese. Ese es el sonido. Entonces aguanta.
+N: Queda lo difícil. Hoy no. Hoy voy a sentarme un rato con ella, tal como está.
+? Me quedo contigo un rato.
+N: Hay otro taburete. Está ahí desde que viniste la primera vez. No te lo dije. Siéntate.
+? Os dejo a solas. Mañana vengo.
+N: Mañana. Bien. Llévate esto. Y trae la espalda recta, que te estás torciendo de llevar cosas de otros.
+@ historia 4 inicio
+N: Ya lleva la cabeza nueva. Golpea bien. Mejor que nunca.
+M: ¿Y por qué tienes el pompón tan caído?
+N: No la reconozco. Brilla. Le falta la muesca del primer yunque. Y la mancha de sopa.
+N: La cojo y le hablo de usted, {m}.
+M: ¡Acero de una y cara de otra! ¡Pero si eso lo haces tú todos los días!
+N: ... Con los cascos de los demás. Con lo mío me da miedo estropearlo.
+N: Demuéstramelo. Funde el aspecto de dos piezas en la fragua. Si te sale bonito, va Marta.
+N: Antes pasa por el museo. Relikupo tiene un dibujo de Marta de joven. De la de verdad. Pídele que te lo enseñe.
+@ historia 4 espera
+- Dos piezas. Una pone la fuerza y la otra la cara. Fúndelas en la fragua y lo vemos.
+- Marta y yo seguimos hablándonos de usted. Date prisa. Es muy incómodo.
+- Relikupo tiene el dibujo en un cajón. El tercero. Pregúntale. Yo aún no me atrevo a verlo.
+@ historia 4 fin
+N: Me temblaba todo y lo he hecho igual. Ven. Mira de cerca.
+M: ¡La muesca! ¡La mancha de sopa! ¡Es Marta!
+N: Acero nuevo, cara de siempre. He dado un golpe y me ha salido decir: buenos días, abuela.
+M: ¿Marta era tu abuela?
+N: Tejía. Decía que punto y martillazo son lo mismo. Uno. Y luego otro. Y sin mirar el reloj.
+N: Toma. Lo he hecho yo. No lo abras aquí, que se me oxidan los ojos.
+N: Y otra cosa. Marta dice que puedes cogerla. Una vez. Con las dos patas. Así... Muy bien, kupo.
+? Podríamos colgar aquí el dibujo de Marta.
+N: ... Al lado del yunque. Donde da el fuego. Sí. Se lo voy a pedir a Relikupo. Con pan. Tú vienes.
+? Buenos días, Marta. Soy {m}.
+N: Dice que ya lo sabía. Que tienes buena pata. Toma, de su parte. Y de la mía, pero más de la suya.
+
+@ historia 1 paso 2
+N: Cinco. Bien. Ponlos en la mesa. Sin prisa. Ahora, silencio.
+N: Uno de estos es el bueno. Los otros son bonitos. No es lo mismo.
+
+@ historia 1 acertijo
+N: Doy un toque a cada uno. ¿Con cuál te quedas para arreglar a una amiga?
+? Con el que tarda en callarse.
+N: Ese. El que sigue sonando cuando ya no le pegas. Con ese se puede contar. Buen oído.
+? Con el que brilla más.
+N: Brilla. Y al primer invierno se parte. He conocido gente así. Otra vez.
+? Con el más gordo.
+N: Ese es para sujetar la puerta. Buena puerta, eso sí. Escucha otra vez.
+? Con el que suena más fuerte.
+N: Suena fuerte porque está hueco. Como Mogtaro el lunes. Escucha el final, no el golpe.
+
+@ historia 1 eco
+- Se lo dije a Marta, lo de la grieta. No hizo ruido. Luego hizo «tin», muy bajito. Se lo tomó bien.
+- Aquel día me ayudaste a sujetar a Marta. No todo el mundo pone la pata debajo. Me acuerdo.
+
+@ historia 2 paso 2
+N: Lo he oído. Tac, tac... y luego algo. Hay un hueco en medio. No sé qué es.
+N: Momimo sabe de huecos. Los llama «silencios» y cobra por ellos. Pregúntale qué se hace ahí.
+
+@ historia 2 habla 2
+N: ¿En el silencio? ¡Ay, {m}, en el silencio se hace todo! Es donde el público se acuerda de respirar.
+M: ¿Y el que da los golpes?
+N: ¡Ese el primero! Si no respira, no es música, es una mudanza. Tac, tac... aaah... tac.
+N: Dile a Mogferro que toca precioso. Que se le oye desde mi casa y nunca le pido que pare. Que ya es decir.
+
+@ historia 2 eco
+- Abro la ventana cuando doy forma al hierro. Momimo canta encima. No pegamos nada. Lo hacemos cada día.
+- Ayer me quedé dormido en la fragua. Oía respirar a alguien. Era yo. Pero sonaba a ella.
+
+@ historia 3 paso 2
+N: Doce. No está mal. Siéntate. En ese banco no, que cojea.
+N: Ese es el problema. No voy a ponerle la cabeza a Marta en un banco que cojea. Hacen falta cuatro piedras. Planas.
+M: ¿Las del suelo valen?
+N: Las del suelo son las mejores. Ya están acostumbradas a aguantar.
+
+@ historia 3 eco
+- El otro taburete ya tiene tu forma. Un poco hundido por la izquierda. No lo arregles.
+- Aquella noche a solas le conté a Marta media vida. La otra media ya la sabía, que estaba delante.
+
+@ historia 4 habla 1
+N: ¿Un dibujo de Marta? Sí. No está expuesto. Me hizo prometer que no pondría etiqueta.
+M: ¡Es una señora tejiendo! Y tiene un martillo al lado.
+N: Tejía y, cuando la lana se le resistía, la miraba muy seria y cogía el martillo. Nunca hizo falta usarlo.
+N: Fíjate en el mango. La muesca. La mancha. Apúntatelas, {m}. Mogferro cree que solo las recuerda él.
+
+@ historia 4 paso 2
+N: ¿Lo has visto? ¿La muesca estaba a la derecha? ... A la derecha. Bien. No me lo había inventado.
+N: Pues a la fragua, {m}. Funde el aspecto de dos piezas. Enséñame que se puede cambiar por dentro sin perder la cara.
+
+@ historia 4 eco
+- El dibujo de Marta está junto al fuego. Con los martillazos se mueve un poco. Parece que asiente.
+- Marta pregunta por ti. Bueno. Pregunto yo. Pero lo digo con su voz, que da menos apuro.
+
+@ recado_rastro
+- Falta {o}. Hay pisadas. Yo piso fuerte y las rompería. Tú pisas bien, {m}. Síguelas.
+- Se han llevado {o}. No me enfado. Bueno. Un poco. Las huellas salen de ahí. Tráelo y no se habla más.
+
+@ recado_reparar
+- Me apoyé. Solo me apoyé. Y se rompió. Con {c} queda firme. Hazlo tú, que yo hoy me apoyo mucho.
+- Hay una cosa rota ahí fuera. La oigo desde aquí. Las cosas rotas hacen ruido, {m}. Lleva {c}.
+
+@ recado_esconder
+- Tres pequeños. Escondidos. Yo no quepo detrás de los árboles para mirar. Tú sí.
+- Juego al escondite con los peques. Me encuentran siempre. Yo a ellos nunca. Ayúdame, que tengo su merienda.
+
+@ recado_caliente
+- Pan recién hecho para {v}. Quema. Tiene que llegar quemando. El pan frío es solo un ladrillo con buenas intenciones.
+- Sopa de forja para {v}. La he calentado en la fragua. Corre, que el calor de fragua se va sin despedirse.
+
+@ recado_trueque
+- {v} tiene una lima mía. La buena. Quiere {c}. Me parece caro. Pero es la buena.
+- Lleva {c} a {v} y te dará unos remaches. Cuéntalos. No es desconfianza. Es que me gusta que los cuenten.
+
+@ testigo
+- Vi algo. No iba a decir nada. Pero si preguntas tú, es distinto.
+- Siéntate. Hablo poco, así que va todo junto.
+
+@ confiesa
+- Fui yo. Ya está. Pesaba más que el yunque.
+- Sí. Yo. Intenté andar de puntillas. No me sale. Nunca me ha salido.
+
+@ niega
+- No. Yo no. Si hubiera sido yo, habría una puerta rota.
+- No fui. Estaba con Marta. No va a decir nada, pero estaba.
+@ historia termas 1
+N: ...
+M: ...
+N: Buena agua.
+M: Muy buena.
+N: Eso es una conversación. La gente se complica.
+@ historia termas 2
+N: He dejado a Marta en la orilla. Los martillos no nadan.
+M: ¿Le importa?
+N: Está al sol. Le viene bien para el mango.
+M: ¡Hola, Marta!
+N: Te ha oído. Hoy está de buenas.
+@ historia termas 3
+N: En la fragua, el agua es para que el hierro deje de quemar.
+M: ¿Y tú también vienes a dejar de quemar?
+N: Hmpf.
+N: ... Sí. No lo cuentes.
+M: ¿Contar el qué?
+N: Eso es. Buen moogle.
+@ termas
+- Los hombros. Crujen. Buena señal.
+- El patito está bien hecho. Una sola pieza. Sin rebabas.
+- No hables ahora. Estoy oyendo el agua.
+- Cuarenta grados. En la fragua eso es invierno.
+- Huele a piedra mojada. Me gusta la piedra mojada.
+- Me quedo un rato. Largo. No digas que lo he dicho.
+@ charla c31 cuando=termas
+N: Los tubos de las termas. Los hice yo.
+M: ¡No sabía que llevaba tubos!
+N: Si están bien hechos, nadie sabe que están. Ese es el oficio.
+? Pues ahora lo sé yo
+N: Hmpf. Pues ahora somos dos. Con dos basta.
+? Son unos tubos preciosos
+N: No los has visto. ... Pero gracias. Lo son.
+@ charla c32
+N: El hierro también se cansa. Si lo doblas mucho, se parte.
+M: ¿Y qué se hace?
+N: Se calienta despacio. Se deja en paz. Vuelve más fuerte.
+? ¿Yo soy de hierro?
+N: Tú eres de lana. Pero lo de dejarte en paz vale igual.
+? ¿Y tú, cuándo paras?
+N: Cuando Marta me pesa. Ella sabe la hora mejor que yo.
+@ historia picnic 1
+N: He hecho yo la cesta.
+M: ¡Pero si es de mimbre!
+N: Ya. No se lo digas al hierro.
+M: Es preciosa.
+N: Hmpf. Come. Se enfría el pan.
+@ historia picnic 2
+N: Marta tiene su sitio. Ahí. En la sombra.
+M: ¿Le pongo un plato?
+N: ...
+N: Pequeño.
+M: ¿Y servilleta?
+N: Eres buena gente, {m}.
+@ picnic
+- La hierba no hace ruido. Está bien.
+- Este cuchillo es mío. Corta el queso sin que se entere.
+- No sé qué se dice en los pícnics. Bueno. Eso.
+- Una nube. Parece un yunque. Todas parecen un yunque.
+@ historia hoguera 1
+N: Una historia. Vale. Había un hierro que no se dejaba doblar.
+M: ¿Por qué?
+N: Orgullo. Le di mil golpes. Nada. Me senté a su lado, cansado.
+M: ¿Y luego?
+N: Me dormí. El fuego siguió. Por la mañana estaba blando.
+M: ¿Qué quiere decir?
+N: Que a veces no hay que pegar más. Hay que quedarse. Fin.
+@ historia hoguera 2
+N: En la fragua se oye un martillo de noche. No soy yo.
+M: ¿Quién es?
+N: Tin. Tin. Tin. Me levanté. Todo oscuro. Marta no estaba en su gancho.
+M: ¡Marta anda sola!
+N: Estaba en el suelo. Al lado, una herradura terminada. La mejor que he visto.
+N: Nunca pregunté. Dejo el fuego encendido los jueves. Por si acaso.
+@ hoguera
+- Buen fuego. Leña seca. Lo has hecho bien.
+- Este calor lo conozco. Es de los que no piden nada a cambio.
+- Hmpf. Otra historia. La que sea. No tengo prisa.
+- He hecho los palos. Punta fina. Nadie pierde una nube en mi guardia.

@@ -75,6 +75,14 @@ public sealed partial class GardenView
             bx = bWander = width * 0.25f;
 
         var going = garden.ButlerTarget >= 0;
+
+        // Con la luz apagada y sin faena, está en casa, durmiendo con el moogle.
+        if (plugin.Service.Sim.Pet.Sleeping && !going && bWater <= 0 && bBasket <= 0 && butlerPops.Count == 0)
+        {
+            bLastX = bx;
+            return;
+        }
+
         if (going)
         {
             // Llega a la parcela justo cuando el huerto la recoge.
@@ -175,7 +183,7 @@ public sealed partial class GardenView
             : t < bIdleUntil ? PaissaPainter.Pose.Idle
             : PaissaPainter.Pose.Sing;
         var me = At(v, bx, ButlerFeetY, ButlerScale);
-        PaissaPainter.Draw(me, pose, t, bFlip, bBasket > 0 ? 3 : 0, watering ? can : null, tilt);
+        PaissaPainter.Draw(me, pose, t, bFlip, bBasket > 0 ? 3 : 0, watering ? can : null, tilt, garden.Data.ButlerSkin);
         if (bWater > 0.2f && watering && rng.NextDouble() < dt * 30)
             WaterDrop((me.At(can, 0, 0.667f).P(GardenPainter.CanRose(tilt)) - v.Origin) / v.Scale, bWaterPlot, width);
 

@@ -99,11 +99,17 @@ internal readonly struct Cloth
         var p = P(u, s);
         w *= K;
         h *= K;
+        V.Soft(p.X + (0.5f * K), p.Y + (h * 0.72f), w * 0.66f, h * 0.6f, Vg.Col(60, 32, 50), 0.4f, 0.3f);
         MogPainter.Solid(V, new Vector2(p.X, p.Y + (h / 2)), new Vector2[] { new(p.X - (w / 2), p.Y), new(p.X + (w / 2), p.Y), new(p.X + (w / 2), p.Y + (h * 0.72f)), new(p.X + (w * 0.3f), p.Y + h), new(p.X - (w * 0.3f), p.Y + h), new(p.X - (w / 2), p.Y + (h * 0.72f)) }, col, Vg.Darken(col, 0.18f), Line, 1, 0.84f, 0, -0.2f);
         if (flap)
+        {
             V.Poly(new Vector2[] { new(p.X - (w * 0.56f), p.Y - (0.4f * K)), new(p.X + (w * 0.56f), p.Y - (0.4f * K)), new(p.X + (w * 0.5f), p.Y + (h * 0.26f)), new(p.X, p.Y + (h * 0.44f)), new(p.X - (w * 0.5f), p.Y + (h * 0.26f)) }, Vg.Lighten(col, 0.1f), Line, 0.9f);
-        else
-            V.Line(p.X - (w * 0.4f), p.Y + (h * 0.22f), p.X + (w * 0.4f), p.Y + (h * 0.22f), Vg.Darken(col, 0.3f), 0.8f);
+            if (V.Scale > 1)
+                V.Circle(p.X, p.Y + (h * 0.17f), 0.8f * K, Vg.Col(176, 112, 78), Line, 0.4f);
+            return;
+        }
+
+        V.Line(p.X - (w * 0.4f), p.Y + (h * 0.22f), p.X + (w * 0.4f), p.Y + (h * 0.22f), Vg.Darken(col, 0.3f), 0.8f);
     }
 
     /// <summary>Arrugas suaves de la tela.</summary>

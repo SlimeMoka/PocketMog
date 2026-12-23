@@ -20,10 +20,17 @@ public static partial class GardenPainter
     }
 
     internal static void Gloss(Vg v, float x, float y, float rx, float ry, uint col = 0)
-        => v.Ellipse(x, y, rx, ry, col == 0 ? Vg.Col(255, 255, 255, 190) : col);
+    {
+        col = col == 0 ? Vg.Col(255, 255, 255, 225) : col;
+        if ((rx + ry) * v.Scale > 5)
+            v.Soft(x, y, rx * 2, ry * 1.8f, col, 0.45f);
+        v.Ellipse(x, y, rx, ry, col);
+        if ((rx + ry) * v.Scale > 9)
+            v.Ellipse(x + (rx * 0.5f), y + (ry * 1.5f), MathF.Min(rx, ry) * 0.36f, MathF.Min(rx, ry) * 0.36f, col);
+    }
 
     /// <summary>Hoja de helecho: un tallo con pares de hojitas (zanahoria, hierbas).</summary>
-    private static void Frond(Vg v, float x, float y, float len, float angle, uint col, int pairs = 4)
+    internal static void Frond(Vg v, float x, float y, float len, float angle, uint col, int pairs = 4)
     {
         var (s, c) = MathF.SinCos(angle);
         var tip = new Vector2(x + (c * len), y + (s * len));
@@ -55,7 +62,7 @@ public static partial class GardenPainter
             var r = len * (1 - (MathF.Abs(k) * 0.16f));
             v.Line(x + k, y, x + (c * r * 0.5f), y + (s * r * 0.5f), L, 2.4f);
             v.Line(x + k, y, x + (c * r * 0.5f), y + (s * r * 0.5f), stalk, 1.3f);
-            MogPainter.Feather(v, new Vector2(x + (c * r * 0.34f), y + (s * r * 0.34f)), new Vector2(x + (c * r), y + (s * r)), len * 0.2f, i % 2 == 0 ? leaf : Vg.Lighten(leaf, 0.14f), L, 0.9f, Vg.Mix(stalk, Vg.Darken(leaf, 0.2f), 0.4f));
+            MogPainter.Feather(v, new Vector2(x + (c * r * 0.34f), y + (s * r * 0.34f)), new Vector2(x + (c * r), y + (s * r)), len * 0.2f, i % 2 == 0 ? leaf : Vg.Lighten(leaf, 0.14f), L, 0.9f, Vg.Mix(stalk, Vg.Darken(leaf, 0.2f), 0.62f));
         }
     }
 
@@ -81,7 +88,7 @@ public static partial class GardenPainter
     }
 
     /// <summary>Raicillas de un bulbo.</summary>
-    private static void Rootlets(Vg v, float x, float y, uint col)
+    internal static void Rootlets(Vg v, float x, float y, uint col)
     {
         for (var i = -2; i <= 2; i++)
             v.Curve(x + (i * 0.9f), y, x + (i * 1.3f), y + 1.6f, x + (i * 1.9f), y + 3 - (MathF.Abs(i) * 0.4f), Vg.Mix(L, col, 0.45f), 0.9f);
@@ -141,9 +148,14 @@ public static partial class GardenPainter
     /// <summary>Ramillete de uvas o bayas redondas con brillo.</summary>
     internal static void Berry(Vg v, float x, float y, float r, uint col)
     {
-        v.Circle(x, y, r, Vg.Darken(col, 0.2f), L, MathF.Max(0.8f, r * 0.24f));
-        v.Circle(x - (r * 0.1f), y - (r * 0.12f), r * 0.8f, col);
-        Gloss(v, x - (r * 0.36f), y - (r * 0.4f), r * 0.26f, r * 0.2f, Vg.WithAlpha(Vg.Lighten(col, 0.8f), 0.95f));
+        v.Circle(x, y, r, Vg.Darken(col, 0.06f), L, MathF.Max(0.7f, r * 0.22f));
+
+        // La luz que atraviesa la fruta por abajo y el reflejo de arriba.
+        v.Soft(x + (r * 0.3f), y + (r * 0.4f), r * 0.6f, r * 0.42f, Vg.Lighten(col, 0.42f), 0.5f);
+        v.Soft(x - (r * 0.34f), y - (r * 0.38f), r * 0.5f, r * 0.4f, Vg.Lighten(col, 0.85f), 0.55f);
+        Gloss(v, x - (r * 0.36f), y - (r * 0.42f), r * 0.24f, r * 0.17f, Vg.Col(255, 255, 255, 240));
+        if (r * v.Scale > 12)
+            v.Circle(x - (r * 0.02f), y - (r * 0.62f), r * 0.07f, Vg.Col(255, 255, 255, 220));
     }
 
     internal static float Twinkle(float t, float seed) => MathF.Max(0, MathF.Sin((t * 3) + seed));
@@ -155,118 +167,17 @@ public static partial class GardenPainter
     {
         var (fruit, leaf) = ColorsOf(id);
         leaf = Fresh(leaf);
+        if (Harvest(v, id, fruit, leaf, t))
+            return;
         var deep = Vg.Darken(fruit, 0.3f);
         switch (id)
         {
-            case "coerthas_carrot":
-                for (var i = 0; i < 4; i++)
-                    Frond(v, 0, -5, 11 - (MathF.Abs(i - 1.5f) * 1.4f), -MathF.PI * (0.28f + (i * 0.147f)), i % 2 == 0 ? leaf : Vg.Lighten(leaf, 0.16f), 3);
-                Skin(v, fruit, 1.4f, new(-6.2f, -4), new(-3, -6.4f), new(3, -6.4f), new(6.2f, -4), new(5, 3), new(2.2f, 10), new(0, 15.4f), new(-2.2f, 10), new(-5, 3));
-                foreach (var (x0, y0, x1) in new[] { (-5.4f, -1f, -1.6f), (1.2f, 1f, 4.8f), (-4f, 4f, -0.6f), (0.4f, 6.4f, 3f), (-2f, 9f, 0.4f) })
-                    v.Curve(x0, y0, (x0 + x1) / 2, y0 + 1.1f, x1, y0 + 0.4f, deep, 0.9f);
-                v.Curve(-3.4f, -3.4f, -3.2f, 1, -1.8f, 4.6f, Vg.Lighten(fruit, 0.6f), 1.3f);
-                break;
-
-            case "popoto":
-                Skin(v, Vg.Darken(fruit, 0.06f), 1.3f, new(4, -6), new(9.6f, -7.4f), new(13.4f, -3), new(12, 2.4f), new(7, 3));
-                Skin(v, fruit, 1.4f, new(-13, 3), new(-11, -3.6f), new(-4, -5.6f), new(3, -4), new(8, 0), new(9, 6), new(5, 11), new(-3, 12), new(-10, 9.4f));
-                foreach (var (x, y) in new[] { (-7f, 1f), (-1.4f, 6.4f), (4.4f, 3.4f), (-6.4f, 7.4f), (9.4f, -3.4f) })
-                {
-                    v.Arc(x, y, 1.5f, 1, 0.1f, 3, deep, 1);
-                    v.Circle(x, y - 0.1f, 0.5f, deep);
-                }
-
-                for (var i = 0; i < 9; i++)
-                    v.Circle(-10 + (Rnd(i, 401) * 17), -2.6f + (Rnd(i, 402) * 12), 0.5f, Vg.Darken(fruit, 0.18f));
-                Gloss(v, -6.4f, -2.4f, 3.2f, 1.2f, Vg.WithAlpha(Vg.Lighten(fruit, 0.6f), 0.8f));
+            case HiveCatalog.Honey:
+                HoneyJar(v, t);
                 break;
 
             case "kupo_bush":
                 ItemPainter.Food(v, "kupo_nut", t);
-                break;
-
-            case "noscean_lettuce":
-                // Roseta de hojas rizadas, de fuera a dentro.
-                for (var ring = 0; ring < 3; ring++)
-                {
-                    var c = Vg.Mix(Vg.Col(112, 190, 84), Vg.Col(226, 246, 158), ring * 0.48f);
-                    MogPainter.Fuzz(v, 0, 1.4f - (ring * 0.6f), 11.6f - (ring * 3.5f), 10.4f - (ring * 3.2f), 13 - (ring * 2), 2.2f - (ring * 0.3f), ring * 0.4f, c, Vg.Mix(L, c, 0.16f), 1.2f);
-                    for (var i = 0; i < 7 - ring; i++)
-                    {
-                        var (s, cs) = MathF.SinCos((i * MathF.Tau / (7 - ring)) + (ring * 0.5f));
-                        var r = 10.4f - (ring * 3.3f);
-                        v.Line(cs * r * 0.5f, 1 + (s * r * 0.46f), cs * r, 1 + (s * r * 0.9f), Vg.Lighten(c, 0.5f), 0.9f);
-                    }
-                }
-
-                v.Curve(-1.8f, 0.6f, 0, -1.6f, 1.8f, 0.2f, Vg.Col(170, 208, 104), 0.9f);
-                foreach (var (x, y) in new[] { (-7f, -4f), (6f, 6.4f), (3f, -7f) })
-                {
-                    v.Circle(x, y, 1, Vg.Col(196, 234, 255), Vg.Col(130, 190, 220), 0.4f);
-                    v.Circle(x - 0.3f, y - 0.3f, 0.3f, Craft.White);
-                }
-
-                break;
-
-            case "midland_cabbage":
-            case "snow_cabbage":
-            {
-                var snow = id == "snow_cabbage";
-                var outer = snow ? Vg.Col(164, 210, 218) : Vg.Col(112, 180, 126);
-                Skin(v, outer, 1.3f, new(-14.6f, -2), new(-11, -9), new(-4, -7), new(-2, 6), new(-6, 13), new(-13, 9));
-                Skin(v, Vg.Darken(outer, 0.08f), 1.3f, new(14.6f, -2), new(11, -9), new(4, -7), new(2, 6), new(6, 13), new(13, 9));
-                ScenePainter.Orb(v, 0, 1.6f, 11, 10.8f, fruit, 1.3f, L);
-                Skin(v, Vg.Lighten(fruit, 0.2f), 1, new(-10, 4), new(-9.4f, -4), new(-2, -8), new(3, -3), new(0, 5), new(-4, 11));
-                Skin(v, Vg.Lighten(fruit, 0.34f), 1, new(9.8f, 5), new(9.6f, -2), new(4, -6.6f), new(0, 0), new(1, 7), new(5, 11));
-                var vein = Vg.Mix(outer, fruit, 0.35f);
-                v.Curve(-5, 10, -6, 2, -3, -6, vein, 1);
-                v.Curve(-5.8f, 4, -8, 1, -8.4f, -2, vein, 0.8f);
-                v.Curve(-5.4f, 1.6f, -3, -1, 0.4f, -2.4f, vein, 0.8f);
-                v.Curve(5, 10, 6, 3, 4.6f, -4.6f, vein, 1);
-                v.Curve(5.6f, 4.4f, 7.6f, 2, 8.4f, -0.4f, vein, 0.8f);
-                v.Curve(5.4f, 2, 3.6f, 0.4f, 1.8f, -0.4f, vein, 0.8f);
-                if (!snow)
-                    break;
-                Frost(v, 8, -8, 4, Craft.White);
-                Frost(v, -9, 7, 2.8f, Craft.White);
-                Glint(v, -2, -10, 1 + Twinkle(t, 1) * 1.6f, Craft.White);
-                break;
-            }
-
-            case "ruby_tomato":
-                Skin(v, fruit, 1.4f, new(-11.6f, 2), new(-10, -5), new(-4, -7.4f), new(0, -6), new(4, -7.4f), new(10, -5), new(11.6f, 2), new(8, 10), new(0, 12.4f), new(-8, 10));
-                v.Curve(-5, -5.6f, -8.6f, 2, -5, 9.6f, Vg.WithAlpha(deep, 0.4f), 0.9f);
-                v.Curve(5, -5.6f, 8.6f, 2, 5, 9.6f, Vg.WithAlpha(deep, 0.4f), 0.9f);
-                Gloss(v, -6.2f, -1.6f, 1.9f, 3);
-                Gloss(v, -4.6f, 3.4f, 0.8f, 1.1f);
-                Calyx(v, 0, -6, 7.4f, leaf, 6);
-                break;
-
-            case "krakka_root":
-                // Raíz retorcida de color rosa con anillos y dos patitas.
-                TopLeaves(v, 0, -6, 11, leaf, Vg.Col(236, 150, 200), 4, 0.8f);
-                Skin(v, fruit, 1.4f, new(-6.4f, -5), new(0, -7.4f), new(6.4f, -5), new(7.6f, 1), new(5.4f, 7), new(6.4f, 14), new(3, 12.6f), new(0.6f, 8.6f), new(-3, 13), new(-7, 15), new(-5.4f, 7), new(-7.6f, 1));
-                foreach (var (y, w) in new[] { (-3.6f, 5.4f), (0.4f, 6.4f), (4.2f, 5f) })
-                {
-                    v.Curve(-w, y, -w * 0.4f, y + 1.6f, w * 0.1f, y + 1, deep, 0.9f);
-                    v.Curve(w * 0.3f, y + 1.4f, w * 0.7f, y + 1.4f, w, y, deep, 0.8f);
-                }
-
-                v.Curve(-4.4f, -4, -5.4f, -0.4f, -4, 3.4f, Vg.Lighten(fruit, 0.6f), 1.3f);
-                break;
-
-            case "kukuru_bean":
-                foreach (var (x, y, a, c) in new[] { (-5.6f, -2f, -0.5f, 0.1f), (6f, -3f, 0.6f, 0f), (0.4f, 5.4f, 1.5f, -0.1f) })
-                {
-                    var b = v.At(new Vector2(x, y), a);
-                    var col = c >= 0 ? Vg.Lighten(fruit, 0.1f + c) : fruit;
-                    Skin(b, col, 1.3f, new(-1, -8), new(4, -6.4f), new(5.4f, 0), new(4, 6.4f), new(-1, 8), new(-4.8f, 5), new(-3.6f, 0), new(-4.8f, -5));
-                    b.Curve(-2.6f, -4, -1.2f, 0, -2.6f, 4, Vg.Darken(col, 0.4f), 1.1f);
-                    Gloss(b, 2, -3.6f, 1, 2, Vg.WithAlpha(Vg.Lighten(col, 0.7f), 0.9f));
-                }
-
-                Sprig(v, 0, -8, 7, -1.9f, leaf);
-                Sprig(v, 0, -8, 7, -1.1f, Vg.Lighten(leaf, 0.15f));
                 break;
 
             case "wizard_eggplant":
@@ -285,7 +196,7 @@ public static partial class GardenPainter
             case "pixie_plum":
             {
                 Skin(v, fruit, 1.4f, new(0, -7), new(6, -8), new(11, -2), new(10, 6), new(4, 11.6f), new(-4, 11.6f), new(-10, 6), new(-11, -2), new(-6, -8));
-                v.Curve(0, -6.6f, 3.6f, 2, 0.6f, 11, Vg.WithAlpha(deep, 0.75f), 1.1f);
+                Crease(v, 0, -6.6f, 3.6f, 2, 0.6f, 11, Vg.WithAlpha(deep, 0.75f), 1.1f);
                 Gloss(v, -6, -1.6f, 1.8f, 3.4f);
                 // Alitas de hada.
                 var fl = MathF.Sin(t * 5) * 0.12f;
@@ -299,31 +210,6 @@ public static partial class GardenPainter
                 Glint(v, 7, 9, 1 + (Twinkle(t, 2) * 1.5f), Craft.White);
                 break;
             }
-
-            case "sun_lemon":
-                Skin(v, fruit, 1.4f, new(-14.4f, 3.4f), new(-10.6f, 1), new(-7, -5), new(0, -7), new(7, -5.4f), new(10.4f, -1), new(14.4f, -0.6f), new(11.4f, 3.6f), new(7, 8.6f), new(0, 10.6f), new(-7, 9), new(-11, 5));
-                for (var i = 0; i < 12; i++)
-                    v.Circle(-8 + (Rnd(i, 411) * 16), -3 + (Rnd(i, 412) * 11), 0.5f, Vg.Darken(fruit, 0.16f));
-                Gloss(v, -4.6f, -2.6f, 3.2f, 1.5f);
-                Stem(v, -1, -6, leaf, 0.9f);
-                for (var i = 0; i < 3; i++)
-                {
-                    var (s, c) = MathF.SinCos(-2.2f - (i * 0.4f));
-                    v.Line(c * 13, s * 13, c * 16, s * 16, Vg.Col(255, 214, 90, (int)(130 + (110 * Twinkle(t, i)))), 1.4f);
-                }
-
-                break;
-
-            case "mirror_apple":
-                Skin(v, fruit, 1.4f, new(0, -5.4f), new(5, -7.6f), new(10.6f, -4), new(11, 3), new(7, 10.6f), new(2.4f, 12), new(0, 11), new(-2.4f, 12), new(-7, 10.6f), new(-11, 3), new(-10.6f, -4), new(-5, -7.6f));
-                v.Curve(-3, -6, 0, -3.6f, 3, -6, deep, 1.2f);
-                // Reflejo de espejo que barre la piel.
-                v.Curve(-8, -1.6f, -8.4f, 3.6f, -5, 8, Vg.Col(255, 255, 255, 210), 2);
-                v.Curve(-5, -3.4f, -5.4f, 1, -3.8f, 4.4f, Vg.Col(255, 255, 255, 150), 1.1f);
-                Stem(v, 0, -5, leaf);
-                Glint(v, 5.4f, 3.4f, 2.4f + (Twinkle(t, 0) * 2.2f), Craft.White);
-                Glint(v, 8, -8, 1 + (Twinkle(t, 2) * 1.4f), Craft.White);
-                break;
 
             case "mandrake":
             {
@@ -364,21 +250,6 @@ public static partial class GardenPainter
                 Glint(v, 10, -6, 1 + (Twinkle(t, 0) * 2), Vg.Col(255, 240, 180));
                 break;
 
-            case "garlean_garlic":
-                MogPainter.Horn(v, new Vector2(-3, -5), new Vector2(-2, -10), new Vector2(1.6f, -15), new Vector2(2, -9), new Vector2(3, -5), fruit, L, 1.2f);
-                Skin(v, fruit, 1.4f, new(-3, -6), new(3, -6), new(9.4f, 0), new(11, 6), new(7, 11.4f), new(0, 12.6f), new(-7, 11.4f), new(-11, 6), new(-9.4f, 0));
-                foreach (var s in new[] { -1, 1 })
-                {
-                    v.Curve(s * 1.6f, -6, s * 7, 3, s * 3.4f, 12, Vg.Col(196, 180, 170), 1.1f);
-                    v.Curve(s * 5, -2.6f, s * 9.6f, 4, s * 7, 10, Vg.Col(220, 196, 206), 0.9f);
-                }
-
-                foreach (var x in new[] { -5.6f, 0f, 5.6f })
-                    v.Curve(x, 0, x * 1.1f, 4, x * 0.9f, 8, Vg.Col(206, 170, 206, 130), 1.4f);
-                Gloss(v, -3.4f, 1.4f, 1, 3);
-                Rootlets(v, 0, 12.2f, Vg.Col(220, 200, 160));
-                break;
-
             case "honey_strawberry":
                 Skin(v, fruit, 1.4f, new(-10, -4), new(-5, -8), new(0, -6.6f), new(5, -8), new(10, -4), new(8.6f, 3), new(4, 10.6f), new(0, 14), new(-4, 10.6f), new(-8.6f, 3));
                 foreach (var (x, y) in new[] { (-6f, -1f), (-1.8f, 0.4f), (2.8f, -0.6f), (6.6f, 0.6f), (-4f, 4.4f), (0.6f, 4.8f), (4.4f, 4.4f), (-1.8f, 8.6f), (2f, 8.8f) })
@@ -406,38 +277,6 @@ public static partial class GardenPainter
                 break;
             }
 
-            case "sylkis_bud":
-                for (var i = 0; i < 5; i++)
-                {
-                    var k = (i - 2) * 0.42f;
-                    var (s, c) = MathF.SinCos((-MathF.PI / 2) + k);
-                    MogPainter.Feather(v, new Vector2(0, 12), new Vector2(c * 15.6f, 10 + (s * 19)), 4.6f, i % 2 == 0 ? leaf : Vg.Lighten(leaf, 0.16f), L, 1.1f, Vg.Darken(leaf, 0.2f));
-                }
-
-                Skin(v, fruit, 1.3f, new(0, -10), new(5, -4), new(5.6f, 3), new(0, 8.4f), new(-5.6f, 3), new(-5, -4));
-                Skin(v, Vg.Lighten(fruit, 0.24f), 1, new(0, -9), new(2.6f, -3), new(0, 7), new(-3.4f, 2), new(-3, -4));
-                v.Curve(3.4f, -4, 4.6f, 1, 1.6f, 6.4f, deep, 0.9f);
-                foreach (var s in new[] { -1, 1 })
-                    MogPainter.Feather(v, new Vector2(0, 12.4f), new Vector2(s * 8.4f, 0.6f), 3.6f, Vg.Lighten(leaf, s < 0 ? 0.28f : 0.18f), L, 1, Vg.Darken(leaf, 0.12f));
-                Craft.Round(v, -2.6f, 10.4f, 2.6f, 14.6f, 1.2f, Vg.Lighten(leaf, 0.5f), L, 1);
-                Glint(v, 6, -9, 1 + (Twinkle(t, 0) * 1.8f), Vg.Col(255, 244, 180));
-                break;
-
-            case "la_noscean_orange":
-                ScenePainter.Orb(v, 0, 2, 11.2f, 10.8f, fruit, 1.4f, L);
-                for (var i = 0; i < 16; i++)
-                {
-                    var (s, c) = MathF.SinCos(i * 2.4f);
-                    var r = 2 + (7 * ((i * 0.618f) % 1));
-                    v.Circle(c * r, 2.6f + (s * r), 0.55f, Vg.Darken(fruit, 0.18f));
-                }
-
-                Gloss(v, -4.8f, -2.8f, 2.8f, 1.9f);
-                v.Star(0, -7, 2.2f, Vg.Darken(leaf, 0.1f), 0.2f);
-                Stem(v, 0, -7, leaf, 0.86f);
-                MogPainter.Blossom(v, -6.4f, -7.6f, 3, Craft.White, Craft.Gold, L);
-                break;
-
             case "royal_grape":
                 v.Curve(0, -6, 0, -10, 2.4f, -13.4f, L, 2.6f);
                 v.Curve(0, -6, 0, -10, 2.4f, -13.4f, Vg.Col(150, 108, 70), 1.3f);
@@ -453,31 +292,6 @@ public static partial class GardenPainter
                 // Coronita real.
                 v.Poly(new Vector2[] { new(3.6f, -10.4f), new(3, -15), new(5.4f, -12.8f), new(7.2f, -16), new(9, -12.8f), new(11.4f, -15), new(10.8f, -10.4f) }, Craft.Gold, L, 1);
                 v.Circle(7.2f, -12, 0.8f, Vg.Col(236, 96, 120));
-                break;
-
-            case "cieldalaes_pineapple":
-                for (var i = 0; i < 7; i++)
-                {
-                    var k = (i - 3) * 0.27f;
-                    var (s, c) = MathF.SinCos((-MathF.PI / 2) + k);
-                    var len = 12 - (MathF.Abs(i - 3) * 1.1f);
-                    MogPainter.Feather(v, new Vector2(k * 4, -2), new Vector2(c * len, -3.4f + (s * len)), 1.7f, i % 2 == 0 ? leaf : Vg.Lighten(leaf, 0.2f), L, 0.9f, Vg.Darken(leaf, 0.2f));
-                }
-
-                Skin(v, fruit, 1.4f, new(-6, -4), new(0, -5.4f), new(6, -4), new(8.6f, 3), new(7.6f, 11), new(3, 15), new(-3, 15), new(-7.6f, 11), new(-8.6f, 3));
-                for (var i = -2; i <= 3; i++)
-                {
-                    v.Curve(-7.6f, 1 + (i * 3.6f), 0, 3.6f + (i * 3.6f), 7.4f, 7.6f + (i * 3), i is > -2 and < 3 ? Vg.Darken(fruit, 0.28f) : Vg.Col(0, 0, 0, 0), 0.9f);
-                    v.Curve(7.6f, 1 + (i * 3.6f), 0, 3.6f + (i * 3.6f), -7.4f, 7.6f + (i * 3), i is > -2 and < 3 ? Vg.Darken(fruit, 0.28f) : Vg.Col(0, 0, 0, 0), 0.9f);
-                }
-
-                for (var y = 0; y < 4; y++)
-                {
-                    for (var x = -1; x <= 1; x++)
-                        v.Circle((x * 4.4f) + (y % 2 * 2.2f) - 1.1f, -0.6f + (y * 3.9f), 0.7f, Vg.Lighten(fruit, 0.6f));
-                }
-
-                Gloss(v, -5, 2, 1, 2.8f, Vg.WithAlpha(Vg.Lighten(fruit, 0.7f), 0.8f));
                 break;
 
             case "allagan_melon":
@@ -567,19 +381,6 @@ public static partial class GardenPainter
                 v.Curve(2, 13, 6.6f, 9, 8.4f, 1.4f, Vg.Darken(leaf, 0.12f), 0.8f);
                 break;
 
-            case "summer_zucchini":
-            {
-                var z = v.At(Vector2.Zero, -0.35f);
-                Skin(z, fruit, 1.4f, new(-13, 2), new(-10, -3.4f), new(0, -5), new(9, -3.4f), new(12.4f, 0), new(10, 5), new(0, 6.6f), new(-10, 6));
-                foreach (var y in new[] { -2.4f, 0.8f, 3.8f })
-                    z.Curve(-10.4f, y + 0.6f, 0, y - 0.8f, 10, y, Vg.Lighten(fruit, 0.36f), 1);
-                for (var i = 0; i < 9; i++)
-                    z.Circle(-9 + (i * 2.2f), -1 + (Rnd(i, 421) * 4), 0.45f, Vg.Lighten(fruit, 0.6f));
-                Craft.Round(z, 11, -1.8f, 15.4f, 2.6f, 1, Vg.Col(154, 190, 96), L, 1.2f);
-                Tulip(z.At(new Vector2(-12, 1.6f), -1.6f), 0, 0, 1.7f, Vg.Col(255, 208, 80));
-                break;
-            }
-
             case "harvest_pumpkin":
                 Pumpkin(v, 0, 3.4f, 11.6f, fruit, leaf);
                 break;
@@ -606,15 +407,6 @@ public static partial class GardenPainter
                 Shroom(v, 0, 13, 13, 12.6f, fruit, 1, true);
                 Glint(v, 11, -11, 1 + (Twinkle(t, 0) * 2.2f), Vg.Col(255, 246, 190));
                 Glint(v, -12, -6, 1 + (Twinkle(t, 2) * 1.8f), Vg.Col(255, 246, 190));
-                break;
-
-            case "winter_beet":
-                TopLeaves(v, 0, -5, 11.4f, leaf, Vg.Col(226, 74, 110), 3, 0.62f);
-                Skin(v, fruit, 1.4f, new(-9.6f, 1), new(-5, -5.6f), new(0, -6.6f), new(5, -5.6f), new(9.6f, 1), new(7.4f, 8), new(2, 11.6f), new(0, 16), new(-2, 11.6f), new(-7.4f, 8));
-                foreach (var y in new[] { -1f, 2.6f, 6f })
-                    v.Curve(-5.4f, y, 0, y + 2.4f, 5.4f, y, Vg.WithAlpha(Vg.Lighten(fruit, 0.34f), 0.6f), 0.9f);
-                Gloss(v, -5.4f, 0, 1.5f, 3, Vg.WithAlpha(Vg.Lighten(fruit, 0.7f), 0.85f));
-                Frost(v, 9.6f, -8, 3, Vg.Col(176, 214, 246));
                 break;
 
             case "moon_berry":
@@ -670,23 +462,6 @@ public static partial class GardenPainter
                 Glint(v, -9, 8, 1 + (Twinkle(t, 2) * 2), Craft.White);
                 break;
 
-            case "dragon_pepper":
-            {
-                var f = MathF.Sin(t * 9) * 0.8f;
-                Craft.Flame(v, 8, -5, 3.4f, 9 + f, t);
-                Skin(v, fruit, 1.4f, new(-9.6f, -7.4f), new(-3, -9), new(4, -6), new(7.6f, 1), new(6.6f, 8), new(1.6f, 14.6f), new(2, 8), new(0, 2), new(-5, -1.4f), new(-9.6f, -2.6f));
-                // Escamas y crestita de dragón.
-                foreach (var (x, y) in new[] { (-3f, -4.6f), (1.4f, -3.4f), (3.6f, 0.4f), (4.4f, 4.6f) })
-                    v.Curve(x - 1.3f, y, x, y + 1.8f, x + 1.3f, y - 0.2f, deep, 0.9f);
-                foreach (var (x, y, a) in new[] { (4f, -6.6f, -0.9f), (7f, -2f, -0.4f), (7.9f, 3f, 0f) })
-                    MogPainter.Feather(v, new Vector2(x - 0.6f, y + 0.6f), new Vector2(x + (MathF.Cos(a) * 3.6f), y + (MathF.Sin(a) * 3.6f)), 1.3f, Vg.Col(255, 190, 84), L, 0.8f);
-                v.Curve(-6.6f, -6.6f, -1, -7, 2.6f, -3.6f, Vg.Lighten(fruit, 0.6f), 1.3f);
-                Craft.Round(v, -12, -9, -8.4f, -1.4f, 1.6f, leaf, L, 1.2f);
-                v.Curve(-11.6f, -6, -14, -8, -14.4f, -11.6f, L, 3);
-                v.Curve(-11.6f, -6, -14, -8, -14.4f, -11.6f, leaf, 1.6f);
-                break;
-            }
-
             default:
                 Berry(v, 0, 0, 10, fruit);
                 break;
@@ -716,6 +491,12 @@ public static partial class GardenPainter
     /// <summary>Copito de escarcha.</summary>
     private static void Frost(Vg v, float x, float y, float r, uint col)
     {
+        if (Vg.Fine)
+        {
+            FishPainter.Flake(v, x, y, r, 0.3f);
+            return;
+        }
+
         for (var i = 0; i < 6; i++)
         {
             var (s, c) = MathF.SinCos((i * MathF.PI / 3) + 0.3f);

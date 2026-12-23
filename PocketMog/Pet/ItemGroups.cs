@@ -62,6 +62,16 @@ public static class ItemGroups
         ["furn_treasure"] = "storage",
         ["furn_pomfountain"] = "water",
         ["furn_adv_shell"] = "water",
+        ["furn_town_throne"] = "seats",
+        ["furn_town_harp"] = "music",
+        ["furn_museum_tank"] = "water",
+        ["furn_farm_rug"] = "rugs",
+        ["furn_farm_vane"] = "wall",
+        ["furn_smith_shield"] = "wall",
+        ["furn_smith_horseshoe"] = "wall",
+        ["furn_club_globe"] = "lights",
+        ["furn_smith_lamp"] = "lights",
+        ["furn_smith_brazier"] = "lights",
     };
 
     /// <summary>El tipo de un mueble o de una prenda; null si no se agrupa (comida, juguetes, fondos).</summary>
@@ -70,6 +80,7 @@ public static class ItemGroups
         ItemKind.Skin => item.Part.ToString().ToLowerInvariant(),
         ItemKind.Furniture when item.Found => item.Slot == Slot.Rug ? "rugs" : "wall",
         ItemKind.Furniture when Furniture.TryGetValue(item.Id, out var group) => group,
+        ItemKind.Furniture when item.Id == "furn_case_board" || item.Id.StartsWith("furn_photo_", StringComparison.Ordinal) || item.Id.StartsWith("furn_duo_", StringComparison.Ordinal) => "wall",
         ItemKind.Furniture when item.Id.StartsWith("furn_bed_", StringComparison.Ordinal) => "beds",
         ItemKind.Furniture when item.Id.StartsWith("furn_sofa_", StringComparison.Ordinal) => "seats",
         ItemKind.Furniture when item.Id.StartsWith("furn_rug_", StringComparison.Ordinal) => "rugs",

@@ -54,6 +54,7 @@ public sealed partial class MainWindow
         if (GameButton("tripgo", FontAwesomeIcon.Walking, Loc.T("adv.go", Loc.T("adv.role." + Adv.Data.Role)), AgainColor, new Vector2(ImGui.GetContentRegionAvail().X, GameButtonHeight * 1.12f), why == null, why == null, tip)
             && Adv.Start(advPlace, AdventureCatalog.Durations[advHours]))
         {
+            recallAsk = false;
             plugin.Service.Speech.Say("adv_leave", Sim.Pet, plugin.Service.Now);
             plugin.Service.Sounds.Play(Game.SoundCue.Play);
         }
@@ -88,6 +89,7 @@ public sealed partial class MainWindow
         if (ImGui.IsRectVisible(pos, max))
         {
             dl.PushClipRect(pos, max, true);
+            using var crop = Vg.Crop(dl);
             AdventurePainter.Place(dl, pos, max, chosen.Id, Time, Time * 9, ScenePainter.Hour);
 
             // Sus criaturas, en fila sobre el camino.

@@ -195,8 +195,30 @@ internal static partial class TowerScenes
                     v.Dl.AddQuadFilled(v.P(X(i, y0), y0), v.P(X(i + 1, y0), y0), v.P(X(i + 1, y1), y1), v.P(X(i, y1), y1), b);
                     v.Dl.Flags = flags;
                 }
+
+                if (!Vg.Fine || X(i + 1, y1) < 0 || X(i, y1) > w)
+                    continue;
+                var shade = Rnd(i + 90 + (r * 37), 21);
+                if (shade is < 0.3f or > 0.72f)
+                {
+                    var tone = shade < 0.3f ? Vg.WithAlpha(Vg.Darken(near, 0.5f), 0.16f) : Vg.WithAlpha(Vg.Lighten(far, 0.6f), 0.16f);
+                    v.Veil(new Vector2(X(i, y0), y0), new Vector2(X(i + 1, y0), y0), new Vector2(X(i + 1, y1), y1), new Vector2(X(i, y1), y1), tone, tone, tone, tone);
+                }
+
+                var edge = Vg.WithAlpha(Vg.Lighten(far, 0.75f), 0.3f);
+                v.Line(X(i, y0 + 1.6f) + 2, y0 + 1.6f, X(i + 1, y0 + 1.6f) - 2, y0 + 1.6f, edge, 1);
+                if (r >= 2 && Rnd(i + 70 + (r * 23), 31) < 0.16f)
+                {
+                    var (kx, ky) = (X(i, y0) + ((X(i + 1, y0) - X(i, y0)) * 0.3f), y0 + 2);
+                    var hair = Vg.WithAlpha(Vg.Darken(near, 0.55f), 0.55f);
+                    v.Stroke(kx, ky, kx + 7, ky + ((y1 - y0) * 0.2f), kx + 4, ky + ((y1 - y0) * 0.42f), hair, 1.2f, 0.4f);
+                    v.Stroke(kx + 5, ky + ((y1 - y0) * 0.26f), kx + 12, ky + ((y1 - y0) * 0.3f), kx + 17, ky + ((y1 - y0) * 0.44f), hair, 0.9f, 0.4f);
+                }
             }
         }
+
+        if (Vg.Fine)
+            v.Soft(cx, F + 62, w * 0.4f, 44, Vg.Lighten(far, 0.7f), 0.24f, 0.1f);
 
         if (line != 0)
         {
@@ -306,10 +328,9 @@ internal static partial class TowerScenes
             StoneArch(v, x, F - 14, 40, 138, 13, C(176, 178, 166), line);
             Arch(v, x, F - 14, 40, 138, C(182, 226, 232));
             v.Dl.PushClipRect(v.P(x - 39, 40), v.P(x + 39, F - 14), true);
-            v.Circle(x + 14 - (i * 10), 86, 15, C(255, 250, 214, 210));
-            Glow(v, x + 14 - (i * 10), 86, 44, C(255, 250, 210), 1.6f);
-            foreach (var (dx, y, r, c) in new[] { (-30f, 168f, 32f, 0.2f), (22f, 172f, 34f, 0.1f), (-6f, 182f, 28f, 0f), (36f, 190f, 26f, 0f) })
-                v.Circle(x + dx, y, r, Vg.Darken(C(128, 188, 116), c));
+            ScenePainter.SunDisc(v, x + 14 - (i * 10), 84, 13, C(255, 232, 160), 0.9f, t);
+            foreach (var (dx, h, r, c) in new[] { (-30f, 62f, 21f, 0.5f), (24f, 56f, 23f, 0.4f), (-4f, 40f, 19f, 0.2f), (40f, 36f, 18f, 0.1f) })
+                ScenePainter.DistantTree(v, x + dx, 184, h, r, Vg.Mix(C(112, 178, 108), C(190, 226, 214), c), (int)(dx + r));
             GameArt.Grad(v, x - 40, 172, x + 40, F - 12, C(150, 202, 118), C(112, 168, 94));
             for (var j = 0; j < 4; j++)
                 GameArt.Flower(v, x - 30 + (j * 19), F - 14, 12 + (Rnd(j, i + 9) * 8), j % 2 == 0 ? C(255, 188, 208) : C(255, 240, 200), t);
@@ -325,7 +346,7 @@ internal static partial class TowerScenes
         for (var i = 0; i < (int)(w / 26) + 2; i++)
         {
             var x = (i * 26) - 6;
-            v.Circle(x, -4 + (Rnd(i, 2) * 6), 17, Vg.Darken(leaf, 0.3f + (Rnd(i, 9) * 0.1f)));
+            ScenePainter.Foliage(v, x, -4 + (Rnd(i, 2) * 6), 20, Vg.Darken(leaf, 0.2f + (Rnd(i, 9) * 0.1f)), i, t);
             if (i % 2 == 0)
                 Vine(v, x + 8, 6, 18 + (Rnd(i, 1) * 40), Vg.Darken(leaf, 0.08f), t, i * 1.7f);
         }
@@ -627,7 +648,7 @@ internal static partial class TowerScenes
         for (var i = 0; i < 4; i++)
             GameArt.Cloud(v, ((i * w * 0.31f) + (t * 3)) % (w + 120) - 60, 34 + (i % 2 * 30), 0.8f, C(255, 255, 255, 190), C(226, 242, 246, 190), 0);
         for (var i = 0; i < (int)(w / 40) + 2; i++)
-            v.Circle((i * 40) - 10, F - 8 - (Rnd(i, 4) * 18), 28, i % 2 == 0 ? C(142, 198, 140) : C(162, 212, 150));
+            ScenePainter.DistantTree(v, (i * 40) - 10, F, 44 + (Rnd(i, 4) * 34), 25, i % 2 == 0 ? C(142, 202, 142) : C(166, 216, 156), i);
 
         // Cristales con su armazón blanco y bóveda.
         var n = Math.Max(4, (int)(w / 92));
@@ -837,7 +858,8 @@ internal static partial class TowerScenes
         StoneArch(v, cx, F - 8, 52, 132, 17, C(134, 92, 86), line, 0.86f);
         Arch(v, cx, F - 8, 52, 132, C(58, 20, 28), line, 2, 0.86f);
         v.Dl.PushClipRect(v.P(cx - 51, 60), v.P(cx + 51, F - 8), true);
-        Arch(v, cx, F, 44, 110, C(206, 60, 34), 0, 1, 0.86f);
+        v.Soft(cx, F - 16, 74, 96, C(236, 70, 30), 1, 0.3f);
+        v.Soft(cx, F - 14, 52, 62, C(255, 150, 60), 0.9f * pulse, 0.2f);
         for (var i = -3; i <= 3; i++)
             Craft.Flame(v, cx + (i * 14), F - 4, 21, 62 + (MathF.Cos(i) * 24), t, i * 1.3f);
         for (var i = 0; i < 9; i++)
@@ -922,9 +944,10 @@ internal static partial class TowerScenes
                 Ribbon(v, x - (pw / 2), x + (pw / 2), 22, ax => 62 + (j * 15) + (MathF.Sin((ax * 0.03f) + (t * 0.5f) + o) * 13), ax => 52 + (MathF.Sin((ax * 0.045f) + (t * 0.7f) + o) * 14), j == 1 ? C(176, 150, 255, 130) : C(110, 246, 206, 140));
             }
 
-            v.Poly(new Vector2[] { new(x - pw, F), new(x - (pw * 0.2f), 146), new(x + (pw * 0.24f), F) }, C(150, 186, 226));
-            v.Poly(new Vector2[] { new(x - (pw * 0.1f), F), new(x + (pw * 0.3f), 132), new(x + pw, F) }, C(176, 208, 238));
-            v.Poly(new Vector2[] { new(x + (pw * 0.2f), 150), new(x + (pw * 0.3f), 132), new(x + (pw * 0.42f), 152), new(x + (pw * 0.32f), 147) }, C(250, 254, 255));
+            ScenePainter.Crag(v, [new(x - (pw * 0.6f), 176), new(x - (pw * 0.34f), 158), new(x - (pw * 0.2f), 146), new(x - (pw * 0.04f), 166), new(x + (pw * 0.12f), 182), new(x + (pw * 0.3f), F)], F, C(140, 176, 222), i + 3);
+            ScenePainter.Crag(v, [new(x - (pw * 0.14f), F - 8), new(x + (pw * 0.06f), 172), new(x + (pw * 0.18f), 156), new(x + (pw * 0.3f), 132), new(x + (pw * 0.42f), 154), new(x + (pw * 0.62f), 172)], F, C(170, 202, 236), i + 8);
+            v.Fan(new Vector2(x + (pw * 0.3f), 142), new Vector2[] { new(x + (pw * 0.2f), 153), new(x + (pw * 0.3f), 131), new(x + (pw * 0.41f), 152), new(x + (pw * 0.36f), 150), new(x + (pw * 0.32f), 158), new(x + (pw * 0.27f), 149) }, C(250, 254, 255));
+            v.Fan(new Vector2(x - (pw * 0.2f), 152), new Vector2[] { new(x - (pw * 0.29f), 156), new(x - (pw * 0.2f), 145), new(x - (pw * 0.11f), 158), new(x - (pw * 0.16f), 157), new(x - (pw * 0.2f), 163), new(x - (pw * 0.24f), 156) }, C(232, 242, 255));
             v.Dl.PopClipRect();
             v.Line(x, 34, x, F - 12, line, 4.4f);
             v.Line(x, 34, x, F - 12, C(224, 244, 255), 2.4f);
@@ -1082,8 +1105,7 @@ internal static partial class TowerScenes
         GameArt.Grad(v, -Out, -Out, w + Out, F + 10, C(112, 178, 246), C(255, 232, 220));
 
         // Sol, arcoíris e islas flotantes.
-        Glow(v, w * 0.8f, 54, 120, C(255, 250, 214), 1.8f);
-        v.Circle(w * 0.8f, 54, 21, C(255, 250, 220));
+        ScenePainter.SunDisc(v, w * 0.8f, 54, 20, C(255, 232, 160), 1, t);
         var hues = new[] { C(255, 150, 150, 110), C(255, 204, 130, 110), C(255, 246, 150, 110), C(160, 232, 170, 110), C(140, 200, 255, 110), C(200, 170, 255, 110) };
         for (var i = 0; i < 6; i++)
             v.Arc(cx - (w * 0.06f), 214, (w * 0.4f) - (i * 6), 178 - (i * 6), -MathF.PI, 0, hues[i], 6);
@@ -1149,10 +1171,11 @@ internal static partial class TowerScenes
         v.Fan(new Vector2(-8, 8), new Vector2[] { new(-32, 2), new(4, 2), new(0, 26), new(-7, 22), new(-20, 14) }, C(206, 176, 170));
         v.Ellipse(0, 0, 37, 8, C(140, 202, 128), C(84, 130, 98), 1.5f);
         v.Ellipse(-6, -2, 25, 4, C(176, 226, 148));
+        v.Stroke(-12, 14, -8, 22, -4, 34, C(120, 96, 118, 190), 1.4f);
+        v.Stroke(14, 12, 10, 20, 6, 28, C(120, 96, 118, 170), 1.2f);
+        v.Stroke(-24, 12, -20, 15, -15, 20, C(236, 210, 200, 190), 1.6f);
         v.Curve(13, -2, 12, -14, 15, -24, C(140, 98, 86), 4);
-        v.Circle(10, -28, 10, C(255, 178, 200), C(170, 96, 130), 1.3f);
-        v.Circle(21, -26, 9, C(255, 196, 212), C(170, 96, 130), 1.3f);
-        v.Circle(15, -34, 9, C(255, 212, 224));
+        ScenePainter.Foliage(v, 15, -30, 15, C(255, 190, 210), seed * 7, t);
         if (seed == 1)
         {
             // Una casita con su chimenea.

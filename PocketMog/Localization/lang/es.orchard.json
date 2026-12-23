@@ -13,7 +13,7 @@
 
     "orchard.tab": "Árboles",
     "orchard.tab_ready": "Árboles ({0})",
-    "orchard.hint": "Planta árboles frutales en los 2 huecos de árbol. Tardan bastante en crecer, pero luego dan fruta cada cierto tiempo para siempre, también con el juego cerrado. Cada tanda puede traer semillas de su fruta. Recoge la fruta aquí o pulsando el árbol en la escena.",
+    "orchard.hint": "Planta árboles frutales en los huecos de árbol: empiezas con 2 y se abre otro a los niveles de huerto 3, 6, 9 y 12. Tardan bastante en crecer, pero luego dan fruta cada cierto tiempo para siempre, también con el juego cerrado. Cada tanda puede traer semillas de su fruta. Recoge la fruta aquí o pulsando el árbol en la escena.",
     "orchard.slot": "Hueco de árbol {0}",
     "orchard.move": "Mover árboles",
     "orchard.move_tip": "Arrastra los huecos de árbol por la escena y se quedan donde los sueltes, como los muebles. También puedes mover los adornos.",
@@ -30,7 +30,7 @@
     "orchard.full": "Lleno: recoge la fruta para que eche más",
     "orchard.collect": "Recoger fruta",
     "orchard.collected": "Has recogido: {0}.",
-    "orchard.collected_seeds": "¡Y {0} semillas de {1}!",
+    "orchard.collected_seeds": "¡Y semillas de {1}: {0}!",
     "orchard.uproot": "Arrancar",
     "orchard.uproot_sure": "¿Seguro? Pulsa otra vez",
     "orchard.uproot_tip": "Quita el árbol del hueco. Sigue siendo tuyo y puedes volver a plantarlo, pero empezará a crecer desde cero.",

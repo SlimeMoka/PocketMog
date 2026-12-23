@@ -22,6 +22,12 @@ public sealed partial class MainWindow
 
     private bool helpOpen;
 
+    /// <summary>Se ha abierto sola (la primera vez): enseña lo más importante y el resto se pide con un botón.</summary>
+    private bool helpShort;
+
+    /// <summary>«Ahora mismo» ya se ve entero en la columna del moogle: en Cuidar no se repite.</summary>
+    private bool nowAtLeft;
+
     /// <summary>Algo pendiente: qué es, el botón y a dónde lleva. <paramref name="Gold"/>: lo más importante.</summary>
     private readonly record struct NowItem(FontAwesomeIcon Icon, uint Color, string Text, string Button, Action Go, bool Gold = false);
 
@@ -56,6 +62,9 @@ public sealed partial class MainWindow
         var trees = Garden.Orchard.Sum(o => o.Ready);
         if (trees > 0)
             list.Add(new(FontAwesomeIcon.Tree, garden, Loc.T(trees == 1 ? "now.trees_1" : "hint.pending_trees", trees), Loc.T("now.trees_go"), () => OpenGarden(GrowSub, "trees"), true));
+        var honey = Garden.HoneyReady;
+        if (honey > 0)
+            list.Add(new(FontAwesomeIcon.Archway, garden, Loc.T(honey == 1 ? "now.honey_1" : "now.honey", honey), Loc.T("now.honey_go"), () => OpenGarden(GrowSub, "hives"), true));
 
         // Premios sin recoger y encargos que ya se pueden entregar.
         var orders = Garden.OrdersReady;
@@ -66,6 +75,34 @@ public sealed partial class MainWindow
                 tab = TownTab;
                 townSub = 0;
             }, true));
+        }
+
+        if (Town.Waiting is > 0 and var waiting)
+        {
+            list.Add(new(FontAwesomeIcon.City, TabColor(TownTab), Loc.T(waiting == 1 ? "now.town_1" : "now.town", waiting), Loc.T("now.town_go"), () =>
+            {
+                tab = TownTab;
+                townSub = VillageSub;
+            }, true));
+        }
+
+        if (Sea.Waiting is > 0 and var sailor)
+            list.Add(new(FontAwesomeIcon.Anchor, TabColor(TownTab), Loc.T(sailor == 1 ? "sea.waiting_1" : "sea.waiting", sailor), Loc.T("now.sea_go"), () => OpenHarbor(SailorPart), true));
+        if (Farm.Waiting > 0)
+        {
+            list.Add(new(FontAwesomeIcon.Tractor, TabColor(TownTab), FarmWaiting().Replace("\n", " "), Loc.T("now.farm_go"), () =>
+            {
+                tab = TownTab;
+                townSub = FarmSub;
+            }, true));
+        }
+
+        // Un sitio recién abierto: su explicación acaba de aparecer en la guía.
+        var learn = plugin.GuideWindow.News;
+        if (learn.Count > 0)
+        {
+            var names = string.Join(", ", learn.Select(k => Loc.T($"guide.{k}.title")));
+            list.Add(new(FontAwesomeIcon.BookOpen, Vg.Col(240, 200, 90), Loc.T("now.guide", names), Loc.T("now.guide_go"), () => plugin.GuideWindow.Show(learn[0]), true));
         }
 
         void Tasks()
@@ -79,7 +116,7 @@ public sealed partial class MainWindow
             list.Add(new(FontAwesomeIcon.CalendarCheck, TabColor(DailyTab), Loc.T("hint.pending_daily"), Loc.T("now.daily_claim"), Tasks, true));
         if (Adv.AnyBestiaryToClaim)
         {
-            list.Add(new(FontAwesomeIcon.Paw, adventure, Loc.T("hint.pending_bestiary"), Loc.T("now.bestiary_go"), () =>
+            list.Add(new(FontAwesomeIcon.Paw, adventure, PrizesText(Adv.BestiaryPrizes), Loc.T(Adv.BestiaryPrizes == 1 ? "now.bestiary_go" : "now.bestiary_go_n"), () =>
             {
                 tab = AdventureTab;
                 advSub = 4;
@@ -150,6 +187,65 @@ public sealed partial class MainWindow
         ImGui.Spacing();
     }
 
+    /// <summary>
+    /// El mismo cuadro en el hueco que queda debajo de las barras, desde cualquier pantalla. Si no cabe entero, enseña lo primero y un botón
+    /// lleva a Cuidar, donde está completo.
+    /// </summary>
+    private void NowLeft(float width)
+    {
+        if (games.Active != MinigameKind.None || towerFight != null)
+            return;
+        ImGui.Spacing();
+        var room = ImGui.GetContentRegionAvail().Y - (4 * S);
+        var pad = 9 * S;
+        var gap = ImGui.GetStyle().ItemSpacing.Y;
+        var line = ImGui.GetTextLineHeight();
+        var inner = width - (pad * 2);
+        var items = NowItems();
+        var used = (pad * 2) + line;
+        var fits = 0;
+        var more = ImGui.GetFrameHeight() + gap;
+        for (var i = 0; i < items.Count; i++)
+        {
+            var next = used + gap + ActionRowHeight(items[i].Text, items[i].Button, inner);
+            if (next + (i < items.Count - 1 ? more : 0) > room)
+                break;
+            used = next;
+            fits++;
+        }
+
+        if (items.Count == 0)
+        {
+            used += gap + ImGui.CalcTextSize(Loc.T("now.none", Sim.Pet.Name), false, inner).Y;
+            if (used > room)
+                return;
+        }
+        else if (fits == 0 || (fits < items.Count && tab == CareTab))
+        {
+            return;
+        }
+
+        nowAtLeft = fits == items.Count;
+        using var card = Card("##nowleft", items.Any(i => i.Gold));
+        if (!card.Visible)
+            return;
+        ImGui.TextColored(Gold, Loc.T("now.title"));
+        if (items.Count == 0)
+        {
+            using var wrap = Dalamud.Interface.Utility.Raii.ImRaii.TextWrapPos(ImGui.GetCursorPosX() + card.Inner);
+            ImGui.TextColored(Dim, Loc.T("now.none", Sim.Pet.Name));
+        }
+
+        for (var i = 0; i < fits; i++)
+        {
+            if (ActionRow(items[i].Icon, items[i].Color, items[i].Text, items[i].Button + "##nowleft" + i, items[i].Gold, card.Inner))
+                items[i].Go();
+        }
+
+        if (fits < items.Count && UiKit.SmallButton(Loc.T("now.more", items.Count - fits) + "##nowleft"))
+            (tab, nowAll) = (CareTab, true);
+    }
+
     // ---------------- Ayuda ----------------
 
     /// <summary>
@@ -161,7 +257,7 @@ public sealed partial class MainWindow
         var (sub, _) = SubPage();
         var list = new List<string>();
         void Add(string key, params object[] args) => list.Add(Loc.T(key, args));
-        void Titled(string title, string text) => list.Add(title + ": " + text);
+        void Titled(string title, string text) => list.Add(title + HelpTitle + text);
         switch (tab)
         {
             case CareTab:
@@ -215,6 +311,7 @@ public sealed partial class MainWindow
             case GardenTab when sub == GrowSub:
                 Add("garden.hint");
                 Titled(Loc.T("orchard.tab"), Loc.T("orchard.hint"));
+                Titled(Loc.T("hive.tab"), Loc.T("hive.hint"));
                 Titled(Loc.T("pest.title"), Loc.T("pest.tip", (int)Garden.PestGameSeconds));
                 Titled(Loc.T("tree.title"), Loc.T("tree.tip", (int)GardenSim.TreeCooldownHours));
                 break;
@@ -243,6 +340,32 @@ public sealed partial class MainWindow
             case TownTab when sub == 1:
                 Add("town.neighbors_intro", OrderCatalog.Neighbors.Length, OrderCatalog.PerDay);
                 Add("order.intro", OrderCatalog.BestFriend);
+                break;
+            case TownTab when sub == VillageSub:
+                Titled(Loc.T("help.town.walk_t"), Loc.T("help.town.walk"));
+                Titled(Loc.T("help.town.marks_t"), Loc.T("help.town.marks"));
+                Titled(Loc.T("help.town.cases_t"), Loc.T("help.town.cases"));
+                Titled(Loc.T("help.town.grow_t"), Loc.T("help.town.grow"));
+                if (Town.Has("bridge"))
+                    Titled(Loc.T("guide.beach.title"), Loc.T("help.town.beach"));
+                if (Town.Has("stairs"))
+                    Titled(Loc.T("guide.hill.title"), Loc.T("help.town.hill"));
+                break;
+            case TownTab when sub == HarborSub:
+                Titled(Loc.T("help.sea.boat_t"), Loc.T("help.sea.boat"));
+                Titled(Loc.T("help.sea.fish_t"), Loc.T("help.sea.fish"));
+                Titled(Loc.T("help.sea.storm_t"), Loc.T("help.sea.storm"));
+                Titled(Loc.T("help.sea.sailor_t"), Loc.T("help.sea.sailor"));
+                break;
+            case TownTab when sub == FarmSub && !Sim.Farm.Open:
+                Add("farm.closed", FarmSim.GardenLevel);
+                break;
+            case TownTab when sub == FarmSub:
+                Titled(Loc.T("help.farm.field_t"), Loc.T("help.farm.field"));
+                Titled(Loc.T("help.farm.barn_t"), Loc.T("help.farm.barn"));
+                Titled(Loc.T("help.farm.fun_t"), Loc.T("help.farm.fun"));
+                Titled(Loc.T("help.farm.beasts_t"), Loc.T("help.farm.beasts"));
+                Titled(Loc.T("help.farm.tractor_t"), Loc.T("help.farm.tractor"));
                 break;
             case TownTab when sub == LakePlaceSub:
                 Titled(Loc.T("lake.help_how_t"), Loc.T("lake.help_how"));
@@ -282,13 +405,14 @@ public sealed partial class MainWindow
         if (helpPage.Length > 0 && Config.HelpSeen.Add(helpPage))
             Config.Save();
         helpPage = page;
-        helpOpen = !Config.HelpSeen.Contains(page);
+        helpOpen = helpShort = !Config.HelpSeen.Contains(page);
     }
 
     /// <summary>Abre o guarda las explicaciones de esta pantalla (y ya no salen solas).</summary>
     private void ToggleHelp()
     {
         helpOpen = !helpOpen;
+        helpShort = false;
         if (Config.HelpSeen.Add(helpPage))
             Config.Save();
     }

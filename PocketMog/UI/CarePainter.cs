@@ -100,6 +100,7 @@ public static class CarePainter
         for (var i = 0; i < 8; i++)
         {
             var r = v;
+            r.Flat = true;
             r.Rotation = (t * 0.5f) + (i * MathF.PI / 4);
             var len = 15.5f + (MathF.Sin((t * 3) + i) * 0.8f);
             r.Tri(-3, -9, 3, -9, 0, -len, i % 2 == 0 ? Vg.Col(255, 175, 65) : Vg.Col(255, 205, 85), L, 0.8f);
