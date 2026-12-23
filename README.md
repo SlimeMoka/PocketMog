@@ -27,21 +27,6 @@
 
 ## Español
 
-### Novedades de la 0.1.6.0 beta
-
-- **Un pueblo entero**: ocho vecinos con su rutina, sus historias, recados, misterios y obras que lo hacen crecer.
-- **La granja**: siete clases de animales, campo, granero y un tractor viejo que se arregla por partes.
-- **Playa y colina**: castillo de arena, surf, cometas, un club en un árbol gigante y un telescopio con constelaciones.
-- **Alta mar**: construye tu barca, pesca 42 especies con caña o arpón y defiéndete de los piratas.
-- **Descansos**: termas, hamaca, masajes, pícnic y hoguera con nubes tostadas.
-- **Tres minijuegos nuevos contra bots**: cartas, batalla de nieve y flota en la niebla.
-- **Todo dibujado otra vez**, con mucho más detalle.
-- **Regalo de agradecimiento** al entrar: 400 nueces de oro y 100 sellos kupo, solo en esta versión.
-
-**Y muchas más...**
-
-> Con esta versión quedan terminadas las mecánicas del juego. Durante un tiempo no habrá contenido nuevo: nos dedicaremos a arreglar fallos y a hacer mejoras. ¡Gracias por jugar, kupo!
-
 ### Descripción
 
 **Pocket Mog** es un plugin de [Dalamud](https://github.com/goatcorp/Dalamud) para FINAL FANTASY XIV: un moogle mascota, al estilo de un tamagotchi, que vive en tu pantalla mientras juegas. Todo está dibujado con vectores y la voz «kupo» se genera por código.
@@ -74,21 +59,21 @@ Desde que es niño, tu moogle puede irse de aventura como los empleados del jueg
 
 #### Minijuegos
 
-Siete minijuegos con tres dificultades y tres estrellas: atrapa nueces, trile de pompones, melodía kupo, vuelo kupo, la tarta gigante, parejas y escondite kupo. Además, cinco juegos contra un **bot** con un moogle inventado: **tenis moguero**, **ahorcado**, **Tríada kupo** (cartas), **Batalla de nieve** y **Flota en la niebla**. La granja, la playa y la colina tienen los suyos.
+Siete minijuegos con tres dificultades y tres estrellas: atrapa nueces, trile de pompones, melodía kupo, vuelo kupo, la tarta gigante, parejas y escondite kupo. Además, **tenis moguero**, **ahorcado**, **Tríada kupo** (cartas), **Batalla de nieve** y **Flota en la niebla** contra un **bot** con un moogle inventado.
 
-#### Pueblo, granja y mar
+#### Pueblo y torre
 
-- **El pueblo**: pasea por sus calles, entra en las casas y negocios, hazte amigo de ocho vecinos con rutinas propias, resuelve misterios y termina obras que abren sitios nuevos.
-- **La granja**: cultiva el campo, cuida siete clases de animales y arregla tu tractor. Se abre con el huerto a nivel 12.
-- **La playa y la colina**: actividades para cada día, minijuegos propios y sitios donde descansar.
-- **Alta mar**: construye una barca con lo que recoges y sal a pescar 42 especies entre tormentas y piratas.
-
-#### Lago, bosques y torre
-
+- **El pueblo**: pasea por sus calles, entra en las casas y hazte amigo de ocho vecinos con su rutina, sus historias y sus recados.
+- **La granja**: cultiva el campo, cuida a los animales y arregla un tractor viejo.
+- **La playa y la colina**: castillo de arena, surf, cometas y un telescopio con constelaciones.
+- **Alta mar**: construye tu barca, pesca 42 especies con caña o arpón y defiéndete de los piratas.
+- **Descansos**: termas, hamaca, masajes, pícnic y hoguera para recuperar energía.
 - **Lago Moguri**: pesca 108 peces en 12 zonas, con cañas y cebos.
 - **Bosques Moguris**: caza 120 bichos en 12 bosques con tu red.
 - **Encargos**: tus vecinos te piden cosechas, platos y peces, y premian vuestra amistad.
 - **Torre del Pompón**: cien pisos con combates por turnos, jefes y cofres.
+
+Y muchas más...
 
 #### Con tu party
 
@@ -154,26 +139,11 @@ Escribe `/xlplugins`, ve a **Installed Plugins** (Plugins instalados), despliega
 
 ### Estado
 
-Pocket Mog está **en beta**: todas sus versiones son de prueba y **puede tener fallos**. Las mecánicas del juego ya están terminadas, y ahora nos centramos en arreglar fallos y hacer mejoras. Si algo no funciona bien, abre un [issue](https://github.com/SlimeMoka/PocketMog/issues) contando qué pasó.
+Pocket Mog está **en beta**: todas sus versiones son de prueba, ahora se arreglan fallos y se hacen mejoras, y **puede tener fallos**. Si algo no funciona bien, abre un [issue](https://github.com/SlimeMoka/PocketMog/issues) contando qué pasó.
 
 ---
 
 ## English
-
-### New in 0.1.6.0 beta
-
-- **A whole town**: eight neighbors with their own routines, stories, errands, mysteries and projects that make it grow.
-- **The farm**: seven kinds of animals, a field, a barn and an old tractor you repair part by part.
-- **Beach and hill**: a sandcastle, surfing, kites, a club inside a giant tree and a telescope with constellations.
-- **The high seas**: build your boat, catch 42 species with a rod or a harpoon and fight off pirates.
-- **Resting spots**: hot springs, a hammock, massages, picnics and a campfire with toasted marshmallows.
-- **Three new minigames against bots**: cards, a snowball battle and a fleet in the fog.
-- **Everything drawn again**, in much more detail.
-- **Thank-you gift** when you log in: 400 golden nuts and 100 kupo stamps, only in this version.
-
-**And many more...**
-
-> With this version the game's mechanics are finished. There won't be new content for a while: we'll focus on fixing bugs and making improvements. Thank you for playing, kupo!
 
 ### Description
 
@@ -207,21 +177,21 @@ From the child stage on, your moogle can go on adventures like the game's retain
 
 #### Minigames
 
-Seven minigames with three difficulties and three stars: nut catch, pompom cups, kupo melody, kupo flight, the giant cake, pairs and kupo hide-and-seek. Plus five games against a **bot** with a made-up moogle: **moogle tennis**, **hangman**, **Kupo triad** (cards), **Snowball battle** and **Fleet in the fog**. The farm, the beach and the hill have their own.
+Seven minigames with three difficulties and three stars: nut catch, pompom cups, kupo melody, kupo flight, the giant cake, pairs and kupo hide-and-seek. Plus **moogle tennis**, **hangman**, **Kupo triad** (cards), **Snowball battle** and **Fleet in the fog** against a **bot** with a made-up moogle.
 
-#### Town, farm and sea
+#### Village and tower
 
-- **The town**: stroll its streets, walk into homes and shops, befriend eight neighbors with their own routines, solve mysteries and finish projects that open new places.
-- **The farm**: work the field, care for seven kinds of animals and repair your tractor. It opens with your garden at level 12.
-- **The beach and the hill**: things to do every day, their own minigames and places to rest.
-- **The high seas**: build a boat with the materials you pick up and sail out to catch 42 species among storms and pirates.
-
-#### Lake, woods and tower
-
+- **The town**: stroll its streets, walk into the houses and befriend eight neighbors with their own routines, stories and errands.
+- **The farm**: work the field, look after the animals and repair an old tractor.
+- **The beach and the hill**: a sandcastle, surfing, kites and a telescope with constellations.
+- **The high seas**: build your boat, catch 42 species with a rod or a harpoon and fight off pirates.
+- **Resting spots**: hot springs, a hammock, massages, picnics and a campfire to recover energy.
 - **Lake Moguri**: catch 108 fish in 12 spots, with rods and baits.
 - **Moguri Woods**: hunt 120 bugs in 12 woods with your net.
 - **Orders**: your neighbors ask for crops, dishes and fish, and reward your friendship.
 - **The Pompom Tower**: a hundred floors with turn-based fights, bosses and chests.
+
+And many more...
 
 #### With your party
 
@@ -287,7 +257,7 @@ Type `/xlplugins`, go to **Installed Plugins**, expand **Pocket Mog** and click 
 
 ### Status
 
-Pocket Mog is **in beta**: every version is a test version and it **may have bugs**. The game's mechanics are finished, and now we're focusing on fixing bugs and making improvements. If something doesn't work right, please open an [issue](https://github.com/SlimeMoka/PocketMog/issues) describing what happened.
+Pocket Mog is **in beta**: every version is a test version, the focus is now on fixes and improvements, and it **may have bugs**. If something doesn't work right, please open an [issue](https://github.com/SlimeMoka/PocketMog/issues) describing what happened.
 
 ---
 
