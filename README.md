@@ -63,14 +63,15 @@ Siete minijuegos con tres dificultades y tres estrellas: atrapa nueces, trile de
 
 #### Pueblo y torre
 
-- **Pueblo**: pasea por sus calles y hazte amigo de ocho vecinos con su rutina, sus historias y sus recados.
-- **Granja**: cultiva el campo, cuida a los animales y arregla un tractor viejo.
-- **Alta mar**: construye tu barca, pesca con caña o arpón y defiéndete de los piratas.
-- **Descansos**: termas, hamaca, masajes, pícnic y hoguera.
 - **Lago Moguri**: pesca 108 peces en 12 zonas, con cañas y cebos.
 - **Bosques Moguris**: caza 120 bichos en 12 bosques con tu red.
 - **Encargos**: tus vecinos te piden cosechas, platos y peces, y premian vuestra amistad.
 - **Torre del Pompón**: cien pisos con combates por turnos, jefes y cofres.
+- **Paseos por el pueblo**: entra en las casas y hazte amigo de ocho vecinos con su rutina, sus historias y sus recados.
+- **Granja**: cultiva el campo, cuida a los animales y arregla un tractor viejo.
+- **Playa y colina**: castillo de arena, surf, cometas y un telescopio con constelaciones.
+- **Alta mar**: construye tu barca, pesca con caña o arpón y defiéndete de los piratas.
+- **Descansos**: termas, hamaca, masajes, pícnic y hoguera.
 
 Y muchas más...
 
@@ -180,14 +181,15 @@ Seven minigames with three difficulties and three stars: nut catch, pompom cups,
 
 #### Village and tower
 
-- **Town**: stroll its streets and befriend eight neighbors with their own routines, stories and errands.
-- **Farm**: work the field, look after the animals and repair an old tractor.
-- **High seas**: build your boat, fish with a rod or a harpoon and fight off pirates.
-- **Resting spots**: hot springs, a hammock, massages, picnics and a campfire.
 - **Lake Moguri**: catch 108 fish in 12 spots, with rods and baits.
 - **Moguri Woods**: hunt 120 bugs in 12 woods with your net.
 - **Orders**: your neighbors ask for crops, dishes and fish, and reward your friendship.
 - **The Pompom Tower**: a hundred floors with turn-based fights, bosses and chests.
+- **Strolls around town**: walk into the houses and befriend eight neighbors with their own routines, stories and errands.
+- **Farm**: work the field, look after the animals and repair an old tractor.
+- **Beach and hill**: a sandcastle, surfing, kites and a telescope with constellations.
+- **High seas**: build your boat, fish with a rod or a harpoon and fight off pirates.
+- **Resting spots**: hot springs, a hammock, massages, picnics and a campfire.
 
 And many more...
 
