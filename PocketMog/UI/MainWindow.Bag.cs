@@ -11,10 +11,8 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>La Bolsa de aventura: cada objeto en su tarjeta, con su dibujo y su rareza, agrupados por tipo.</summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Tipos de equipo, en el orden en que salen (en la Bolsa y en el Bazar).</summary>
     private static readonly (GearSlot Slot, string Key, FontAwesomeIcon Icon)[] GearGroups =
     {
         (GearSlot.Weapon, "gearkind.Weapon", FontAwesomeIcon.FistRaised),
@@ -28,7 +26,6 @@ public sealed partial class MainWindow
         gearTry = gearTryNext;
         gearTryNext = null;
 
-        // Lo que lleva puesto (o la pieza señalada, en prueba).
         Section(Loc.T("adv.bag", data.Bag.Count, AdventureCatalog.BagSize), FontAwesomeIcon.Briefcase);
         WornPanel();
         ImGui.Spacing();
@@ -38,7 +35,6 @@ public sealed partial class MainWindow
             ImGui.TextColored(Dim, Loc.T("adv.bag_empty"));
         foreach (var (slot, key, icon) in GearGroups)
         {
-            // Primero lo que puede llevar ahora; dentro, lo más raro y de más nivel.
             var list = data.Bag.Where(g => g.Slot == slot)
                 .OrderBy(g => g.Role == null || g.Role == data.Role ? -1 : (int)g.Role)
                 .ThenByDescending(g => g.Kupo != null)
@@ -68,9 +64,6 @@ public sealed partial class MainWindow
             SoldMessage(Adv.SellGear(sell));
     }
 
-    // ---------------- Equipo ----------------
-
-    /// <summary>El moogle con su equipo y, al lado, las tres piezas que lleva.</summary>
     private void WornPanel()
     {
         GearPreview(gearTry);
@@ -104,7 +97,6 @@ public sealed partial class MainWindow
         ImGui.EndGroup();
     }
 
-    /// <summary>Una pieza en su tarjeta. Devuelve si se ha pulsado vender.</summary>
     private bool GearCard(CardGrid grid, GearItem g)
     {
         using var id = ImRaii.PushId("gear" + g.Id);
@@ -163,7 +155,6 @@ public sealed partial class MainWindow
         return sold;
     }
 
-    /// <summary>Al señalar una pieza: cómo le queda puesta y todos sus datos.</summary>
     private void GearTooltip(GearItem g)
     {
         gearTryNext = g;
@@ -177,7 +168,6 @@ public sealed partial class MainWindow
         ImGui.EndTooltip();
     }
 
-    /// <summary>Recuadro con el dibujo de una pieza y el borde del color de su rareza (vacío si no lleva ninguna).</summary>
     private void GearIcon(GearItem? g, GearSlot slot, float size)
     {
         var pos = ItemFrame(size, g == null ? null : GearColor(g), g is { Rarity: Rarity.Epic });
@@ -189,7 +179,6 @@ public sealed partial class MainWindow
             AdventureGear.Icon(new Vg(dl, mid, size / 40), AdventureView.Seen(g), Time);
     }
 
-    /// <summary>Hueco para un dibujo con el borde de un color; los épicos llevan un destello. Devuelve su esquina.</summary>
     private static Vector2 ItemFrame(float size, Vector4? color, bool epic)
     {
         var pos = ImGui.GetCursorScreenPos();
@@ -208,7 +197,6 @@ public sealed partial class MainWindow
         return pos;
     }
 
-    /// <summary>Etiqueta con la rareza escrita, de su color.</summary>
     private static void RarityChip(Rarity rarity, bool kupo = false)
     {
         var color = kupo ? KupoColor : RarityColor(rarity);
@@ -226,13 +214,10 @@ public sealed partial class MainWindow
         dl.AddText(pos + pad, col, text);
     }
 
-    /// <summary>Ataque, magia, defensa... sin partir ningún dato por la mitad si no cabe la línea.</summary>
     private static void StatsLine(GearItem g, string? before = null)
         => DotLine(0, Loc.T("adv.stats_line", g.Atk, g.Mag, g.Def, g.Hp, g.Luck).Split(" · ").Prepend(before ?? string.Empty).Select(s => new DotPart(s, Dim)).ToArray());
 
     private static string Capital(string s) => s.Length == 0 ? s : char.ToUpper(s[0], System.Globalization.CultureInfo.CurrentCulture) + s[1..];
-
-    // ---------------- Tesoros y semillas ----------------
 
     private void TreasureGroup(string id, string title, FontAwesomeIcon icon, List<TreasureDef> list)
     {
@@ -296,7 +281,6 @@ public sealed partial class MainWindow
             });
     }
 
-    /// <summary>Semillas raras de aventura, para venderlas (son caras) o plantarlas en el huerto.</summary>
     private void RareSeedsSection()
     {
         var rare = GardenCatalog.Crops.Where(c => c.Rare && Adv.SeedCount(c.Id) > 0).ToList();

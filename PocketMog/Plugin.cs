@@ -20,13 +20,11 @@ public sealed class Plugin : IDalamudPlugin
 
     private readonly List<IFontHandle> bigFonts = new();
 
-    /// <summary>Encarga una letra tantas veces mayor que la normal, con los signos de esos tramos, y la apunta en <see cref="UiKit.BigFonts"/>.</summary>
     private Func<IDisposable?> BigFont(float times, Func<char, bool> has, params ushort[] ranges)
     {
         var ui = PluginInterface.UiBuilder;
         var font = ui.FontAtlas.NewDelegateFontHandle(e => e.OnPreBuild(tk =>
         {
-            // La letra que tenga puesta el jugador, sin los iconos que Dalamud añade a la suya (en grande ocuparían muchísimo).
             if (ui.DefaultFontSpec is SingleFontSpec spec)
                 tk.Font = spec.FontId.AddToBuildToolkit(tk, new SafeFontConfig { SizePx = spec.SizePx * times, GlyphRanges = ranges });
             else
@@ -43,12 +41,10 @@ public sealed class Plugin : IDalamudPlugin
         Config = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         UI.UiKit.Classic = Config.ClassicHud;
         UI.UiKit.Transparency = Config.WindowTransparency;
-        // Solo hay español e inglés: un idioma antiguo guardado (francés, alemán...) pasa a inglés.
         if (Config.Language is { } saved && !Enum.IsDefined(saved))
             Config.Language = Language.English;
         Loc.Current = Config.Language ?? Loc.FromDalamud(PluginInterface.UiLanguage);
 
-        // v2: el moogle hablaba demasiado. Se espacian las frases, los avisos y los comentarios (una sola vez).
         if (Config.Version < 2)
         {
             Config.SpeechInterval = Math.Max(Config.SpeechInterval, 600);
@@ -58,7 +54,6 @@ public sealed class Plugin : IDalamudPlugin
             Config.Save();
         }
 
-        // v3: el pueblo y la granja empiezan en tamaño normal (quien los quiera grandes tiene el botón).
         if (Config.Version < 3)
         {
             Config.TownBig = false;
@@ -66,8 +61,6 @@ public sealed class Plugin : IDalamudPlugin
             Config.Save();
         }
 
-        // Letra nítida para el cartel del nombre y los textos grandes de los minijuegos: la de Dalamud, pero hecha ya en grande.
-        // Cuanto mayor, menos signos lleva, para no gastar memoria. Si no se puede, se agranda la normal.
         try
         {
             UiKit.BigFonts.Clear();
@@ -104,7 +97,6 @@ public sealed class Plugin : IDalamudPlugin
         WindowSystem.AddWindow(ThanksWindow);
         Service.Rescued += RescueWindow.ShowRescued;
 
-        // Al entrar con un personaje que aún no tiene moogle se abre la ventana grande con la pantalla de creación.
         Service.CharacterChanged += OnCharacterChanged;
         OnCharacterChanged();
 
@@ -126,14 +118,12 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IPlayerState PlayerState { get; private set; } = null!;
     [PluginService] internal static IKeyState KeyState { get; private set; } = null!;
 
-    /// <summary>Esa tecla la está usando el moogle: que el juego no la vea.</summary>
     internal static void Quiet(Dalamud.Game.ClientState.Keys.VirtualKey key)
     {
         if (KeyState.IsVirtualKeyValid(key))
             KeyState[key] = false;
     }
 
-    /// <summary>Hay un personaje dentro del juego (no en el menú, la selección de personaje ni la pantalla de inicio).</summary>
     internal static bool InGame => ClientState.IsLoggedIn && ObjectTable.LocalPlayer != null;
     [PluginService] internal static IDutyState DutyState { get; private set; } = null!;
     [PluginService] internal static ICondition Condition { get; private set; } = null!;
@@ -145,13 +135,10 @@ public sealed class Plugin : IDalamudPlugin
 
     public PetService Service { get; }
 
-    /// <summary>El enlace con los moogles de otros jugadores de la party.</summary>
     public MogLink Link { get; }
 
-    /// <summary>Los moogles de los compañeros que vienen de visita y su charla.</summary>
     public DuoChat Duo { get; }
 
-    /// <summary>Tenis y ahorcado para dos (contra un compañero o un bot).</summary>
     public DuoGames DuoGames { get; }
 
     public WindowSystem WindowSystem { get; } = new("PocketMog");
@@ -166,16 +153,12 @@ public sealed class Plugin : IDalamudPlugin
 
     public NewsWindow NewsWindow { get; }
 
-    /// <summary>Avisos para no perder nunca el moogle (recuperado solo, o confirmar antes de recuperar una copia).</summary>
     public RescueWindow RescueWindow { get; }
 
-    /// <summary>Mensaje de gracias con regalo (solo en una versión).</summary>
     public ThanksWindow ThanksWindow { get; }
 
-    /// <summary>Avisa cuando hay una versión nueva del plugin.</summary>
     public UpdateCheck Updates { get; } = new();
 
-    /// <summary>Versión nueva encontrada que falta anunciar en el chat (se anuncia desde el hilo del juego).</summary>
     private Version? announce;
 
     private void OnDraw()
@@ -222,7 +205,6 @@ public sealed class Plugin : IDalamudPlugin
             MainWindow.IsOpen = true;
     }
 
-    /// <summary>Pasa a la ventana pequeña (cierra la grande).</summary>
     public void ShowMini()
     {
         MainWindow.IsOpen = false;
@@ -230,13 +212,11 @@ public sealed class Plugin : IDalamudPlugin
         Config.Save();
     }
 
-    /// <summary>Pasa a la ventana grande.</summary>
     public void ShowMain()
     {
         MainWindow.IsOpen = true;
         MainWindow.BringToFront();
 
-        // Si el moogle te está preguntando algo en la aventura, abre directamente las opciones.
         if (Service.Sim.Adventure.OpenQuestion != null)
             MainWindow.ShowAdventureTrip();
     }
@@ -278,7 +258,6 @@ public sealed class Plugin : IDalamudPlugin
 
     private void ToggleMain() => MainWindow.Toggle();
 
-    /// <summary>Abre (o trae al frente) la ventana de ajustes.</summary>
     public void OpenSettings()
     {
         SettingsWindow.IsOpen = true;

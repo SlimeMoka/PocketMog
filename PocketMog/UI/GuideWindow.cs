@@ -12,13 +12,8 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Guía para quien va perdido (icono de información de la cabecera o /pmog guia):
-/// un apartado plegable por tema, con lo que sube y baja cada necesidad, cómo crece y las camas y sofás.
-/// </summary>
 public sealed partial class GuideWindow : Window
 {
-    /// <summary>Apartados en orden: icono y clave (guide.{clave}.title / guide.{clave}.body).</summary>
     private static readonly (FontAwesomeIcon Icon, string Key)[] Sections =
     {
         (FontAwesomeIcon.Star, "start"),
@@ -62,10 +57,8 @@ public sealed partial class GuideWindow : Window
         (FontAwesomeIcon.Terminal, "commands"),
     };
 
-    /// <summary>Apartados de sitios que hay que abrir jugando: hasta entonces no salen.</summary>
     public static readonly string[] Locked = { "beach", "harbor", "sea", "hill", "treehouse", "sky", "farm", "meadow" };
 
-    /// <summary>Si ese apartado ya se puede leer: el sitio del que habla está abierto.</summary>
     public static bool Unlocked(string key, PetSim sim) => key switch
     {
         "beach" or "harbor" => sim.Town.Has("bridge"),
@@ -91,10 +84,8 @@ public sealed partial class GuideWindow : Window
 
     private PetSim Sim => plugin.Service.Sim;
 
-    /// <summary>Lo que se ha abierto jugando y aún no se ha leído.</summary>
     public List<string> News => Locked.Where(k => !plugin.Config.GuideKnown.Contains(k) && Unlocked(k, Sim)).ToList();
 
-    /// <summary>Abre la guía; si se da un apartado, lo despliega.</summary>
     public void Show(string? section = null)
     {
         openOnce = section ?? (plugin.Config.GuideSeen ? null : "start");
@@ -191,7 +182,6 @@ public sealed partial class GuideWindow : Window
         openOnce = null;
     }
 
-    /// <summary>Texto de un apartado: cada línea es un párrafo; las que empiezan por «- » son viñetas y por «# » subtítulos.</summary>
     private static void Body(string text)
     {
         foreach (var raw in text.Split('\n'))
@@ -220,10 +210,6 @@ public sealed partial class GuideWindow : Window
     }
 
 
-    /// <summary>
-    /// Los cinco objetos del mayordomo Paissa: dónde sale cada uno y con qué probabilidad, a la vista y sin sorpresas.
-    /// Sale de AdventureCatalog.PaissaParts, así que si cambian los números la tabla cambia sola.
-    /// </summary>
     private void ButlerTable()
     {
         var parts = AdventureCatalog.PaissaParts;
@@ -252,7 +238,6 @@ public sealed partial class GuideWindow : Window
                     if (ImGui.IsItemHovered())
                         UiKit.WrapTip(Loc.T("pp." + id + ".desc") + "\n" + (mine ? Loc.T("butler.have") : Loc.T("guide.butler_missing")));
                     ImGui.TableNextColumn();
-                    // Los sitios empiezan con artículo («el Arrecife...»): en la celda va con mayúscula.
                     var where = string.Join(", ", places.Select(p => Loc.T("butler.place", Loc.T("adv.place." + p), AdventureCatalog.Place(p)?.Level ?? 0)));
                     ImGui.TextWrapped(where.Length > 0 ? char.ToUpperInvariant(where[0]) + where[1..] : where);
                     ImGui.TableNextColumn();
@@ -264,10 +249,8 @@ public sealed partial class GuideWindow : Window
         ImGui.TextColored(Dim, hired ? Loc.T("guide.butler_hired") : Loc.T("guide.butler_have", hired ? parts.Length : have.Count, parts.Length));
     }
 
-    /// <summary>Premio de un sitio que aún no se ha abierto: no se nombra para no destripar la sorpresa.</summary>
     private bool StillHidden(ItemDef item) => item.Achievement is { } a && ((a.StartsWith("farm_", StringComparison.Ordinal) && !Unlocked("farm", Sim)) || (a.StartsWith("sand_", StringComparison.Ordinal) && !Unlocked("beach", Sim)) || (a.StartsWith("sky_", StringComparison.Ordinal) && !Unlocked("sky", Sim)));
 
-    /// <summary>Muebles y adornos del huerto con bonos pequeños, y lo que suman ahora los que tienes puestos.</summary>
     private void BonusTable()
     {
         var garden = Sim.Garden;
@@ -333,7 +316,6 @@ public sealed partial class GuideWindow : Window
             ImGui.TextColored(BonusColor, line);
         }
     }
-    /// <summary>Camas y sofás del catálogo con lo que dan, y cuáles tienes puestos.</summary>
     private void RestTable()
     {
         var items = Catalog.Furniture.Where(i => i.SleepBonus > 0 || i.AwakeSave > 0).OrderBy(i => i.Price).ToList();
@@ -384,7 +366,6 @@ public sealed partial class GuideWindow : Window
 
     }
 
-    /// <summary>Cómo va el moogle ahora: edad, calidad media de los cuidados y cariño.</summary>
     private void GrowNow()
     {
         var p = Sim.Pet;

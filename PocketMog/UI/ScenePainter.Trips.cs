@@ -4,22 +4,12 @@ using Dalamud.Bindings.ImGui;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Los sitios de las aventuras. Todo va por capas que se desplazan al caminar (lo cercano, más deprisa) y se reparte por el
-/// camino con un número fijo, así que cada árbol es siempre el mismo mientras cruza la pantalla.
-/// </summary>
 public static partial class ScenePainter
 {
-    /// <summary>Altura a la que empieza el suelo por el que se camina.</summary>
     private const float Walk = 262f;
 
-    /// <summary>Pincel de sitio con el (0, 0) puesto en (x, y) y todo a escala <paramref name="k"/>.</summary>
     private static Ctx Spot(Ctx c, float x, float y, float k = 1) => new(c, c.P(x, y), k);
 
-    /// <summary>
-    /// Reparte cosas por el camino: una cada <paramref name="step"/> unidades. A quien dibuja le llega una x que no cambia (el
-    /// que se mueve es el pincel), para que las hojas y las sombras no bailen al andar.
-    /// </summary>
     private static void Row(Ctx c, float off, float step, float margin, int salt, float y, float k, Action<Ctx, float, int> draw, float jitter = 0.5f)
     {
         var last = (int)MathF.Ceiling((off + c.W + margin) / step);
@@ -34,11 +24,9 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Loma de lado a lado que se desplaza.</summary>
     private static void Ridge(Ctx c, float off, float y, float bottom, float high, float wave, float phase, uint col, float rim = 1.6f)
         => Strip(c, x => y - (high * (MathF.Sin(((x + off) * wave) + phase) + (0.45f * MathF.Sin(((x + off) * wave * 2.3f) + (phase * 1.7f))))), bottom, col, Vg.Lighten(col, 0.28f), rim);
 
-    /// <summary>Un sitio de aventura entero, con la luz de la hora.</summary>
     public static void Trip(ImDrawListPtr dl, Vector2 min, Vector2 max, string place, string scene, bool underground, float t, float scroll, float hour)
     {
         var before = Hour;
@@ -63,7 +51,6 @@ public static partial class ScenePainter
 
         SealLights(dl);
 
-        // Bajo tierra siempre hay la misma penumbra; en la lluvia de estrellas, siempre es de noche, pero se ve bien.
         var night = underground ? 0.24f : scene == "starfall" ? 0.4f : c.Night;
         if (!underground && c.Dusk > 0.01f)
             dl.AddRectFilled(min, max, Vg.Col(255, 120, 60, (int)(c.Dusk * 45)));
@@ -81,8 +68,6 @@ public static partial class ScenePainter
         Hour = before;
     }
 
-    // ---------------- El camino ----------------
-
     private enum Way
     {
         Dirt,
@@ -93,7 +78,6 @@ public static partial class ScenePainter
         Cloud,
     }
 
-    /// <summary>El suelo por el que se camina: terreno con su borde, senda con piedrecitas y matas delante.</summary>
     private static void Trail(Ctx c, float off, uint ground, uint path, Way way)
     {
         var v = c.Vg;
@@ -103,7 +87,6 @@ public static partial class ScenePainter
         Strip(c, Edge, H, ground, Vg.Lighten(ground, 0.3f), 1.8f);
         c.Grad(Walk + 4, 286, Vg.WithAlpha(Vg.Lighten(ground, 0.2f), 0.5f), Vg.WithAlpha(ground, 0));
 
-        // Borde de hierba contra el fondo.
         if (way == Way.Dirt && Fine(c))
         {
             var first = (int)MathF.Floor(off / 5);
@@ -117,7 +100,6 @@ public static partial class ScenePainter
 
         if (way == Way.Slabs)
         {
-            // Losas grandes: el camino entero es piedra.
             Strip(c, x => 281, 316, Vg.Darken(path, 0.24f), Vg.Darken(path, 0.4f), 1.4f);
             for (var row = 0; row < 2; row++)
             {
@@ -162,7 +144,6 @@ public static partial class ScenePainter
             });
         }
 
-        // Manchas de luz y matas, detrás y delante de la senda.
         if (way is Way.Dirt or Way.Slabs)
         {
             Row(c, off, 19, 16, 65, 0, 1, (e, x, n) =>
@@ -173,8 +154,6 @@ public static partial class ScenePainter
             });
         }
     }
-
-    // ---------------- Pradera, colinas y campo de flores ----------------
 
     private static void TripMeadow(Ctx c, string place, float s)
     {
@@ -190,7 +169,6 @@ public static partial class ScenePainter
         Ridge(c, s * 0.2f, 212, 262, 6, 0.018f, 0.4f, Vg.Mix(far, grass, 0.6f), 2);
         if (gold)
         {
-            // Molinos en lo alto y campos de trigo.
             Row(c, s * 0.2f, 330, 60, 8, 214, 0.9f, (e, x, n) => Windmill(e, x, 0, n));
             Row(c, s * 0.2f, 62, 40, 9, 218, 1, (e, x, n) => HayBale(e, x, 0, 0.55f));
         }
@@ -204,7 +182,6 @@ public static partial class ScenePainter
             Row(c, s * 0.2f, 300, 60, 8, 216, 0.75f, (e, x, n) => Windmill(e, x, 0, n));
         }
 
-        // Campo del medio.
         if (flowers)
         {
             ReadOnlySpan<uint> beds = [Vg.Col(188, 164, 236), Vg.Col(168, 132, 224), Vg.Col(214, 178, 244), Vg.Col(154, 116, 214), Vg.Col(196, 150, 238)];
@@ -275,7 +252,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Una espiga de lavanda.</summary>
     private static void LavenderSpike(Ctx c, float x, int n)
     {
         var h = 16 + (Rnd(n, 12) * 11);
@@ -322,8 +298,6 @@ public static partial class ScenePainter
         v.Line(8, -25.4f, 8, -0.6f, Vg.Col(206, 92, 84), 1.8f);
     }
 
-    // ---------------- Bosque, bosque profundo y bosque de setas ----------------
-
     private static void TripForest(Ctx c, string place, float s)
     {
         var deep = place == "deepwood";
@@ -333,7 +307,6 @@ public static partial class ScenePainter
         var mist = deep ? Vg.Col(104, 146, 146) : shrooms ? Vg.Col(206, 184, 224) : Vg.Col(200, 230, 206);
         Sky(c, deep ? Vg.Col(76, 122, 134) : shrooms ? Vg.Col(140, 130, 204) : Vg.Col(120, 192, 232), mist, 240, deep ? 0.5f : 0);
 
-        // Tres filas de árboles, cada vez menos envueltas en bruma.
         for (var i = 0; i < 2; i++)
         {
             var tone = Vg.Mix(leaf, mist, 0.66f - (i * 0.24f));
@@ -407,7 +380,6 @@ public static partial class ScenePainter
             Fireflies(c, 12, 170, 285, Vg.Col(226, 255, 140));
         if (shrooms)
         {
-            // Esporas de luz que suben.
             for (var i = 0; i < 18; i++)
             {
                 var k = ((c.T * (0.05f + (Rnd(i, 81) * 0.05f))) + Rnd(i, 82)) % 1;
@@ -417,7 +389,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Árbol lejano, solo la silueta con un poco de luz.</summary>
     private static void PaleTree(Ctx c, float x, float h, float r, uint col)
     {
         if (Vg.Fine)
@@ -443,7 +414,6 @@ public static partial class ScenePainter
         v.Ellipse(r * 0.3f, -h - (r * 0.36f), r * 0.12f, r * 0.1f, Vg.Lighten(col, 0.4f));
     }
 
-    /// <summary>Un par de ojillos curiosos que parpadean en la oscuridad.</summary>
     private static void Peeper(Ctx c, float x, float y, int seed)
     {
         var k = ((c.T * 0.23f) + (seed * 0.37f)) % 1;
@@ -456,8 +426,6 @@ public static partial class ScenePainter
             c.Vg.Ellipse(x + (s * 5) + 0.6f, y, 1.1f, 2.8f * open, Vg.Col(40, 40, 40));
         }
     }
-
-    // ---------------- Costa, arrecife e isla ----------------
 
     private static void TripCoast(Ctx c, string place, float s)
     {
@@ -487,7 +455,6 @@ public static partial class ScenePainter
         Strip(c, x => 236 + (2 * MathF.Sin(((x + (s * 0.5f)) * 0.03f) + 1)), 262, Vg.Lighten(sand, 0.08f), Vg.Lighten(sand, 0.4f), 1.6f);
         if (reef)
         {
-            // Pozas con coral y un arco de roca.
             Row(c, s * 0.3f, 360, 90, 33, 238, 1, (e, x, n) => SeaArch(e, x, 0, n));
             Row(c, s * 0.55f, 150, 70, 34, 256, 1, (e, x, n) =>
             {
@@ -556,7 +523,6 @@ public static partial class ScenePainter
         var line = Ink(col);
         if (seed % 3 == 0)
         {
-            // Coral cerebro.
             Orb(v, 0, -6, 10, 8, col, 1.2f);
             for (var i = -1; i <= 1; i++)
                 v.Curve(-7, -6 + (i * 3.4f), i * 3, -9 + (i * 3), 7, -6 + (i * 3.4f), Vg.Darken(col, 0.24f), 1.2f);
@@ -604,8 +570,6 @@ public static partial class ScenePainter
         v.Tri(0, -50, 0, -43, 10 + (MathF.Sin(c.T * 3) * 1.4f), -46.5f, Vg.Col(240, 96, 104), line, 1);
     }
 
-    // ---------------- Cueva, mina y cueva de cristal ----------------
-
     private static void TripCave(Ctx c, string place, float s)
     {
         var mine = place == "mine";
@@ -620,7 +584,6 @@ public static partial class ScenePainter
             e.Vg.Fan(new Vector2(x, y), new Vector2[] { new(x - r, y + 4), new(x - (r * 0.5f), y - (r * 0.6f)), new(x + (r * 0.4f), y - (r * 0.7f)), new(x + r, y), new(x + (r * 0.4f), y + (r * 0.6f)), new(x - (r * 0.5f), y + (r * 0.55f)) }, Vg.WithAlpha(n % 2 == 0 ? Vg.Lighten(rock, 0.1f) : Vg.Darken(rock, 0.5f), 0.2f));
         });
 
-        // Columnas de roca al fondo y techo con estalactitas.
         Row(c, s * 0.2f, 118, 60, 43, 240, 1, (e, x, n) =>
         {
             var w = 13 + (n % 4 * 5);
@@ -733,7 +696,6 @@ public static partial class ScenePainter
                 Gem(v.At(new Vector2(px - 5 + (i * 5), py + 1 - (i % 2 * 5)), (i - 1) * 0.3f), 1.9f, 5.4f, ore);
         }
 
-        // Un pico apoyado.
         v.Line(26, 0, 42, -34, Craft.L, 5);
         v.Line(26, 0, 42, -34, Craft.Oak, 3);
         v.Curve(30, -40, 44, -42, 54, -28, Craft.L, 5.4f);
@@ -764,7 +726,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Raíles de la mina por el camino.</summary>
     private static void Rails(Ctx c, float s)
     {
         Row(c, s, 24, 20, 49, 276, 1, (e, x, n) => Craft.Wood(e.Vg, x - 5, -5, x + 5, 9, Vg.Darken(Vg.Col(150, 108, 78), Rnd(n, 50) * 0.2f), 0.8f, true, 1.1f), 0);
@@ -774,8 +735,6 @@ public static partial class ScenePainter
             c.Vg.Line(0, y - 0.4f, c.W, y - 0.4f, Vg.Col(176, 180, 200), 1.8f);
         }
     }
-
-    // ---------------- Ruinas, templo dorado y ciudadela ----------------
 
     private static void TripRuins(Ctx c, string place, float s)
     {
@@ -792,7 +751,6 @@ public static partial class ScenePainter
             Row(c, s * 0.12f, 300, 130, 50, 222, 1, (e, x, n) => FarKeep(e, x, 0, Vg.Mix(stone, Vg.Col(170, 156, 184), 0.4f), n));
             Ridge(c, s * 0.12f, 218, 262, 4, 0.02f, 1, Vg.Mix(ground, far, 0.4f));
 
-            // Muralla con almenas, estandartes y antorchas.
             c.Band(172, 262, stone);
             Row(c, s * 0.5f, 30, 20, 51, 172, 1, (e, x, n) => Craft.Block(e.Vg, x - 10, -15, x + 10, 2, 1, stone, 1.4f), 0);
             c.Band(172, 178, Vg.Lighten(stone, 0.16f));
@@ -861,7 +819,6 @@ public static partial class ScenePainter
         var broken = seed % 3 == 1;
         v.Ellipse(0, 1, 74, 5, Vg.Col(50, 50, 50, 70));
 
-        // Dovelas del arco (al roto le faltan unas cuantas).
         if (!broken)
         {
             for (var i = 0; i < 11; i++)
@@ -898,7 +855,6 @@ public static partial class ScenePainter
 
             if (!ivy)
             {
-                // Bandas de colores del templo.
                 Craft.Round(v, (side * 43) - 12.6f, -80, (side * 43) + 12.6f, -73, 0.6f, Vg.Col(72, 182, 176), line, 1);
                 Craft.Round(v, (side * 43) - 12.6f, -70, (side * 43) + 12.6f, -66, 0.6f, Vg.Col(232, 112, 84), line, 1);
                 continue;
@@ -920,7 +876,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Columna caída, con musgo.</summary>
     private static void Fallen(Ctx c, float x, float y, uint stone, int seed)
     {
         var v = Stand(c, x, y);
@@ -941,7 +896,6 @@ public static partial class ScenePainter
         Tuft(c, x + 40, y + 2, 1, Vg.Col(130, 178, 100), seed + 2);
     }
 
-    /// <summary>Torreones a lo lejos.</summary>
     private static void FarKeep(Ctx c, float x, float y, uint wall, int seed)
     {
         var v = Stand(c, x, y);
@@ -974,12 +928,9 @@ public static partial class ScenePainter
         v.Line(-10, 1, -10 + wave, 47, Vg.WithAlpha(Craft.Gold, 0.9f), 1.4f);
         v.Line(9.6f, 1, 9.4f + wave, 47, Vg.WithAlpha(Craft.Gold, 0.9f), 1.4f);
 
-        // El pompón, escudo de la casa.
         v.Circle((wave * 0.3f) - 0.2f, 19, 6.4f, Craft.Gold, line, 1.1f);
         v.Circle((wave * 0.3f) - 1.6f, 17.4f, 2.4f, Vg.Lighten(Craft.Gold, 0.6f));
     }
-
-    // ---------------- Montaña, glaciar y cumbre ----------------
 
     private static void TripMountain(Ctx c, string place, float s)
     {
@@ -996,7 +947,6 @@ public static partial class ScenePainter
         var snow = ice ? Vg.Col(226, 242, 254) : summit ? Vg.Col(240, 234, 250) : Vg.Col(242, 247, 254);
         if (summit)
         {
-            // Mar de nubes por debajo de la cumbre.
             Row(c, (s * 0.16f) + (c.T * 2), 64, 50, 62, 226, 1.1f, (e, x, n) => Puff(e, x, 0, 1 + (n % 3 * 0.14f)));
             Row(c, (s * 0.26f) + (c.T * 3), 78, 60, 63, 244, 1.3f, (e, x, n) => Puff(e, x, 0, 1 + (n % 3 * 0.14f)));
         }
@@ -1087,7 +1037,6 @@ public static partial class ScenePainter
         v.Ellipse(-13, -10, 8, 2.6f, Vg.Col(255, 255, 255, 230));
     }
 
-    /// <summary>Cortinas de luz del norte: se ven poco de día y mucho de noche.</summary>
     private static void NorthLights(Ctx c)
     {
         var a = 0.12f + (0.5f * c.Night);
@@ -1105,8 +1054,6 @@ public static partial class ScenePainter
             }
         }
     }
-
-    // ---------------- Pantano y ciénaga ----------------
 
     private static void TripSwamp(Ctx c, string place, float s)
     {
@@ -1134,7 +1081,6 @@ public static partial class ScenePainter
             Ridge(c, s * (0.07f + (i * 0.07f)), 216 + (i * 9), 262, 3, 0.02f, i, tone, 0.1f);
         }
 
-        // La charca, con nenúfares, juncos y reflejos.
         c.Grad(226, 262, Vg.Lighten(water, 0.24f), Vg.Darken(water, 0.1f));
         c.Vg.Line(0, 226, c.W, 226, Vg.Lighten(water, 0.5f), 1.3f);
         Row(c, s * 0.4f, 46, 30, 73, 0, 1, (e, x, n) =>
@@ -1172,7 +1118,6 @@ public static partial class ScenePainter
         });
         if (bog)
         {
-            // Fuegos fatuos.
             for (var i = 0; i < 6; i++)
             {
                 var x = (((Rnd(i, 80) * c.W) - (s * 0.3f)) % (c.W + 40) + c.W + 40) % (c.W + 40) - 20 + (MathF.Sin((c.T * 0.6f) + i) * 16);
@@ -1200,7 +1145,6 @@ public static partial class ScenePainter
         f.Limb(dir * w * 2.4f, -h * 0.66f, dir * w * 4, -h * 0.66f, dir * w * 5, -h * 0.8f, w * 0.4f, bark);
         f.Blob(bark, -w * 1.8f, 2, -w * 0.9f, -h * 0.14f, -w * 0.66f, -h * 0.5f, dir * w * 0.3f, -h * 1.06f, (dir * w * 0.3f) + (w * 0.4f), -h * 1.04f, w * 0.66f, -h * 0.5f, w, -h * 0.14f, w * 1.9f, 2, 0, 4);
 
-        // Cara de árbol viejo: un nudo que parece bostezar.
         f.V.Ellipse(-w * 0.26f, -h * 0.4f, 2, 2.8f, Vg.Darken(bark, 0.55f));
         f.V.Ellipse(w * 0.3f, -h * 0.4f, 2, 2.8f, Vg.Darken(bark, 0.55f));
         f.V.Ellipse(0, -h * 0.31f, 2.6f, 3.6f, Vg.Darken(bark, 0.55f));
@@ -1212,7 +1156,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Ranita que hincha los mofletes.</summary>
     private static void Frog(Ctx c, float x, float y, int seed)
     {
         var v = Stand(c, x, y);
@@ -1229,8 +1172,6 @@ public static partial class ScenePainter
             v.Circle(k * 3.4f, -7.4f, 1.2f, Vg.Col(40, 40, 40));
         }
     }
-
-    // ---------------- Desierto y oasis ----------------
 
     private static void TripDesert(Ctx c, string place, float s)
     {
@@ -1257,7 +1198,6 @@ public static partial class ScenePainter
             Row(c, s * 0.34f, 78, 50, 85, 246, 0.62f, (e, x, n) => GreatPalm(e, x, 0, 120 + (n % 3 * 14), n % 2 == 0 ? 1 : -1));
             Row(c, s * 0.52f, 340, 150, 86, 254, 1, (e, x, n) =>
             {
-                // El estanque, con su orilla verde.
                 e.Vg.Ellipse(x, 0, 104, 12, Vg.Col(150, 196, 104));
                 e.Vg.Ellipse(x, 0, 96, 9.6f, Vg.Darken(sand, 0.2f));
                 e.Vg.Ellipse(x, 0.8f, 92, 8, Vg.Col(72, 186, 200));
@@ -1299,7 +1239,6 @@ public static partial class ScenePainter
                 Orb(e.Vg, x, y - 2, 6 + (n % 3 * 2), 4 + (n % 2), Vg.Col(228, 170, 122), 1.1f);
         });
 
-        // Arena que se lleva el viento.
         for (var i = 0; i < 10; i++)
         {
             var x = ((Rnd(i, 89) * (c.W + 160)) + (c.T * (50 + (i * 6)))) % (c.W + 160) - 80;
@@ -1321,7 +1260,6 @@ public static partial class ScenePainter
                 v.Curve(-6 + (i * 10), 1, -20 + (i * 10), -h, 2 + (i * 10), -h - 3, pass == 0 ? line : bone, pass == 0 ? 5 : 2.8f);
         }
 
-        // Calavera de bicho grandote, con flor.
         v.Fan(new Vector2(-28, -8), new Vector2[] { new(-44, 0), new(-43, -9), new(-35, -18), new(-22, -18), new(-14, -8), new(-16, 0), new(-26, -2), new(-34, 1) }, bone, line, 1.4f);
         v.Ellipse(-26, -9, 3.6f, 4, Vg.Col(110, 80, 76));
         v.Ellipse(-38, -5, 1.4f, 1, Vg.Col(110, 80, 76));
@@ -1337,8 +1275,6 @@ public static partial class ScenePainter
         for (var i = 0; i < 7; i++)
             v.Arc((i % 3 * 2) - 2, (i % 2 * 3) - 1.5f, 11 - (i % 4), 8 + (i % 3), i * 0.9f, (i * 0.9f) + 4.4f, i % 2 == 0 ? Vg.Col(186, 134, 82) : Vg.Col(150, 104, 66), 1.4f);
     }
-
-    // ---------------- Volcán y tierra de cenizas ----------------
 
     private static void TripVolcano(Ctx c, string place, float s)
     {
@@ -1358,7 +1294,6 @@ public static partial class ScenePainter
         Ridge(c, s * 0.2f, 226, 262, 4, 0.024f, 1, Vg.Darken(rock, 0.1f), 1.6f);
         if (!ash)
         {
-            // Río de lava, con costra que flota y burbujas.
             c.Grad(236, 256, Vg.Col(255, 196, 92), Vg.Col(248, 104, 48));
             c.Vg.Line(0, 236, c.W, 236, Vg.Col(255, 240, 170), 1.8f);
             Row(c, (s * 0.34f) + (c.T * 5), 52, 40, 92, 246, 1, (e, x, n) =>
@@ -1380,7 +1315,6 @@ public static partial class ScenePainter
                 return;
             }
 
-            // Columnas de basalto.
             for (var i = 0; i < 6; i++)
             {
                 var h = 22 + (Rnd(n + i, 96) * 36) + (i is 2 or 3 ? 14 : 0);
@@ -1399,7 +1333,6 @@ public static partial class ScenePainter
         });
         Trail(c, s, ash ? Vg.Col(128, 120, 130) : Vg.Col(116, 86, 88), ash ? Vg.Col(152, 142, 148) : Vg.Col(140, 106, 102), Way.Rock);
 
-        // Grietas encendidas.
         Row(c, s, ash ? 150 : 82, 40, 97, 0, 1, (e, x, n) =>
         {
             var y = n % 2 == 0 ? 276 : 321;
@@ -1456,13 +1389,10 @@ public static partial class ScenePainter
         }
     }
 
-    // ---------------- Mar de nubes ----------------
-
     private static void TripSky(Ctx c, float s)
     {
         Sky(c, Vg.Col(98, 164, 246), Vg.Col(232, 240, 255), 262);
 
-        // Arcoíris entre las nubes.
         if (c.Day > 0.2f)
         {
             ReadOnlySpan<uint> bow = [Vg.Col(250, 130, 130), Vg.Col(252, 190, 116), Vg.Col(252, 238, 140), Vg.Col(150, 220, 150), Vg.Col(140, 190, 250), Vg.Col(196, 160, 246)];
@@ -1504,13 +1434,10 @@ public static partial class ScenePainter
         Sparkles(c, 16, 60, 300, Vg.Col(255, 252, 226));
     }
 
-    // ---------------- Lluvia de estrellas ----------------
-
     private static void TripStarfall(Ctx c, float s)
     {
         Sky(c, Vg.Col(40, 50, 110), Vg.Col(90, 80, 150), 240, 0, true);
 
-        // Vía láctea y estrellas fugaces, muchas.
         for (var i = 0; i < 26; i++)
         {
             var k = i / 25f;
@@ -1535,7 +1462,6 @@ public static partial class ScenePainter
         Ridge(c, s * 0.14f, 216, 262, 8, 0.016f, 3, Vg.Darken(hill, 0.12f), 2);
         Row(c, s * 0.14f, 340, 60, 125, 216, 0.7f, (e, x, n) =>
         {
-            // Observatorio, con su cúpula abierta.
             var v = Stand(e, x, 4);
             var wall = Vg.Col(196, 190, 226);
             Craft.Block(v, -26, -34, 26, 0, 1.4f, wall, 1.4f);
@@ -1567,7 +1493,6 @@ public static partial class ScenePainter
         Fireflies(c, 10, 160, 280, Vg.Col(210, 220, 255));
     }
 
-    /// <summary>Una estrella caída, medio enterrada y con sueño.</summary>
     private static void FallenStar(Ctx c, float x, float y, int seed)
     {
         var v = Stand(c, x, y);

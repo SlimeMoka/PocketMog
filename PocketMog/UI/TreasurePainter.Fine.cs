@@ -4,7 +4,6 @@ using V2 = System.Numerics.Vector2;
 
 namespace PocketMog.UI;
 
-/// <summary>Piezas de los tesoros y sus acabados: vetas, tallas, reflejos y texturas que van encima del dibujo de cada uno.</summary>
 public static partial class TreasurePainter
 {
     private static uint C(int r, int g, int b, int a = 255) => Vg.Col(r, g, b, a);
@@ -17,9 +16,6 @@ public static partial class TreasurePainter
         return Craft.Soft(o);
     }
 
-    // ---------------- Piezas ----------------
-
-    /// <summary>Destello de cuatro puntas con su halo.</summary>
     private static void Shine(Vg v, float x, float y, float r, float t, float seed = 0)
     {
         r *= 0.65f + (0.35f * MathF.Sin((t * 2.4f) + seed));
@@ -30,11 +26,9 @@ public static partial class TreasurePainter
         }
     }
 
-    /// <summary>Halo suave que late, para lo que brilla.</summary>
     private static void Glow(Vg v, float r, uint col, float t)
         => v.Soft(0, 0, (r * 1.16f) + MathF.Sin(t * 2), (r * 1.16f) + MathF.Sin(t * 2), col, 0.62f, 0.2f);
 
-    /// <summary>Punta de cristal con sus caras; el origen es la base.</summary>
     private static void Shard(Vg v, float x, float y, float w, float h, uint col, float turn = 0)
     {
         var c = v.At(new V2(x, y), turn);
@@ -53,7 +47,6 @@ public static partial class TreasurePainter
         }
     }
 
-    /// <summary>Esfera pulida: sombra propia, rebote de luz abajo y ventanita de brillo.</summary>
     private static void Orb(Vg v, float x, float y, float r, uint col)
     {
         v.Circle(x, y, r, col, L, MathF.Min(1.5f, r * 0.4f));
@@ -70,7 +63,6 @@ public static partial class TreasurePainter
         v.Circle(x - (r * 0.62f), y - (r * 0.08f), r * 0.07f, Vg.WithAlpha(W, 0.9f));
     }
 
-    /// <summary>Gema tallada vista de frente, con su tabla y sus facetas.</summary>
     private static void Gem(Vg v, float x, float y, float r, uint col)
     {
         var g = v.At(new V2(x, y), 0, r / 10);
@@ -88,7 +80,6 @@ public static partial class TreasurePainter
         g.Soft(-3.4f, -5, 2.6f, 1.6f, W, 0.95f);
     }
 
-    /// <summary>Moneda con canto estriado, orla de puntos y campo hundido.</summary>
     private static void Coin(Vg v, float x, float y, float r, uint col)
     {
         v.Circle(x + 1.2f, y + 1.5f, r, Vg.Darken(col, 0.36f), L, 1.4f);
@@ -111,7 +102,6 @@ public static partial class TreasurePainter
         v.Soft(x - (r * 0.3f), y - (r * 0.36f), r * 0.42f, r * 0.34f, W, 0.5f);
     }
 
-    /// <summary>Corona de cinco puntas con forro, cincel y piedras; cada punta lleva una bolita.</summary>
     private static void Crown(Vg v, uint metal, uint tips, uint gem)
     {
         var low = Vg.Darken(metal, 0.36f);
@@ -119,12 +109,10 @@ public static partial class TreasurePainter
         v.Soft(0, 0, 8, 3, C(70, 14, 44), 0.7f);
         v.Fan(new V2(0, 5), [new(-12, 8), new(-13.6f, -5), new(-7.4f, 0.8f), new(-6.6f, -9), new(-2.6f, -1.2f), new(0, -12), new(2.6f, -1.2f), new(6.6f, -9), new(7.4f, 0.8f), new(13.6f, -5), new(12, 8), new(6.4f, 10.4f), new(0, 11.3f), new(-6.4f, 10.4f)], metal, L, 1.5f);
 
-        // Cada pico, con media cara a la luz.
         foreach (var (x, y, l, b) in stackalloc[] { (-13f, -4f, -11.6f, 4.4f), (-6.6f, -7.8f, -7f, 5.6f), (0f, -10.6f, -2.4f, 6.2f), (6.6f, -7.8f, 4f, 5.8f), (13f, -4f, 8f, 5f) })
             v.Tri(x, y, l, b * 0.4f, x * 0.92f, b, Vg.WithAlpha(Vg.Lighten(metal, 0.55f), 0.8f));
         v.Soft(8, 5, 5, 5, low, 0.4f);
 
-        // Banda con su orla.
         v.Stroke(-11.9f, 3.6f, 0, 7, 11.9f, 3.6f, low, 1.1f, 0.8f);
         v.Stroke(-12, 7.4f, 0, 12, 12, 7.4f, low, 1, 0.8f);
         v.Stroke(-11.6f, 4.6f, 0, 8, 11.6f, 4.6f, Vg.Lighten(metal, 0.7f), 0.8f, 0.8f);
@@ -138,7 +126,6 @@ public static partial class TreasurePainter
         }
     }
 
-    /// <summary>Frasco panzudo con corcho, burbujas y reflejo de ventana.</summary>
     private static void Flask(Vg v, uint liquid, float t)
     {
         v.Soft(0, 6, 15, 12, liquid, 0.26f);
@@ -165,7 +152,6 @@ public static partial class TreasurePainter
         v.Line(-3.4f, -9.2f, 1, -9.2f, W, 0.8f);
     }
 
-    /// <summary>Pergamino enrollado por arriba y por abajo, con el papel gastado.</summary>
     private static void Scroll(Vg v, uint paper)
     {
         v.Fan(V2.Zero, [new(-10.6f, -10), new(10.6f, -10), new(10, -4), new(10.4f, -1), new(9.4f, 1), new(10.6f, 5), new(10.6f, 10), new(-10.6f, 10), new(-10, 4), new(-10.6f, 1), new(-9.6f, -2), new(-10.4f, -6)], paper, L, 1.4f);
@@ -213,7 +199,6 @@ public static partial class TreasurePainter
         v.Soft(x - (r * 0.07f), y - (r * 0.08f), r * 0.14f, r * 0.12f, W, 0.9f);
     }
 
-    /// <summary>Pluma con sus barbas, sus mellas y el cañón.</summary>
     private static void Plume(Vg v, uint col, uint tip, int bars, float t)
     {
         var p = v.At(new V2(-9, 13), 0.62f + (MathF.Sin(t * 1.6f) * 0.03f));
@@ -251,7 +236,6 @@ public static partial class TreasurePainter
             Orb(v, x, y, r, col);
             v.Soft(x + 1, y + 1.6f, r * 0.8f, r * 0.7f, Vg.Lighten(col, 0.7f), 0.16f);
 
-            // La coronita de la baya.
             var c = v.At(new V2(x + (r * 0.24f), y + (r * 0.32f)), 0.2f);
             for (var i = 0; i < 5; i++)
             {
@@ -263,23 +247,18 @@ public static partial class TreasurePainter
         }
     }
 
-    // ---------------- Acabados ----------------
-
-    /// <summary>Vetas de madera o de piedra que siguen la forma.</summary>
     private static void Grain(Vg v, uint col, float a, params ReadOnlySpan<float> q)
     {
         for (var i = 0; i + 5 < q.Length; i += 6)
             v.Stroke(q[i], q[i + 1], q[i + 2], q[i + 3], q[i + 4], q[i + 5], Vg.WithAlpha(col, a), 0.8f);
     }
 
-    /// <summary>Salpicado de puntitos (poros, semillas, brillos).</summary>
     private static void Specks(Vg v, uint col, float a, float r, params ReadOnlySpan<float> xy)
     {
         for (var i = 0; i + 1 < xy.Length; i += 2)
             v.Circle(xy[i], xy[i + 1], r * (0.7f + (i % 3 * 0.2f)), Vg.WithAlpha(col, a));
     }
 
-    /// <summary>Lo que va encima de cada tesoro para rematarlo.</summary>
     private static void Finish(Vg v, string id, float t)
     {
         switch (id)

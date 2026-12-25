@@ -7,7 +7,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El puerto en la calle: por dónde anda el marinero según la hora, la enfermera en su caracola y lo que hay para usar.</summary>
 public sealed partial class TownView
 {
     private const float SailorPace = 62;
@@ -17,7 +16,6 @@ public sealed partial class TownView
 
     private bool HarborOpen => Town.Has("bridge");
 
-    /// <summary>Los sitios del marinero.</summary>
     private static Dictionary<string, Vector2> SailorSpots => new()
     {
         ["dock"] = new(5004, 836),
@@ -26,7 +24,6 @@ public sealed partial class TownView
         ["fire"] = new(4590, 636),
     };
 
-    /// <summary>Dónde le toca estar a esa hora: de mañana pesca en el muelle, luego trabaja en la grada, recoge y por la noche, al fuego.</summary>
     private static string SailorSpot => ScenePainter.Hour switch
     {
         >= 6 and < 12 => "dock",
@@ -50,7 +47,6 @@ public sealed partial class TownView
         var spot = SailorSpot;
         if (sailorAt == null || Stale || Vector2.Distance(sailor.At, at) > 1200 || Inside != null)
         {
-            // Si no se le está viendo, ya está donde le toca.
             sailorAt = spot;
             sailor.At = TownMap.Nearest(SailorSpots[spot], works);
             sailor.Path.Clear();
@@ -90,7 +86,6 @@ public sealed partial class TownView
             nurse.Face = MathF.Sign(at.X - nurse.RoomAt.X);
         sailor.Gait.Update(dt, Pace(sailor.Was, sailor.Here, dt));
 
-        // De vez en cuando suelta algo al verte pasar.
         if (near < 250 && Inside == null && !Talk.Open && fade <= 0 && t - sailor.LineAt > 24 && t > 3)
         {
             var k = rng.Next(TownText.SailorCries);
@@ -134,7 +129,6 @@ public sealed partial class TownView
             add(sailor.At.X, sailor.At.Y, 40, 110, () => DrawWalker(dl, cam, sailor));
     }
 
-    /// <summary>El aviso del marinero o lo que va diciendo.</summary>
     private void HarborSays(ImDrawListPtr dl, TownCam cam)
     {
         if (!HarborOpen || sailor.In != null)
@@ -146,7 +140,6 @@ public sealed partial class TownView
             RoomView.SpeechBubble(dl, cam.ToScreen(sailor.At - new Vector2(0, 88)), sailor.Line, cam.Min, cam.Max, Math.Clamp(cam.Scale, 0.8f, 1.1f) * ImGuiHelpers.GlobalScale);
     }
 
-    /// <summary>La enfermera, que es una Paissa con su cofia.</summary>
     private void DrawNurse(ImDrawListPtr dl, TownCam cam, Vector2 where, bool talking)
     {
         var v = new Vg(dl, cam.ToScreen(where), cam.Scale * 1.22f);

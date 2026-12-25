@@ -5,12 +5,10 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Dibuja comidas, juguetes y muebles. Las comidas y juguetes caben en un cuadro de -16 a 16, centrado en (0,0).</summary>
 public static partial class ItemPainter
 {
     private static readonly uint L = MogPainter.Line;
 
-    /// <summary>Icono de un objeto para listas y botones (cuadro de <paramref name="size"/> píxeles).</summary>
     public static void Icon(Vg vg, string id, float time)
     {
         var found = Pet.FindCatalog.Parse(id);
@@ -41,10 +39,6 @@ public static partial class ItemPainter
 
     private static readonly System.Collections.Generic.Dictionary<string, (float K, Vector2 Mid)> Fits = new();
 
-    /// <summary>
-    /// Mueble centrado y entero dentro del cuadro de -16 a 16, mida lo que mida (la primera vez se mide y se recuerda).
-    /// Las alfombras se ven algo más desde arriba, para que no sean una rayita.
-    /// </summary>
     private static unsafe void FurnitureIcon(Vg vg, string id, float time)
     {
         const float box = 29;
@@ -79,10 +73,6 @@ public static partial class ItemPainter
             p[i].Pos = vg.Origin + ((p[i].Pos - ((min + max) / 2)) * k);
     }
 
-    /// <summary>
-    /// Mueble con origen abajo en el centro (en el suelo o, para los de pared, en su borde inferior).
-    /// Tamaño típico: 60-110 unidades de alto. Los dibujos están en ItemPainter.Beds, .Rooms y .Decor.
-    /// </summary>
     public static void Furniture(Vg v, string id, float time, bool icon = false)
     {
         if (Pet.FindCatalog.Parse(id) is { } found)

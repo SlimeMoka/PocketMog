@@ -5,10 +5,8 @@ using static PocketMog.UI.GardenPainter;
 
 namespace PocketMog.UI;
 
-/// <summary>El rincón de cada vecino en su retrato (la cocina, la biblioteca, la fragua...) y lo que lleva en la mano.</summary>
 public static class NeighborPainter
 {
-    /// <summary>Medidas del retrato: medio ancho y alto por encima del suelo.</summary>
     private const float Half = 56f;
     private const float Top = -137f;
     private const float Low = 7f;
@@ -16,7 +14,6 @@ public static class NeighborPainter
     private static readonly uint Leather = Vg.Col(156, 100, 62);
     private static readonly uint Steel = Vg.Col(176, 184, 204);
 
-    /// <summary>Colores de la pared y del suelo de su rincón.</summary>
     public static (uint Wall, uint Floor) Colors(string id) => id switch
     {
         "pukla" => (Vg.Col(250, 226, 186), Vg.Col(214, 142, 104)),
@@ -32,12 +29,10 @@ public static class NeighborPainter
         _ => (Vg.Col(206, 196, 226), Vg.Col(176, 156, 196)),
     };
 
-    /// <summary>Lo que va detrás del vecino. El origen es el suelo, en el centro del retrato (unas 110 x 140 unidades).</summary>
     public static void Behind(Vg v, string id, float t)
     {
         var floor = Colors(id).Floor;
 
-        // Suelo, con su rodapié y la sombra del vecino.
         v.Rect(-Half, -16, Half, Low - 5, floor);
         v.Rect(-Half + 5, -16, Half - 5, Low, floor);
         v.Line(-Half, -16, Half, -16, Vg.Darken(floor, 0.36f), 1.6f);
@@ -59,9 +54,6 @@ public static class NeighborPainter
         v.Ellipse(0, 1, 27, 4, Vg.WithAlpha(Vg.Darken(floor, 0.6f), 0.4f));
     }
 
-    // ---------------- Rincones ----------------
-
-    /// <summary>El muelle, con el mar detrás y la barca a lo lejos.</summary>
     private static void Quay(Vg v, float t)
     {
         for (var i = 0; i < 3; i++)
@@ -90,7 +82,6 @@ public static class NeighborPainter
         BoatPainter.Gull(v.At(new Vector2(44, -49), 0, 0.5f), t, false, false);
     }
 
-    /// <summary>La consulta: nácar, un estante de frascos y una perla encendida.</summary>
     private static void Infirmary(Vg v, float t)
     {
         for (var k = 0; k < 5; k++)
@@ -111,13 +102,11 @@ public static class NeighborPainter
             v.Star(-40 + (((i * 0.618f) % 1) * 80), -118 + (i * 9), 2.2f * MathF.Max(0, MathF.Sin((t * 1.4f) + (i * 2))), Craft.White, i);
     }
 
-    /// <summary>Chaquetón de marinero: cuello ancho, doble botonadura de latón y camiseta a rayas.</summary>
     internal static void PeaCoat(Vg v)
     {
         var navy = Vg.Col(48, 78, 126);
         var dark = Vg.Darken(navy, 0.45f);
 
-        // La camiseta que asoma.
         Skin(v, Vg.Col(252, 250, 244), 1.1f, new(-8, -35), new(8, -35), new(8, -22), new(0, -8), new(-8, -22));
         for (var i = 0; i < 5; i++)
             v.Curve(-7.4f + (i * 0.9f), -31 + (i * 4.2f), 0, -29 + (i * 4.2f), 7.4f - (i * 0.9f), -31 + (i * 4.2f), Vg.Col(70, 130, 190), 1.7f);
@@ -135,12 +124,10 @@ public static class NeighborPainter
             Craft.Round(v, (s * 12.4f) - 2.6f, -11.4f, (s * 12.4f) + 2.6f, -9.4f, 0.8f, Vg.Darken(navy, 0.2f), dark, 0.8f);
         }
 
-        // Pañuelo rojo al cuello.
         Skin(v, Vg.Col(222, 72, 76), 1.2f, new(-6.4f, -36), new(6.4f, -36), new(3.4f, -30), new(0, -28), new(-3.4f, -30));
         Skin(v, Vg.Col(222, 72, 76), 1, new(-1.4f, -30), new(1.4f, -30), new(4, -23.4f), new(0, -25), new(-4, -23.4f));
     }
 
-    /// <summary>El retrato de la enfermera, que no es un moogle. El origen es el suelo.</summary>
     public static void Nurse(Vg v, float t, bool talk = false)
     {
         Behind(v, SeaCatalog.Nurse, t);
@@ -149,7 +136,6 @@ public static class NeighborPainter
 
     private static void Kitchen(Vg v, float t)
     {
-        // Azulejos, cazos colgados y un puchero humeante.
         for (var y = -62; y < -20; y += 11)
         {
             for (var x = -55; x < 55; x += 11)
@@ -167,7 +153,6 @@ public static class NeighborPainter
         v.Line(-23, -120, -23, -103, Steel, 1.8f);
         v.Ellipse(-23, -100, 4.4f, 5.4f, Steel, Craft.L, 1.2f);
 
-        // Fogón.
         Craft.Block(v, -54, -34, -28, 0, 2, Vg.Col(206, 96, 82), 1.5f);
         Craft.Round(v, -50, -24, -32, -6, 2, Vg.Col(70, 52, 60), Craft.L, 1.2f);
         Craft.Flame(v, -41, -7, 6, 12, t, 1);
@@ -182,7 +167,6 @@ public static class NeighborPainter
             v.Circle(-41 + (MathF.Sin((k * 6) + i) * 4), -52 - (k * 34), 3 + (k * 5), Vg.Col(255, 255, 255, (int)(150 * MathF.Sin(k * MathF.PI))));
         }
 
-        // Tarros en el otro lado.
         Craft.Wood(v, 28, -30, 55, -25, Craft.Oak);
         Jar(v, 35, -30, 6, 13, Vg.Col(240, 196, 110));
         Jar(v, 48, -30, 6, 16, Vg.Col(230, 104, 96));
@@ -212,7 +196,6 @@ public static class NeighborPainter
 
     private static void Camp(Vg v, float t)
     {
-        // Montañas, un pino, la tienda de campaña y un cartel.
         v.Fan(new Vector2(-30, -50), new Vector2[] { new(-56, -16), new(-56, -62), new(-38, -92), new(-22, -66), new(-6, -80), new(22, -44), new(40, -16) }, Vg.Col(140, 168, 200));
         v.Tri(-46.6f, -78, -38, -92, -28.4f, -76, Vg.Col(250, 252, 255));
         v.Fan(new Vector2(40, -40), new Vector2[] { new(0, -16), new(34, -70), new(44, -62), new(56, -78), new(56, -16) }, Vg.Col(120, 152, 184));
@@ -226,7 +209,6 @@ public static class NeighborPainter
             v.Tri(-44 - w, y, -44 + w, y, -44, y - 24, Vg.Lighten(Vg.Col(74, 140, 100), i * 0.05f), Vg.Col(44, 88, 70), 1.2f);
         }
 
-        // Cartel de caminos.
         Craft.Wood(v, 41, -72, 46, 0, Craft.Oak, 1, true);
         foreach (var (y, d) in new[] { (-66f, 1), (-50f, -1) })
         {
@@ -234,7 +216,6 @@ public static class NeighborPainter
             v.Line(39, y - 1, 49, y - 1, Vg.Darken(Craft.Oak, 0.3f), 1.1f);
         }
 
-        // Hoguera.
         v.Line(-49, 0, -31, -4, Craft.L, 6);
         v.Line(-49, 0, -31, -4, Craft.Oak, 3.8f);
         v.Line(-49, -4, -31, 0, Craft.L, 6);
@@ -246,7 +227,6 @@ public static class NeighborPainter
 
     private static void Library(Vg v, float t)
     {
-        // Estanterías llenas y un globo.
         Span<uint> covers = [Vg.Col(206, 88, 92), Vg.Col(98, 144, 204), Vg.Col(232, 184, 98), Vg.Col(118, 176, 124), Vg.Col(172, 124, 204), Vg.Col(238, 224, 200)];
         Craft.Wood(v, -55, -132, 55, -127, Vg.Col(140, 92, 70));
         for (var row = 0; row < 4; row++)
@@ -274,7 +254,6 @@ public static class NeighborPainter
             Craft.Wood(v, -55, y, 55, y + 3.4f, Vg.Col(140, 92, 70));
         }
 
-        // Motas de polvo mágico y una vela.
         for (var i = 0; i < 5; i++)
             v.Star(-46 + (i * 23), -80 - (MathF.Sin((t * 0.8f) + (i * 2)) * 22), 2.4f * Twinkle(t, i), Vg.Col(255, 244, 190, 220), i);
         Craft.Wood(v, -54, -24, -30, -20, Craft.Oak);
@@ -287,7 +266,6 @@ public static class NeighborPainter
 
     private static void Stage(Vg v, float t)
     {
-        // Escenario con cortinas, foco y notas.
         v.Poly(new Vector2[] { new(-7, Top + 2), new(7, Top + 2), new(40, -14), new(-40, -14) }, Vg.Col(255, 240, 190, 60 + (int)(14 * MathF.Sin(t * 1.4f))));
         for (var y = 0; y < 3; y++)
             v.Line(-Half, -11 + (y * 5), Half, -11 + (y * 5), Vg.Col(140, 92, 66, 170), 1);
@@ -318,7 +296,6 @@ public static class NeighborPainter
 
     private static void PostOffice(Vg v, float t)
     {
-        // Casillero de cartas, un buzón y paquetes.
         Craft.Block(v, -53, -126, 53, -76, 1.6f, Craft.Oak, 1.5f);
         for (var y = 0; y < 2; y++)
         {
@@ -332,7 +309,6 @@ public static class NeighborPainter
             }
         }
 
-        // Buzón rojo con pompón.
         var red = Vg.Col(222, 76, 80);
         Craft.Round(v, -44, -20, -36, 1, 1, Vg.Col(120, 108, 126), Craft.L, 1.2f);
         Skin(v, red, 1.5f, new(-54, -20), new(-54, -42), new(-50, -51), new(-40, -54), new(-30, -51), new(-26, -42), new(-26, -20));
@@ -341,11 +317,9 @@ public static class NeighborPainter
         v.Line(-40, -54, -40, -59, Craft.L, 1.4f);
         v.Circle(-40, -61, 3.4f, Craft.Gold, Craft.L, 1.1f);
 
-        // Paquetes.
         Parcel(v, 42, 1, 13, 17, Vg.Col(222, 176, 124), red);
         Parcel(v, 45, -16, 9, 12, Vg.Col(236, 200, 150), Vg.Col(98, 148, 204));
 
-        // Una carta que vuela sola.
         var k = (t * 0.16f) % 1;
         var fly = v.At(new Vector2(60 - (k * 120), -66 + (MathF.Sin(k * 12) * 5)), MathF.Sin(t * 3) * 0.2f);
         foreach (var s in new[] { -1, 1 })
@@ -372,7 +346,6 @@ public static class NeighborPainter
 
     private static void Palace(Vg v, float t)
     {
-        // Columnas, cortinajes, blasón y alfombra.
         v.Rect(-22, -14, 22, Low, Vg.Col(206, 88, 106));
         v.Line(-22, -14, -26, Low, Craft.Gold, 2);
         v.Line(22, -14, 26, Low, Craft.Gold, 2);
@@ -402,7 +375,6 @@ public static class NeighborPainter
 
     private static void Forge(Vg v, float t)
     {
-        // Muro de piedra, fragua encendida, herramientas y chispas.
         for (var y = 0; y < 8; y++)
         {
             for (var x = -4; x < 4; x++)
@@ -428,7 +400,6 @@ public static class NeighborPainter
             v.Circle(-34 + (MathF.Sin((i * 2.3f) + (t * 1.5f)) * 16), -40 - (k * 84), 1.9f * (1 - k), Vg.Col(255, 215, 110, (int)(240 * (1 - k))));
         }
 
-        // Percha con unas tenazas, una espada y una herradura.
         Craft.Wood(v, 14, -122, 53, -117, Craft.Oak);
         foreach (var s in new[] { -1, 1 })
         {
@@ -446,13 +417,11 @@ public static class NeighborPainter
 
     private static void Museum(Vg v, float t)
     {
-        // Cortinaje, un cuadro, un jarrón antiguo y una vitrina con un fósil.
         var red = Vg.Col(176, 62, 82);
         for (var i = 0; i < 6; i++)
             v.Ellipse(-46 + (i * 18.4f), -130, 10.6f, 11 + (i % 2 * 2), i % 2 == 0 ? red : Vg.Darken(red, 0.13f), Vg.Darken(red, 0.5f), 1.1f);
         Craft.Round(v, -54, -136, 54, -131, 1.6f, Craft.Gold, Craft.L, 1.2f);
 
-        // Cuadro del mar.
         Craft.Round(v, -52, -114, -26, -84, 1.4f, Craft.Gold, Craft.L, 1.4f);
         v.Rect(-48.6f, -110.6f, -29.4f, -87.4f, Vg.Col(168, 216, 240));
         v.Rect(-48.6f, -97, -29.4f, -87.4f, Vg.Col(74, 146, 196));
@@ -460,7 +429,6 @@ public static class NeighborPainter
         v.Tri(-44, -96, -37, -96, -41, -105, Vg.Col(255, 255, 255));
         v.Poly(new Vector2[] { new(-46, -96), new(-35, -96), new(-37, -92), new(-44, -92) }, Vg.Col(170, 104, 70));
 
-        // Jarrón en su pedestal.
         var marble = Vg.Col(244, 240, 234);
         Craft.Block(v, -53, -26, -29, 0, 1, marble, 1.4f);
         Craft.Round(v, -55, -31, -27, -25, 1.2f, Vg.Lighten(marble, 0.3f), Craft.L, 1.3f);
@@ -475,7 +443,6 @@ public static class NeighborPainter
         for (var i = 0; i < 4; i++)
             v.Tri(-49 + (i * 4.6f), -47, -45.4f + (i * 4.6f), -47, -47.2f + (i * 4.6f), -42.6f, Vg.Col(250, 240, 214));
 
-        // Fósil de caracola en la pared.
         Craft.Round(v, 28, -112, 53, -86, 1.4f, Craft.Walnut, Craft.L, 1.4f);
         Craft.Round(v, 31, -109, 50, -89, 1, Vg.Col(226, 206, 172));
         for (var i = 0; i < 3; i++)
@@ -483,9 +450,6 @@ public static class NeighborPainter
         v.Star(47, -106, 4 * Twinkle(t, 1), Vg.Col(255, 255, 255, 230), 0.3f);
     }
 
-    // ---------------- Lo que llevan ----------------
-
-    /// <summary>Dónde se le ve: en su retrato (con un yunque pequeño), por la calle o en su fragua (con el yunque de verdad).</summary>
     public enum Place
     {
         Portrait,
@@ -493,15 +457,12 @@ public static class NeighborPainter
         Forge,
     }
 
-    /// <summary>Dónde da el martillo en el yunque de la fragua, en sus medidas.</summary>
     private static readonly Vector2 ForgeHit = new(52, -52);
 
-    /// <summary>Cómo coloca las manos para sujetar lo suyo.</summary>
     public static void Hold(ref MogPose pose, string id, float t, Place place = Place.Portrait)
     {
         if (place == Place.Street && (id is "mogferro" or "pomkin" or "relikupo"))
         {
-            // Por la calle lo llevan más bajo, para no taparse la cara al andar.
             pose.HandR = id switch { "mogferro" => new Vector2(23, -31), "pomkin" => new Vector2(26, -29), _ => new Vector2(26, -28) };
             pose.ReachR = 1;
             return;
@@ -511,7 +472,6 @@ public static class NeighborPainter
         {
             case TownMap.Stallkeeper:
             {
-                // Enseña el género con una mano, y con la otra saluda de vez en cuando.
                 pose.HandR = new Vector2(30, -45 + (MathF.Sin(t * 2.2f) * 2.4f));
                 pose.ReachR = 1;
                 var wave = t % 7;
@@ -527,7 +487,6 @@ public static class NeighborPainter
 
             case "mogferro":
             {
-                // Un martillazo de vez en cuando.
                 var k = (t * 0.55f) % 1;
                 var up = k < 0.5f ? MathF.Sin(k * 2 * MathF.PI) : 0;
                 pose.HandR = place == Place.Forge ? new Vector2(27, -36 - (up * 18)) : new Vector2(25, -30 - (up * 12));
@@ -567,7 +526,6 @@ public static class NeighborPainter
         Craft.Round(h, 7, -26, 10.6f, -13, 1, Vg.Darken(Steel, 0.14f), Craft.L, 1.2f);
     }
 
-    /// <summary>Mandil de cuero con peto, bolsillo y remaches: es ropa, así que va con el cuerpo y por debajo de los brazos.</summary>
     internal static void Apron(Vg v)
     {
         var dark = Vg.Darken(Leather, 0.45f);
@@ -583,7 +541,6 @@ public static class NeighborPainter
         }
     }
 
-    /// <summary>Chaleco abierto de feriante, con ribete dorado, fajín y su borla.</summary>
     internal static void Vest(Vg v)
     {
         var col = Vg.Col(94, 68, 140);
@@ -605,10 +562,8 @@ public static class NeighborPainter
         v.Circle(-7.4f, -7.4f, 2.5f, Craft.Gold, dark, 0.9f);
     }
 
-    /// <summary>Lo que va enseñando quien atiende el bazar, por turnos.</summary>
     private static readonly string[] Shown = { "food_starcandy", "toy_wand", "food_pomcake", "toy_rocket", "food_goldnut" };
 
-    /// <summary>Lo que lleva en la mano, por delante.</summary>
     public static void Front(Vg v, MogLook look, MogPose pose, string id, float t, Place place = Place.Portrait)
     {
         var (left, right, r) = MogPainter.HandsAt(look, pose);
@@ -616,7 +571,6 @@ public static class NeighborPainter
         {
             case TownMap.Stallkeeper:
             {
-                // Lo que vende, en alto; cada pocos segundos saca otra cosa, con un destello.
                 var turn = t / 6;
                 var u = turn % 1 * 6;
                 var pop = u < 0.35f ? 0.3f + (u / 0.35f * 0.9f) : u < 0.5f ? 1.2f - ((u - 0.35f) / 0.15f * 0.2f) : 1;
@@ -637,7 +591,6 @@ public static class NeighborPainter
 
             case "pukla":
             {
-                // Cuchara de palo con un poco de salsa.
                 var e = v.At(right, 0.3f + (MathF.Sin(t * 2.4f) * 0.1f));
                 e.Line(0, 9, 0, -20, Craft.L, 4.4f);
                 e.Line(0, 9, 0, -20, Craft.Oak, 2.6f);
@@ -650,7 +603,6 @@ public static class NeighborPainter
 
             case "kupalo":
             {
-                // Libro abierto, que hojea con las dos manos.
                 var mid = (left + right) / 2;
                 var e = v.At(mid + new Vector2(0, -2));
                 var cover = Vg.Col(172, 84, 96);
@@ -683,14 +635,12 @@ public static class NeighborPainter
             {
                 if (place == Place.Street)
                 {
-                    // De paseo, el martillo al hombro.
                     var s = v.At(right, 0.5f + pose.Tilt);
                     HammerAt(s);
                     TacklePainter.Fist(v, look, right, r, t);
                     break;
                 }
 
-                // Yunque con una espada al rojo encima.
                 var iron = Vg.Col(116, 122, 142);
                 if (place == Place.Portrait)
                 {
@@ -715,7 +665,6 @@ public static class NeighborPainter
                     }
                 }
 
-                // Martillo.
                 var up = k < 0.5f ? MathF.Sin(k * 2 * MathF.PI) : 0;
                 HammerAt(v.At(right, (place == Place.Forge ? 1.25f : 0.86f) - (up * 0.9f)));
                 TacklePainter.Fist(v, look, right, r, t);
@@ -724,7 +673,6 @@ public static class NeighborPainter
 
             case "relikupo":
             {
-                // Lupa de latón.
                 var e = v.At(right, 0.5f);
                 e.Line(0, 9, 0, -8, Craft.L, 5);
                 e.Line(0, 9, 0, -8, Craft.Walnut, 3);

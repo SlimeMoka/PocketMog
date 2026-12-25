@@ -4,7 +4,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>La estantería de La Fragua: lo que Mogferro tiene a la venta, cada cosa en su hueco.</summary>
 public static partial class ScenePainter
 {
     private const float ShelfHalf = 100;
@@ -18,7 +17,6 @@ public static partial class ScenePainter
         var iron = Vg.Col(108, 112, 134);
         Craft.Shadow(v, 0, 2, ShelfHalf + 8, 7);
 
-        // El cartel: un martillo y un pompón, colgado del listón de arriba.
         Craft.Block(v, -ShelfHalf - 6, -190, ShelfHalf + 6, -178, 3, Vg.Darken(wood, 0.1f), 2);
         foreach (var s in new[] { -1, 1 })
             v.Line(s * 26, -206, s * 26, -190, Vg.Col(70, 66, 84), 2.6f);
@@ -27,7 +25,6 @@ public static partial class ScenePainter
         v.Star(4, -212, 7, Craft.Gold, 0.2f);
         PomTop(c, v, 25, -206, Vg.Col(246, 150, 70), 5.4f);
 
-        // El armazón, el fondo y las dos baldas.
         Craft.Wood(v, -ShelfHalf, -180, ShelfHalf, 0, wood, 4, true, 2.2f);
         for (var row = 0; row < 2; row++)
         {
@@ -43,7 +40,6 @@ public static partial class ScenePainter
 
         foreach (var s in new[] { -1, 1 })
         {
-            // Cantoneras de hierro.
             foreach (var yy in new[] { -176f, -94f, -13f })
             {
                 Craft.Block(v, (s * ShelfHalf) - 7, yy, (s * ShelfHalf) + 7, yy + 14, 2, iron, 1.5f);
@@ -57,7 +53,6 @@ public static partial class ScenePainter
             var at = new Vector2(-(ShelfCell * 1.5f) + (i % 4 * ShelfCell), i < 4 ? -98 : -18);
             if (w.Sold)
             {
-                // Vendido: queda el cartelito con un pompón.
                 Craft.Shadow(v, at.X, at.Y, 11, 2);
                 v.Poly(new Vector2[] { new(at.X - 13, at.Y - 1), new(at.X + 13, at.Y - 1), new(at.X + 10, at.Y - 18), new(at.X - 10, at.Y - 18) }, Craft.Linen, Craft.L, 1.4f);
                 v.Line(at.X - 9, at.Y - 16.4f, at.X + 9, at.Y - 16.4f, Vg.Col(222, 84, 92), 1.6f);
@@ -89,7 +84,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Encima, una lámpara de aceite que alumbra el género.
         var lamp = v.At(new Vector2(74, -190));
         lamp.Soft(0, -12, 40, 34, Vg.Col(255, 204, 110), 0.5f + (0.06f * MathF.Sin(c.T * 6)));
         Craft.Block(lamp, -9, -5, 9, 0, 2, iron, 1.4f);
@@ -98,14 +92,12 @@ public static partial class ScenePainter
         Craft.Block(lamp, -8, -24, 8, -19, 2, iron, 1.4f);
         lamp.Arc(0, -24, 6, 7, MathF.PI, MathF.Tau, Craft.L, 2);
 
-        // Y debajo, un cajón con retales de hierro.
         var box = v.At(new Vector2(-70, -190));
         for (var i = 0; i < 4; i++)
             box.Line(-14 + (i * 9), -6, -17 + (i * 11), -24 - (i % 2 * 6), i % 2 == 0 ? Vg.Col(190, 198, 216) : Vg.Col(206, 160, 104), 4);
         Craft.Wood(box, -20, -12, 20, 0, Craft.Oak, 2, false, 1.6f);
     }
 
-    /// <summary>Algo de la estantería, encajado en un cuadro de -16 a 16.</summary>
     public static void Ware(Vg v, SmithWare w, float t)
     {
         switch (w.Kind)
@@ -149,7 +141,6 @@ public static partial class ScenePainter
 
             case "ore":
             {
-                // Un saco atado, a rebosar de mineral con vetas de oro y algún cristal.
                 foreach (var (x, y, r, turn, col) in new[] { (-8f, -3f, 6.6f, -0.3f, Vg.Col(120, 114, 138)), (8f, -3f, 6.8f, 0.35f, Vg.Col(134, 126, 148)), (0f, -8f, 8f, 0f, Vg.Col(108, 102, 126)) })
                 {
                     var rock = v.At(new Vector2(x, y), turn);
@@ -174,7 +165,6 @@ public static partial class ScenePainter
                 v.Curve(10, 5, 12, 9, 9, 13, Vg.Darken(sack, 0.2f), 1.2f);
                 v.Curve(-6, 5, -7, 8, -5.6f, 11, Vg.Darken(sack, 0.14f), 1);
 
-                // El sello de la fragua, cosido.
                 Craft.Round(v, -5, 5.6f, 5, 13, 1.6f, Craft.Linen, Vg.Darken(sack, 0.4f), 1);
                 Hammer(v.At(new Vector2(0, 9.4f), 0.2f), 0.24f);
                 foreach (var (x, y) in new[] { (-4f, 6.6f), (4f, 6.6f), (-4f, 12f), (4f, 12f) })
@@ -184,7 +174,6 @@ public static partial class ScenePainter
 
             case "toolbox":
             {
-                // Tenazas, martillo, sierra y tablas asomando de una caja con cantoneras.
                 foreach (var (x, a) in new[] { (-10f, -0.16f), (-6.6f, -0.06f) })
                 {
                     var plank = v.At(new Vector2(x, 3), a);
@@ -227,7 +216,6 @@ public static partial class ScenePainter
 
             default:
             {
-                // La rueda de afilar: su banco, su cubeta de agua, la manivela, y chispas al girar.
                 foreach (var s in new[] { -1, 1 })
                 {
                     v.Line(s * 6, 0, s * 12.6f, 15, Craft.L, 5);
@@ -243,7 +231,6 @@ public static partial class ScenePainter
                 v.Circle(0, -4, 7.4f, Vg.Lighten(stone, 0.16f), Vg.Darken(stone, 0.18f), 0.9f);
                 for (var i = 0; i < 14; i++)
                 {
-                    // El grano de la piedra da vueltas con ella.
                     var (sn, cs) = MathF.SinCos((t * 1.6f) + (i * 2.4f));
                     var r = 5 + (i * 17 % 6);
                     v.Circle(cs * r, -4 + (sn * r), 0.7f, Vg.Darken(stone, i % 2 == 0 ? 0.3f : 0.18f));
@@ -270,7 +257,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Un lingote visto de esquina, con la base centrada en (x, y).</summary>
     private static void Ingot(Vg v, float x, float y, uint col)
     {
         v.Poly(new Vector2[] { new(x - 8, y), new(x + 8, y), new(x + 5.4f, y - 7), new(x - 5.4f, y - 7) }, Vg.Darken(col, 0.12f), Craft.L, 1.3f);

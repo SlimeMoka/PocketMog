@@ -4,20 +4,16 @@ using Dalamud.Bindings.ImGui;
 
 namespace PocketMog.UI;
 
-/// <summary>Cielo, tierra, agua y plantas que comparten los fondos de la casa, el lago, los bosques y el huerto.</summary>
 public static partial class ScenePainter
 {
-    /// <summary>Número fijo entre 0 y 1 para repartir detalles siempre igual.</summary>
     internal static float Rnd(int i, int k = 0)
     {
         var n = MathF.Sin((i * 12.9898f) + (k * 78.233f) + 1.7f) * 43758.547f;
         return n - MathF.Floor(n);
     }
 
-    /// <summary>Contorno suave que pega con el color (los fondos van más suaves que los muebles y el moogle).</summary>
     internal static uint Ink(uint col) => Vg.Mix(Vg.Darken(col, 0.5f), Vg.Col(58, 36, 52), 0.35f);
 
-    /// <summary>Pincel con el origen en (x, y).</summary>
     private static Vg Stand(Ctx c, float x, float y, float s = 1)
     {
         var v = c.Vg;
@@ -26,12 +22,8 @@ public static partial class ScenePainter
         return v;
     }
 
-    /// <summary>¿Se dibuja lo bastante grande como para que se vean los detalles finos? (En las miniaturas no.)</summary>
     private static bool Fine(Ctx c) => c.S > 0.42f;
 
-    /// <summary>
-    /// Pared de roca con la cresta que se le dé: caras de luz y de sombra, grietas y salientes, y una bruma al pie.
-    /// </summary>
     private static void Crag(Ctx c, ReadOnlySpan<Vector2> crest, float bottom, uint rock, int seed) => Crag(c.Vg, crest, bottom, rock, seed);
 
     internal static void Crag(Vg v, ReadOnlySpan<Vector2> crest, float bottom, uint rock, int seed)
@@ -63,7 +55,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Facetas: cada una mira hacia un lado y coge más o menos luz.
         for (var i = 0; i < cols; i++)
         {
             for (var j = 0; j < rows; j++)
@@ -94,7 +85,6 @@ public static partial class ScenePainter
         v.Veil(new Vector2(crest[0].X, bottom - ((bottom - low.Y) * 0.3f)), new Vector2(crest[^1].X, bottom - ((bottom - low.Y) * 0.3f)), new Vector2(crest[^1].X, bottom), new Vector2(crest[0].X, bottom), haze & 0x00FFFFFF, haze & 0x00FFFFFF, haze, haze);
     }
 
-    /// <summary>Bola con sombra y brillo.</summary>
     internal static void Orb(Vg v, float x, float y, float rx, float ry, uint col, float thick = 1.2f, uint line = 0)
     {
         if (Vg.Fine && v.Rich && rx * v.Scale > 9)
@@ -112,7 +102,6 @@ public static partial class ScenePainter
         v.Ellipse(x - (rx * 0.36f), y - (ry * 0.44f), rx * 0.24f, ry * 0.18f, Vg.WithAlpha(Vg.Lighten(col, 0.7f), 0.75f));
     }
 
-    /// <summary>Franja de terreno de lado a lado: el borde de arriba lo da <paramref name="top"/> y abajo llega a <paramref name="bottom"/>.</summary>
     private static void Strip(Ctx c, Func<float, float> top, float bottom, uint col, uint rim = 0, float thick = 1.6f)
     {
         var n = (int)(c.W / 9) + 1;
@@ -127,7 +116,6 @@ public static partial class ScenePainter
         c.Dl.Flags = flags;
         if (Vg.Fine && bottom > F * 0.2f)
         {
-            // Un poco más claro en la cresta y con sombra al bajar.
             var (lit, dim) = (Vg.WithAlpha(Vg.Lighten(col, 0.34f), 0.5f), Vg.WithAlpha(Vg.Darken(col, 0.2f), 0.4f));
             for (var i = 0; i < n; i++)
             {
@@ -141,9 +129,6 @@ public static partial class ScenePainter
         c.Vg.Outline(pts, rim == 0 ? col : rim, thick, false);
     }
 
-    // ---------------- Cielo ----------------
-
-    /// <summary>Cielo con su color de día, que se va al atardecer y a la noche, con sol, luna y estrellas.</summary>
     private static void Sky(Ctx c, uint dayTop, uint dayBottom, float horizon = F, float cloudy = 0, bool always = false)
     {
         var show = Math.Clamp(1 - (cloudy * 1.6f), 0, 1);
@@ -154,7 +139,6 @@ public static partial class ScenePainter
         c.Grad(horizon * 0.52f, horizon, mid, bottom);
         var v = c.Vg;
 
-        // Estrellas; unas pocas, más grandes y con destello.
         var dark = always ? 1 : c.Night;
         if (dark > 0.05f)
         {
@@ -179,7 +163,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Sol de día y luna de noche, cruzando el cielo con la hora (donde siempre es de noche, solo luna).
         var h = Hour;
         var day = h is > 5.5f and < 19.5f;
         var f = day ? (h - 5.5f) / 14f : ((h + 24 - 19.5f) % 24) / 10f;
@@ -240,7 +223,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Sol que deslumbra: halo que se deshace, rayos que respiran y el disco casi blanco por dentro.</summary>
     internal static void SunDisc(Vg v, float x, float y, float r, uint sun, float show, float t)
     {
         var u = r / 17;
@@ -262,7 +244,6 @@ public static partial class ScenePainter
         v.Soft(x - (3 * u), y - (3.4f * u), 9 * u, 9 * u, Vg.Col(255, 255, 240), 0.9f * show, 0.2f);
     }
 
-    /// <summary>Nubes de algodón con volumen, que cruzan despacio.</summary>
     private static void Clouds(Ctx c, float y, uint col, float speed = 1)
     {
         var a = ((col >> 24) & 0xFF) / 255f;
@@ -299,7 +280,6 @@ public static partial class ScenePainter
             var x = ((i * 47) % c.W) + (MathF.Sin((c.T * 0.8f) + i) * 8);
             if (i % 8 == 0 && Fine(c))
             {
-                // Un copo de verdad, de los que se ven de cerca.
                 var v = Stand(c, x, y);
                 for (var k = 0; k < 3; k++)
                 {
@@ -331,8 +311,6 @@ public static partial class ScenePainter
         }
     }
 
-    // ---------------- Agua ----------------
-
     private static void Sea(Ctx c, float y0, float y1, uint col)
     {
         var deep = Vg.Mix(Vg.Col(20, 30, 70), col, 0.35f + (0.65f * c.Day));
@@ -341,7 +319,6 @@ public static partial class ScenePainter
         var v = c.Vg;
         v.Line(0, y0, c.W, y0, Vg.Lighten(deep, 0.55f), 1.2f);
 
-        // Camino de brillos bajo el sol o la luna.
         var f = Hour is > 5.5f and < 19.5f ? (Hour - 5.5f) / 14f : ((Hour + 24 - 19.5f) % 24) / 10f;
         var sx = 30 + (f * (c.W - 60));
         var glow = Hour is > 5.5f and < 19.5f ? Vg.Mix(Vg.Col(255, 190, 130), Vg.Col(255, 252, 226), c.Day) : Vg.Col(236, 236, 250);
@@ -354,7 +331,6 @@ public static partial class ScenePainter
             v.Line(x - half, y0 + 1.5f + (k * (span - 3)), x + half, y0 + 1.5f + (k * (span - 3)), Vg.WithAlpha(glow, 0.5f), 1.4f);
         }
 
-        // Olitas con su cresta: más grandes cuanto más cerca.
         var n = (int)(c.W * span / 900) + 8;
         for (var i = 0; i < n; i++)
         {
@@ -368,7 +344,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Espuma que va y viene en la orilla.</summary>
     private static void Surf(Ctx c, float y, uint wet)
     {
         var tide = MathF.Sin(c.T * 0.7f);
@@ -381,7 +356,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Cascada: chorros, espuma abajo y neblina.</summary>
     private static void Waterfall(Ctx c, float x, float top, float bottom, float w)
     {
         var v = c.Vg;
@@ -408,9 +382,6 @@ public static partial class ScenePainter
         }
     }
 
-    // ---------------- Montes y suelos ----------------
-
-    /// <summary>Lomas en dos planos, con el borde iluminado, sombras suaves y arbolitos a lo lejos.</summary>
     private static void Hills(Ctx c, float baseY, uint back, uint front, float r = 80)
     {
         var top = baseY + 30 - r;
@@ -449,7 +420,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Pradera desde la altura <paramref name="y"/> hasta abajo: hierba con luces, matas y, si se quiere, flores.</summary>
     private static void Meadow(Ctx c, float y, uint col, int flowers = 0, int tufts = 26)
     {
         var v = c.Vg;
@@ -461,7 +431,6 @@ public static partial class ScenePainter
             v.Ellipse(px, py, 34 + (Rnd(i, 13) * 34), 3.4f + (Rnd(i, 14) * 4), i % 2 == 0 ? Vg.WithAlpha(Vg.Lighten(col, 0.3f), 0.35f) : Vg.WithAlpha(Vg.Darken(col, 0.24f), 0.25f));
         }
 
-        // Borde de hierba contra el fondo.
         if (Fine(c))
         {
             var n = (int)(c.W / 5);
@@ -488,7 +457,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Nieve blanda con montoncitos, sombras azules y destellos.</summary>
     private static void SnowField(Ctx c, float y)
     {
         var v = c.Vg;
@@ -511,7 +479,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Huellas de pompones en la nieve o la arena, que cruzan en diagonal.</summary>
     private static void Prints(Ctx c, float x0, float y0, float x1, float y1, int n, uint col)
     {
         for (var i = 0; i < n; i++)
@@ -526,7 +493,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Arena con ondas del viento, granos y piedrecitas.</summary>
     private static void SandField(Ctx c, float y, uint col)
     {
         var v = c.Vg;
@@ -547,16 +513,13 @@ public static partial class ScenePainter
             Orb(v, Rnd(i, 76) * c.W, y + 9 + (Rnd(i, 77) * (H - y - 16)), 2.6f + (Rnd(i) * 1.6f), 1.9f, Vg.Mix(col, Vg.Col(150, 130, 120), 0.5f), 0.8f);
     }
 
-    /// <summary>Dónde cae un punto de la pared (x) a la profundidad <paramref name="y"/> del suelo: las líneas se abren hacia quien mira.</summary>
     private static float Deep(Ctx c, float x, float y) => (c.W / 2) + ((x - (c.W / 2)) * (1 + (0.42f * (y - F) / (H - F))));
 
-    /// <summary>Filas del suelo: cada una más ancha que la anterior.</summary>
     private static readonly float[] Rows = { F, F + 8, F + 18.5f, F + 32, F + 49, F + 70, H + 2 };
 
     private static void Tile(Ctx c, float x0, float x1, float y0, float y1, uint col)
         => c.Dl.AddQuadFilled(c.P(Deep(c, x0, y0), y0), c.P(Deep(c, x1, y0), y0), c.P(Deep(c, x1, y1), y1), c.P(Deep(c, x0, y1), y1), col);
 
-    /// <summary>Adoquines o losas al aire libre, en perspectiva, a matajunta y cada una de su tono.</summary>
     private static void Paving(Ctx c, uint col, float step = 34, bool grass = false)
     {
         var v = c.Vg;
@@ -589,7 +552,6 @@ public static partial class ScenePainter
         c.Grad(F, F + 12, Vg.Col(40, 30, 50, 50), Vg.Col(40, 30, 50, 0));
     }
 
-    /// <summary>Muelle o cubierta: tablas de lado a lado, con clavos y vetas.</summary>
     private static void Boards(Ctx c, uint col)
     {
         var v = c.Vg;
@@ -624,9 +586,6 @@ public static partial class ScenePainter
         c.Grad(F, F + 12, Vg.Col(40, 24, 30, 60), Vg.Col(40, 24, 30, 0));
     }
 
-    // ---------------- Árboles y plantas ----------------
-
-    /// <summary>Árbol a lo lejos: matas suaves sin contorno, teñidas por el aire.</summary>
     private static void DistantTree(Ctx c, float x, float y, float h, float r, uint col, int seed) => DistantTree(c.Vg, x, y, h, r, col, seed);
 
     internal static void DistantTree(Vg v, float x, float y, float h, float r, uint col, int seed)
@@ -644,7 +603,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Copa frondosa: matas de borde ondulado con la luz de arriba a la izquierda, hojas sueltas y sombras entre ellas.</summary>
     internal static void Leaves(Vg v, float x, float y, float r, float squash, uint leaf, int seed, float t, uint line)
     {
         var sway = MathF.Sin((t * 0.9f) + seed) * r * 0.025f;
@@ -675,7 +633,6 @@ public static partial class ScenePainter
         if (px < 15)
             return;
 
-        // Hojas: claras donde da el sol, y ribetes oscuros por debajo de cada mata.
         var dark = Vg.WithAlpha(low, 0.6f);
         var tip = Vg.Mix(hi, Vg.Col(255, 255, 226), 0.3f);
         for (var i = 0; i < puffs.Length; i++)
@@ -698,7 +655,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Copa redonda con contorno, sombra, luces y hojitas.</summary>
     internal static void Foliage(Vg v, float x, float y, float r, uint leaf, int seed, float t, uint line = 0)
     {
         if (Vg.Fine && !v.Flat)
@@ -738,7 +694,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Tronco con raíces, vetas y dos ramas; de (0, 0) hacia arriba.</summary>
     internal static void Bole(Vg v, float h, float w, uint bark)
     {
         var line = Ink(bark);
@@ -782,7 +737,6 @@ public static partial class ScenePainter
 
     private static void Cactus(Ctx c, float x, float y) => BigCactus(c, x, y);
 
-    /// <summary>Cerezo en flor: tronco retorcido, copa de flores y pétalos en el suelo.</summary>
     private static void Sakura(Ctx c, float x, float y, float size)
     {
         var v = Stand(c, x, y);
@@ -861,7 +815,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Mata de lavanda en fila.</summary>
     private static void LavenderRow(Ctx c, float x0, float x1, float y)
     {
         var v = c.Vg;
@@ -885,7 +838,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Arbusto redondo con pompones rojos.</summary>
     private static void PomBush(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -933,7 +885,6 @@ public static partial class ScenePainter
         v.Curve(-6, -1, -4, -5, 0, -5.6f, Vg.Col(255, 246, 240), 1.3f);
     }
 
-    /// <summary>Estrella fugaz que cruza el cielo cada pocos segundos.</summary>
     private static void ShootingStar(Ctx c, float phase)
     {
         var k = ((c.T + phase) % 7f) / 1.1f;
@@ -947,7 +898,6 @@ public static partial class ScenePainter
         c.Vg.Star(x, y, 5, Vg.Col(255, 255, 240, (int)(255 * a)), c.T * 3);
     }
 
-    /// <summary>Luciérnagas o polvillo de luz que van a su aire.</summary>
     private static void Fireflies(Ctx c, int n, float y0, float y1, uint col)
     {
         for (var i = 0; i < n; i++)
@@ -956,8 +906,6 @@ public static partial class ScenePainter
             c.Light((Rnd(i, 3) * c.W) + (MathF.Sin(a) * 26), y0 + (Rnd(i, 4) * (y1 - y0)) + (MathF.Cos(a * 1.4f) * 18), 1.3f + (0.8f * MathF.Abs(MathF.Sin(a * 3))), col);
         }
     }
-
-    // ---------------- Cristales ----------------
 
     private static void Crystal(Ctx c, float x, float y, float h, float hue, int seed)
     {
@@ -978,7 +926,6 @@ public static partial class ScenePainter
         c.Light(x, y - (h * 0.8f), 2 + (h * 0.02f), col);
     }
 
-    /// <summary>Cristal tallado de tres caras, de (0, 0) hacia arriba.</summary>
     private static void Gem(Vg v, float r, float h, uint col)
     {
         var cut = MathF.Min(h * 0.3f, r * 1.9f);
@@ -1010,8 +957,6 @@ public static partial class ScenePainter
         var drop = ((c.T * 0.3f) + (x * 0.013f)) % 1;
         v.Ellipse(1, h + (drop * drop * 120), 1.1f, 1.8f, Vg.Col(200, 226, 255, (int)(200 * (1 - drop))));
     }
-
-    // ---------------- Animalitos ----------------
 
     private static void Butterfly(Ctx c, float x, float y, uint col, float phase)
     {
@@ -1067,7 +1012,6 @@ public static partial class ScenePainter
         var line = Ink(red);
         var flap = MathF.Sin(t * 8);
 
-        // Ala de atrás, cola de plumas, cuerpo, cabeza y ala de delante.
         void Wing(float ox, float k)
         {
             Span<uint> cols = [Vg.Col(66, 136, 226), Vg.Col(252, 208, 80), red];
@@ -1120,7 +1064,6 @@ public static partial class ScenePainter
         v.Circle(-6.6f, -54, 1.7f, Vg.Col(255, 170, 180, 170));
         v.Circle(6.8f, -51.6f, 1.6f, Vg.Col(255, 170, 180, 170));
 
-        // Bufanda de rayas y gorro con pompón de moogle.
         var red = Vg.Col(222, 72, 78);
         Craft.Round(v, -10, -49, 10, -43.6f, 2.4f, red, Ink(red), 1.2f);
         Craft.Round(v, 3, -46, 9, -31 + MathF.Sin(c.T * 1.6f), 1.4f, red, Ink(red), 1.2f);

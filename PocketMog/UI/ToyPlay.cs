@@ -4,20 +4,14 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// El moogle jugando: cada juguete va en sus manos (o en el suelo, a su lado) y se mueve con el gesto que le toca,
-/// que está escrito en <see cref="EmoteMoves"/> con el nombre del juguete.
-/// </summary>
 public static class ToyPlay
 {
     private static readonly uint L = MogPainter.Line;
 
-    /// <summary>El gesto de jugar con ese juguete.</summary>
     public static EmoteScript? Move(string? toy)
         => toy != null && toy.StartsWith("toy_", StringComparison.Ordinal) ? EmoteMoves.Find("@" + toy) ?? EmoteMoves.Find("@play")
             : FindCatalog.Parse(toy ?? string.Empty) != null ? EmoteMoves.Find("@treasure") : EmoteMoves.Find("@play");
 
-    /// <summary>Dibuja el juguete por delante del moogle. <paramref name="vg"/> tiene el origen en sus pies; <paramref name="t"/>, los segundos que lleva jugando.</summary>
     public static void Draw(Vg vg, MogLook look, MogPose pose, string toy, float t, float time, float size)
     {
         var (left, right, r) = MogPainter.HandsAt(look, pose);
@@ -35,7 +29,6 @@ public static class ToyPlay
         {
             case "toy_ball":
             {
-                // Sube y baja al compás de las manos (una vuelta cada 0,7 s).
                 var f = (t / 0.7f) % 1;
                 var up = 4 * f * (1 - f) * 38;
                 ItemPainter.Ball(vg.At(mid + new Vector2(0, (-15 - up) * k), 0, k), 12.4f, t * 5);
@@ -52,7 +45,6 @@ public static class ToyPlay
 
             case "toy_yarn":
             {
-                // Rueda de una pata a la otra dejando hebra.
                 var x = MathF.Sin(t * 4.5f) * 15 * size;
                 var c = vg.At(new Vector2(x, -9 * size), 0, 0.72f * k);
                 c.Curve(-x / k, 12, 24, 16, 34, 8, L, 3);
@@ -63,7 +55,6 @@ public static class ToyPlay
 
             case "toy_bubbles":
             {
-                // Con una mano sopla por el aro y en la otra lleva el bote.
                 var wand = vg.At(right, 0.16f, k);
                 ItemPainter.BubbleWand(wand);
                 Jar(vg.At(left + new Vector2(0, 3 * k), -0.1f, 0.8f * k));
@@ -128,7 +119,6 @@ public static class ToyPlay
 
             case "toy_rocket":
             {
-                // Va en la mano, apuntando hacia donde la mueve.
                 var turn = 0.5f + (MathF.Cos(t * MathF.Tau * 0.7f) * 0.6f);
                 ItemPainter.Rocket(vg.At(right + new Vector2(0, -2 * k), turn, 0.86f * k), time);
                 Fists(false);
@@ -137,7 +127,6 @@ public static class ToyPlay
 
             case "toy_duck":
             {
-                // Lo aprieta y hace «cuac».
                 var press = MathF.Max(0, MathF.Sin(t * MathF.Tau / 0.8f));
                 var duck = vg.At(mid + new Vector2(0, -4 * k), pose.Tilt, 0.94f * k);
                 duck.Stretch *= new Vector2(1 - (press * 0.12f), 1 + (press * 0.1f));
@@ -156,14 +145,12 @@ public static class ToyPlay
             }
 
             default:
-                // Un tesoro encontrado: lo levanta y lo admira.
                 ItemPainter.Toy(vg.At(mid + new Vector2(0, -11 * k), MathF.Sin(t * 2) * 0.08f, 0.92f * k), toy, time);
                 Fists();
                 break;
         }
     }
 
-    /// <summary>El ovillo sin agujas, girado para que ruede.</summary>
     private static void Wool(Vg v)
     {
         var wool = Vg.Col(206, 130, 232);

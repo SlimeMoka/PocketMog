@@ -11,7 +11,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Parte Colmenas de Huerto > Cultivar: las tres colmenas, su miel y lo que las hace trabajar más.</summary>
 public sealed partial class MainWindow
 {
     private void CollectHoney(int slot)
@@ -43,7 +42,6 @@ public sealed partial class MainWindow
         ImGui.TextColored(Dim, Garden.GrownTrees > 0 ? Loc.T("hive.speed", Garden.GrownTrees, $"{(Garden.BeeSpeed - 1) * 100:0}") : Loc.T("hive.speed_none", $"{HiveCatalog.PerTree * 100:0}"));
     }
 
-    /// <summary>Una colmena: tarros listos y lo que falta, o lo que cuesta si aún no es tuya.</summary>
     private void HiveCard(CardGrid grid, int i)
     {
         var mine = i < Garden.Hives.Count;

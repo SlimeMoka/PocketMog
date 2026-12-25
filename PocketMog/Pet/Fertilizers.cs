@@ -4,19 +4,12 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>
-/// Un abono. Nombre y descripción: "fert.{Id}" y "fert.{Id}.desc". <paramref name="Speed"/>: cuánto más rápido crece (0,25 = un 25 %);
-/// <paramref name="Quality"/>: lo que mejora la cosecha (el de siempre, 0,2).
-/// </summary>
 public sealed record FertilizerDef(string Id, int Price, float Speed, float Quality, uint Sack)
 {
-    /// <summary>Lo que tarda en secarse la tierra (0,5 = el doble de tiempo).</summary>
     public float Thirst { get; init; } = 1;
 
-    /// <summary>Riesgo de enfermar y de que salgan bichos (1 = el normal).</summary>
     public float Risk { get; init; } = 1;
 
-    /// <summary>Probabilidad de que la cosecha dé una unidad de más.</summary>
     public float Bounty { get; init; }
 
     public string NameKey => "fert." + Id;
@@ -24,7 +17,6 @@ public sealed record FertilizerDef(string Id, int Price, float Speed, float Qual
     public string DescKey => "fert." + Id + ".desc";
 }
 
-/// <summary>Los abonos del huerto. El primero es el de siempre (el que hace la abonera); los demás se compran.</summary>
 public static class FertilizerCatalog
 {
     public static readonly FertilizerDef[] All =
@@ -40,13 +32,11 @@ public static class FertilizerCatalog
 
     public static FertilizerDef? Get(string? id) => All.FirstOrDefault(f => f.Id == id);
 
-    /// <summary>El abono que lleva una parcela (nulo si no está abonada o no hay nada plantado). Las de partidas antiguas llevan el de siempre.</summary>
     public static FertilizerDef? On(PlotData p) => p is { Fertilized: true, Empty: false } ? Get(p.Feed) ?? Basic : null;
 }
 
 public sealed partial class GardenSim
 {
-    /// <summary>Sacos que quedan de un abono.</summary>
     public int FertilizerCount(FertilizerDef f) => f == FertilizerCatalog.Basic ? Data.Fertilizer : Data.Feeds?.GetValueOrDefault(f.Id) ?? 0;
 
     public int FertilizerTotal => FertilizerCatalog.All.Sum(FertilizerCount);

@@ -3,13 +3,8 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>Iconos de lo que se gana y se gasta: la nuez de oro, el sello kupo y la Poción de fantasía.</summary>
 public static partial class ItemPainter
 {
-    /// <summary>
-    /// La nuez del dinero: una nuez kupo de oro con su cascabillo labrado, distinta de la nuez de comer (marrón).
-    /// Se dibuja en un cuadro de unas 30 unidades centrado en el origen.
-    /// </summary>
     public static void GoldNut(Vg v, float time)
     {
         var line = Vg.Col(122, 74, 24);
@@ -18,7 +13,6 @@ public static partial class ItemPainter
         v.Curve(-6.6f, 0, -7, 5, -3.4f, 9.6f, Vg.Col(255, 246, 190), 2.4f);
         v.Curve(3.6f, 11, 8, 7.4f, 8.6f, 2, Vg.Col(255, 222, 120), 1.2f);
 
-        // Cascabillo con escamas.
         MogPainter.Solid(v, new Vector2(0, -7), new Vector2[] { new(-12.4f, -4.4f), new(-10.6f, -9), new(-5, -12), new(0, -12.8f), new(5, -12), new(10.6f, -9), new(12.4f, -4.4f), new(6, -3), new(0, -2.4f), new(-6, -3) }, Vg.Col(222, 146, 44), Vg.Col(182, 106, 32), line, 1.6f, 0.9f, -0.6f, -0.8f);
         for (var row = 0; row < 2; row++)
         {
@@ -36,7 +30,6 @@ public static partial class ItemPainter
         v.Star(8, -10, 2.5f + (1.5f * glint), Vg.Col(255, 255, 230, (int)(140 + (115 * glint))), time * 0.8f);
     }
 
-    /// <summary>El sello kupo: un sello de lacre rosa con la carita de un moogle. Cuadro de unas 30 unidades.</summary>
     public static void KupoStamp(Vg v, float time)
     {
         var line = Vg.Col(126, 42, 78);
@@ -54,7 +47,6 @@ public static partial class ItemPainter
         v.Circle(0, 0, 9.8f, Vg.Col(226, 98, 142), line, 1);
         v.Arc(0, 0, 9, 9, 0.4f, 2.4f, Vg.Col(255, 170, 198), 1);
 
-        // Carita en relieve: orejas, pompón, ojos cerrados y nariz.
         var pale = Vg.Col(255, 226, 236);
         foreach (var s in new[] { -1, 1 })
             v.Tri(s * 5.4f, -1.6f, s * 1.6f, -3.6f, s * 5, -6.6f, pale, line, 0.8f);
@@ -70,7 +62,6 @@ public static partial class ItemPainter
         v.Star(-8.6f, -8.6f, 2.8f * glint, Vg.Col(255, 250, 252, (int)(230 * glint)), time);
     }
 
-    /// <summary>Poción de fantasía: frasco facetado con remolinos lilas y rosas que cambian de color, lazo y corcho dorado. Cuadro de unas 34 unidades.</summary>
     public static void Fantasia(Vg v, float time)
     {
         var line = MogPainter.Line;
@@ -79,7 +70,6 @@ public static partial class ItemPainter
         var body = new Vector2[] { new(-3.8f, -7), new(3.8f, -7), new(10, -1), new(12.4f, 5), new(10, 11.4f), new(5, 14.8f), new(-5, 14.8f), new(-10, 11.4f), new(-12.4f, 5), new(-10, -1) };
         v.Fan(new Vector2(0, 5), body, glass, line, 1.7f);
 
-        // Líquido: tres capas que se mueven y cambian de tono.
         Span<Vector2> juice = stackalloc Vector2[8] { new(-10.4f, 2.4f), new(10.4f, 2.4f), new(11, 5.2f), new(8.8f, 10.6f), new(4.4f, 13.4f), new(-4.4f, 13.4f), new(-8.8f, 10.6f), new(-11, 5.2f) };
         juice[0].Y += MathF.Sin(time * 2) * 0.9f;
         juice[1].Y -= MathF.Sin(time * 2) * 0.9f;
@@ -97,14 +87,12 @@ public static partial class ItemPainter
             v.Circle(-6 + (i * 4), 12 - (up * 9), 0.9f, Vg.Col(255, 240, 255, (int)(230 * (1 - up))));
         }
 
-        // Facetas y brillo del cristal.
         v.Line(-10, -0.6f, -5, 3, Vg.Col(255, 255, 255, 130), 0.9f);
         v.Line(10, -0.6f, 5, 3, Vg.Col(255, 255, 255, 130), 0.9f);
         v.Line(-5, 3, 5, 3, Vg.Col(255, 255, 255, 110), 0.9f);
         v.Curve(-9.6f, 8.4f, -11, 4.6f, -8.4f, 0.4f, Vg.Col(255, 255, 255, 235), 1.8f);
         v.Circle(-7.4f, 10.6f, 0.9f, Vg.Col(255, 255, 255, 235));
 
-        // Cuello, lazo y tapón.
         v.Rect(-3.4f, -12, 3.4f, -6.4f, glass, line, 1.4f);
         v.Line(-1.8f, -11, -1.8f, -7.6f, Vg.Col(255, 255, 255), 1.1f);
         var bow = Vg.Col(255, 122, 164);
@@ -124,7 +112,6 @@ public static partial class ItemPainter
         v.Star(-12, -3, 1.8f + (MathF.Sin((time * 3) + 2) * 0.8f), Vg.Col(255, 220, 250, 235), -time);
     }
 
-    /// <summary>Caja de regalo con lazo; origen en el suelo, unas 24 unidades de ancho.</summary>
     public static void GiftBox(Vg v, uint col, uint ribbon)
     {
         var line = MogPainter.Line;

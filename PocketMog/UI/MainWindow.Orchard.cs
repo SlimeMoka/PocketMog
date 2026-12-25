@@ -11,7 +11,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Parte Árboles de Huerto > Cultivar: los huecos de árbol frutal (de dos a seis, según el nivel del huerto) y los diez árboles.</summary>
 public sealed partial class MainWindow
 {
     private void CollectTree(int slot)
@@ -48,7 +47,6 @@ public sealed partial class MainWindow
                 ImGui.TextColored(Dim, Loc.T("orchard.next_slots", string.Join(", ", next)));
             }
 
-            // Mover los huecos de árbol por la escena, como los muebles (también mueve los adornos).
             if (IconButton(gardenArranging ? FontAwesomeIcon.Check : FontAwesomeIcon.ArrowsAlt, Loc.T(gardenArranging ? "decor.done" : "orchard.move")))
                 gardenArranging = !gardenArranging;
             if (ImGui.IsItemHovered())
@@ -69,7 +67,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Un hueco de árbol: libre (elegir cuál plantar), creciendo o dando fruta.</summary>
     private void TreeCard(CardGrid grid, int slot)
     {
         var tree = Garden.Orchard[slot];
@@ -88,7 +85,6 @@ public sealed partial class MainWindow
                 dl.PushClipRect(pos, pos + size, true);
                 GardenPainter.IconGround(dl, pos, pos + size);
 
-                // Los recién plantados se ven de cerca; los crecidos, enteros.
                 var grown = tree.Tree == null ? 0 : Garden.TreeProgress(slot);
                 var v = new Vg(dl, new Vector2(pos.X + (size.X / 2), pos.Y + (size.Y * 0.92f)), size.Y / (grown < 0.3f ? 54f : 138f));
                 if (tree.Tree == null)
@@ -102,8 +98,6 @@ public sealed partial class MainWindow
                     GardenPainter.FruitTree(v, tree.Tree, grown, tree.Ready, Time);
                 }
 
-                // El borde va fuera del recorte a propósito: si en la columna solo hay cosas recortadas, la tabla
-                // junta los dibujos y pierde el recorte (el paisaje se metía por debajo del texto).
                 dl.PopClipRect();
                 dl.AddRect(pos, pos + size, Vg.Col(0, 0, 0, 120), 3, ImDrawFlags.None, 1);
             },
@@ -140,10 +134,8 @@ public sealed partial class MainWindow
             });
     }
 
-    /// <summary>Árboles tuyos que no están plantados.</summary>
     private IEnumerable<TreeDef> FreeTrees() => GardenCatalog.Trees.Where(d => Garden.HasTree(d.Id) && !Garden.TreeInUse(d.Id));
 
-    /// <summary>Menú de un hueco: elegir árbol si está libre, o arrancar el que hay (con confirmación).</summary>
     private void TreeMenu(int slot, bool planted)
     {
         if (!planted)
@@ -176,7 +168,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Los diez árboles: qué da cada uno y cómo se consigue.</summary>
     private void DrawTreeCatalog()
     {
         using var grid = Cards("##trees", 330);

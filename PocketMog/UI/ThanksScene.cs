@@ -7,10 +7,8 @@ using PocketMog.UI.Games;
 
 namespace PocketMog.UI;
 
-/// <summary>La fiesta del mensaje de gracias: de noche en la plaza, con tu moogle, los vecinos, los Paissas, la tarta y los fuegos artificiales.</summary>
 public static class ThanksScene
 {
-    /// <summary>Alto de la escena en unidades; el ancho es el que haya.</summary>
     public const float Height = 210;
 
     private static readonly uint[] Party =
@@ -24,7 +22,6 @@ public static class ThanksScene
         dl.PushClipRect(pos, max, true);
         var k = size.Y / Height;
 
-        // El origen es el suelo, en el centro.
         var v = new Vg(dl, new Vector2((pos.X + max.X) / 2, max.Y - (30 * k)), k);
         var half = size.X / 2 / k;
         Sky(v, half, t);
@@ -33,7 +30,6 @@ public static class ThanksScene
         Ground(v, half, t);
         Strings(v, half, t);
 
-        // Al fondo, los vecinos hacen la ola.
         var back = new[] { "pukla", "momimo", "mogferro", "pomkin", "kupalo", "relikupo" };
         var spots = new[] { -1f, -0.5f, -0.2f, 0.18f, 0.5f, 1f };
         var wide = MathF.Min(half - 28, 220);
@@ -43,13 +39,11 @@ public static class ThanksScene
             Guest(v, spots[i] * wide, -29 + (MathF.Abs(spots[i]) * 14), 0.64f, TownView.LookOf(nb), Wave(t, i * 0.55f), t + (i * 3));
         }
 
-        // Delante, a los lados: la enfermera, el marinero y el Paissa del huerto.
         var near = MathF.Min(half - 40, 142);
         Shadow(v, -near, 3, 26);
         PaissaPainter.Draw(v.At(new Vector2(-near, 3 - (MathF.Abs(MathF.Sin(t * 3.1f)) * 4)), 0, 1.16f), PaissaPainter.Pose.Love, t, skin: null);
         Guest(v, near, 3, 0.86f, TownView.LookOf(OrderCatalog.Sailor), Wave(t, 2.1f), t + 5);
 
-        // Dos crías: una da volteretas y la otra baila girando.
         var kid = MathF.Min(half * 0.21f, 54);
         Guest(v, -kid * 1.76f, 10, 0.8f, MogLook.Default with { Stage = Stage.Child, Pom = "pom_yellow", Fur = "fur_cream" }, Tumble(t, 0), t + 3);
         Guest(v, -kid, 15, 0.8f, MogLook.Default with { Stage = Stage.Child, Pom = "pom_blue", Fur = "fur_pink" }, Tumble(t, 2.6f), t + 7);
@@ -67,8 +61,6 @@ public static class ThanksScene
         dl.AddRect(pos, max, Vg.Col(255, 220, 150, 190), 0, ImDrawFlags.None, 1.8f * UiKit.S);
     }
 
-    // ---------------- El fondo ----------------
-
     private static void Sky(Vg v, float half, float t)
     {
         GameArt.Grad(v, -half, -180, half, -90, Vg.Col(38, 34, 92), Vg.Col(98, 66, 150));
@@ -81,7 +73,6 @@ public static class ThanksScene
             v.Circle(x, y, 0.5f + (i % 3 * 0.3f), Vg.Col(255, 246, 214, (int)(230 * on)));
         }
 
-        // Luna con su halo.
         var mx = half * 0.8f;
         v.Soft(mx, -146, 34, 34, Vg.Col(255, 240, 190), 0.4f);
         v.Circle(mx, -146, 13, Vg.Col(255, 246, 212));
@@ -90,7 +81,6 @@ public static class ThanksScene
         v.Circle(mx + 2, -152, 1.6f, Vg.Col(240, 222, 180));
     }
 
-    /// <summary>Cohetes que suben y estallan: unos en bola, otros en corazón y otros en pompón con estrella.</summary>
     private static void Fireworks(Vg v, float half, float t)
     {
         for (var i = 0; i < 6; i++)
@@ -134,7 +124,6 @@ public static class ThanksScene
         }
     }
 
-    /// <summary>Colinas y casitas moguris a contraluz, con las ventanas encendidas.</summary>
     private static void Town(Vg v, float half, float t)
     {
         v.Ellipse(-half * 0.55f, -8, half * 0.72f, 46, Vg.Col(92, 72, 138));
@@ -152,7 +141,6 @@ public static class ThanksScene
             v.Tri(x - w - 5, y - h + 1, x + w + 5, y - h + 1, x, y - h - 17, roof, Vg.Darken(roof, 0.3f), 1.2f);
             v.Line(x - w - 3, y - h, x, y - h - 15, Vg.Lighten(roof, 0.25f), 1.1f);
 
-            // El pompón del tejado.
             v.Line(x, y - h - 16, x, y - h - 23, Vg.Darken(roof, 0.3f), 1.2f);
             v.Circle(x, y - h - 25, 3.2f, Party[i % Party.Length], Vg.Darken(roof, 0.4f), 0.9f);
             var lit = Vg.WithAlpha(Vg.Col(255, 222, 132), 0.86f + (0.14f * MathF.Sin((t * 1.7f) + (i * 2))));
@@ -182,7 +170,6 @@ public static class ThanksScene
             }
         }
 
-        // La plaza, iluminada por las bombillas.
         v.Ellipse(0, 12, MathF.Min(half - 6, 200), 25, Vg.Col(206, 178, 156), Vg.Col(120, 94, 110), 1.8f);
         v.Ellipse(0, 11, MathF.Min(half - 14, 188), 21, Vg.Col(226, 200, 172));
         for (var i = 0; i < 34; i++)
@@ -195,7 +182,6 @@ public static class ThanksScene
         v.Soft(0, 8, MathF.Min(half, 170), 26, Vg.Col(255, 226, 160), 0.35f);
     }
 
-    /// <summary>Bombillas, banderines, globos y la tela con las gracias.</summary>
     private static void Strings(Vg v, float half, float t)
     {
         GameArt.Garland(v, new Vector2(-half, -132), new Vector2(-half * 0.36f, -152), 40, t, true, 14);
@@ -211,7 +197,6 @@ public static class ThanksScene
             }
         }
 
-        // La tela cuelga de la guirnalda y ondea un poco.
         var text = Loc.T("thanks.banner");
         var px = 17 * v.Scale;
         var ts = ImGui.CalcTextSize(text) * (px / ImGui.GetFontSize());
@@ -233,9 +218,6 @@ public static class ThanksScene
         UiKit.Write(v.Dl, text, px, v.P(0, mid - 0.6f) - (ts / 2), Vg.Col(158, 58, 92));
     }
 
-    // ---------------- La fiesta ----------------
-
-    /// <summary>Tarta de tres pisos en su mesa, con velas encendidas y un pompón arriba.</summary>
     private static void Cake(Vg v, float t)
     {
         v.Ellipse(0, 2, 46, 6, Vg.Col(70, 44, 70, 90));
@@ -274,7 +256,6 @@ public static class ThanksScene
             }
         }
 
-        // Velas a los lados y el pompón en lo más alto.
         foreach (var x in new[] { -24f, 24f, -15.4f, 15.4f })
         {
             var y = MathF.Abs(x) > 20 ? -36.4f : -52.4f;
@@ -309,7 +290,6 @@ public static class ThanksScene
         return p;
     }
 
-    /// <summary>La ola: cada uno salta y sube los brazos un poco después que el de al lado.</summary>
     private static MogPose Wave(float t, float late)
     {
         var p = Glad(t, late);
@@ -320,7 +300,6 @@ public static class ThanksScene
         return p;
     }
 
-    /// <summary>Tu moogle: salta con los brazos en alto y, de vez en cuando, da una vuelta sobre sí mismo.</summary>
     private static MogPose Hero(float t)
     {
         var p = Glad(t, 0);
@@ -334,7 +313,6 @@ public static class ThanksScene
         return p;
     }
 
-    /// <summary>Las crías saltan y dan una voltereta en el aire cada pocos segundos.</summary>
     private static MogPose Tumble(float t, float late)
     {
         var p = Glad(t, late);

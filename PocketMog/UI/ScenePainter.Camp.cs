@@ -6,13 +6,11 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>La hoguera de la playa: la de la calle, con sus troncos, y la escena de noche con el fuego, las nubes de azúcar y las estrellas.</summary>
 public static partial class ScenePainter
 {
     private const float CampSea = 128;
     private const float CampShore = 184;
 
-    /// <summary>El cielo, el mar de noche y la arena.</summary>
     public static void CampScene(ImDrawListPtr dl, Vector2 min, Vector2 max, float t, bool raining, float glow)
     {
         Lights.Clear();
@@ -23,7 +21,6 @@ public static partial class ScenePainter
         var grey = raining ? 0.5f : 0;
         Sky(c, Vg.Mix(Vg.Col(86, 120, 200), Vg.Col(96, 108, 150), grey), Vg.Mix(Vg.Col(240, 190, 170), Vg.Col(160, 168, 192), grey), CampSea + 2, grey);
 
-        // La Vía Láctea y, si llueve, nubes bajas.
         if (raining)
         {
             Clouds(c, 26, Vg.Col(120, 128, 160, 220));
@@ -40,7 +37,6 @@ public static partial class ScenePainter
         Isles(c, CampSea + 1, Vg.Col(84, 120, 130));
         Sea(c, CampSea, CampShore + 6, Vg.Col(56, 120, 176));
 
-        // El faro del puerto, a lo lejos, con su haz que barre el mar.
         var f = Stand(c, c.W * 0.93f, CampSea + 5, 0.9f);
         f.Fan(new Vector2(0, 0), Craft.Soft(new(-22, 4), new(-13, -5), new(4, -8), new(18, -3), new(24, 4)), Vg.Col(74, 84, 104));
         f.Poly(new Vector2[] { new(-4.4f, -5), new(4.4f, -5), new(3, -31), new(-3, -31) }, Vg.Col(240, 236, 236), Craft.L, 1.1f);
@@ -53,7 +49,6 @@ public static partial class ScenePainter
         f.Veil(new Vector2(0, -36), new Vector2(0, -33), new Vector2(-170 * turn, -20), new Vector2(-170 * turn, -56), beam, beam, beam & 0x00FFFFFF, beam & 0x00FFFFFF);
         AddLight(f.P(0, -34.6f), 5 * f.Scale, Vg.Col(255, 240, 170));
 
-        // La barca, fondeada, con su farolito.
         var boat = v.At(new Vector2(c.W * 0.2f, 152 + (MathF.Sin(t * 0.9f) * 1.3f)), MathF.Sin(t * 0.7f) * 0.03f);
         boat.Ellipse(0, 7, 30, 3, Vg.Col(10, 20, 50, 90));
         boat.Fan(new Vector2(0, 0), Craft.Soft(new(-27, -5), new(27, -7), new(19, 7), new(-19, 7)), Vg.Col(150, 92, 70), Craft.L, 1.5f);
@@ -64,7 +59,6 @@ public static partial class ScenePainter
         AddLight(boat.P(-22, -9), 4.4f * c.S, Warm);
         boat.Circle(-22, -9, 2.4f, Vg.Col(255, 226, 140), Craft.L, 0.9f);
 
-        // La arena, con la franja mojada, las huellas y las ondas del viento.
         Strip(c, x => CampShore + (MathF.Sin((x * 0.02f) + 1) * 4), H, Sand, Vg.Lighten(Sand, 0.4f), 1.2f);
         for (var x = -6f; x < c.W + 8; x += 8)
             v.Circle(x, CampShore + (MathF.Sin((x * 0.02f) + 1) * 4) + (MathF.Sin((t * 0.8f) + (x * 0.05f)) * 2), 3.4f + MathF.Sin((x * 0.8f) + (t * 1.6f)), Craft.White);
@@ -77,7 +71,6 @@ public static partial class ScenePainter
             v.Curve(x - 18, y, x, y - 3.4f, x + 18, y, Vg.WithAlpha(Vg.Darken(Sand, 0.24f), 0.5f), 1.4f);
         }
 
-        // Palmeras a los lados, con farolillos de papel.
         GreatPalm(c, c.W * 0.05f, 224, 158, 1);
         GreatPalm(c, c.W * 0.965f, 232, 150, -1);
         var (a, b) = (new Vector2(c.W * 0.1f, 92), new Vector2(c.W * 0.92f, 102));
@@ -98,14 +91,12 @@ public static partial class ScenePainter
             AddLight(g.P(0, 8.6f), 7 * c.S, col);
         }
 
-        // Conchas y una estrella de mar.
         Starfish(c, c.W * 0.16f, 312, Vg.Col(246, 134, 104));
         Trinket(v.At(new Vector2(c.W * 0.86f, 316), 0.3f), 6, 0, Vg.Col(255, 204, 196));
         Trinket(v.At(new Vector2(c.W * 0.4f, 320), -0.4f), 5, 1, Vg.Col(255, 170, 120));
         SealLights(dl);
         Lighting(dl, min, max, "camp", t);
 
-        // La lumbre, que ilumina la arena de alrededor.
         if (glow > 0.01f)
         {
             var beat = glow * (0.94f + (0.06f * MathF.Sin(t * 9)) + (0.03f * MathF.Sin(t * 23)));
@@ -115,7 +106,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Un tronco para sentarse.</summary>
     internal static void CampLog(Vg v, float half)
     {
         v.Ellipse(3, 6, half + 6, 6, Vg.Col(70, 44, 40, 90));
@@ -139,7 +129,6 @@ public static partial class ScenePainter
         v.Curve(x - (r * 0.5f), y - (r * 0.3f), x - (r * 0.1f), y - (r * 0.62f), x + (r * 0.4f), y - (r * 0.44f), Vg.Col(255, 255, 255, 130), 1.6f);
     }
 
-    /// <summary>El círculo de piedras con la leña. <paramref name="logs"/>: ramas echadas; <paramref name="fire"/>: lo viva que está la llama (0: apagada).</summary>
     internal static void CampPit(Vg v, float logs, float fire, float t)
     {
         v.Ellipse(1, 7, 45, 13, Vg.Col(70, 44, 40, 90));
@@ -149,7 +138,6 @@ public static partial class ScenePainter
             PitStone(v, i);
         if (fire > 0.01f)
         {
-            // Las brasas.
             for (var i = 0; i < 9; i++)
                 v.Ellipse(-17 + (i * 4.3f), 2 - (i % 3 * 2.2f), 3.4f, 2.2f, Vg.Mix(Vg.Col(150, 54, 44), Vg.Col(255, 178, 76), 0.5f + (0.5f * MathF.Sin((t * 3) + (i * 1.9f)))));
         }
@@ -179,7 +167,6 @@ public static partial class ScenePainter
             PitStone(v, i);
     }
 
-    /// <summary>Una rama para echar al fuego.</summary>
     internal static void CampBranch(Vg v, int seed)
     {
         var col = seed % 2 == 0 ? Vg.Col(148, 98, 66) : Vg.Col(124, 80, 60);
@@ -193,13 +180,11 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>De blanca a dorada, marrón y negra.</summary>
     internal static uint MarshColor(float toast) => toast < 0.5f ? Vg.Mix(Vg.Col(255, 252, 248), Vg.Col(255, 234, 196), toast * 2)
         : toast < 0.84f ? Vg.Mix(Vg.Col(255, 234, 196), Vg.Col(238, 172, 88), (toast - 0.5f) / 0.34f)
         : toast < 1.15f ? Vg.Mix(Vg.Col(238, 172, 88), Vg.Col(132, 76, 46), (toast - 0.84f) / 0.31f)
         : Vg.Col(58, 44, 50);
 
-    /// <summary>El palo con su nube de azúcar, desde la mano hasta <paramref name="tip"/>. <paramref name="melt"/>: lo que se ha derretido.</summary>
     internal static void MarshStick(Vg v, Vector2 hand, Vector2 tip, float toast, float t, bool eaten = false, float scale = 1)
     {
         var dir = Vector2.Normalize(tip - hand);
@@ -213,7 +198,6 @@ public static partial class ScenePainter
         Marshmallow(m, toast, t);
     }
 
-    /// <summary>La nube de azúcar, tumbada a lo largo del palo.</summary>
     internal static void Marshmallow(Vg v, float toast, float t)
     {
         var col = MarshColor(toast);
@@ -224,7 +208,6 @@ public static partial class ScenePainter
         v.Curve(-7, -5 * fat, -1, -6.6f * fat, 6, -5.4f * fat, Vg.WithAlpha(Craft.White, toast >= 1.15f ? 0.25f : 0.85f), 2);
         if (toast is > 0.55f and < 1.15f)
         {
-            // Las manchas tostadas.
             foreach (var (x, y, r) in new[] { (-5f, 2f, 3f), (2f, 4f, 3.4f), (4f, -1f, 2.2f), (-2f, -2f, 1.8f) })
                 v.Ellipse(x, y, r, r * 0.7f, Vg.WithAlpha(Vg.Darken(col, 0.3f), Math.Clamp((toast - 0.55f) * 2.4f, 0, 0.7f)));
         }
@@ -236,7 +219,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Lo de delante y la lluvia fina, si la hay.</summary>
     public static void CampFront(ImDrawListPtr dl, Vector2 min, Vector2 max, float t, bool raining, float glow)
     {
         var c = new Ctx(dl, min, max, t, Hour);
@@ -260,7 +242,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Los bordes se quedan en penumbra: lo que se ve bien es lo que está junto al fuego.
         var dim = Vg.Col(12, 12, 44, (int)(110 * Math.Clamp(glow + 0.25f, 0, 1) * c.Night));
         var none = dim & 0x00FFFFFF;
         dl.AddRectFilledMultiColor(min, new Vector2(min.X + (c.W * 0.2f * c.S), max.Y), dim, none, none, dim);
@@ -268,7 +249,6 @@ public static partial class ScenePainter
         dl.AddRectFilledMultiColor(new Vector2(min.X, max.Y - (34 * c.S)), max, none, none, dim, dim);
     }
 
-    /// <summary>La hoguera en la calle, entre la hamaca y el embarcadero. <paramref name="lit"/>: de 0 a 1, si ya se ha encendido hoy y es de noche.</summary>
     public static void StreetCamp(ImDrawListPtr dl, TownCam cam, Vector2 at, float lit, bool ready, float t)
     {
         var c = Ground(dl, cam, t);
@@ -279,7 +259,6 @@ public static partial class ScenePainter
         CampPit(pit, 3, lit * 0.62f, t);
         if (lit <= 0.01f)
         {
-            // Las nubes de azúcar, esperando en su bote.
             var j = v.At(new Vector2(39, -13), 0, 0.72f);
             Craft.Round(j, -9, -20, 9, 0, 3, Vg.Col(226, 244, 250, 215), Craft.L, 1.6f);
             foreach (var (x, y, a) in new[] { (-3f, -4f, 0.2f), (4f, -8f, -0.5f), (-2f, -13f, 0.7f) })
@@ -299,10 +278,6 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    /// <summary>
-    /// La lumbre de la hoguera de la playa, después de la noche: calienta la arena de alrededor.
-    /// <paramref name="clear"/>: 0 si alguien está delante de las llamas (se ven detrás, sin repintarlas encima), 1 si no hay nadie.
-    /// </summary>
     public static void StreetCampGlow(ImDrawListPtr dl, TownCam cam, Vector2 at, float clear, float t)
     {
         var c = Ground(dl, cam, t);

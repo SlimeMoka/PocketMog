@@ -11,7 +11,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Pantalla de creación del moogle y editor de cara (también se usa en el armario).</summary>
 public sealed partial class MainWindow
 {
     private string draftName = string.Empty;
@@ -25,10 +24,8 @@ public sealed partial class MainWindow
     private VoiceType draftVoice;
     private FaceData draftFace = new();
 
-    /// <summary>Editando el aspecto con una Poción de fantasía (la pantalla de creación, pero sin perder nada).</summary>
     private bool fantasia;
 
-    /// <summary>Abre el editor de aspecto (el probador): se prueba gratis; para aplicar hace falta una Poción de fantasía.</summary>
     public void StartFantasia()
     {
         if (!Sim.Pet.Created)
@@ -81,10 +78,6 @@ public sealed partial class MainWindow
     private System.Collections.Generic.List<Game.SaveStore.Backup>? createBackups;
     private double createBackupsAt;
 
-    /// <summary>
-    /// Al crear un moogle: si hay una copia con un moogle de este personaje (por ejemplo, porque una versión
-    /// no pudo leer la partida), se ofrece recuperarlo con un botón.
-    /// </summary>
     private void DrawRecoverNotice()
     {
         if (createBackups == null || ImGui.GetTime() > createBackupsAt)
@@ -130,7 +123,6 @@ public sealed partial class MainWindow
         var look = DraftLook;
         var previewW = 300 * S;
 
-        // Izquierda: vista previa y botones (siempre a la vista).
         using (var left = ImRaii.Child("##createleft", new Vector2(previewW, 0), false, ImGuiWindowFlags.NoScrollbar))
         {
             if (left)
@@ -142,7 +134,6 @@ public sealed partial class MainWindow
 
         ImGui.SameLine(0, 14 * S);
 
-        // Derecha: todas las opciones, con barra si no caben.
         using var right = ImRaii.Child("##createright", Vector2.Zero, false);
         if (!right)
             return;
@@ -263,7 +254,6 @@ public sealed partial class MainWindow
                 var label = potions > 0 ? Loc.T("fantasia.apply") : Loc.T("fantasia.apply_buy", PetSim.FantasiaPrice);
                 if (IconButton(FontAwesomeIcon.Flask, label, new Vector2(width, 40 * S)))
                 {
-                    // Sin poción: se compra en el momento (el probador es gratis; aplicar, no).
                     if (potions > 0 || Sim.BuyFantasia() == ActionResult.Ok)
                     {
                         if (Sim.ApplyFantasia(draftName, draftBody, draftEars, draftPom, draftFur, draftPomColor, draftWings, draftWingSize, draftFace))
@@ -299,7 +289,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>El cuerpo de moogle de Eorzea viene con su conjunto (orejitas, alas moradas, pelo y ojos) para que se parezca.</summary>
     private void SetBody(BodyType body)
     {
         if (body == BodyType.Eorzean && draftBody != body)
@@ -314,7 +303,6 @@ public sealed partial class MainWindow
         draftBody = body;
     }
 
-    /// <summary>Opciones de cara. Devuelve si algo ha cambiado.</summary>
     private bool FaceEditor(FaceData face, MogLook look)
     {
         var changed = false;
@@ -430,10 +418,6 @@ public sealed partial class MainWindow
         return owned.Count == 0 ? Catalog.DefaultSkin(part) : owned[rng.Next(owned.Count)].Id;
     }
 
-    /// <summary>
-    /// Fila de skins de una parte, con su dibujo dentro de cada cuadro. Salen también las que no tienes
-    /// (oscurecidas, con candado) para probarlas antes de comprarlas o conseguirlas.
-    /// </summary>
     private string SkinRow(SkinPart part, string current, MogLook look)
     {
         var size = 46 * S;
@@ -459,11 +443,9 @@ public sealed partial class MainWindow
         return current;
     }
 
-    /// <summary>Lo del diseño que aún no tienes (pelaje, color de pompón, alas).</summary>
     private System.Collections.Generic.List<ItemDef> LockedInDraft()
         => new[] { draftFur, draftPomColor, draftWings }.Where(id => !Sim.Has(id)).Select(Catalog.Get).OfType<ItemDef>().ToList();
 
-    /// <summary>Cómo se consigue algo: precio, logro o solo encontrándolo.</summary>
     private static string HowToGet(ItemDef item)
         => item.Found ? Loc.T("find.only")
             : item.AdvPlace != null ? Loc.T("adv.furn_only", Loc.T("adv.place." + item.AdvPlace))
@@ -472,7 +454,6 @@ public sealed partial class MainWindow
             : item.Achievement != null ? Loc.T("shop.locked", AchievementName(item.Achievement))
             : Loc.T("create.price", item.Price);
 
-    /// <summary>Lo que falta para poder aplicar el diseño, con botón de comprar si se vende.</summary>
     private void DrawLockedList(System.Collections.Generic.List<ItemDef> locked)
     {
         if (locked.Count == 0)

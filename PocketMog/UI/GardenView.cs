@@ -10,10 +10,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// La escena del huerto: las parcelas, los adornos, la lluvia, las luciérnagas de noche y el moogle,
-/// que va andando a cada parcela a plantar, regar o cosechar lo que le mandas (el efecto ya está hecho; esto es el teatro).
-/// </summary>
 public sealed partial class GardenView : IDisposable
 {
     private readonly SceneZoom zoom = new() { CanDrag = true };
@@ -24,7 +20,6 @@ public sealed partial class GardenView : IDisposable
     private const float PathBottom = 250f;
     private const float FeetY = 244f;
 
-    /// <summary>Los faroles van en el borde de atrás del camino, para no tapar al moogle ni al Paissa cuando pasan.</summary>
     private const float LampY = PathTop + 2;
     private static readonly int[] ColOrder = { 2, 3, 1, 4, 0, 5 };
 
@@ -48,10 +43,8 @@ public sealed partial class GardenView : IDisposable
         plugin.Service.Sim.Garden.Event += OnEvent;
     }
 
-    /// <summary>Último fotograma en que se dibujó el huerto (para que la habitación no le quite el control del moogle).</summary>
     public static int LastFrame { get; private set; } = -10;
 
-    /// <summary>Parcela bajo el ratón (-1 = ninguna).</summary>
     public int Hovered { get; private set; } = -1;
 
     public void Dispose() => plugin.Service.Sim.Garden.Event -= OnEvent;
@@ -85,7 +78,6 @@ public sealed partial class GardenView : IDisposable
         }
     }
 
-    /// <summary>Centro de la parcela y su tamaño (unidades). Las 6 primeras van delante; el resto, en la fila de atrás.</summary>
     public static (Vector2 Center, float W, float H, float K) PlotRect(int index, float width)
     {
         var front = index < 6;
@@ -97,10 +89,8 @@ public sealed partial class GardenView : IDisposable
         return (center, cw * 0.84f, front ? 24 : 18, front ? 1f : 0.82f);
     }
 
-    /// <summary>Parcela pulsada con el botón derecho en el último dibujo (-1 = ninguna): se abona.</summary>
     public int RightClicked { get; private set; } = -1;
 
-    /// <summary>Dibuja el huerto. Devuelve la parcela pulsada (-1 = ninguna).</summary>
     public int Draw(Vector2 size, string? preview = null)
     {
         LastFrame = ImGui.GetFrameCount();
@@ -133,10 +123,8 @@ public sealed partial class GardenView : IDisposable
         MoveView(dt, width, !asleep && !sim.Away && sim.Pet.Created);
         var v = new Vg(dl, min - new Vector2(cam * s, 0), s);
 
-        // La lluvia, los pétalos y las luciérnagas van con la pantalla, no con el prado.
         var air = new Vg(dl, min, s);
         var raining = service.Raining;
-        // En los minijuegos la vista sigue al moogle y no hay botón de agrandar: solo se juega.
         if (GameActive)
             zoom.Follow();
         var bigButton = BigButtonRect(min, max, garden, raining);
@@ -157,7 +145,6 @@ public sealed partial class GardenView : IDisposable
         if (overControls)
             mouse = new Vector2(-9999, -9999);
 
-        // «Sacude el árbol» tiene su propia escena.
         if (shake != null)
         {
             Hovered = RightClicked = TreeClicked = HiveClicked = -1;
@@ -168,7 +155,6 @@ public sealed partial class GardenView : IDisposable
             return -1;
         }
 
-        // Dormido no está en el huerto: duerme en casa. Si se duerme a mitad de un minijuego, se acaba con lo que lleve.
         if (asleep && GameActive)
             gameTime = gameLen;
         var playing = GameActive;
@@ -180,7 +166,6 @@ public sealed partial class GardenView : IDisposable
         else
             UpdateMoogle(dt, width, sim, canWalk && !Arranging && !showingResult && ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows) && !ImGui.GetIO().WantTextInput ? FarmView.Keys() : Vector2.Zero);
 
-        // Adornos sueltos (se pueden mover), cada uno en la capa que le toca por su altura en la escena.
         var objects = ObjectLayout(decor, data.Extra ??= new(), data.Moved, width);
         AddLiving(objects, garden, width);
         objects = objects.OrderBy(o => o.At.Y).ToList();
@@ -204,7 +189,6 @@ public sealed partial class GardenView : IDisposable
         ScenePainter.SealLights(dl);
         DrawMarker(v);
 
-        // De atrás adelante: los adornos, las dos filas de parcelas, los faroles, el Paissa y el moogle, cada uno a su altura.
         Hovered = -1;
         var touch = hovered && !Arranging && !playing && !showingResult;
         var layers = new List<(float Y, Action Draw)>
@@ -247,8 +231,6 @@ public sealed partial class GardenView : IDisposable
 
         DrawStatus(v, garden, width, t);
 
-        // Los recuadros de mover adornos van dentro del zoom (si no, no coinciden con los adornos al acercar);
-        // y durante un minijuego no se mueve nada, para que el mismo clic no haga dos cosas.
         if (Arranging && !playing)
             ArrangeOverlay(v, objects, mouse, hovered && !overControls, width);
         var petH = MogPainter.HeightOf(sim.Pet.Stage);
@@ -293,8 +275,6 @@ public sealed partial class GardenView : IDisposable
 
         if (hovered && ButlerHovered && !overControls && TreeHovered < 0 && !CompostHovered)
         {
-            // El Paissa está delante de la parcela que tenga detrás: si se le puede acariciar, el clic es para él.
-            // Mientras descansa la voz, el clic sigue a la parcela (y solo se avisa si no hay nada detrás).
             if (ButlerReady)
             {
                 ButlerPetting(clicked, t);
@@ -360,7 +340,6 @@ public sealed partial class GardenView : IDisposable
             PlotTooltip(garden, Hovered);
         }
 
-        // En la hierba o en el camino, el clic es para pasear; con el botón pulsado, el moogle sigue al ratón.
         if (hovered && Hovered < 0 && canWalk && !overControls && mouse.Y > 162)
         {
             if (clicked)
@@ -379,17 +358,12 @@ public sealed partial class GardenView : IDisposable
         return clicked && !overControls ? Hovered : -1;
     }
 
-    // ---------------- Adornos sueltos ----------------
-
-    /// <summary>Modo «mover adornos»: se arrastran con el ratón y no se puede tocar las parcelas.</summary>
     public bool Arranging { get; set; }
 
-    /// <summary>Se ha pulsado la abonera en el último dibujo (para recoger el abono).</summary>
     public bool CompostClicked { get; private set; }
 
     private bool CompostHovered { get; set; }
 
-    /// <summary>Hueco de árbol pulsado en el último dibujo (-1 ninguno): para recoger la fruta o ir a la pestaña Árboles.</summary>
     public int TreeClicked { get; private set; } = -1;
 
     private int TreeHovered { get; set; } = -1;
@@ -397,10 +371,8 @@ public sealed partial class GardenView : IDisposable
     private string? dragId;
     private Vector2 dragGrab;
 
-    /// <summary>Un adorno suelto ya colocado: hueco, id, punto de apoyo (unidades de la escena) y tamaño.</summary>
     private readonly record struct Placed(GardenSlot Slot, string Id, Vector2 At, float K);
 
-    /// <summary>Sitio de siempre de cada hueco: X en fracción del ancho, Y en unidades de la escena, y tamaño.</summary>
     private static (float X, float Y, float K) DefaultSpot(GardenSlot slot) => slot switch
     {
         GardenSlot.Scarecrow => (0.1f, 212, 0.95f),
@@ -411,7 +383,6 @@ public sealed partial class GardenView : IDisposable
         _ => (0.2f, 214, 0.85f),
     };
 
-    /// <summary>Recuadro para cogerlo con el ratón, respecto a su punto de apoyo (sin escalar).</summary>
     private static (Vector2 Min, Vector2 Max) ObjectBounds(GardenSlot slot) => slot switch
     {
         GardenSlot.Scarecrow => (new(-26, -92), new(26, 6)),
@@ -424,7 +395,6 @@ public sealed partial class GardenView : IDisposable
         _ => (new(-36, -80), new(36, 6)),
     };
 
-    /// <summary>Recuadro de un objeto colocado; el de un árbol va a la medida de lo que ha crecido.</summary>
     private (Vector2 Min, Vector2 Max) Bounds(Placed o)
     {
         if (o.Slot != GardenSlot.Orchard)
@@ -488,8 +458,6 @@ public sealed partial class GardenView : IDisposable
         ScenePainter.SealLights(v.Dl);
     }
 
-    // ---------------- Árboles frutales ----------------
-
     private void DrawOrchard(Vg v, int slot, float t)
     {
         var garden = plugin.Service.Sim.Garden;
@@ -500,7 +468,6 @@ public sealed partial class GardenView : IDisposable
             GardenPainter.FruitTree(v, tree.Tree, garden.TreeProgress(slot), tree.Ready, t + slot);
     }
 
-    /// <summary>Sobre cada árbol con fruta lista: una burbuja con su fruta y cuántas tandas hay.</summary>
     private void DrawTreeBadges(Vg v, List<Placed> objects, GardenSim garden, Vector2 mouse, bool canHover, float t)
     {
         foreach (var o in objects)
@@ -559,7 +526,6 @@ public sealed partial class GardenView : IDisposable
         ImGui.EndTooltip();
     }
 
-    /// <summary>Sobre la abonera: un saquito con los sacos listos, o lo que falta para el siguiente.</summary>
     private void DrawCompostBadge(Vg v, List<Placed> objects, GardenSim garden, Vector2 mouse, bool canHover, float t)
     {
         foreach (var o in objects)
@@ -602,7 +568,6 @@ public sealed partial class GardenView : IDisposable
         ImGui.EndTooltip();
     }
 
-    /// <summary>Recuadros de los adornos que se pueden mover y el arrastre (como en la casa).</summary>
     private void ArrangeOverlay(Vg v, List<Placed> objects, Vector2 mouse, bool inside, float width)
     {
         string? hover = null;
@@ -650,7 +615,6 @@ public sealed partial class GardenView : IDisposable
         var spot = mouse - dragGrab;
         garden.Move(dragId, FromX(spot.X, width), spot.Y / 330f);
 
-        // Al llegar a un borde, la vista se corre con el adorno.
         var edge = mouse.X - cam;
         if (mouse.X > -5000 && (edge < 34 || edge > width - 34))
             look = Math.Clamp(cam + (edge < 34 ? -60 : 60), -Side, Side);
@@ -702,8 +666,6 @@ public sealed partial class GardenView : IDisposable
         }
     }
 
-    // ---------------- El moogle ----------------
-
     private static float Duration(GardenEventKind kind) => kind switch
     {
         GardenEventKind.Planted => 1.5f,
@@ -725,7 +687,6 @@ public sealed partial class GardenView : IDisposable
             walkTo = null;
         }
 
-        // Si la ventana ha cambiado de ancho, que no se quede dentro de una parcela ni fuera del prado.
         if (!Free(new Vector2(mx, my), width))
             (mx, my) = (Nearest(new Vector2(mx, my), width).X, Nearest(new Vector2(mx, my), width).Y);
 
@@ -742,7 +703,6 @@ public sealed partial class GardenView : IDisposable
         {
             walkTo = null;
             target = PlotRect(j.Plot, width).Center.X;
-            // Para regar se pone al lado, con la regadera encima de la parcela.
             if (j.Kind == GardenEventKind.Watered)
                 target += CanReach + CanHand(plugin.Service.Look(), MoogleSize(pet.Stage));
             if (!working && StepTo(new Vector2(target, FeetY), 150, dt, width))
@@ -778,7 +738,6 @@ public sealed partial class GardenView : IDisposable
             idle -= dt;
             if (idle <= 0)
             {
-                // A su aire: por el camino, delante de las parcelas; si está en un prado, por allí cerca.
                 idle = 6 + ((float)rng.NextDouble() * 8);
                 stroll = mx > 0 && mx < width
                     ? new Vector2(rng.Next(3) == 0 ? width * 0.5f : PlotRect(rng.Next(Math.Max(1, sim.Garden.OpenPlots)), width).Center.X, FeetY)
@@ -801,10 +760,8 @@ public sealed partial class GardenView : IDisposable
         anim.Hold = job != null || strolled > 0;
     }
 
-    /// <summary>Adónde va cuando pasea a su aire.</summary>
     private Vector2? stroll;
 
-    /// <summary>A qué distancia del cuerpo lleva la regadera (según su tamaño y su cuerpo) y cuánto sobresale el chorro.</summary>
     private static float CanHand(MogLook look, float size)
         => -MogPainter.HandsOf(look, MogPose.Neutral with { ArmL = WaterArm }).Left.X - (2 * CanSize(size));
 
@@ -813,7 +770,6 @@ public sealed partial class GardenView : IDisposable
     private const float WaterArm = 15;
     private const float CanReach = 26;
 
-    /// <summary>Boca de la regadera del moogle en este momento (en unidades de la escena), donde se dibujó la última vez.</summary>
     private Vector2? canRose;
 
     private static float MoogleSize(Stage stage) => stage switch
@@ -824,7 +780,6 @@ public sealed partial class GardenView : IDisposable
         _ => 1f,
     };
 
-    /// <summary>Una gota que sale de la boca de la regadera y cae en la parcela.</summary>
     private void WaterDrop(Vector2 rose, int plot, float width)
     {
         const float fall = 0.42f;
@@ -904,7 +859,6 @@ public sealed partial class GardenView : IDisposable
                     pose.Tilt = -0.06f;
                     pose.LookX = -1;
                     pose.Eyes = Eyes.Happy;
-                    // Las de atrás las riega volando un poco, para echar el agua por encima.
                     if (PlotRect(j.Plot, width).Center.Y < FeetY)
                         pose.Jump = 44 * Math.Min(1, Math.Min(k, 1 - k) * 6) / Math.Max(0.6f, size);
                     break;
@@ -940,7 +894,6 @@ public sealed partial class GardenView : IDisposable
         var hands = MogPainter.HandsAt(look, pose);
         if (pestOn)
         {
-            // El mazo, cogido por el mango: en alto y, al golpear, hacia delante.
             var swing = hammerT > 0 ? 1.3f : 0.25f;
             var hammer = vg.At(hands.Right, 0, 0.95f * Math.Max(0.8f, size));
             hammer.Origin = hammer.P(18 * MathF.Sin(swing), -18 * MathF.Cos(swing));
@@ -957,7 +910,6 @@ public sealed partial class GardenView : IDisposable
         {
             case GardenEventKind.Watered:
             {
-                // La regadera, cogida por el asa.
                 var tilt = -0.45f + (MathF.Sin(t * 4) * 0.05f);
                 var can = vg.At(hands.Left + (new Vector2(2, 12.6f) * CanSize(size)), 0, CanSize(size));
                 GardenPainter.WateringCan(can, tilt);
@@ -979,7 +931,6 @@ public sealed partial class GardenView : IDisposable
                 GardenPainter.Bottle(tool.At(new Vector2(0, 7)));
                 break;
             case GardenEventKind.Harvested:
-                // La cesta, cogida entre las dos manos.
                 GardenPainter.Basket(vg.At(((hands.Left + hands.Right) / 2) + new Vector2(0, 7 * size), pose.Tilt, 1.7f * size));
                 TacklePainter.Fist(vg, look, hands.Left + new Vector2(5 * size, 3 * size), hands.R, t);
                 TacklePainter.Fist(vg, look, hands.Right + new Vector2(-5 * size, 3 * size), hands.R, t);
@@ -988,8 +939,6 @@ public sealed partial class GardenView : IDisposable
 
         TacklePainter.Fist(vg, look, hands.Right, hands.R, t);
     }
-
-    // ---------------- Efectos ----------------
 
     private enum PopKind
     {
@@ -1086,7 +1035,6 @@ public sealed partial class GardenView : IDisposable
             v.Line(x, y - 10, x - 3, y + 2, Vg.Col(200, 215, 240, 150), 1.1f);
         }
 
-        // Salpicaduras en el suelo.
         for (var i = 0; i < 14; i++)
         {
             var k = ((t * 1.7f) + (i * 0.37f)) % 1;
@@ -1152,19 +1100,14 @@ public sealed partial class GardenView : IDisposable
     }
 
 
-    /// <summary>Aviso de que lo que se ve es una prueba, no lo que tienes puesto.</summary>
-    /// <summary>La escena se está viendo en grande (lo guarda la ventana, que es la que cambia de tamaño).</summary>
     public bool Big { get; set; }
 
-    /// <summary>Enseña el botón de salir al pueblo, y por qué no se puede ahora (nulo: se puede).</summary>
     public bool ShowTown { get; set; }
 
     public string? TownBlocked { get; set; }
 
-    /// <summary>Se ha pulsado el botón de salir al pueblo en el último dibujo.</summary>
     public bool TownClicked { get; private set; }
 
-    /// <summary>Se ha pulsado el botón de agrandar o de volver al tamaño normal en el último dibujo.</summary>
     public bool BigClicked { get; private set; }
 
     private string BigLabel => Loc.T(Big ? "garden.small" : "garden.big");
@@ -1183,7 +1126,6 @@ public sealed partial class GardenView : IDisposable
 
     private string BigGlyph => Dalamud.Interface.FontAwesomeExtensions.ToIconString(Big ? Dalamud.Interface.FontAwesomeIcon.CompressArrowsAlt : Dalamud.Interface.FontAwesomeIcon.ExpandArrowsAlt);
 
-    /// <summary>Botón de agrandar, arriba a la derecha. Si el texto no cabe al lado del letrero del nivel, se queda en el icono (el texto sale al pasar el ratón).</summary>
     private (Vector2 Min, Vector2 Max) BigButtonRect(Vector2 min, Vector2 max, GardenSim garden, bool raining)
     {
         var gs = ImGuiHelpers.GlobalScale;
@@ -1221,7 +1163,6 @@ public sealed partial class GardenView : IDisposable
         var lines = UiKit.WrapToWidth(Loc.T("garden.preview_banner", Loc.T("item." + id)), w - (pad.X * 2) - (12 * gs));
         var lh = ImGui.GetTextLineHeight();
         var ts = new Vector2(lines.Max(l => ImGui.CalcTextSize(l).X), lines.Count * lh);
-        // A la derecha, debajo del botón de agrandar (y del letrero del nivel, que está a su altura).
         var y = top + (6 * gs);
         var pos = new Vector2(max.X - ts.X - (pad.X * 2) - (6 * gs), y);
         dl.AddRectFilled(pos, pos + ts + (pad * 2), Vg.Col(40, 30, 60, 210), 6);
@@ -1229,7 +1170,6 @@ public sealed partial class GardenView : IDisposable
         for (var i = 0; i < lines.Count; i++)
             dl.AddText(pos + pad + new Vector2(0, i * lh), Vg.Col(255, 225, 140), lines[i]);
     }
-    /// <summary>Cartel abajo: el moogle no está porque duerme en casa.</summary>
     private static void DrawAsleepBadge(ImDrawListPtr dl, Vector2 min, Vector2 max, string name)
     {
         var lines = UiKit.WrapToWidth(Loc.T("garden.asleep_home", name), max.X - min.X - 40);
@@ -1322,10 +1262,8 @@ public sealed partial class GardenView : IDisposable
         ImGui.TextDisabled(Loc.T("garden.right_menu"));
     }
 
-    /// <summary>Lo que gasta la acción, en amarillo.</summary>
     private static void EnergyCost(float cost) => ImGui.TextColored(new System.Numerics.Vector4(1f, 0.85f, 0.4f, 1), Loc.T("garden.cost", cost));
 
-    /// <summary>"2 h 15 min" o "35 min".</summary>
     public static string GardenTime(double hours)
     {
         if (hours <= 0)

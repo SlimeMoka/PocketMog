@@ -6,7 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>El dibujo de cada minijuego en su tarjeta: una escena pequeña y animada con tu moogle. Alto = 100 unidades; el ancho cambia.</summary>
 internal static class GameBanner
 {
     public static void Draw(ImDrawListPtr dl, Vector2 min, Vector2 size, MinigameKind kind, MogLook look, bool lit, float t)
@@ -51,7 +50,6 @@ internal static class GameBanner
             ScenePainter.DistantTree(v, w * (0.24f + (i * 0.32f)), 82, 26, 19, Vg.Col(236, 172, 104), i);
         GameArt.Ground(v, w, x => 80 + (MathF.Sin(x * 0.05f) * 1.6f), 112, Vg.Col(196, 176, 92), Vg.Col(130, 112, 60), 1.4f);
 
-        // Nogal a un lado.
         var bark = Vg.Col(146, 98, 70);
         v.Fan(new Vector2(18, 60), new Vector2[] { new(10, 20), new(26, 20), new(25, 72), new(34, 88), new(2, 88), new(11, 72) }, bark, Vg.Darken(bark, 0.5f), 1.6f);
         foreach (var (x, y, r) in new[] { (0f, 18f, 21f), (24f, 6f, 24f), (46f, 16f, 18f) })
@@ -76,7 +74,6 @@ internal static class GameBanner
         p.Bob = -MathF.Abs(MathF.Sin(t * 8)) * 3;
         var b = GameArt.Mog(v, at, 92, 0.66f, look, p, t).At(new Vector2(0, -21 + p.Bob));
 
-        // Cesta en las manos.
         b.Ellipse(0, -7, 23, 6, Vg.Col(96, 58, 40), MogPainter.Line, 1.6f);
         ItemPainter.Food(b.At(new Vector2(-8, -9), 0.3f, 0.5f), "kupo_nut", t);
         ItemPainter.Food(b.At(new Vector2(8, -9), -0.4f, 0.5f), "kupo_nut", t);
@@ -105,7 +102,6 @@ internal static class GameBanner
         var turn = t * (lit ? 3.4f : 1.7f);
         for (var i = 0; i < 3; i++)
         {
-            // Dos vasos se cruzan mientras el tercero espera.
             var x = (i - 1f) * step;
             var y = 0f;
             if (i != 2)
@@ -144,7 +140,6 @@ internal static class GameBanner
         baton.Line(0, 2, 0, -25, Vg.Col(255, 248, 230), 2);
         TacklePainter.Fist(m, look, hands.Right, hands.R, t);
 
-        // Cuatro pompones que se encienden por turnos.
         uint[] cols = { Vg.Col(236, 84, 96), Vg.Col(92, 160, 236), Vg.Col(250, 204, 84), Vg.Col(112, 200, 116) };
         var on = (int)(t * 2.5f) % 4;
         for (var i = 0; i < 4; i++)
@@ -214,7 +209,6 @@ internal static class GameBanner
             Layer(v, x + sway, y, half, cols[i], i);
         }
 
-        // La capa que está a punto de caer.
         var swing = MathF.Sin(t * (lit ? 2.8f : 1.7f)) * 24;
         v.Line(x + swing, -4, x + swing, 9, Vg.Col(150, 112, 120), 1.8f);
         Layer(v, x + swing, 23, 21, Vg.Col(255, 226, 150), 9);
@@ -335,7 +329,6 @@ internal static class GameBanner
         v.Rect(-2, 76, w + 2, 104, Vg.Col(52, 112, 92), MogPainter.Line, 1.6f);
         v.Line(0, 79, w, 79, Craft.Gold, 1.4f);
 
-        // Tres cartas; la del centro se da la vuelta de un bando a otro.
         string[] who = { "wolf", "drake", "jelly" };
         for (var i = 0; i < 3; i++)
         {
@@ -375,7 +368,6 @@ internal static class GameBanner
                 SnowGame.Brick(v, (w / 2) + (s * w * 0.2f), 80 - (k * 8), 10, 8);
         }
 
-        // La bola va y viene.
         var a = (t * (lit ? 0.8f : 0.5f)) % 2;
         var go = a < 1 ? a : 2 - a;
         var from = w * 0.19f;

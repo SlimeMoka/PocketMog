@@ -10,10 +10,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Pueblo > Encargos: tres vecinos al día piden cosechas o platos. Pagan más que venderlo, dan sellos,
-/// alguno enseña una receta secreta y, con 5 encargos, el vecino te da un título.
-/// </summary>
 public sealed partial class MainWindow
 {
     private string OrdersTabLabel()
@@ -74,7 +70,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Quién lo pide, qué dice, lo que quiere (verde si ya lo tienes, rojo si falta) y lo que paga.</summary>
     private void OrderInfo(OrderData o, NeighborDef nb)
     {
         var friend = Garden.Friendship(nb.Id);

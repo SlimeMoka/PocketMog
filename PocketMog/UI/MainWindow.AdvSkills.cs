@@ -11,10 +11,8 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Aventura → Habilidades: especialización del rol y árbol de habilidades con los puntos de cada nivel.</summary>
 public sealed partial class MainWindow
 {
-    /// <summary>«+5 % de defensa», «Aguanta 1 golpe más»...</summary>
     private static string EffectText(SkillEffect e, float value) => Loc.T("adv.eff." + e, value.ToString("0.#"));
 
     private void AdventureSkills()
@@ -25,7 +23,6 @@ public sealed partial class MainWindow
         RoleBanner(role, level, points);
         ImGui.Spacing();
 
-        // Si le toca elegir especialización, es lo primero; ya elegida, estorba menos debajo del árbol.
         var choosing = Adv.Spec(role) == null && level >= SkillCatalog.SpecLevel;
         if (choosing)
             SpecSection(role, level);
@@ -36,7 +33,6 @@ public sealed partial class MainWindow
         ImGui.Spacing();
         SkillTree(role);
 
-        // Reiniciar los puntos de este rol.
         var cost = SkillCatalog.ResetCost(level);
         using (ImRaii.Disabled(Adv.Away || Adv.Spent(role) == 0 || Sim.Profile.Nuts < cost))
         {
@@ -65,7 +61,6 @@ public sealed partial class MainWindow
         ImGui.Spacing();
     }
 
-    /// <summary>Todas las habilidades y hechizos de combate de la clase, con lo que hacen y cómo se consiguen.</summary>
     private void ClassAbilitySection(Role role)
     {
         var tiles = ClassAbilities(role);
@@ -76,7 +71,6 @@ public sealed partial class MainWindow
         AbilityGrid("class", tiles, 265, 3, false);
     }
 
-    /// <summary>La clase de ahora: emblema, nivel, experiencia y puntos para repartir.</summary>
     private void RoleBanner(Role role, int level, int points)
     {
         using var card = Card("rolebanner", points > 0);
@@ -106,7 +100,6 @@ public sealed partial class MainWindow
         ImGui.EndGroup();
     }
 
-    /// <summary>Las dos especializaciones del rol, con su Límite. Desde el nivel 5 se elige una.</summary>
     private void SpecCards(Role role, int level)
     {
         var unlocked = level >= SkillCatalog.SpecLevel;
@@ -161,14 +154,9 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Habilidad del árbol que se está mirando: su ficha está siempre encima del árbol.</summary>
     private string? treePick;
     private float treeCard;
 
-    /// <summary>
-    /// Arriba, la ficha de la habilidad elegida, con el botón de aprenderla: baja con la lista para no perderla de vista. Debajo, tres ramas
-    /// (Viajero, la del rol y la de la especialización). Cada habilidad es una tablilla que dice cómo está; la elegida se ve clara, como en los menús.
-    /// </summary>
     private void SkillTree(Role role)
     {
         var spec = Adv.Spec(role);
@@ -176,7 +164,6 @@ public sealed partial class MainWindow
         for (var b = 0; b < 3; b++)
             branches[b] = b == 2 && spec == null ? new() : SkillCatalog.Branch(b, role, spec).OrderBy(s => s.Tier).ToList();
 
-        // Siempre hay una elegida: de entrada, la primera que pueda aprender.
         var all = new[] { 1, 2, 0 }.SelectMany(b => branches[b]).ToList();
         if (all.All(s => s.Id != treePick))
             treePick = (all.FirstOrDefault(s => Adv.CantLearn(role, s) == null) ?? all[0]).Id;
@@ -190,7 +177,6 @@ public sealed partial class MainWindow
         var cardH = treeCard > 0 ? treeCard : 130 * S;
         var start = top + new Vector2(0, cardH + (9 * S));
 
-        // Con sitio, el icono va a la izquierda del texto; si no, encima.
         var wide = colW >= 188 * S;
         var pad = 8 * S;
         var icon = wide ? 46 * S : MathF.Min(50 * S, colW * 0.5f);
@@ -204,7 +190,6 @@ public sealed partial class MainWindow
         var chain = 15 * S;
         var rows = Math.Max(4, branches.Max(b => b.Count));
 
-        // Alto de cada fila: el del nombre y el aviso más largos.
         var texts = new Dictionary<string, (List<string> Name, List<string> State, uint Color)>();
         var rowH = new float[rows];
         for (var r = 0; r < rows; r++)
@@ -227,7 +212,6 @@ public sealed partial class MainWindow
             rowY[r + 1] = rowY[r] + rowH[r] + chain;
         var bottom = rowY[rows] - chain + (10 * S);
 
-        // Paneles, estandartes y cadenas.
         for (var b = 0; b < 3; b++)
         {
             var x = start.X + (b * (colW + gap));
@@ -264,7 +248,6 @@ public sealed partial class MainWindow
             }
         }
 
-        // La ficha va en su propia ventanita: así se queda por encima del árbol cuando este sube.
         var view = ImGui.GetWindowPos().Y + (4 * S);
         var stick = cardH < ImGui.GetWindowHeight() * 0.42f ? Math.Clamp(view, top.Y, Math.Max(top.Y, bottom - cardH)) : top.Y;
         var edge = 5 * S;
@@ -283,7 +266,6 @@ public sealed partial class MainWindow
             }
         }
 
-        // Habilidades.
         for (var b = 0; b < 3; b++)
         {
             var x = start.X + (b * (colW + gap)) + pad;
@@ -291,12 +273,10 @@ public sealed partial class MainWindow
                 SkillTile(dl, role, branches[b][i], new Vector2(x, rowY[i]), new Vector2(tileW, rowH[i]), icon, wide, texts[branches[b][i].Id], small, tiny, line, b == 0 ? Vg.Col(236, 186, 104) : RoleColor(role));
         }
 
-        // Deja sitio para todo el árbol.
         ImGui.SetCursorScreenPos(top);
         ImGui.Dummy(new Vector2(avail, bottom - top.Y + (4 * S)));
     }
 
-    /// <summary>Cómo está una habilidad, en dos palabras: si se puede aprender, los puntos que lleva o lo que falta.</summary>
     private (string Text, uint Color) NodeState(Role role, AdvSkillDef s)
     {
         var rank = Adv.Rank(role, s.Id);
@@ -326,7 +306,6 @@ public sealed partial class MainWindow
         if (!ImGui.IsItemVisible())
             return;
 
-        // Elegida, clara como en los menús; si se puede aprender, el borde late en verde.
         var pulse = 0.5f + (0.5f * MathF.Sin(Time * 3.6f));
         var end = pos + size;
         if (why == null)
@@ -342,7 +321,6 @@ public sealed partial class MainWindow
         if (rank == 0 && why != null)
             TreePainter.Closed(dl, at, icon);
 
-        // Nombre, gemas de los puntos y cómo está.
         var left = at.X + icon + (9 * S);
         var mid = pos.X + (size.X / 2);
         var y = wide ? pos.Y + ((size.Y - words) / 2) : at.Y + icon + (4 * S);
@@ -361,7 +339,6 @@ public sealed partial class MainWindow
             Row(row, tiny, picked ? Vg.Darken(text.Color, 0.76f) : text.Color);
     }
 
-    /// <summary>La ficha de la habilidad elegida: lo que da ahora y con un punto más, lo que hace en los combates y el botón de aprenderla.</summary>
     private void NodeCard(Role role, AdvSkillDef s)
     {
         var rank = Adv.Rank(role, s.Id);
@@ -369,7 +346,6 @@ public sealed partial class MainWindow
         var full = rank >= s.MaxRank;
         var label = Loc.T(rank > 0 ? "sktree.improve" : "sktree.learn");
         using var card = Card("treenode", true);
-        // Estrecha, el botón va debajo para que el texto tenga sitio.
         var side = Math.Max(150 * S, ImGui.CalcTextSize(label).X + (58 * S));
         card.Body(62 * S, card.Inner < 440 * S ? card.Inner : side, () =>
         {

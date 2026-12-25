@@ -5,7 +5,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Los dibujos de las habilidades de combate y de los estados: iconos con su marco y las piezas que vuelan en los efectos.</summary>
 internal static partial class AbilityPainter
 {
     private static uint C(int r, int g, int b, int a = 255) => Vg.Col(r, g, b, a);
@@ -15,7 +14,6 @@ internal static partial class AbilityPainter
     private static readonly uint Steel = C(206, 216, 234);
     private static readonly uint Gold = C(250, 206, 96);
 
-    /// <summary>Color de cada elemento.</summary>
     public static uint Of(Element e) => e switch
     {
         Element.Fire => C(246, 118, 58),
@@ -26,7 +24,6 @@ internal static partial class AbilityPainter
         _ => C(214, 208, 226),
     };
 
-    /// <summary>Color con el que se pinta una habilidad: el de su elemento o el de lo que hace.</summary>
     public static uint Tint(CombatSkill s)
     {
         if (s.Element != Element.None)
@@ -57,9 +54,6 @@ internal static partial class AbilityPainter
         _ => C(250, 176, 90),
     };
 
-    // ---------------- Marcos ----------------
-
-    /// <summary>Icono de una habilidad con su marco. Sin aprender, en gris y con un candado.</summary>
     public static void Icon(ImDrawListPtr dl, Vector2 min, float size, CombatSkill s, float t, bool known = true)
     {
         var tint = Tint(s);
@@ -86,7 +80,6 @@ internal static partial class AbilityPainter
             Lock(new Vg(dl, min + new Vector2(size / 2), size / 44));
     }
 
-    /// <summary>Placa de fondo de los iconos: marco de metal y cristal de color.</summary>
     public static void Tile(ImDrawListPtr dl, Vector2 min, float size, uint tint, uint rim, bool lit = true)
     {
         var v = new Vg(dl, min, size / 44);
@@ -101,14 +94,12 @@ internal static partial class AbilityPainter
             v.Circle(x, y, 1.5f, Vg.Lighten(rim, 0.35f), Vg.Darken(rim, 0.45f), 0.7f);
     }
 
-    /// <summary>Velo y candado de lo que aún no se tiene.</summary>
     public static void Locked(ImDrawListPtr dl, Vector2 min, float size)
     {
         dl.AddRectFilled(min, min + new Vector2(size), C(62, 56, 70, 150), size * 0.2f);
         Lock(new Vg(dl, min + new Vector2(size / 2), size / 44));
     }
 
-    /// <summary>Chapa redonda de un estado.</summary>
     public static void Status(ImDrawListPtr dl, Vector2 center, float size, Ailment a, float t)
     {
         var v = new Vg(dl, center, size / 24);
@@ -200,7 +191,6 @@ internal static partial class AbilityPainter
         }
     }
 
-    /// <summary>El dibujo del centro del icono.</summary>
     public static void Glyph(Vg v, SkillArt art, uint tint, float t)
     {
         switch (art)
@@ -441,7 +431,6 @@ internal static partial class AbilityPainter
             case SkillArt.Beast:
                 if (tint == C(236, 104, 96))
                 {
-                    // Tres zarpazos.
                     for (var i = -1; i <= 1; i++)
                     {
                         var c = v.At(new Vector2(i * 9, 0), 0.5f);
@@ -479,9 +468,6 @@ internal static partial class AbilityPainter
         }
     }
 
-    // ---------------- Órdenes ----------------
-
-    /// <summary>Icono de una orden: atacar, defender, poción o éter.</summary>
     public static void Order(ImDrawListPtr dl, Vector2 min, float size, Command c, float t, bool on = true)
     {
         var tint = c switch { Command.Attack => C(236, 104, 96), Command.Defend => C(98, 156, 236), Command.Potion => C(126, 208, 112), _ => C(120, 130, 240) };
@@ -507,7 +493,6 @@ internal static partial class AbilityPainter
             Craft.Round(new Vg(dl, min, size / 44), 1, 1, 43, 43, 9, C(62, 56, 70, 130));
     }
 
-    /// <summary>Emblema pequeño de un elemento, para debilidades y resistencias.</summary>
     public static void Gem(ImDrawListPtr dl, Vector2 center, float size, Element e, float t)
     {
         var v = new Vg(dl, center, size / 40);

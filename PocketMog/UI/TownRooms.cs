@@ -6,33 +6,26 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Algo de una habitación con lo que se puede hacer algo: (X, Y) es donde se planta el moogle; medio ancho y alto, lo que ocupa.</summary>
 public sealed record RoomSpot(string Id, float X, float Y, float Half, float Height, float Base = 250);
 
-/// <summary>Un mueble (o su dueño) que no se atraviesa: de qué X a qué X y hasta dónde llega hacia delante. Detrás no hay paso.</summary>
 public readonly record struct RoomSolid(float X0, float X1, float Front);
 
-/// <summary>Una habitación por dentro. Mide <see cref="Width"/> × 400; el suelo empieza en <see cref="Floor"/>.</summary>
 public sealed record TownRoom(string Id, float Width, Vector2 Host, RoomSpot[] Spots)
 {
     public const float Height = 400;
     public const float Floor = 236;
 
-    /// <summary>Hasta dónde se puede andar.</summary>
     public const float Top = 280;
     public const float Bottom = 386;
 
-    /// <summary>Por dónde se entra: abajo, en el felpudo (o en un lado, en las salas del museo).</summary>
     public Vector2 Entry { get; init; } = new(Width / 2, 372);
 
     private Vector2[]? guests;
 
-    /// <summary>Donde se ponen las visitas: sin tapar al dueño, la salida ni los muebles que se usan.</summary>
     public Vector2[] Guests => guests ??= FindGuests();
 
     private Vector2[] FindGuests()
     {
-        // El sitio libre más apartado de los demás, tres veces.
         var found = new List<Vector2>();
         while (found.Count < 3)
         {
@@ -61,15 +54,12 @@ public sealed record TownRoom(string Id, float Width, Vector2 Host, RoomSpot[] S
         return found.ToArray();
     }
 
-    /// <summary>Al salir se vuelve a esta habitación (nulo: a la calle).</summary>
     public string? Back { get; init; }
 
-    /// <summary>Lo que hay en medio, ya con sitio para el cuerpo.</summary>
     public RoomSolid[] Solids { get; init; } = Array.Empty<RoomSolid>();
 
     public bool Free(Vector2 p)
     {
-        // Con un pelo de margen: pegado a la pared también se puede estar.
         const float hair = 0.02f;
         if (p.X < 26 - hair || p.X > Width - 26 + hair || p.Y < Top - hair || p.Y > Bottom + hair)
             return false;
@@ -82,7 +72,6 @@ public sealed record TownRoom(string Id, float Width, Vector2 Host, RoomSpot[] S
         return true;
     }
 
-    /// <summary>El sitio pisable más cercano: dentro de la sala y por delante de lo que haya.</summary>
     public Vector2 Nearest(Vector2 p)
     {
         p = new Vector2(Math.Clamp(p.X, 26, Width - 26), Math.Clamp(p.Y, Top, Bottom));
@@ -107,7 +96,6 @@ public sealed record TownRoom(string Id, float Width, Vector2 Host, RoomSpot[] S
         return true;
     }
 
-    /// <summary>El camino más corto de un punto a otro, doblando las esquinas de los muebles (sin contar el de salida).</summary>
     public List<Vector2> Path(Vector2 from, Vector2 to)
     {
         (from, to) = (Nearest(from), Nearest(to));
@@ -160,7 +148,6 @@ public sealed record TownRoom(string Id, float Width, Vector2 Host, RoomSpot[] S
 
 public static class TownRooms
 {
-    /// <summary>Ancho de cada colección en las salas del museo.</summary>
     public const float SetWidth = 250;
 
     public static string WingRoom(MuseumWing wing) => "museum_" + wing.ToString().ToLowerInvariant();
@@ -176,7 +163,6 @@ public static class TownRooms
         return null;
     }
 
-    /// <summary>Dónde martillea Mogferro, junto a su yunque.</summary>
     private static readonly Vector2 ForgeHost = new(306, 286);
 
     private static readonly Dictionary<string, TownRoom> Rooms = Make().ToDictionary(r => r.Id);
@@ -185,10 +171,8 @@ public static class TownRooms
 
     public static bool Exists(string id) => Rooms.ContainsKey(id);
 
-    /// <summary>El mostrador: tapa el paso hasta la pared, con el dueño detrás.</summary>
     private static RoomSolid Counter(Vector2 host, float half) => new(host.X - half - 20, host.X + half + 20, host.Y + 33);
 
-    /// <summary>El dueño, cuando no tiene mostrador.</summary>
     private static RoomSolid Person(Vector2 host) => new(host.X - 36, host.X + 36, host.Y + 14);
 
     private static IEnumerable<TownRoom> Make()
@@ -199,7 +183,6 @@ public static class TownRooms
         yield return new TownRoom("hall", 680, new Vector2(340, 262), new RoomSpot[] { new("serve", 340, 300, 84, 92), new("shelf", 590, 284, 66, 150) }) { Solids = new[] { Counter(new(340, 262), 88) } };
         yield return new TownRoom("forge", 910, ForgeHost, new RoomSpot[] { new("serve", 366, 312, 40, 66, 294), new("shelf", 590, 284, 66, 150), new("stock", 786, 290, 100, 190, 262) })
         {
-            // Mogferro, el yunque y el barril de templar.
             Solids = new[] { Person(ForgeHost), new RoomSolid(312, 420, 308), new RoomSolid(438, 502, 288) },
         };
         yield return new TownRoom("museum", 760, new Vector2(380, 264), new RoomSpot[]
@@ -208,20 +191,17 @@ public static class TownRooms
             new("wing_fish", 88, 278, 42, 120), new("wing_bugs", 206, 278, 42, 120), new("wing_treasures", 554, 278, 42, 120), new("wing_crops", 672, 278, 42, 120),
         }) { Solids = new[] { Counter(new(380, 264), 76) } };
 
-        // El puesto del bazar, en plena calle: cada clase de género, en su sitio (en el orden de los apartados de la tienda).
         yield return new TownRoom("bazaar", 940, new Vector2(470, 242), new RoomSpot[]
         {
             new("home", 100, 290, 66, 150, 262), new("garden", 252, 290, 62, 140, 262), new("food", 402, 308, 34, 60, 290), new("toys", 538, 308, 34, 60, 290),
             new("adventure", 682, 290, 56, 140, 262), new("tackle", 784, 290, 42, 130, 262), new("paissa", 874, 290, 40, 100, 262),
         }) { Solids = new[] { Counter(new(470, 262), 100) } };
 
-        // El club de dentro del Gran Árbol: Avellana en su tocón, los tesoros en las baldas y la escala que sube a la copa.
         yield return new TownRoom("treehouse", 760, new Vector2(380, 262), new RoomSpot[]
         {
             new("squirrel", 380, 298, 44, 104, 288), new("shelf", 153, 286, 112, 190, 240), new("shelf2", 538, 286, 78, 190, 240), new("climb", 686, 292, 44, 230, 256),
         }) { Solids = new[] { new RoomSolid(318, 442, 296) } };
 
-        // El puerto: la cabaña de Barbamog y la caracola de Nacarina.
         yield return new TownRoom("cabin", 720, new Vector2(470, 300), new RoomSpot[] { new("gear", 112, 290, 84, 180, 240), new("banner", 340, 288, 104, OnWall), new("bunk", 616, 292, 82, 130, 262) }) { Solids = new[] { Person(new(470, 300)) } };
         yield return new TownRoom("conch", 660, new Vector2(330, 262), new RoomSpot[] { new("serve", 330, 300, 84, 92), new("bed", 112, 288, 82, 110, 258), new("jars", 560, 286, 66, 170, 246) }) { Solids = new[] { Counter(new(330, 262), 84) } };
 
@@ -243,10 +223,8 @@ public static class TownRooms
 
     private static float HostX(string id) => id switch { "moppo" or "relikupo" => 412, _ => 212 };
 
-    /// <summary>Alto de lo que cuelga de la pared, contado desde el suelo.</summary>
     public const float OnWall = 210;
 
-    /// <summary>Los tres objetos de cada casa; los que cuelgan de la pared se pueden pulsar allí arriba.</summary>
     private static RoomSpot[] HouseSpots(string id)
     {
         var wall = id switch { "pukla" => "13", "mogtaro" or "pomkin" => "1", "moppo" => "2", "kupalo" or "momimo" => "3", _ => string.Empty };

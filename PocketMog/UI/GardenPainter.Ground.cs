@@ -4,7 +4,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El suelo del huerto: los bancales, la valla del fondo y el camino.</summary>
 public static partial class GardenPainter
 {
     private static readonly uint GrassLight = Vg.Col(156, 212, 112);
@@ -14,10 +13,8 @@ public static partial class GardenPainter
 
     internal static float Rnd(int i, int k = 0) => ScenePainter.Rnd(i, k);
 
-    /// <summary>De 0 (día) a 1 (noche): cuánto se encienden las ventanas.</summary>
     private static float Dark => 1 - ScenePainter.LightAt(ScenePainter.Hour).Item1;
 
-    /// <summary>Mata de hierba de cinco briznas.</summary>
     private static void Tuft(Vg v, float x, float y, float s, float t, int seed = 0, uint col = 0)
     {
         col = col == 0 ? GrassDark : col;
@@ -29,7 +26,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Hojita con sombra y nervio, para hiedras y ramas.</summary>
     internal static void Sprig(Vg v, float x, float y, float len, float angle, uint col)
     {
         var (s, c) = MathF.SinCos(angle);
@@ -37,7 +33,6 @@ public static partial class GardenPainter
         if (len * v.Scale < 16)
             return;
 
-        // Los nervios que salen del central y la luz de media hoja.
         Vector2 On(float k, float side) => new(x + (c * len * k) - (s * len * side), y + (s * len * k) + (c * len * side));
         for (var i = 0; i < 3; i++)
         {
@@ -52,9 +47,6 @@ public static partial class GardenPainter
 
     private static uint L => MogPainter.Line;
 
-    // ---------------- Bancales ----------------
-
-    /// <summary>Una parcela centrada en el origen (ancho <paramref name="w"/>, alto <paramref name="h"/>): bancal de tablas con sus surcos.</summary>
     public static void Soil(Vg v, float w, float h, PlotData? p, bool locked, bool hover, float t)
     {
         var (x0, y0, x1, y1) = (-w / 2, -h / 2, w / 2, h / 2);
@@ -68,7 +60,6 @@ public static partial class GardenPainter
         var soil = Vg.Mix(Vg.Col(172, 124, 84), Vg.Col(98, 66, 48), wet);
         Craft.Round(v, x0 - 4, y0 + 2, x1 + 4, y1 + 5.4f, 5, Vg.Col(40, 60, 34, 70));
 
-        // Tablas: el canto de delante, más oscuro, y el borde de arriba.
         Craft.Round(v, x0 - 2.6f, y0 - 1.8f, x1 + 2.6f, y1 + 4, 3.6f, Vg.Darken(Plank, 0.24f), L, 1.3f);
         Craft.Round(v, x0 - 1.9f, y0 - 1.2f, x1 + 1.9f, y1 + 0.6f, 3.2f, Plank);
         v.Line(x0 + 2, y0 - 0.5f, x1 - 2, y0 - 0.5f, Vg.Lighten(Plank, 0.34f), 0.8f);
@@ -81,7 +72,6 @@ public static partial class GardenPainter
             v.Circle(x + 1.6f, y1 + 2.2f, 0.5f, Vg.Col(236, 214, 184));
         }
 
-        // Tierra, con la sombra que echa la tabla de atrás.
         Craft.Round(v, x0 + 1, y0 + 1, x1 - 1, y1 - 1.6f, 2.8f, Vg.Darken(soil, 0.4f), Vg.Mix(L, soil, 0.3f), 1);
         Craft.Round(v, x0 + 1.6f, y0 + 2.8f, x1 - 1.6f, y1 - 2, 2.6f, soil);
         for (var row = 0; row < 3; row++)
@@ -96,7 +86,6 @@ public static partial class GardenPainter
             }
         }
 
-        // Mojada brilla; seca se agrieta.
         if (wet > 0.55f)
         {
             for (var i = 0; i < 5; i++)
@@ -120,7 +109,6 @@ public static partial class GardenPainter
         if (p is { Empty: false } && FertilizerCatalog.On(p) is { } feed)
             Granules(v, w, h, feed, t);
 
-        // Hierba que asoma por las esquinas.
         Tuft(v, x0 - 2.4f, y1 + 5, 0.55f, t, 1);
         Tuft(v, x1 + 1.6f, y1 + 5, 0.62f, t, 4);
         if (hover)
@@ -145,7 +133,6 @@ public static partial class GardenPainter
         return pts;
     }
 
-    /// <summary>Bolitas de abono repartidas por los surcos, del color del saco.</summary>
     private static void Granules(Vg v, float w, float h, FertilizerDef feed, float t)
     {
         var basic = feed == FertilizerCatalog.Basic;
@@ -167,7 +154,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Terreno sin abrir: hierbajos, cuatro estacas con su cuerda y un candado.</summary>
     private static void Fallow(Vg v, float w, float h, float t)
     {
         var (x0, y0, x1, y1) = (-w / 2, -h / 2, w / 2, h / 2);
@@ -205,7 +191,6 @@ public static partial class GardenPainter
         Padlock(v, 0, 0.4f);
     }
 
-    /// <summary>Candado dorado con su ojo de cerradura.</summary>
     private static void Padlock(Vg v, float x, float y)
     {
         v.Arc(x, y - 1.6f, 3, 3.6f, MathF.PI, MathF.Tau, L, 2.6f);
@@ -224,9 +209,6 @@ public static partial class GardenPainter
         v.Rect(x - 5, y - 3, x + 5, y + 4, col);
     }
 
-    // ---------------- Vallas ----------------
-
-    /// <summary>La valla de atrás, de <paramref name="x0"/> a <paramref name="x1"/> con la base en <paramref name="y"/>.</summary>
     public static void Fence(Vg v, string? id, float x0, float x1, float y, float t, bool glow = true)
     {
         if (id == null)
@@ -257,7 +239,6 @@ public static partial class GardenPainter
                 break;
         }
 
-        // Hierba al pie, para que no parezca flotar.
         var i = 0;
         for (var x = x0 + 5; x < x1; x += 13, i++)
             Tuft(v, x + (Rnd(i, 61) * 6), y + 2, 0.42f + (Rnd(i, 62) * 0.34f), t, i, i % 3 == 0 ? GrassLight : GrassDark);
@@ -292,7 +273,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Enredadera con florecillas que sube por un poste.</summary>
     private static void Creeper(Vg v, float x, float y, int seed)
     {
         var green = Vg.Col(112, 178, 92);
@@ -330,7 +310,6 @@ public static partial class GardenPainter
             v.Circle(x, y - 6.3f, 0.6f, line);
             if (i % 5 == 2)
             {
-                // Rosal que se enreda entre dos tablas.
                 var g = Vg.Col(104, 168, 92);
                 v.Curve(x - 6, y, x + 8, y - 6, x + 2, y - 15, Vg.Darken(g, 0.34f), 1.3f);
                 v.Curve(x + 2, y - 15, x + 6, y - 21, x + 13, y - 17, Vg.Darken(g, 0.34f), 1.3f);
@@ -345,7 +324,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Rosa redonda con la espiral de pétalos.</summary>
     private static void Rose(Vg v, float x, float y, float r, uint col)
     {
         v.Circle(x, y, r, Vg.Darken(col, 0.18f), L, 0.9f);
@@ -355,7 +333,6 @@ public static partial class GardenPainter
         v.Arc(x, y, r * 0.72f, r * 0.72f, 3.3f, 5, Vg.Lighten(col, 0.6f), 0.7f);
     }
 
-    /// <summary>Tulipán de tres picos con la base en (x, y).</summary>
     private static void Tulip(Vg v, float x, float y, float k, uint col)
     {
         ReadOnlySpan<Vector2> p = [new(x - (0.9f * k), y), new(x - (2.1f * k), y - (1.6f * k)), new(x - (2 * k), y - (4.2f * k)), new(x - (0.9f * k), y - (3 * k)), new(x, y - (4.8f * k)), new(x + (0.9f * k), y - (3 * k)), new(x + (2 * k), y - (4.2f * k)), new(x + (2.1f * k), y - (1.6f * k)), new(x + (0.9f * k), y)];
@@ -429,7 +406,6 @@ public static partial class GardenPainter
             }
         }
 
-        // Losas de arriba con musgo que cuelga y alguna flor.
         var j = 0;
         for (var x = x0; x < x1; x += 25, j++)
         {
@@ -483,7 +459,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Punta de cristal tallada con la base en (x, y).</summary>
     private static void Shard(Vg v, float x, float y, float h, float turn, uint col)
     {
         var s = v.At(new Vector2(x, y), turn);
@@ -494,7 +469,6 @@ public static partial class GardenPainter
         s.Line(-w * 0.34f, -h * 0.4f, -w * 0.28f, -h * 0.12f, Vg.Lighten(col, 0.6f), 0.8f);
     }
 
-    /// <summary>Pompón mullido con brillo.</summary>
     private static void Pom(Vg v, float x, float y, float r, uint col, float thick = 1)
     {
         MogPainter.Fuzz(v, x, y, r * 0.86f, r * 0.86f, 9, r * 0.24f, x * 0.1f, Vg.Darken(col, 0.18f), L, thick);
@@ -510,7 +484,6 @@ public static partial class GardenPainter
         v.Rect(x0, y - 12.2f, x1, y - 10.2f, cream);
         for (var x = x0 + 4; x < x1; x += 32)
         {
-            // Cordón con bolitas colgando de poste a poste.
             v.Curve(x, y - 17, x + 16, y - 11, x + 32, y - 17, Vg.Col(226, 98, 124), 1.1f);
             for (var i = 1; i < 6; i++)
             {
@@ -579,9 +552,6 @@ public static partial class GardenPainter
         }
     }
 
-    // ---------------- Caminos ----------------
-
-    /// <summary>El camino entre las dos filas de parcelas.</summary>
     public static void Path(Vg v, string? id, float x0, float x1, float y0, float y1, float t)
     {
         if (id == null)
@@ -626,7 +596,6 @@ public static partial class GardenPainter
         var h = y1 - y0;
         Craft.Round(v, x0 - 2, y0, x1 + 2, y1, 8, Vg.Darken(dirt, 0.26f), Vg.Mix(L, dirt, 0.45f), 1.1f);
         Craft.Round(v, x0, y0 + 1.6f, x1, y1 - 0.8f, 7, dirt);
-        // Rodadas de carretilla.
         foreach (var k in new[] { 0.3f, 0.7f })
         {
             v.Line(x0 + 6, y0 + (h * k), x1 - 6, y0 + (h * k), Vg.Darken(dirt, 0.12f), 3);
@@ -644,7 +613,6 @@ public static partial class GardenPainter
                 v.Ellipse(x, y, 1.5f, 0.7f, i % 2 == 0 ? Vg.Darken(dirt, 0.2f) : Vg.Lighten(dirt, 0.26f));
         }
 
-        // Pisaditas de moogle.
         for (var i = 0; i < (x1 - x0) / 46; i++)
         {
             var (x, y) = (x0 + 26 + (i * 46), y0 + (h * 0.5f) + (i % 2 == 0 ? -1.6f : 1.6f));
@@ -731,7 +699,6 @@ public static partial class GardenPainter
                 var col = petals[(i + (side * 2)) % 6];
                 if (i % 4 == 2)
                 {
-                    // Tulipán.
                     Tulip(v, x + sway, top + 1.2f, 1.15f, col);
                 }
                 else
@@ -779,7 +746,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Destello de cuatro puntas.</summary>
     internal static void Glint(Vg v, float x, float y, float r, uint col)
     {
         v.Poly(new Vector2[] { new(x - r, y), new(x, y - (r * 0.16f)), new(x + r, y), new(x, y + (r * 0.16f)) }, col);

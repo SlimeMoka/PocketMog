@@ -6,10 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Surf en la playa: la tabla resbala sola por las olas. Manteniendo pulsado el moogle se agacha y pesa más; soltando, sale volando.
-/// Hay que agacharse en las bajadas y soltar en las subidas: cuanto mejor se cae, más se corre. Tres caídas perfectas seguidas y brilla.
-/// </summary>
 internal sealed class SurfGame : SoloGame
 {
     private const float Total = 55, Slow = 125, Top = 430, BuoyEvery = 1500, Glow = 5;
@@ -69,10 +65,7 @@ internal sealed class SurfGame : SoloGame
 
     public override string Hint => glow > 0 ? T("surf.glow") : T("surf.hint");
 
-    /// <summary>Lo que ve un jugador, para las pruebas: si va por el agua, si baja y la cuesta de debajo y de un poco más allá.</summary>
     public (bool Grounded, float Vy, float Slope, float Ahead) Look => (grounded, vel.Y, Slope(pos.X), Slope(pos.X + (vel.X * 0.12f)));
-
-    // ---------------- Las olas ----------------
 
     private void Extend(float to)
     {
@@ -86,7 +79,6 @@ internal sealed class SurfGame : SoloGame
                 continue;
             if (!up)
             {
-                // Bajada: unas veces las conchas van pegadas al agua y otras hacen un arco por encima del valle, para el que vuele.
                 var roll = H.Rng.NextDouble();
                 for (var i = 0; i < 3 && roll < 0.3; i++)
                 {
@@ -147,8 +139,6 @@ internal sealed class SurfGame : SoloGame
         return (b.Y - a.Y) * 0.5f * MathF.PI * MathF.Sin(k * MathF.PI) / (b.X - a.X);
     }
 
-    // ---------------- Reglas ----------------
-
     public override void Update(float dt, in GameInput input)
     {
         clock += dt;
@@ -192,7 +182,6 @@ internal sealed class SurfGame : SoloGame
                 air = 0;
                 grounded = true;
 
-                // Agacharse cuesta arriba frena, y bajar de pie apenas coge velocidad: hay que hacer cada cosa a su tiempo.
                 var speed = vel.Length() * MathF.Exp(-d * (held && tangent.Y > 0.12f ? 5f : !held && tangent.Y < -0.12f ? 2.6f : 0.08f));
                 var want = Math.Clamp(speed, Slow, glow > 0 ? Top * 1.12f : Top);
                 vel = Vector2.Normalize(vel.X < 1 ? tangent : vel) * (speed < want ? speed + Math.Min(want - speed, 1600 * d) : want);
@@ -210,7 +199,6 @@ internal sealed class SurfGame : SoloGame
             Fx.Add(BitShape.Drop, Spot + new Vector2(-16, 0), new Vector2(-H.Dice(30, 90), -H.Dice(30, 90)), 0.5f, Vg.Col(236, 252, 255), H.Dice(2, 4), 260);
     }
 
-    /// <summary>Vuelve al agua: si cae siguiendo la cuesta, perfecto; de plano, se frena y se acaba la racha.</summary>
     private void Land(float hit, Vector2 tangent)
     {
         longest = Math.Max(longest, air);
@@ -273,7 +261,6 @@ internal sealed class SurfGame : SoloGame
                     H.Note(8);
                     break;
                 case What.Jelly when MathF.Abs(o.At.X - pos.X) < 17 && pos.Y - o.At.Y is > -24 and < 15 && glow <= 0 && hurt <= 0:
-                    // De un toque, a rodar: brillando se pasa por encima.
                     hurt = 1.3f;
                     combo = 0;
                     vel *= 0.45f;
@@ -318,8 +305,6 @@ internal sealed class SurfGame : SoloGame
         parts.Add(new HudPart(v => ScenePainter.WaveMark(v), "x" + combo, combo >= 2 ? Vg.Col(255, 226, 120) : 0));
     }
 
-    // ---------------- Dibujo ----------------
-
     private float ShoreY => H.Low - 62;
 
     private Vector2 Screen(Vector2 p) => new((W * 0.27f) + p.X - pos.X, ShoreY - (p.Y - camY));
@@ -338,7 +323,6 @@ internal sealed class SurfGame : SoloGame
             v.Line(x, ShoreY - 88 + (camY * 0.35f) + (i % 3 * 6), x + 16 + (i % 2 * 12), ShoreY - 88 + (camY * 0.35f) + (i % 3 * 6), Vg.Col(255, 255, 255, 150), 1.6f);
         }
 
-        // Olas de detrás, cada una a su paso.
         GameArt.Ground(v, W, x => ShoreY - 60 + (camY * 0.5f) + (MathF.Sin((x + (scroll * 0.3f)) * 0.021f) * 13), 350, Vg.Col(92, 172, 214), Vg.Col(196, 234, 246), 2);
         GameArt.Ground(v, W, x => ShoreY - 34 + (camY * 0.7f) + (MathF.Sin(((x + (scroll * 0.55f)) * 0.026f) + 2) * 15), 350, Vg.Col(68, 152, 204), Vg.Col(178, 226, 244), 2.2f);
 
@@ -359,7 +343,6 @@ internal sealed class SurfGame : SoloGame
 
         Rider(v.At(Spot, tilt), H.Look, t);
 
-        // La ola por la que se va, con su espuma y sus vetas de luz.
         float Crest(float x) => ShoreY + camY - Height(x - (W * 0.27f) + pos.X);
         GameArt.Ground(v, W, x => Crest(x) + 1, 350, Vg.Col(48, 158, 200), Craft.White, 5);
         GameArt.Ground(v, W, x => Crest(x) + 7 + (MathF.Sin((x + scroll) * 0.09f) * 1.6f), 350, Vg.Col(42, 140, 190), Vg.Col(150, 224, 240), 1.8f);
@@ -375,7 +358,6 @@ internal sealed class SurfGame : SoloGame
         }
     }
 
-    /// <summary>El cielo de la playa, con su sol, sus nubes y sus islas al fondo.</summary>
     private static void Sky(Vg v, float w, float sea, float t, float scroll)
     {
         GameArt.Grad(v, -12, -20, w + 12, sea, Vg.Col(98, 188, 238), Vg.Col(236, 246, 226));
@@ -404,7 +386,6 @@ internal sealed class SurfGame : SoloGame
             v.Curve(x, y, x + 4, y - 5, x + 9, y - flap, Vg.Col(84, 96, 130), 2);
         }
 
-        // Las islas: palmeras, su arena y su sombra en el agua.
         for (var i = 0; i < 2; i++)
         {
             var x = ((((i * w * 0.62f) + 120 - (scroll * 0.08f)) % (w + 220)) + w + 220) % (w + 220) - 110;
@@ -441,7 +422,6 @@ internal sealed class SurfGame : SoloGame
         }
     }
 
-    /// <summary>El moogle en su tabla. El origen, donde la tabla toca el agua; la proa, hacia la derecha.</summary>
     private void Rider(Vg v, MogLook look, float t)
     {
         if (glow > 0)
@@ -490,7 +470,6 @@ internal sealed class SurfGame : SoloGame
         }
     }
 
-    /// <summary>Una medusa con malas pulgas.</summary>
     private static void Jelly(Vg v, float t)
     {
         var col = Vg.Col(222, 136, 214);
@@ -521,8 +500,6 @@ internal sealed class SurfGame : SoloGame
         v.Circle(0, -45, 2.6f, Craft.Gold, Craft.L, 1.2f);
         v.Curve(-8, 2, -7, -10, -3.6f, -20, Vg.Col(255, 255, 255, 150), 2);
     }
-
-    // ---------------- La portada ----------------
 
     public static void Banner(Vg v, float w, MogLook look, bool lit, float t)
     {

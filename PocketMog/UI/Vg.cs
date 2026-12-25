@@ -4,10 +4,6 @@ using Dalamud.Bindings.ImGui;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Dibujo vectorial sencillo sobre una lista de dibujo de ImGui, con su propio sistema de
-/// coordenadas: origen, escala, estiramiento (para el «squash») y giro.
-/// </summary>
 public partial struct Vg
 {
     public ImDrawListPtr Dl;
@@ -15,10 +11,8 @@ public partial struct Vg
     public float Scale;
     public Vector2 Stretch;
 
-    /// <summary>Sin volumen: suelos, caminos, soles, resplandores y todo lo que no es un bulto.</summary>
     public bool Flat;
 
-    /// <summary>Acabado de ilustración: contornos finos del color de cada cosa y un toque de luz en lo redondo. Los moogles llevan el suyo.</summary>
     public bool Rich;
     private float cos;
     private float sin;
@@ -44,7 +38,6 @@ public partial struct Vg
         }
     }
 
-    /// <summary>El mismo lienzo, con el origen en un punto del dibujo, girado <paramref name="turn"/> más y a otra escala.</summary>
     public readonly Vg At(Vector2 p, float turn = 0, float scale = 1)
     {
         var v = this;
@@ -55,7 +48,6 @@ public partial struct Vg
         return v;
     }
 
-    /// <summary>Punto local → pantalla.</summary>
     public readonly Vector2 P(float x, float y)
     {
         x *= Stretch.X;
@@ -73,7 +65,6 @@ public partial struct Vg
 
     public static uint WithAlpha(uint col, float alpha) => (col & 0x00FFFFFF) | ((uint)(Math.Clamp(alpha, 0, 1) * ((col >> 24) & 0xFF)) << 24);
 
-    /// <summary>Mezcla dos colores (t = 0 → a, 1 → b).</summary>
     public static uint Mix(uint a, uint b, float t)
     {
         t = Math.Clamp(t, 0, 1);
@@ -81,7 +72,6 @@ public partial struct Vg
         return (uint)(Ch(0) | (Ch(8) << 8) | (Ch(16) << 16) | (Ch(24) << 24));
     }
 
-    /// <summary>Oscurece sin apagar el color: las sombras tiran a violeta.</summary>
     public static uint Darken(uint c, float f)
     {
         f = Math.Clamp(f, 0, 1);
@@ -109,18 +99,14 @@ public partial struct Vg
         return Col((int)(r * 255), (int)(g * 255), (int)(b * 255), a);
     }
 
-    // ---------------- Formas ----------------
-
     public readonly void Ellipse(float cx, float cy, float rx, float ry, uint fill, uint stroke = 0, float thick = 1.6f)
     {
-        // Lo que apenas ocupa unos píxeles se dibuja con menos puntos: no se nota y las listas de miniaturas pesan la mitad.
         var px = (MathF.Abs(rx) + MathF.Abs(ry)) * Scale * 0.5f;
         if (px < 0.2f || Hidden(P(cx, cy), (MathF.Max(MathF.Abs(rx), MathF.Abs(ry)) * Wide) + W(thick)))
             return;
         var n = px < 1.2f ? 6 : px < 2.4f ? 8 : px < 4.5f ? 10 : Math.Clamp((int)px, 12, 48);
         if (Fine && px >= ((stroke >> 24) == 0 && (fill >> 24) < 150 ? 2.6f : 3.4f))
         {
-            // Lo translúcido sin borde son luces, sombras y brillos: se deshacen en vez de recortarse.
             if (!Flat && (stroke >> 24) == 0 && (fill >> 24) is > 0 and < 150)
             {
                 Soft(cx, cy, rx * 1.2f, ry * 1.2f, fill, 1, 0.28f);
@@ -171,7 +157,6 @@ public partial struct Vg
 
     public readonly void Circle(float cx, float cy, float r, uint fill, uint stroke = 0, float thick = 1.6f) => Ellipse(cx, cy, r, r, fill, stroke, thick);
 
-    /// <summary>Polígono convexo.</summary>
     public readonly void Poly(ReadOnlySpan<Vector2> pts, uint fill, uint stroke = 0, float thick = 1.6f)
     {
         if (Beyond(pts, thick))
@@ -210,7 +195,6 @@ public partial struct Vg
         return Hidden(lo - new Vector2(W(thick)), hi + new Vector2(W(thick)));
     }
 
-    /// <summary>Lo que ocupa una forma en pantalla, de lado a lado, entre dos.</summary>
     private readonly float Reach(ReadOnlySpan<Vector2> pts)
     {
         var (lo, hi) = (new Vector2(float.MaxValue), new Vector2(float.MinValue));
@@ -224,7 +208,6 @@ public partial struct Vg
         return MathF.Sqrt(MathF.Max(0, d.X * d.Y)) * Scale * 0.5f;
     }
 
-    /// <summary>Pasa los puntos a pantalla y se salta los que caen casi encima del anterior (en miniaturas sobran más de la mitad).</summary>
     private readonly int Thin(ReadOnlySpan<Vector2> pts, Span<Vector2> to)
     {
         var n = 0;
@@ -239,14 +222,12 @@ public partial struct Vg
         return n;
     }
 
-    /// <summary>Polígono en estrella alrededor de <paramref name="center"/> (vale para formas cóncavas como las alas).</summary>
     public readonly void Fan(Vector2 center, ReadOnlySpan<Vector2> pts, uint fill, uint stroke = 0, float thick = 1.6f)
     {
         if (Beyond(pts, thick))
             return;
         if ((fill >> 24) != 0)
         {
-            // Sin suavizar cada triángulo: si no, se ven rayitas donde se juntan. El borde se suaviza aparte.
             var c = P(center);
             var flags = Dl.Flags;
             Dl.Flags = flags & ~ImDrawListFlags.AntiAliasedFill;
@@ -337,7 +318,6 @@ public partial struct Vg
         {
             if (Rich)
             {
-                // Las puntas, redondas.
                 Dl.AddCircleFilled(a, (w * 0.5f) - 0.2f, col);
                 Dl.AddCircleFilled(b, (w * 0.5f) - 0.2f, col);
             }
@@ -350,7 +330,6 @@ public partial struct Vg
             Dl.AddBezierQuadratic(a, c, b, col, w);
     }
 
-    /// <summary>Arco de elipse (ángulos en radianes, 0 = derecha, sentido horario en pantalla).</summary>
     public readonly void Arc(float cx, float cy, float rx, float ry, float a0, float a1, uint col, float thick = 1.6f)
     {
         if (Hidden(P(cx, cy), (MathF.Max(MathF.Abs(rx), MathF.Abs(ry)) * Wide) + W(thick)))
@@ -365,7 +344,6 @@ public partial struct Vg
         Dl.PathStroke(col, ImDrawFlags.None, W(thick));
     }
 
-    /// <summary>Corazón centrado en (x, y).</summary>
     public readonly void Heart(float x, float y, float r, uint fill)
     {
         Span<Vector2> pts = stackalloc Vector2[r * Scale < 4 ? 14 : 26];
@@ -378,7 +356,6 @@ public partial struct Vg
         Fan(new Vector2(x, y), pts, fill);
     }
 
-    /// <summary>Estrella de cinco puntas.</summary>
     public readonly void Star(float x, float y, float r, uint fill, float rot = 0)
     {
         Span<Vector2> pts = stackalloc Vector2[10];

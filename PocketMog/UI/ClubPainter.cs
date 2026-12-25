@@ -4,12 +4,10 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Los diez tesoros del Club del Gran Árbol, su ardilla y las constelaciones del atlas.</summary>
 internal static class ClubPainter
 {
     private static readonly uint L = Craft.L;
 
-    /// <summary>Un tesoro en una caja de 44 × 44, con el centro en el origen y los pies en y = 21.</summary>
     public static void Treasure(Vg v, string id, float t)
     {
         Craft.Shadow(v, 0, 21, 16, 3);
@@ -17,7 +15,6 @@ internal static class ClubPainter
         {
             case "jar":
             {
-                // El bote de conchas.
                 var glass = Vg.Col(176, 222, 236, 120);
                 v.Fan(new Vector2(0, 6), Craft.Soft(new(-13, 20), new(-14.6f, 2), new(-9, -9), new(9, -9), new(14.6f, 2), new(13, 20)), Vg.Col(226, 246, 252, 150), L, 1.7f);
                 ReadOnlySpan<(float X, float Y, float R, uint Col)> bits =
@@ -38,7 +35,6 @@ internal static class ClubPainter
 
             case "flag":
             {
-                // La bandera del castillo, clavada en su montoncito.
                 v.Fan(new Vector2(0, 18), Craft.Soft(new(-16, 21), new(-9, 14), new(0, 11), new(9, 14), new(16, 21)), Vg.Col(240, 206, 142), Vg.Col(150, 108, 60), 1.5f);
                 v.Line(-7, 15, -7, -19, L, 4);
                 v.Line(-7, 15, -7, -19, Craft.Oak, 2.2f);
@@ -60,7 +56,6 @@ internal static class ClubPainter
 
             case "fluff":
             {
-                // Un diente de león eterno, bajo su campana.
                 Craft.Wood(v, -15, 15, 15, 21, Craft.Walnut, 2.4f, false, 1.5f);
                 v.Curve(0, 15, 1, 4, 0, -4, Vg.Col(98, 164, 84), 2);
                 MogPainter.Leaf(v.At(new Vector2(0, 14), -0.9f), new Vector2(0, -9), 2.6f, Vg.Col(120, 184, 98), Vg.Col(60, 110, 62));
@@ -88,7 +83,6 @@ internal static class ClubPainter
 
             case "horn":
             {
-                // La caracolita del eco, en su cojín.
                 Craft.Pillow(v.At(new Vector2(0, 16)), 0, 0, 32, 11, Vg.Col(120, 134, 206), Craft.Gold);
                 var c = Vg.Col(255, 226, 206);
                 var h = v.At(new Vector2(-1, 1), -0.2f);
@@ -111,7 +105,6 @@ internal static class ClubPainter
                 break;
             case "acorn":
             {
-                // La bellota de oro de la copa.
                 Craft.Wood(v, -11, 14, 11, 21, Craft.Walnut, 2, false, 1.4f);
                 v.Soft(0, -1, 20, 20, Vg.Col(255, 226, 120), 0.4f, 0.1f);
                 v.Fan(new Vector2(0, 2), Craft.Soft(new(-10, -4), new(-9, 7), new(0, 16), new(9, 7), new(10, -4)), Craft.Gold, L, 1.8f);
@@ -130,7 +123,6 @@ internal static class ClubPainter
 
             case "chart":
             {
-                // El mapa del cielo, medio desenrollado.
                 var blue = Vg.Col(66, 84, 146);
                 v.Poly(new Vector2[] { new(-15, -14), new(15, -14), new(15, 15), new(-15, 15) }, blue, L, 1.6f);
                 var f = SkyCatalog.All[0];
@@ -149,7 +141,6 @@ internal static class ClubPainter
 
             case "globe":
             {
-                // La esfera celeste, que gira.
                 Craft.Wood(v, -10, 16, 10, 21, Craft.Walnut, 1.6f, false, 1.4f);
                 v.Line(0, 17, 0, 12, L, 4);
                 v.Arc(0, -3, 16.6f, 16.6f, -0.5f, MathF.PI + 0.5f, L, 4.2f);
@@ -175,7 +166,6 @@ internal static class ClubPainter
 
             default:
             {
-                // La copa del club, con sus cuatro gemas.
                 var gold = Craft.Gold;
                 Craft.Block(v, -10, 15, 10, 21, 1.6f, Craft.Walnut, 1.5f);
                 v.Fan(new Vector2(0, 12), Craft.Soft(new(-6, 15), new(-2.4f, 9), new(-2, 4), new(2, 4), new(2.4f, 9), new(6, 15)), gold, L, 1.6f);
@@ -196,7 +186,6 @@ internal static class ClubPainter
         }
     }
 
-    /// <summary>El hueco de lo que falta: su peana vacía y un papelito con una interrogación.</summary>
     public static void Missing(Vg v, float t, float seed)
     {
         v.Ellipse(0, 19, 14, 3, Vg.Col(40, 24, 20, 70));
@@ -223,7 +212,6 @@ internal static class ClubPainter
         v.Ellipse(0, 3, 2.4f, 3.4f, Vg.Col(240, 92, 110));
     }
 
-    /// <summary>Una constelación en su caja de 100 × 80, centrada. <paramref name="lit"/>: cuánto del dibujo se ve ya unido (0-1).</summary>
     public static void Figure(Vg v, SkyFigure f, float lit, uint col, float t)
     {
         var n = f.Stars.Length;
@@ -248,7 +236,6 @@ internal static class ClubPainter
         }
     }
 
-    /// <summary>Avellana, la ardilla del club: bufanda de hojas, gorro de bellota y una cola enorme. Los pies en el origen; mide unas 88 unidades.</summary>
     public static void Squirrel(Vg v, float t, bool talk = false)
     {
         var fur = Vg.Col(206, 122, 72);
@@ -257,7 +244,6 @@ internal static class ClubPainter
         var br = MathF.Sin(t * 2) * 0.8f;
         var wag = MathF.Sin(t * 1.5f) * 0.05f;
 
-        // La cola.
         var q = v.At(new Vector2(15, -6), wag);
         q.Fan(new Vector2(22, -36), Craft.Soft(new(-6, 2), new(10, 4), new(30, -6), new(41, -28), new(37, -56), new(20, -70), new(4, -64), new(2, -52), new(12, -52), new(18, -42), new(12, -26), new(0, -14)), fur, line, 2.2f);
         q.Fan(new Vector2(26, -36), Craft.Soft(new(14, -3), new(28, -14), new(33, -32), new(28, -52), new(16, -62), new(8, -59), new(18, -52), new(24, -42), new(20, -22)), Vg.Lighten(fur, 0.24f));
@@ -265,7 +251,6 @@ internal static class ClubPainter
             q.Line(x0, y0, x1, y1, Vg.Darken(fur, 0.2f), 1.6f);
         q.Curve(24, -14, 33, -34, 22, -56, Vg.Col(255, 206, 156, 200), 3);
 
-        // El cuerpo.
         foreach (var s in new[] { -1, 1 })
         {
             v.Ellipse(s * 9.4f, -2.4f, 9, 4.4f, fur, line, 1.8f);
@@ -276,7 +261,6 @@ internal static class ClubPainter
         v.Fan(new Vector2(0, -18), Craft.Soft(new(-15, -3), new(-17, -14), new(-11, -31), new(0, -36), new(11, -31), new(17, -14), new(15, -3), new(0, -0.6f)), fur, line, 2.1f);
         v.Fan(new Vector2(0, -15), Craft.Soft(new(-9.6f, -4), new(-10.4f, -14), new(-6, -27), new(0, -30), new(6, -27), new(10.4f, -14), new(9.6f, -4), new(0, -2.4f)), pale);
 
-        // La nuez que guarda entre las manos.
         ItemPainter.Food(v.At(new Vector2(0, -17 + br), 0, 0.82f), "kupo_nut", t);
         foreach (var s in new[] { -1, 1 })
         {
@@ -285,7 +269,6 @@ internal static class ClubPainter
             v.Circle(s * 8.4f, -15 + br, 3.4f, Vg.Lighten(fur, 0.14f), line, 1.4f);
         }
 
-        // La cabeza.
         var h = v.At(new Vector2(0, -50 + (br * 0.6f)), MathF.Sin(t * 0.9f) * 0.04f);
         foreach (var s in new[] { -1, 1 })
         {
@@ -330,7 +313,6 @@ internal static class ClubPainter
 
         Craft.Round(h, -1.9f, 7.6f, 1.9f, 10.8f, 0.7f, Craft.White, line, 0.9f);
 
-        // Gorro de bellota y bufanda de hojas.
         var cap = Vg.Col(142, 96, 60);
         h.Fan(new Vector2(0, -16), Craft.Soft(new(-15, -11), new(-11, -20), new(0, -25), new(11, -20), new(15, -11), new(0, -8.4f)), cap, line, 2);
         for (var j = 0; j < 2; j++)

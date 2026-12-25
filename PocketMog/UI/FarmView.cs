@@ -12,10 +12,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// La granja por la que se pasea: animales sueltos por el prado, el campo que se trabaja casilla a casilla (a pie o con el tractor) y
-/// los edificios. Se anda como en el pueblo; con una faena elegida en la barra, se trabaja por donde se pasa.
-/// </summary>
 public sealed partial class FarmView
 {
     private const float Body = 0.8f;
@@ -27,7 +23,6 @@ public sealed partial class FarmView
 
     public FarmView(Plugin plugin) => this.plugin = plugin;
 
-    /// <summary>Lo que atiende la ventana: volver al pueblo o abrir un apartado del menú.</summary>
     public Queue<TownEvent> Events { get; } = new();
 
     public bool Big { get; set; }
@@ -49,7 +44,6 @@ public sealed partial class FarmView
     private int hoveredFrame = -10;
     private readonly ToastList toasts = new();
 
-    // El moogle y el tractor.
     private Vector2 at;
     private bool placed;
     private float face = 1;
@@ -95,13 +89,10 @@ public sealed partial class FarmView
         public bool Eating;
         public float Joy = -9;
 
-        /// <summary>Está dentro del granero.</summary>
         public bool In;
 
-        /// <summary>Va al trote (a casa, al prado o al comedero).</summary>
         public bool Hurry;
 
-        /// <summary>Cuándo lo llamó la campana.</summary>
         public float Called = -99;
     }
 
@@ -112,7 +103,6 @@ public sealed partial class FarmView
         public Vector2 At;
         public float Since;
 
-        /// <summary>Cuándo echó a volar (nulo: sigue picoteando).</summary>
         public float? Off;
         public float Dir;
     }
@@ -126,7 +116,6 @@ public sealed partial class FarmView
 
     public void Toast(string text, uint color, FontAwesomeIcon icon) => toasts.Add(text, color, icon, t);
 
-    /// <summary>Va andando hasta un sitio (desde los botones del menú).</summary>
     public void WalkTo(string place)
     {
         if (Inside)
@@ -136,7 +125,6 @@ public sealed partial class FarmView
             return;
         }
 
-        // Todo lo demás se hace a pie: primero se baja del tractor.
         if (Driving && place != "tractor")
             Mount();
         if (place is "board" or "dog" or "pond" or "hay")
@@ -145,7 +133,6 @@ public sealed partial class FarmView
         }
         else if (place is "tree" or "forage")
         {
-            // A lo que quede más cerca.
             goal = FunThings().Where(g => g.Kind == place && (place == "forage" || !Farm.Shaken((int)g.Data!))).OrderBy(g => Vector2.Distance(g.At, at)).Select(g => (Thing?)g).FirstOrDefault();
         }
         else if (place == "tractor")
@@ -161,10 +148,8 @@ public sealed partial class FarmView
             target = g.Stand;
     }
 
-    /// <summary>Recado que queda para cuando salga del granero.</summary>
     private string? errand;
 
-    /// <summary>Elige faena; la misma otra vez la suelta.</summary>
     public void Pick(FarmTool tool)
     {
         if (Inside)
@@ -185,8 +170,6 @@ public sealed partial class FarmView
         warned = t;
         Toast(text, Vg.Col(240, 140, 110), FontAwesomeIcon.ExclamationCircle);
     }
-
-    // ---------------- Animales ----------------
 
     private void MoveCritters(float dt)
     {
@@ -217,7 +200,6 @@ public sealed partial class FarmView
                 continue;
             if (Housed)
             {
-                // Anochece o llueve: todos a casa.
                 c.To = FarmMap.BarnDoor + new Vector2(0, 4);
                 c.Hurry = true;
                 c.Eating = false;
@@ -238,7 +220,6 @@ public sealed partial class FarmView
             var near = Vector2.Distance(c.At, at);
             if (goal is { Kind: "beast" } g && g.Data == c && near < 200 && !Housed)
             {
-                // Le espera y le mira.
                 if (MathF.Abs(at.X - c.At.X) > 4)
                     c.Face = MathF.Sign(at.X - c.At.X);
                 c.Wait = 1.5f;
@@ -270,7 +251,6 @@ public sealed partial class FarmView
 
             if (c.Hurry)
             {
-                // Ha llegado; si era por la campana, se pone a comer.
                 c.Hurry = false;
                 c.Eating = t - c.Called < 20;
                 c.Wait = c.Eating ? 7 + (rng.NextSingle() * 4) : 1;
@@ -306,7 +286,6 @@ public sealed partial class FarmView
         return new Vector2(600, 480);
     }
 
-    /// <summary>Lo atiende: primero recoge lo suyo, luego lo acaricia y luego lo cepilla.</summary>
     private void Tend(Critter c)
     {
         var a = c.Data;
@@ -391,8 +370,6 @@ public sealed partial class FarmView
         pops.Add(new Pop(p, art, t + wait, text));
     }
 
-    // ---------------- Andar y conducir ----------------
-
     private bool CanStand(Vector2 p) => Inside ? BarnMap.Free(p, Stalls) : Driving ? FarmMap.FreeForTractor(p) : FarmMap.Free(p);
 
     private Vector2 Me => Driving ? tractor : at;
@@ -401,7 +378,6 @@ public sealed partial class FarmView
 
     private bool InField(Vector2 p) => p.X > FarmMap.FieldX - 30 && p.X < FarmMap.FieldRight + 30 && p.Y > FarmMap.FieldY && p.Y < FarmMap.FieldY + (Farm.Rows * FarmMap.TileH);
 
-    /// <summary>Un paso con ese impulso (de 0 a 1); si algo estorba, se desliza por el borde.</summary>
     private bool Step(Vector2 drive, float dt)
     {
         var force = drive.Length();
@@ -442,10 +418,8 @@ public sealed partial class FarmView
     private readonly List<Vector2> way = new();
     private Vector2 wayTo;
 
-    /// <summary>El sitio pisable más cercano a ese punto.</summary>
     private Vector2 Reachable(Vector2 p) => Inside ? BarnMap.Nearest(p, Stalls) : FarmMap.Nearest(p, Driving ? FarmMap.FreeForTractor : FarmMap.Free);
 
-    /// <summary>El punto siguiente del camino: rodea el estanque, el prado (en tractor) y la paja, y ataja en cuanto ve el tramo que sigue.</summary>
     private Vector2 Next(Vector2 to)
     {
         if (way.Count == 0 || Vector2.Distance(wayTo, to) > 5)
@@ -467,7 +441,6 @@ public sealed partial class FarmView
         moving -= dt;
         if (steering && held && keys == Vector2.Zero)
         {
-            // Mantener pulsado es ir marcando el sitio: al soltar, llega hasta ahí.
             if (Vector2.Distance(mouse, Me) < (Driving ? 26 : 12))
             {
                 target = null;
@@ -479,7 +452,6 @@ public sealed partial class FarmView
             }
         }
 
-        // El tractor pesa más: arranca y gira más despacio.
         var grip = Driving ? 9f : 18;
         if (keys != Vector2.Zero)
         {
@@ -492,7 +464,6 @@ public sealed partial class FarmView
         }
         else if (target is { } to)
         {
-            // Si va hacia un animal que se mueve, corrige el final.
             if (goal is { Kind: "beast", Data: Critter c })
                 to = BeastStand(c);
             var next = Next(to);
@@ -578,7 +549,6 @@ public sealed partial class FarmView
         }
     }
 
-    /// <summary>Echa pienso; si no queda, lleva a por él.</summary>
     public void Fill()
     {
         var n = Farm.FillTrough();
@@ -595,7 +565,6 @@ public sealed partial class FarmView
         }
     }
 
-    /// <summary>Se sube al tractor (si arranca) o se baja.</summary>
     public void Mount()
     {
         if (Driving)
@@ -621,7 +590,6 @@ public sealed partial class FarmView
         if (Tool != FarmTool.None && Farm.Width(Tool) == 0)
             Tool = FarmTool.None;
 
-        // Con tierra por arar, baja el arado: basta con pasar por encima.
         if (Tool == FarmTool.None && Farm.Left(FarmTool.Plow) > 0 && Farm.Width(FarmTool.Plow) > 0)
         {
             Tool = FarmTool.Plow;
@@ -631,7 +599,6 @@ public sealed partial class FarmView
         Say("tractor_start");
     }
 
-    /// <summary>Trabaja lo que tiene debajo: su casilla a pie, o las que coge el apero del tractor.</summary>
     private void Work()
     {
         if (Tool == FarmTool.None || Inside)
@@ -681,7 +648,6 @@ public sealed partial class FarmView
 
     private static uint CropTint(string crop) => RanchPainter.CropColor(crop);
 
-    /// <summary>Surcos que trabaja a la vez, según el nivel del apero.</summary>
     private IEnumerable<int> WorkRows(int row, float y)
     {
         yield return row;
@@ -694,8 +660,6 @@ public sealed partial class FarmView
         if (width >= 3 || (width == 2 && low))
             yield return row + 1;
     }
-
-    // ---------------- Lo que se puede usar ----------------
 
     private Vector2 BeastStand(Critter c)
     {
@@ -751,7 +715,6 @@ public sealed partial class FarmView
         _ => Loc.T("farm.place." + g.Id),
     };
 
-    /// <summary>Cómo está un animal, en pocas palabras.</summary>
     public string Mood(FarmAnimal a)
     {
         if (a.Ready)
@@ -769,7 +732,6 @@ public sealed partial class FarmView
         return min < 60 ? Loc.T("farm.min", min) : min % 60 == 0 || min > 600 ? Loc.T("farm.hours", min / 60) : Loc.T("farm.hours_min", min / 60, min % 60);
     }
 
-    /// <summary>Lo que hay en una casilla, para su letrero.</summary>
     private string TileLabel(FarmTile tile)
     {
         if (tile.Ground == FarmGround.Rest)
@@ -782,8 +744,6 @@ public sealed partial class FarmView
         var left = Hours((c.Hours - tile.Grown) / (tile.Wet ? 1 : FarmCatalog.DryGrowth));
         return name + Loc.T(tile.Wet ? "farm.tile_grows" : "farm.tile_dry", left);
     }
-
-    // ---------------- Dibujar ----------------
 
     public void Draw(Vector2 size)
     {
@@ -922,7 +882,6 @@ public sealed partial class FarmView
             TellReaped();
         if (Tool != FarmTool.None && Farm.Left(Tool) == 0 && t - swing is > 0 and < 0.5f)
         {
-            // Ya no queda faena de esa: suelta la herramienta.
             Toast(Loc.T("farm.done." + Tool.ToString().ToLowerInvariant()), Vg.Col(150, 220, 130), FontAwesomeIcon.CheckCircle);
             service.Sounds.Play(SoundCue.Celebrate);
             Tool = FarmTool.None;
@@ -1028,7 +987,6 @@ public sealed partial class FarmView
         {
             var d = g.Kind == "tractor" && Driving ? 0 : Vector2.Distance(g.Stand, at);
 
-            // Lo de paso solo sale cuando no hay otra cosa más a mano, y el perrito cuando ya está quieto.
             if (g.Kind is "tree" or "hay" or "pond" or "stall")
                 d += 26;
             if ((g.Kind == "tree" && Farm.Shaken((int)g.Data!)) || (g.Kind == "dog" && (dogRun > 0.1f || dogMood != DogMood.Follow)))
@@ -1097,7 +1055,6 @@ public sealed partial class FarmView
 
         Add(dogAt.X, dogAt.Y, 40, 60, () => DrawDog(dl, cam));
 
-        // Valla del prado, a tramos para no dibujar lo que no se ve.
         for (var x = FarmMap.MeadowLeft; x < FarmMap.MeadowRight - 10; x += 165)
         {
             var (x0, x1) = (x, MathF.Min(x + 165, FarmMap.MeadowRight));
@@ -1111,7 +1068,6 @@ public sealed partial class FarmView
             Add(FarmMap.MeadowRight, y, 12, 84, () => ScenePainter.FarmPost(dl, cam, FarmMap.MeadowRight, y, next, t));
         }
 
-        // Las barreras del tractor, a trozos para que se pueda andar por delante y por detrás.
         var bump = Math.Clamp(1 - ((t - bumpAt) / 0.6f), 0, 1);
         foreach (var (a, b) in FarmMap.Barriers)
         {
@@ -1173,7 +1129,6 @@ public sealed partial class FarmView
             marker = null;
     }
 
-    /// <summary>Encima de cada animal: lo que tiene listo, o que quiere mimos. Si están en el granero, el aviso va sobre el tejado.</summary>
     private void Bubbles(ImDrawListPtr dl, TownCam cam)
     {
         if (!Inside && critters.FirstOrDefault(c => c.In && c.Data.Ready) is { } first && cam.Sees(604, 130, 30, 60))
@@ -1194,7 +1149,6 @@ public sealed partial class FarmView
         }
     }
 
-    /// <summary>Un globito blanco con un dibujo.</summary>
     private static void Bubble(ImDrawListPtr dl, Vector2 p, float scale, Action<Vg> art)
     {
         var v = new Vg(dl, p, Math.Clamp(scale, 0.55f, 1.5f));
@@ -1257,7 +1211,6 @@ public sealed partial class FarmView
         var width = Driving ? Farm.Width(Tool) : 0;
         if (width > 1)
         {
-            // El apero coge más surcos: brazos con más rejas (o aspersores) a los lados.
             var p = tractor - new Vector2(tractorFace * 88 * TractorSize, 0);
             var row = FarmMap.TileAt(p).Row;
             foreach (var r in WorkRows(row, p.Y).Where(r => r < row))
@@ -1292,7 +1245,6 @@ public sealed partial class FarmView
         var pose = gait.Pose(MogAnimator.Gaze(MogAnimator.Standing(t, Sim.Pet, false), face * 0.8f), Sim.Pet);
         dust.Draw(dl, cam, t);
 
-        // Salta la valla del prado al cruzarla.
         var hop = 0f;
         var (off, flip) = HopOffset();
         if (!Inside && at.X > FarmMap.MeadowLeft - 16 && at.X < FarmMap.MeadowRight + 16)
@@ -1315,7 +1267,6 @@ public sealed partial class FarmView
         if (care != null && purr > 0)
             pose.Eyes = Eyes.Happy;
 
-        // La voltereta gira alrededor de la barriga.
         var (sn, cs) = MathF.SinCos(flip);
         var belly = new Vector2(0, -30);
         var m = v.At((off / Body) + new Vector2(0, -hop / Body) + belly - new Vector2(-belly.Y * sn, belly.Y * cs), flip);
@@ -1367,13 +1318,10 @@ public sealed partial class FarmView
         WorldHud.Tag(dl, min, size, cam.ToScreen(g.At - new Vector2(0, MathF.Min(g.Height, 118) + (g.Kind == "beast" ? 40 : 8))), Label(g), icon, hovered, Driving ? null : (cam.ToScreen(at - (new Vector2(26, 82) * Body)), cam.ToScreen(at + (new Vector2(26, 6) * Body))), barTop);
     }
 
-    // ---------------- La barra de faenas ----------------
-
     private readonly record struct BarButton(Vector2 Min, Vector2 Max, string Id, Action Click);
 
     private static readonly FarmTool[] Tools = { FarmTool.Plow, FarmTool.Sow, FarmTool.Water, FarmTool.Harvest };
 
-    /// <summary>Botones de la barra: las cuatro faenas y el tractor; con la siembra elegida, encima, las semillas.</summary>
     private List<BarButton> BarButtons(Vector2 min, Vector2 size)
     {
         var s = ImGuiHelpers.GlobalScale;
@@ -1399,7 +1347,6 @@ public sealed partial class FarmView
 
         if (Inside)
         {
-            // En la esquina, para no pisar el felpudo.
             x = min.X + size.X - side - (9 * s);
             Put("barn:out", LeaveBarn);
             return list;
@@ -1418,7 +1365,6 @@ public sealed partial class FarmView
             return list;
         var crops = FarmCatalog.Crops.Where(c => c.Level <= Farm.Level).ToList();
 
-        // Las semillas, en una fila si caben: así no tapan el campo.
         gap = 3 * s;
         var small = Math.Clamp(((size.X - (16 * s)) / crops.Count) - gap, 22 * s, MathF.Min(34 * s, MathF.Max(side, 30 * s)));
         var per = Math.Max(1, (int)(((size.X - (16 * s)) / (small + gap)) + 0.01f));
@@ -1431,7 +1377,6 @@ public sealed partial class FarmView
             var px = min.X + ((size.X - (count * (small + gap)) + gap) / 2) + (col * (small + gap));
             var py = y - (24 * s) - ImGui.GetTextLineHeight() - ((rows - row) * (small + gap));
 
-            // Con poca altura van arriba, para que no tapen al moogle.
             if (size.Y < 250 * s)
                 py = min.Y + ImGui.GetTextLineHeight() + (19 * s) + (row * (small + gap));
             list.Add(new BarButton(new Vector2(px, py), new Vector2(px + small, py + small), "seed:" + crop.Id, () => Farm.Data.Seed = crop.Id));
@@ -1440,7 +1385,6 @@ public sealed partial class FarmView
         return list;
     }
 
-    /// <summary>Un número en la esquina de un botón de la barra.</summary>
     private static void Count(ImDrawListPtr dl, BarButton b, int n, uint col)
     {
         var s = ImGuiHelpers.GlobalScale;
@@ -1471,7 +1415,6 @@ public sealed partial class FarmView
         }
     }
 
-    /// <summary>Por dónde empieza la barra de faenas: los letreros no bajan de ahí.</summary>
     private float barTop;
 
     private void DrawBar(ImDrawListPtr dl, Vector2 min, Vector2 size, List<BarButton> buttons, int over)
@@ -1501,7 +1444,6 @@ public sealed partial class FarmView
             if (b.Id == "care:Apple")
                 Count(dl, b, Farm.Data.Apples, Vg.Col(96, 160, 84));
 
-            // Casillas que esperan esa faena.
             if (tool != FarmTool.None && Farm.Left(tool) is > 0 and var left)
                 Count(dl, b, left, Vg.Col(214, 78, 84));
 
@@ -1518,7 +1460,6 @@ public sealed partial class FarmView
                 UiKit.WrapTip(Loc.T("farm.tool." + b.Id.ToLowerInvariant()) + "\n" + Loc.T("farm.tool." + b.Id.ToLowerInvariant() + ".d"));
         }
 
-        // Qué se está haciendo, encima de la barra.
         if (Tool == FarmTool.None)
             return;
         var say = Loc.T("farm.tool." + Tool.ToString().ToLowerInvariant());

@@ -11,7 +11,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>El viaje a alta mar, en el sitio de la escena del pueblo: la travesía, sus marcadores, los piratas, el resumen y los botones de debajo.</summary>
 public sealed partial class MainWindow
 {
     private readonly SeaView seaView = new();
@@ -19,7 +18,6 @@ public sealed partial class MainWindow
 
     private SeaSim Sea => Sim.Sea;
 
-    /// <summary>Lo que ocupa la fila de botones de debajo de la escena.</summary>
     private static float VoyageRow => GameButtonHeight + ImGui.GetStyle().ItemSpacing.Y + (6 * S);
 
     private void SetSail(string zone)
@@ -39,7 +37,6 @@ public sealed partial class MainWindow
         Service.Sounds.PlayFarm("sea_bell", false, 1, true);
     }
 
-    /// <summary>Por qué no se puede hacer algo del puerto.</summary>
     private void SeaTell(SeaResult why)
     {
         message = Loc.T("sea.res." + why, Sim.Pet.Name);
@@ -76,7 +73,6 @@ public sealed partial class MainWindow
         var brace = over && ImGui.IsMouseClicked(ImGuiMouseButton.Right);
         var s = size.Y / SeaTrip.Tall;
 
-        // En la pelea con los piratas la vista se acerca a las dos barcas.
         var close = trip.Phase is TripPhase.Parley or TripPhase.Battle ? Math.Clamp(size.X / s / 450, 1, 1.32f) : 1;
         voyageZoom += (close - voyageZoom) * (1 - MathF.Exp(-dt * 3));
         if (voyageZoom < 1.002f && close <= 1)
@@ -112,9 +108,6 @@ public sealed partial class MainWindow
         VoyageButtons(size.X, trip);
     }
 
-    // ---------------- Marcadores ----------------
-
-    /// <summary>Una etiqueta con su icono. Devuelve lo que mide.</summary>
     private static Vector2 SeaTag(ImDrawListPtr dl, Vector2 at, FontAwesomeIcon icon, string text, uint tint, uint ink = 0, bool right = false)
     {
         var h = ImGui.GetTextLineHeight();
@@ -135,7 +128,6 @@ public sealed partial class MainWindow
         var red = Vg.Col(255, 130, 116);
         var gold = Vg.Col(255, 214, 110);
 
-        // A la izquierda: dónde está, el casco, la bodega y las fuerzas.
         var row = SeaTag(dl, at, FontAwesomeIcon.Anchor, Loc.T(trip.Zone.NameKey), Vg.Col(150, 216, 250));
         at.Y += row.Y + (3 * S);
         HullTag(dl, at, trip, red);
@@ -144,7 +136,6 @@ public sealed partial class MainWindow
         var hold = SeaTag(dl, at, FontAwesomeIcon.Fish, $"{trip.Hold.Count}/{trip.Room}", full ? gold : Vg.Col(170, 230, 180), full ? gold : 0);
         SeaTag(dl, at + new Vector2(hold.X + (3 * S), 0), FontAwesomeIcon.Bolt, $"{(int)Sim.Pet.Energy}", trip.Weary ? red : gold, trip.Weary ? red : 0);
 
-        // A la derecha: el tiempo.
         var side = min + new Vector2(size.X - pad, pad);
         if (trip.Stormy)
             side.Y += SeaTag(dl, side, FontAwesomeIcon.CloudShowersHeavy, Loc.T("sea.storm", (int)Math.Ceiling(trip.StormLeft)), Vg.Col(180, 190, 255), 0, true).Y + (3 * S);
@@ -159,13 +150,11 @@ public sealed partial class MainWindow
         else if (trip.Giant is { } giant && giant.Mood != BeastMood.Leave)
             Vitals(dl, min, size, Loc.T(giant.Fish.NameKey), giant.Life / (float)giant.Top, $"{giant.Life}/{giant.Top}", Vg.Col(236, 120, 84));
 
-        // Lo último que ha subido a bordo.
         var since = trip.Time - trip.LastAt;
         if (trip.Last is { } got && since < 2.8f && trip.Phase == TripPhase.Sea)
             CatchTag(dl, min, size, got, since);
     }
 
-    /// <summary>El casco, tabla a tabla.</summary>
     private static void HullTag(ImDrawListPtr dl, Vector2 at, SeaTrip trip, uint red)
     {
         var h = ImGui.GetTextLineHeight();
@@ -187,7 +176,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Barra con nombre, arriba y en medio: la vida de una criatura o el ánimo de los piratas.</summary>
     private static void Vitals(ImDrawListPtr dl, Vector2 min, Vector2 size, string name, float k, string count, uint col, float? down = null, int parts = 1)
     {
         var line = ImGui.GetTextLineHeight();
@@ -210,7 +198,6 @@ public sealed partial class MainWindow
             dl.AddRectFilled(a + new Vector2(S), new Vector2(to.X - S, a.Y + (3 * S)), Vg.WithAlpha(Vg.Lighten(col, 0.5f), 0.8f), 2 * S);
         }
 
-        // Una raya por acto.
         for (var i = 1; i < parts; i++)
         {
             var x = a.X + ((b.X - a.X) * i / parts);
@@ -252,7 +239,6 @@ public sealed partial class MainWindow
         string text;
         if (trip.Phase == TripPhase.Battle)
         {
-            // El cartel del acto ya lo explica.
             if (trip.Act == RaidAct.Rout || trip.ActClock < SeaTrip.ActPause)
                 return;
             (text, strong) = trip.Volley > 0 ? (Loc.T("sea.hint.volley"), true)
@@ -280,8 +266,6 @@ public sealed partial class MainWindow
             return;
         SceneHint(dl, min, size, text, strong, 12);
     }
-
-    // ---------------- Los piratas ----------------
 
     private void ParleyCard(ImDrawListPtr dl, Vector2 min, Vector2 size, SeaTrip trip)
     {
@@ -324,7 +308,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>El cartel de cada acto y la racha de aciertos.</summary>
     private void RaidHud(ImDrawListPtr dl, Vector2 min, Vector2 size, SeaTrip trip)
     {
         if (trip.Combo >= 3 && trip.Act != RaidAct.Rout)
@@ -358,8 +341,6 @@ public sealed partial class MainWindow
             dl.AddText(new Vector2(at.X + ((wide - ImGui.CalcTextSize(about[i]).X) / 2), at.Y + (11 * S) + (line * (1.5f + i))), A(Vg.Col(78, 54, 44)), about[i]);
     }
 
-    // ---------------- La vuelta ----------------
-
     private void VoyageEnd(ImDrawListPtr dl, Vector2 min, Vector2 size, SeaTrip trip)
     {
         var line = ImGui.GetTextLineHeight();
@@ -368,7 +349,6 @@ public sealed partial class MainWindow
         var col = trip.Hurt ? Vg.Col(206, 80, 84) : Vg.Col(222, 168, 74);
         var about = WrapToWidth(Loc.T("sea.end." + kind + "_d", Sim.Pet.Name), wide - (28 * S));
 
-        // Lo pescado, junto por especie y calidad.
         var piles = trip.Hold.GroupBy(c => (c.Fish, c.Quality)).OrderByDescending(g => g.Key.Fish.Hp > 1).ThenByDescending(g => g.Key.Fish.Rarity).ThenByDescending(g => g.Key.Quality).ToList();
         var icon = 42 * S;
         var gap = 5 * S;
@@ -448,8 +428,6 @@ public sealed partial class MainWindow
         }
     }
 
-    // ---------------- Los botones ----------------
-
     private void VoyageButtons(float width, SeaTrip trip)
     {
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + (3 * S));
@@ -470,7 +448,6 @@ public sealed partial class MainWindow
                     trip.Surrender();
                 return;
             case TripPhase.Battle:
-                // Contra los piratas, los botones son otros.
                 var cover = Loc.T("sea.cover");
                 var nuts = trip.Charge >= 1 ? Loc.T("sea.nuts") : Loc.T("sea.nuts_at", (int)(trip.Charge * 100));
                 GameRow = new[] { cover, nuts };

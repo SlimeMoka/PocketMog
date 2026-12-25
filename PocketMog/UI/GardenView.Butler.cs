@@ -8,13 +8,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// El mayordomo Paissa en la escena del huerto: se pasea por el camino y canta;
-/// cuando algo madura va a la parcela y lo recoge con su cesta (la cosecha la hace el huerto, esto solo lo enseña).
-/// </summary>
 public sealed partial class GardenView
 {
-    /// <summary>Dónde está el Paissa (x de la escena) y adónde se pasea cuando no tiene trabajo.</summary>
     private float bx = -1;
     private float bWander;
     private float bWanderAt;
@@ -22,40 +17,29 @@ public sealed partial class GardenView
     private float bIdleUntil;
     private bool bFlip;
 
-    /// <summary>Segundos que le quedan enseñando la cesta llena tras recoger.</summary>
     private float bBasket;
 
-    /// <summary>Segundos que le quedan regando (riego de urgencia) y qué parcela.</summary>
     private float bWater;
     private int bWaterPlot = -1;
 
-    /// <summary>Cosechas del Paissa que faltan por enseñar (se enseñan al dibujar, que es cuando se sabe el ancho).</summary>
     private readonly Queue<GardenEvent> butlerPops = new();
 
-    /// <summary>Tamaño del Paissa en la escena: un poco más alto que un moogle adulto.</summary>
     private const float ButlerScale = 1.95f;
 
-    /// <summary>Por dónde pisa: un poco más atrás que el moogle. Los adornos que estén más adelante se pintan encima de él.</summary>
     private const float ButlerFeetY = FeetY - 7;
 
-    /// <summary>Dónde se pone respecto a la parcela para regarla: a su derecha.</summary>
     private const float ButlerCanSide = (20 * ButlerScale) + 34;
 
-    /// <summary>Segundos que hay que esperar entre caricia y caricia (descansa la voz).</summary>
     private const float ButlerPetCooldown = 10f;
 
-    /// <summary>Hasta cuándo canta por una caricia, desde cuándo se le puede volver a acariciar y el último canto (para no repetirlo).</summary>
     private float bSingUntil;
     private float bPetReady;
     private int bLastSong = -1;
 
-    /// <summary>El ratón está encima del Paissa (se calcula al dibujarlo).</summary>
     private bool ButlerHovered;
 
-    /// <summary>Se le puede acariciar ya (han pasado los 10 s desde la última vez).</summary>
     private bool ButlerReady;
 
-    /// <summary>El Paissa está cantando ahora (para que el sonido de sus cosechas no corte la canción).</summary>
     public static bool ButlerSinging { get; private set; }
 
     private void OnButlerEvent(GardenEvent e)
@@ -76,7 +60,6 @@ public sealed partial class GardenView
 
         var going = garden.ButlerTarget >= 0;
 
-        // Con la luz apagada y sin faena, está en casa, durmiendo con el moogle.
         if (plugin.Service.Sim.Pet.Sleeping && !going && bWater <= 0 && bBasket <= 0 && butlerPops.Count == 0)
         {
             bLastX = bx;
@@ -85,28 +68,23 @@ public sealed partial class GardenView
 
         if (going)
         {
-            // Llega a la parcela justo cuando el huerto la recoge.
             var (c, _, _, _) = PlotRect(garden.ButlerTarget, width);
             var to = c.X + (garden.ButlerWatering ? ButlerCanSide : 0);
             bx += (to - bx) * Math.Min(1, dt / Math.Max(0.05f, garden.ButlerWalkLeft));
         }
         else if (bWater > 0)
         {
-            // Está regando: no se mueve hasta acabar.
         }
         else if (t < bSingUntil)
         {
-            // Le han acariciado: se queda quieto cantando.
         }
         else
         {
-            // Sin trabajo: se pasea despacio a un sitio del camino, se para y canta un rato.
             if (t > bWanderAt)
             {
                 bWander = width * (0.15f + ((float)rng.NextDouble() * 0.7f));
                 bWanderAt = t + 7 + ((float)rng.NextDouble() * 6);
 
-                // Al llegar descansa un poco antes de ponerse a cantar.
                 bIdleUntil = t + (Math.Abs(bWander - bx) / 24) + 2 + ((float)rng.NextDouble() * 4);
             }
 
@@ -120,7 +98,6 @@ public sealed partial class GardenView
             var (c, _, _, k) = PlotRect(e.Plot, width);
             if (e.Kind == GardenEventKind.ButlerWatered)
             {
-                // Riego de urgencia: saca la regadera un momento y avisa de que la ha salvado.
                 bWater = 1.4f;
                 bWaterPlot = e.Plot;
                 pops.Add(new Pop(PopKind.Text, new Vector2(c.X, c.Y - (50 * k)), new Vector2(0, -20), 1.6f)
@@ -133,7 +110,6 @@ public sealed partial class GardenView
 
             if (e.Kind == GardenEventKind.ButlerCleaned)
             {
-                // Lupa: espanta los bichos de la parcela (salen volando unas chispas verdes).
                 bWater = 0.9f;
                 bWaterPlot = -1;
                 for (var i = 0; i < 6; i++)
@@ -169,7 +145,6 @@ public sealed partial class GardenView
         bBasket = Math.Max(0, bBasket - dt);
         bWater = Math.Max(0, bWater - dt);
 
-        // Riega hacia la izquierda, encima de la parcela (las de atrás, con la regadera en alto).
         var watering = bWater > 0 && bWaterPlot >= 0;
         var can = new Vector2(-24, -21);
         if (watering && PlotRect(bWaterPlot, width).Center.Y < FeetY)
@@ -187,7 +162,6 @@ public sealed partial class GardenView
         if (bWater > 0.2f && watering && rng.NextDouble() < dt * 30)
             WaterDrop((me.At(can, 0, 0.667f).P(GardenPainter.CanRose(tilt)) - v.Origin) / v.Scale, bWaterPlot, width);
 
-        // Zona para acariciarlo: el cuerpo (un óvalo, sin las patas ni la punta de la cabeza).
         var body = new Vector2(bx, ButlerFeetY - (27 * ButlerScale));
         var rel = (mouse - body) / new Vector2(18 * ButlerScale, 24 * ButlerScale);
         ButlerHovered = canHover && rel.LengthSquared() < 1;
@@ -195,13 +169,8 @@ public sealed partial class GardenView
             v.Ellipse(body.X, body.Y, 21 * ButlerScale, 27 * ButlerScale, 0, Vg.Col(255, 235, 150, 120), 1.6f);
     }
 
-    /// <summary>Mientras descansa la voz: solo un aviso con los segundos que faltan (el clic sigue a lo que haya detrás).</summary>
     private void ButlerWaitTip(float t) => UiKit.WrapTip(Loc.T("butler.pet_wait", (int)MathF.Ceiling(Math.Max(1, bPetReady - t))));
 
-    /// <summary>
-    /// El ratón sobre el Paissa: al hacer clic canta una de sus 12 canciones (al azar, sin repetir la última),
-    /// salen chispitas y no se le puede volver a acariciar hasta pasados 10 segundos.
-    /// </summary>
     private void ButlerPetting(bool clicked, float t)
     {
         ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);

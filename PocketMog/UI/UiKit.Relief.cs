@@ -5,18 +5,12 @@ using Dalamud.Interface;
 
 namespace PocketMog.UI;
 
-/// <summary>El volumen de la interfaz: degradados que siguen la forma, cantos, metal, esmalte y hojas.</summary>
 public static partial class UiKit
 {
     private const uint White = 0xFFFFFFFF;
 
-    /// <summary>El metal de los adornos: latón en la madera y acero en la piedra, donde le da la luz y donde no.</summary>
     private static (uint Lit, uint Low) Metal => Classic ? (Vg.Col(232, 238, 248), Vg.Col(98, 106, 122)) : (Vg.Col(255, 228, 154), Vg.Col(160, 96, 42));
 
-    /// <summary>
-    /// Tiñe de arriba abajo lo dibujado desde el vértice <paramref name="from"/>. Lo que hubiera de transparente lo sigue siendo,
-    /// así que el degradado respeta las esquinas redondas y los bordes suaves.
-    /// </summary>
     internal static unsafe void Tint(ImDrawListPtr dl, int from, float y0, float y1, uint top, uint low)
     {
         var v = (ImDrawVert*)dl.VtxBuffer.Data;
@@ -28,7 +22,6 @@ public static partial class UiKit
         }
     }
 
-    /// <summary>Rectángulo redondeado con degradado.</summary>
     internal static void Fill(ImDrawListPtr dl, Vector2 a, Vector2 b, float round, uint top, uint low, ImDrawFlags corners = ImDrawFlags.None)
     {
         if (b.X - a.X < 0.5f || b.Y - a.Y < 0.5f)
@@ -38,7 +31,6 @@ public static partial class UiKit
         Tint(dl, from, a.Y, b.Y, top, low);
     }
 
-    /// <summary>Contorno redondeado con degradado: con luz arriba y sombra abajo es un canto que sobresale; al revés, un hueco.</summary>
     internal static void Rim(ImDrawListPtr dl, Vector2 a, Vector2 b, float round, float width, uint top, uint low)
     {
         var from = dl.VtxBuffer.Size;
@@ -53,7 +45,6 @@ public static partial class UiKit
         Tint(dl, from, c.Y - r, c.Y + r, top, low);
     }
 
-    /// <summary>Moneda con aro de metal y el centro de esmalte. Es la base de los medallones, de los botones redondos y de las barras.</summary>
     internal static void Enamel(ImDrawListPtr dl, Vector2 c, float r, uint fill, float ring, float shine = 1)
     {
         var (lit, low) = Metal;
@@ -64,7 +55,6 @@ public static partial class UiKit
         dl.AddCircleFilled(c, inner, Fade(Vg.Darken(fill, 0.55f)), 26);
         Disc(dl, c + new Vector2(0, 0.3f * S), inner - (0.8f * S), Fade(Vg.Lighten(fill, 0.2f)), Fade(Vg.Darken(fill, 0.24f)));
 
-        // Brillo del esmalte, solo en la mitad de arriba.
         var from = dl.VtxBuffer.Size;
         dl.PathArcTo(c, inner - (1.4f * S), MathF.PI * 1.04f, MathF.PI * 1.96f, 12);
         dl.PathBezierQuadraticCurveTo(c - new Vector2(0, inner * 0.12f), c + new Vector2(-(inner - (1.4f * S)) * 0.99f, -inner * 0.12f), 8);
@@ -72,7 +62,6 @@ public static partial class UiKit
         Tint(dl, from, c.Y - inner, c.Y, Fade(Vg.Col(255, 255, 255, (int)(112 * shine))), Vg.Col(255, 255, 255, 8));
     }
 
-    /// <summary>Icono con relieve: su sombra, y más claro por arriba que por abajo.</summary>
     internal static void RichIcon(ImDrawListPtr dl, FontAwesomeIcon icon, Vector2 c, float size, uint col, float scale = 1)
     {
         CenteredIcon(dl, icon, c + new Vector2(0, 1.2f * S), size, Fade(Vg.Col(0, 0, 0, 130)), scale);
@@ -81,7 +70,6 @@ public static partial class UiKit
         Tint(dl, from, c.Y - (size * 0.45f), c.Y + (size * 0.45f), Vg.Lighten(col, 0.34f), Vg.Darken(col, 0.13f));
     }
 
-    /// <summary>Globo rojo brillante para los avisos.</summary>
     internal static void Bubble(ImDrawListPtr dl, Vector2 c, float r)
     {
         dl.AddCircleFilled(c + new Vector2(0, S), r + (1.8f * S), Vg.Col(0, 0, 0, 90), 24);
@@ -91,7 +79,6 @@ public static partial class UiKit
             Fill(dl, c - new Vector2(r * 0.6f, r * 0.82f), c + new Vector2(r * 0.6f, -r * 0.18f), r * 0.32f, Vg.Col(255, 255, 255, 120), Vg.Col(255, 255, 255, 8));
     }
 
-    /// <summary>Mando redondo de los interruptores y deslizadores.</summary>
     internal static void Knob(ImDrawListPtr dl, Vector2 c, float r)
     {
         var (lit, low) = Metal;
@@ -101,7 +88,6 @@ public static partial class UiKit
         Disc(dl, c, r - (2.4f * S), Vg.Mix(lit, low, 0.55f), Vg.Mix(lit, low, 0.2f));
     }
 
-    /// <summary>Hoja con su nervio: una mitad a la luz y otra a la sombra.</summary>
     private static void Leaf(ImDrawListPtr dl, Vector2 root, float turn, float len, uint col, float k = 1)
     {
         var (s, c) = MathF.SinCos(turn);

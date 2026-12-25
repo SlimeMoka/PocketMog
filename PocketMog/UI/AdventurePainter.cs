@@ -5,34 +5,24 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Los sitios de aventura (con capas que se desplazan al caminar y luz según la hora)
-/// y las criaturas que se encuentra. Todo en unidades de escena: 330 de alto.
-/// </summary>
 public static partial class AdventurePainter
 {
     public const float H = 330f;
 
-    /// <summary>Altura del suelo en la escena de aventura.</summary>
     public const float Ground = 262f;
 
-    /// <summary>Fondo del sitio. <paramref name="scroll"/>: lo que ha andado (las capas cercanas se mueven más).</summary>
     public static void Place(ImDrawListPtr dl, Vector2 min, Vector2 max, string place, float t, float scroll, float hour)
     {
         var def = AdventureCatalog.Place(place);
         ScenePainter.Trip(dl, min, max, place, def?.SceneId ?? place, def?.Underground ?? place == "cave", t, scroll, hour);
     }
 
-    // ---------------- Criaturas ----------------
-
-    /// <summary>Lo que hace cada rol al pelear, entre el moogle (<paramref name="from"/>) y la criatura (<paramref name="to"/>). <paramref name="k"/>: 0-1.</summary>
     public static void RoleEffect(Vg v, Role role, Vector2 from, Vector2 to, float k, float t)
     {
         switch (role)
         {
             case Role.Tank:
             {
-                // Un muro de luz con forma de escudo y el golpe al llegar.
                 var a = MathF.Sin(k * MathF.PI);
                 var c = new Vector2(from.X + 27, from.Y - 28);
                 Span<Vector2> wall = stackalloc Vector2[7] { new(-9, -22), new(3, -25), new(12, -18), new(13, 0), new(7, 15), new(-1, 22), new(-7, 10) };
@@ -49,7 +39,6 @@ public static partial class AdventurePainter
 
             case Role.Healer:
             {
-                // Motas y crucecitas que lo envuelven, y una esfera de luz que sale hacia la criatura.
                 for (var i = 0; i < 8; i++)
                 {
                     var up = (k + (i * 0.125f)) % 1;
@@ -83,7 +72,6 @@ public static partial class AdventurePainter
             case Role.Melee:
                 if (k > 0.3f)
                 {
-                    // Tajo en media luna, con su estela y chispas.
                     var n = (k - 0.3f) / 0.7f;
                     var c = new Vector2(to.X - 8, to.Y - 28);
                     var a0 = -2.5f + (n * 1.8f);
@@ -95,7 +83,6 @@ public static partial class AdventurePainter
                 break;
             case Role.Ranged:
             {
-                // Flecha con punta, plumas y estela de aire.
                 var p = Vector2.Lerp(from + new Vector2(18, -30), to + new Vector2(-10, -28), k) - new Vector2(0, MathF.Sin(k * MathF.PI) * 6);
                 var line = MogPainter.Line;
                 for (var i = 0; i < 3; i++)
@@ -112,7 +99,6 @@ public static partial class AdventurePainter
 
             default:
             {
-                // Bola mágica con cola y runas girando.
                 var q = Vector2.Lerp(from + new Vector2(20, -38), to + new Vector2(-6, -28), k) - new Vector2(0, MathF.Sin(k * MathF.PI) * 8);
                 Comet(v, q, new Vector2(1, 0), Vg.Col(176, 112, 255), Vg.Col(244, 220, 255), 7, t);
                 for (var i = 0; i < 3; i++)
@@ -128,7 +114,6 @@ public static partial class AdventurePainter
         }
     }
 
-    /// <summary>Destello de un golpe: anillo que crece y rayos. <paramref name="k"/> de 0 (acaba de dar) a 1.</summary>
     private static void Impact(Vg v, Vector2 at, float k, uint col)
     {
         var a = 1 - Math.Clamp(k, 0, 1);
@@ -143,7 +128,6 @@ public static partial class AdventurePainter
         v.Star(at.X, at.Y, 7 * a, Vg.WithAlpha(Vg.Col(255, 255, 245), a), k * 2);
     }
 
-    /// <summary>Bola de luz con cola; <paramref name="dir"/> es hacia dónde va.</summary>
     private static void Comet(Vg v, Vector2 at, Vector2 dir, uint col, uint core, float r, float t)
     {
         for (var i = 5; i >= 1; i--)
@@ -157,7 +141,6 @@ public static partial class AdventurePainter
         v.Circle(at.X - (r * 0.15f), at.Y - (r * 0.2f), r * 0.62f, core);
     }
 
-    /// <summary>Cofre de madera con herrajes dorados; <paramref name="open"/> de 0 (cerrado) a 1. Origen, el suelo en su centro.</summary>
     public static void Chest(Vg v, float open)
     {
         var line = MogPainter.Line;
@@ -165,7 +148,6 @@ public static partial class AdventurePainter
         var gold = Vg.Col(250, 206, 96);
         v.Ellipse(0, 0, 21, 4, Vg.Col(20, 16, 20, 70));
 
-        // Tapa abombada: al abrir se echa hacia atrás y deja ver el oro de dentro.
         var up = open * 9;
         if (open > 0.05f)
         {
@@ -185,7 +167,6 @@ public static partial class AdventurePainter
 
         v.Line(-9, -21 - up, 9, -21 - up, Vg.Darken(wood, 0.26f), 0.9f);
 
-        // Caja de tablas.
         MogPainter.Solid(v, new Vector2(0, -8), new Vector2[] { new(-16.4f, -16), new(16.4f, -16), new(15.6f, 0), new(-15.6f, 0) }, wood, Vg.Darken(wood, 0.2f), line, 1.5f, 0.94f, -0.3f, -0.5f);
         v.Line(-15, -10.6f, 15, -10.6f, Vg.Darken(wood, 0.34f), 0.9f);
         v.Line(-15, -5.4f, 15, -5.4f, Vg.Darken(wood, 0.34f), 0.9f);
@@ -204,7 +185,6 @@ public static partial class AdventurePainter
         v.Line(0, -14, 0, -10.8f, line, 1.5f);
     }
 
-    /// <summary>Hoguera de troncos con piedras alrededor, llamas vivas y ascuas. Origen, el suelo en su centro.</summary>
     public static void Campfire(Vg v, float t)
     {
         var line = MogPainter.Line;
@@ -221,7 +201,6 @@ public static partial class AdventurePainter
             v.Circle(s * 11.4f, 0, 1.1f, Vg.Col(190, 134, 90));
         }
 
-        // Llamas en tres capas que bailan cada una a su aire.
         void Flame(float x, float w, float h, float seed, uint col)
         {
             var tip = new Vector2(x + (MathF.Sin((t * 6) + seed) * w * 0.34f), -3 - h);

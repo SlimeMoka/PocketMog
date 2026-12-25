@@ -12,21 +12,17 @@ internal enum SnowAmmo
     Triple,
     Icicle,
 
-    /// <summary>Chocolate caliente: recupera vida en vez de lanzar.</summary>
     Cocoa,
 
-    /// <summary>Levanta el muro otra vez en vez de lanzar.</summary>
     Wall,
 }
 
-/// <summary>Una jugada: desde dónde, qué y con qué ángulo (en grados) y fuerza (0 a 1). Con esto y las mismas reglas, el tiro sale igual en los dos lados.</summary>
 internal readonly record struct SnowMove(SnowAmmo Ammo, float X, float Angle, float Power);
 
 internal enum SnowHit
 {
     None,
 
-    /// <summary>Se ha ido fuera del campo.</summary>
     Gone,
     Snow,
     Wall,
@@ -46,7 +42,6 @@ internal enum SnowNews
     Build,
 }
 
-/// <summary>Algo que ha pasado al caer una bola, para que el dibujo lo cuente.</summary>
 internal readonly record struct SnowEvent(SnowNews Kind, int Side, int Amount, Vector2 At);
 
 internal struct Snowball
@@ -66,17 +61,11 @@ internal sealed class SnowSide
     public float Walked;
     public int Faces;
 
-    /// <summary>Bloques de nieve de cada una de las dos columnas del muro.</summary>
     public int[] Wall = { 4, 3 };
 
-    /// <summary>Lo que le queda de cada cosa; las bolas normales no se acaban.</summary>
     public int[] Ammo = { 99, 2, 2, 1, 1, 1 };
 }
 
-/// <summary>
-/// La batalla de nieve: terreno que se hunde, muros de bloques, viento y dos moogles. Solo reglas. El campo mide siempre lo mismo y el tiempo
-/// avanza a pasos fijos, para que la misma jugada dé siempre el mismo resultado.
-/// </summary>
 internal sealed class SnowMatch
 {
     public const float Wide = 480, Step = 5, Tick = 1 / 120f, Gravity = 250, BlockW = 13, BlockH = 12, Walk = 40;
@@ -112,7 +101,6 @@ internal sealed class SnowMatch
         Blow();
     }
 
-    /// <summary>Altura de la nieve (hacia abajo crece) cada cinco unidades.</summary>
     public float[] Land { get; } = new float[(int)(Wide / Step) + 1];
 
     public SnowSide[] Sides { get; } = { new(), new() };
@@ -121,10 +109,8 @@ internal sealed class SnowMatch
 
     public int Turns { get; private set; }
 
-    /// <summary>De -1 (sopla hacia la izquierda) a 1.</summary>
     public float Wind { get; private set; }
 
-    /// <summary>Un regalo colgado de un globo: si le das, es tuyo.</summary>
     public Vector2? Gift { get; private set; }
 
     public bool Blizzard => Turns >= Calm;
@@ -140,7 +126,6 @@ internal sealed class SnowMatch
         return Land[i] + ((Land[i + 1] - Land[i]) * (f - i));
     }
 
-    /// <summary>Suelo más llano alrededor de un punto, para que nadie empiece torcido.</summary>
     private void Flat(float x, float r)
     {
         var y = Ground(x);
@@ -156,14 +141,12 @@ internal sealed class SnowMatch
 
     public bool Can(SnowAmmo a) => Sides[Turn].Ammo[(int)a] > 0;
 
-    /// <summary>Anda un poco. Devuelve lo que ha podido moverse.</summary>
     public float Move(float dx)
     {
         var s = Sides[Turn];
         dx = Math.Clamp(dx, -(Walk - s.Walked), Walk - s.Walked);
         var (lo, hi) = Turn == 0 ? (18f, 168f) : (Wide - 168, Wide - 18);
 
-        // El muro propio no se atraviesa.
         if (s.Wall.Sum() > 0)
             (lo, hi) = Turn == 0 ? (lo, Math.Min(hi, s.WallX - 21)) : (Math.Max(lo, s.WallX + 21), hi);
         var to = Math.Clamp(s.X + dx, Math.Min(lo, s.X), Math.Max(hi, s.X));
@@ -175,7 +158,6 @@ internal sealed class SnowMatch
 
     public Vector2 HandOf(int side) => new(Sides[side].X + (Dir(side) * 13), Ground(Sides[side].X) - 50);
 
-    /// <summary>Las bolas que salen con esa jugada (tres, si son triples).</summary>
     public List<Snowball> Throw(SnowMove m)
     {
         var list = new List<Snowball>();
@@ -198,7 +180,6 @@ internal sealed class SnowMatch
         return list;
     }
 
-    /// <summary>Un pasito de una bola. No cambia nada del campo.</summary>
     public SnowHit Fly(ref Snowball b)
     {
         var push = b.Kind switch { SnowAmmo.Big => 34, SnowAmmo.Icicle => 24, _ => 86 };
@@ -240,7 +221,6 @@ internal sealed class SnowMatch
         return -1;
     }
 
-    /// <summary>Lo que hace una bola al llegar. Devuelve si sigue volando (el carámbano atraviesa el muro).</summary>
     public bool Strike(ref Snowball b, SnowHit hit, List<SnowEvent> news)
     {
         var foe = 1 - b.Owner;
@@ -249,7 +229,6 @@ internal sealed class SnowMatch
             return false;
         if (hit == SnowHit.Gift)
         {
-            // Lo de dentro es para quien lo tira; la bola sigue su camino.
             var what = 1 + rng.Next(5);
             Sides[b.Owner].Ammo[what]++;
             news.Add(new SnowEvent(SnowNews.Gift, b.Owner, what, Gift!.Value));
@@ -296,7 +275,6 @@ internal sealed class SnowMatch
             return false;
         }
 
-        // Cerca también salpica, menos si el muro tapa.
         var far = Vector2.Distance(b.Pos, new Vector2(s.X, Ground(s.X) - 24)) - 15;
         if (splash > 0 && far < radius)
         {
@@ -324,7 +302,6 @@ internal sealed class SnowMatch
         return false;
     }
 
-    /// <summary>Gasta lo que se use. El chocolate y el muro hacen efecto aquí mismo.</summary>
     public void Spend(SnowAmmo a, List<SnowEvent> news)
     {
         var s = Sides[Turn];
@@ -344,7 +321,6 @@ internal sealed class SnowMatch
         }
     }
 
-    /// <summary>Pasa el turno: cambia el viento, puede caer un regalo y, si la partida se alarga, llega la ventisca y enfría a los dos.</summary>
     public int EndTurn()
     {
         Turn = 1 - Turn;
@@ -361,7 +337,6 @@ internal sealed class SnowMatch
     }
 }
 
-/// <summary>El bot de la batalla: prueba tiros en su cabeza, escoge el mejor y luego no le sale perfecto.</summary>
 internal static class SnowBrain
 {
     public static SnowMove Think(SnowMatch m, GameDifficulty level, Random rng)
@@ -375,7 +350,6 @@ internal static class SnowBrain
         if (me.Wall.Sum() <= 1 && me.Hp > 20 && m.Can(SnowAmmo.Wall) && Roll() < (level == GameDifficulty.Hard ? 0.4f : 0.2f))
             return new SnowMove(SnowAmmo.Wall, me.X, 45, 0);
 
-        // Lo que va a tirar.
         var ammo = SnowAmmo.Ball;
         var special = level switch { GameDifficulty.Easy => 0.2f, GameDifficulty.Normal => 0.32f, _ => 0.45f };
         if (Roll() < special)
@@ -385,7 +359,6 @@ internal static class SnowBrain
                 ammo = have[rng.Next(have.Length)];
         }
 
-        // Cambia de sitio de vez en cuando, para no ponerlo fácil.
         if (Roll() < 0.45f)
             m.Move((Roll() - 0.5f) * 2 * SnowMatch.Walk);
         var goal = new Vector2(him.X, m.Ground(him.X) - 32);
@@ -410,7 +383,6 @@ internal static class SnowBrain
             (best, top) = (move, value);
         }
 
-        // Va afinando según pasan los turnos.
         var error = level switch { GameDifficulty.Easy => 8.4f, GameDifficulty.Normal => 5f, _ => 3f } * Math.Max(0.6f, 1.25f - (m.Turns * 0.045f));
         float Bell() => Roll() + Roll() + Roll() - 1.5f;
         return best with { Angle = Math.Clamp(best.Angle + (Bell() * error), 8, 86), Power = Math.Clamp(best.Power + (Bell() * error * 0.0125f), 0.05f, 1) };

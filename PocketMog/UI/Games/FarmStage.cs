@@ -4,12 +4,10 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>Lo que comparten los minijuegos de la granja: el paisaje, las vallas, el perrito, el zorro y las balas de paja.</summary>
 internal static class FarmStage
 {
     private static readonly uint L = Craft.L;
 
-    /// <summary>Cielo, sol, nubes, sierras, bosquecillos, molino y granero, hasta la altura <paramref name="y"/>. <paramref name="shift"/>: lo que se ha desplazado la vista.</summary>
     public static void Far(Vg v, float w, float y, float t, float shift = 0)
     {
         GameArt.Grad(v, -12, -12, w + 12, y * 0.62f, Vg.Col(112, 192, 240), Vg.Col(198, 232, 246));
@@ -31,7 +29,6 @@ internal static class FarmStage
             GameArt.Cloud(v, x, (y * 0.2f) + (i % 2 * y * 0.17f), 0.5f + (i % 3 * 0.13f), Vg.Col(255, 255, 255), Vg.Col(214, 230, 246), 0);
         }
 
-        // Pájaros a lo lejos.
         for (var i = 0; i < 3; i++)
         {
             var (x, by) = (Wrap((t * 14) + (i * 26), w + 160) - 40, (y * 0.34f) + (MathF.Sin(t + i) * 3) + (i * 5));
@@ -40,12 +37,10 @@ internal static class FarmStage
             v.Curve(x, by, x + 2, by - 2, x + 5, by - f, Vg.Col(92, 104, 142), 1.3f);
         }
 
-        // Sierras de tres tonos, cada una a su paso.
         GameArt.Ground(v, w, x => (y * 0.62f) + (MathF.Sin((x + (shift * 0.05f)) * 0.017f) * 10) + (MathF.Sin((x + (shift * 0.05f)) * 0.041f) * 4), y + 2, Vg.Col(160, 200, 208), Vg.Col(140, 184, 198), 1.2f);
         GameArt.Ground(v, w, x => (y * 0.75f) + (MathF.Sin(((x + (shift * 0.11f)) * 0.021f) + 2) * 8), y + 2, Vg.Col(150, 204, 158), Vg.Col(122, 180, 138), 1.2f);
         for (var i = 0; i < 7; i++)
         {
-            // Campos de labor en las lomas.
             var x = Wrap((i * w / 5) - (shift * 0.11f), w + 160) - 80;
             var top = (y * 0.75f) + (MathF.Sin(((x + (shift * 0.11f)) * 0.021f) + 2) * 8);
             var col = i % 3 == 0 ? Vg.Col(236, 208, 116) : i % 3 == 1 ? Vg.Col(176, 214, 122) : Vg.Col(212, 178, 126);
@@ -104,7 +99,6 @@ internal static class FarmStage
             v.Line(33, y, 44, y, Vg.Col(160, 170, 196), 1.2f);
     }
 
-    /// <summary>Prado con briznas, tréboles y florecillas entre esas alturas.</summary>
     public static void Meadow(Vg v, float w, float y0, float y1, float t, int seed = 3)
     {
         GameArt.Grad(v, -12, y0, w + 12, y1, Vg.Col(172, 216, 116), Vg.Col(112, 178, 92));
@@ -134,7 +128,6 @@ internal static class FarmStage
         return x - MathF.Floor(x);
     }
 
-    /// <summary>Poste de valla con su remate, con el pie en (x, y).</summary>
     public static void Post(Vg v, float x, float y, float h, bool cap = false)
     {
         v.Ellipse(x, y, 4.4f, 1.5f, Vg.Col(40, 60, 30, 80));
@@ -145,7 +138,6 @@ internal static class FarmStage
             v.Circle(x, y - h - 1.6f, 3, Craft.Gold, L, 1.2f);
     }
 
-    /// <summary>Tramo de valla entre dos postes: dos travesaños con sus clavos.</summary>
     public static void Rail(Vg v, Vector2 a, Vector2 b, float h)
     {
         foreach (var k in new[] { 0.78f, 0.4f })
@@ -168,7 +160,6 @@ internal static class FarmStage
             d.Line(31 + (i == 1 ? 2 : 0), -27 + (i * 6), 39 + (i == 1 ? 3 : 0), -31 + (i * 9), Vg.Col(255, 246, 200), 2.4f);
     }
 
-    /// <summary>El zorrillo que alborota el rebaño: mira a la derecha, con el origen entre las patas.</summary>
     public static void Fox(Vg v, float step, bool scared, float t)
     {
         var fur = Vg.Col(240, 134, 66);
@@ -216,7 +207,6 @@ internal static class FarmStage
         h.Curve(9, 5, 12, 6.4f, 15, 4.6f, L, 1.1f);
     }
 
-    /// <summary>Bala de paja redonda, de lado, de unas 34 de alto y con el pie en el origen.</summary>
     public static void Bale(Vg v, int seed)
     {
         var straw = Vg.Col(240, 200, 104);

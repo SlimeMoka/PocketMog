@@ -5,23 +5,16 @@ using Dalamud.Bindings.ImGui;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Sellos: lo que no se mueve (la madera y la piedra de las ventanas, los relieves) se dibuja una vez y después solo se copia,
-/// exactamente igual. Se vuelve a dibujar si cambia de tamaño, de estilo o de escala.
-/// </summary>
 internal static unsafe class Stamp
 {
-    /// <summary>Lo que se guarda como mucho, antes de empezar de nuevo.</summary>
     private const int Most = 420;
 
     private static readonly Dictionary<(string, int, int, int), (ImDrawVert[] Vtx, ushort[] Idx)> Saved = new();
-    /// <summary>Lo que ya se ha dibujado alguna vez: a la segunda se guarda.</summary>
     private static readonly HashSet<(string, int, int, int)> Seen = new();
     private static Vector2 white;
 
     private static (string, int, int, int) Key(string id, Vector2 size, int look) => (id, (int)(size.X * 4), (int)(size.Y * 4), look);
 
-    /// <summary>Copia el sello, si lo hay. Si no, hay que dibujarlo y llamar luego a <see cref="Keep"/>.</summary>
     public static bool Paste(ImDrawListPtr dl, string id, Vector2 at, Vector2 size, int look)
     {
         var uv = ImGui.GetFontTexUvWhitePixel();
@@ -52,10 +45,8 @@ internal static unsafe class Stamp
         return true;
     }
 
-    /// <summary>Por dónde va el dibujo: se apunta antes de dibujar lo que se quiere guardar.</summary>
     public static (int Vtx, int Idx) Mark(ImDrawListPtr dl) => (dl.VtxBuffer.Size, dl.IdxBuffer.Size);
 
-    /// <summary>Guarda lo dibujado desde la marca. Mientras se está cambiando de tamaño no guarda nada: solo si se repite.</summary>
     public static void Keep(ImDrawListPtr dl, string id, Vector2 at, Vector2 size, int look, (int Vtx, int Idx) mark)
     {
         var key = Key(id, size, look);

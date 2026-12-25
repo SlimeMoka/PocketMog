@@ -7,21 +7,16 @@ namespace PocketMog.Pet;
 
 public enum ShakePhase
 {
-    /// <summary>El moogle corre hacia el árbol.</summary>
     Enter,
 
-    /// <summary>Tres empujones al tronco, a tiempo con la marca.</summary>
     Push,
 
-    /// <summary>Cae la fruta: a cogerla con la cesta.</summary>
     Rain,
 
-    /// <summary>Acaba la sacudida: vacía la cesta en el cajón.</summary>
     Unload,
     Done,
 }
 
-/// <summary>Cosas que pasan, para los sonidos y las chispas.</summary>
 public enum ShakeCue
 {
     Weak,
@@ -40,7 +35,6 @@ public enum ShakeCue
     Deliver,
     Dash,
 
-    /// <summary>Racha de diez: el árbol, contento, vuelve de oro una fruta.</summary>
     Streak,
     End,
 }
@@ -53,22 +47,18 @@ public enum TreeFruitKind
     Hive,
 }
 
-/// <summary>Una fruta del árbol, desde que cuelga hasta que se coge o se cae.</summary>
 public sealed class TreeFruit
 {
     public int Slot;
     public TreeFruitKind Kind;
     public string Crop = string.Empty;
 
-    /// <summary>0: brotando; 1: madura.</summary>
     public float Grow;
 
-    /// <summary>Segundos que lleva soltándose (-1: bien agarrada).</summary>
     public float Loose = -1;
     public bool Falling;
     public bool Bounced;
 
-    /// <summary>Baja despacio, colgada de una hoja.</summary>
     public bool Floaty;
     public Vector2 Pos;
     public Vector2 Vel;
@@ -76,26 +66,18 @@ public sealed class TreeFruit
     public float Air;
 }
 
-/// <summary>
-/// «Sacude el árbol», sin dibujo. Son tres sacudidas. En cada una se dan tres empujones a tiempo: cuanto mejor salgan, más fruta cae.
-/// Luego se corre a cogerla con la cesta: la fruta avisa antes de soltarse, bota una vez en la hierba y hay que esquivar las podridas y los panales.
-/// En la cesta caben ocho; en el cajón ya no se pierden.
-/// Medidas en unidades de la escena (alto = 330), con el tronco en x = 0.
-/// </summary>
 public sealed class TreeShake
 {
     public const int Rounds = 3, Pushes = 3, Capacity = 8, SlotCount = 14;
 
     public const float Floor = 300, MogStart = -36, CatchHalf = 25, HiveHalf = 38;
 
-    /// <summary>Media anchura de la zona buena y de la perfecta en la barra (que va de -1 a 1).</summary>
     public const float GoodHalf = 0.28f, PerfectHalf = 0.1f;
 
     public const float LooseTime = 0.65f, DashRest = 1.4f;
 
     private const float PushPause = 0.55f, PushLimit = 5;
 
-    /// <summary>Dónde cuelgan las frutas: x de -1 a 1 dentro de la copa, y altura.</summary>
     private static readonly Vector2[] Spots =
     {
         new(-0.94f, 132), new(-0.79f, 100), new(-0.64f, 143), new(-0.5f, 112), new(-0.34f, 140), new(-0.2f, 96), new(-0.07f, 124),
@@ -120,27 +102,22 @@ public sealed class TreeShake
             f.Grow = 1;
     }
 
-    /// <summary>Media anchura de la escena; se puede cambiar a mitad de partida.</summary>
     public float Half { get; set; } = 220;
 
-    /// <summary>Altura de la boca de la cesta (depende de lo alto que sea el moogle).</summary>
     public float CatchY { get; set; } = 212;
 
     public ShakePhase Phase { get; private set; }
 
     public float Clock { get; private set; }
 
-    /// <summary>Sacudida en curso, de 0 a 2.</summary>
     public int Round { get; private set; }
 
     public List<TreeFruit> Fruits { get; } = new();
 
     public Queue<ShakeCue> Cues { get; } = new();
 
-    /// <summary>Dónde ha pasado lo último que se apuntó en <see cref="Cues"/>.</summary>
     public Queue<Vector2> CueAt { get; } = new();
 
-    /// <summary>Panales rotos: sitio y segundos que les quedan a las abejas.</summary>
     public List<(float X, float Left)> Swarms { get; } = new();
 
     public IReadOnlyList<string> Basket => basket;
@@ -153,7 +130,6 @@ public sealed class TreeShake
 
     public bool Dashing => dash > DashRest - 0.24f;
 
-    /// <summary>0: recién usado; 1: listo para otro acelerón.</summary>
     public float DashReady => 1 - Math.Clamp(dash / DashRest, 0, 1);
 
     public float Dizzy { get; private set; }
@@ -172,18 +148,14 @@ public sealed class TreeShake
 
     public int PerfectPushes { get; private set; }
 
-    /// <summary>Marca de la barra, de -1 a 1.</summary>
     public float Marker { get; private set; } = -1;
 
     public int PushDone { get; private set; }
 
-    /// <summary>Segundos desde el último empujón (-1: ninguno todavía en esta sacudida).</summary>
     public float PushAge { get; private set; } = -1;
 
-    /// <summary>Cómo ha salido el último empujón: 1 flojo, 2 bueno, 3 perfecto.</summary>
     public int PushGrade { get; private set; }
 
-    /// <summary>Lo que se dobla la copa hacia un lado, en unidades.</summary>
     public float Sway { get; private set; }
 
     private float SwayVel { get; set; }
@@ -200,15 +172,12 @@ public sealed class TreeShake
 
     private float Every => Round switch { 0 => 0.82f, 1 => 0.7f, _ => 0.6f };
 
-    /// <summary>Frutas que faltan por caer en esta sacudida.</summary>
     public int Coming => queue.Count;
 
     public Vector2 SpotOf(int slot) => new(Spots[slot].X * CanopyHalf, Spots[slot].Y);
 
-    /// <summary>Lo que se desplaza un punto de la copa cuando el árbol se dobla.</summary>
     public static float Bend(float height, float sway) => sway * MathF.Pow(Math.Clamp(height / 190, 0, 1.4f), 1.7f);
 
-    /// <summary>Acaba ya la partida con lo que se lleve (se ha dormido).</summary>
     public void Stop()
     {
         Unload();
@@ -312,7 +281,6 @@ public sealed class TreeShake
         CueAt.Enqueue(at);
     }
 
-    /// <summary>Rellena los huecos de la copa: cada sacudida trae algo más que esquivar.</summary>
     private void Fill()
     {
         var free = Enumerable.Range(0, SlotCount).Except(Fruits.Select(f => f.Slot)).OrderBy(_ => rng.Next()).ToList();
@@ -333,11 +301,8 @@ public sealed class TreeShake
         }
     }
 
-    // ---------------- Empujar ----------------
-
     private void Push(float dt, bool click)
     {
-        // Tras cada empujón, un momento para ver cómo ha salido.
         if (PushAge >= 0 && PushAge < PushPause)
             return;
         if (PushDone >= Pushes)
@@ -363,7 +328,6 @@ public sealed class TreeShake
         Cue(PushGrade switch { 3 => ShakeCue.Perfect, 2 => ShakeCue.Good, _ => ShakeCue.Weak }, new Vector2(0, 200));
     }
 
-    /// <summary>Según la fuerza, cuánta fruta va a caer y en qué orden (que se pueda llegar de una a la siguiente).</summary>
     private void Shaken()
     {
         var n = (int)MathF.Round(6 + ((Fruits.Count - 6) * (power - Pushes) / (2f * Pushes)));
@@ -384,8 +348,6 @@ public sealed class TreeShake
         To(ShakePhase.Rain);
     }
 
-    // ---------------- Coger ----------------
-
     private void Walk(float goal, float dt)
     {
         goal = Math.Clamp(goal, 24 - Half, Half - 24);
@@ -395,7 +357,6 @@ public sealed class TreeShake
             vel += (want - vel) * (1 - MathF.Exp(-dt * 16));
         var to = X + (vel * dt);
 
-        // El acelerón frena al llegar al ratón.
         if (Dashing && (goal - X) * (goal - to) <= 0)
         {
             to = goal;
@@ -417,7 +378,6 @@ public sealed class TreeShake
         SwayVel += rng.Next(2) == 0 ? 26 : -26;
         Cue(ShakeCue.Loose, SpotOf(f.Slot));
 
-        // Las que no hay que coger salen casi a la vez que la siguiente.
         spawn = f.Kind is TreeFruitKind.Rotten or TreeFruitKind.Hive ? Every * 0.55f : Every;
     }
 
@@ -452,7 +412,6 @@ public sealed class TreeShake
             f.Pos.X = Math.Clamp(f.Pos.X, 16 - Half, Half - 16);
             f.Turn += dt * (f.Floaty && !f.Bounced ? 0 : 3 + (f.Vel.X * 0.05f));
 
-            // Entra en la cesta por arriba, con un poco de manga ancha.
             var over = before < CatchY + 12 && f.Pos.Y >= CatchY && f.Vel.Y > 0;
             if (over && Dizzy <= 0 && Math.Abs(f.Pos.X - X) < CatchHalf && Take(f))
             {
@@ -499,7 +458,6 @@ public sealed class TreeShake
         }
     }
 
-    /// <summary>Cae en la cesta. Devuelve si la fruta desaparece (si la cesta está llena, rebota).</summary>
     private bool Take(TreeFruit f)
     {
         switch (f.Kind)
@@ -548,7 +506,6 @@ public sealed class TreeShake
         return true;
     }
 
-    /// <summary>¿La fruta que va en ese sitio de la cesta es de las doradas?</summary>
     public bool GoldInBasket(int index) => basketGold.Contains(index);
 
     private void Sting()

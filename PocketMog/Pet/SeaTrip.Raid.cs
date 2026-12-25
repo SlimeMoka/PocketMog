@@ -5,19 +5,14 @@ using System.Numerics;
 
 namespace PocketMog.Pet;
 
-/// <summary>La defensa contra los piratas va por actos, y cada uno se juega de una manera.</summary>
 public enum RaidAct
 {
-    /// <summary>Tiran con los cañones: se devuelve con el remo.</summary>
     Cannons,
 
-    /// <summary>Lanzan garfios y se cuelan por las cuerdas: se cortan, y de las andanadas hay que cubrirse.</summary>
     Boarding,
 
-    /// <summary>El capitán en persona, a espada.</summary>
     Duel,
 
-    /// <summary>Se acabó: el capitán vuela por los aires.</summary>
     Rout,
 }
 
@@ -26,20 +21,16 @@ public enum DuelMood
     Coming,
     Wait,
 
-    /// <summary>Levanta el sable hacia un sitio: hay que pararlo allí cuando se cierra el aro.</summary>
     Wind,
     Dizzy,
 }
 
-/// <summary>Un garfio clavado en la barca, con su cuerda y el pirata que baja por ella.</summary>
 public sealed class Grapple
 {
     public int Side { get; init; }
 
-    /// <summary>Tajos que le quedan a la cuerda.</summary>
     public int Cuts = SeaTrip.RopeCuts;
 
-    /// <summary>Por dónde va el pirata (de 0, en su barco, a 1, a bordo); negativo: aún no ha salido.</summary>
     public float Mate = -0.25f;
     public float Shake;
 }
@@ -48,16 +39,13 @@ public sealed partial class SeaTrip
 {
     public const int RopeCuts = 3;
 
-    /// <summary>A partir de aquí del vuelo, la bala se devuelve perfecta.</summary>
     public const float PerfectAt = 0.68f;
 
-    /// <summary>Lo que se deja leer el cartel de cada acto.</summary>
     public const float ActPause = 2.8f;
     public const float VolleyWarn = 1.9f;
     private const float VolleyFly = 0.55f;
     private const float RoutTime = 2.6f;
 
-    /// <summary>Segundos antes del golpe en los que vale parar el sable, y los que cuentan como parada perfecta.</summary>
     public const float ParryFrom = 0.62f;
     public const float ParryBest = 0.27f;
 
@@ -80,40 +68,30 @@ public sealed partial class SeaTrip
 
     public float ActClock { get; private set; }
 
-    /// <summary>Aciertos seguidos.</summary>
     public int Combo { get; private set; }
 
-    /// <summary>El cañón de nueces, de 0 a 1 (listo).</summary>
     public float Charge { get; private set; }
 
     public bool Charged => Charge >= 1 && nutsIn <= 0 && Phase == TripPhase.Battle && Act != RaidAct.Rout && ActClock > ActPause * 0.7f;
 
-    /// <summary>Segundos que quedan atontados por las nueces.</summary>
     public float Stun { get; private set; }
 
-    /// <summary>El remo en movimiento (de 1 a 0) y el fogonazo de cada cañón.</summary>
     public float Swing { get; private set; }
 
     public float[] GunFlash { get; } = new float[3];
 
-    /// <summary>Se prepara una andanada: segundos que faltan (0: no hay).</summary>
     public float Volley { get; private set; }
 
     public List<Grapple> Hooks { get; } = new();
 
-    /// <summary>Dónde ha pasado lo último que suena.</summary>
     public Vector2 CueAt { get; private set; }
 
-    /// <summary>Ni un rasguño ni una pieza robada en toda la pelea.</summary>
     public bool Flawless { get; private set; }
-
-    // ---------------- Sitios ----------------
 
     private Vector2 OnBoat(float x, float y) => Boat + Vector2.Transform(new Vector2(x, y), Matrix3x2.CreateRotation(Tilt));
 
     private static readonly float[] Guns = { -45, -23, -1 };
 
-    /// <summary>La cuerda baja va a la proa; la alta, al palo.</summary>
     private Vector2 RopeStart(int side) => Ship + (side == 0 ? new Vector2(-52, -40) : new Vector2(-16, -112));
 
     public Vector2 RopeEnd(int side) => side == 0 ? OnBoat(60, -27) : OnBoat(-12, -88);
@@ -124,7 +102,6 @@ public sealed partial class SeaTrip
 
     public Vector2 NutCannon => OnBoat(-47, -25);
 
-    /// <summary>El barril desde el que pelea el capitán y dónde está él.</summary>
     public Vector2 Barrel => new(Boat.X + 121, Water + 2 + (MathF.Sin((Time * 1.5f) + 1) * 2.6f));
 
     public Vector2 Captain
@@ -140,30 +117,23 @@ public sealed partial class SeaTrip
         }
     }
 
-    /// <summary>Los tres sitios donde se para el sable: arriba, en medio y abajo.</summary>
     public Vector2 GuardAt(int i) => new(Boat.X + 82, Water - 88 + (i * 32));
-
-    // ---------------- El duelo ----------------
 
     public DuelMood Duel { get; private set; }
 
     public int Guard { get; private set; }
 
-    /// <summary>Segundos que faltan para el golpe, y los que tenía al levantar el sable.</summary>
     public float WindLeft { get; private set; }
 
     public float WindTime => 1.4f - (Deep * 0.08f);
 
     public float DizzyLeft { get; private set; }
 
-    /// <summary>El capitán acaba de recibir (de 1 a 0) o de lanzar un tajo.</summary>
     public float CaptainFlash { get; private set; }
 
     public float Lunge { get; private set; }
 
     private int ParriesNeeded => Deep >= 2 ? 3 : 2;
-
-    // ---------------- La pelea ----------------
 
     private int Floor => Act switch { RaidAct.Cannons => MaxMorale * 2 / 3, RaidAct.Boarding => MaxMorale / 3, _ => 0 };
 
@@ -188,7 +158,6 @@ public sealed partial class SeaTrip
         Cues.Enqueue(cue);
     }
 
-    /// <summary>Les baja el ánimo, sin saltarse ningún acto.</summary>
     private void Beat(int n, float flash = 1)
     {
         Morale = Math.Max(Floor, Morale - n);
@@ -268,7 +237,6 @@ public sealed partial class SeaTrip
             Drop(g);
         if (Act == RaidAct.Duel)
         {
-            // Lo que llevaba alguna gaviota en el pico cae a la bodega.
             foreach (var r in Raiders.Where(r => r.Loot != null))
                 Hold.Add(r.Loot!);
             Raiders.Clear();
@@ -292,11 +260,8 @@ public sealed partial class SeaTrip
         parries = bonks = 0;
     }
 
-    // ---------------- Lo que hacen ellos ----------------
-
     private void Attack(float dt)
     {
-        // Cuanto más dura el acto, algo más seguido tiran.
         var rush = 1 + Math.Min(0.3f, ActClock / 90) + (Storm * 0.12f);
         shotIn -= dt * rush;
         gullIn -= dt * rush;
@@ -314,7 +279,6 @@ public sealed partial class SeaTrip
                 }
                 else if (gunGap is > 0 and < 0.06f)
                 {
-                    // Dos balas seguidas.
                     gunGap = 0;
                     shotIn += 0.5f;
                     Shoot("ball");
@@ -382,7 +346,6 @@ public sealed partial class SeaTrip
         Raiders.Add(new Raider { Kind = "gull", From = from, At = from, To = Boat + new Vector2(-24, -26), Time = 2.6f, Arc = 26 + (Next() * 30) });
     }
 
-    /// <summary>La andanada: avisa, disparan los tres cañones a la vez y solo vale estar a cubierto.</summary>
     private void Barrage(float dt)
     {
         var was = Volley;
@@ -431,7 +394,6 @@ public sealed partial class SeaTrip
             {
                 if (r.Loot != null)
                 {
-                    // Solo cuenta como perdido si escapa con él.
                     LostFish++;
                     Flawless = false;
                 }
@@ -467,7 +429,6 @@ public sealed partial class SeaTrip
         }
     }
 
-    /// <summary>Agarra un pez y sale volando: aún se le puede quitar.</summary>
     private void Steal(Vector2 at)
     {
         if (Hold.Count == 0)
@@ -491,7 +452,6 @@ public sealed partial class SeaTrip
             if (g.Mate < 1)
                 continue;
 
-            // Ha subido a bordo: se lleva un pez, o rompe una tabla si no queda ninguno.
             Hooks.RemoveAt(i);
             if (Hold.Count > 0)
             {
@@ -505,9 +465,6 @@ public sealed partial class SeaTrip
         }
     }
 
-    // ---------------- Lo que hace tu moogle ----------------
-
-    /// <summary>Un golpe de remo donde apunta el ratón.</summary>
     private void Hit(Vector2 mouse)
     {
         if (Charged && Vector2.Distance(mouse, NutCannon) < 22)
@@ -549,7 +506,6 @@ public sealed partial class SeaTrip
         Drop(rope);
     }
 
-    /// <summary>La cuerda se parte; quien fuera por ella, al agua.</summary>
     private void Drop(Grapple g)
     {
         if (g.Mate >= 0)
@@ -579,7 +535,6 @@ public sealed partial class SeaTrip
                 Ring(SeaCue.Repair, r.At);
                 return;
             case "bomb":
-                // Esas no se tocan.
                 Raiders.Remove(r);
                 Ouch();
                 Ring(SeaCue.Boom, r.At);
@@ -587,7 +542,6 @@ public sealed partial class SeaTrip
             case "gull":
                 if (r.Loot != null)
                 {
-                    // Suelta el pez, que cae otra vez en la bodega.
                     Hold.Add(r.Loot);
                     r.Loot = null;
                 }
@@ -616,7 +570,6 @@ public sealed partial class SeaTrip
         }
     }
 
-    /// <summary>Dispara el cañón de nueces: barre lo que venga por el aire y los deja atontados.</summary>
     public void FireNuts()
     {
         if (!Charged)
@@ -658,9 +611,6 @@ public sealed partial class SeaTrip
         Ring(SeaCue.BigHit, Act == RaidAct.Duel ? Captain - new Vector2(0, 24) : Ship + new Vector2(-14, -40));
     }
 
-    // ---------------- A espada ----------------
-
-    /// <summary>Un fotograma del duelo.</summary>
     private void Cross(float dt)
     {
         switch (Duel)
@@ -683,7 +633,6 @@ public sealed partial class SeaTrip
                 WindLeft -= dt;
                 if (feint && WindLeft < WindTime * 0.55f)
                 {
-                    // Un amago: cambia de sitio, pero deja tiempo para verlo.
                     feint = false;
                     Guard = (Guard + 1 + rng.Next(2)) % 3;
                     WindLeft = MathF.Max(WindLeft, 0.95f);
@@ -695,7 +644,6 @@ public sealed partial class SeaTrip
                 Lunge = 1;
                 if (Brace > 0)
                 {
-                    // Agacharse también vale, pero no cuenta como parada.
                     Cues.Enqueue(SeaCue.Braced);
                 }
                 else
@@ -728,7 +676,6 @@ public sealed partial class SeaTrip
         Ring(SeaCue.Dizzy, Captain);
     }
 
-    /// <summary>Un golpe de tu moogle en el duelo. Falso si no iba con el capitán.</summary>
     private bool Fence(Vector2 mouse)
     {
         if (Duel == DuelMood.Dizzy && Vector2.Distance(mouse, Captain - new Vector2(0, 24)) < 38)
@@ -772,7 +719,6 @@ public sealed partial class SeaTrip
         return true;
     }
 
-    /// <summary>Por dónde va volando el capitán al final (de 0 a 1), y dónde cae su sombrero.</summary>
     public float RoutK => Act == RaidAct.Rout ? Math.Clamp(ActClock / 1.35f, 0, 1) : 0;
 
     public Vector2 RoutAt => Vector2.Lerp(Barrel - new Vector2(0, 19), new Vector2(Ship.X - 30, Water + 6), RoutK) - new Vector2(0, MathF.Sin(RoutK * MathF.PI) * 104);

@@ -4,7 +4,6 @@ using Dalamud.Plugin.Services;
 
 namespace PocketMog.Game;
 
-/// <summary>Lo que está haciendo tu personaje, para que el moogle lo comente.</summary>
 public enum Activity
 {
     None,
@@ -23,11 +22,6 @@ public enum Activity
     Saucer,
 }
 
-/// <summary>
-/// Mira qué hace tu personaje (pescar, recolectar, fabricar, cocinar, luchar, montar, volar, nadar,
-/// bucear, tocar música, hablar con tus empleados, jugar en el Gold Saucer) y, con una probabilidad
-/// pequeña, hace que el moogle lo comente. Hay un tiempo mínimo entre comentarios para no cansar.
-/// </summary>
 public sealed class ActionWatcher
 {
     private const uint Miner = 16;
@@ -35,10 +29,8 @@ public sealed class ActionWatcher
     private const uint Fisher = 18;
     private const uint Culinarian = 15;
 
-    /// <summary>Segundos mínimos entre dos comentarios de acciones.</summary>
     private const double Cooldown = 600;
 
-    /// <summary>Si la acción dura, cada cuánto vuelve a tener una oportunidad de comentarla.</summary>
     private const double Repeat = 240;
 
     private readonly Random rng = new();
@@ -50,7 +42,6 @@ public sealed class ActionWatcher
 
     public static string Category(Activity a) => "a_" + a.ToString().ToLowerInvariant();
 
-    /// <summary>Devuelve la categoría de frases a decir ahora, o null.</summary>
     public string? Update(double now, ICondition c, uint job, float chance)
     {
         var act = Detect(c, job);

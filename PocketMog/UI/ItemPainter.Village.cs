@@ -6,7 +6,6 @@ using static PocketMog.UI.Craft;
 
 namespace PocketMog.UI;
 
-/// <summary>Los muebles que se ganan en el pueblo: el regalo de cada vecino, sus fotos firmadas y las piezas del museo.</summary>
 public static partial class ItemPainter
 {
     private static bool Village(Vg v, string id, float t)
@@ -31,7 +30,6 @@ public static partial class ItemPainter
 
             case "furn_town_pot":
             {
-                // La olla de la abuela Puklina, sobre su fuego.
                 Shadow(v, 0, 0, 36);
                 for (var i = 0; i < 4; i++)
                     Leg(v.At(new Vector2(-15 + (i * 10), -2), i % 2 == 0 ? 1.35f : -1.35f), 0, -13, 13, 6, Walnut);
@@ -63,7 +61,6 @@ public static partial class ItemPainter
 
             case "furn_town_tent":
             {
-                // La tienda de campaña de Mogtaro, con su farol y su bandera (torcida).
                 Shadow(v, 0, 0, 48, 5);
                 var cloth = Vg.Col(230, 156, 84);
                 v.Poly(new Vector2[] { new(-44, 0), new(-3, -70), new(0, -70), new(12, 0) }, cloth, L, 1.9f);
@@ -90,7 +87,6 @@ public static partial class ItemPainter
 
             case "furn_town_lectern":
             {
-                // El atril de Kupalo: su teoría del pompón, con dibujos.
                 Shadow(v, 0, 0, 24);
                 Block(v, -17, -7, 17, 0, 2, Walnut);
                 Block(v, -5, -46, 5, -6, 1.6f, Oak);
@@ -115,7 +111,6 @@ public static partial class ItemPainter
 
             case "furn_town_harp":
             {
-                // El arpa de Momimo: las cuerdas vibran solas.
                 Shadow(v, 0, 0, 30);
                 Block(v, -24, -8, 26, 0, 3, Vg.Darken(Gold, 0.1f));
                 v.Curve(20, -8, 30, -56, 14, -92, L, 9);
@@ -143,7 +138,6 @@ public static partial class ItemPainter
 
             case "furn_town_mailbox":
             {
-                // El buzón de Pomkin, con la carta azul asomando.
                 Shadow(v, 0, 0, 22);
                 Leg(v, 0, -40, 0, 9, Oak);
                 for (var i = 0; i < 4; i++)
@@ -174,7 +168,6 @@ public static partial class ItemPainter
 
             case "furn_town_throne":
             {
-                // El trono de Moppo: solo se lo presta a quien lo ha votado.
                 Shadow(v, 0, 0, 38, 4.4f);
                 var velvet = Vg.Col(152, 92, 190);
                 foreach (var x in new[] { -28f, 28f })
@@ -202,7 +195,6 @@ public static partial class ItemPainter
 
             case "furn_farm_tractor":
             {
-                // Maqueta del tractor sobre una peana con su placa.
                 Shadow(v, 0, 0, 40);
                 Block(v, -38, -14, 38, 0, 3, Walnut, 1.8f);
                 Block(v, -34, -20, 34, -13, 3, Vg.Lighten(Walnut, 0.2f), 1.6f);
@@ -216,7 +208,6 @@ public static partial class ItemPainter
 
             case "furn_farm_rug":
             {
-                // Alfombra de lana de karakul, con forma de nube.
                 var wool = Vg.Col(250, 244, 230);
                 for (var pass = 0; pass < 2; pass++)
                 {
@@ -247,7 +238,6 @@ public static partial class ItemPainter
 
             case "furn_farm_churn":
             {
-                // Lechera antigua, abollada y llena de flores del prado.
                 Shadow(v, 0, 0, 24);
                 foreach (var (x, y, c) in new[] { (-15f, -92f, Vg.Col(255, 206, 90)), (15f, -90f, Vg.Col(250, 140, 170)), (-6f, -102f, Vg.Col(170, 140, 240)), (7f, -105f, Vg.Col(255, 206, 90)), (0f, -89f, Craft.White) })
                 {
@@ -279,7 +269,6 @@ public static partial class ItemPainter
 
             case "furn_farm_vane":
             {
-                // Veleta con la silueta de un dodo, en su repisa: gira con el viento.
                 Block(v, -24, 20, 24, 27, 2, Oak, 1.6f);
                 foreach (var x in new[] { -15f, 15f })
                     v.Poly(new Vector2[] { new(x - 4, 27), new(x + 4, 27), new(x, 36) }, Walnut, L, 1.3f);
@@ -305,7 +294,6 @@ public static partial class ItemPainter
 
             case "furn_club_castle":
             {
-                // El castillo de arena de la playa, en su cajón con arena, conchas y el cubo.
                 Shadow(v, 0, 0, 48);
                 foreach (var x in new[] { -38f, 38f })
                     Craft.Wood(v, x - 5, -6, x + 5, 1, Walnut, 1.6f, true, 1.5f);
@@ -324,7 +312,6 @@ public static partial class ItemPainter
 
             case "furn_club_globe":
             {
-                // El globo celeste: gira despacio en su aro dorado, con las constelaciones encendidas.
                 Shadow(v, 0, 0, 26);
                 foreach (var s in new[] { -1, 1 })
                 {
@@ -345,7 +332,6 @@ public static partial class ItemPainter
                 v.Ellipse(-6, cy - 7, 18, 16, Vg.Col(92, 104, 190, 130));
                 v.Ellipse(7, cy + 9, 15, 11, Vg.Col(120, 80, 170, 90));
 
-                // Las estrellas de tres constelaciones pasan por delante según gira.
                 for (var k = 0; k < 3; k++)
                 {
                     Vector2? last = null;
@@ -377,7 +363,6 @@ public static partial class ItemPainter
 
             case "furn_town_anvil":
             {
-                // El yunque pequeño de Mogferro y el martillo de su abuela.
                 Shadow(v, 0, 0, 32);
                 v.Poly(new Vector2[] { new(-22, 0), new(-19, -24), new(19, -24), new(22, 0) }, Walnut, L, 1.8f);
                 v.Ellipse(0, -24, 19, 4.6f, Vg.Lighten(Walnut, 0.26f), L, 1.4f);
@@ -398,7 +383,6 @@ public static partial class ItemPainter
 
             case "furn_town_paw":
             {
-                // La vitrina del centro: la patita del primer coleccionista y su piedra.
                 Shadow(v, 0, 0, 28);
                 Block(v, -24, -34, 24, 0, 3, Vg.Col(86, 128, 128));
                 Block(v, -28, -39, 28, -32, 2, Gold);
@@ -417,7 +401,6 @@ public static partial class ItemPainter
 
             case "furn_museum_tank":
             {
-                // Acuario redondo con medusas.
                 Shadow(v, 0, 0, 34, 4.6f);
                 Block(v, -27, -16, 27, 0, 4, Walnut);
                 Block(v, -31, -20, 31, -13, 2.4f, Gold);
@@ -455,7 +438,6 @@ public static partial class ItemPainter
 
             case "furn_museum_dragon":
             {
-                // Dragoncito prehistórico (esqueleto, y muy contento).
                 Shadow(v, 0, 0, 44);
                 Block(v, -44, -10, 44, 0, 3, Walnut);
                 Round(v, -14, -8, 14, -2, 1.4f, Gold, L, 1);
@@ -467,7 +449,6 @@ public static partial class ItemPainter
 
             case "furn_museum_urn":
             {
-                // Ánfora antigua: la historia del primer pompón, en tres viñetas.
                 Shadow(v, 0, 0, 24);
                 Block(v, -18, -8, 18, 0, 2, Vg.Col(206, 200, 214));
                 var clay = Vg.Col(214, 124, 78);
@@ -500,7 +481,6 @@ public static partial class ItemPainter
 
             case "furn_museum_statue":
             {
-                // Estatua de oro del museo.
                 Shadow(v, 0, 0, 34, 4.4f);
                 Block(v, -30, -9, 30, 0, 2, Vg.Col(226, 222, 236));
                 Block(v, -24, -28, 24, -9, 2, Vg.Col(240, 238, 246));
@@ -522,7 +502,6 @@ public static partial class ItemPainter
         return false;
     }
 
-    /// <summary>Campana de cristal con su pomo.</summary>
     private static void Dome(Vg v, float r, float y, float h)
     {
         var glass = Soft(new(-r, y), new(-r, y - (h * 0.6f)), new(-r * 0.6f, y - (h * 0.95f)), new(0, y - h), new(r * 0.6f, y - (h * 0.95f)), new(r, y - (h * 0.6f)), new(r, y));
@@ -531,7 +510,6 @@ public static partial class ItemPainter
         v.Circle(0, y - h - 2.4f, 3, Gold, L, 1.2f);
     }
 
-    /// <summary>Foto enmarcada de un vecino, con su firma: la da quien ya no te puede querer más.</summary>
     private static void Photo(Vg v, string neighbor, float t)
     {
         if (OrderCatalog.Neighbors.FirstOrDefault(n => n.Id == neighbor) is not { } nb)

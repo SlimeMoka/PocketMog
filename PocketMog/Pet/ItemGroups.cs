@@ -3,13 +3,8 @@ using System.Collections.Generic;
 
 namespace PocketMog.Pet;
 
-/// <summary>
-/// Tipos en los que se agrupan los muebles y la ropa, para encontrarlos en la tienda y en la casa.
-/// El nombre de cada uno está en los textos con la clave "group.{tipo}".
-/// </summary>
 public static class ItemGroups
 {
-    /// <summary>Todos los tipos, en el orden en que salen.</summary>
     public static readonly string[] Order =
     {
         "beds", "seats", "rugs", "lights", "plants", "wall", "storage", "music", "water", "decor",
@@ -74,7 +69,6 @@ public static class ItemGroups
         ["furn_smith_brazier"] = "lights",
     };
 
-    /// <summary>El tipo de un mueble o de una prenda; null si no se agrupa (comida, juguetes, fondos).</summary>
     public static string? Of(ItemDef item) => item.Kind switch
     {
         ItemKind.Skin => item.Part.ToString().ToLowerInvariant(),

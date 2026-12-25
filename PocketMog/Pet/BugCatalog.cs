@@ -1,12 +1,9 @@
 namespace PocketMog.Pet;
 
-/// <summary>Los 120 bichos de los Bosques Moguris: 10 por bosque (4 comunes, 3 poco comunes, 2 raros y 1 legendario).</summary>
 public static partial class WoodsCatalog
 {
-    // Id, bosque, rareza, forma, cómo se mueve, tamaño (cm) del más pequeño y del más grande, peso (g) del más grande y colores (cuerpo, tripa o alas claras, y dibujo).
     public static readonly BugDef[] Bugs =
     {
-        // oaks
         new("acorn_beetle", "oaks", FishRarity.Common, BugShape.Beetle, BugMood.Crawl, 1.5f, 3.6f, 4f, 0xB07A45, 0xE8C088, 0x7A4E2A) { Pattern = FishPattern.Half },
         new("oak_blue", "oaks", FishRarity.Common, BugShape.Butterfly, BugMood.Flutter, 3f, 6.5f, 0.6f, 0x6FA8E8, 0xCFE4FF, 0x3F6FB8) { Pattern = FishPattern.Rings },
         new("leaf_hopper", "oaks", FishRarity.Common, BugShape.Hopper, BugMood.Hop, 2f, 5f, 1.5f, 0x8CC25E, 0xE2F2B8, 0x5C9440) { Pattern = FishPattern.Stripes, Extra = FishExtra.Leaf, Time = FishTime.Day },
@@ -18,7 +15,6 @@ public static partial class WoodsCatalog
         new("whisper_moth", "oaks", FishRarity.Rare, BugShape.Moth, BugMood.Blink, 6f, 13f, 2.4f, 0x8E86B8, 0xDAD6F2, 0x5C548C) { Style = 1, Pattern = FishPattern.Stars, Extra = FishExtra.Moon, Time = FishTime.Night, Sky = FishSky.Clear },
         new("oak_king", "oaks", FishRarity.Legend, BugShape.Stag, BugMood.Spiral, 9f, 17f, 32f, 0x5E7A3E, 0xD2DCA0, 0xC8A040) { Style = 1, Pattern = FishPattern.Scales, Extra = FishExtra.Crown, Time = FishTime.Twilight },
 
-        // mushrooms
         new("cap_ladybug", "mushrooms", FishRarity.Common, BugShape.Ladybug, BugMood.Crawl, 1f, 2.6f, 1f, 0xE05A50, 0xFFE0D0, 0x4A3240) { Pattern = FishPattern.Spots },
         new("spore_moth", "mushrooms", FishRarity.Common, BugShape.Moth, BugMood.Flutter, 2.5f, 6f, 0.7f, 0xD8C4E4, 0xF6EEFA, 0xA486BC) { Pattern = FishPattern.Spots },
         new("damp_worm", "mushrooms", FishRarity.Common, BugShape.Caterpillar, BugMood.Crawl, 3f, 8f, 5f, 0xC8A0B0, 0xF4DCE4, 0x96687C) { Pattern = FishPattern.Stripes, Sky = FishSky.Rain },
@@ -30,7 +26,6 @@ public static partial class WoodsCatalog
         new("velvet_weevil", "mushrooms", FishRarity.Rare, BugShape.Beetle, BugMood.Hop, 4f, 8f, 8f, 0xA04A6C, 0xF0C0D0, 0x6C2C48) { Style = 3, Pattern = FishPattern.Stars, Time = FishTime.Twilight },
         new("spore_oracle", "mushrooms", FishRarity.Legend, BugShape.Moth, BugMood.Blink, 12f, 22f, 9f, 0x7C5AA8, 0xE8D4FF, 0xF0A050) { Style = 2, Pattern = FishPattern.Rings, Extra = FishExtra.Rune, Time = FishTime.Night },
 
-        // bamboo
         new("cane_stick", "bamboo", FishRarity.Common, BugShape.Stick, BugMood.Crawl, 6f, 14f, 3f, 0xA8BC6A, 0xDCE8A8, 0x748A3C),
         new("panda_beetle", "bamboo", FishRarity.Common, BugShape.Beetle, BugMood.Crawl, 2f, 4.4f, 4f, 0xF2F0EA, 0xFFFFFF, 0x3A363E) { Pattern = FishPattern.Half },
         new("paper_wasp", "bamboo", FishRarity.Common, BugShape.Bee, BugMood.Dart, 2f, 4.4f, 1.1f, 0xE8B24C, 0xFFF0C8, 0x8A4E32) { Style = 1, Pattern = FishPattern.Stripes, Time = FishTime.Day },
@@ -42,7 +37,6 @@ public static partial class WoodsCatalog
         new("storm_mantis", "bamboo", FishRarity.Rare, BugShape.Mantis, BugMood.Dart, 8f, 15f, 10f, 0x4C9C8C, 0xC4ECE0, 0xE8D45C) { Style = 1, Pattern = FishPattern.Zigzag, Sky = FishSky.Rain },
         new("bamboo_sage", "bamboo", FishRarity.Legend, BugShape.Stick, BugMood.Dart, 16f, 30f, 14f, 0x6E9A4A, 0xE0F0B0, 0xD8B048) { Style = 1, Pattern = FishPattern.Rings, Extra = FishExtra.Leaf, Time = FishTime.Twilight },
 
-        // cherry
         new("petal_white", "cherry", FishRarity.Common, BugShape.Butterfly, BugMood.Flutter, 2.6f, 5.8f, 0.4f, 0xFFE4EE, 0xFFFFFF, 0xF0A0BE),
         new("blossom_bug", "cherry", FishRarity.Common, BugShape.Ladybug, BugMood.Crawl, 1f, 2.6f, 0.9f, 0xF28CB0, 0xFFE8F0, 0x8C3C5C) { Pattern = FishPattern.Spots, Extra = FishExtra.Flower },
         new("tea_ant", "cherry", FishRarity.Common, BugShape.Ant, BugMood.Crawl, 1f, 2.6f, 0.5f, 0x9C6A54, 0xD8B098, 0x6A4236) { Time = FishTime.Day },
@@ -54,7 +48,6 @@ public static partial class WoodsCatalog
         new("moonpetal", "cherry", FishRarity.Rare, BugShape.Moth, BugMood.Blink, 7f, 13f, 2.2f, 0xC8B4F0, 0xF6F0FF, 0xF6D878) { Style = 2, Pattern = FishPattern.Rings, Extra = FishExtra.Moon, Time = FishTime.Night, Sky = FishSky.Clear },
         new("hanami_queen", "cherry", FishRarity.Legend, BugShape.Butterfly, BugMood.Spiral, 13f, 24f, 6f, 0xFF9CC0, 0xFFFFFF, 0xF4C858) { Style = 1, Pattern = FishPattern.Stars, Extra = FishExtra.Crown, Time = FishTime.Day, Sky = FishSky.Clear },
 
-        // autumn
         new("rust_leafwing", "autumn", FishRarity.Common, BugShape.Butterfly, BugMood.Flutter, 3f, 7f, 0.7f, 0xD8743C, 0xF8D090, 0x9A4824) { Style = 2, Pattern = FishPattern.Scales },
         new("chestnut_beetle", "autumn", FishRarity.Common, BugShape.Beetle, BugMood.Crawl, 1.8f, 4.2f, 5f, 0x8C4A2E, 0xD89C6C, 0x5C2C1C),
         new("drum_cricket", "autumn", FishRarity.Common, BugShape.Hopper, BugMood.Hop, 2f, 4.8f, 1.6f, 0xA87040, 0xE4C08C, 0x6E4424) { Style = 1, Pattern = FishPattern.Stripes, Time = FishTime.Night },
@@ -66,7 +59,6 @@ public static partial class WoodsCatalog
         new("ember_stag", "autumn", FishRarity.Rare, BugShape.Stag, BugMood.Crawl, 7f, 13f, 20f, 0xA83C2C, 0xF0A070, 0xF4B040) { Style = 1, Extra = FishExtra.Flame, Time = FishTime.Twilight },
         new("golden_monarch", "autumn", FishRarity.Legend, BugShape.Butterfly, BugMood.Flutter, 14f, 25f, 7f, 0xF2B23C, 0xFFF0B8, 0xB4582C) { Style = 1, Pattern = FishPattern.Stripes, Extra = FishExtra.Crown, Time = FishTime.Twilight },
 
-        // jungle
         new("emerald_weevil", "jungle", FishRarity.Common, BugShape.Beetle, BugMood.Crawl, 2f, 4.6f, 5f, 0x3CB878, 0xB8F0D0, 0x1C7C50) { Style = 3, Pattern = FishPattern.Scales },
         new("banana_cater", "jungle", FishRarity.Common, BugShape.Caterpillar, BugMood.Crawl, 4f, 9f, 7f, 0xF2D44C, 0xFFF8C8, 0xA88428) { Pattern = FishPattern.Stripes },
         new("vine_hopper", "jungle", FishRarity.Common, BugShape.Hopper, BugMood.Hop, 3f, 7f, 2.6f, 0x58B04C, 0xD8F4B8, 0x2E7430) { Pattern = FishPattern.Spots, Time = FishTime.Day },
@@ -78,7 +70,6 @@ public static partial class WoodsCatalog
         new("orchid_mantis", "jungle", FishRarity.Rare, BugShape.Mantis, BugMood.Dart, 7f, 13f, 8f, 0xF8C4E0, 0xFFF4FA, 0xD86CA8) { Style = 2, Extra = FishExtra.Flower, Time = FishTime.Day, Sky = FishSky.Clear },
         new("jungle_emperor", "jungle", FishRarity.Legend, BugShape.Beetle, BugMood.Spiral, 12f, 22f, 60f, 0x1C9C6C, 0xA0F0CC, 0xF0C040) { Style = 2, Pattern = FishPattern.Zigzag, Extra = FishExtra.Crown, Time = FishTime.Day, Sky = FishSky.Heat },
 
-        // pines
         new("frost_fly", "pines", FishRarity.Common, BugShape.Firefly, BugMood.Blink, 1.6f, 3.6f, 0.4f, 0x8CB4DC, 0xE8F6FF, 0xB8F0FF) { Extra = FishExtra.Frost, Time = FishTime.Night },
         new("pinecone_bug", "pines", FishRarity.Common, BugShape.Beetle, BugMood.Crawl, 2f, 4.8f, 6f, 0x9A7250, 0xD8B88C, 0x64442E) { Pattern = FishPattern.Scales },
         new("wool_moth", "pines", FishRarity.Common, BugShape.Moth, BugMood.Flutter, 3f, 7f, 1.2f, 0xEFEAF4, 0xFFFFFF, 0xA8A4C4),
@@ -90,7 +81,6 @@ public static partial class WoodsCatalog
         new("winter_stag", "pines", FishRarity.Rare, BugShape.Stag, BugMood.Crawl, 7f, 13f, 20f, 0x5C7CB4, 0xDCECFF, 0xF0F8FF) { Pattern = FishPattern.Rings, Extra = FishExtra.Frost, Season = Pet.Season.Winter },
         new("aurora_moth", "pines", FishRarity.Legend, BugShape.Moth, BugMood.Blink, 14f, 25f, 6f, 0x58C8B4, 0xD8FFF4, 0xA078E8) { Style = 1, Pattern = FishPattern.Zigzag, Extra = FishExtra.Moon, Time = FishTime.Night, Sky = FishSky.Clear },
 
-        // fireflies
         new("classic_firefly", "fireflies", FishRarity.Common, BugShape.Firefly, BugMood.Blink, 1.4f, 3.2f, 0.3f, 0x5A5048, 0xF8EC90, 0xF8F06C) { Time = FishTime.Night },
         new("dusk_white", "fireflies", FishRarity.Common, BugShape.Butterfly, BugMood.Flutter, 3f, 6.6f, 0.6f, 0xB4A8DC, 0xF0ECFF, 0x7C6CB4) { Pattern = FishPattern.Spots },
         new("night_beetle", "fireflies", FishRarity.Common, BugShape.Beetle, BugMood.Crawl, 2f, 4.8f, 5f, 0x3C3C5C, 0x9C9CC8, 0x6C6CA4),
@@ -102,7 +92,6 @@ public static partial class WoodsCatalog
         new("hush_spider", "fireflies", FishRarity.Rare, BugShape.Spider, BugMood.Crawl, 6f, 11f, 8f, 0x4C3C74, 0xC0B0EC, 0xF4E890) { Pattern = FishPattern.Stars, Time = FishTime.Night, Sky = FishSky.Fog },
         new("lantern_queen", "fireflies", FishRarity.Legend, BugShape.Firefly, BugMood.Spiral, 6f, 12f, 3f, 0x4C4060, 0xFFF4B0, 0xFFE060) { Extra = FishExtra.Crown, Time = FishTime.Night, Sky = FishSky.Clear },
 
-        // swamp
         new("mud_beetle", "swamp", FishRarity.Common, BugShape.Beetle, BugMood.Crawl, 2f, 4.8f, 6f, 0x6C6448, 0xBCB48C, 0x44402C) { Pattern = FishPattern.Spots },
         new("pond_skater", "swamp", FishRarity.Common, BugShape.Ant, BugMood.Dart, 2f, 5f, 0.8f, 0x5C7468, 0xA8C8B8, 0x38504A),
         new("mangrove_snail", "swamp", FishRarity.Common, BugShape.Snail, BugMood.Crawl, 3f, 7f, 12f, 0x8C9C64, 0xD8E0B4, 0x5C6C3C) { Pattern = FishPattern.Stripes },
@@ -114,7 +103,6 @@ public static partial class WoodsCatalog
         new("mist_walker", "swamp", FishRarity.Rare, BugShape.Stick, BugMood.Blink, 12f, 22f, 8f, 0x7C8490, 0xD0D8E0, 0x545C68) { Style = 1, Sky = FishSky.Fog },
         new("swamp_idol", "swamp", FishRarity.Legend, BugShape.Beetle, BugMood.Crawl, 14f, 25f, 70f, 0x4C7C5C, 0xC4E8C4, 0xB88CF0) { Style = 2, Pattern = FishPattern.Rings, Extra = FishExtra.Rune, Time = FishTime.Night, Sky = FishSky.Rain },
 
-        // oasis
         new("sand_ant", "oasis", FishRarity.Common, BugShape.Ant, BugMood.Crawl, 1.4f, 3.4f, 0.8f, 0xD8A058, 0xF8DCA8, 0x9C6430) { Time = FishTime.Day },
         new("date_beetle", "oasis", FishRarity.Common, BugShape.Beetle, BugMood.Crawl, 2f, 4.8f, 6f, 0x7C3C2C, 0xD09070, 0x4C2018),
         new("dune_hopper", "oasis", FishRarity.Common, BugShape.Hopper, BugMood.Hop, 3f, 7f, 2.4f, 0xE4C078, 0xFFF0CC, 0xA87C3C) { Pattern = FishPattern.Stripes },
@@ -126,7 +114,6 @@ public static partial class WoodsCatalog
         new("sand_cicada", "oasis", FishRarity.Rare, BugShape.Cicada, BugMood.Spiral, 6f, 11f, 10f, 0xC88848, 0xF8E0A8, 0x3CA0A0) { Style = 1, Pattern = FishPattern.Zigzag, Time = FishTime.Twilight },
         new("sun_scarab", "oasis", FishRarity.Legend, BugShape.Beetle, BugMood.Spiral, 12f, 22f, 55f, 0xF4C430, 0xFFF4B4, 0xD84C3C) { Style = 1, Pattern = FishPattern.Stars, Extra = FishExtra.Flame, Time = FishTime.Day, Sky = FishSky.Clear },
 
-        // crystals
         new("glass_wing", "crystals", FishRarity.Common, BugShape.Butterfly, BugMood.Flutter, 3f, 7f, 0.4f, 0xC8F0F4, 0xF4FFFF, 0x78B4C8) { Pattern = FishPattern.Half },
         new("gravel_beetle", "crystals", FishRarity.Common, BugShape.Beetle, BugMood.Crawl, 2f, 4.8f, 9f, 0x8C84A4, 0xD0CCE4, 0x5C5478) { Pattern = FishPattern.Spots },
         new("quartz_ant", "crystals", FishRarity.Common, BugShape.Ant, BugMood.Crawl, 1.6f, 3.6f, 1.2f, 0xC4A8E8, 0xF0E4FF, 0x8464B8),
@@ -138,7 +125,6 @@ public static partial class WoodsCatalog
         new("storm_glass", "crystals", FishRarity.Rare, BugShape.Dragonfly, BugMood.Dart, 10f, 18f, 4f, 0x5C6CD0, 0xD0DCFF, 0xF8E870) { Style = 1, Pattern = FishPattern.Zigzag, Sky = FishSky.Storm },
         new("diamond_mantis", "crystals", FishRarity.Legend, BugShape.Mantis, BugMood.Dart, 14f, 25f, 28f, 0xB4E8F8, 0xFFFFFF, 0x8C8CF0) { Style = 2, Pattern = FishPattern.Stars, Extra = FishExtra.Crystal, Time = FishTime.Night, Sky = FishSky.Clear },
 
-        // greattree
         new("bark_bug", "greattree", FishRarity.Common, BugShape.Beetle, BugMood.Crawl, 2f, 4.6f, 5f, 0x84684C, 0xCCB490, 0x54402C) { Pattern = FishPattern.Stripes },
         new("sky_white", "greattree", FishRarity.Common, BugShape.Butterfly, BugMood.Flutter, 3f, 6.6f, 0.5f, 0xD8ECFF, 0xFFFFFF, 0x8CB4E0) { Pattern = FishPattern.Spots },
         new("sap_ant", "greattree", FishRarity.Common, BugShape.Ant, BugMood.Crawl, 1.4f, 3.2f, 0.7f, 0xC07C2C, 0xF4CC80, 0x84501C) { Time = FishTime.Day },

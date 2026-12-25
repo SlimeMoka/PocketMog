@@ -6,7 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Lo que se ve del pueblo: esquina de la pantalla, tamaño, punto del plano que queda arriba a la izquierda y escala.</summary>
 public readonly record struct TownCam(Vector2 Min, Vector2 Size, Vector2 At, float Scale)
 {
     public Vector2 Max => Min + Size;
@@ -23,17 +22,13 @@ public readonly record struct TownCam(Vector2 Min, Vector2 Size, Vector2 At, flo
 
     public float Down => At.Y + (Size.Y / Scale);
 
-    /// <summary>¿Se ve algo de esa caja?</summary>
     public bool Sees(float x, float y, float half, float height, float below = 24) => x + half > Left && x - half < Right && y - height < Down && y + below > Up;
 }
 
-/// <summary>El pueblo por fuera: cielo, montes, hierba, calles, río, colina y playa.</summary>
 public static partial class ScenePainter
 {
-    /// <summary>Hasta dónde llega el cielo por encima del plano.</summary>
     public const float VillageTop = -84;
 
-    /// <summary>Donde empieza la hierba, por detrás de los negocios.</summary>
     private const float VillageHorizon = 128;
 
     private readonly record struct Look(uint Grass, uint Leaf, uint Leaf2, uint Pine, bool Snow);
@@ -46,14 +41,12 @@ public static partial class ScenePainter
         _ => new(Vg.Col(214, 228, 232), Vg.Col(218, 232, 238), Vg.Col(200, 218, 228), Vg.Col(96, 150, 138), true),
     };
 
-    /// <summary>El lienzo con las medidas del plano: c.P(x, y) da el punto de la pantalla.</summary>
     private static Ctx Ground(ImDrawListPtr dl, TownCam cam, float t)
     {
         var b = new Ctx(dl, cam.Min, cam.Max, t, Hour);
         return new Ctx(b, cam.Min - (cam.At * cam.Scale), cam.Scale / b.S);
     }
 
-    /// <summary>Suelo del pueblo, con todo lo que nunca tapa a nadie. Empieza la cuenta de luces.</summary>
     public static void Village(ImDrawListPtr dl, TownCam cam, ICollection<string> works, float time, bool raining)
     {
         Lights.Clear();
@@ -82,7 +75,6 @@ public static partial class ScenePainter
 
     private static void VillageSky(ImDrawListPtr dl, TownCam cam, float t, bool raining, Look look)
     {
-        // El cielo va por su cuenta: se mueve mucho menos que el pueblo.
         var u = cam.Scale;
         var top = cam.ToScreen(new Vector2(0, VillageTop)).Y;
         var low = cam.ToScreen(new Vector2(0, VillageHorizon + 26)).Y;
@@ -99,8 +91,6 @@ public static partial class ScenePainter
         Hills(c, 236, hill, Vg.Darken(hill, 0.08f), 84);
     }
 
-    // ---------------- Hierba ----------------
-
     private static void Lawn(Ctx c, TownCam cam, Look look)
     {
         var v = c.Vg;
@@ -110,7 +100,6 @@ public static partial class ScenePainter
         if (cam.Up < 300)
             c.Dl.AddRectFilledMultiColor(c.P(cam.Left, top), c.P(cam.Right, 300), Vg.Darken(col, 0.16f), Vg.Darken(col, 0.16f), col, col);
 
-        // Rodales más claros y más oscuros, matas y florecillas: siempre en el mismo sitio.
         const float cw = 96, ch = 58;
         var (i0, i1) = ((int)MathF.Floor(cam.Left / cw) - 1, (int)MathF.Ceiling(cam.Right / cw) + 1);
         var (j0, j1) = (Math.Max((int)(top / ch), (int)MathF.Floor(cam.Up / ch) - 1), (int)MathF.Ceiling(cam.Down / ch) + 1);
@@ -170,7 +159,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Arboleda del fondo, detrás de los negocios.
         if (cam.Up < top + 60)
         {
             const float step = 47;
@@ -217,12 +205,6 @@ public static partial class ScenePainter
         }
     }
 
-    // ---------------- Calles ----------------
-
-    /// <summary>
-    /// El caminito que baja de la puerta de tu huerto y se abre al llegar a la calle, como los demás cruces. <paramref name="g"/> es lo
-    /// que sobresale el borde.
-    /// </summary>
     private static void YardMouth(Vg v, float g, uint col)
     {
         const float half = 18, bend = 15;
@@ -230,7 +212,6 @@ public static partial class ScenePainter
         var road = 778f;
         v.Rect(gate.X - half - g, gate.Y - 12, gate.X + half + g, road + 8, col);
 
-        // Las dos esquinas, redondeadas hacia fuera.
         Span<Vector2> pts = stackalloc Vector2[11];
         foreach (var s in stackalloc[] { -1, 1 })
         {
@@ -248,7 +229,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Losa del camino del huerto, igual fuera que dentro.</summary>
     private static void YardSlab(Vg v, float x, float y, bool snow, int k) =>
         Slab(v, x, y, 10.5f + (k % 2), 5, snow ? Vg.Col(206, 208, 220) : Vg.Mix(Vg.Col(196, 184, 172), Vg.Col(226, 212, 194), 0.3f + (k % 2 * 0.4f)));
 
@@ -265,7 +245,6 @@ public static partial class ScenePainter
 
         var seesYard = cam.Sees(TownMap.Yard[0].X, TownMap.Yard[0].Y + 20, 60, 90);
 
-        // Primero los bordes de todas, luego los rellenos: así los cruces quedan limpios.
         for (var pass = 0; pass < 2; pass++)
         {
             foreach (var (x0, x1, y0, y1) in TownMap.Roads)
@@ -282,7 +261,6 @@ public static partial class ScenePainter
                 flat.Ellipse(plaza.X, plaza.Y, prx + (pass == 0 ? 6 : 0), pry + (pass == 0 ? 4 : 0), pass == 0 ? edge : earth);
         }
 
-        // Dos losas en el caminito del huerto; las demás van dentro, entre los bancales.
         if (seesYard)
         {
             var gate = TownMap.Yard[^1];
@@ -290,7 +268,6 @@ public static partial class ScenePainter
                 YardSlab(v, gate.X + (k == 0 ? -2.5f : 2.5f), gate.Y + 5 + (k * 17), look.Snow, k);
         }
 
-        // Losas irregulares.
         var stone = look.Snow ? Vg.Col(196, 198, 210) : Vg.Col(206, 192, 176);
         foreach (var (x0, x1, y0, y1) in TownMap.Roads)
         {
@@ -317,7 +294,6 @@ public static partial class ScenePainter
         if (!seesPlaza)
             return;
 
-        // La plaza, en anillos, con una estrella alrededor de la fuente.
         for (var ring = 0; ring < 6; ring++)
         {
             var k = 1 - (ring * 0.135f);
@@ -360,8 +336,6 @@ public static partial class ScenePainter
         v.Line(x - (rx * 0.6f), y - (ry * 0.6f), x + (rx * 0.3f), y - (ry * 0.6f), Vg.WithAlpha(Craft.White, 0.4f), 1.1f);
     }
 
-    // ---------------- Río y puente ----------------
-
     private static void River(Ctx c, TownCam cam, Look look, ICollection<string> works)
     {
         const float x0 = TownMap.RiverX, x1 = TownMap.RiverX + TownMap.RiverW;
@@ -386,7 +360,6 @@ public static partial class ScenePainter
             v.Poly(new Vector2[] { new(L(a), a), new(L(a) + 12, a), new(L(b) + 12, b), new(L(b), b) }, Vg.WithAlpha(Vg.Darken(water, 0.3f), 0.5f));
         }
 
-        // Corriente, brillos y nenúfares.
         for (var i = 0; i < 46; i++)
         {
             var y = VillageHorizon + ((Rnd(i, 71) * 900) + (c.T * (26 + (Rnd(i, 72) * 18)))) % 880;
@@ -412,7 +385,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Juncos y piedras de la orilla.
         for (var i = 0; i < 22; i++)
         {
             var y = 160 + (i * 39) + (Rnd(i, 75) * 16);
@@ -458,7 +430,6 @@ public static partial class ScenePainter
         BridgeRail(c, y0 + 2);
     }
 
-    /// <summary>Barandilla del puente a esa altura (la de delante se dibuja aparte, por encima de quien pasa).</summary>
     private static void BridgeRail(Ctx c, float y)
     {
         var v = c.Vg;
@@ -480,7 +451,6 @@ public static partial class ScenePainter
 
     public static void VillageBridgeFront(ImDrawListPtr dl, TownCam cam, float t) => BridgeRail(Ground(dl, cam, t), TownMap.Bridge.Y + 2);
 
-    /// <summary>Cartel de «aquí va una obra»: dos postes, tabla con el dibujo y una cinta.</summary>
     private static void WorkSign(Ctx c, float x, float y, string work)
     {
         var v = Stand(c, x, y);
@@ -494,7 +464,6 @@ public static partial class ScenePainter
         WorkGlyph(g, work);
     }
 
-    /// <summary>Dibujito de cada obra (para los carteles y el menú).</summary>
     public static void WorkGlyph(Vg v, string work)
     {
         var ink = Vg.Col(92, 58, 42);
@@ -578,8 +547,6 @@ public static partial class ScenePainter
         }
     }
 
-    // ---------------- La colina ----------------
-
     private static void Cliff(Ctx c, TownCam cam, Look look, ICollection<string> works)
     {
         const float x0 = TownMap.CliffX, w = TownMap.CliffW;
@@ -587,7 +554,6 @@ public static partial class ScenePainter
             return;
         var v = c.Vg;
 
-        // La hierba de arriba, un poco más clara.
         var high = Vg.Lighten(look.Grass, 0.12f);
         c.Dl.AddRectFilled(c.P(cam.Left, MathF.Max(VillageHorizon + 30, cam.Up)), c.P(MathF.Min(x0, cam.Right), cam.Down), Vg.WithAlpha(high, 0.5f));
         if (x0 - 30 > cam.Right)
@@ -606,7 +572,6 @@ public static partial class ScenePainter
             if (i % 4 == 1)
                 v.Ellipse(x0 + 30, y + 17, 7, 3, Vg.WithAlpha(Vg.Col(120, 170, 96), look.Snow ? 0.3f : 0.9f));
 
-            // La hierba que cuelga del borde.
             for (var k = 0; k < 3; k++)
             {
                 var gy = y + (k * d / 3);
@@ -641,8 +606,6 @@ public static partial class ScenePainter
         }
     }
 
-    // ---------------- La playa ----------------
-
     private static void Shore(Ctx c, TownCam cam, Look look, ICollection<string> works)
     {
         const float x0 = TownMap.RiverX + TownMap.RiverW;
@@ -660,7 +623,6 @@ public static partial class ScenePainter
         for (var y = MathF.Max(VillageHorizon, MathF.Floor(cam.Up / d) * d); y < cam.Down + d; y += d)
             v.Poly(new Vector2[] { new(Edge(y), y), new(TownMap.Width + 200, y), new(TownMap.Width + 200, y + d + 0.6f), new(Edge(y + d), y + d + 0.6f) }, sand);
 
-        // Ondas de la arena y conchitas.
         for (var i = 0; i < 220; i++)
         {
             var (x, y) = (x0 + 110 + (((i * 0.618f) % 1) * 1720), VillageHorizon + 20 + (Rnd(i, 102) * 590));
@@ -672,7 +634,6 @@ public static partial class ScenePainter
                 v.Curve(x - 14, y, x, y - 5, x + 15, y, Vg.WithAlpha(i % 2 == 0 ? Vg.Darken(sand, 0.14f) : Vg.Lighten(sand, 0.6f), 0.7f), 1.7f);
         }
 
-        // El mar, con olas que van y vienen.
         if (cam.Down < TownMap.SeaY - 40)
             return;
         var sea = Vg.Mix(Vg.Col(40, 66, 130), Vg.Col(78, 190, 214), 0.3f + (0.7f * c.Day));

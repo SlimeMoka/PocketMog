@@ -5,21 +5,12 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El templete de la campanilla: lo que espera en el sitio del dueño cuando ha salido.</summary>
 public static partial class ScenePainter
 {
-    /// <summary>Alto del templete, con su pompón.</summary>
     public const float CallBellHeight = 134;
 
-    /// <summary>
-    /// El dueño no está: un templete tallado con orejitas y pompón (del color del dueño), la campanilla dorada para llamarle
-    /// y, debajo, su retrato con un reloj que dice que vuelve pronto.
-    /// </summary>
-    /// <param name="hover">Se está señalando: la campanilla se mece y brilla.</param>
-    /// <param name="rung">Segundos desde que se ha tocado; negativo si no se ha tocado.</param>
     public static void TownAway(ImDrawListPtr dl, TownCam cam, Vector2 at, string id, MogLook look, float t, bool hover, float rung = -1)
     {
-        // Después de sonar se recoge, para dejar sitio a quien llega.
         var size = rung < 0.75f ? 1 : 1 - ((rung - 0.75f) / 0.3f);
         if (size <= 0.02f)
             return;
@@ -30,12 +21,10 @@ public static partial class ScenePainter
 
         Craft.Shadow(v, 0, 1, 40, 7);
 
-        // La peana, de dos escalones con filo dorado.
         Craft.Wood(v, -35, -8, 35, 1, dark, 2.6f, false, 1.7f);
         Craft.Wood(v, -30, -15, 30, -8, wood, 2.2f, false, 1.6f);
         v.Line(-32, -6.4f, 32, -6.4f, Craft.Gold, 1.3f);
 
-        // El hueco de dentro, una telita en penumbra para que destaque lo dorado.
         var cloth = Vg.Mix(NeighborPainter.Colors(id).Wall, Vg.Col(66, 44, 84), 0.62f);
         v.Fan(new Vector2(0, -60), new Vector2[] { new(-22, -15), new(-22, -92), new(-16, -102), new(-6, -107), new(6, -107), new(16, -102), new(22, -92), new(22, -15) }, cloth, Craft.L, 1.5f);
         for (var i = 0; i < 5; i++)
@@ -47,7 +36,6 @@ public static partial class ScenePainter
         for (var i = 0; i < 6; i++)
             v.Star(-16 + (Rnd(i, 311) * 32), -102 + (Rnd(i, 312) * 40), 1.3f + (Rnd(i, 313) * 1.2f), Vg.WithAlpha(Craft.Gold, 0.45f + (0.4f * MathF.Sin((t * 1.8f) + (i * 1.7f)))));
 
-        // Las columnas torneadas.
         foreach (var s in new[] { -1, 1 })
         {
             var x = s * 26f;
@@ -63,7 +51,6 @@ public static partial class ScenePainter
         CallCrest(v, wood, look, pom, t);
         CallPortrait(v, id, look, wood, t);
 
-        // La campanilla: se mece sola de vez en cuando; al señalarla, más, y al tocarla, a lo grande.
         var lazy = MathF.Max(0, MathF.Sin(t * 0.9f) - 0.8f) * 5;
         var swing = rung >= 0 ? MathF.Sin(rung * 26) * 0.55f * MathF.Max(0.15f, 1 - rung)
             : hover ? MathF.Sin(t * 9) * 0.24f
@@ -72,7 +59,6 @@ public static partial class ScenePainter
         v.Soft(0, -80, 27, 25, Vg.Col(255, 226, 130), shine * 0.6f, 0.1f);
         CallBell(v.At(new Vector2(0, -100), swing), pom, swing);
 
-        // Las ondas del sonido y sus destellos.
         if (rung >= 0 || hover)
         {
             var k = rung >= 0 ? rung * 1.5f % 1 : t * 1.1f % 1;
@@ -92,12 +78,10 @@ public static partial class ScenePainter
         v.Star(-12, -72, 3 * MathF.Max(0, MathF.Sin((t * 1.9f) + 3)), Vg.Col(255, 252, 214, 230), -t * 0.5f);
     }
 
-    /// <summary>El remate: un arco con orejas de moogle, alitas doradas, un corazón engastado y el pompón.</summary>
     private static void CallCrest(Vg v, uint wood, MogLook look, uint pom, float t)
     {
         var line = Craft.L;
 
-        // Las alitas, a los lados.
         foreach (var s in new[] { -1, 1 })
         {
             var flap = MathF.Sin((t * 1.6f) + s) * 0.8f;
@@ -106,21 +90,18 @@ public static partial class ScenePainter
             v.Curve(s * 32, -93, s * 37, -97, s * 41, -99 + flap, Vg.Darken(Craft.Gold, 0.3f), 1.1f);
         }
 
-        // Las orejas, detrás del arco.
         foreach (var s in new[] { -1, 1 })
         {
             v.Fan(new Vector2(s * 17, -112), Craft.Soft(new(s * 8, -110), new(s * 12, -119), new(s * 21, -128), new(s * 25, -117), new(s * 26, -104)), Vg.Lighten(wood, 0.1f), line, 1.6f);
             v.Fan(new Vector2(s * 18.4f, -114), Craft.Soft(new(s * 14, -111), new(s * 16, -118), new(s * 20.4f, -122), new(s * 22, -115), new(s * 22, -108)), Vg.Col(246, 176, 172));
         }
 
-        // El muelle y el pompón.
         var tip = new Vector2(MathF.Sin(t * 1.5f) * 1.6f, -126);
         v.Curve(0, -114, -2, -120, tip.X, tip.Y, line, 3.4f);
         v.Curve(0, -114, -2, -120, tip.X, tip.Y, Craft.Gold, 1.7f);
         MogPainter.Fuzz(v, tip.X, tip.Y - 2, 5, 5, 9, 1.8f, 0.3f + (MathF.Sin(t) * 0.05f), pom, line, 1.3f);
         v.Ellipse(tip.X - 1.8f, tip.Y - 4.2f, 2, 1.4f, Vg.WithAlpha(Vg.Lighten(pom, 0.7f), 0.85f));
 
-        // El arco tallado: por fuera sube en curva y por dentro deja hueco a la campanilla.
         var outer = new Vector2[13];
         var inner = new Vector2[13];
         for (var i = 0; i < 13; i++)
@@ -150,14 +131,12 @@ public static partial class ScenePainter
             Craft.Knob(v, s * 17.4f, -107.6f, 1.7f);
         }
 
-        // El corazón, engastado en su chapa.
         v.Circle(0, -110, 7, Craft.Gold, line, 1.5f);
         v.Circle(0, -110, 5.2f, Vg.Darken(Craft.Gold, 0.24f));
         v.Heart(0, -110.4f, 3.9f, Vg.Col(214, 58, 84));
         v.Ellipse(-1.6f, -112, 1.3f, 0.9f, Vg.Col(255, 214, 220));
     }
 
-    /// <summary>La campanilla, colgada del origen, con su lazo y el cordón para tirar.</summary>
     private static void CallBell(Vg v, uint pom, float swing)
     {
         var (gold, line) = (Craft.Gold, Craft.L);
@@ -165,19 +144,16 @@ public static partial class ScenePainter
         v.Circle(0, 0, 3, 0, line, 2.8f);
         v.Circle(0, 0, 3, 0, gold, 1.3f);
 
-        // El cordón y la borla, que van con retraso.
         var lag = -swing * 9;
         v.Curve(0, 28, lag * 0.4f, 33, lag, 37, line, 3.2f);
         v.Curve(0, 28, lag * 0.4f, 33, lag, 37, Vg.Lighten(pom, 0.2f), 1.7f);
 
-        // El badajo asoma por debajo.
         v.Circle(-swing * 7, 31, 3.6f, deep, line, 1.3f);
         v.Circle((-swing * 7) - 1, 30, 1.1f, Vg.Lighten(gold, 0.6f));
 
         var body = Craft.Soft(new(-4, 3.4f), new(4, 3.4f), new(9.4f, 8), new(11.4f, 17), new(14, 24), new(17.6f, 28), new(-17.6f, 28), new(-14, 24), new(-11.4f, 17), new(-9.4f, 8));
         v.Fan(new Vector2(0, 17), body, gold, line, 1.8f);
 
-        // Sombra a la derecha, brillo a la izquierda y las cenefas.
         v.Fan(new Vector2(9, 18), Craft.Soft(new(5.4f, 5.4f), new(8.6f, 9), new(10.4f, 17), new(12.8f, 24), new(7.4f, 25), new(7.6f, 15)), Vg.WithAlpha(Vg.Col(196, 116, 44), 0.5f));
         v.Curve(-6, 7.4f, -8, 14, -10, 23, Vg.Lighten(gold, 0.8f), 2.8f);
         v.Curve(-2.6f, 6.4f, -3.6f, 9, -4, 12, Vg.WithAlpha(Craft.White, 0.75f), 1.4f);
@@ -185,15 +161,12 @@ public static partial class ScenePainter
         v.Curve(-12.6f, 22, 0, 25.6f, 12.6f, 22, Vg.WithAlpha(deep, 0.9f), 1.4f);
         v.Curve(-12.6f, 23.2f, 0, 26.8f, 12.6f, 23.2f, Vg.WithAlpha(Vg.Lighten(gold, 0.7f), 0.8f), 0.9f);
 
-        // Un pomponcito grabado.
         v.Heart(0, 17.6f, 3.6f, deep);
         v.Heart(-0.5f, 17, 2.9f, Vg.Lighten(gold, 0.3f));
 
-        // La boca, con su borde grueso.
         Craft.Round(v, -18.6f, 26, 18.6f, 30, 2, Vg.Darken(gold, 0.08f), line, 1.5f);
         v.Line(-15.6f, 27.2f, 4, 27.2f, Vg.Lighten(gold, 0.75f), 1.1f);
 
-        // El lazo.
         var silk = Vg.Darken(pom, 0.04f);
         foreach (var s in new[] { -1, 1 })
         {
@@ -209,7 +182,6 @@ public static partial class ScenePainter
         v.Line(end.X - 1.9f, end.Y + 1.7f, end.X + 1.9f, end.Y + 1.7f, gold, 1.3f);
     }
 
-    /// <summary>El retrato del dueño en su marco, con un relojito que dice que vuelve pronto.</summary>
     private static void CallPortrait(Vg v, string id, MogLook look, uint wood, float t)
     {
         const float x0 = -18, x1 = 18, y0 = -53, y1 = -19;
@@ -230,7 +202,6 @@ public static partial class ScenePainter
         foreach (var x in new[] { x0 - 1.6f, x1 + 1.6f })
             Craft.Knob(v, x, y0 - 1.6f, 2);
 
-        // El reloj, en la columna, con las agujas en marcha.
         var c = new Vector2(-26, -58);
         v.Circle(c.X, c.Y, 8, Craft.Gold, Craft.L, 1.4f);
         v.Circle(c.X, c.Y, 6.2f, Craft.Linen, Vg.Darken(wood, 0.2f), 0.9f);

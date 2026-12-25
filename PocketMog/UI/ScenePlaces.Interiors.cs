@@ -4,13 +4,8 @@ using Dalamud.Bindings.ImGui;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Fondos de interior, de lo más humilde a lo más lujoso, y la mansión de mármol secreta
-/// (con la armadura de paladín del lalafell expuesta).
-/// </summary>
 public static partial class ScenePainter
 {
-    /// <summary>Los interiores nuevos, en orden de menos a más lujo.</summary>
     public static readonly string[] Interiors =
     {
         "bg_in_attic", "bg_in_cabin", "bg_in_cottage", "bg_in_inn", "bg_in_kitchen", "bg_in_workshop", "bg_in_nursery",
@@ -20,9 +15,6 @@ public static partial class ScenePainter
 
     private static bool IsNewInterior(string id) => id.StartsWith("bg_in_", StringComparison.Ordinal) || id == "bg_marble" || id == TonberryBg;
 
-    // ---------------- Los tres de dentro de siempre ----------------
-
-    /// <summary>Casa de moogle: tablones claros con pompones pintados, vigas y suelo de tarima.</summary>
     private static void DrawHouse(Ctx c)
     {
         var v = c.Vg;
@@ -48,7 +40,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Greca de pompones pintada a media altura.
         for (var x = 12f; x < w; x += 24)
         {
             v.Curve(x - 12, F - 52, x, F - 46, x + 12, F - 52, Vg.Col(222, 168, 128, 170), 1.3f);
@@ -72,7 +63,6 @@ public static partial class ScenePainter
         Planks(c, Vg.Col(216, 162, 110), Vg.Col(164, 112, 72), 40);
     }
 
-    /// <summary>El escenario del Platillo: telón, bombillas, la gran moneda y focos.</summary>
     private static void DrawSaucer(Ctx c)
     {
         var v = c.Vg;
@@ -80,14 +70,12 @@ public static partial class ScenePainter
         var mid = w / 2;
         c.Grad(0, F, Vg.Col(64, 30, 92), Vg.Col(152, 60, 124));
 
-        // Pliegues del telón de fondo.
         for (var x = 0f; x < w; x += 22)
         {
             v.Rect(x, 0, x + 8, F, Vg.Col(30, 8, 50, 46));
             v.Line(x + 14, 0, x + 14, F, Vg.Col(255, 170, 230, 26), 3);
         }
 
-        // Rayos y focos que se mueven.
         for (var i = 0; i < 12; i++)
         {
             var a = (i * MathF.PI / 6) + (c.T * 0.06f);
@@ -103,7 +91,6 @@ public static partial class ScenePainter
             v.Poly(new Vector2[] { new(from - 5, 20), new(from + 5, 20), new(aim + 34, F + 20), new(aim - 34, F + 20) }, s < 0 ? Vg.Col(255, 236, 170, 26) : Vg.Col(170, 220, 255, 26));
         }
 
-        // La gran moneda, con ficha, muescas y estrella que gira.
         var gold = Vg.Col(246, 196, 82);
         v.Circle(mid + 3, 96, 50, Vg.Col(20, 4, 34, 90));
         v.Circle(mid, 92, 50, Vg.Darken(gold, 0.16f), Ink(gold), 2);
@@ -122,7 +109,6 @@ public static partial class ScenePainter
         var glint = (c.T * 0.4f) % 1;
         v.Star(mid - 32 + (glint * 60), 62 + (glint * 50), 8 * MathF.Sin(glint * MathF.PI), Craft.White, c.T);
 
-        // Estrellas de los lados.
         foreach (var s in new[] { -1, 1 })
         {
             var x = mid + (s * w * 0.285f);
@@ -132,7 +118,6 @@ public static partial class ScenePainter
             v.Star(x, 90, 6.6f, Vg.Col(255, 246, 196), s * c.T * 0.4f);
         }
 
-        // Confeti.
         for (var i = 0; i < 22; i++)
         {
             var k = ((c.T * (0.05f + (Rnd(i, 321) * 0.03f))) + Rnd(i, 322)) % 1;
@@ -140,7 +125,6 @@ public static partial class ScenePainter
             e.Rect(-2.2f, -1.2f, 2.2f, 1.2f, Vg.WithAlpha(Vg.Hsv(Rnd(i, 324), 0.5f, 1), 0.9f * MathF.Sin(k * MathF.PI)));
         }
 
-        // Marquesina de bombillas que se encienden por turnos.
         var frame = Vg.Col(196, 52, 84);
         v.Rect(-2, -2, w + 2, 21, frame, Ink(frame), 1.6f);
         v.Line(0, 3, w, 3, Craft.Gold, 1.8f);
@@ -156,7 +140,6 @@ public static partial class ScenePainter
             v.Circle(x - 1.2f, 9.4f, 1.1f, Vg.Col(255, 255, 255, on ? 255 : 130));
         }
 
-        // Suelo del escenario: tarima roja a franjas y canto dorado.
         c.Band(F, H, Vg.Col(120, 28, 52));
         const float step = 26;
         var j = 0;
@@ -181,7 +164,6 @@ public static partial class ScenePainter
             LampStand(c, x, F + 8, Vg.Col(240, 190, 80));
     }
 
-    /// <summary>La gran biblioteca de los sabios: librerías en arco, ventanal y lámpara.</summary>
     private static void DrawAcademy(Ctx c)
     {
         var v = c.Vg;
@@ -197,7 +179,6 @@ public static partial class ScenePainter
         WallShade(c, 0.6f);
         Window(c, w * 0.5f, 26, 64, 118, Vg.Col(232, 206, 150), false, 0, arch: true);
 
-        // Librerías con remate en arco, a los lados del ventanal.
         var wood = Vg.Col(158, 104, 68);
         var half = MathF.Min(43, w * 0.082f);
         var spots = c.Wide ? new[] { 0.085f, 0.255f, 0.745f, 0.915f } : new[] { 0.1f, 0.29f, 0.71f, 0.9f };
@@ -241,9 +222,6 @@ public static partial class ScenePainter
             Motes(c, Vg.Col(255, 246, 206));
     }
 
-    // ---------------- Interiores nuevos ----------------
-
-    /// <summary>Dibuja un interior nuevo. Falso si el fondo no es de estos.</summary>
     private static bool DrawInterior(Ctx c, string id)
     {
         var v = c.Vg;
@@ -251,7 +229,6 @@ public static partial class ScenePainter
         var wide = c.Wide;
         switch (id)
         {
-            // 1. Desván humilde: vigas inclinadas, ventanuco redondo y suelo de tablas viejas.
             case "bg_in_attic":
             {
                 var wall = Vg.Col(196, 164, 126);
@@ -275,7 +252,6 @@ public static partial class ScenePainter
                 WallShade(c);
                 RoundWindow(c, w * 0.5f, 76, 27, Vg.Col(142, 100, 68));
 
-                // Las dos aguas del tejado, con sus tablas y la viga del borde.
                 var roof = Vg.Col(142, 104, 74);
                 foreach (var s in new[] { -1, 1 })
                 {
@@ -315,7 +291,6 @@ public static partial class ScenePainter
                 return true;
             }
 
-            // 2. Cabaña de troncos con chimenea de piedra.
             case "bg_in_cabin":
                 Logs(c, Vg.Col(186, 126, 80));
                 WallShade(c);
@@ -334,7 +309,6 @@ public static partial class ScenePainter
                     Firewood(c, 196, F + 6);
                 return true;
 
-            // 3. Casita de campo: papel pintado de flores y ventana con cortinas.
             case "bg_in_cottage":
                 c.Band(0, F, Vg.Col(252, 240, 218));
                 for (var x = 0f; x < w; x += 36)
@@ -366,7 +340,6 @@ public static partial class ScenePainter
                 Planks(c, Vg.Col(222, 176, 126), Vg.Col(172, 126, 84), 36);
                 return true;
 
-            // 4. Habitación de posada: yeso, vigas de madera y farol.
             case "bg_in_inn":
             {
                 var plaster = Vg.Col(246, 232, 204);
@@ -414,7 +387,6 @@ public static partial class ScenePainter
                 return true;
             }
 
-            // 5. Cocina rústica: azulejos, cacharros colgados y ristras.
             case "bg_in_kitchen":
             {
                 c.Band(0, F, Vg.Col(254, 244, 222));
@@ -449,21 +421,18 @@ public static partial class ScenePainter
                     switch (i switch { 0 or 6 => 1, 1 or 5 => 4, 2 => 0, 4 => 2, _ => 3 })
                     {
                         case 0:
-                            // Sartén de cobre.
                             Craft.Round(e, -1.8f, 8, 1.8f, 25, 1.4f, Vg.Col(110, 84, 80), Craft.L, 1.1f);
                             e.Circle(0, 36, 12.6f, Vg.Darken(copper, 0.14f), Craft.L, 1.4f);
                             e.Circle(-0.6f, 35.4f, 9.8f, copper);
                             e.Arc(0, 36, 8, 8, 3.4f, 4.6f, Vg.Lighten(copper, 0.65f), 1.8f);
                             break;
                         case 1:
-                            // Cazo.
                             Craft.Round(e, -1.4f, 8, 1.4f, 27, 1.2f, steel, Craft.L, 1);
                             e.Fan(new Vector2(0, 33), new Vector2[] { new(-9, 27), new(9, 27), new(8, 34), new(4, 38.4f), new(-4, 38.4f), new(-8, 34) }, steel, Craft.L, 1.3f);
                             e.Ellipse(0, 27.4f, 9, 2.2f, Vg.Darken(steel, 0.24f), Craft.L, 1);
                             e.Line(-5, 31, -4, 35, Craft.White, 1.4f);
                             break;
                         case 2:
-                            // Ristra de ajos.
                             e.Line(0, 6, 0, 46, Vg.Col(206, 176, 120), 2);
                             for (var k = 0; k < 5; k++)
                             {
@@ -474,7 +443,6 @@ public static partial class ScenePainter
 
                             break;
                         case 3:
-                            // Olla de cobre.
                             e.Arc(0, 14, 9, 8, MathF.PI, MathF.Tau, Craft.L, 2.6f);
                             e.Arc(0, 14, 9, 8, MathF.PI, MathF.Tau, steel, 1.3f);
                             Craft.Block(e, -12, 14, 12, 33, 4, copper, 1.4f);
@@ -482,7 +450,6 @@ public static partial class ScenePainter
                             e.Line(-8.6f, 20, -8.6f, 28, Vg.Lighten(copper, 0.65f), 1.6f);
                             break;
                         default:
-                            // Manojo de hierbas y guindillas.
                             for (var k = -2; k <= 2; k++)
                                 e.At(new Vector2(0, 12), k * 0.24f).Ellipse(0, 12, 2.8f, 12, k % 2 == 0 ? Vg.Col(134, 184, 112) : Vg.Col(112, 164, 100), Vg.Col(66, 112, 70), 0.9f);
                             for (var k = -1; k <= 1; k++)
@@ -507,7 +474,6 @@ public static partial class ScenePainter
                 return true;
             }
 
-            // 6. Taller del artesano: tablero de herramientas y virutas.
             case "bg_in_workshop":
             {
                 var wall = Vg.Col(214, 190, 156);
@@ -545,7 +511,6 @@ public static partial class ScenePainter
                 v.Circle((w * 0.36f) - 0.6f, 130.4f, 11, Vg.Col(222, 226, 236));
                 Craft.Knob(v, w * 0.36f, 131, 3, Vg.Col(120, 118, 134));
 
-                // Plano de un moogle de madera clavado en el tablero.
                 var plan = v.At(new Vector2(w * 0.6f, 130), -0.03f);
                 plan.Rect(-34, -17, 34, 17, Vg.Col(112, 160, 208), Craft.L, 1.2f);
                 for (var i = -3; i <= 3; i++)
@@ -582,7 +547,6 @@ public static partial class ScenePainter
                 Planks(c, Vg.Col(200, 152, 104), Vg.Col(144, 102, 68), 34);
                 for (var i = 0; i < 12; i++)
                 {
-                    // Virutas rizadas.
                     var (x, y) = (Rnd(i, 373) * w, F + 14 + (Rnd(i, 374) * 62));
                     v.Arc(x, y, 3.6f, 2.8f, 0.4f, 5.6f, Vg.Col(150, 104, 66), 2.6f);
                     v.Arc(x, y, 3.6f, 2.8f, 0.4f, 5.6f, Vg.Col(248, 214, 154), 1.4f);
@@ -591,7 +555,6 @@ public static partial class ScenePainter
                 return true;
             }
 
-            // 7. Cuarto infantil: rayas pastel, nubes y estrellas.
             case "bg_in_nursery":
                 for (var x = 0f; x < w; x += 24)
                 {
@@ -634,7 +597,6 @@ public static partial class ScenePainter
 
                 return true;
 
-            // 8. Biblioteca: estanterías llenas de libros de colores.
             case "bg_in_library":
             {
                 c.Band(0, F, Vg.Col(86, 56, 46));
@@ -681,14 +643,12 @@ public static partial class ScenePainter
                 return true;
             }
 
-            // 9. Salón de té de Kugane: paneles shoji y tatami.
             case "bg_in_tea":
             {
                 var wood = Vg.Col(150, 98, 66);
                 var paper = Vg.Mix(Vg.Col(255, 226, 170), Vg.Col(255, 250, 234), c.Day);
                 c.Band(0, F, paper);
 
-                // Sombra de bambú al otro lado del papel.
                 for (var i = 0; i < 7; i++)
                 {
                     var x = (w * (0.05f + (i * 0.15f))) + (Rnd(i, 381) * 14);
@@ -717,7 +677,6 @@ public static partial class ScenePainter
                 Cornice(c, Vg.Col(128, 82, 58), 10);
                 Craft.Wood(v, -4, F - 7, w + 4, F + 1, wood, 0.6f, false, 1.4f);
 
-                // Pergamino colgado: rama de cerezo y luna.
                 var s2 = v.At(new Vector2(w * 0.5f, 36), MathF.Sin(c.T * 0.6f) * 0.008f);
                 Craft.Round(s2, -30, 3, 36, 131, 1, Vg.Col(60, 30, 30, 50));
                 Craft.Round(s2, -33, 0, 33, 128, 1, Vg.Col(150, 176, 190), Craft.L, 1.3f);
@@ -744,7 +703,6 @@ public static partial class ScenePainter
                 return true;
             }
 
-            // 10. Invernadero: cristaleras que dejan ver el cielo y plantas por todas partes.
             case "bg_in_greenhouse":
             {
                 Sky(c, Vg.Col(140, 206, 246), Vg.Col(222, 244, 250), F);
@@ -776,7 +734,6 @@ public static partial class ScenePainter
                         Craft.Knob(v, x, y, 2.6f, iron);
                 }
 
-                // Zócalo de ladrillo y hiedra.
                 var brick = Vg.Col(224, 160, 130);
                 c.Band(F - 20, F, Ink(brick));
                 for (var row = 0; row < 2; row++)
@@ -797,12 +754,10 @@ public static partial class ScenePainter
                 return true;
             }
 
-            // 11. Observatorio: cúpula con estrellas, rendija abierta y telescopio.
             case "bg_in_observatory":
                 DrawObservatory(c);
                 return true;
 
-            // 12. Salón de baile: ventanales en arco, suelo de ajedrez y lámpara de araña.
             case "bg_in_ballroom":
             {
                 var wall = Vg.Col(252, 236, 218);
@@ -830,7 +785,6 @@ public static partial class ScenePainter
                 return true;
             }
 
-            // 13. Sala del trono: alfombra roja, estandartes y columnas doradas.
             case "bg_in_throne":
             {
                 c.Grad(0, F, Vg.Col(176, 58, 68), Vg.Col(136, 38, 52));
@@ -863,13 +817,11 @@ public static partial class ScenePainter
                 return true;
             }
 
-            // 14. Palacio de cristal: paredes de cristal que brillan.
             case "bg_in_crystal":
             {
                 c.Grad(0, F, Vg.Col(146, 178, 240), Vg.Col(222, 234, 254));
                 for (var i = 0; i < 18; i++)
                 {
-                    // Facetas de la pared.
                     var (x, y, r) = (Rnd(i, 401) * w, Rnd(i, 402) * F, 40 + (Rnd(i, 403) * 40));
                     v.Tri(x - r, y + (r * 0.5f), x + (r * 0.8f), y + (r * 0.7f), x + (r * 0.1f), y - r, Vg.Col(255, 255, 255, 18 + (i % 3 * 9)));
                 }
@@ -900,7 +852,6 @@ public static partial class ScenePainter
                 return true;
             }
 
-            // 15. Suite real: damasco dorado, cortinas de terciopelo y suelo de mármol.
             case "bg_in_royal":
                 c.Grad(0, F, Vg.Col(158, 48, 74), Vg.Col(132, 36, 62));
                 Damask(c, Vg.Col(196, 96, 94), 38);
@@ -933,8 +884,6 @@ public static partial class ScenePainter
         return false;
     }
 
-    // ---------------- Lo propio de cada habitación ----------------
-
     private static void Straw(Ctx c, int n, uint col)
     {
         for (var i = 0; i < n; i++)
@@ -945,7 +894,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Pared de troncos con vetas y nudos.</summary>
     private static void Logs(Ctx c, uint col)
     {
         var v = c.Vg;
@@ -970,7 +918,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Losa de piedra delante de la chimenea, con la luz del fuego en el suelo.</summary>
     private static void Hearth(Ctx c)
     {
         var x = c.W * 0.5f;
@@ -981,7 +928,6 @@ public static partial class ScenePainter
             Craft.Block(c.Vg, x - 60 + (i * 20), F - 1, x - 41 + (i * 20), F + 6, 1.8f, Vg.Darken(Vg.Col(184, 174, 168), Rnd(i, 431) * 0.12f), 1.1f, false);
     }
 
-    /// <summary>Papel adamascado: motivos florales a juego en tresbolillo.</summary>
     private static void Damask(Ctx c, uint col, float step)
     {
         var v = c.Vg;
@@ -1005,7 +951,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Pilastra plana con molduras doradas.</summary>
     private static void Pilaster(Ctx c, float x, uint col, uint trim)
     {
         var v = c.Vg;
@@ -1017,7 +962,6 @@ public static partial class ScenePainter
         Craft.Block(v, x - 12, F - 12, x + 12, F + 1, 1.6f, col, 1.2f);
     }
 
-    /// <summary>Alfombra de pasillo que viene desde el fondo, con ribete dorado.</summary>
     private static void Runner(Ctx c, float back, float front, uint col)
     {
         var v = c.Vg;
@@ -1042,7 +986,6 @@ public static partial class ScenePainter
         c.Grad(F, F + 10, Vg.Col(40, 10, 20, 70), Vg.Col(40, 10, 20, 0));
     }
 
-    /// <summary>El trono: respaldo alto acolchado con corona y pompón, sobre dos escalones.</summary>
     private static void Throne(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -1071,7 +1014,6 @@ public static partial class ScenePainter
         Shine(v, 4, -135, 3, Vg.Col(255, 170, 150));
     }
 
-    /// <summary>Espejo ovalado con marco dorado.</summary>
     private static void Mirror(Ctx c, float x, float y)
     {
         var v = c.Vg;
@@ -1093,7 +1035,6 @@ public static partial class ScenePainter
         v.Heart(x, y - 43, 5, Vg.Col(236, 90, 104));
     }
 
-    /// <summary>Suelo de tatami: esteras con trama y ribete de tela.</summary>
     private static void Tatami(Ctx c)
     {
         var v = c.Vg;
@@ -1125,7 +1066,6 @@ public static partial class ScenePainter
         WallFoot(c);
     }
 
-    /// <summary>Maceta con una planta: 0 hojas grandes, 1 flores, 2 palmerita, 3 cactus con flor.</summary>
     private static void PottedPlant(Ctx c, float x, float y, int kind)
     {
         var v = Stand(c, x, y);
@@ -1181,7 +1121,6 @@ public static partial class ScenePainter
         Craft.Pot(v, 0, 1, 13, 9.6f, 22, kind % 2 == 0 ? Vg.Col(228, 142, 106) : Vg.Col(122, 178, 196), Craft.Linen);
     }
 
-    /// <summary>El observatorio: cúpula con costillas de latón, la rendija abierta a las estrellas y un gran telescopio.</summary>
     private static void DrawObservatory(Ctx c)
     {
         var v = c.Vg;
@@ -1195,7 +1134,6 @@ public static partial class ScenePainter
             v.Tri(mid, -40, a, F, b, F, i % 2 == 0 ? Vg.Col(255, 255, 255, 12) : Vg.Col(10, 10, 50, 40));
         }
 
-        // Constelaciones pintadas en la cúpula.
         for (var i = 0; i < 34; i++)
         {
             var tw = 0.5f + (0.5f * MathF.Sin((c.T * 2) + i));
@@ -1216,7 +1154,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Una con forma de moogle y otra de pompón.
         Sign(w * 0.15f, 78, [new(-22, 20), new(-26, 0), new(-18, -20), new(-8, -8), new(8, -8), new(18, -20), new(26, 0), new(22, 20), new(0, 28), new(-22, 20)]);
         Sign(w * 0.8f, 60, [new(-24, 14), new(-12, 0), new(4, 4), new(16, -12), new(34, -8)]);
 
@@ -1235,7 +1172,6 @@ public static partial class ScenePainter
             v.Curve(-4, y + dip, mid, y - dip, w + 4, y + dip, Vg.Col(166, 140, 150), 2.8f);
         }
 
-        // La rendija: cielo profundo con luna y vía láctea.
         var half = 36f;
         v.Poly(new Vector2[] { new(mid - (half * 0.62f), -4), new(mid + (half * 0.62f), -4), new(mid + half, F - 78), new(mid - half, F - 78) }, brass, Craft.L, 1.6f);
         v.Poly(new Vector2[] { new(mid - (half * 0.62f) + 6, -4), new(mid + (half * 0.62f) - 6, -4), new(mid + half - 6, F - 84), new(mid - half + 6, F - 84) }, Vg.Col(18, 20, 58), Craft.L, 1.2f);
@@ -1264,7 +1200,6 @@ public static partial class ScenePainter
             v.Star(mid + (k * ((w * 0.3f) - 8)), F + 46 + (s * 19), 2.6f, brass);
         }
 
-        // Telescopio en su trípode.
         var t = Stand(c, w * 0.725f, F + 6);
         t.Ellipse(0, 0, 32, 4, Vg.Col(16, 12, 46, 110));
         foreach (var x in new[] { -24f, 24, 5 })
@@ -1284,7 +1219,6 @@ public static partial class ScenePainter
             return;
         Orrery(c, 90, F + 2);
 
-        // Mueble con la carta estelar.
         var m = Stand(c, w - 38, F + 6);
         Craft.Wood(m, -27, -58, 27, 0, Vg.Col(146, 100, 82), 1.4f, false, 1.6f);
         Craft.Round(m, -22, -53, 22, -28, 1.2f, Vg.Col(250, 238, 206), Craft.L, 1.2f);
@@ -1303,10 +1237,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>
-    /// La mansión de mármol: columnas, escalinata, arañas de cristal y, en un pedestal,
-    /// la armadura de paladín del lalafell con sus dos hojas cruzadas en la pared.
-    /// </summary>
     private static void DrawMarbleMansion(Ctx c)
     {
         var v = c.Vg;
@@ -1316,7 +1246,6 @@ public static partial class ScenePainter
         var line = Vg.Col(164, 150, 156);
         c.Grad(0, F, Vg.Col(254, 252, 248), Vg.Col(238, 231, 226));
 
-        // Losas de mármol en la pared, con vetas grises y doradas.
         var slab = w / MathF.Round(w / 74);
         for (var i = 0; i * slab < w; i++)
         {
@@ -1334,7 +1263,6 @@ public static partial class ScenePainter
 
         WallShade(c, 0.36f);
 
-        // Hornacina del fondo: retablo rojo con sello dorado, sobre la escalinata.
         var arch = v.At(new Vector2(mid, F - 72));
         arch.Ellipse(0, -60, 41, 36, stone, line, 1.5f);
         arch.Rect(-41, -60, 41, 2, stone);
@@ -1362,7 +1290,6 @@ public static partial class ScenePainter
             v.Line(mid + 15.4f - (s * 1.2f), y - 12, mid + 15.4f - (s * 1.2f), y, Craft.Gold, 1.6f);
         }
 
-        // Pasamanos con balaustres y remates.
         foreach (var s in new[] { -1, 1 })
         {
             for (var i = 0; i < 6; i++)
@@ -1401,13 +1328,8 @@ public static partial class ScenePainter
         if (c.Wide)
             Bust(c, 116, F + 8);
 
-        // La armadura va aparte, en Foreground, para que ningún mueble la tape.
     }
 
-    /// <summary>
-    /// Lo que va delante de los muebles: en la mansión de mármol, la armadura de paladín en el borde derecho
-    /// con sus dos hojas cruzadas encima, para que ningún mueble la tape.
-    /// </summary>
     public static void Foreground(ImDrawListPtr dl, Vector2 min, Vector2 max, string id, float time)
     {
         if (id != "bg_marble")
@@ -1419,7 +1341,6 @@ public static partial class ScenePainter
         PaladinArmor(c, ax, F + 4);
     }
 
-    /// <summary>La armadura del lalafell en su maniquí: gorro blanco con pompón y estrellas, abrigo blanco, peto dorado, banda azul.</summary>
     private static void PaladinArmor(Ctx c, float x, float y)
     {
         var v = c.Vg;
@@ -1431,14 +1352,12 @@ public static partial class ScenePainter
         var sash = Vg.Col(72, 104, 178);
         var glove = Vg.Col(116, 84, 66);
 
-        // Pedestal de mármol y poste.
         v.Ellipse(1, 2, 34, 6, Vg.Col(60, 40, 70, 70));
         Craft.Block(v, -29, -5, 29, 2, 1.8f, Vg.Col(240, 232, 226), 1.4f, false);
         Craft.Block(v, -24, -12, 24, -4, 1.8f, Vg.Col(250, 245, 240), 1.4f, false);
         Craft.Round(v, -10, -10.6f, 10, -5.4f, 1, trim, line, 0.9f);
         v.Rect(-2, -36, 2, -11, Craft.Oak, line, 1);
 
-        // Botas blancas con banda dorada y pantalón abombado.
         foreach (var s in new[] { -1, 1 })
         {
             Craft.Round(v, (s * 9) - 6, -31, (s * 9) + 6, -13, 2, coat, line, 1.2f);
@@ -1450,14 +1369,12 @@ public static partial class ScenePainter
             v.Curve((s * 9) - 3, -42, (s * 9) - 4, -37, (s * 9) - 2, -32, Vg.Col(212, 198, 180), 1);
         }
 
-        // Faldones del abrigo con pliegues y ribete dorado.
         MogPainter.Solid(v, new Vector2(0, -50), Craft.Soft(new Vector2(-17, -61), new(17, -61), new(22, -52), new(27, -40), new(14, -36), new(0, -38), new(-14, -36), new(-27, -40), new(-22, -52)), coat, shade, line, 1.3f, 0.92f);
         v.Curve(-26, -41, -13, -36.4f, 0, -39, trim, 2);
         v.Curve(0, -39, 13, -36.4f, 26, -41, trim, 2);
         foreach (var k in new[] { -14, -6, 7, 15 })
             v.Curve(k * 0.8f, -57, k * 1.1f, -50, k * 1.3f, -41, shade, 1.2f);
 
-        // Mangas colgando con vuelta dorada y guantes.
         foreach (var s in new[] { -1, 1 })
         {
             Orb(v, s * 22.4f, -60, 4.4f, 4.8f, glove, 1.2f, line);
@@ -1465,7 +1382,6 @@ public static partial class ScenePainter
             Craft.Round(v, (s * 22.6f) - 6, -68, (s * 22.6f) + 6, -63.4f, 1.4f, trim, line, 1);
         }
 
-        // Torso, peto dorado y cinturón con hebillas.
         MogPainter.Solid(v, new Vector2(0, -76), new Vector2[] { new(-17, -93), new(17, -93), new(20, -59), new(-20, -59) }, coat, shade, line, 1.3f, 0.92f);
         v.Fan(new Vector2(0, -80), new Vector2[] { new(-12, -92), new(12, -92), new(13.4f, -80), new(12, -70), new(0, -65), new(-12, -70), new(-13.4f, -80) }, trim, line, 1.3f);
         v.Fan(new Vector2(-1, -81), new Vector2[] { new(-10, -90), new(9, -90), new(10, -80), new(8.6f, -72), new(-1, -68), new(-10, -72), new(-11, -80) }, Vg.Col(250, 220, 142));
@@ -1479,7 +1395,6 @@ public static partial class ScenePainter
             Craft.Round(v, bx - 1.4f, -63, bx + 1.4f, -59, 0.6f, Vg.Col(150, 104, 78));
         }
 
-        // Banda azul cruzada y punta de la bufanda blanca.
         v.Poly(new Vector2[] { new(-17, -89), new(-12, -94), new(20, -67), new(16, -61.6f) }, sash, line, 1.1f);
         v.Line(-13, -90.6f, 17.4f, -65.4f, Vg.Col(170, 196, 240), 1.2f);
         v.Star(2, -77.6f, 3.4f, trim);
@@ -1489,7 +1404,6 @@ public static partial class ScenePainter
         for (var i = 0; i < 4; i++)
             v.Line(8.4f + (i * 2.1f), -45, 8.4f + (i * 2.1f), -41.6f, line, 1);
 
-        // Hombreras blancas con ribete dorado y cuello de pelo.
         foreach (var s in new[] { -1, 1 })
         {
             Orb(v, s * 20, -91, 10.6f, 7, coat, 1.3f, line);
@@ -1500,7 +1414,6 @@ public static partial class ScenePainter
         for (var i = -3; i <= 3; i++)
             Orb(v, i * 4.4f, -95 + (i % 2 == 0 ? 0 : 1.4f), 4.6f, 4.4f, Vg.Col(255, 254, 250), 1, Vg.Col(176, 162, 178));
 
-        // Cabeza de maniquí de madera con el gorro blanco caído, pompón y estrellas.
         Orb(v, 0, -106, 10.6f, 10.4f, Vg.Col(222, 184, 138), 1.2f, line);
         v.Line(0, -104, 0, -97, Vg.Col(190, 150, 108), 1);
         v.Curve(-9, -103, 0, -100.6f, 9, -103, Vg.Col(190, 150, 108), 1);
@@ -1515,13 +1428,11 @@ public static partial class ScenePainter
         v.Star(-8, -118, 2.8f, trim);
         v.Star(0.6f, -122, 2.2f, trim, 0.4f);
 
-        // Brillo de lo bien cuidada que está.
         var shine = (c.T * 0.5f) % 3;
         if (shine < 1)
             v.Star(-8 + (shine * 16), -84, 4 * MathF.Sin(shine * MathF.PI), Vg.Col(255, 255, 230, 230), c.T);
     }
 
-    /// <summary>Una de las hojas del lalafell: filo morado oscuro y flor turquesa en la guarda.</summary>
     private static void Blade(Ctx c, float x, float y, float angle)
     {
         var v = c.Vg;

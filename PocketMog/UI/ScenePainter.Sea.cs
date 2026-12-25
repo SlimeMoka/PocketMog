@@ -5,16 +5,11 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Alta mar, cortada por la mitad: arriba el cielo y el horizonte, abajo el agua con su fondo. Primero <see cref="SeaBack"/>, luego la barca y lo
-/// que nada, y al final <see cref="SeaFront"/>, con la ola de delante, la lluvia y la luz de la hora.
-/// </summary>
 public static unsafe partial class ScenePainter
 {
     private const float SeaLine = SeaTrip.Water;
     private const float SeaHorizon = 118;
 
-    /// <summary>Lo que sube o baja la superficie en cada sitio.</summary>
     internal static float Swell(float x, float t, float storm) => ((MathF.Sin((x * 0.026f) + (t * 1.25f)) * 2.6f) + (MathF.Sin((x * 0.061f) - (t * 1.7f)) * 1.3f)) * (0.8f + (storm * 2.1f));
 
     private static (uint Top, uint Low, uint Shallow, uint Deep) SeaTones(string zone) => zone switch
@@ -24,7 +19,6 @@ public static unsafe partial class ScenePainter
         _ => (Vg.Col(116, 196, 246), Vg.Col(236, 244, 236), Vg.Col(116, 208, 224), Vg.Col(38, 112, 168)),
     };
 
-    /// <summary>Cielo, lejanía y agua. <paramref name="far"/>: lo que se ha alejado la costa (de 0, en el puerto, a 1).</summary>
     public static void SeaBack(ImDrawListPtr dl, Vector2 min, Vector2 max, string zone, float time, float hour, float storm, float far)
     {
         var before = Hour;
@@ -41,7 +35,6 @@ public static unsafe partial class ScenePainter
         if (storm > 0.02f)
             StormBank(c, storm);
 
-        // La lejanía se va hacia la izquierda al zarpar.
         var shift = -far * 60;
         switch (zone)
         {
@@ -56,7 +49,6 @@ public static unsafe partial class ScenePainter
                 break;
         }
 
-        // El mar que se aleja, hasta el horizonte.
         var dim = 0.42f + (0.58f * c.Day);
         uint Tone(uint col) => Vg.Mix(Vg.Col(18, 24, 62), Vg.Mix(col, Vg.Col(70, 84, 112), grey * 0.62f), dim);
         c.Grad(SeaHorizon, SeaLine + 8, Tone(Vg.Mix(shallow, deep, 0.45f)), Tone(shallow));
@@ -70,12 +62,10 @@ public static unsafe partial class ScenePainter
                 v.Curve(x, y, x + (step * 0.25f), y - 1 - (k * (1.4f + (storm * 3))), x + (step * 0.5f), y, Vg.Col(255, 255, 255, (int)(70 + (70 * k))), 0.8f + (k * 0.7f));
         }
 
-        // Bajo el agua: el color se hunde en lo hondo.
         Surface(c, storm, 0, Tone(Vg.Lighten(shallow, 0.12f)), Tone(Vg.Mix(shallow, deep, 0.36f)), SeaLine + 54);
         c.Grad(SeaLine + 54, 262, Tone(Vg.Mix(shallow, deep, 0.36f)), Tone(Vg.Mix(shallow, deep, 0.8f)));
         c.Grad(262, H, Tone(Vg.Mix(shallow, deep, 0.8f)), Tone(deep));
 
-        // Rayos de sol (o de luna) que bajan abriéndose.
         for (var i = 0; i < 7; i++)
         {
             var x = ((i + 0.5f) / 7 * (c.W + 60)) - 30 + (MathF.Sin((c.T * 0.22f) + (i * 1.7f)) * 16);
@@ -88,7 +78,6 @@ public static unsafe partial class ScenePainter
 
         SeaBed(c, zone, Tone(Vg.Mix(shallow, deep, 0.62f)), dim * (1 - (storm * 0.2f)));
 
-        // Motas y burbujas que suben.
         for (var i = 0; i < 26; i++)
         {
             var y = H - (((c.T * (7 + (Rnd(i, 81) * 14))) + (i * 41)) % (H - SeaLine - 12));
@@ -103,7 +92,6 @@ public static unsafe partial class ScenePainter
         Hour = before;
     }
 
-    /// <summary>La ola de delante, que tapa un poco el casco, la lluvia y la luz de la hora.</summary>
     public static void SeaFront(ImDrawListPtr dl, Vector2 min, Vector2 max, string zone, float time, float hour, float storm, float flash)
     {
         var before = Hour;
@@ -114,7 +102,6 @@ public static unsafe partial class ScenePainter
         var near = Vg.Mix(Vg.Mix(shallow, deep, 0.2f), Vg.Col(76, 92, 122), storm * 0.6f);
         Surface(c, storm, 3, Vg.WithAlpha(Vg.Lighten(near, 0.3f), 0.62f), Vg.WithAlpha(near, 0), SeaLine + 34);
 
-        // Cresta de espuma: una raya que se engorda y se afina.
         const float step = 9;
         for (var x = -step; x < c.W + step; x += step)
         {
@@ -129,7 +116,6 @@ public static unsafe partial class ScenePainter
 
         if (storm > 0.25f)
         {
-            // La lluvia cae sesgada, solo hasta el agua, donde salpica.
             var n = (int)(120 * storm);
             dl.PushClipRect(min, new Vector2(max.X, min.Y + ((SeaLine + 6) * c.S)), true);
             for (var i = 0; i < n; i++)
@@ -158,7 +144,6 @@ public static unsafe partial class ScenePainter
         Hour = before;
     }
 
-    /// <summary>Lámina de agua con el borde de arriba ondulado.</summary>
     private static void Surface(Ctx c, float storm, float drop, uint top, uint low, float bottom)
     {
         const int cols = 44;
@@ -176,7 +161,6 @@ public static unsafe partial class ScenePainter
         c.Vg.Sheet(cols, 2, pts, tone);
     }
 
-    /// <summary>Nubarrones de tormenta, con relámpagos por dentro.</summary>
     private static void StormBank(Ctx c, float storm)
     {
         var v = c.Vg;
@@ -189,7 +173,6 @@ public static unsafe partial class ScenePainter
             v.Soft(x - 6, y - 4, r, r * 0.42f, Vg.Col(112, 116, 146), 0.5f * storm, 0.3f);
         }
 
-        // Un rayo de vez en cuando, a lo lejos.
         var k = (c.T * 0.23f) % 1;
         if (k > 0.06f || storm < 0.6f)
             return;
@@ -203,11 +186,8 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    // ---------------- La lejanía ----------------
-
     private static void FarCoast(Ctx c, float shift)
     {
-        // El pueblo en su colina, con el faro en la punta.
         var v = c.Vg;
         var haze = Vg.Mix(Vg.Col(70, 86, 140), Vg.Col(190, 222, 240), c.Day);
         uint Air(uint col) => Vg.Mix(col, haze, 0.42f);
@@ -217,7 +197,6 @@ public static unsafe partial class ScenePainter
         v.Fan(new Vector2(x, SeaHorizon + 3), Craft.Soft(new(x - 134, SeaHorizon + 5), new(x - 60, SeaHorizon - 3), new(x + 40, SeaHorizon - 4), new(x + 164, SeaHorizon + 5)), Air(Vg.Col(250, 230, 180)));
         for (var i = 0; i < 9; i++)
         {
-            // Casitas de tejado de colores.
             var hx = x - 78 + (i * 19) + (Rnd(i, 51) * 6);
             var hy = SeaHorizon - 10 - (22 * MathF.Exp(-MathF.Pow((hx - x) / 56, 2))) + (Rnd(i, 52) * 6);
             var roof = Air((i % 4) switch { 0 => Vg.Col(222, 92, 88), 1 => Vg.Col(84, 142, 206), 2 => Vg.Col(244, 178, 84), _ => Vg.Col(150, 116, 200) });
@@ -234,7 +213,6 @@ public static unsafe partial class ScenePainter
 
     private static void FarReef(Ctx c, float shift)
     {
-        // Dos islotes con palmeras y un arco de roca.
         var v = c.Vg;
         var haze = Vg.Mix(Vg.Col(60, 80, 140), Vg.Col(180, 226, 240), c.Day);
         uint Air(uint col) => Vg.Mix(col, haze, 0.3f);
@@ -256,7 +234,6 @@ public static unsafe partial class ScenePainter
 
     private static void FarAbyss(Ctx c, float shift)
     {
-        // Agujas de roca entre la bruma y, a ratos, la cola de una ballena.
         var v = c.Vg;
         var haze = Vg.Mix(Vg.Col(56, 60, 116), Vg.Col(196, 200, 230), c.Day);
         for (var i = 0; i < 6; i++)
@@ -285,14 +262,11 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    // ---------------- El fondo ----------------
-
     private static void SeaBed(Ctx c, string zone, uint water, float dim)
     {
         var v = c.Vg;
         uint Wet(uint col, float k = 0.34f) => Vg.Mix(col, water, k + ((1 - dim) * 0.3f));
 
-        // Lomas lejanas, casi del color del agua.
         var back = Wet(zone == SeaCatalog.Abyss ? Vg.Col(60, 58, 110) : zone == SeaCatalog.Reef ? Vg.Col(150, 130, 170) : Vg.Col(130, 160, 160), 0.7f);
         float Far(float x) => 292 + (MathF.Sin((x * 0.017f) + 1) * 12) + (MathF.Sin(x * 0.043f) * 5);
         float Bed(float x) => 314 + (MathF.Sin((x * 0.021f) + 2.4f) * 5) + (MathF.Sin(x * 0.057f) * 1.6f);
@@ -302,7 +276,6 @@ public static unsafe partial class ScenePainter
             Wreck(c, c.W * 0.74f, 306, Wet);
         for (var i = 0; i < (int)(c.W / 46); i++)
         {
-            // Algas que se mecen, por detrás del suelo.
             var x = (i * 46) + (Rnd(i, 31) * 34);
             var y = Bed(x) + 4;
             var h = (zone == SeaCatalog.Abyss ? 18 : 28) + (Rnd(i, 32) * 32);
@@ -331,7 +304,6 @@ public static unsafe partial class ScenePainter
                 case SeaCatalog.Reef:
                     if (i % 3 == 2)
                     {
-                        // Una anémona.
                         var pink = Wet(Vg.Col(250, 150, 190), 0.16f);
                         for (var j = 0; j < 9; j++)
                         {
@@ -350,7 +322,6 @@ public static unsafe partial class ScenePainter
                     break;
                 case SeaCatalog.Abyss:
                 {
-                    // Cristales que alumbran y chimeneas de piedra.
                     var glow = 0.5f + (0.5f * MathF.Sin((c.T * 1.1f) + (i * 1.9f)));
                     if (i % 2 == 0)
                     {
@@ -385,7 +356,6 @@ public static unsafe partial class ScenePainter
 
         if (zone == SeaCatalog.Abyss)
         {
-            // Medusas de luz, muy al fondo.
             for (var i = 0; i < 4; i++)
             {
                 var x = ((Rnd(i, 36) * c.W) + (c.T * 3)) % (c.W + 40) - 20;
@@ -399,7 +369,6 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    /// <summary>Un galeón hundido, partido por la mitad.</summary>
     private static void Wreck(Ctx c, float x, float y, Func<uint, float, uint> wet)
     {
         var v = c.Vg.At(new Vector2(x, y), -0.16f);
@@ -423,7 +392,6 @@ public static unsafe partial class ScenePainter
         v.Soft(-20, 2, 40, 9, wet(Vg.Col(110, 190, 150), 0.3f), 0.5f);
     }
 
-    /// <summary>La ola grande que llega de la derecha, con su cresta que rompe. El origen, su pie.</summary>
     public static void GreatWave(Vg v, float h, float t)
     {
         var w = 0.62f + (h / 270);
@@ -433,7 +401,6 @@ public static unsafe partial class ScenePainter
             return (a * m * m * m) + (b * 3 * m * m * k) + (c * 3 * m * k * k) + (d * k * k * k);
         }
 
-        // La cara de delante, hueca, y la espalda; se juntan en el labio que cae.
         var lip = new Vector2(-62 * w, (-h * 0.8f) + (MathF.Sin(t * 5) * 1.5f));
         Vector2 Face(float k) => Bezier(new(-84 * w, 2), new(-2 * w, -h * 0.04f), new(16 * w, -h * 1.02f), lip, k);
         Vector2 Back(float k) => Bezier(new(128 * w, 2), new(66 * w, -h * 0.1f), new(18 * w, -h * 1.52f), lip, k);
@@ -449,7 +416,6 @@ public static unsafe partial class ScenePainter
                 var a = i / (cols - 1f);
                 pts[(j * cols) + i] = Vector2.Lerp(f, g, a);
 
-                // Honda y oscura en el hueco; con la luz atravesándola cerca de la cresta.
                 var body = Vg.Mix(Vg.Col(26, 78, 138, 244), Vg.Col(62, 160, 204, 244), MathF.Pow(b, 1.3f));
                 var hollow = MathF.Exp(-a * a * 9) * MathF.Sin(b * MathF.PI);
                 var glow = MathF.Exp(-MathF.Pow((a - 0.55f) / 0.22f, 2)) * b * b;
@@ -460,7 +426,6 @@ public static unsafe partial class ScenePainter
         v.Soft(16 * w, -2, 104 * w, 13, Vg.Col(12, 40, 84), 0.4f);
         v.Sheet(cols, rows, pts, tone);
 
-        // Las vetas del agua, que suben por la cara y se vuelcan.
         for (var n = 0; n < 8; n++)
         {
             var a = 0.06f + (n * 0.115f);
@@ -476,7 +441,6 @@ public static unsafe partial class ScenePainter
             }
         }
 
-        // El contorno, como en el resto de los dibujos.
         var ink = Vg.Col(22, 50, 92, 210);
         for (var k = 0; k < 24; k++)
         {
@@ -485,7 +449,6 @@ public static unsafe partial class ScenePainter
             v.Line(g0.X, g0.Y, g1.X, g1.Y, ink, 1.5f);
         }
 
-        // La espuma de la cresta: gruesa en el labio y deshilachada por la espalda, con sus dedos colgando.
         for (var pass = 0; pass < 3; pass++)
         {
             for (var i = 0; i < 26; i++)
@@ -513,7 +476,6 @@ public static unsafe partial class ScenePainter
             v.Stroke(from.X, from.Y, from.X - (3 * w), from.Y + (drop * 0.6f), from.X - (1.5f * w), from.Y + drop - 0.8f, Vg.Col(248, 253, 255), 3.6f - (i * 0.3f), 0.8f);
         }
 
-        // La que levanta al pie y las gotas que saltan.
         for (var i = 0; i < 20; i++)
         {
             var k = i / 19f;

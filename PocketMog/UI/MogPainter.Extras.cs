@@ -4,7 +4,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Accesorios: lo que va a la espalda, lo que cuelga del cuerpo, lo del cuello, lo que se lleva en la mano y las vendas.</summary>
 public static partial class MogPainter
 {
     private static string AccessoryOf(MogLook look) => look.Accessory != "acc_none" ? look.Accessory : look.GearForm switch
@@ -15,7 +14,6 @@ public static partial class MogPainter
         _ => "acc_none",
     };
 
-    /// <summary>Capas y mochilas: detrás del cuerpo.</summary>
     private static void DrawBack(Vg vg, MogLook look, Geo g, uint line, float time)
     {
         if (look.GearForm == Form.Royal)
@@ -29,7 +27,6 @@ public static partial class MogPainter
         var w = g.BodyRx + 8;
         var (y0, y1) = (g.BodyY - (g.BodyRy * 0.7f), g.BodyY + (g.BodyRy * 0.72f));
 
-        // Saco de dormir enrollado, saco y bolsillos a los lados.
         Solid(vg, new Vector2(0, (y0 + y1) / 2), new Vector2[] { new(-w + 3, y0), new(w - 3, y0), new(w, y0 + 4), new(w, y1 - 4), new(w - 4, y1), new(-w + 4, y1), new(-w, y1 - 4), new(-w, y0 + 4) }, col, Vg.Darken(col, 0.2f), line, 1.6f, 0.95f);
         foreach (var s in new[] { -1, 1 })
         {
@@ -79,7 +76,6 @@ public static partial class MogPainter
             vg.Ellipse(hem[i].X, hem[i].Y, 0.7f, 1.4f, line);
     }
 
-    /// <summary>Correas y bolsas que van sobre la ropa.</summary>
     private static void DrawStraps(Vg vg, MogLook look, Geo g, uint line, float time)
     {
         var acc = AccessoryOf(look);
@@ -101,7 +97,6 @@ public static partial class MogPainter
             return;
         }
 
-        // Bandolera de cartero con el sobre asomando.
         var (a, m, b) = (c.P(-0.7f, -0.02f), c.P(0.02f, 0.4f), c.P(0.62f, 0.6f));
         vg.Curve(a.X, a.Y, m.X, m.Y, b.X, b.Y, line, 4.4f * k);
         vg.Curve(a.X, a.Y, m.X, m.Y, b.X, b.Y, Vg.Col(150, 98, 58), 2.8f * k);
@@ -116,7 +111,6 @@ public static partial class MogPainter
         o.Heart(0, 1.3f, 2.2f, Vg.Col(232, 74, 88));
     }
 
-    /// <summary>Lo que lleva en la mano de ese lado. Sigue la mano en todas las posturas.</summary>
     private static void DrawHeld(Vg vg, MogLook look, Geo g, int side, Vector2 at, uint line, float time)
     {
         if (look.Busy)
@@ -150,7 +144,6 @@ public static partial class MogPainter
 
                 case "acc_umbrella":
                 {
-                    // El paraguas sube hasta quedar siempre por encima de la cabeza.
                     var up = Math.Max(30, hand.Y - (g.HeadY - g.HeadRy - 9));
                     var v = vg.At(hand, 0.03f + (swing * 0.5f));
                     v.Line(0, 6, 0, -up, line, 3.2f);
@@ -246,7 +239,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Regadera de metal azul, con el pico hacia la izquierda y el origen en el centro del cuerpo.</summary>
     internal static void WateringCan(Vg v, uint line)
     {
         var col = Vg.Col(116, 176, 210);
@@ -269,7 +261,6 @@ public static partial class MogPainter
         Blossom(v, 3.4f, 0.6f, 3, Vg.Col(255, 250, 244), Vg.Col(255, 210, 90), Vg.WithAlpha(line, 0.6f));
     }
 
-    /// <summary>Lo que va al cuello, a la altura de la barbilla y por delante de la cabeza.</summary>
     private static void DrawNeck(Vg vg, MogLook look, Geo g, uint line, float time)
     {
         var ny = g.HeadY + g.HeadRy - 3;
@@ -283,7 +274,6 @@ public static partial class MogPainter
             _ => look.GearForm switch { Form.Scholar => Vg.Col(80, 122, 204), Form.Chef => Vg.Col(232, 82, 70), Form.Adventurer => Vg.Col(98, 150, 78), _ => 0u },
         };
 
-        // Collar que rodea el cuello con un poco de caída.
         void Collar(uint col, float h)
         {
             Span<Vector2> pts = stackalloc Vector2[18];
@@ -431,7 +421,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Cascos de música: van sobre la cabeza, por encima del sombrero.</summary>
     private static void DrawHeadphones(Vg vg, Geo g, uint line)
     {
         var dark = Vg.Col(78, 76, 104);
@@ -450,7 +439,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Aura de la segunda evolución: dos halos dorados suaves y destellos que suben y se apagan.</summary>
     private static void AscendedAura(Vg vg, Geo g, float time)
     {
         var s = vg;
@@ -458,7 +446,6 @@ public static partial class MogPainter
         var pulse = 0.5f + (MathF.Sin(time * 1.6f) * 0.5f);
         var cy = (g.HeadY + g.BodyY) * 0.5f;
 
-        // Rayos de luz que giran despacio.
         for (var i = 0; i < 10; i++)
         {
             var a = (time * 0.12f) + (i * MathF.Tau / 10);
@@ -479,7 +466,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Un moogle de peluche en miniatura, con su costura y su pompón (accesorio de la forma clásica).</summary>
     private static void Plush(Vg vg, Vector2 c, uint line, float time)
     {
         var v = vg.At(c, MathF.Sin(time * 2) * 0.06f);
@@ -508,7 +494,6 @@ public static partial class MogPainter
         v.Ellipse(0, -5, 8, 6.4f, shade, line, 1.1f);
         v.Ellipse(-0.3f, -5.5f, 7, 5.4f, cloth);
 
-        // Un ojo de botón y otro cosido, nariz y costuras.
         v.Circle(-3, -5.6f, 1.6f, Vg.Col(70, 60, 80), line, 0.6f);
         v.Circle(-3.4f, -5.6f, 0.3f, White);
         v.Circle(-2.6f, -5.6f, 0.3f, White);
@@ -520,10 +505,8 @@ public static partial class MogPainter
         v.Line(0, 0.8f, 0, 7.6f, stitch, 0.7f);
     }
 
-    /// <summary>Heridas de aventura: una tirita (leve), dos en cruz (moderada) y una venda en la cabeza (grave).</summary>
     private static void DrawBandages(Vg vg, int level, Geo g, float hy, uint line)
     {
-        // Un rasguño al lado de la tirita.
         var x = g.HeadRx * 0.6f;
         Plaster(vg, x, hy + (g.HeadRy * 0.34f), -0.2f, line);
         if (level >= 2)
@@ -537,7 +520,6 @@ public static partial class MogPainter
         if (level < 3)
             return;
 
-        // Venda alrededor de la frente, con el nudo a un lado.
         var cloth = Vg.Col(252, 250, 244);
         var kx = g.HeadRx * 0.78f;
         var y = hy - (g.HeadRy * 0.56f);

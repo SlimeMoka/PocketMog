@@ -3,10 +3,6 @@ using PocketMog.Game;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Las partidas entre jugadores están apagadas en esta versión: tenis y ahorcado se juegan solo contra bots (carpeta Games).
-/// Sincronizar para que los moogles se visiten sigue funcionando. Si alguien con una versión anterior te reta, se le contesta que no.
-/// </summary>
 public sealed class DuoGames : IDisposable
 {
     private readonly MogLink link;

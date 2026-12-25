@@ -4,50 +4,32 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Lo que se pide en un paso de una historia.</summary>
 public enum StoryGoal
 {
-    /// <summary>Buscar cosas por el pueblo.</summary>
     Find,
 
-    /// <summary>Hablar con varios vecinos, los que sean.</summary>
     Meet,
 
-    /// <summary>Hacer algo del juego unas cuantas veces (cosechar, cocinar, ganar combates...).</summary>
     Count,
 
-    /// <summary>Ir a hablar con alguien en concreto.</summary>
     Talk,
 
-    /// <summary>Ir a mirar un sitio, a veces solo de noche.</summary>
     Look,
 
-    /// <summary>Traer cosas del bolsillo.</summary>
     Give,
 
-    /// <summary>Poner algo en orden: frases, un dibujo a trozos o una melodía.</summary>
     Order,
 
-    /// <summary>Contestar bien a una pregunta.</summary>
     Riddle,
 }
 
-/// <summary>
-/// Un paso de un capítulo. <paramref name="What"/>: qué se busca, cuenta o trae, adónde se va o cómo es el rompecabezas;
-/// <paramref name="Who"/>: con quién se habla; <paramref name="When"/>: «night» si solo se puede de noche.
-/// </summary>
 public sealed record StepDef(StoryGoal Goal, string What, int Need = 1, string? Who = null, string? When = null);
 
-/// <summary>
-/// Un capítulo: sus pasos y lo que trae cada respuesta de la decisión del final («nuts:20», «shards:2», «bond:pukla», «shell:4»).
-/// </summary>
 public sealed record ChapterDef(StepDef[] Steps, string[] Picks)
 {
-    /// <summary>El paso que ya tenía el capítulo cuando era de un solo encargo: ahí siguen las partidas que lo llevaban a medias.</summary>
     public int Legacy => Math.Max(0, Array.FindIndex(Steps, s => s.Goal is StoryGoal.Find or StoryGoal.Meet or StoryGoal.Count));
 }
 
-/// <summary>Una historia entre dos vecinos. La cuenta <paramref name="Owner"/>.</summary>
 public sealed record DuoDef(string Id, string Owner, string Other)
 {
     public bool Has(string neighbor) => neighbor == Owner || neighbor == Other;
@@ -55,10 +37,8 @@ public sealed record DuoDef(string Id, string Owner, string Other)
     public string Achievement => Id;
 }
 
-/// <summary>Las historias del pueblo: cuatro capítulos con cada vecino y una más por cada pareja.</summary>
 public static class TaleCatalog
 {
-    /// <summary>Corazones que hacen falta con los dos para que cuenten su historia.</summary>
     public const int DuoHearts = 3;
 
     public const int DuoNuts = 120;
@@ -74,7 +54,6 @@ public static class TaleCatalog
 
     public static DuoDef? Duo(string id) => Array.Find(Duos, d => d.Id == id);
 
-    /// <summary>Quién cuenta una historia.</summary>
     public static string Owner(string tale) => Duo(tale)?.Owner ?? tale;
 
     public static int ChaptersOf(string tale) => Duo(tale) == null ? TownCatalog.Chapters : 1;
@@ -166,6 +145,5 @@ public static class TaleCatalog
 
     public static ChapterDef Chapter(string tale, int chapter) => Tales[tale][Math.Clamp(chapter, 1, Tales[tale].Length) - 1];
 
-    /// <summary>Notas (0 a 7) de la melodía de cada historia que tiene una.</summary>
     public static int[] Tune(string tale) => tale == "momimo" ? new[] { 0, 2, 4, 7, 5 } : new[] { 4, 4, 2, 5, 0, 7 };
 }

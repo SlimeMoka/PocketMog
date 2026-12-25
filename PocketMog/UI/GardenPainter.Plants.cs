@@ -4,13 +4,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Las plantas del huerto. Cada cultivo tiene su forma y crece por fases: semilla, brote, planta joven,
-/// planta en flor y planta con la cosecha. Se mustian sin agua, se manchan si enferman y se secan si mueren.
-/// </summary>
 public static partial class GardenPainter
 {
-    /// <summary>Lo que necesita saber cada dibujo: colores, fase (2 joven, 3 en flor, 4 madura), balanceo y lo mustia que está.</summary>
     private readonly record struct Grow(string Id, uint Leaf, uint Fruit, int Stage, float Sway, float Droop, float T)
     {
         public uint Light => Vg.Lighten(Leaf, 0.16f);
@@ -19,7 +14,6 @@ public static partial class GardenPainter
         public bool Ripe => Stage == 4;
     }
 
-    /// <summary>Altura aproximada de la planta (para colocar encima su aviso).</summary>
     public static float HeightOf(CropDef crop, int stage)
     {
         if (stage <= 1)
@@ -50,7 +44,6 @@ public static partial class GardenPainter
 
     private static float SizeAt(int stage) => stage == 2 ? 0.66f : stage == 3 ? 0.9f : 1;
 
-    /// <summary>La planta, con el origen en el centro de su parcela.</summary>
     public static void Plant(Vg v, CropDef crop, PlotData p, int stage, float t)
     {
         var (fruit, leaf) = ColorsOf(crop.Id);
@@ -93,7 +86,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Verde más vivo (los azulados se quedan como están).</summary>
     private static uint Fresh(uint leaf) => ((leaf >> 16) & 255) < ((leaf >> 8) & 255) - 28 ? Vg.Mix(leaf, Vg.Col(142, 226, 88), 0.34f) : Vg.Lighten(leaf, 0.12f);
 
     private static void Shape(Vg v, Grow g)
@@ -166,9 +158,6 @@ public static partial class GardenPainter
         }
     }
 
-    // ---------------- Piezas ----------------
-
-    /// <summary>Montoncito de tierra al pie de la planta.</summary>
     private static void Mound(Vg v, float x, float y, float w)
     {
         var dirt = Vg.Col(134, 92, 66);
@@ -184,7 +173,6 @@ public static partial class GardenPainter
         v.Curve(x0, y0, cx, cy, x1, y1, col, w);
     }
 
-    /// <summary>Hoja con nervio que cuelga más cuanto más mustia está.</summary>
     private static void Blade(Vg v, float x, float y, float len, float angle, float fat, uint col, float droop)
     {
         var down = MathF.Cos(angle) >= 0 ? droop : -droop;
@@ -192,10 +180,8 @@ public static partial class GardenPainter
         MogPainter.Feather(v, new Vector2(x, y), new Vector2(x + (c * len), y + (s * len)), fat, col, L, 0.9f, Vg.Darken(col, 0.22f));
     }
 
-    /// <summary>Hoja larga que se arquea (maíz, ajo, piña).</summary>
     private static void Arch(Vg v, float x, float y, float dx, float up, float fall, float w, uint col)
     {
-        // Cinta que se afina hacia la punta, por tramos (así no se deforma al doblarse).
         const int n = 8;
         var a = new Vector2(x, y);
         var tip = new Vector2(x + dx, y - up + fall);
@@ -225,7 +211,6 @@ public static partial class GardenPainter
         v.Outline(mid[..n], Vg.Darken(col, 0.2f), 0.7f, false);
     }
 
-    /// <summary>Un fruto de su cosecha, colgado de la planta.</summary>
     private static void Hang(Vg v, Grow g, float x, float y, float k, float turn = 0)
         => Produce(v.At(new Vector2(x + (g.Sway * 0.3f), y), turn + (MathF.Sin((g.T * 1.7f) + x) * 0.07f), k), g.Id, g.T);
 
@@ -252,8 +237,6 @@ public static partial class GardenPainter
         }
     }
 
-    // ---------------- Semilla y brote ----------------
-
     private static void Seeded(Vg v, CropDef crop, Grow g)
     {
         Mound(v, 0, 0, 10);
@@ -264,7 +247,6 @@ public static partial class GardenPainter
             v.Circle(x - 0.5f, y - 0.4f, 0.4f, Craft.White);
         }
 
-        // Cartelito de madera con el dibujo de lo que hay plantado.
         v.Line(14, 3, 14, -7, L, 2.6f);
         v.Line(14, 3, 14, -7, Vg.Col(196, 142, 92), 1.4f);
         Craft.Round(v, 8.6f, -15.6f, 19.4f, -5.6f, 1.4f, Vg.Col(255, 242, 214), L, 1.1f);
@@ -302,7 +284,6 @@ public static partial class GardenPainter
             return;
         }
 
-        // Dos hojitas redondas y otras dos nuevas en medio.
         Vine(v, 0, 0.4f, -0.6f, -3, g.Sway * 0.3f, -6.4f, g.Light, 1.4f);
         foreach (var s in new[] { -1, 1 })
         {
@@ -310,8 +291,6 @@ public static partial class GardenPainter
             Blade(v, g.Sway * 0.3f, -6.6f, 5.6f, (-MathF.PI / 2) + (s * 0.42f) + k, 1.6f, g.Light, g.Droop);
         }
     }
-
-    // ---------------- Raíces ----------------
 
     private static void RootPlant(Vg v, Grow g)
     {
@@ -345,7 +324,6 @@ public static partial class GardenPainter
                 MogPainter.Blossom(v, x + (g.Sway * 0.5f), y, 2.6f, Vg.Col(255, 206, 224), Vg.Col(240, 110, 150), L);
         }
 
-        // La raíz asoma cada vez más.
         if (up > 0)
         {
             var w = g.Ripe ? 7.6f : 4.6f;
@@ -397,11 +375,8 @@ public static partial class GardenPainter
             Produce(v.At(new Vector2(x, y), turn, r), g.Id, g.T);
     }
 
-    // ---------------- Hoja ----------------
-
     private static void LettucePlant(Vg v, Grow g)
     {
-        // Roseta vista un poco desde arriba, cada vez con más vueltas de hojas rizadas.
         var rings = g.Stage;
         v.Ellipse(0, 1.4f, 17, 4, Vg.Col(50, 30, 30, 70));
         for (var r = 0; r < rings; r++)
@@ -471,7 +446,6 @@ public static partial class GardenPainter
 
         if (g.Bloom)
         {
-            // Cogollo todavía verde y cerrado.
             Skin(v, Vg.Lighten(g.Leaf, 0.4f), 1.2f, new(0, -25), new(4.6f, -18), new(5, -10), new(0, -4), new(-5, -10), new(-4.6f, -18));
             v.Curve(0.6f, -24, 2.6f, -14, 0, -5, g.Dark, 0.9f);
             foreach (var s in new[] { -1, 1 })
@@ -507,9 +481,6 @@ public static partial class GardenPainter
             Hang(v, g, 0, -23.4f, 0.86f);
     }
 
-    // ---------------- Trepadoras ----------------
-
-    /// <summary>Tomatera, berenjena y guindilla: mata atada a una caña.</summary>
     private static void StakePlant(Vg v, Grow g)
     {
         var egg = g.Id == "wizard_eggplant";
@@ -569,7 +540,6 @@ public static partial class GardenPainter
 
     private static void BeanPlant(Vg v, Grow g)
     {
-        // Tres cañas en tipi, con la judía trepando.
         Stake(v, -12, 43, 11);
         Stake(v, 12, 43, -11);
         Stake(v, 0, 45);
@@ -651,7 +621,6 @@ public static partial class GardenPainter
 
     private static void PeaPlant(Vg v, Grow g)
     {
-        // Enrejado de cañas con zarcillos.
         foreach (var x in new[] { -13f, 0f, 13f })
             Stake(v, x, x == 0 ? 42 : 38);
         foreach (var y in new[] { -12f, -24f, -35f })
@@ -707,7 +676,6 @@ public static partial class GardenPainter
         Produce(v.At(new Vector2(9, 1), 0.7f, 0.56f), g.Id, g.T);
     }
 
-    /// <summary>Calabazas y melón alagano: mata rastrera con el fruto en el suelo.</summary>
     private static void CreepingPlant(Vg v, Grow g)
     {
         var allag = g.Id == "allagan_melon";
@@ -767,7 +735,6 @@ public static partial class GardenPainter
         }
         else if (g.Ripe)
         {
-            // Los melones flotan como globos, atados a la mata.
             foreach (var (x, y, k, seed) in new[] { (-11.6f, -28f, 0.5f, 1f), (12f, -31f, 0.52f, 2f), (0f, -39f, 0.62f, 0f) })
             {
                 var up = MathF.Sin((g.T * 1.4f) + seed) * 1.4f;
@@ -776,8 +743,6 @@ public static partial class GardenPainter
             }
         }
     }
-
-    // ---------------- Matas ----------------
 
     private static void BushPlant(Vg v, Grow g)
     {
@@ -792,7 +757,6 @@ public static partial class GardenPainter
         Vine(v, 0, -2, 5, -6, 7, -11, bark, 2);
         if (kupo && g.Stage >= 2)
         {
-            // Orejitas de hojas y pompón: es un arbusto muy moogle.
             foreach (var s in new[] { -1, 1 })
                 MogPainter.Feather(v, new Vector2(s * 5, -24), new Vector2(s * 12, -35), 3.6f, g.Leaf, L, 1.1f, g.Dark);
             v.Curve(0, -28, g.Sway * 0.4f, -33, g.Sway, -36, L, 1.4f);
@@ -840,7 +804,6 @@ public static partial class GardenPainter
 
         if (g.Stage < 3 || kupo)
             return;
-        // Lucecitas de hada o motas de luna.
         for (var i = 0; i < 3; i++)
         {
             var a = (g.T * (0.8f + (i * 0.2f))) + (i * 2.1f);
@@ -852,7 +815,6 @@ public static partial class GardenPainter
     private static void StrawberryPlant(Vg v, Grow g)
     {
         Mound(v, 0, 1.4f, 14);
-        // Hojas de tres en tres sobre su tallito.
         foreach (var (x, y) in new[] { (-13f, -6f), (13f, -7f), (-6f, -12f), (7f, -13f), (0f, -8f) })
         {
             var (px, py) = (x + (g.Sway * 0.4f), y + (g.Droop * 5));
@@ -886,7 +848,6 @@ public static partial class GardenPainter
             if (g.Stage < 3)
                 continue;
 
-            // Penacho.
             for (var i = -2; i <= 2; i++)
                 MogPainter.Feather(v, new Vector2(x + sw, -h * 0.84f), new Vector2(x + sw + (i * 2.6f), (-h * 0.84f) - 8 + MathF.Abs(i * 1.2f)), 0.9f, Vg.Col(240, 206, 120), Vg.Col(160, 116, 62), 0.7f);
             foreach (var (y, s) in new[] { (0.36f, seed % 2 == 0 ? 1 : -1), (0.56f, seed % 2 == 0 ? -1 : 1) })
@@ -907,8 +868,6 @@ public static partial class GardenPainter
         Mound(v, 0, 2.2f, 15);
     }
 
-    // ---------------- Mandrágora y setas ----------------
-
     private static void MandrakePlant(Vg v, Grow g)
     {
         var bob = g.Ripe ? MathF.Sin(g.T * 3) * 0.9f : 0;
@@ -923,7 +882,6 @@ public static partial class GardenPainter
             MogPainter.Blossom(v, 0, top - 2.4f, 3, Vg.Col(200, 172, 255), Craft.Gold, L);
         if (g.Bloom)
         {
-            // Asoma la cabecita: ya tiene los ojos abiertos.
             Skin(v, g.Fruit, 1.3f, new(-8, 2), new(-7, -3), new(0, -5.8f), new(7, -3), new(8, 2), new(0, 3));
             foreach (var s in new[] { -1, 1 })
             {
@@ -964,7 +922,6 @@ public static partial class GardenPainter
         }
         else
         {
-            // Tronco con musgo.
             var log = Vg.Col(150, 104, 74);
             Craft.Round(v, -17, -5, 15, 3, 3, log, L, 1.3f);
             for (var i = 0; i < 4; i++)
@@ -991,8 +948,6 @@ public static partial class GardenPainter
         }
     }
 
-    // ---------------- Bulbos ----------------
-
     private static void BulbPlant(Vg v, Grow g)
     {
         var onion = g.Id == "thavnairian_onion";
@@ -1005,7 +960,6 @@ public static partial class GardenPainter
 
         if (g.Stage >= 3)
         {
-            // Flor de bola.
             Vine(v, 0, -up, 1 + g.Sway, -up - 14, g.Sway * 1.4f, -up - (g.Ripe ? 20 : 25), g.Light, 1.4f);
             var (fx, fy) = (g.Sway * 1.4f, -up - (g.Ripe ? 22f : 27f));
             var petal = onion ? Vg.Col(222, 150, 230) : Vg.Col(255, 240, 250);
@@ -1043,7 +997,6 @@ public static partial class GardenPainter
 
         if (g.Bloom)
         {
-            // Primero sale una piña chiquitita rosa con florecillas.
             Vine(v, 0, -4, 0, -10, 0, -14, g.Light, 2.4f);
             Skin(v, Vg.Col(244, 128, 130), 1.2f, new(-3.6f, -13), new(-4, -18), new(0, -23), new(4, -18), new(3.6f, -13), new(0, -11.6f));
             foreach (var (x, y) in new[] { (-2f, -15f), (2f, -16f), (0f, -19f), (-2.4f, -18.6f), (2f, -13f) })
@@ -1062,15 +1015,12 @@ public static partial class GardenPainter
         Mound(v, 0, 2.2f, 9);
     }
 
-    // ---------------- Arbolitos ----------------
-
     private static void TreePlant(Vg v, Grow g)
     {
         var cherry = g.Id == "starlight_cherry";
         var bark = cherry ? Vg.Col(154, 100, 96) : Vg.Col(172, 118, 78);
         if (g.Stage == 2)
         {
-            // Arbolito joven atado a su tutor.
             Stake(v, 6, 30);
             Vine(v, 0, 1, -1, -14, g.Sway * 0.5f, -28, bark, 2.8f);
             v.Curve(0, -18, 3, -17, 6, -19, Vg.Col(240, 214, 150), 1.6f);
@@ -1105,8 +1055,6 @@ public static partial class GardenPainter
         }
     }
 
-    // ---------------- Planta seca ----------------
-
     private static void Dead(Vg v, CropDef crop, int stage)
     {
         var g = new Grow(crop.Id, Vg.Col(172, 142, 98), Vg.Col(150, 122, 92), 2, 0, 0.5f, 0);
@@ -1120,14 +1068,10 @@ public static partial class GardenPainter
             Shape(w, g);
         }
 
-        // Hojas caídas y una telaraña de tristeza.
         foreach (var (x, y, a) in new[] { (-14f, 2f, 0.4f), (12f, 3f, 2.6f), (5f, 5f, 0.2f) })
             Sprig(v, x, y, 5, a, Vg.Col(180, 132, 84));
     }
 
-    // ---------------- Avisos ----------------
-
-    /// <summary>Un aviso encima de la planta: sed, enferma, muerta, con bichos o lista para cosechar.</summary>
     public static void Status(Vg v, string kind, float t)
     {
         var y = MathF.Sin(t * 3) * 1.5f;
@@ -1145,7 +1089,6 @@ public static partial class GardenPainter
                 break;
             case "sick":
             {
-                // Hojita con tirita.
                 MogPainter.Feather(v, new Vector2(-4.6f, y + 4), new Vector2(4.8f, y - 4.4f), 3.8f, Vg.Col(190, 190, 110), L, 1.1f, Vg.Col(140, 136, 80));
                 var b = v.At(new Vector2(0.4f, y + 0.2f), 0.7f);
                 Craft.Round(b, -4, -1.5f, 4, 1.5f, 1.3f, Vg.Col(250, 200, 160), L, 0.9f);
@@ -1155,7 +1098,6 @@ public static partial class GardenPainter
             }
 
             case "dead":
-                // Florecita mustia.
                 v.Curve(-1, y + 5.4f, -2.6f, y - 3.4f, 1.4f, y - 2.8f, L, 2.4f);
                 v.Curve(-1, y + 5.4f, -2.6f, y - 3.4f, 1.4f, y - 2.8f, Vg.Col(170, 142, 96), 1.2f);
                 Sprig(v, -1.6f, y + 2.6f, 4.6f, 0.7f, Vg.Col(186, 154, 104));

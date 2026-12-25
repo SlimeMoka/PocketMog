@@ -10,16 +10,10 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Pestaña Mayordomo del huerto: los cinco objetos de aventura que hacen falta, el precio y el botón para reclutar
-/// al Paissa; y, una vez reclutado, qué está haciendo y cuánto ha recogido.
-/// </summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Reclutar gasta muchas nueces: hay que pulsar dos veces.</summary>
     private DateTime recruitUntil;
 
-    /// <summary>Las mejoras también son caras: hay que pulsar dos veces.</summary>
     private DateTime upgradeUntil;
 
     private void DrawButler()
@@ -30,7 +24,6 @@ public sealed partial class MainWindow
         var t = (float)Service.Now;
         using (var card = Card("butler", true))
         {
-            // En una columna estrecha (huerto en grande), el retrato encoge para dejarle sitio al texto.
             var k = ImGui.GetContentRegionAvail().X < 330 * S ? 0.52f : 1;
             card.Body(126 * S * k, 0, () => ButlerPortrait(t, S * k), () =>
             {
@@ -65,7 +58,6 @@ public sealed partial class MainWindow
             return;
         }
 
-        // Los cinco objetos: cuáles tiene y dónde salen.
         Section(Loc.T("butler.parts", parts.Count, AdventureCatalog.PaissaParts.Length), FontAwesomeIcon.Feather);
         using (var grid = Cards("##butlerparts", 285, 2))
         {
@@ -90,7 +82,6 @@ public sealed partial class MainWindow
         using (ImRaii.PushColor(ImGuiCol.Text, Dim))
             ImGui.TextWrapped(Loc.T("butler.hint"));
 
-        // Precio y botón.
         ImGui.Spacing();
         ImGui.TextUnformatted(Loc.T("butler.price"));
         ImGui.SameLine();
@@ -119,7 +110,6 @@ public sealed partial class MainWindow
             WrapTip(Loc.T(parts.Count < AdventureCatalog.PaissaParts.Length ? "butler.need_parts" : "butler.need_nuts"));
     }
 
-    /// <summary>Las tres mejoras del Paissa: qué hace cada una, cuáles tiene y lo que cuesta la siguiente.</summary>
     private void ButlerUpgradesPanel(float t)
     {
         var level = Garden.Data.ButlerLevel;
@@ -176,7 +166,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>El Paissa en su rincón del huerto, con marco.</summary>
     private void ButlerPortrait(float t, float S)
     {
         var box = new Vector2(120 * S);
@@ -215,7 +204,6 @@ public sealed partial class MainWindow
         dl.AddRect(pos - new Vector2(S), end + new Vector2(S), Vg.Col(236, 192, 104), 4 * S, ImDrawFlags.None, 2 * S);
     }
 
-    /// <summary>Icono de un objeto del mayordomo; sin encontrar, solo la interrogación.</summary>
     private static void ButlerIcon(string id, bool have, float t)
     {
         var size = 46 * S;

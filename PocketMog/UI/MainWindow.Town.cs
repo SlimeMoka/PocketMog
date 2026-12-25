@@ -10,15 +10,10 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Menú Pueblo: los encargos del día, los vecinos (amistad y regalo de cada uno) y el pueblo moogle.</summary>
 public sealed partial class MainWindow
 {
     private int townSub = VillageSub;
 
-    /// <summary>
-    /// Los sitios del pueblo. Cada uno es una pestaña y una tarjeta en «El pueblo»: para añadir otro basta con ponerlo aquí
-    /// (con sus textos «hint.town.N») y dibujarlo en <see cref="DrawTown"/>.
-    /// </summary>
     private (FontAwesomeIcon Icon, string Key, uint Color, int Badge)[] TownPlaces() => new[]
     {
         (FontAwesomeIcon.ClipboardList, "order.tab", Vg.Col(225, 185, 80), Garden.OrdersReady),
@@ -30,13 +25,10 @@ public sealed partial class MainWindow
         (FontAwesomeIcon.Anchor, "sea.name", Vg.Col(86, 170, 226), Sea.Waiting),
     };
 
-    /// <summary>Orden de las pestañas: primero, pasear por el pueblo.</summary>
     private int[] TownOrder => Sea.Open ? new[] { VillageSub, HarborSub, FarmSub, 0, 1, LakePlaceSub, WoodsPlaceSub } : new[] { VillageSub, FarmSub, 0, 1, LakePlaceSub, WoodsPlaceSub };
 
-    /// <summary>Lo que espera en el pueblo, para el aviso de su pestaña.</summary>
     private string VillageWaiting() => Loc.T(Town.Waiting == 1 ? "town.waiting_1" : "town.waiting", Town.Waiting);
 
-    /// <summary>Lo que espera en la granja.</summary>
     private string FarmWaiting() => string.Join("\n", new[] { Farm.RipeTiles > 0 ? Loc.T("farm.wait_ripe", Farm.RipeTiles) : null, Farm.ReadyBeasts > 0 ? Loc.T(Farm.ReadyBeasts == 1 ? "farm.wait_beast" : "farm.wait_beasts", Farm.ReadyBeasts) : null, Farm.Hungry ? Loc.T("farm.wait_hungry") : null }.OfType<string>());
 
     private void DrawTown()
@@ -90,7 +82,6 @@ public sealed partial class MainWindow
 
     private static readonly Vector2 PortraitSize = new(78, 100);
 
-    /// <summary>Retrato del vecino (contento si <paramref name="happy"/>), con lo suyo si tiene un oficio.</summary>
     private void NeighborPortrait(NeighborDef nb, bool happy, int index)
     {
         var t = Time;
@@ -123,7 +114,6 @@ public sealed partial class MainWindow
         dl.AddRect(pos + new Vector2(1.6f * S), pos + portrait - new Vector2(1.6f * S), Vg.Col(232, 190, 110, 150), 5 * S, ImDrawFlags.None, 1 * S);
     }
 
-    /// <summary>Todos los vecinos: cómo va la amistad, qué suelen pedir, si hoy tienen encargo y qué regalan.</summary>
     private void DrawNeighbors()
     {
         var today = Garden.TodayOrders;

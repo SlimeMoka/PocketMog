@@ -4,24 +4,18 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Con lo que se modelan los peces: cuerpos con todos sus tonos, aletas con radios, ojos con iris, escamas y adornos.</summary>
 public static partial class FishPainter
 {
     private static readonly uint Snow = Vg.Col(255, 255, 255);
 
     private static readonly uint Deep = Vg.Col(34, 30, 74);
 
-    /// <summary>Hay sitio para lo menudo (escamas, radios, poros).</summary>
     private static bool Near(Vg v) => !dark && v.Scale > 1.75f;
 
     private static uint Edge(uint col) => dark ? L : Vg.Mix(MogPainter.Line, Vg.Darken(col, 0.62f), 0.55f);
 
-    // ---------------- Cuerpos ----------------
-
-    /// <summary>Alturas del cuerpo en las que cambia el tono: -1 el lomo, 1 la tripa.</summary>
     private static ReadOnlySpan<float> Rows => [-1, -0.84f, -0.6f, -0.34f, -0.06f, 0.18f, 0.4f, 0.62f, 0.84f, 1];
 
-    /// <summary>La luz que le toca a un color según la altura del cuerpo en la que está.</summary>
     private static uint Lit(uint col, float s) => s switch
     {
         <= -0.95f => Vg.Mix(Vg.Darken(col, 0.4f), Deep, 0.18f),
@@ -34,10 +28,8 @@ public static partial class FishPainter
         _ => Vg.Mix(Vg.Darken(col, 0.3f), Vg.Col(120, 110, 190), 0.24f),
     };
 
-    /// <summary>De lomo a tripa sin corte.</summary>
     private static uint Coat(uint body, uint belly, float s) => Lit(Vg.Mix(body, belly, Math.Clamp((s + 0.02f) / 0.52f, 0, 1)), s);
 
-    /// <summary>Un cuerpo: de u = 0 (cola) a 1 (morro) y de s = -1 (lomo) a 1 (tripa), con el color que le toque a cada punto.</summary>
     private static void Model(Vg v, int n, ReadOnlySpan<float> rows, Func<float, float, Vector2> at, Func<float, float, uint> col, uint line, float thick = 1.1f)
     {
         var m = rows.Length;
@@ -66,7 +58,6 @@ public static partial class FishPainter
         v.Outline(rim, line, thick);
     }
 
-    /// <summary>Franja que rodea el cuerpo, con el borde blando y la misma luz que él.</summary>
     private static void Belt(Vg v, Func<float, float, Vector2> at, float u, float w, uint col, float low = 0.72f, float lean = 0.03f)
     {
         ReadOnlySpan<float> ss = [-0.97f, -0.7f, -0.35f, 0, 0.32f, 0.6f, 1];
@@ -88,7 +79,6 @@ public static partial class FishPainter
         v.Sheet(4, ss.Length, pts, cs);
     }
 
-    /// <summary>Luz mojada del lomo.</summary>
     private static void Gleam(Vg v, Func<float, float, Vector2> at, float u0, float u1, float s = -0.62f, float w = 0.9f)
     {
         if (dark)
@@ -99,9 +89,6 @@ public static partial class FishPainter
         v.Stroke(a.X, a.Y, k.X, k.Y, c.X, c.Y, Vg.WithAlpha(Snow, 0.7f), w * 0.8f, 0);
     }
 
-    // ---------------- Aletas ----------------
-
-    /// <summary>Aleta: una tela entre la raíz y las puntas de sus radios, más clara y fina hacia fuera.</summary>
     private static void Fin(Vg v, ReadOnlySpan<Vector2> root, ReadOnlySpan<Vector2> tip, uint col, float dip = 0.1f, float thick = 0.9f, uint hem = 0)
     {
         var m = root.Length;
@@ -145,7 +132,6 @@ public static partial class FishPainter
         v.Outline(rim, Edge(col), thick);
     }
 
-    /// <summary>Aleta de abanico, desde un punto. <paramref name="mid"/>: hacia dónde mira; <paramref name="open"/>: medio ángulo.</summary>
     private static void Fan(Vg v, float x, float y, float mid, float open, float len, uint col, int m = 6, float width = 1.2f, float fork = 0, float curl = 0, uint hem = 0, float thick = 0.9f)
     {
         Span<Vector2> root = stackalloc Vector2[m];
@@ -162,8 +148,6 @@ public static partial class FishPainter
 
         Fin(v, root, tip, col, 0.07f, thick, hem);
     }
-
-    // ---------------- Cara ----------------
 
     private static void Eye(Vg v, float x, float y, float r, uint iris = 0)
     {
@@ -207,9 +191,6 @@ public static partial class FishPainter
         v.Stroke(x + (r * 0.7f), y + (r * 0.75f), x + (r * 0.05f), y + (r * 1.65f), x - (r * 0.7f), y + (r * 0.8f), Vg.Col(255, 255, 255, 120), 0.5f, 0.1f);
     }
 
-    // ---------------- La piel ----------------
-
-    /// <summary>Lunar con su borde de luz.</summary>
     private static void Dot(Vg v, float x, float y, float r, uint col)
     {
         v.Soft(x, y, r * 1.5f, r * 1.4f, Vg.Lighten(col, 0.55f), 0.55f, 0.5f);
@@ -219,7 +200,6 @@ public static partial class FishPainter
         f.Soft(x - (r * 0.2f), y - (r * 0.3f), r * 0.6f, r * 0.45f, Vg.Lighten(col, 0.6f), 0.6f);
     }
 
-    /// <summary>Ocelo: anillo claro, anillo de color y centro oscuro con su luz.</summary>
     private static void Ocellus(Vg v, float x, float y, float r, uint col)
     {
         var f = v;
@@ -231,7 +211,6 @@ public static partial class FishPainter
         f.Circle(x - (r * 0.14f), y - (r * 0.16f), r * 0.13f, Snow);
     }
 
-    /// <summary>El dibujo de la piel dentro de una elipse (para los que no tienen cuerpo de pez).</summary>
     private static void Skin(Vg v, FishDef f, float cx, float cy, float rx, float ry, float t)
     {
         if (dark || f.Pattern == FishPattern.None)
@@ -303,7 +282,6 @@ public static partial class FishPainter
         }
     }
 
-    /// <summary>Una escama suelta: medio círculo con su canto claro.</summary>
     private static void Scallop(Vg v, float x, float y, float r, uint col)
     {
         v.Stroke(x - (r * 0.1f), y - r, x - (r * 1.9f), y, x - (r * 0.1f), y + r, col, r * 0.5f, 0.2f);
@@ -318,12 +296,8 @@ public static partial class FishPainter
         v.Circle(x, y, r * 0.24f, Snow);
     }
 
-    // ---------------- Adornos ----------------
-
-    /// <summary>El adorno. <paramref name="head"/>: lo alto de la cabeza; <paramref name="back"/>: el lomo; <paramref name="nose"/>: el morro.</summary>
     private static void Extra(Vg v, FishDef f, Vector2 head, Vector2 back, Vector2 nose, float t) => Extra(v, f.Extra, f.Season == Season.Autumn, head, back, nose, t);
 
-    /// <summary>Los mismos adornos para otras criaturas (los bichos de los bosques).</summary>
     internal static void Adorn(Vg v, FishExtra extra, bool autumn, Vector2 head, Vector2 back, Vector2 nose, float t, bool silhouette)
     {
         dark = silhouette;
@@ -485,7 +459,6 @@ public static partial class FishPainter
         }
     }
 
-    /// <summary>Corona de oro con sus piedras, su forro y su brillo.</summary>
     private static void Crown(Vg v, float x, float y, float t)
     {
         var gold = Vg.Col(255, 204, 72);
@@ -508,7 +481,6 @@ public static partial class FishPainter
             GardenPainter.Glint(v, x + 3, y - 4.6f, 2.6f * k, Vg.WithAlpha(Snow, k));
     }
 
-    /// <summary>Cristal tallado: cara con luz, cara en sombra y arista.</summary>
     internal static void Shard(Vg v, float x, float y, float h, float w, float lean, uint col)
     {
         Vector2 On(float k, float side) => new(x + (lean * k) + (side * w), y - (h * k));
@@ -531,7 +503,6 @@ public static partial class FishPainter
         f.Line(mid.X, mid.Y, tip.X, tip.Y, Vg.Col(255, 255, 255, 220), 0.35f);
     }
 
-    /// <summary>Copo de nieve de seis brazos con sus ramitas.</summary>
     internal static void Flake(Vg v, float x, float y, float r, float turn)
     {
         v.Soft(x, y, r * 1.3f, r * 1.3f, Vg.Col(150, 205, 255), 0.5f);

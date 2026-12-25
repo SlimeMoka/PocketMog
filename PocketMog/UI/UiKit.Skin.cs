@@ -6,13 +6,8 @@ using Dalamud.Interface;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Los materiales de la interfaz: madera (estilo Rústico) y piedra (estilo Simple). Todo se dibuja al tamaño que tenga cada pieza:
-/// las vetas, los tablones y los sillares se repiten según el sitio que haya, nunca se estiran.
-/// </summary>
 public static partial class UiKit
 {
-    /// <summary>Tonos de cada pieza en los dos estilos.</summary>
     internal static uint BoardColor => Classic ? Vg.Col(70, 75, 85, 240) : Vg.Col(102, 63, 40, 240);
 
     internal static uint PanelColor => Classic ? Vg.Col(56, 60, 69, 244) : Vg.Col(84, 50, 33, 244);
@@ -23,17 +18,14 @@ public static partial class UiKit
 
     internal static uint RimLight => Classic ? Vg.Col(172, 180, 194, 110) : Vg.Col(226, 172, 112, 95);
 
-    /// <summary>Fondo y borde de lo que está elegido: tabla clara barnizada o losa pulida.</summary>
     internal static uint ChosenColor => Classic ? Vg.Col(214, 217, 222) : Vg.Col(246, 224, 180);
 
     internal static uint ChosenEdge => Classic ? Vg.Col(240, 192, 88) : Vg.Col(235, 176, 70);
 
     internal static uint ChosenText => Classic ? Vg.Col(38, 42, 52) : Vg.Col(72, 43, 22);
 
-    /// <summary>El color con la transparencia de ImGui (los botones desactivados se ven apagados).</summary>
     private static uint Fade(uint col, float k = 1) => Vg.WithAlpha(col, k * ImGui.GetStyle().Alpha);
 
-    /// <summary>Número entre 0 y 1, siempre el mismo para la misma pieza: así las vetas no bailan al mover la ventana.</summary>
     private static float Grain(uint seed, int n)
     {
         var h = (seed * 2654435761) ^ ((uint)n * 2246822519);
@@ -43,7 +35,6 @@ public static partial class UiKit
         return (h & 0xFFFF) / 65535f;
     }
 
-    /// <summary>Semilla de las vetas de un botón: sale de su nombre.</summary>
     internal static uint LabelSeed(string label)
     {
         var h = 2166136261u;
@@ -54,9 +45,6 @@ public static partial class UiKit
 
     private static uint SeedOf(Vector2 size) => ((uint)(size.X / (48 * S)) * 31) + (uint)(size.Y / (24 * S)) + 7;
 
-    // ---------------- Piezas ----------------
-
-    /// <summary>Contorno de una losa: rectángulo con las esquinas picadas, cada una un poco distinta.</summary>
     private static void StonePath(ImDrawListPtr dl, Vector2 a, Vector2 b, float cut, uint seed)
     {
         cut = Math.Min(cut, Math.Min(b.X - a.X, b.Y - a.Y) * 0.3f);
@@ -71,7 +59,6 @@ public static partial class UiKit
         dl.PathLineTo(new Vector2(a.X, a.Y + C(7)));
     }
 
-    /// <summary>Vetas de madera a lo largo (o de arriba abajo), con algún nudo si la tabla es grande.</summary>
     private static void WoodGrain(ImDrawListPtr dl, Vector2 a, Vector2 b, uint seed, float strength = 1, bool upright = false, float step = 8)
     {
         var (len, wide) = upright ? (b.Y - a.Y, b.X - a.X) : (b.X - a.X, b.Y - a.Y);
@@ -85,7 +72,6 @@ public static partial class UiKit
         void Vein(Vector2 p, Vector2 c, Vector2 q, uint col, float thick) => brush.Stroke(p.X, p.Y, c.X, c.Y, q.X, q.Y, col, thick * S, 0.08f);
         for (var i = 0; i < n; i++)
         {
-            // Cada veta es un surco: oscuro, más gordo por el medio, con un hilo de luz en el borde de abajo.
             var y = (i + 0.3f + (0.4f * Grain(seed, i))) * wide / n;
             var from = len * 0.34f * Grain(seed, 20 + i);
             var to = len * (1 - (0.34f * Grain(seed, 40 + i)));
@@ -98,7 +84,6 @@ public static partial class UiKit
             Vein(At(from, y), At(mid, y + bend), At(to, y), dark, thick);
         }
 
-        // Nudo de nogal kupo: con la forma de un pompón, con su tallito.
         if (len > 130 * S && wide > 30 * S)
         {
             var c = At(len * (0.62f + (0.3f * Grain(seed, 80))), wide * (0.36f + (0.26f * Grain(seed, 81))));
@@ -112,7 +97,6 @@ public static partial class UiKit
         }
     }
 
-    /// <summary>Marca tallada en un tablón: 0 = nuez kupo, 1 = alitas, 2 = cara de moogle. Muy suave, para no molestar a los textos.</summary>
     private static void Carve(ImDrawListPtr dl, Vector2 c, int kind)
     {
         for (var pass = 0; pass < 2; pass++)
@@ -154,7 +138,6 @@ public static partial class UiKit
         }
     }
 
-    /// <summary>Picado de la piedra: motitas claras y oscuras y, si la losa es grande, una grieta fina.</summary>
     private static void StoneGrain(ImDrawListPtr dl, Vector2 a, Vector2 b, uint seed, float strength = 1, bool crack = true)
     {
         var (w, h) = (b.X - a.X, b.Y - a.Y);
@@ -188,9 +171,6 @@ public static partial class UiKit
         }
     }
 
-    /// <summary>
-    /// Una pieza con volumen: tabla de madera o losa de piedra del color dado, con su canto iluminado arriba y en sombra abajo.
-    /// </summary>
     public static void Plate(ImDrawListPtr dl, Vector2 a, Vector2 b, uint col, uint seed, uint edge = 0, float edgeWidth = 1.2f, float round = 6, float strength = 1, bool upright = false)
     {
         var look = HashCode.Combine(Look, col, seed, edge, edgeWidth, round, strength, upright);
@@ -212,7 +192,6 @@ public static partial class UiKit
         var (lit, dim) = (Fade(Vg.Lighten(col, 0.62f), 0.62f), Fade(Vg.Col(8, 4, 10, 118)));
         var cut = Math.Max(2.5f * S, r * 0.75f);
 
-        // La luz de arriba: media pieza en las bajas, una franja en las altas.
         var glow = Math.Min(h * 0.46f, 20 * S);
         if (Classic)
         {
@@ -225,14 +204,12 @@ public static partial class UiKit
             dl.PathFillConvex(White);
             Tint(dl, from, a.Y, b.Y, Fade(top), Fade(low));
 
-            // Las grietas, solo en las losas anchas: en un botón cruzarían el texto.
             StoneGrain(dl, a, b, seed, strength, w > 230 * S);
             from = dl.VtxBuffer.Size;
             StonePath(dl, a + new Vector2(2 * S), new Vector2(b.X - (2 * S), a.Y + (2 * S) + glow), cut * 0.7f, seed);
             dl.PathFillConvex(White);
             Tint(dl, from, a.Y, a.Y + glow, Fade(Vg.Col(255, 255, 255, 30)), Vg.Col(255, 255, 255, 0));
 
-            // Canto tallado: claro arriba y a la izquierda, oscuro abajo.
             from = dl.VtxBuffer.Size;
             StonePath(dl, a + new Vector2(1.7f * S), b - new Vector2(1.7f * S), cut * 0.85f, seed);
             dl.PathStroke(White, ImDrawFlags.Closed, 1.6f * S);
@@ -254,7 +231,6 @@ public static partial class UiKit
         Rim(dl, a, b, r, edgeWidth * S, Fade(edge == 0 ? RimDark : Vg.Lighten(edge, 0.38f)), Fade(edge == 0 ? RimDark : Vg.Darken(edge, 0.26f)));
     }
 
-    /// <summary>Hueco tallado para un icono: fondo oscuro, sombra por dentro arriba y luz en el borde de abajo.</summary>
     public static void Slot(ImDrawListPtr dl, Vector2 a, Vector2 b, bool hovered = false, float round = 6, float k = 1)
     {
         var r = round * S * (Classic ? 0.5f : 1);
@@ -266,7 +242,6 @@ public static partial class UiKit
         dl.AddLine(new Vector2(a.X + r, b.Y + (0.6f * S)), new Vector2(b.X - r, b.Y + (0.6f * S)), Fade(RimLight, k), 1.1f * S);
     }
 
-    /// <summary>Clavo de forja (madera) o remache (piedra).</summary>
     private static void Nail(ImDrawListPtr dl, Vector2 c, float r = 2.1f)
     {
         r *= S;
@@ -276,7 +251,6 @@ public static partial class UiKit
         dl.AddCircleFilled(c - new Vector2(r * 0.26f, r * 0.34f), r * 0.32f, Fade(Vg.Col(255, 252, 244, 210)), 6);
     }
 
-    /// <summary>Icono en un medallón con relieve, del color de su grupo.</summary>
     private static void IconMedal(ImDrawListPtr dl, FontAwesomeIcon icon, Vector2 c, float r, uint accent, bool on, bool hovered)
     {
         var fill = on ? accent : Vg.Mix(accent, Classic ? Vg.Col(44, 48, 56) : Vg.Col(58, 38, 26), hovered ? 0.38f : 0.58f);
@@ -284,12 +258,10 @@ public static partial class UiKit
         RichIcon(dl, icon, c + new Vector2(0, 0.3f * S), r * 1.14f, on ? Vg.Col(255, 255, 255) : Vg.Lighten(accent, 0.6f));
     }
 
-    /// <summary>Surco tallado de lado a lado, con un rombo en cada punta.</summary>
     private static void Groove(ImDrawListPtr dl, float x0, float x1, float y)
     {
         dl.AddLine(new Vector2(x0, y), new Vector2(x1, y), Fade(RimDark), 1.8f * S);
         dl.AddLine(new Vector2(x0, y + (1.5f * S)), new Vector2(x1, y + (1.5f * S)), Fade(RimLight), S);
-        // Rombos tallados en cuatro caras, cada una con su luz.
         var (lit, low) = Metal;
         foreach (var x in stackalloc[] { x0 + (4 * S), x1 - (4 * S) })
         {
@@ -303,22 +275,15 @@ public static partial class UiKit
         }
     }
 
-    /// <summary>Separador tallado, de lado a lado.</summary>
     public static void Line()
     {
         var p = ImGui.GetCursorScreenPos();
         var w = ImGui.GetContentRegionAvail().X;
         ImGui.Dummy(new Vector2(0, 2 * S));
-        // En los menús y ventanitas que se ajustan a su contenido manda la línea de siempre.
         if (w > 20 * S)
             Groove(ImGui.GetWindowDrawList(), p.X, p.X + w, p.Y + S);
     }
 
-    // ---------------- Botones ----------------
-
-    /// <summary>
-    /// El botón de siempre, hecho tabla o losa. Sale del color de botón que haya puesto, así que los dorados salen dorados.
-    /// </summary>
     public static bool Button(string label, Vector2 size = default)
     {
         var style = ImGui.GetStyle();
@@ -334,7 +299,6 @@ public static partial class UiKit
             return clicked;
         var (hovered, held) = (ImGui.IsItemHovered(), ImGui.IsItemActive());
         var dl = ImGui.GetWindowDrawList();
-        // Al pulsarlo se hunde un poco.
         var press = held && hovered ? new Vector2(0, S) : Vector2.Zero;
         ButtonPlate(dl, pos + press, pos + press + size, LabelSeed(label), hovered, held);
         if (shown.Length == 0)
@@ -355,7 +319,6 @@ public static partial class UiKit
         var col = ImGui.ColorConvertFloat4ToU32(ImGui.GetStyle().Colors[(int)(held && hovered ? ImGuiCol.ButtonActive : hovered ? ImGuiCol.ButtonHovered : ImGuiCol.Button)]);
         if ((col >> 24) < 40)
         {
-            // Botones casi transparentes: solo el hueco.
             Slot(dl, a, b, hovered);
             return;
         }
@@ -363,11 +326,6 @@ public static partial class UiKit
         Plate(dl, a, b, col, seed, hovered ? ChosenEdge : 0, hovered ? 1.4f : 1.1f, 6, 0.8f);
     }
 
-    // ---------------- Fondo de las ventanas ----------------
-
-    /// <summary>
-    /// Fondo de una ventana: pared de tablones o de sillares y un marco con cantoneras. Llamar lo primero, al empezar a dibujarla.
-    /// </summary>
     public static void WindowBack()
     {
         var dl = ImGui.GetWindowDrawList();
@@ -391,7 +349,6 @@ public static partial class UiKit
         dl.PopClipRect();
     }
 
-    /// <summary>La pared de detrás, a franjas de unas cuantas filas: cada franja se dibuja una vez y después se copia.</summary>
     private static void Wall(ImDrawListPtr dl, Vector2 a, Vector2 b, uint seed)
     {
         const int rows = 6;
@@ -411,15 +368,12 @@ public static partial class UiKit
         }
     }
 
-    /// <summary>Rectángulo que se funde de lado a lado.</summary>
     private static void Across(ImDrawListPtr dl, Vector2 a, Vector2 b, uint left, uint right) => dl.AddRectFilledMultiColor(a, b, left, right, right, left);
 
     private static void Down(ImDrawListPtr dl, Vector2 a, Vector2 b, uint top, uint low) => dl.AddRectFilledMultiColor(a, b, top, top, low, low);
 
-    /// <summary>Lo que cambia el aspecto de una pieza fija: el estilo y la escala.</summary>
     private static int Look => HashCode.Combine(Classic, S, ImGui.GetStyle().Alpha, ImGui.GetStyle().WindowPadding.X);
 
-    /// <summary>Tablero opaco para una ventanita encima de las demás: madera o piedra, con su marco.</summary>
     public static void Board(ImDrawListPtr dl, Vector2 a, Vector2 b)
     {
         dl.AddRectFilled(a + (new Vector2(0, 5) * S), b + (new Vector2(0, 7) * S), Vg.Col(0, 0, 0, 110), 8 * S);
@@ -428,7 +382,6 @@ public static partial class UiKit
         WindowFrame(dl, a, b);
     }
 
-    /// <summary>Aclara todo lo dibujado desde el vértice <paramref name="from"/>: el fondo y los paneles con <see cref="Transparency"/>.</summary>
     private static unsafe void Veil(ImDrawListPtr dl, int from, float k)
     {
         if (k >= 0.999f)
@@ -438,10 +391,8 @@ public static partial class UiKit
             v[i].Col = Vg.WithAlpha(v[i].Col, k);
     }
 
-    /// <summary>Los paneles y las tarjetas se aclaran menos que la pared, para que los textos se sigan leyendo.</summary>
     private static float PanelVeil => 1 - (Transparency * 0.6f);
 
-    /// <summary>Pared de tablones: cada fila con sus juntas a distinta altura, sus clavos y sus vetas.</summary>
     private static void Planks(ImDrawListPtr dl, Vector2 a, Vector2 b, uint seed, int row)
     {
         var tall = 62 * S;
@@ -457,7 +408,6 @@ public static partial class UiKit
                 x += w;
                 if (q.X <= a.X)
                     continue;
-                // Cada tablón tiene su tono, la luz en el canto de arriba y la sombra en el de abajo.
                 var tone = Grain(id, 5);
                 Down(dl, p, q, Vg.Col(172, 98, 54, 50 + (int)(34 * tone)), Vg.Col(104, 52, 34, 26 + (int)(30 * tone)));
                 WoodGrain(dl, p + new Vector2(6 * S, 5 * S), q - new Vector2(6 * S, 5 * S), id, 0.62f, false, 13);
@@ -465,7 +415,6 @@ public static partial class UiKit
                 Down(dl, new Vector2(p.X, q.Y - (7 * S)), q, Vg.Col(10, 4, 6, 0), Vg.Col(10, 4, 6, 104));
                 Across(dl, p, new Vector2(p.X + (2.4f * S), q.Y), Vg.Col(255, 206, 140, 34), Vg.Col(255, 206, 140, 0));
                 Across(dl, new Vector2(q.X - (5 * S), p.Y), q, Vg.Col(10, 4, 6, 0), Vg.Col(10, 4, 6, 84));
-                // Uno de cada tres tablones lleva algo tallado: una nuez, unas alitas o una cara de moogle.
                 if (Grain(id, 11) > 0.66f && w > 330 * S)
                 {
                     var at = new Vector2(x - (w * (0.22f + (0.3f * Grain(id, 12)))), y + (tall / 2));
@@ -490,14 +439,12 @@ public static partial class UiKit
         }
     }
 
-    /// <summary>Clavo viejo de la pared: hierro apagado, para que no llame la atención detrás de los textos.</summary>
     private static void Iron(ImDrawListPtr dl, Vector2 c)
     {
         dl.AddCircleFilled(c + new Vector2(0, 0.6f * S), 2.5f * S, Vg.Col(8, 4, 6, 120), 10);
         Disc(dl, c, 1.8f * S, Vg.Col(120, 92, 78, 220), Vg.Col(36, 24, 24, 230));
     }
 
-    /// <summary>Muro de sillares: hiladas a matajunta, cada piedra con su tono.</summary>
     private static void Masonry(ImDrawListPtr dl, Vector2 a, Vector2 b, uint seed, int row)
     {
         var tall = 54 * S;
@@ -514,7 +461,6 @@ public static partial class UiKit
                 if (q.X <= a.X + S)
                     continue;
                 var tone = Grain(id, 5);
-                // La junta, hundida, y la piedra con sus cuatro cantos: dos a la luz y dos a la sombra.
                 dl.AddRectFilled(p, q, Vg.Col(6, 7, 12, 128));
                 var (g, e) = (1.3f * S, 3.2f * S);
                 (p, q) = (p + new Vector2(g), q - new Vector2(g));
@@ -529,7 +475,6 @@ public static partial class UiKit
                 if (Grain(id, 6) > 0.45f)
                     StoneGrain(dl, p + new Vector2(4 * S), q - new Vector2(4 * S), id, 0.6f, Grain(id, 7) > 0.72f);
 
-                // Alguna esquina, mellada.
                 if (Grain(id, 14) > 0.6f)
                 {
                     var n = (4 + (5 * Grain(id, 15))) * S;
@@ -539,7 +484,6 @@ public static partial class UiKit
                     dl.AddLine(corner + new Vector2(left ? n : -n, 0), corner - new Vector2(0, n * 0.8f), Vg.Col(214, 226, 250, 54), S);
                 }
 
-                // Musgo en una de cada cinco juntas, más apagado que el de los cantos: aquí encima van textos.
                 if (row > 0 && Grain(id, 8) > 0.88f && q.X - p.X > 50 * S)
                     Moss(dl, new Vector2(p.X + ((q.X - p.X) * (0.25f + (0.5f * Grain(id, 9)))), p.Y), (18 + (24 * Grain(id, 10))) * S, id, true, 0.3f);
             }
@@ -547,12 +491,10 @@ public static partial class UiKit
         }
     }
 
-    /// <summary>Marco de la ventana: listones con cantoneras de latón, o piedra labrada con musgo en las esquinas de abajo.</summary>
     private static void WindowFrame(ImDrawListPtr dl, Vector2 a, Vector2 b)
     {
         var w = Math.Min(5.5f * S, ImGui.GetStyle().WindowPadding.X * 0.8f);
         var col = BeamColor;
-        // Cada listón, redondeado: luz por el lado de arriba o de la izquierda y sombra por el otro.
         var (hi, lo) = (Vg.Lighten(col, 0.24f), Vg.Darken(col, 0.36f));
         Down(dl, a, new Vector2(b.X, a.Y + (w * 0.6f)), hi, lo);
         Across(dl, a, new Vector2(a.X + w, b.Y), hi, lo);
@@ -566,7 +508,6 @@ public static partial class UiKit
 
         if (Classic)
         {
-            // Juntas del marco cada cierto tramo.
             for (var y = a.Y + (96 * S); y < b.Y - (60 * S); y += 118 * S)
             {
                 dl.AddLine(new Vector2(a.X, y), new Vector2(a.X + w, y), RimDark, 1.4f * S);
@@ -596,13 +537,9 @@ public static partial class UiKit
         }
     }
 
-    /// <summary>
-    /// Mata de musgo que crece sobre una junta o un canto, de <paramref name="width"/> de ancho; con <paramref name="hang"/> le cuelgan hebras.
-    /// </summary>
     private static void Moss(ImDrawListPtr dl, Vector2 c, float width, uint seed, bool hang = false, float k = 1)
     {
         var n = Math.Clamp((int)(width / (2.7f * S)), 5, 22);
-        // Lo que cuelga: tallitos con hojas a los dos lados.
         for (var i = 0; hang && i < n; i++)
         {
             if (Grain(seed, 120 + i) < 0.62f)
@@ -619,7 +556,6 @@ public static partial class UiKit
             }
         }
 
-        // La mata: hojitas en abanico, las de detrás en sombra y las de delante a la luz.
         for (var pass = 0; pass < 2; pass++)
         {
             for (var i = 0; i < n; i++)
@@ -633,7 +569,6 @@ public static partial class UiKit
             }
         }
 
-        // Alguna florecilla blanca en las matas grandes.
         if (width > 26 * S && Grain(seed, 200) > 0.5f)
             Flower(dl, c + new Vector2((Grain(seed, 201) - 0.5f) * width * 0.6f, -2.6f * S), k);
     }
@@ -649,7 +584,6 @@ public static partial class UiKit
         dl.AddCircleFilled(c, S, Vg.Col(246, 200, 82, (int)(255 * k)), 6);
     }
 
-    /// <summary>Musgo que sube por una esquina de abajo de un panel.</summary>
     private static void MossCorner(ImDrawListPtr dl, Vector2 corner, float side, uint seed, float size = 1)
     {
         for (var i = 5; i >= 1; i--)
@@ -665,7 +599,6 @@ public static partial class UiKit
         Moss(dl, corner + new Vector2(side * 21 * size * S, -2.5f * S), 40 * size * S, seed + 3);
     }
 
-    /// <summary>Ramita de hiedra que trepa desde una esquina de abajo.</summary>
     private static void Ivy(ImDrawListPtr dl, Vector2 corner, float side)
     {
         var v = new Vg(dl, corner, S);
@@ -679,7 +612,6 @@ public static partial class UiKit
             leaf.Line(0, r * 0.6f, 0, -r * 0.8f, Vg.Col(154, 186, 98), 0.9f);
         }
 
-        // Y dos nueces kupo colgando.
         foreach (var (x, y) in stackalloc[] { (14f, -12f), (7f, -38f) })
         {
             var n = v.At(new Vector2(side * x, y), side * 0.2f, 0.62f);
@@ -689,14 +621,8 @@ public static partial class UiKit
         }
     }
 
-    // ---------------- Cabecera y adornos ----------------
-
     private static readonly Dictionary<string, float> BeamHeights = new();
 
-    /// <summary>
-    /// Viga (o dintel) detrás de una cabecera. Se llama antes de dibujarla y se cierra con <see cref="BeamEnd"/>: el alto es el que ocupó
-    /// en el fotograma anterior, así que crece sola si los textos bajan de línea.
-    /// </summary>
     public static void BeamStart(string id)
     {
         if (!BeamHeights.TryGetValue(id, out var h) || h <= 0)
@@ -720,10 +646,8 @@ public static partial class UiKit
         ImGui.Dummy(new Vector2(0, 2 * S));
     }
 
-    /// <summary>Letra grande y nítida para el cartel del nombre (null mientras no esté lista: entonces se agranda la normal).</summary>
     public static Func<IDisposable?>? TitleFont { get; set; }
 
-    /// <summary>Hasta dónde llega la letra grande: latinas con tildes. Un nombre con otras letras usa la normal, agrandada.</summary>
     private static bool LatinOnly(string text)
     {
         foreach (var c in text)
@@ -737,10 +661,8 @@ public static partial class UiKit
 
     private const float SignPad = 15;
 
-    /// <summary>Ancho del cartel con ese nombre.</summary>
     public static float SignWidth(string text) => SignText(text, null).X + (SignPad * 2 * S);
 
-    /// <summary>Mide el nombre con la letra del cartel y, si se le da dónde, lo escribe en oro con relieve.</summary>
     private static unsafe Vector2 SignText(string text, Vector2? center)
     {
         using var font = LatinOnly(text) ? TitleFont?.Invoke() : null;
@@ -761,7 +683,6 @@ public static partial class UiKit
 
             dl.AddText(at + new Vector2(0, 2.4f * S), ink, text);
 
-            // Las letras van de crema (arriba) a oro (abajo), como si les diera la luz.
             var from = dl.VtxBuffer.Size;
             dl.AddText(at, Vg.Col(255, 255, 255), text);
             var p = (ImDrawVert*)dl.VtxBuffer.Data;
@@ -777,10 +698,6 @@ public static partial class UiKit
         return size;
     }
 
-    /// <summary>
-    /// El nombre del moogle en su cartel: una tabla barnizada (o una losa) con marco de latón, colgada de la cabecera, con un pompón.
-    /// Ocupa el alto de un botón y asoma un poco por arriba y por abajo.
-    /// </summary>
     public static void NameSign(string text)
     {
         var h = ImGui.GetFrameHeight();
@@ -796,7 +713,6 @@ public static partial class UiKit
         var fill = Classic ? Vg.Col(98, 106, 121) : Vg.Col(150, 92, 54);
         var brass = Classic ? Vg.Col(178, 187, 202) : Vg.Col(226, 164, 78);
 
-        // Tabla con las puntas en cola de golondrina: sombra, marco y centro.
         void Shape(Vector2 p, Vector2 q, float notch, uint col)
         {
             var m = (p.Y + q.Y) / 2;
@@ -832,7 +748,6 @@ public static partial class UiKit
         Tint(dl, from, a.Y, b.Y, Vg.Lighten(brass, 0.45f), Vg.Darken(brass, 0.24f));
         SignText(text, new Vector2((a.X + b.X) / 2, mid));
 
-        // Pompón rojo arriba a la izquierda y, en la piedra, una mata de musgo.
         var v = new Vg(dl, new Vector2(a.X + (9 * S), a.Y + (2 * S)), S);
         v.Circle(0, 0, 4.4f, Vg.Col(222, 62, 74), RimDark, 1.2f);
         v.Circle(-0.4f, -0.5f, 3.3f, Vg.Col(246, 96, 104));
@@ -842,11 +757,9 @@ public static partial class UiKit
             Moss(dl, new Vector2(b.X - (30 * S), b.Y - (0.5f * S)), 26 * S, 77, true);
     }
 
-    /// <summary>Marco de un cuadro alrededor de una escena (por dentro de su borde).</summary>
     public static void PictureFrame(ImDrawListPtr dl, Vector2 a, Vector2 b)
     {
         var r = (Classic ? 1.5f : 3) * S;
-        // Dos medias cañas: la de fuera mira a la luz y la de dentro, a la sombra.
         var col = BeamColor;
         Rim(dl, a + new Vector2(1.4f * S), b - new Vector2(1.4f * S), r, 2.8f * S, Vg.Lighten(col, 0.34f), Vg.Darken(col, 0.3f));
         Rim(dl, a + new Vector2(3.4f * S), b - new Vector2(3.4f * S), r, 1.4f * S, Vg.Darken(col, 0.5f), Vg.Lighten(col, 0.3f));
@@ -866,7 +779,6 @@ public static partial class UiKit
             MossCorner(dl, new Vector2(a.X, b.Y + S), 1, 14, 0.7f);
     }
 
-    /// <summary>Moogle tallado en el hueco que queda libre debajo del menú. <paramref name="size"/>: ancho del relieve.</summary>
     private static void Carving(ImDrawListPtr dl, Vector2 center, float size)
     {
         var k = size / 60f;
@@ -876,7 +788,6 @@ public static partial class UiKit
         var mark = Stamp.Mark(dl);
         for (var pass = 0; pass < 2; pass++)
         {
-            // Dos pasadas: la luz un píxel más abajo y el surco oscuro encima.
             var v = new Vg(dl, center + (pass == 0 ? new Vector2(0, 1.4f * S) : Vector2.Zero), k);
             var line = pass == 0 ? RimLight : Classic ? Vg.Col(24, 27, 33, 215) : Vg.Col(38, 22, 13, 215);
             var fill = pass == 0 ? 0 : Classic ? Vg.Col(20, 22, 28, 60) : Vg.Col(30, 16, 8, 64);
@@ -890,7 +801,6 @@ public static partial class UiKit
             v.Curve(5, 3, 8.5f, 7, 12, 3, line, w);
             v.Ellipse(0, 8, 3, 2.3f, pass == 0 ? 0 : line, line, 1);
             v.Curve(-4, 12.5f, 0, 15.5f, 4, 12.5f, line, 1.4f);
-            // Ramas de laurel a los lados.
             foreach (var s in stackalloc[] { -1f, 1f })
             {
                 v.Curve(s * 6, 28, s * 24, 26, s * 29, 6, line, 1.3f);

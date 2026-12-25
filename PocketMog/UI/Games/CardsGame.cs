@@ -8,10 +8,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Tríada kupo: duelo de cartas con las criaturas de las aventuras, al mejor de tres rondas. Primero se elige la mano sin pasarse de
-/// estrellas y luego se ponen cartas por turnos en una mesa de tres por tres. Las reglas están en <see cref="CardMatch"/>.
-/// </summary>
 internal sealed class CardsGame : VersusGame
 {
     private const float CardW = 60, CardH = 78, Rounds = 3;
@@ -44,18 +40,14 @@ internal sealed class CardsGame : VersusGame
 
     private enum Phase
     {
-        /// <summary>Se eligen las cinco cartas.</summary>
         Draft,
         Play,
 
-        /// <summary>Se ve cómo ha quedado la ronda.</summary>
         Close,
     }
 
-    /// <summary>Carta que se está dando la vuelta: cuándo empieza y de quién era.</summary>
     private record struct Turning(int Cell, float Delay, float Age, int From, FlipKind Kind);
 
-    /// <summary>Lo que hay en juego, para las pruebas.</summary>
     public (bool Draft, bool MyTurn, CardMatch Match) Look => (phase == Phase.Draft, phase == Phase.Play && match.Turn == Me && wait <= 0, match);
 
     public override string Hint => phase switch
@@ -66,8 +58,6 @@ internal sealed class CardsGame : VersusGame
         Phase.Play => T("cards.hint_put"),
         _ => string.Empty,
     };
-
-    // ---------------- Partida ----------------
 
     private void Draft()
     {
@@ -127,7 +117,6 @@ internal sealed class CardsGame : VersusGame
             }
             else if (In(Mouse, AutoAt, ButtonHalf))
             {
-                // Una mano al azar de las que aprovechan bien las estrellas.
                 var good = CardDeck.Hands(offer).Take(8).ToArray();
                 var pick = good[H.Rng.Next(good.Length)];
                 for (var i = 0; i < offer.Length; i++)
@@ -184,7 +173,6 @@ internal sealed class CardsGame : VersusGame
             return;
         }
 
-        // Soltarla encima de una casilla también vale.
         if (!drag || input.Held)
             return;
         drag = false;
@@ -222,7 +210,6 @@ internal sealed class CardsGame : VersusGame
             last = Math.Max(last, delay);
         }
 
-        // Los letreros de las jugadas buenas.
         var special = flips.Any(f => f.Kind == FlipKind.Plus) ? "cards.plus" : flips.Any(f => f.Kind == FlipKind.Same) ? "cards.same" : null;
         var combo = flips.Count(f => f.Kind == FlipKind.Combo);
         if (special != null)
@@ -274,7 +261,6 @@ internal sealed class CardsGame : VersusGame
                 turning.RemoveAt(i);
         }
 
-        // Al acabar la última vuelta se dice quién se lleva la ronda.
         if (phase != Phase.Close || turning.Count > 0 || wait > 2.4f || scored)
             return;
         scored = true;
@@ -334,8 +320,6 @@ internal sealed class CardsGame : VersusGame
         parts.Add(new HudPart(v => Back(v.At(Vector2.Zero, 0.12f, 0.3f), Vg.Col(150, 110, 190)), $"{Math.Min(round + 1, (int)Rounds)}/{(int)Rounds}"));
     }
 
-    // ---------------- Medidas ----------------
-
     private float Tall => H.Low - H.Top - 12;
 
     private float Mid => (H.Top + H.Low) / 2;
@@ -375,14 +359,11 @@ internal sealed class CardsGame : VersusGame
 
     private float ButtonY => Math.Min(H.Low - 14, Mid - 14 + (Label / 2) + ((CardH + 7) * OfferK) + 15);
 
-    /// <summary>Alto del rótulo de arriba: en ventanas pequeñas la letra ocupa más.</summary>
     private float Label => Math.Max(15, H.Top * 0.38f);
 
     private Vector2 ReadyAt => new((W / 2) + 58, ButtonY);
 
     private Vector2 AutoAt => new((W / 2) - 58, ButtonY);
-
-    // ---------------- Dibujo ----------------
 
     public override void Draw(Vg v, float t)
     {
@@ -434,7 +415,6 @@ internal sealed class CardsGame : VersusGame
         Rules(v, "duo.Cards.desc");
     }
 
-    /// <summary>El nombre y los datos de la carta que hay bajo el ratón.</summary>
     private static void Tell(CardDef card) => ImGui.SetTooltip($"{SkillText.Foe(card.Id)}\n{T("cards.stars", card.Stars)} · {T("cards.sign." + card.Sign.ToString().ToLowerInvariant())}");
 
     private void DraftTable(Vg v, float t)
@@ -475,7 +455,6 @@ internal sealed class CardsGame : VersusGame
         Button(v, ReadyAt, ButtonHalf, T("cards.ready"), Vg.Col(255, 208, 104), Ready);
     }
 
-    /// <summary>La bandeja de madera con sus nueve huecos y lo que hay encima.</summary>
     private void Tray(Vg v, float t)
     {
         var k = BoardK;
@@ -512,7 +491,6 @@ internal sealed class CardsGame : VersusGame
             if (match.Board[c] is not { } p)
                 continue;
 
-            // Al caer, la carta baja un poco; al cambiar de bando, gira sobre sí misma.
             var drop = landed[c] / 0.35f;
             var spin = 1f;
             var owner = p.Owner;
@@ -543,7 +521,6 @@ internal sealed class CardsGame : VersusGame
         }
     }
 
-    /// <summary>El pompón de cada uno: una vez por ronda sube en uno los cuatro lados de la carta que se pone.</summary>
     private void Token(Vg v, float t)
     {
         foreach (var side in stackalloc[] { Me, Foe })
@@ -577,7 +554,6 @@ internal sealed class CardsGame : VersusGame
         _ => Vg.Col(206, 158, 84),
     };
 
-    /// <summary>Dibujito del signo, de unas 14 unidades.</summary>
     internal static void Sign(Vg v, CardSign s)
     {
         var col = SignColor(s);
@@ -607,7 +583,6 @@ internal sealed class CardsGame : VersusGame
         }
     }
 
-    /// <summary>Una carta de 60 por 78 con el centro en el origen. <paramref name="side"/> -1: todavía de nadie.</summary>
     internal static void Card(Vg v, CardDef c, int side, int extra, float t)
     {
         var (hw, hh) = (CardW / 2, CardH / 2);
@@ -617,7 +592,6 @@ internal sealed class CardsGame : VersusGame
         Craft.Round(v, -hw + 1, -hh + 1, hw - 1, hh - 2.4f, 5, rim);
         v.Line(-hw + 6, -hh + 2.2f, hw - 6, -hh + 2.2f, Vg.Col(255, 255, 255, 110), 1.1f);
 
-        // Ventana con el paisaje de su signo.
         var (x, y0, y1) = (hw - 5.4f, -hh + 5.4f, hh - 7);
         Craft.Round(v, -x, y0, x, y1, 3.4f, Vg.Mix(sign, Vg.Col(255, 250, 236), 0.62f), Vg.Darken(rim, 0.5f), 1.3f);
         GameArt.Grad(v, -x + 2, y0 + 2, x - 2, 14, Vg.Mix(sign, Vg.Col(255, 250, 236), 0.34f), Vg.Mix(sign, Vg.Col(255, 250, 236), 0.86f));
@@ -627,7 +601,6 @@ internal sealed class CardsGame : VersusGame
         v.Ellipse(0, 20, x - 6, 5, Vg.Mix(sign, Vg.Col(255, 240, 200), 0.36f));
         AdventurePainter.Enemy(v.At(new Vector2(0, 21), 0, 0.5f), c.Id, t);
 
-        // Estrellas abajo y signo en la esquina.
         for (var i = 0; i < c.Stars; i++)
             v.Star(((i - ((c.Stars - 1) / 2f)) * 7.4f), hh - 4.6f, 3.6f, Vg.Col(255, 226, 110));
         v.Circle(x - 5, y0 + 5.4f, 6.4f, Vg.Col(255, 250, 238), Vg.Darken(sign, 0.4f), 1.1f);
@@ -642,7 +615,6 @@ internal sealed class CardsGame : VersusGame
         }
     }
 
-    /// <summary>El dorso, con su pompón.</summary>
     internal static void Back(Vg v, uint col)
     {
         Craft.Round(v, -CardW / 2, -CardH / 2, CardW / 2, CardH / 2, 6, Vg.Darken(col, 0.3f), MogPainter.Line, 3);
@@ -650,7 +622,6 @@ internal sealed class CardsGame : VersusGame
         MogPainter.DrawPom(v, PomShape.Round, Vg.Col(236, 84, 100), Vector2.Zero, 14, MogPainter.Line, 0);
     }
 
-    /// <summary>Salón de la posada: cortinas, ventana con luna, faroles, cuadros de cartas y una mesa con tapete.</summary>
     private void Parlour(Vg v, float t)
     {
         var w = W;
@@ -663,7 +634,6 @@ internal sealed class CardsGame : VersusGame
                 v.Star(x + 19, y + ((int)((x + sp) / 26) % 2 * 13), 2.2f, Vg.Col(255, 214, 150, 50));
         }
 
-        // Ventana redonda con la luna y las estrellas, justo detrás de la mesa.
         v.Circle(w / 2, 60, 47, Vg.Col(124, 76, 58), MogPainter.Line, 2);
         v.Circle(w / 2, 60, 41, Vg.Col(44, 50, 106), Vg.Col(70, 40, 40), 1.5f);
         for (var i = 0; i < 9; i++)
@@ -685,7 +655,6 @@ internal sealed class CardsGame : VersusGame
             v.Rect(lamp.X - 9, lamp.Y - 11, lamp.X + 9, lamp.Y - 7, Vg.Col(146, 90, 60), MogPainter.Line, 1.3f);
             v.Rect(lamp.X - 9, lamp.Y + 8, lamp.X + 9, lamp.Y + 12, Vg.Col(146, 90, 60), MogPainter.Line, 1.3f);
 
-            // Cortinón recogido a cada lado.
             var edge = s < 0 ? -sp : w + sp;
             for (var i = 0; i < 4; i++)
             {
@@ -694,7 +663,6 @@ internal sealed class CardsGame : VersusGame
             }
         }
 
-        // Mesa con tapete verde y ribete dorado.
         v.Rect(-sp, 128, w + sp, 344, Vg.Col(122, 74, 54), MogPainter.Line, 2);
         v.Rect(-sp, 128, w + sp, 135, Vg.Col(176, 116, 78));
         v.Rect(-sp, 139, w + sp, 344, Vg.Col(52, 112, 92));

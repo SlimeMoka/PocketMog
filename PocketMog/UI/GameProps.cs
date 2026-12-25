@@ -5,12 +5,8 @@ using static PocketMog.UI.GardenPainter;
 
 namespace PocketMog.UI;
 
-/// <summary>Los objetos y escenarios de los minijuegos: vasos, cartas, bombas, nubes, madrigueras, la pista de tenis y el rincón del ahorcado.</summary>
 internal static class GameProps
 {
-    // ---------------- Minijuegos de uno ----------------
-
-    /// <summary>Vaso del trile, boca abajo: base en (0, 0), 44 de ancho y 40 de alto.</summary>
     public static void Cup(Vg v, bool hover, float t)
     {
         var col = hover ? Vg.Col(244, 122, 112) : Vg.Col(216, 86, 86);
@@ -19,7 +15,6 @@ internal static class GameProps
         v.Fan(new Vector2(0, -20), new Vector2[] { new(-22, 0), new(-19, -22), new(-15, -39), new(-9, -42), new(9, -42), new(15, -39), new(19, -22), new(22, 0), new(12, 2.6f), new(-12, 2.6f) }, col, line, 2);
         v.Fan(new Vector2(14, -20), new Vector2[] { new(9, -41), new(14.2f, -38.6f), new(18, -22), new(21, -0.6f), new(12, 1.6f), new(11.6f, -20) }, Vg.Darken(col, 0.16f));
 
-        // Banda dorada, estrella y brillo.
         v.Fan(new Vector2(0, -7), new Vector2[] { new(-21.4f, -5), new(-20.5f, -11), new(-10, -9), new(10, -9), new(20.5f, -11), new(21.4f, -5), new(10, -2.8f), new(-10, -2.8f) }, Craft.Gold, line, 1.2f);
         for (var i = -2; i <= 2; i++)
             v.Circle(i * 7.6f, -6.2f + (MathF.Abs(i) * -0.8f), 1.3f, Vg.Col(255, 246, 214));
@@ -30,7 +25,6 @@ internal static class GameProps
             v.Star(14, -36, 4 * Twinkle(t, 0), Vg.Col(255, 255, 230, 230), 0.2f);
     }
 
-    /// <summary>Bomba redonda con mecha encendida, de radio 11.</summary>
     public static void Bomb(Vg v, float t, bool grumpy = false)
     {
         var iron = Vg.Col(82, 78, 104);
@@ -45,7 +39,6 @@ internal static class GameProps
         v.Circle(11.6f, -16.4f, 1.4f, Vg.Col(255, 255, 240));
         v.Ellipse(-4.4f, -5.2f, 2.8f, 2, Vg.Col(255, 255, 255, 170));
 
-        // Calavera de moogle, para que se vea que no hay que tocarla.
         if (grumpy)
         {
             foreach (var s in new[] { -1, 1 })
@@ -67,7 +60,6 @@ internal static class GameProps
         v.Line(0, 4.6f, 0, 6.6f, line, 0.8f);
     }
 
-    /// <summary>Resplandor de la nuez dorada mientras cae.</summary>
     public static void GoldGlow(Vg v, float t)
     {
         v.Circle(0, 0, 17, Vg.Col(255, 226, 110, 40));
@@ -78,7 +70,6 @@ internal static class GameProps
         }
     }
 
-    /// <summary>Destellos por delante de la nuez dorada.</summary>
     public static void GoldSparks(Vg v, float t)
     {
         for (var i = 0; i < 3; i++)
@@ -88,9 +79,6 @@ internal static class GameProps
         }
     }
 
-    // ---------------- Tenis ----------------
-
-    /// <summary>Pelota de tenis de radio 6, girando.</summary>
     public static void TennisBall(Vg v, float turn)
     {
         var col = Vg.Col(222, 240, 84);
@@ -102,9 +90,6 @@ internal static class GameProps
         v.Ellipse(-2, -3, 1.5f, 1, Vg.Col(255, 255, 255, 190));
     }
 
-    // ---------------- Ahorcado ----------------
-
-    /// <summary>El muñeco de trapo que se va cosiendo con cada fallo (7 en total) y el poste de madera donde cuelga.</summary>
     public static void Doll(Vg v, int mistakes, float t)
     {
         var wood = Vg.Col(196, 140, 94);
@@ -120,7 +105,6 @@ internal static class GameProps
         if (mistakes < 1)
             return;
 
-        // Todo lo que cuelga se balancea a la vez.
         var e = v.At(new Vector2(80, 4), MathF.Sin(t * 1.3f) * 0.05f);
         var rope = Vg.Col(222, 184, 132);
         e.Line(0, 0, 0, 22, Craft.L, 3.4f);
@@ -169,7 +153,6 @@ internal static class GameProps
             e.Ellipse(0, 37, 18, 15.6f, Vg.Darken(cloth, 0.1f), line, 1.7f);
             e.Ellipse(-1, 36, 15.6f, 13.2f, cloth);
 
-            // Ojos de botón; con el muñeco completo, cosidos en cruz.
             foreach (var s in new[] { -1, 1 })
             {
                 if (mistakes >= 7)

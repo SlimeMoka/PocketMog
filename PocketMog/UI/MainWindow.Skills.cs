@@ -10,7 +10,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Huerto → Habilidades: el nivel de granjero y el árbol de habilidades (tres ramas, hay que elegir).</summary>
 public sealed partial class MainWindow
 {
     private bool confirmSkillReset;
@@ -25,7 +24,6 @@ public sealed partial class MainWindow
         _ => Vg.Col(100, 170, 250, alpha),
     };
 
-    /// <summary>Etiqueta de la pestañita: con los puntos libres, para que se vea que hay algo que gastar.</summary>
     private string SkillsTabLabel()
     {
         var free = GardenSkills.PointsFree(Garden.Data);
@@ -98,7 +96,6 @@ public sealed partial class MainWindow
 
     private void DrawSkillTree(GardenData data)
     {
-        // Las cuatro ramas en fila si hay mucho sitio; si no, de dos en dos (así el texto tiene sitio); muy estrecha, una debajo de otra.
         var avail = ImGui.GetContentRegionAvail().X;
         if (avail >= 4 * 230 * S)
         {
@@ -120,7 +117,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Unas cuantas ramas lado a lado, cada una en su tablón. Cada piso es tan alto como el texto más largo de ese piso.</summary>
     private void DrawSkillRow(GardenData data, SkillBranch[] branches, float avail)
     {
         var dl = ImGui.GetWindowDrawList();
@@ -134,7 +130,6 @@ public sealed partial class MainWindow
         var textW = Math.Max(60 * S, colW - (pad * 2) - icon - (9 * S));
         var origin = ImGui.GetCursorScreenPos();
 
-        // Textos de cada piso, ya partidos en líneas, para saber lo que mide todo antes de dibujar.
         var tiers = Enumerable.Range(1, GardenSkills.Tiers).Select(tier => branches.Select(b =>
         {
             var skill = GardenSkills.Branch(b).First(s => s.Tier == tier);
@@ -159,7 +154,6 @@ public sealed partial class MainWindow
             var col = BranchColor(branches[b]);
             var mid = x + (colW / 2);
 
-            // Tablón, estandarte y título.
             Plate(dl, new Vector2(x, origin.Y), new Vector2(x + colW, bottom), Vg.Mix(PanelColor, col, 0.07f), (uint)branches[b] + 61, Vg.WithAlpha(col, 0.55f), 1.5f, 9, 0.8f, true);
             TreePainter.Banner(dl, new Vector2(x + (12 * S), origin.Y + (9 * S)), new Vector2(x + colW - (12 * S), origin.Y + head + (2 * S)), Vg.Darken(col, 0.45f), S);
             var title = Loc.T("skills.branch." + branches[b]);
@@ -185,7 +179,6 @@ public sealed partial class MainWindow
                     TreePainter.Chain(dl, new Vector2(center.X, pos.Y + icon + (3 * S)), new Vector2(center.X, next - (3 * S)), S, col, owned, Time, b + i);
                 }
 
-                // Zona de clic: el icono y el texto.
                 ImGui.SetCursorScreenPos(new Vector2(x + (4 * S), rowY[i] - (3 * S)));
                 if (ImGui.InvisibleButton("##skill" + skill.Id, new Vector2(colW - (8 * S), rowH[i] + (6 * S))))
                     TryLearn(skill);
@@ -219,14 +212,12 @@ public sealed partial class MainWindow
         ImGui.Dummy(new Vector2(avail, bottom - origin.Y + (3 * S)));
     }
 
-    /// <summary>Parte un texto en líneas que quepan en <paramref name="width"/> píxeles (por palabras).</summary>
     private static System.Collections.Generic.List<string> WrapLines(string text, float width)
     {
         var lines = new System.Collections.Generic.List<string>();
         var current = string.Empty;
         foreach (var part in text.Replace(" %", "\u0001%").Split(' '))
         {
-            // «25 %» no se separa en dos líneas.
             var word = part.Replace('\u0001', ' ');
             var test = current.Length == 0 ? word : current + " " + word;
             if (current.Length > 0 && ImGui.CalcTextSize(test).X > width)
@@ -245,7 +236,6 @@ public sealed partial class MainWindow
         return lines;
     }
 
-    /// <summary>El icono de la habilidad: con marco si la tienes, latiendo en verde si puedes aprenderla y con candado si aún no.</summary>
     private void DrawSkillNode(ImDrawListPtr dl, Vector2 pos, float size, SkillDef skill, uint col, bool owned, bool can)
     {
         var end = pos + new Vector2(size);
@@ -261,7 +251,6 @@ public sealed partial class MainWindow
             dl.AddRectFilled(pos - new Vector2(3 * S), end + new Vector2(3 * S), skill.Capstone ? Vg.Col(250, 208, 104) : Vg.WithAlpha(col, 0.9f), round + (3 * S));
         FarmPainter.Icon(dl, pos, size, skill, col, Time, owned || can);
 
-        // Lo que cuesta, en una moneda arriba a la derecha.
         if (owned)
             return;
         var c = new Vector2(end.X - (2 * S), pos.Y + (2 * S));

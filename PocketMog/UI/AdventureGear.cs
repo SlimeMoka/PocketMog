@@ -5,11 +5,6 @@ using M = PocketMog.UI.MogPainter;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Cómo se ven las piezas de equipo de aventura sobre el moogle. Cada tipo tiene su dibujo; la rareza se nota en los
-/// detalles: las raras tiran a azul y las épicas a morado, con chispitas.
-/// Aquí están los cascos; las armaduras y las armas, en sus propios archivos.
-/// </summary>
 public static partial class AdventureGear
 {
     private static readonly uint Gold = Vg.Col(250, 208, 88);
@@ -25,7 +20,6 @@ public static partial class AdventureGear
         _ => common,
     };
 
-    /// <summary>Metal de las joyas: oro, plata azulada o lila.</summary>
     private static uint Jewel(Rarity r) => r switch
     {
         Rarity.Epic => Vg.Col(222, 192, 252),
@@ -33,7 +27,6 @@ public static partial class AdventureGear
         _ => Gold,
     };
 
-    /// <summary>Tiñe el color principal: azulado si es rara, morado si es épica.</summary>
     private static uint Tone(uint col, Rarity r) => r switch
     {
         Rarity.Epic => Vg.Mix(col, Vg.Col(170, 100, 240), 0.45f),
@@ -41,7 +34,6 @@ public static partial class AdventureGear
         _ => col,
     };
 
-    /// <summary>Brillo de las piezas épicas: unas chispitas que giran alrededor.</summary>
     private static void Sparkle(Vg vg, Rarity r, float cx, float cy, float rx, float ry, float time)
     {
         if (r != Rarity.Epic)
@@ -54,7 +46,6 @@ public static partial class AdventureGear
         }
     }
 
-    /// <summary>Piedra preciosa tallada en rombo.</summary>
     private static void Gem(Vg v, float x, float y, float r, uint col, uint line)
     {
         v.Poly(new Vector2[] { new(x, y - (r * 1.25f)), new(x + r, y), new(x, y + (r * 1.25f)), new(x - r, y) }, Vg.Darken(col, 0.16f), line, 1);
@@ -63,9 +54,6 @@ public static partial class AdventureGear
         v.Circle(x - (r * 0.3f), y - (r * 0.34f), r * 0.2f, Shine);
     }
 
-    // ---------------- Cascos ----------------
-
-    /// <summary>Lo que sobresale el casco por encima de la cabeza (con cabeza de 31 de medio ancho), para que el pompón asome.</summary>
     internal static float Rise(string id) => id switch
     {
         "cap" or "cap_wide" => 13,
@@ -79,7 +67,6 @@ public static partial class AdventureGear
         _ => 0,
     };
 
-    /// <summary>Casquete que sigue la cabeza: por arriba la envuelve y por abajo se curva sobre la frente.</summary>
     private static Vector2[] Shell(float ry, float side, float brow, float grow)
     {
         var pts = new Vector2[27];
@@ -96,7 +83,6 @@ public static partial class AdventureGear
         return pts;
     }
 
-    /// <summary>Tira que sigue el borde de abajo de un casquete.</summary>
     private static void Rim(Vg v, float ry, float side, float brow, float grow, uint col, uint line, float thick)
     {
         var pts = Shell(ry, side, brow, grow);
@@ -112,14 +98,12 @@ public static partial class AdventureGear
         v.Outline(edge, col, thick * 0.6f, false);
     }
 
-    /// <summary>Punto del borde de abajo de un casquete (k de 0 a 1, de izquierda a derecha).</summary>
     private static Vector2 OnRim(float ry, float side, float brow, float grow, float k)
     {
         var x = MathF.Cos(MathF.Asin(side)) * 31 * grow;
         return M.Quad(new Vector2(-x, -side * ry * grow), new Vector2(0, -ry * ((2 * brow) - side)), new Vector2(x, -side * ry * grow), k);
     }
 
-    /// <summary>Yelmo de metal: casquete, brillo, remaches y protector de nariz.</summary>
     private static void Helm(Vg v, float ry, uint steel, uint band, uint line, bool nose = true)
     {
         M.Solid(v, new Vector2(0, -ry * 0.72f), Shell(ry, 0.3f, 0.46f, 1.06f), steel, Vg.Darken(steel, 0.24f), line, 1.8f, 0.93f, -0.7f, -0.8f);
@@ -142,7 +126,6 @@ public static partial class AdventureGear
         }
     }
 
-    /// <summary>Capucha hueca: envuelve la cabeza y deja la cara al aire, con el forro más claro por dentro.</summary>
     private static void Hood(Vg v, float ry, uint cloth, uint lining, uint line, float time)
     {
         const int n = 25;
@@ -167,7 +150,6 @@ public static partial class AdventureGear
         Strip(inner, outer, cloth);
         Strip(inner, mid, lining);
 
-        // Sombra por el borde de abajo a la derecha y pliegues.
         Span<Vector2> low = stackalloc Vector2[9];
         for (var i = 0; i < 9; i++)
             low[i] = Vector2.Lerp(outer[n - 9 + i], inner[n - 9 + i], 0.13f);
@@ -193,7 +175,6 @@ public static partial class AdventureGear
 
     public static void Head(Vg vg, string id, Rarity rarity, float hy, float rx, float ry, uint line, float time)
     {
-        // Todo se dibuja para una cabeza de 31 de medio ancho y se escala a la que toque.
         var k = rx / 31f;
         var v = vg.At(new Vector2(0, hy), 0, k);
         ry /= k;
@@ -203,7 +184,6 @@ public static partial class AdventureGear
         {
             case "helm":
             {
-                // Yelmo con cresta de cepillo.
                 var col = Trim(rarity, Vg.Col(222, 74, 70));
                 for (var i = 0; i < 9; i++)
                 {
@@ -459,7 +439,6 @@ public static partial class AdventureGear
 
             default:
             {
-                // Gorrito de viaje de fieltro con su pluma.
                 var felt = rarity switch { Rarity.Epic => Vg.Col(136, 92, 188), Rarity.Rare => Vg.Col(80, 124, 188), _ => Vg.Col(176, 122, 78) };
                 M.Plume(hat, new Vector2(11, 0), new Vector2(25 + MathF.Sin(time * 1.8f), -16), -4, 4.2f, Trim(rarity, Vg.Col(230, 92, 78)), line);
                 M.Dome(hat, 16.6f, 2.6f, 13.4f, felt, line);

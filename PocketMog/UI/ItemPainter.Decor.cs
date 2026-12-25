@@ -4,12 +4,10 @@ using static PocketMog.UI.Craft;
 
 namespace PocketMog.UI;
 
-/// <summary>Muebles pequeños, plantas, cuadros, alfombras y colgantes.</summary>
 public static partial class ItemPainter
 {
     private static readonly uint Green = Vg.Col(116, 190, 108);
 
-    /// <summary>Cabecita de moogle para carteles, móviles y placas; origen en el centro de la cara.</summary>
     internal static void MogFace(Vg v, float k, uint pom, bool happy = false)
     {
         var f = v.At(Vector2.Zero, 0, k);
@@ -43,7 +41,6 @@ public static partial class ItemPainter
         f.Arc(1.2f, 4.6f, 1.2f, 1, 0.2f, 2.9f, L, 0.9f);
     }
 
-    /// <summary>Tallo con hojas y una flor en la punta.</summary>
     private static void Stem(Vg v, Vector2 a, Vector2 b, float bend, uint petal, float r)
     {
         var c = ((a + b) / 2) + new Vector2(bend, 0);
@@ -61,7 +58,6 @@ public static partial class ItemPainter
             case "furn_toybox":
             {
                 Shadow(v, 0, 0, 36);
-                // Lo que asoma: pelota, estrella, cohete y un moguri de trapo.
                 var ball = v.At(new Vector2(-17, -47));
                 ball.Circle(0, 0, 8.4f, Vg.Col(240, 96, 92), L, 1.4f);
                 ball.Curve(-6, -5, 0, 0, -5, 6, White, 2.4f);
@@ -76,7 +72,6 @@ public static partial class ItemPainter
                 star.Circle(2, -0.4f, 0.9f, L);
                 Wood(v, -31, -38, 31, -1, Vg.Col(240, 178, 96), 2.4f);
                 Wood(v, -34, -43, 34, -35, Vg.Col(222, 138, 82), 2);
-                // Bloques de colores pintados.
                 foreach (var (x, c, k) in new[] { (-20f, Vg.Col(112, 184, 232), 0), (0f, Vg.Col(240, 110, 120), 1), (20f, Vg.Col(128, 200, 130), 2) })
                 {
                     Block(v, x - 7, -27, x + 7, -12, 2, c, 1.3f);
@@ -106,7 +101,6 @@ public static partial class ItemPainter
                     v.Curve(s * 24, -8, s * 34, -7, s * 31, -1, Gold, 3.4f);
                 }
 
-                // Grifo de latón por detrás.
                 v.Line(31, -28, 31, -44, L, 5);
                 v.Curve(31, -44, 31, -50, 22, -47, L, 5);
                 v.Line(31, -28, 31, -44, Gold, 3);
@@ -119,7 +113,6 @@ public static partial class ItemPainter
                     MogPainter.Blossom(v, x, -14 + (MathF.Abs(x) * -0.06f), 3, Vg.Col(255, 186, 206), Gold, Vg.WithAlpha(L, 0.4f));
                 v.Ellipse(0, -28, 43, 7, Vg.Col(232, 240, 248), L, 1.6f);
                 v.Ellipse(0, -28, 37, 5, Vg.Col(136, 206, 240), Vg.Col(98, 160, 206), 1);
-                // Espuma y patito.
                 Cloud(v, stackalloc Vector3[] { new(-29, -30, 5), new(-21, -33, 7), new(-11, -32, 6), new(-15, -38, 4.6f), new(-3, -30, 4) }, White, Vg.Col(218, 234, 250), Vg.Col(150, 176, 210));
                 var bob = icon ? 0 : MathF.Sin(time * 2) * 1.1f;
                 var duck = v.At(new Vector2(12, -32 + bob), MathF.Sin(time * 1.6f) * 0.06f);
@@ -233,7 +226,6 @@ public static partial class ItemPainter
                 var sea = Vg.Col(108, 178, 234);
                 v.Circle(0, -38, 18.6f, Vg.Darken(sea, 0.22f), L, 1.6f);
                 v.Circle(-0.8f, -39, 16.8f, sea);
-                // Tierras que dan la vuelta (solo la mitad visible).
                 foreach (var (lon, lat, rx, ry) in new[] { (0f, -0.35f, 7f, 5f), (0.5f, 0.3f, 5.4f, 6f), (2.2f, -0.1f, 7.4f, 6f), (2.9f, 0.5f, 4f, 3f), (4.1f, -0.4f, 6f, 4f), (4.7f, 0.25f, 5.4f, 5.4f) })
                 {
                     var a = lon + (time * 0.5f);
@@ -290,7 +282,6 @@ public static partial class ItemPainter
 
             case "furn_primal":
             {
-                // Tótem de primal: guardián tallado con cuernos, alas de fuego y ojos que arden.
                 Shadow(v, 0, 0, 24);
                 var stone = Vg.Col(160, 152, 180);
                 Block(v, -19, -7, 19, 0, 1.4f, Vg.Darken(stone, 0.12f), 1.5f);
@@ -337,7 +328,6 @@ public static partial class ItemPainter
                 v.Arc(0, -61, 13, 13, MathF.PI, MathF.Tau, Gold, 1.7f);
                 var jar = Soft(new(-12, -55), new(-20, -46), new(-21, -24), new(-20, -5), new(0, -1), new(20, -5), new(21, -24), new(20, -46), new(12, -55), new(0, -56));
                 v.Fan(new Vector2(0, -28), jar, Vg.Col(206, 236, 226, 110), L, 1.7f);
-                // Musgo, setas y helechos por dentro.
                 MogPainter.Solid(v, new Vector2(0, -6), Soft(new(-18.4f, -6), new(-12, -11), new(0, -9), new(12, -12), new(18.4f, -6), new(0, -2.4f)), Vg.Col(128, 186, 98), Vg.Col(86, 142, 78), Vg.Col(66, 110, 66), 1.1f, 0.88f, 0, -0.4f);
                 foreach (var (x, h, b) in new[] { (-12f, 17f, -4f), (-7f, 22f, -2f), (13f, 18f, 4f), (4f, 14f, 2f) })
                     MogPainter.Feather(v, new Vector2(x, -9), new Vector2(x + b + (MathF.Sin(time + x) * 1.6f), -9 - h), 2, Vg.Col(130, 196, 100), Vg.Col(66, 110, 66), 0.9f, Vg.Col(86, 142, 78));
@@ -373,7 +363,6 @@ public static partial class ItemPainter
                     v.Heart(x, -21, 1.8f, Vg.Col(240, 140, 160));
                 v.Ellipse(0, -28, 28, 6, White, L, 1.5f);
                 v.Ellipse(0, -28, 23.4f, 4.4f, 0, Vg.Col(240, 172, 184), 1.1f);
-                // Tetera, taza y galletas.
                 var china = Vg.Col(150, 200, 226);
                 v.Arc(-18.4f, -37, 4, 4.6f, 1.2f, 5, L, 3.2f);
                 v.Arc(-18.4f, -37, 4, 4.6f, 1.2f, 5, china, 1.6f);
@@ -460,7 +449,6 @@ public static partial class ItemPainter
                 }
 
                 Knob(v, 0, -73, 2.6f);
-                // Lienzo con un paisaje a medio pintar.
                 Block(v, -22, -63, 22, -25, 1, Linen, 1.5f, false);
                 v.Rect(-19.6f, -60.6f, 19.6f, -28, Vg.Col(176, 222, 246));
                 v.Circle(-9, -51, 5, Vg.Col(255, 212, 110));
@@ -472,7 +460,6 @@ public static partial class ItemPainter
                 v.Rect(-3, -36, 3, -31, Vg.Col(240, 122, 112), L, 0.7f);
                 v.Tri(-4.4f, -36, 4.4f, -36, 0, -40, Vg.Col(150, 96, 70), L, 0.7f);
                 Wood(v, -24, -25.6f, 24, -21, Walnut, 1.2f, false, 1.3f);
-                // Pincel, botes y paleta.
                 foreach (var (x, c) in new[] { (-16f, Vg.Col(240, 98, 98)), (-9f, Vg.Col(250, 208, 96)), (-2f, Vg.Col(104, 174, 232)) })
                 {
                     Block(v, x - 2.6f, -30, x + 2.6f, -25, 0.8f, White, 0.9f, false);
@@ -490,7 +477,6 @@ public static partial class ItemPainter
 
             case "furn_plush":
             {
-                // Peluche moguri gigante, con costuras y un parche.
                 Shadow(v, 0, 0, 24);
                 var wing = Vg.Col(190, 160, 236);
                 foreach (var s in new[] { -1, 1 })
@@ -516,7 +502,6 @@ public static partial class ItemPainter
             {
                 Shadow(v, 0, 0, 30);
                 var rose = Vg.Col(226, 142, 174);
-                // Tapa abierta con espejo.
                 MogPainter.Solid(v, new Vector2(0, -38), Soft(new(-24, -24), new(-23, -44), new(-14, -54), new(0, -57), new(14, -54), new(23, -44), new(24, -24), new(0, -23)), rose, Vg.Darken(rose, 0.2f), L, 1.5f, 0.94f, -0.2f, -0.3f);
                 v.Fan(new Vector2(0, -38), Soft(new(-18, -25), new(-17, -42), new(-10, -49), new(0, -51), new(10, -49), new(17, -42), new(18, -25), new(0, -24)), Vg.Col(206, 228, 246), Gold, 1.6f);
                 v.Line(-11, -34, -2, -46, Vg.Col(255, 255, 255, 220), 2.4f);
@@ -528,7 +513,6 @@ public static partial class ItemPainter
                     MogPainter.Blossom(v, x, -11, 4, White, Gold, Vg.WithAlpha(L, 0.6f));
                 v.Heart(0, -11, 4.6f, Gold);
                 v.Curve(-24, -5, 0, -2, 24, -5, Vg.Lighten(rose, 0.4f), 1.2f);
-                // Bailarina moguri que da vueltas.
                 var spin = time * 1.5f;
                 v.Ellipse(0, -26, 9, 2.2f, Vg.Lighten(Gold, 0.2f), L, 1);
                 v.Line(0, -27, 0, -31, L, 1.4f);
@@ -564,7 +548,6 @@ public static partial class ItemPainter
                 MogPainter.Solid(v, new Vector2(0, -39), Soft(new(-18, -43), new(-12, -36), new(0, -34), new(12, -36), new(18, -43), new(0, -44)), marble, Vg.Col(196, 200, 222), L, 1.4f, 0.9f, -0.3f, -0.3f);
                 v.Ellipse(0, -43, 18.6f, 4, marble, L, 1.4f);
                 v.Ellipse(0, -43, 14.6f, 2.6f, water, Vg.Col(98, 160, 206), 0.9f);
-                // Cortinas de agua a los lados.
                 foreach (var s in new[] { -1, 1 })
                 {
                     v.Curve(s * 15, -42, s * 22, -36, s * 21, -10, Vg.Col(170, 226, 252, 190), 3.4f);
@@ -693,7 +676,6 @@ public static partial class ItemPainter
 
             case "furn_adv_statue":
             {
-                // Moguri antiguo de piedra, con musgo, grietas y runas que laten.
                 Shadow(v, 0, 0, 27);
                 var stone = Vg.Col(206, 202, 190);
                 var dark = Vg.Col(158, 154, 146);
@@ -715,7 +697,6 @@ public static partial class ItemPainter
                 }
 
                 MogPainter.Solid(v, new Vector2(0, -28), Soft(new(-13, -20), new(-12, -34), new(0, -40), new(12, -34), new(13, -20), new(0, -14.6f)), stone, dark, L, 1.5f, 0.9f, -0.5f, -0.4f);
-                // Manos juntas sujetando un cristal.
                 foreach (var s in new[] { -1, 1 })
                     v.Ellipse(s * 6, -28, 5, 3.6f, stone, L, 1.2f);
                 Gem(v, 0, -29, 3.6f, Vg.Mix(Vg.Col(110, 170, 200), Vg.Col(170, 240, 255), pulse));
@@ -751,7 +732,6 @@ public static partial class ItemPainter
         {
             case "furn_window":
             {
-                // El cielo de la ventana sigue la hora: día azul, atardecer naranja y noche con luna y estrellas.
                 var (day, dusk) = ScenePainter.LightAt(ScenePainter.Hour);
                 var night = 1 - day;
                 var sky = Vg.Mix(Vg.Mix(Vg.Col(28, 34, 82), Vg.Col(132, 198, 246), day), Vg.Col(246, 146, 110), dusk * 0.75f);
@@ -781,12 +761,10 @@ public static partial class ItemPainter
                     v.Circle(sx - 1.4f, sy - 1.6f, 4.6f, Vg.Lighten(sc, 0.4f));
                 }
 
-                // Nubes que cruzan, sin salirse del marco.
                 var cw = Vg.Mix(Vg.Col(104, 110, 162), White, Math.Clamp(day + (dusk * 0.3f), 0, 1));
                 var cx = -26 + (((time * 3) + 20) % 52);
                 var edge = Math.Clamp(MathF.Min(cx + 26, 26 - cx) / 6, 0, 1);
                 Cloud(v.At(new Vector2(cx, -45)), stackalloc Vector3[] { new(-5, 0, 3), new(0, -2.4f, 4), new(5, 0, 3) }, Vg.WithAlpha(cw, 0.95f * edge), Vg.WithAlpha(Vg.Darken(cw, 0.1f), 0.9f * edge), 0);
-                // Colinas y arbolitos.
                 var hill = Vg.Mix(Vg.Col(38, 54, 82), Vg.Col(140, 200, 118), Math.Clamp(day, 0, 1));
                 v.Fan(new Vector2(-14, -2), Soft(new(-34, 0), new(-34, -12), new(-20, -18), new(-2, -10), new(8, -1)), Vg.Darken(hill, 0.12f));
                 v.Fan(new Vector2(16, -2), Soft(new(34, 0), new(34, -14), new(20, -14), new(4, -7), new(-12, -1)), hill);
@@ -798,7 +776,6 @@ public static partial class ItemPainter
                 }
 
                 Glass(v, -34, -66, 34, -1, 0.14f);
-                // Marco, cruceta, cortinillas y alféizar con tiestos.
                 foreach (var (x0, y0, x1, y1) in new[] { (-1.9f, -67f, 1.9f, 0f), (-35f, -35.6f, 35f, -32f) })
                     Block(v, x0, y0, x1, y1, 0.6f, Oak, 1.2f, false);
                 foreach (var x in new[] { -38f, 33.4f })
@@ -835,7 +812,6 @@ public static partial class ItemPainter
                 v.Fan(new Vector2(0, -36), Ring(28.6f, 33.6f), Vg.Col(34, 32, 84), L, 1.3f);
                 v.Ellipse(0, -28, 26, 22, Vg.Col(72, 56, 136, 150));
                 v.Ellipse(-4, -22, 20, 12, Vg.Col(136, 86, 176, 110));
-                // Vía láctea y constelación.
                 for (var i = 0; i < 9; i++)
                     v.Circle(-20 + (i * 5), -18 - (i * 4.4f) + (MathF.Sin(i * 2) * 3), 5, Vg.Col(190, 170, 250, 34));
                 var con = new Vector2[] { new(-17, -48), new(-9, -55), new(-2, -48), new(-7, -39), new(-16, -34) };
@@ -907,7 +883,6 @@ public static partial class ItemPainter
 
             case "furn_clock":
             {
-                // Reloj de cuco: la hora es la de verdad y el péndulo oscila.
                 var swing = icon ? 0.2f : MathF.Sin(time * 3.1f) * 0.34f;
                 var p = v.At(new Vector2(0, -6), -swing);
                 p.Line(0, 0, 0, 15, L, 2.8f);
@@ -1021,7 +996,6 @@ public static partial class ItemPainter
 
                 v.Line(18, -16, 24, -10, red, 2.2f);
                 v.Line(24, -16, 18, -10, red, 2.2f);
-                // Rosa de los vientos.
                 var rose = v.At(new Vector2(-28, -8), icon ? 0 : MathF.Sin(time * 0.7f) * 0.1f);
                 rose.Circle(0, 0, 5, Linen, ink, 0.9f);
                 rose.Tri(-1.3f, 0, 1.3f, 0, 0, -6, red);
@@ -1067,7 +1041,6 @@ public static partial class ItemPainter
 
                 Wood(v, -43, -6, 43, 1, Oak, 2);
                 var sway = MathF.Sin(time * 1.2f) * 1.2f;
-                // Suculenta, hiedra colgante y tulipanes.
                 foreach (var a in new[] { -1.2f, 1.2f, -0.7f, 0.7f, -0.25f, 0.3f })
                     MogPainter.Feather(v, new Vector2(-26, -18), new Vector2(-26 + (MathF.Sin(a) * 12), -18 - (MathF.Cos(a) * 14)), 3.2f, Vg.Mix(Vg.Col(130, 200, 170), Vg.Col(240, 170, 180), MathF.Abs(a) * 0.3f), L, 1.1f);
                 Pot(v, -26, -6, 8, 6, 13, Vg.Col(238, 170, 112), White);
@@ -1098,7 +1071,6 @@ public static partial class ItemPainter
 
             case "furn_trophy":
             {
-                // Pez disecado de broma: guiña un ojo y mueve la cola.
                 MogPainter.Solid(v, new Vector2(0, -26), Soft(new(-31, -26), new(-26, -44), new(0, -51), new(26, -44), new(31, -26), new(26, -7), new(0, -1), new(-26, -7)), Walnut, Vg.Darken(Walnut, 0.22f), L, 1.7f, 0.93f, -0.4f, -0.5f);
                 v.Ellipse(0, -27, 25, 18.6f, Oak, Vg.Darken(Walnut, 0.4f), 1.2f);
                 var blue = Vg.Col(126, 184, 232);
@@ -1415,7 +1387,6 @@ public static partial class ItemPainter
                         v.Curve(s * 2, 24, s * x * 0.6f, 48, s * x, 34, Gold, 2.2f);
                     }
 
-                    // Cadenas de cuentas de cristal.
                     for (var i = 0; i <= 8; i++)
                     {
                         var q = MogPainter.Quad(new Vector2(s * 3, 22), new Vector2(s * 12, 34), new Vector2(s * 28, 32), i / 8f);
@@ -1486,7 +1457,6 @@ public static partial class ItemPainter
                 var spin = time * 0.8f;
                 v.Line(0, 0, 0, 17, L, 1.4f);
                 Knob(v, 0, 17, 3);
-                // Tres brazos que giran: los de detrás se dibujan antes.
                 var items = new (float A, int K)[] { (spin, 0), (spin + (MathF.Tau / 4), 1), (spin + (MathF.Tau / 2), 2), (spin + (MathF.Tau * 0.75f), 3) };
                 Array.Sort(items, (a, b) => MathF.Sin(a.A).CompareTo(MathF.Sin(b.A)));
                 foreach (var (a, k) in items)
@@ -1560,7 +1530,6 @@ public static partial class ItemPainter
 
             case "furn_aurora":
             {
-                // Velo de aurora: cintas onduladas que cambian de color, con estrellitas.
                 for (var i = 0; i < 10; i++)
                 {
                     var x = -44 + (i * 9.8f);
@@ -1600,7 +1569,6 @@ public static partial class ItemPainter
                 var p = v.At(Vector2.Zero, icon ? 0 : MathF.Sin(time * 1.1f) * 0.06f);
                 p.Line(0, 0, 0, 10, L, 1.6f);
                 p.Circle(0, 32, 24, Vg.Col(226, 255, 150, 30));
-                // Rama con hojas de la que cuelga.
                 p.Arc(0, 12, 4, 4, MathF.PI, MathF.Tau, L, 2.4f);
                 Round(p, -11, 21, 11, 46, 3, Vg.Col(255, 246, 190, 120), L, 1.4f);
                 foreach (var x in new[] { -11f, 0f, 11f })
@@ -1643,7 +1611,6 @@ public static partial class ItemPainter
         return true;
     }
 
-    /// <summary>Juguete encontrado en un mapa: un cristal, un peluche de estrella o un orbe, del color del mapa.</summary>
     private static void FoundToy(Vg v, Pet.FindInfo f, float time)
     {
         var col = Vg.Hsv(f.Hue, 0.55f, 0.97f);
@@ -1711,7 +1678,6 @@ public static partial class ItemPainter
         }
     }
 
-    /// <summary>Mueble encontrado en un mapa: un estandarte, un cuadro del lugar o una alfombra, del color del mapa.</summary>
     private static void FoundFurniture(Vg v, Pet.FindInfo f, float time)
     {
         var col = Vg.Hsv(f.Hue, 0.55f, 0.88f);

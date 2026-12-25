@@ -3,7 +3,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Nombre de una forma, también con la segunda evolución («Gran moogle real»).</summary>
 public static class FormText
 {
     public static string Name(Form form, bool ascended = false)

@@ -5,16 +5,10 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Los doce Bosques Moguris, vistos desde el claro donde se caza: árboles al fondo, suelo despejado delante y unas plantas en primer plano.
-/// Primero <see cref="Woods"/>, luego el moogle y el bicho, y al final <see cref="WoodsFront"/>.
-/// </summary>
 public static unsafe partial class ScenePainter
 {
-    /// <summary>Altura a la que empieza el suelo del claro (unidades; alto = 330).</summary>
     public const float WoodFloor = 196;
 
-    /// <summary>Colores de cada bosque: cielo arriba y abajo, copas lejanas y suelo (lejos y cerca).</summary>
     private readonly record struct Glade(uint SkyTop, uint SkyLow, uint Far, uint Grass, uint Near);
 
     private static Glade GladeOf(string zone) => zone switch
@@ -33,7 +27,6 @@ public static unsafe partial class ScenePainter
         _ => new(Vg.Col(124, 194, 238), Vg.Col(232, 246, 222), Vg.Col(134, 184, 128), Vg.Col(154, 200, 104), Vg.Col(92, 146, 72)),
     };
 
-    /// <summary>El paisaje y el suelo.</summary>
     public static void Woods(ImDrawListPtr dl, Vector2 min, Vector2 max, string zone, float time, LakeNow now)
     {
         var before = Hour;
@@ -46,7 +39,6 @@ public static unsafe partial class ScenePainter
         var (top, low) = (Vg.Mix(g.SkyTop, Vg.Col(96, 108, 128), grey), Vg.Mix(g.SkyLow, Vg.Col(168, 178, 192), grey));
         if (zone == "fireflies")
         {
-            // Aquí siempre está anocheciendo: estrellas y luna en vez de sol.
             c.Grad(0, WoodFloor, top, low);
             for (var i = 0; i < 26; i++)
                 c.Vg.Star(((i * 83) + (i * i * 7)) % c.W, 5 + (((i * 31) + (i * i * 3)) % 90), 1 + (0.9f * (1 + MathF.Sin((time * 2) + (i * 1.9f))) / 1.4f), Vg.Col(255, 246, 210, (int)(170 * (1 - grey))), i);
@@ -65,7 +57,6 @@ public static unsafe partial class ScenePainter
         Hour = before;
     }
 
-    /// <summary>Lo que va por delante: hojas del borde, el tiempo que hace y la luz de la hora.</summary>
     public static void WoodsFront(ImDrawListPtr dl, Vector2 min, Vector2 max, string zone, float time, LakeNow now)
     {
         var before = Hour;
@@ -84,8 +75,6 @@ public static unsafe partial class ScenePainter
 
         Hour = before;
     }
-
-    // ---------------- Al fondo ----------------
 
     private static void WoodsFar(Ctx c, string zone, Glade g)
     {
@@ -127,7 +116,6 @@ public static unsafe partial class ScenePainter
                 break;
         }
 
-        // Dos filas de copas que se pierden en la distancia.
         for (var row = 0; row < 2; row++)
         {
             var col = Vg.Mix(g.Far, g.SkyLow, 0.5f - (row * 0.36f));
@@ -140,7 +128,6 @@ public static unsafe partial class ScenePainter
                     DistantTree(c, x, y, 72 + (Rnd(i, row + 103) * 34) - (row * 24), 23 + (Rnd(i, row + 105) * 7), col, i + (row * 31));
                 }
 
-                // Maleza y bruma al pie.
                 for (var i = 0; i <= c.W / 22; i++)
                     c.Vg.Clump(i * 22.6f, y - 3 + (row * 4), 13 + (Rnd(i, row + 107) * 9), 0.7f, i, new Vector3(i * 22.6f, y + 6, 30), Vg.Lighten(col, 0.12f), Vg.Darken(col, 0.05f), Vg.Darken(col, 0.2f));
                 c.Grad(y - 46, y + 2, Vg.WithAlpha(g.SkyLow, 0), Vg.WithAlpha(g.SkyLow, row == 0 ? 0.62f : 0.3f));
@@ -163,7 +150,6 @@ public static unsafe partial class ScenePainter
 
         if (zone == "jungle")
         {
-            // Farallón de roca con su cascada y la poza, metido entre la espesura.
             var x = c.W * 0.7f;
             var f = Brush(c, x, y + 2);
             var rock = Vg.Col(122, 134, 128);
@@ -194,8 +180,6 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    // ---------------- El suelo ----------------
-
     private static void WoodsFloor(Ctx c, string zone, Glade g)
     {
         var v = c.Vg;
@@ -208,7 +192,6 @@ public static unsafe partial class ScenePainter
                 v.Ellipse(i * 35, WoodFloor + 2, 24, 5 + (i * 7 % 4), g.Grass);
         }
 
-        // Claro pisado en medio, para que se vea dónde se corre.
         var path = zone switch { "pines" => Vg.Col(255, 255, 255, 150), "oasis" => Vg.Col(255, 238, 190, 150), "crystals" => Vg.Col(214, 204, 246, 110), _ => Vg.Col(255, 240, 180, 58) };
         v.Soft(c.W * 0.5f, 270, c.W * 0.5f, 52, path, 1.25f, 0.25f);
         v.Soft(c.W * 0.5f, 268, c.W * 0.34f, 32, path, 0.7f, 0.2f);
@@ -271,8 +254,6 @@ public static unsafe partial class ScenePainter
 
         c.Vg.Circle(x, y, r * 0.7f, Vg.Col(240, 170, 60));
     }
-
-    // ---------------- Los árboles del claro ----------------
 
     private static void WoodsMid(Ctx c, string zone)
     {
@@ -403,8 +384,6 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    // ---------------- Primer plano ----------------
-
     private static void WoodsNear(Ctx c, string zone)
     {
         var w = c.W;
@@ -482,8 +461,6 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    // ---------------- Piezas ----------------
-
     private static Foe Brush(Ctx c, float x, float y)
     {
         var v = c.Vg;
@@ -507,7 +484,6 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    /// <summary>Copa frondosa: sombra abajo, hojas con luz arriba y unas cuantas sueltas en el borde.</summary>
     private static void Crown(Ctx c, float x, float y, float r, uint leaf, int seed)
     {
         var v = c.Vg;
@@ -528,7 +504,6 @@ public static unsafe partial class ScenePainter
         foreach (var p in glow)
             v.Circle(x + (p.X * r) + sway, y + (p.Y * r * 0.8f), p.Z * r, Vg.WithAlpha(Vg.Lighten(leaf, 0.26f), 0.7f));
 
-        // Hojitas dibujadas.
         for (var i = 0; i < 16; i++)
         {
             var a = (i * 2.4f) + seed;
@@ -540,7 +515,6 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    /// <summary>Árbol grande: raíces, corteza con vetas, nudo, musgo y copa.</summary>
     private static void Oak(Ctx c, float x, float y, float h, float w, uint bark, uint leaf, int seed)
     {
         var f = Brush(c, x, y);
@@ -570,7 +544,6 @@ public static unsafe partial class ScenePainter
         Crown(c, x, y - (h * 1.34f), h * 0.42f, leaf, seed + 1);
     }
 
-    /// <summary>Puertecita de moogle en un tronco, con ventana encendida.</summary>
     private static void HutDoor(Ctx c, float x, float y, float s)
     {
         var v = c.Vg;
@@ -605,7 +578,6 @@ public static unsafe partial class ScenePainter
         v.Line(0, -10.6f, 1.4f, -13, f.Line, 1.4f);
     }
 
-    /// <summary>Seta gigante: pie con anillo, láminas y sombrero con lunares.</summary>
     private static void Toadstool(Ctx c, float x, float y, float h, float r, uint cap, int seed)
     {
         var f = Brush(c, x, y);
@@ -619,7 +591,6 @@ public static unsafe partial class ScenePainter
             v.Line(-w * 0.5f + (i * w * 0.42f), -h * 0.5f, -w * 0.62f + (i * w * 0.5f), -h * 0.12f, Vg.Col(206, 186, 166), 1.2f);
         f.Blob(Vg.Col(255, 246, 230), -w * 1.35f, -h * 0.52f, -w * 0.8f, -h * 0.64f, w * 0.8f, -h * 0.64f, w * 1.35f, -h * 0.52f, 0, -h * 0.47f);
 
-        // Láminas de debajo y sombrero.
         var top = -h * 0.8f;
         v.Ellipse(0, top + (r * 0.04f), r * 0.96f, r * 0.2f, Vg.Darken(Vg.Mix(cap, stem, 0.6f), 0.18f), f.Line, 1.4f);
         for (var i = -6; i <= 6; i++)
@@ -634,7 +605,6 @@ public static unsafe partial class ScenePainter
             c.Light(x, y + top, r * 0.2f, Vg.Col(170, 220, 255));
     }
 
-    /// <summary>Caña de bambú con nudos, brillo y, si es de las cercanas, ramitas con hojas.</summary>
     private static void Cane(Ctx c, float x, float y, float h, float w, uint col, int seed, bool leaves)
     {
         var v = c.Vg;
@@ -714,7 +684,6 @@ public static unsafe partial class ScenePainter
         f.Limb(0, -18, 1, -22, 4, -23, 2.6f, Vg.Col(104, 146, 74));
     }
 
-    /// <summary>Hojas que caen dando vueltas.</summary>
     private static void Falling(Ctx c, int n)
     {
         for (var i = 0; i < n; i++)
@@ -747,7 +716,6 @@ public static unsafe partial class ScenePainter
             Bloom(c, x + sway, y + len, 2.6f, Vg.Col(246, 128, 170));
     }
 
-    /// <summary>Hoja enorme con nervios y cortes, que sale de (x, y).</summary>
     private static void BigLeaf(Ctx c, float x, float y, float len, float rot, uint col)
     {
         var f = Brush(c, x, y).At(0, 0, 1, 1, rot + (MathF.Sin(c.T + x) * 0.03f));
@@ -765,7 +733,6 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    /// <summary>Abeto por pisos, con agujas en el borde y nieve encima.</summary>
     private static void FirTree(Ctx c, float x, float y, float h, uint leaf, bool detail, bool snow = true)
     {
         var v = c.Vg;
@@ -798,7 +765,6 @@ public static unsafe partial class ScenePainter
                 continue;
             }
 
-            // Nieve que resbala por el borde.
             var white = Vg.Col(248, 252, 255);
             v.Tri(x - (w * 0.44f), by - (h * 0.19f), x + (w * 0.42f), by - (h * 0.195f), x, top, white);
             for (var j = 0; j < 4; j++)
@@ -848,7 +814,6 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    /// <summary>Sauce con ramas que caen como cortinas.</summary>
     private static void Willow(Ctx c, float x, float y, float h, uint bark, uint leaf, int seed)
     {
         var f = Brush(c, x, y);
@@ -887,7 +852,6 @@ public static unsafe partial class ScenePainter
         Toadstool(c, x - 2, y - 16, 9, 5.6f, Vg.Col(120, 196, 210), 3);
     }
 
-    /// <summary>Mangle: tronco sobre raíces en arco.</summary>
     private static void Mangrove(Ctx c, float x, float y, float h, float w, int seed)
     {
         var f = Brush(c, x, y);
@@ -909,7 +873,6 @@ public static unsafe partial class ScenePainter
         Crown(c, x + (w * 2.1f), y - (h * 1.18f), h * 0.3f, Vg.Darken(leaf, 0.04f), seed + 4);
         Crown(c, x, y - (h * 1.3f), h * 0.36f, leaf, seed + 2);
 
-        // Musgo colgante.
         for (var i = 0; i < 9; i++)
         {
             var mx = x + ((i - 4) * w * 0.8f);
@@ -973,7 +936,6 @@ public static unsafe partial class ScenePainter
         c.Light(x, y - 12, 4, Vg.Col(255, 190, 100));
     }
 
-    /// <summary>Un cristal tallado con dos caras.</summary>
     private static void Shard(Ctx c, float x, float y, float h, uint col, float rot)
     {
         var v = c.Vg;
@@ -985,7 +947,6 @@ public static unsafe partial class ScenePainter
         v.Line(-w * 0.5f, -h * 0.12f, -w * 0.5f, -h * 0.68f, Vg.Col(255, 255, 255, 150), Math.Max(1, h * 0.02f));
     }
 
-    /// <summary>Árbol de cristal: tronco nacarado y copa de cristales en abanico.</summary>
     private static void CrystalTree(Ctx c, float x, float y, float h, int seed, uint col)
     {
         var f = Brush(c, x, y);
@@ -1017,7 +978,6 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    /// <summary>Rama que asoma por una esquina.</summary>
     private static void Bough(Ctx c, float x, float y, int dir, uint leaf)
     {
         var sway = MathF.Sin(c.T * 0.8f) * 2;
@@ -1040,8 +1000,6 @@ public static unsafe partial class ScenePainter
         }
     }
 
-    /// <summary>El Gran Árbol: un tronco descomunal con raíces, hueco con puerta, runas y farolillos.</summary>
-    /// <summary>Cactus gordito con costillas, espinas y una flor.</summary>
     private static void BigCactus(Ctx c, float x, float y)
     {
         var f = Brush(c, x, y);
@@ -1075,7 +1033,6 @@ public static unsafe partial class ScenePainter
         f.V.Ellipse(0, 4, 176, 13, Vg.Col(30, 40, 30, 90));
         for (var side = -1; side <= 1; side += 2)
         {
-            // Raíces que se van afinando.
             f.Blob(Vg.Darken(bark, 0.1f), side * 40, -62, side * 72, -40, side * 104, -20, side * 138, -8, side * 172, 4, side * 138, 6, side * 98, 4, side * 40, 4);
             f.Blob(Vg.Darken(bark, 0.03f), side * 34, -40, side * 66, -22, side * 92, -4, side * 122, 13, side * 84, 12, side * 34, 8);
             f.Limb(side * 40, -168, side * 92, -190, side * 150, -222, 28, bark);
@@ -1091,11 +1048,9 @@ public static unsafe partial class ScenePainter
 
         f.V.Curve(-54, -218, -46, -110, -66, -24, Vg.WithAlpha(Vg.Lighten(bark, 0.42f), 0.5f), 5);
 
-        // Hueco con la puerta y su escalera.
         f.Blob(Vg.Darken(bark, 0.5f), -22, -2, -24, -30, -14, -52, 2, -58, 17, -50, 24, -28, 22, -2, 0, 1);
         HutDoor(c, x, y - 3, 1.24f);
 
-        // Runas que respiran.
         for (var i = 0; i < 5; i++)
         {
             var glow = Vg.Col(170, 255, 220, (int)(150 + (100 * MathF.Sin((c.T * 1.6f) + (i * 0.9f)))));

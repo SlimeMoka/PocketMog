@@ -6,7 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.Game;
 
-/// <summary>Qué tipo de contenido es (mazmorra, trial, raid, savage, ultimate...), según las hojas del juego en inglés.</summary>
 public sealed class DutyKinds
 {
     private readonly IDataManager data;
@@ -38,7 +37,6 @@ public sealed class DutyKinds
         }
         catch (Exception)
         {
-            // Sin hoja: contenido genérico.
         }
 
         return DutyKind.Other;

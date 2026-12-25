@@ -4,7 +4,6 @@ using static PocketMog.UI.Craft;
 
 namespace PocketMog.UI;
 
-/// <summary>Lo que dan los animales y los bancales, con volumen, pelusa y vetas.</summary>
 public static partial class RanchPainter
 {
     private static readonly uint Plum = Vg.Col(64, 34, 74);
@@ -13,7 +12,6 @@ public static partial class RanchPainter
 
     private static void Floor(Vg v, float x, float y, float rx) => v.Soft(x, y, rx, 3, Vg.Col(44, 24, 44), 0.42f, 0.25f);
 
-    /// <summary>Huevo moteado: luz por arriba, rebote por abajo y pecas de distinto tamaño.</summary>
     private static void Egg(Vg v, uint col, uint spots, int seed)
     {
         GardenPainter.Skin(v, col, 1.6f, new(0, -14), new(5.6f, -10.6f), new(9.4f, -2), new(9.8f, 5), new(6, 11.4f), new(0, 13.4f), new(-6, 11.4f), new(-9.8f, 5), new(-9.4f, -2), new(-5.6f, -10.6f));
@@ -31,7 +29,6 @@ public static partial class RanchPainter
         v.Stroke(7.8f, 4, 6.6f, 9, 2, 11.6f, Vg.Col(255, 255, 255, 120), 0.8f, 0);
     }
 
-    /// <summary>Vellón: bucles en espiral de atrás adelante.</summary>
     private static void Fleece(Vg v, uint col)
     {
         var puffs = new[] { (-12f, 5f, 6.4f), (12.4f, 4.6f, 6.4f), (-9.4f, -5f, 6.6f), (9.6f, -5.6f, 6.6f), (0f, -10f, 7f), (-6f, 9.6f, 6f), (6.4f, 9.6f, 6f), (0f, 1f, 9f) };
@@ -46,7 +43,6 @@ public static partial class RanchPainter
 
         for (var i = 0; i < puffs.Length; i++)
         {
-            // Rizo de lana.
             var (x, y, r) = puffs[i];
             Span<Vector2> curl = stackalloc Vector2[16];
             for (var k = 0; k < curl.Length; k++)
@@ -61,13 +57,11 @@ public static partial class RanchPainter
 
         for (var i = 0; i < 18; i++)
         {
-            // Pelillos sueltos en el borde.
             var (s, c) = MathF.SinCos(i * MathF.Tau / 18);
             v.Stroke(c * 15, (s * 13) - 0.4f, c * 17, (s * 15) - 0.4f, (c * 18.6f) + (s * 1.4f), (s * 16) - 0.4f, Vg.WithAlpha(col, 0.8f), 0.6f, 0);
         }
     }
 
-    /// <summary>Espiga con granos, aristas y tallo.</summary>
     private static void Spike(Vg v, uint col, uint straw, float bend, int seed)
     {
         v.Stroke(0, 11, bend * 0.3f, -4, bend, -14, L, 2.5f);
@@ -90,7 +84,6 @@ public static partial class RanchPainter
         v.Fan(new Vector2(bend * 1.1f, -24.4f), Soft(new(bend * 1.16f, -28), new((bend * 1.1f) + 1.6f, -24.4f), new((bend * 1.1f) + 1, -21.6f), new((bend * 1.1f) - 1, -21.6f), new((bend * 1.1f) - 1.6f, -24.4f)), col, Vg.Mix(L, Vg.Darken(col, 0.6f), 0.4f), 0.8f);
     }
 
-    /// <summary>Los productos y las cosechas del campo; falso: sigue el dibujo de siempre.</summary>
     private static bool Goods(Vg v, string id, float t)
     {
         switch (id)
@@ -99,7 +92,6 @@ public static partial class RanchPainter
                 Floor(v, 0, 16, 17);
                 for (var i = 0; i < 26; i++)
                 {
-                    // Un poco de paja debajo.
                     var a = (i * 0.618f) % 1;
                     var x = -17 + (a * 34);
                     v.Stroke(x, 15.6f - (i % 3), x + 3, 13 - (i % 4), x + 8 - (i % 5 * 3), 14.4f - (i % 4 * 1.2f), Vg.Mix(Vg.Col(236, 196, 104), Vg.Col(184, 134, 66), (i * 0.755f) % 1), 1, 0.1f);
@@ -138,12 +130,10 @@ public static partial class RanchPainter
                 var glass = Vg.Col(214, 232, 248);
                 GardenPainter.Skin(v, glass, 1.6f, new(-5.4f, -15), new(5.4f, -15), new(5.6f, -9), new(9.4f, -4), new(10, 2), new(10, 14), new(7.4f, 17), new(-7.4f, 17), new(-10, 14), new(-10, 2), new(-9.4f, -4), new(-5.6f, -9));
 
-                // La leche, con la nata arriba.
                 v.Fan(new Vector2(0, 6), Soft(new(-8, -3), new(0, -2.2f), new(8, -3), new(8.6f, 4), new(8.6f, 13), new(6.6f, 15.4f), new(-6.6f, 15.4f), new(-8.6f, 13), new(-8.6f, 4)), Vg.Col(255, 253, 246));
                 v.Ellipse(0, -3, 8, 1.7f, Vg.Col(255, 246, 220), Vg.Col(224, 206, 178, 200), 0.5f);
                 v.Soft(4.4f, 8, 5, 8, Vg.Col(188, 196, 230), 0.55f);
 
-                // Etiqueta con una vaquita.
                 Round(v, -7, 2, 7, 12.4f, 1.6f, Vg.Col(158, 206, 240), Vg.Col(70, 110, 160), 0.8f);
                 v.Circle(0, 7.2f, 3.9f, White);
                 foreach (var s in new[] { -1f, 1f })
@@ -158,7 +148,6 @@ public static partial class RanchPainter
                 foreach (var s in new[] { -1f, 1f })
                     v.Circle(s * 0.8f, 9, 0.35f, Vg.Col(150, 70, 90));
 
-                // Tapón de tela con su cordel.
                 GardenPainter.Skin(v, Vg.Col(98, 158, 224), 1.5f, new(-7.4f, -13), new(-7, -17.4f), new(0, -19.4f), new(7, -17.4f), new(7.4f, -13), new(8.4f, -10.6f), new(4, -11.4f), new(0, -10.2f), new(-4, -11.4f), new(-8.4f, -10.6f));
                 foreach (var (x, y) in new[] { (-4f, -16.6f), (0f, -17.6f), (4f, -16.6f), (-2f, -15f), (2.4f, -15f) })
                     v.Circle(x, y, 0.65f, White);
@@ -175,7 +164,6 @@ public static partial class RanchPainter
                 var c = Vg.Col(92, 66, 64);
                 GardenPainter.Skin(v, c, 1.7f, new(-15, 4), new(-13.4f, -4), new(-9, -10), new(-3, -11.4f), new(2, -13.6f), new(9, -11), new(13.6f, -5), new(15.6f, 3), new(12, 10.4f), new(4, 13.6f), new(-4, 13), new(-11, 12));
 
-                // Verrugas en relieve, apretadas hacia el borde.
                 for (var i = 0; i < 46; i++)
                 {
                     var (s, k) = MathF.SinCos(i * 2.39996f);
@@ -186,7 +174,6 @@ public static partial class RanchPainter
                     v.Circle(x - (r * 0.26f), y - (r * 0.3f), r * 0.34f, Vg.Col(255, 226, 206, (int)(150 * (1 - (q * 0.5f)))));
                 }
 
-                // Un corte que enseña el veteado.
                 v.Ellipse(6, 5, 6.4f, 5.4f, Vg.Col(176, 138, 112), L, 1);
                 for (var i = 0; i < 6; i++)
                 {
@@ -206,7 +193,6 @@ public static partial class RanchPainter
                 for (var side = -1; side <= 1; side += 2)
                     for (var i = 0; i < 15; i++)
                     {
-                        // Barbas sueltas, de la base a la punta.
                         var k = i / 14f;
                         var y = 9 - (k * 24);
                         var w = 9.4f * MathF.Pow(MathF.Sin(MathF.PI * (0.16f + (k * 0.8f))), 0.7f);
@@ -266,7 +252,6 @@ public static partial class RanchPainter
                 for (var ring = 0; ring < 2; ring++)
                     for (var i = 0; i < 14; i++)
                     {
-                        // Pétalos en dos coronas, con sus pliegues.
                         var p = v.At(Vector2.Zero, (i + (ring * 0.5f)) * MathF.Tau / 14);
                         var len = ring == 0 ? 19 : 16.6f;
                         var col = Vg.Mix(c, ring == 0 ? Vg.Col(232, 136, 44) : Vg.Col(255, 240, 130), ring == 0 ? 0.35f : (i % 3 * 0.16f));
@@ -278,7 +263,6 @@ public static partial class RanchPainter
                 v.Circle(0, 0, 8.8f, Vg.Col(116, 72, 48), L, 1.5f);
                 for (var i = 0; i < 90; i++)
                 {
-                    // Pipas en espiral.
                     var (s, k) = MathF.SinCos(i * 2.39996f);
                     var q = MathF.Sqrt((i + 0.5f) / 90);
                     v.Circle(k * 8 * q, s * 8 * q, 0.62f, q < 0.45f ? Vg.Mix(Vg.Col(176, 190, 84), Vg.Col(206, 150, 70), q * 2) : Vg.Mix(Vg.Col(222, 160, 84), Vg.Col(70, 40, 34), i % 3 * 0.3f));
@@ -334,7 +318,6 @@ public static partial class RanchPainter
                     e.Stroke(0, 0, i * 0.2f, -10, 0, -28, Vg.Lighten(Leafy, 0.2f), 1.1f, 0.4f);
                     for (var n = 0; n < 7; n++)
                     {
-                        // Florecillas por pisos, más chicas arriba.
                         var (y, r) = (-10.6f - (n * 2.7f), 2 - (n * 0.17f));
                         foreach (var s in new[] { -1f, 1f, 0f })
                         {

@@ -5,7 +5,6 @@ using static PocketMog.UI.GardenPainter;
 
 namespace PocketMog.UI;
 
-/// <summary>Los juguetes. Caben en un cuadro de -16 a 16 centrado en (0,0).</summary>
 public static partial class ItemPainter
 {
     public static void Toy(Vg v, string id, float time)
@@ -31,7 +30,6 @@ public static partial class ItemPainter
                 spin.Line(0, 0, 0, -4, Vg.Col(210, 216, 228), 1.8f);
                 Skin(spin, body, 1.6f, new(-13, -16), new(-9.6f, -10.4f), new(-4, -5.4f), new(0, -2.6f), new(4, -5.4f), new(9.6f, -10.4f), new(13, -16), new(6, -14), new(-6, -14));
 
-                // Rayas en espiral que corren al girar.
                 for (var i = 0; i < 5; i++)
                 {
                     var f = ((i * 0.2f) + (time * 0.7f)) % 1;
@@ -55,7 +53,6 @@ public static partial class ItemPainter
                 var wool = Vg.Col(206, 130, 232);
                 v.Ellipse(0, 13.6f, 11, 2, Vg.Col(40, 24, 36, 50));
 
-                // Agujas clavadas por detrás.
                 foreach (var (x, c) in new[] { (-1, Vg.Col(120, 200, 226)), (1, Vg.Col(255, 170, 120)) })
                 {
                     v.Line(x * -7, 9, x * 11, -13, L, 2.8f);
@@ -77,7 +74,6 @@ public static partial class ItemPainter
                         w.Stroke(-h, y, 0, y + (sag * 2), h, y, Vg.Mix(Vg.Darken(wool, 0.4f), Vg.Col(70, 40, 110), 0.2f), 1.5f, 0.5f);
                         w.Stroke(-h, y - 0.25f, 0, y + (sag * 2) - 0.3f, h, y - 0.25f, i % 3 == 0 ? Vg.Lighten(wool, 0.24f) : wool, 1.02f, 0.5f);
 
-                        // La hebra está torcida.
                         for (var k = -3; k <= 3 && h > 5; k++)
                         {
                             var u = (k + (i % 2 * 0.5f)) / 4f;
@@ -115,7 +111,6 @@ public static partial class ItemPainter
 
             case "toy_plush":
             {
-                // Peluche de chocobo con sus costuras.
                 var down = Vg.Col(255, 218, 92);
                 var deep = Vg.Darken(down, 0.3f);
                 v.Ellipse(0, 15, 10, 1.6f, Vg.Col(40, 24, 36, 50));
@@ -134,7 +129,6 @@ public static partial class ItemPainter
                 Skin(v, Vg.Col(255, 150, 62), 1.3f, new(2.4f, -6.6f), new(7, -8), new(12.6f, -5), new(7.6f, -3), new(3, -3.4f));
                 v.Curve(3.4f, -5, 7.4f, -4.8f, 11.4f, -5, Vg.Darken(Vg.Col(255, 150, 62), 0.36f), 0.9f);
 
-                // Un ojo de botón y otro bordado.
                 v.Circle(1.2f, -9, 1.8f, Vg.Col(70, 50, 60), L, 0.8f);
                 v.Circle(0.8f, -9.5f, 0.6f, White);
                 v.Ellipse(-1.6f, -4.6f, 1.6f, 0.9f, Vg.Col(255, 160, 140));
@@ -204,7 +198,6 @@ public static partial class ItemPainter
         v.Arc(0, -2.6f, 8.4f, 2.4f, 3.4f, 4.8f, White, 1.2f);
     }
 
-    /// <summary>Patito de goma con antena de moogle.</summary>
     internal static void Duck(Vg v, float turn)
     {
         var rubber = Vg.Col(255, 220, 74);
@@ -221,12 +214,10 @@ public static partial class ItemPainter
         sway.Ellipse(4.4f, -10, 1.7f, 1, Vg.Col(255, 170, 130));
         sway.Curve(-0.4f, -13, 0.4f, -16.6f, 3.4f, -18, Vg.Col(255, 250, 206), 1.5f);
 
-        // Antenita con pompón, como un moogle.
         sway.Curve(4.6f, -19, 4.4f, -21, 5.4f, -22, L, 1.4f);
         Berry(sway, 6, -23.4f, 2.4f, Red);
     }
 
-    /// <summary>Pelota de playa: seis gajos de colores que giran con <paramref name="turn"/>.</summary>
     internal static void Ball(Vg v, float r, float turn)
     {
         var b = v.At(Vector2.Zero, 0.42f);
@@ -252,7 +243,6 @@ public static partial class ItemPainter
                     var (nx, ny) = (MathF.Sin(lon) * q, s);
                     p[(k * cols) + j] = new Vector2(nx, ny) * (r - 0.5f);
 
-                    // La luz viene de arriba a la izquierda (la pelota está girada).
                     var lit = (nx * -0.72f) + (ny * -0.42f) + (MathF.Cos(lon) * q * 0.55f);
                     cs[(k * cols) + j] = lit > 0.5f ? Vg.Lighten(col, (lit - 0.5f) * 0.7f) : Vg.Mix(col, Vg.Mix(Vg.Darken(col, 0.45f), Vg.Col(70, 40, 110), 0.2f), MathF.Min(1, (0.5f - lit) * 0.8f));
                 }
@@ -294,7 +284,6 @@ public static partial class ItemPainter
         v.Circle(x + (r * 0.4f), y + (r * 0.36f), r * 0.1f, Vg.Col(255, 255, 255, (int)(220 * alpha)));
     }
 
-    /// <summary>Aro de hacer pompas; se sujeta por el origen y apunta hacia arriba.</summary>
     internal static void BubbleWand(Vg v)
     {
         var col = Vg.Col(255, 130, 170);
@@ -305,7 +294,6 @@ public static partial class ItemPainter
         v.Arc(0, -14, 2.4f, 2.4f, 3.4f, 4.8f, White, 0.9f);
     }
 
-    /// <summary>Baqueta de tambor desde la mano hasta la punta.</summary>
     internal static void Drumstick(Vg v, Vector2 hand, Vector2 tip)
     {
         v.Line(hand.X, hand.Y, tip.X, tip.Y, L, 3);
@@ -313,7 +301,6 @@ public static partial class ItemPainter
         v.Circle(tip.X, tip.Y, 1.9f, Cream, L, 1.1f);
     }
 
-    /// <summary>Cometa con cara de moogle y cola de lacitos (la punta de abajo queda en (0,12)).</summary>
     internal static void Kite(Vg v, float time)
     {
         Vector2 Tail(float k) => new((MathF.Sin((time * 3) + (k * 5)) * 2.6f * k) + (k * 3), 12 + (k * 8));
@@ -333,7 +320,6 @@ public static partial class ItemPainter
         v.Soft(1, 2, 12, 12, Vg.Col(40, 60, 120), 0.16f);
         foreach (var (a, b, c) in new[] { (new Vector2(0, -12.6f), new Vector2(11.6f, -1), blue), (new Vector2(0, -12.6f), new Vector2(-11.6f, -1), sky), (new Vector2(0, 12.4f), new Vector2(-11.6f, -1), blue), (new Vector2(0, 12.4f), new Vector2(11.6f, -1), sky) })
         {
-            // Cada paño se comba un poco hacia dentro y tiene su franja.
             var mid = (a + b) * 0.47f;
             v.Fan(new Vector2(b.X * 0.3f, a.Y * 0.3f), new Vector2[] { new(0, -1), a, Vector2.Lerp(a, mid, 0.6f), mid, Vector2.Lerp(b, mid, 0.6f), b }, c, L, 1.1f);
             v.Veil(Vector2.Lerp(new(0, -1), a, 0.62f), Vector2.Lerp(new(0, -1), a, 0.78f), Vector2.Lerp(new(0, -1), b, 0.78f), Vector2.Lerp(new(0, -1), b, 0.62f), Vg.Col(255, 255, 255, 170), Vg.Col(255, 255, 255, 170), Vg.Col(255, 255, 255, 90), Vg.Col(255, 255, 255, 90));
@@ -349,7 +335,6 @@ public static partial class ItemPainter
         MogFace(v.At(new Vector2(0, -0.6f)), 0.62f, Red, true);
     }
 
-    /// <summary>Globo con cara de moogle; el nudo queda en (0,10).</summary>
     internal static void MogBalloon(Vg v)
     {
         var fur = Vg.Col(255, 250, 244);
@@ -370,7 +355,6 @@ public static partial class ItemPainter
         v.Arc(0, 1.8f, 1.7f, 1.4f, 0.3f, 2.84f, L, 1.1f);
     }
 
-    /// <summary>Varita de pompón: se sujeta por el origen y sube <paramref name="len"/> unidades.</summary>
     internal static void PomWand(Vg v, float len, float time)
     {
         v.Line(0, 2, 0, -len + 6, L, 3.6f);
@@ -404,7 +388,6 @@ public static partial class ItemPainter
         }
     }
 
-    /// <summary>Cohete de juguete con un moogle en la ventanilla y su llama.</summary>
     internal static void Rocket(Vg v, float time)
     {
         var shell = Vg.Col(246, 248, 255);

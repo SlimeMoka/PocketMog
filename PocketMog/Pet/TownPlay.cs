@@ -4,20 +4,15 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Una pregunta de Kupalo: su texto (con lo que va en el hueco) y tres respuestas, con la buena en <paramref name="Right"/>.</summary>
 public sealed record QuizQuestion(string Key, string SubjectKey, string[] OptionKeys, int Right);
 
-/// <summary>Lo que se hace en los negocios y en las zonas del pueblo.</summary>
 public sealed partial class TownSim
 {
     public bool DidToday(string what) => Data.DoneToday.Contains(what);
 
-    // ---------------- La Marmita Feliz ----------------
-
     public const int PlateNuts = 15;
     public const float PlateEnergy = 6;
 
-    /// <summary>El plato del día: una receta distinta cada día.</summary>
     public RecipeDef PlateOfDay
     {
         get
@@ -28,7 +23,6 @@ public sealed partial class TownSim
         }
     }
 
-    /// <summary>«¿Qué lleva?»: el ingrediente bueno y dos que no.</summary>
     public (string[] Options, int Right) PlateGuess
     {
         get
@@ -43,7 +37,6 @@ public sealed partial class TownSim
         }
     }
 
-    /// <summary>Come el plato del día: llena mucho y alegra. Una vez al día.</summary>
     public bool EatPlate()
     {
         EnsureDay();
@@ -60,7 +53,6 @@ public sealed partial class TownSim
         return true;
     }
 
-    /// <summary>Responde qué llevaba el plato. Si acierta, invita la casa.</summary>
     public bool? Guess(int option)
     {
         EnsureDay();
@@ -78,16 +70,12 @@ public sealed partial class TownSim
         return right;
     }
 
-    // ---------------- Teatro del Pompón ----------------
-
-    /// <summary>Acaba un concierto. <paramref name="score"/>, de 0 a 100. Solo paga el primero del día.</summary>
     public int Concert(int score)
     {
         EnsureDay();
         var d = Data;
         d.Concerts++;
         d.ConcertBest = Math.Max(d.ConcertBest, score);
-        // El primero del día alegra del todo; los demás son por gusto y animan bastante menos.
         sim.Pet.Happiness = Math.Min(100, sim.Pet.Happiness + sim.PlayJoy((6 + (score / 12f)) * (DidToday("concert") ? 0.3f : 1)));
         var nuts = 0;
         if (d.DoneToday.Add("concert"))
@@ -102,11 +90,8 @@ public sealed partial class TownSim
         return nuts;
     }
 
-    // ---------------- Las preguntas de Kupalo ----------------
-
     public bool QuizOpen => Data.QuizStep < TownCatalog.QuizPerDay;
 
-    /// <summary>La pregunta que toca hoy. Salen de lo que hay en el lago, los bosques, el huerto y las aventuras.</summary>
     public QuizQuestion Question
     {
         get
@@ -115,7 +100,6 @@ public sealed partial class TownSim
             var step = Math.Min(Data.QuizStep, TownCatalog.QuizPerDay - 1);
             var r = DayRandom(0x9a11 + (step * 977));
 
-            // Tres temas distintos cada día.
             var topic = Enumerable.Range(0, 6).OrderBy(i => (new Random(DayRandom(0x1c4).Next()).Next() * (long)(i + 3) * 7919) % 1009).ElementAt(step);
             QuizQuestion Make(string key, string subject, string right, IEnumerable<string> wrong)
             {
@@ -168,10 +152,8 @@ public sealed partial class TownSim
         }
     }
 
-    /// <summary>Responde a la pregunta y pasa a la siguiente. Al acabar las tres, paga.</summary>
     public bool Answer(int option)
     {
-        // Si ha cambiado el día con la pregunta delante, ya es otra: no cuenta.
         var day = Data.Day;
         EnsureDay();
         if (Data.Day != day)
@@ -200,9 +182,6 @@ public sealed partial class TownSim
         return right;
     }
 
-    // ---------------- La plaza, la playa y la colina ----------------
-
-    /// <summary>Echa una nuez a la fuente y pide un deseo.</summary>
     public bool Wish()
     {
         EnsureDay();
@@ -214,10 +193,8 @@ public sealed partial class TownSim
         return true;
     }
 
-    /// <summary>Número de mensajes distintos que puede traer la botella.</summary>
     public const int BottleTexts = 12;
 
-    /// <summary>Abre la botella de la playa. Devuelve qué mensaje trae.</summary>
     public int? OpenBottle()
     {
         EnsureDay();
@@ -229,10 +206,8 @@ public sealed partial class TownSim
         return (Data.Bottles - 1) % BottleTexts;
     }
 
-    /// <summary>Número de constelaciones que se pueden ver.</summary>
     public const int StarTexts = 10;
 
-    /// <summary>Mira por el telescopio. Devuelve qué constelación toca.</summary>
     public int? LookAtStars()
     {
         EnsureDay();

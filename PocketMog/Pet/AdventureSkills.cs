@@ -4,74 +4,50 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Lo que hace una habilidad (por cada rango).</summary>
 public enum SkillEffect
 {
-    /// <summary>% más de ataque.</summary>
     Atk,
 
-    /// <summary>% más de magia.</summary>
     Mag,
 
-    /// <summary>% más de defensa.</summary>
     Def,
 
-    /// <summary>% más de vida.</summary>
     Hp,
 
-    /// <summary>% más de suerte.</summary>
     Luck,
 
-    /// <summary>Puntos más de probabilidad de ganar cada combate.</summary>
     Win,
 
-    /// <summary>Aguanta un golpe más antes de retirarse.</summary>
     Grit,
 
-    /// <summary>% de que una derrota se convierta en victoria en el último momento.</summary>
     Rescue,
 
-    /// <summary>% más de encontrar cosas.</summary>
     Loot,
 
-    /// <summary>% más de que lo encontrado sea raro o épico.</summary>
     Rare,
 
-    /// <summary>% más de experiencia.</summary>
     Xp,
 
-    /// <summary>% menos de hambre al volver.</summary>
     Food,
 
-    /// <summary>% menos de cansancio al volver.</summary>
     Stamina,
 
-    /// <summary>% menos de salud perdida por las heridas.</summary>
     Mend,
 
-    /// <summary>% de curarse justo después de perder un combate: esa derrota no cuenta para retirarse ni deja herida.</summary>
     Heal,
 }
 
-/// <summary>
-/// Una habilidad del árbol. <see cref="Branch"/>: 0 = Viajero (todos los roles), 1 = la del rol, 2 = la de la especialización.
-/// <see cref="Tier"/>: fila dentro de la rama; para subirla hace falta al menos un punto en la de arriba.
-/// </summary>
 public sealed record AdvSkillDef(string Id, Role? Role, string? Spec, int Branch, int Tier, int MaxRank, SkillEffect Effect, float PerRank)
 {
-    /// <summary>Nivel del rol que hace falta para aprenderla (las de maestría, de la última fila).</summary>
     public int MinLevel { get; init; }
 }
 
-/// <summary>Una especialización de un rol: su bonus fijo y su rama de habilidades.</summary>
 public sealed record SpecDef(string Id, Role Role, (SkillEffect Effect, float Value)[] Passive);
 
 public static class SkillCatalog
 {
-    /// <summary>Nivel del rol desde el que se puede elegir especialización.</summary>
     public const int SpecLevel = 5;
 
-    /// <summary>Nivel del rol desde el que se aprenden las habilidades de maestría (la última fila de cada rama).</summary>
     public const int MasteryLevel = 30;
 
     public static readonly SpecDef[] Specs =
@@ -90,14 +66,12 @@ public static class SkillCatalog
 
     public static readonly AdvSkillDef[] Skills =
     {
-        // Viajero: para todos los roles.
         new("trv_xp", null, null, 0, 0, 3, SkillEffect.Xp, 4),
         new("trv_food", null, null, 0, 1, 3, SkillEffect.Food, 8),
         new("trv_stamina", null, null, 0, 2, 3, SkillEffect.Stamina, 8),
         new("trv_loot", null, null, 0, 3, 3, SkillEffect.Loot, 6),
         new("trv_keen", null, null, 0, 4, 3, SkillEffect.Rare, 5) { MinLevel = MasteryLevel },
 
-        // Rama de cada rol.
         new("tank_def", Role.Tank, null, 1, 0, 3, SkillEffect.Def, 5),
         new("tank_hp", Role.Tank, null, 1, 1, 3, SkillEffect.Hp, 5),
         new("tank_grit", Role.Tank, null, 1, 2, 1, SkillEffect.Grit, 1),
@@ -128,7 +102,6 @@ public static class SkillCatalog
         new("cast_rescue", Role.Caster, null, 1, 3, 2, SkillEffect.Rescue, 5),
         new("cast_ancient", Role.Caster, null, 1, 4, 3, SkillEffect.Mag, 8) { MinLevel = MasteryLevel },
 
-        // Rama de cada especialización.
         new("pld_shield", Role.Tank, "paladin", 2, 0, 3, SkillEffect.Def, 5),
         new("pld_heal", Role.Tank, "paladin", 2, 1, 3, SkillEffect.Heal, 10),
         new("pld_oath", Role.Tank, "paladin", 2, 2, 1, SkillEffect.Grit, 1),
@@ -186,7 +159,6 @@ public static class SkillCatalog
 
     public static AdvSkillDef? Skill(string id) => Skills.FirstOrDefault(s => s.Id == id);
 
-    /// <summary>Habilidades de una rama para ese rol (y su especialización).</summary>
     public static IEnumerable<AdvSkillDef> Branch(int branch, Role role, string? spec) => branch switch
     {
         0 => Skills.Where(s => s.Branch == 0),
@@ -194,9 +166,7 @@ public static class SkillCatalog
         _ => Skills.Where(s => s.Branch == 2 && s.Spec == spec && spec != null),
     };
 
-    /// <summary>Si la habilidad sirve para ese rol (las del Viajero sirven para todos).</summary>
     public static bool Fits(AdvSkillDef s, Role role) => s.Role == null || s.Role == role;
 
-    /// <summary>Nueces de oro que cuesta reiniciar los puntos de un rol.</summary>
     public static int ResetCost(int level) => 50 + (level * 10);
 }

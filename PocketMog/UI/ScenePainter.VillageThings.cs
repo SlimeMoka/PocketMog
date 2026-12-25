@@ -6,7 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Árboles, obras, cosas del suelo y luz del pueblo.</summary>
 public static partial class ScenePainter
 {
     public static void VillageProp(ImDrawListPtr dl, TownCam cam, TownProp p, float t)
@@ -62,16 +61,12 @@ public static partial class ScenePainter
         v.Ellipse(r * 0.1f, -r * 0.86f, r * 0.36f, r * 0.12f, snow ? Craft.White : Vg.Col(132, 182, 104));
     }
 
-    // ---------------- Obras ----------------
-
-    /// <summary>Una farola de la obra de las farolas.</summary>
     public static void VillageLamp(ImDrawListPtr dl, TownCam cam, float x, float y, float t)
     {
         LampPost(Ground(dl, cam, t), x, y, 96);
         SealLights(dl);
     }
 
-    /// <summary>Banderines de farola a farola.</summary>
     public static void VillageBunting(ImDrawListPtr dl, TownCam cam, float x0, float x1, float y, float t) => Bunting(Ground(dl, cam, t), x0, x1, y, 11);
 
     public static void VillageBench(ImDrawListPtr dl, TownCam cam, Vector2 p, float t)
@@ -118,7 +113,6 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    /// <summary>Media parte del quiosco, para poner a quien toca en medio: la tarima y lo de detrás, o los postes de delante y el tejado.</summary>
     public static void BandstandHalf(ImDrawListPtr dl, TownCam cam, bool front, float t)
     {
         var c = Ground(dl, cam, t);
@@ -130,7 +124,6 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    /// <summary>Quiosco de música, con su tejadillo y su tarima.</summary>
     private static void Bandstand(Ctx c, float x, float y)
     {
         BandstandBack(c, x, y, false);
@@ -156,13 +149,11 @@ public static partial class ScenePainter
 
         if (playing)
         {
-            // En pleno concierto, luz cálida bajo el tejado y sobre la tarima.
             v.Soft(0, -48, 78, 56, Vg.Col(255, 226, 150), 0.5f, 0.1f);
             v.Soft(0, -5, 66, 17, Vg.Col(255, 240, 190), 0.6f, 0.2f);
             return;
         }
 
-        // Un atril con su partitura.
         var m = v.At(new Vector2(-24, -12));
         m.Line(0, 0, 0, -26, Craft.L, 2.6f);
         m.Poly(new Vector2[] { new(-9, -36), new(10, -38), new(8, -25), new(-8, -24) }, Craft.Linen, Craft.L, 1.4f);
@@ -217,7 +208,6 @@ public static partial class ScenePainter
         Shine(v, 0, -126, 13, Vg.Col(255, 226, 150));
     }
 
-    /// <summary>La estatua dorada: un moogle con capa que saluda desde su pedestal.</summary>
     private static void MogStatue(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -230,7 +220,6 @@ public static partial class ScenePainter
         GoldMog(v.At(new Vector2(0, -40)), c.T);
     }
 
-    /// <summary>Un moogle todo de oro, con la mano en alto.</summary>
     internal static void GoldMog(Vg v, float t)
     {
         var gold = Craft.Gold;
@@ -267,8 +256,6 @@ public static partial class ScenePainter
             v.Star(new[] { -24f, 20f, 4f }[i], new[] { -40f, -72f, -14f }[i], 5 * a, Vg.WithAlpha(Craft.White, a), t);
         }
     }
-
-    // ---------------- La colina y la playa ----------------
 
     public static void VillageTelescope(ImDrawListPtr dl, TownCam cam, Vector2 p, float t, bool ready)
     {
@@ -324,9 +311,6 @@ public static partial class ScenePainter
         v.Curve(-5.6f, -1, -6, 5, -5.4f, 10, Vg.Col(255, 255, 255, 170), 1.6f);
     }
 
-    // ---------------- Cosas del suelo ----------------
-
-    /// <summary>Lo que se recoge por el pueblo. El origen es el suelo; ocupa unas 24 unidades.</summary>
     public static void Pickup(Vg v, string kind, float t)
     {
         switch (kind)
@@ -365,7 +349,6 @@ public static partial class ScenePainter
                     v.Line(0, -1, i * 4.4f, -15 + (MathF.Abs(i) * 1.6f), Vg.Darken(pink, 0.24f), 1.2f);
                 break;
 
-            // Encargos.
             case "mushroom":
                 GardenPainter.Shroom(v, 0, 0, 15, 18, Vg.Col(232, 92, 92), 4, false);
                 break;
@@ -401,13 +384,11 @@ public static partial class ScenePainter
                 v.Heart(0, -9, 5, Vg.Col(232, 86, 98));
                 break;
 
-            // Una huella de un rastro.
             case "paw":
                 v.Ellipse(0, -2, 13, 6, Vg.Col(255, 226, 150, 120));
                 Paw(v.At(new Vector2(0, -3)), 8, Vg.Col(120, 80, 62));
                 break;
 
-            // Historias.
             case "page":
                 Paper(v, 0.12f);
                 for (var i = 0; i < 4; i++)
@@ -459,12 +440,8 @@ public static partial class ScenePainter
         p.Tri(5, -11, 9, -7, 5, -7, Vg.Col(222, 200, 160), Craft.L, 1);
     }
 
-    // ---------------- Luz y tiempo ----------------
-
-    /// <summary>Lo último: atardecer, noche, luces y lluvia o nieve.</summary>
     public static void VillageLight(ImDrawListPtr dl, TownCam cam, float t, bool raining, bool snowing)
     {
-        // De día las luces casi no se notan: no hace falta mirar cuáles se ven.
         var (day, _) = LightAt(Hour);
         if (day > 0.92f)
             Lights.Clear();

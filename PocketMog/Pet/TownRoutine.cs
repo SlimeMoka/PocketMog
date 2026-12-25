@@ -5,30 +5,19 @@ using System.Numerics;
 
 namespace PocketMog.Pet;
 
-/// <summary>
-/// Lo que hace un vecino en un rato. Kind: «home», «sleep», «work», «visit» (en casa de otro), «shop» (en el negocio de otro), «eat» (en la cocina),
-/// «spot» (en un sitio de la calle) o «stroll» (paseando de un lado a otro).
-/// </summary>
 public readonly record struct TownStay(string Kind, string? Building = null, string? Spot = null, int Pick = 0)
 {
     public bool Outdoors => Building == null;
 }
 
-/// <summary>
-/// La rutina de los vecinos: según la hora trabajan, comen, se visitan, van a sus sitios preferidos o duermen, cada uno a su manera.
-/// Cambia cada pocos minutos y no se repite de un día a otro. Todos los planes se hacen a la vez, para que quien va de visita encuentre a alguien.
-/// </summary>
 public static class TownRoutine
 {
-    /// <summary>Minutos que dura cada rato.</summary>
     public const int Minutes = 8;
 
-    /// <summary>Los que caben en un mismo sitio.</summary>
     private const int Crowd = 3;
 
     public static long TurnNow => DateTimeOffset.UtcNow.ToUnixTimeSeconds() / (60 * Minutes);
 
-    /// <summary>Parte del día: madrugada y amanecer, mañana, hora de comer, tarde, anochecer y noche.</summary>
     public static int Period(float hour) => hour switch
     {
         >= 5 and < 8 => 0,
@@ -39,7 +28,6 @@ public static class TownRoutine
         _ => 5,
     };
 
-    /// <summary>Lo que suele hacer cada uno en cada parte del día, con su peso.</summary>
     private static readonly Dictionary<string, string[]> Habits = new()
     {
         ["pukla"] = new[]
@@ -116,7 +104,6 @@ public static class TownRoutine
         },
     };
 
-    /// <summary>Lo que hace falta haber construido para cada sitio y a dónde va si no está.</summary>
     private static (string? Work, string Instead) Needs(string spot) => spot switch
     {
         "fountain" => ("fountain", "plaza"),
@@ -133,7 +120,6 @@ public static class TownRoutine
         _ => (null, spot),
     };
 
-    /// <summary>Dónde está cada sitio de la calle. <paramref name="pick"/>: cuál, si hay varios (bancos, farolas...).</summary>
     public static Vector2 At(string spot, int pick)
     {
         static T Of<T>(T[] list, int i) => list[Math.Abs(i) % list.Length];
@@ -160,7 +146,6 @@ public static class TownRoutine
         };
     }
 
-    /// <summary>Hasta dónde se mueve mientras está allí.</summary>
     public static Vector2 Reach(string spot) => spot switch
     {
         "pier" => new Vector2(18, 60),
@@ -173,7 +158,6 @@ public static class TownRoutine
     private static (long Turn, int Period, int Works) cachedFor = (-1, -1, -1);
     private static Dictionary<string, TownStay> cached = new();
 
-    /// <summary>El plan de todos para ese rato y esa hora.</summary>
     public static IReadOnlyDictionary<string, TownStay> Plan(long turn, float hour, ICollection<string> works)
     {
         var key = (turn, Period(hour), works.Count);
@@ -228,7 +212,6 @@ public static class TownRoutine
 
         TownStay Out(string id, string spot)
         {
-            // Solo una vuelta: el sitio de repuesto siempre está abierto o es otro que no pide obra.
             for (var i = 0; i < 2 && Needs(spot) is { Work: { } work } need && !works.Contains(work); i++)
                 spot = need.Instead;
             var pick = Dice(id, turn, 5) % 6;
@@ -242,7 +225,6 @@ public static class TownRoutine
 
         foreach (var id in order)
         {
-            // Lo mismo dos ratos seguidos, solo si es trabajar o dormir.
             var before = Roll(id, turn - 1, period);
             var what = Roll(id, turn, period, before is "work" or "sleep" ? null : before);
             var home = TownMap.HouseOf(id).Id;
@@ -272,12 +254,10 @@ public static class TownRoutine
             }
         }
 
-        // Los que quieren compañía van a donde ya hay alguien.
         foreach (var (id, what) in social)
         {
             var salt = Dice(id, turn, 9);
 
-            // Si no hay nadie en casa, alguno de los que andan por ahí se queda en la suya para recibirle.
             if (what == "visit" && salt % 4 != 0 && !plan.Any(p => p.Value.Kind == "home")
                 && plan.Where(p => p.Value.Kind is "spot" or "stroll" or "shop").OrderBy(p => Dice(p.Key, turn, 31)).Select(p => p.Key).FirstOrDefault() is { } hosting)
                 plan[hosting] = new TownStay("home", TownMap.HouseOf(hosting).Id);
@@ -291,7 +271,6 @@ public static class TownRoutine
                 plan[id] = hosts[0].Value.Building is { } shop ? Client(id, shop, "shop") : hosts[0].Value;
         }
 
-        // Que siempre haya alguien por la calle: dos de día y uno de noche.
         var few = period == 5 ? 1 : 2;
         foreach (var id in order.Where(id => plan[id].Kind is "home" or "shop" or "eat" or "work").OrderBy(id => plan[id].Kind == "home" ? 1 : 0).ToList())
         {

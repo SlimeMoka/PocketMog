@@ -4,7 +4,6 @@ using static PocketMog.UI.Craft;
 
 namespace PocketMog.UI;
 
-/// <summary>Los muebles de forja que vende Mogferro.</summary>
 public static partial class ItemPainter
 {
     private static bool Smithy(Vg v, string id, float t)
@@ -15,13 +14,11 @@ public static partial class ItemPainter
         {
             case "furn_smith_armor":
             {
-                // Una armadura de moogle en su maniquí, con pompón y todo.
                 Shadow(v, 0, 0, 30);
                 Block(v, -20, -6, 20, 0, 2.4f, Walnut);
                 v.Line(0, -6, 0, -24, L, 7);
                 v.Line(0, -6, 0, -24, Oak, 4.4f);
 
-                // La capa y las alas de chapa, por detrás.
                 v.Fan(new Vector2(0, -32), Soft(new(-15, -50), new(15, -50), new(23, -14), new(9, -10), new(0, -14), new(-9, -10), new(-23, -14)), Vg.Col(186, 62, 76), L, 1.6f);
                 foreach (var s in new[] { -1, 1 })
                 {
@@ -29,7 +26,6 @@ public static partial class ItemPainter
                         v.Fan(new Vector2(s * (22 + (i * 2)), -47 + (i * 7)), new Vector2[] { new(s * 15, -46 + (i * 5)), new(s * (33 - (i * 3)), -58 + (i * 11)), new(s * (30 - (i * 3)), -47 + (i * 10)), new(s * 16, -38 + (i * 4)) }, Vg.Lighten(steel, 0.2f - (i * 0.08f)), L, 1.3f);
                 }
 
-                // El peto, con su corazón, y los faldones.
                 v.Fan(new Vector2(0, -36), Soft(new(-17, -51), new(0, -54), new(17, -51), new(19, -34), new(12, -20), new(-12, -20), new(-19, -34)), steel, L, 1.8f);
                 for (var i = -1; i <= 1; i++)
                     v.Poly(new Vector2[] { new((i * 9) - 5, -22), new((i * 9) + 5, -22), new((i * 9) + 4, -11), new(i * 9, -8), new((i * 9) - 4, -11) }, Vg.Darken(steel, 0.08f), L, 1.3f);
@@ -43,7 +39,6 @@ public static partial class ItemPainter
                     v.Arc(s * 18, -47, 5, 4, MathF.PI, MathF.Tau, Gold, 1.6f);
                 }
 
-                // El yelmo, con orejitas, y el pompón en su muelle.
                 var nod = v.At(new Vector2(0, -54), MathF.Sin(t * 1.1f) * 0.02f);
                 foreach (var s in new[] { -1, 1 })
                     nod.Tri(s * 14, -20, s * 5, -30, s * 17, -34, Vg.Darken(steel, 0.05f), L, 1.5f);
@@ -62,7 +57,6 @@ public static partial class ItemPainter
 
             case "furn_smith_sword":
             {
-                // La espada clavada en la roca: brilla, pero no sale.
                 Shadow(v, 0, 0, 34);
                 var hum = 0.5f + (0.14f * MathF.Sin(t * 1.8f));
                 v.Soft(0, -44, 26, 46, Vg.Col(140, 214, 255), hum);
@@ -92,7 +86,6 @@ public static partial class ItemPainter
 
             case "furn_smith_brazier":
             {
-                // Un brasero de hierro con patas de garra.
                 Shadow(v, 0, 0, 27);
                 var glow = 0.52f + (0.08f * MathF.Sin(t * 7));
                 v.Soft(0, -52, 40, 38, Vg.Col(255, 160, 70), glow);
@@ -127,7 +120,6 @@ public static partial class ItemPainter
 
             case "furn_smith_shield":
             {
-                // El escudo del pueblo sobre dos espadas cruzadas.
                 foreach (var s in new[] { -1, 1 })
                 {
                     var w = v.At(new Vector2(0, -30), s * 0.72f);
@@ -147,7 +139,6 @@ public static partial class ItemPainter
                 v.Poly(new Vector2[] { new(-17, -30), new(0, -30), new(0, -10), new(-15, -25) }, Vg.Col(218, 84, 92));
                 v.Circle(0, -31, 9.6f, Gold, L, 1.5f);
 
-                // Una carita de moogle en relieve.
                 v.Ellipse(0, -30, 6.4f, 5.4f, Vg.Col(255, 244, 222), L, 1.1f);
                 v.Circle(0, -29, 1.7f, Vg.Col(222, 96, 110));
                 v.Line(-4, -32, -1.8f, -32, L, 1.1f);
@@ -163,7 +154,6 @@ public static partial class ItemPainter
 
             case "furn_smith_horseshoe":
             {
-                // Una herradura de dodo, enorme, con lazo y campanillas.
                 v.Line(0, -62, 0, -54, L, 1.8f);
                 Knob(v, 0, -62, 2.6f, Gold);
                 var sway = v.At(new Vector2(0, -56), MathF.Sin(t * 0.9f) * 0.03f);
@@ -196,7 +186,6 @@ public static partial class ItemPainter
 
             case "furn_smith_lamp":
             {
-                // Una corona de hierro con seis velas, colgada de cadenas.
                 var p = v.At(Vector2.Zero, MathF.Sin(t * 0.8f) * 0.025f);
                 p.Soft(0, 34, 52, 30, Vg.Col(255, 206, 120), 0.4f + (0.05f * MathF.Sin(t * 5)));
                 for (var i = 0; i < 3; i++)

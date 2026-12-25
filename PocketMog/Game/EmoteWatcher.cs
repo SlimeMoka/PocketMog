@@ -8,10 +8,6 @@ using PocketMog.UI;
 
 namespace PocketMog.Game;
 
-/// <summary>
-/// Mira qué emote hace tu personaje para que el moogle lo imite con el mismo gesto (ver <see cref="EmoteMoves"/>).
-/// Los emotes se reconocen por su comando en inglés (/dance, /wave...), sea cual sea el idioma del juego.
-/// </summary>
 public sealed unsafe class EmoteWatcher
 {
     private readonly Dictionary<ushort, string> commands = new();
@@ -31,10 +27,8 @@ public sealed unsafe class EmoteWatcher
         }
         catch (Exception)
         {
-            // Sin la hoja de emotes, el moogle simplemente no imita.
         }
 
-        // Los que comparten comando o no tienen: cada saludo de Gran Compañía es distinto.
         foreach (var (id, name) in new (ushort, string)[]
                  {
                      (55, "gcsalute55"), (56, "gcsalute56"), (57, "gcsalute57"), (61, "visor"), (86, "throw"), (87, "throw"), (88, "sleep"),
@@ -45,16 +39,12 @@ public sealed unsafe class EmoteWatcher
         commands.Remove(53);
     }
 
-    /// <summary>El emote que está haciendo ahora, o null.</summary>
     public string? Current { get; private set; }
 
-    /// <summary>Es de los que se repiten y tu personaje sigue con él.</summary>
     public bool Holding { get; private set; }
 
-    /// <summary>Era de los que se repiten y tu personaje acaba de dejarlo.</summary>
     public bool Released { get; private set; }
 
-    /// <summary>Se llama cada fotograma. Verdadero si acaba de empezar un emote.</summary>
     public bool Poll()
     {
         Released = false;
@@ -91,7 +81,6 @@ public sealed unsafe class EmoteWatcher
             Current = null;
     }
 
-    /// <summary>El gesto para un comando: el suyo o, si es un emote que aún no conoce, el que más se le parezca.</summary>
     public static string MoveFor(string cmd)
     {
         if (EmoteMoves.Find(cmd) != null)
@@ -105,7 +94,6 @@ public sealed unsafe class EmoteWatcher
         return "happy";
     }
 
-    /// <summary>Bailes: tienen su propio logro.</summary>
     public static bool IsDance(string cmd)
     {
         foreach (var w in new[] { "dance", "step", "mambo", "moonlift", "goobbuedo", "fantasy", "heeltoe", "beesknees", "lalihop", "lophop", "simulation", "boogie", "jig", "shuffle" })

@@ -7,7 +7,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Explica cada habilidad de combate a partir de sus datos: así el texto siempre dice lo que hace de verdad.</summary>
 internal static class SkillText
 {
     public static string Name(CombatSkill s) => Loc.T(CombatSkills.NameKey(s));
@@ -18,10 +17,8 @@ internal static class SkillText
 
     private static string Percent(float x) => Loc.N($"{MathF.Round(x * 100):0}");
 
-    /// <summary>«Fuerza: +28 % de daño, 4 turnos».</summary>
     public static string Affix(in Affix a, float boost = 1)
     {
-        // Los rangos del árbol mejoran cada estado de una forma distinta (igual que en el combate).
         var k = a.Kind is Ailment.Poison or Ailment.Burn or Ailment.Barrier ? boost : a.Bad ? 1 : 1 + ((boost - 1) * 0.6f);
         var what = Loc.T("ail.fx." + a.Kind.ToString().ToLowerInvariant(), Percent(a.Value * k));
         var text = a.Turns >= 9 || a.Kind == Ailment.Stun ? what : Loc.T(a.Turns == 1 ? "cs.turn" : "cs.turns", what, a.Turns);
@@ -30,7 +27,6 @@ internal static class SkillText
 
     private static string Capital(string s) => s.Length == 0 ? s : char.ToUpper(s[0], CultureInfo.CurrentCulture) + s[1..];
 
-    /// <summary>El nombre de una criatura para una lista: sin artículo y con mayúscula.</summary>
     public static string Foe(string id)
     {
         if (TowerFoes.Boss(id) != null)
@@ -45,7 +41,6 @@ internal static class SkillText
         return Capital(name);
     }
 
-    /// <summary>Todo lo que hace, en frases cortas.</summary>
     public static string Describe(CombatSkill s, float boost = 1)
     {
         var parts = new List<string>();
@@ -92,6 +87,5 @@ internal static class SkillText
         return string.Join(" ", parts);
     }
 
-    /// <summary>Lo que cuesta: «24 PM», «Gratis» o «Límite».</summary>
     public static string Cost(CombatSkill s) => s.Limit ? Loc.T("cs.limit") : s.Cost == 0 ? Loc.T("cs.free") : Loc.T("cs.cost", s.Cost);
 }

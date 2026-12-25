@@ -10,7 +10,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>El puerto en la calle: lo que pasa al usar la barca, la grada, el tablón o el cesto, y hablar con el marinero y con la enfermera.</summary>
 public sealed partial class MainWindow
 {
     private static bool OfHarbor(string who) => who is SeaCatalog.Sailor or SeaCatalog.Nurse;
@@ -44,8 +43,6 @@ public sealed partial class MainWindow
                 return false;
         }
     }
-
-    // ---------------- Los carteles ----------------
 
     private IEnumerable<TalkOption> SailOptions() => SeaCatalog.Zones.Where(z => z.Sails <= Sea.Level("sails"))
         .Select(z => new TalkOption(FontAwesomeIcon.Anchor, Loc.T("sea.sail_to", Loc.T(z.NameKey)), () => SetSail(z.Id)));
@@ -132,8 +129,6 @@ public sealed partial class MainWindow
             new TalkOption(FontAwesomeIcon.Times, Loc.T("town.no"), () => { }),
         });
     }
-
-    // ---------------- Las charlas ----------------
 
     private void TalkAtHarbor(string nb)
     {
@@ -267,7 +262,6 @@ public sealed partial class MainWindow
         return list;
     }
 
-    /// <summary>La enfermera cura del todo, si no lo ha hecho hace poco y se le paga.</summary>
     private void Cure(string nb)
     {
         switch (Sea.Heal())
@@ -292,8 +286,6 @@ public sealed partial class MainWindow
         Village.Talk.Then(() => TalkMenu(nb));
     }
 
-    // ---------------- Lo de dentro ----------------
-
     private void CabinPanel()
     {
         ImGui.TextWrapped(Loc.T("sea.cabin_about"));
@@ -310,7 +302,6 @@ public sealed partial class MainWindow
         MassageCard();
     }
 
-    /// <summary>La cura de Nacarina: cuánto cuesta, qué arregla y cuánto le queda para poder repetir.</summary>
     private void NurseCard()
     {
         using var card = UiKit.Card("##nurse", Sea.NeedsHeal && Sea.HealWait <= 0);

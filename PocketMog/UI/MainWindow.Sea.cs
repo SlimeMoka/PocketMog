@@ -12,7 +12,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>La pantalla del puerto: zarpar, construir y mejorar la barca, sus adornos, lo que pide el marinero y el álbum de alta mar.</summary>
 public sealed partial class MainWindow
 {
     private const int SailPart = 0, BoatPartSub = 1, DecorPart = 2, SailorPart = 3, SeaAlbumPart = 4;
@@ -46,7 +45,6 @@ public sealed partial class MainWindow
 
         PocketRow();
 
-        // Hasta que la barca esté entera solo hay barca que construir y el marinero.
         var parts = Sea.Ready ? new[] { SailPart, BoatPartSub, DecorPart, SailorPart, SeaAlbumPart } : new[] { BoatPartSub, SailorPart };
         if (!parts.Contains(harborSub))
             harborSub = BoatPartSub;
@@ -69,8 +67,6 @@ public sealed partial class MainWindow
             default: SeaAlbum(); break;
         }
     }
-
-    // ---------------- Zarpar ----------------
 
     private void SailPanel()
     {
@@ -148,7 +144,6 @@ public sealed partial class MainWindow
         dl.PopClipRect();
     }
 
-    /// <summary>Una fila de especies: en sombra las que faltan y apagadas las que ahora no salen.</summary>
     private void SeaStrip(string key, IEnumerable<FishDef> fish)
     {
         ImGui.TextColored(Dim, Loc.T(key));
@@ -161,9 +156,6 @@ public sealed partial class MainWindow
         });
     }
 
-    // ---------------- La barca ----------------
-
-    /// <summary>La barca tal como va, en su trocito de mar.</summary>
     private void BoatPicture(BoatLook look, int built)
     {
         var size = new Vector2(ImGui.GetContentRegionAvail().X, 158 * S);
@@ -173,7 +165,6 @@ public sealed partial class MainWindow
         var dl = ImGui.GetWindowDrawList();
         dl.PushClipRect(pos, pos + size, true);
 
-        // La escena es más alta que el cuadro: se ve de la línea del agua para arriba.
         var tall = 330 * S;
         var top = pos - new Vector2(0, 26 * S);
         ScenePainter.SeaBack(dl, top, new Vector2(pos.X + size.X, top.Y + tall), SeaCatalog.Coast, Time, ScenePainter.Hour, 0, 1);
@@ -266,7 +257,6 @@ public sealed partial class MainWindow
             Service.Sounds.Play(SoundCue.Celebrate);
     }
 
-    /// <summary>Lo que hace una mejora en ese nivel.</summary>
     private static string UpgradeText(string id, int level) => id switch
     {
         "sails" => Loc.T("sea.up.sails." + level),
@@ -333,8 +323,6 @@ public sealed partial class MainWindow
                 });
         }
     }
-
-    // ---------------- Adornos ----------------
 
     private void BoatDecorPanel()
     {
@@ -406,8 +394,6 @@ public sealed partial class MainWindow
                 });
         }
     }
-
-    // ---------------- El marinero ----------------
 
     private void SailorPanel()
     {
@@ -485,7 +471,6 @@ public sealed partial class MainWindow
             });
     }
 
-    /// <summary>Compra el cesto del día y dice lo que traía. Devuelve el texto, o nulo si no se ha podido.</summary>
     private string? BuyBasket()
     {
         if (Sea.BuyBasket() is not { } got)
@@ -553,7 +538,6 @@ public sealed partial class MainWindow
         return string.Join(", ", pay);
     }
 
-    /// <summary>Con qué se saca: caña, arpón o arpón y paciencia.</summary>
     private static string WayKey(FishDef f) => f.Hp <= 0 ? "sea.way_rod" : f.Hp == 1 ? "sea.way_spear" : "sea.way_big";
 
     private bool DeliverSea(SeaRequest r)
@@ -568,8 +552,6 @@ public sealed partial class MainWindow
         Service.Sounds.Play(SoundCue.Coin);
         return true;
     }
-
-    // ---------------- Álbum ----------------
 
     private void SeaAlbum()
     {

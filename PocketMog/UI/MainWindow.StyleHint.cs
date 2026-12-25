@@ -11,10 +11,6 @@ public sealed partial class MainWindow
 {
     private float styleHintHeight;
 
-    /// <summary>
-    /// La primera vez: un aro dorado que late alrededor del interruptor de estilo y un cartel debajo que explica
-    /// que se puede cambiar entre el estilo Rústico y el Simple. Se quita con «Entendido» o usando el interruptor.
-    /// </summary>
     private void StyleHint(Vector2 min, Vector2 max)
     {
         var pulse = 0.55f + (0.45f * MathF.Sin((float)ImGui.GetTime() * 4));
@@ -22,7 +18,6 @@ public sealed partial class MainWindow
         var pad = new Vector2(4 * S);
         dl.AddRect(min - pad, max + pad, Vg.Col(255, 215, 100, (int)(255 * pulse)), 10 * S, ImDrawFlags.None, 2.5f * S);
 
-        // El cartel va debajo del interruptor, sin salirse de la pantalla (si no cabe debajo, encima).
         var display = ImGui.GetIO().DisplaySize;
         var width = Math.Min(280 * S, display.X);
         var x = Math.Clamp(max.X - width, 0, Math.Max(0, display.X - width));
@@ -38,7 +33,6 @@ public sealed partial class MainWindow
             | ImGuiWindowFlags.NoFocusOnAppearing | ImGuiWindowFlags.NoNav | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoDocking;
         if (ImGui.Begin("##pmogstylehint", flags))
         {
-            // Flechita hacia el interruptor.
             var wp = ImGui.GetWindowPos();
             var mid = Math.Clamp((min.X + max.X) / 2, wp.X + (12 * S), wp.X + width - (12 * S));
             if (fitsBelow)

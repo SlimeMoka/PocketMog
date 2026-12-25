@@ -8,10 +8,6 @@ using PocketMog.Localization;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Un rompecabezas de una historia, encima de una mesa: frases que poner en orden («lines»), un dibujo a trozos («map», «fossil») o una
-/// melodía («tune»). Se cambian dos piezas pulsando una y luego la otra, o arrastrándola encima.
-/// </summary>
 public sealed class StoryPuzzle
 {
     private const int Cols = 3;
@@ -63,12 +59,10 @@ public sealed class StoryPuzzle
 
     public bool Solved => solvedAt >= 0;
 
-    /// <summary>Se ha acabado, con la mesa celebrándolo un momento, o se ha dejado para luego.</summary>
     public bool Over => (Solved && time - solvedAt > 1.7f) || Quit;
 
     public bool Quit { get; private set; }
 
-    /// <summary>Está bien puesta la pieza de ese hueco (dos notas iguales valen lo mismo).</summary>
     private bool Right(int slot) => order[slot] == slot || (kind == "tune" && tune[order[slot]] == tune[slot]);
 
     private int Placed => Enumerable.Range(0, order.Length).Count(Right);
@@ -90,7 +84,6 @@ public sealed class StoryPuzzle
         dl.PushClipRect(min, min + size, true);
         Table(dl, min, size, now);
 
-        // Arriba, el nombre de la historia y lo que hay que hacer.
         var top = min.Y + (12 * s);
         var head = MathF.Min(1.45f, (size.X - (150 * s)) / MathF.Max(1, ImGui.CalcTextSize(title).X));
         Ink(dl, title, new Vector2(min.X + ((size.X - (ImGui.CalcTextSize(title).X * head)) / 2), top), Vg.Col(255, 236, 170), head, s);
@@ -115,7 +108,6 @@ public sealed class StoryPuzzle
         if (!Solved)
             Handle(over, click, mouse, s);
 
-        // Las piezas van hacia su hueco; la que se lleva en la mano, encima de todas.
         for (var pass = 0; pass < 2; pass++)
         {
             for (var i = 0; i < boxes.Length; i++)
@@ -191,7 +183,6 @@ public sealed class StoryPuzzle
         plugin.Service.Sounds.PlayNote(tune[piece]);
     }
 
-    /// <summary>Toca la melodía buena, nota a nota.</summary>
     private void Melody()
     {
         if (playFrom < 0 || kind != "tune")
@@ -287,7 +278,6 @@ public sealed class StoryPuzzle
         dl.AddRect(a, b, edge, 5 * s, ImDrawFlags.None, (picked || Solved ? 3 : 1.8f) * s);
     }
 
-    /// <summary>Una tira de papel con su frase y el número del hueco en el que está.</summary>
     private void Strip(ImDrawListPtr dl, Vector2 a, Vector2 b, int slot, int piece, float s, float line)
     {
         var paper = Vg.Mix(Vg.Col(253, 243, 214), Vg.Col(244, 226, 186), (piece * 0.37f) % 1);
@@ -295,7 +285,6 @@ public sealed class StoryPuzzle
         dl.AddRectFilled(a, new Vector2(b.X, a.Y + (4 * s)), Vg.Col(255, 255, 255, 120), 5 * s);
         for (var i = 0; i < 5; i++)
         {
-            // Manchitas de haber dado muchas vueltas.
             var p = new Vector2(a.X + ((b.X - a.X) * ((0.17f + (piece * 0.23f) + (i * 0.19f)) % 1)), a.Y + ((b.Y - a.Y) * ((0.3f + (piece * 0.31f) + (i * 0.43f)) % 1)));
             dl.AddCircleFilled(p, (2 + (i % 3)) * s, Vg.Col(196, 150, 96, 34), 12);
         }
@@ -308,7 +297,6 @@ public sealed class StoryPuzzle
         var n = (slot + 1).ToString();
         var small = r / (12 * s);
         dl.AddText(ImGui.GetFont(), ImGui.GetFontSize() * small, c - (ImGui.CalcTextSize(n) * small / 2), Vg.Col(255, 250, 236), n);
-        // El mismo tamaño de letra en todas las tiras: el mayor con el que cabe la más larga.
         var wide = b.X - a.X - (54 * s);
         var k = 1f;
         while (k > 0.5f && lines.Any(l => UiKit.WrapToWidth(l, wide / k).Count * line * k > b.Y - a.Y - (4 * s)))
@@ -318,7 +306,6 @@ public sealed class StoryPuzzle
             dl.AddText(ImGui.GetFont(), ImGui.GetFontSize() * k, new Vector2(a.X + (42 * s), mid - (text.Count * line * k / 2) + (i * line * k)), Vg.Col(78, 52, 50), text[i]);
     }
 
-    /// <summary>Una nota en su pentagrama; al sonar da un brinco.</summary>
     private void NoteCard(ImDrawListPtr dl, Vector2 a, Vector2 b, int piece, float s)
     {
         dl.AddRectFilled(a, b, Vg.Col(253, 246, 226), 5 * s);
@@ -344,7 +331,6 @@ public sealed class StoryPuzzle
         v.Curve(-2.4f, 4, 0, 6, 2.4f, 4, Craft.L, 1.2f);
     }
 
-    /// <summary>La mesa: tablas, un tapete y cuatro cosas de quien está trabajando en ella.</summary>
     private static void Table(ImDrawListPtr dl, Vector2 min, Vector2 size, float t)
     {
         var s = MathF.Max(0.6f, MathF.Min(size.X / 640, size.Y / 420));
@@ -364,7 +350,6 @@ public sealed class StoryPuzzle
             }
         }
 
-        // Lámpara de aceite en una esquina, con su luz bailando, y un tintero con su pluma en la otra.
         var glow = 1 + (MathF.Sin(t * 7) * 0.02f);
         new Vg(dl, min + new Vector2(size.X * 0.5f, size.Y * 0.44f), s).Soft(0, 0, size.X / s * 0.56f * glow, size.Y / s * 0.6f * glow, Vg.Col(255, 214, 140), 0.2f);
         var lamp = new Vg(dl, min + new Vector2(34 * s, size.Y - (16 * s)), s);

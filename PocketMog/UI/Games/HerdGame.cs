@@ -8,10 +8,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Al redil: llevas al perro pastor con el ratón y los animales se apartan de él. Hay que meterlos por la puerta del cercado; un clic
-/// ladra y los espabila. Cada animal tiene su genio, entre tanda y tanda sube la cosa y a veces asoma un zorro que los desperdiga.
-/// </summary>
 internal sealed class HerdGame : SoloGame
 {
     private const float Seconds = 60, BarkEvery = 1.5f, BarkReach = 118;
@@ -95,7 +91,6 @@ internal sealed class HerdGame : SoloGame
 
     private const float GateHalf = 31, PenHalf = 66;
 
-    /// <summary>Lo que ve un jugador, para las pruebas.</summary>
     public (Vector2 Dog, Vector2 Gate, IEnumerable<Vector2> Out, Vector2? Fox, bool CanBark) Look => (dog, new Vector2(PenX, GateY), herd.Where(b => !b.In).Select(b => b.At), fox is { Away: false } f ? f.At : null, bark <= 0);
 
     private void NewWave()
@@ -125,7 +120,6 @@ internal sealed class HerdGame : SoloGame
         bark = Math.Max(0, bark - dt);
         cheer = Math.Max(0, cheer - dt);
 
-        // El perro corre hacia el ratón, con su impulso.
         var want = Vector2.Zero;
         if (input.Inside)
         {
@@ -199,7 +193,6 @@ internal sealed class HerdGame : SoloGame
         var def = b.Def;
         if (b.In)
         {
-            // Dentro, cada uno busca su hueco y se queda tan a gusto.
             var to = b.Roam - b.At;
             b.Speed += ((to.Length() > 3 ? Vector2.Normalize(to) * 58 : Vector2.Zero) - b.Speed) * Math.Min(1, dt * 7);
             b.At += b.Speed * dt;
@@ -218,7 +211,6 @@ internal sealed class HerdGame : SoloGame
             var push = 1 - (far / reach);
             var dir = far > 0.1f ? away / far : new Vector2(1, 0);
 
-            // Se arrima a los suyos mientras huye, y cerca de la puerta se deja llevar dentro.
             var near = herd.Where(o => o != b && !o.In && Vector2.Distance(o.At, b.At) < 90).ToList();
             if (near.Count > 0)
             {
@@ -240,7 +232,6 @@ internal sealed class HerdGame : SoloGame
                 b.Think = H.Dice(1.6f, 4);
                 b.Roam = new Vector2(Math.Clamp(b.At.X + H.Dice(-70, 60), 40, PenX - 40), Math.Clamp(b.At.Y + H.Dice(-44, 44), FieldTop + 8, FieldBottom - 6));
 
-                // El jabalí se arranca cuando le da la gana.
                 if (def.Kind == "boar" && H.Chance(0.4))
                     (b.Boost, b.Roam) = (0.9f, new Vector2(H.Dice(40, PenX - 60), H.Dice(FieldTop + 8, FieldBottom - 6)));
             }
@@ -259,7 +250,6 @@ internal sealed class HerdGame : SoloGame
                 want += Vector2.Normalize(gap) * (25 - gap.Length()) * 5;
         }
 
-        // Al borde no se empotra: se escurre a lo largo, hacia el centro.
         var c = new Vector2(PenX * 0.5f, GateY);
         if ((b.At.Y < FieldTop + 6 && want.Y < 0) || (b.At.Y > FieldBottom - 6 && want.Y > 0))
         {
@@ -380,8 +370,6 @@ internal sealed class HerdGame : SoloGame
             k >= 1 ? Vg.Col(190, 236, 160) : 0));
     }
 
-    // ---------------- Dibujo ----------------
-
     public override void Draw(Vg v, float t)
     {
         var y0 = FieldTop - 22;
@@ -389,7 +377,6 @@ internal sealed class HerdGame : SoloGame
         FarmStage.Meadow(v, W, y0, 342, t);
         Path(v);
 
-        // Seto y valla del fondo, con setas, un cubo y mariposas.
         for (var i = 0; i < (W / 25) + 2; i++)
             ScenePainter.Foliage(v, (i * 25) - 6, y0 + 3, 13 + (i * 5 % 5), i % 2 == 0 ? Vg.Col(100, 170, 100) : Vg.Col(122, 186, 106), i, t);
         for (var i = 0; i < W / 34; i++)
@@ -433,7 +420,6 @@ internal sealed class HerdGame : SoloGame
 
     private void Path(Vg v)
     {
-        // Vereda de tierra que serpentea hasta la puerta, con su orla de hierba, rodadas y piedras.
         var dirt = Vg.Col(222, 186, 132);
         var x1 = PenX + 4;
         const int n = 26;
@@ -470,7 +456,6 @@ internal sealed class HerdGame : SoloGame
                 continue;
             }
 
-            // Huellas de pezuña: dos deditos.
             v.Ellipse(top[i].X, y - 1.4f, 2, 1.1f, Vg.Col(182, 142, 96));
             v.Ellipse(top[i].X, y + 1.4f, 2, 1.1f, Vg.Col(182, 142, 96));
         }
@@ -512,7 +497,6 @@ internal sealed class HerdGame : SoloGame
         if (b.Fear < 0.4f || b.In)
             return;
 
-        // Gotitas de susto.
         var h = -RanchPainter.BeastHeight(kind) - 4;
         for (var i = 0; i < 2; i++)
         {
@@ -525,7 +509,6 @@ internal sealed class HerdGame : SoloGame
     {
         var (x0, y0, y1, g) = (PenX, GateY - PenHalf, GateY + PenHalf, GateY);
 
-        // Suelo de paja del cercado, con su comedero.
         GameArt.Grad(v, x0 + 1, y0, W + 12, y1, Vg.Col(240, 216, 150), Vg.Col(222, 186, 116));
         for (var i = 0; i < 34; i++)
         {
@@ -539,7 +522,6 @@ internal sealed class HerdGame : SoloGame
         for (var i = 0; i < 9; i++)
             box.Curve(-26 + (i * 6.4f), -9, -25 + (i * 6.4f), -14, -21 + (i * 6.4f) + (i % 2 * 3), -15, i % 2 == 0 ? Vg.Col(150, 200, 96) : Vg.Col(240, 208, 110), 2);
 
-        // Valla del fondo; la de los lados y la de delante van por capas con los animales.
         for (var x = x0; x < W + 20; x += 30)
         {
             FarmStage.Rail(v, new Vector2(x, y0), new Vector2(x + 30, y0), 19);
@@ -565,7 +547,6 @@ internal sealed class HerdGame : SoloGame
             FarmStage.Post(v, x0, g + GateHalf, 40, true);
             GameArt.Garland(v, new Vector2(x0, g - GateHalf - 38), new Vector2(x0, g + GateHalf - 38), 0, t, true, 12);
 
-            // Las flechas de la entrada.
             var k = (t * 1.4f) % 1;
             for (var i = 0; i < 2; i++)
             {
@@ -576,7 +557,6 @@ internal sealed class HerdGame : SoloGame
             }
         }));
 
-        // Tu moogle lleva la cuenta junto a la puerta.
         var me = new Vector2(x0 + 22, y0 - 5);
         stack.Add((y0 - 4, () =>
         {
@@ -600,7 +580,6 @@ internal sealed class HerdGame : SoloGame
         v.Arc(barkAt.X, barkAt.Y - 10, BarkReach * q, BarkReach * q * 0.62f, 0, MathF.Tau, Vg.Col(255, 250, 210, (byte)(150 * (1 - q))), 3);
     }
 
-    /// <summary>La escena de su tarjeta.</summary>
     public static void Banner(Vg v, float w, MogLook look, bool lit, float t)
     {
         FarmStage.Far(v, w, 46, t);

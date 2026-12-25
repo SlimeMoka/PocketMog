@@ -5,14 +5,12 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Dibujos del árbol de habilidades y de la ficha: emblemas de las clases, iconos de la rama del viajero, cadenas y estandartes.</summary>
 internal static class TreePainter
 {
     private static readonly uint L = MogPainter.Line;
 
     private static uint C(int r, int g, int b, int a = 255) => Vg.Col(r, g, b, a);
 
-    /// <summary>Emblema de una clase, en su placa.</summary>
     public static void Emblem(ImDrawListPtr dl, Vector2 min, float size, Role role, uint tint, float t, bool lit = true)
     {
         AbilityPainter.Tile(dl, min, size, lit ? tint : Vg.Mix(tint, C(110, 104, 112), 0.55f), lit ? C(246, 206, 108) : C(170, 160, 150), lit);
@@ -24,7 +22,6 @@ internal static class TreePainter
                 AbilityPainter.Sword(v.At(new Vector2(0, 1), 0.62f, 0.62f), C(214, 224, 240));
                 break;
             case Role.Healer:
-                // Bastón con hojas y corazón.
                 v.Line(-9, 15, 5, -6, L, 5.4f);
                 v.Line(-9, 15, 5, -6, C(166, 108, 76), 3.2f);
                 v.At(new Vector2(-1, 3), -0.9f).Ellipse(0, -5, 3, 6, C(130, 214, 120), L, 1.2f);
@@ -56,7 +53,6 @@ internal static class TreePainter
         }
     }
 
-    /// <summary>Icono de una habilidad del árbol: el de la que desbloquea para los combates o, en la rama del viajero, el suyo.</summary>
     public static void Node(ImDrawListPtr dl, Vector2 min, float size, AdvSkillDef s, float t, bool open)
     {
         if (CombatSkills.Get(s.Id) is { } fight)
@@ -78,7 +74,6 @@ internal static class TreePainter
         switch (s.Id)
         {
             case "trv_xp":
-                // Mapa enrollado con su camino.
                 Craft.Block(v, -14, -10, 14, 11, 2, C(250, 230, 184), 1.8f, false);
                 Craft.Round(v, -17, -12, -11, 13, 3, C(226, 188, 128), L, 1.6f);
                 Craft.Round(v, 11, -12, 17, 13, 3, C(226, 188, 128), L, 1.6f);
@@ -88,7 +83,6 @@ internal static class TreePainter
                 v.Line(10, -6, 5, -1, C(220, 70, 70), 2.4f);
                 break;
             case "trv_food":
-                // Mochila repleta.
                 v.Ellipse(-4, -12, 6, 5, C(240, 196, 118), L, 1.6f);
                 v.Circle(5, -12, 5, C(232, 92, 86), L, 1.6f);
                 v.Line(5, -17, 7, -20, C(96, 150, 80), 2.4f);
@@ -98,7 +92,6 @@ internal static class TreePainter
                 Craft.Block(v, -3, -4, 3, 3, 1.4f, C(250, 206, 96), 1.2f);
                 break;
             case "trv_stamina":
-                // Bota con alas.
                 for (var i = 0; i < 3; i++)
                     v.At(new Vector2(-6, -4 + (i * 4)), -2.4f + (i * 0.35f) + (MathF.Sin(t * 5) * 0.12f)).Ellipse(8, 0, 8.4f - i, 3, C(255, 255, 255), L, 1.3f);
                 v.Fan(new Vector2(2, 6), new Vector2[] { new(-6, -13), new(5, -13), new(5, 1), new(14, 6), new(16, 13), new(-7, 13), new(-7, 0) }, C(188, 116, 74), L, 1.9f);
@@ -106,7 +99,6 @@ internal static class TreePainter
                 Craft.Round(v, -7.4f, -15, 6.4f, -9, 2.4f, C(246, 224, 190), L, 1.4f);
                 break;
             case "trv_loot":
-                // Lupa sobre una huella.
                 v.Line(5, 6, 15, 16, L, 7.6f);
                 v.Line(5, 6, 15, 16, C(176, 112, 72), 5);
                 v.Circle(-3, -3, 13, C(214, 240, 252), L, 1.8f);
@@ -127,7 +119,6 @@ internal static class TreePainter
             AbilityPainter.Locked(dl, min, size);
     }
 
-    /// <summary>Aún no se puede aprender: el icono en sombra, para que se vea lo que es, y un candado en la esquina.</summary>
     public static void Closed(ImDrawListPtr dl, Vector2 min, float size)
     {
         dl.AddRectFilled(min, min + new Vector2(size), C(48, 42, 58, 138), size * 0.2f);
@@ -136,7 +127,6 @@ internal static class TreePainter
         UiKit.RichIcon(dl, Dalamud.Interface.FontAwesomeIcon.Lock, c, size * 0.2f, C(255, 226, 150));
     }
 
-    /// <summary>Cadena entre dos habilidades: apagada, o encendida con luces que bajan.</summary>
     public static void Chain(ImDrawListPtr dl, Vector2 a, Vector2 b, float k, uint tint, bool lit, float t, float seed)
     {
         var len = Vector2.Distance(a, b);
@@ -175,7 +165,6 @@ internal static class TreePainter
         dl.AddCircleFilled(c, 2.6f * k, C(255, 252, 226), 12);
     }
 
-    /// <summary>Estandarte que cuelga en la cabecera de cada rama.</summary>
     public static void Banner(ImDrawListPtr dl, Vector2 min, Vector2 max, uint col, float k)
     {
         var cut = 9 * k;
@@ -193,7 +182,6 @@ internal static class TreePainter
         dl.AddCircleFilled(new Vector2(max.X + (5 * k), min.Y), 4 * k, C(250, 208, 104), 12);
     }
 
-    /// <summary>Gema de un punto de habilidad, puesta o vacía.</summary>
     public static void Pip(ImDrawListPtr dl, Vector2 c, float r, bool on, uint tint)
     {
         dl.AddCircleFilled(c, r + (r * 0.42f), L, 14);

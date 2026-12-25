@@ -5,19 +5,16 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Las barras de necesidades: un tubo de cristal con líquido, encajado en madera o en piedra, y un medallón con su dibujo.</summary>
 internal static class NeedPainter
 {
     private static readonly uint L = MogPainter.Line;
 
-    /// <summary>Dibujo de cada necesidad (cuadro de 20×20 con el centro en el origen).</summary>
     private static void Icon(Vg v, int index, float t)
     {
         switch (index)
         {
             case 0:
             {
-                // Muslito asado.
                 var m = v.At(Vector2.Zero, 0.72f);
                 m.Line(0, 3, 0, 8.4f, L, 4.4f);
                 m.Circle(-1.7f, 9, 2.2f, Vg.Col(255, 250, 238), L, 1);
@@ -32,7 +29,6 @@ internal static class NeedPainter
 
             case 1:
             {
-                // Carita feliz que guiña de vez en cuando.
                 v.Circle(0, 0, 8.2f, Vg.Col(232, 172, 44), L, 1.2f);
                 v.Circle(-0.6f, -0.8f, 7, Vg.Col(255, 214, 82));
                 v.Ellipse(-3, -4.6f, 2.4f, 1.3f, Vg.Col(255, 246, 196));
@@ -50,7 +46,6 @@ internal static class NeedPainter
 
             case 2:
             {
-                // Rayo con su chispa.
                 Span<Vector2> top = stackalloc Vector2[] { new(2.4f, -9), new(-5.6f, 1), new(0.4f, 1.6f) };
                 Span<Vector2> low = stackalloc Vector2[] { new(-2.4f, 9), new(5.6f, -1.4f), new(-0.6f, -1.6f) };
                 v.Poly(top, Vg.Col(255, 212, 64), L, 2.6f);
@@ -65,7 +60,6 @@ internal static class NeedPainter
 
             case 3:
             {
-                // Patito de goma entre burbujas.
                 v.Ellipse(-0.4f, 3.6f, 7.2f, 4.5f, Vg.Col(240, 176, 40), L, 1.2f);
                 v.Ellipse(-0.8f, 2.9f, 6, 3.3f, Vg.Col(255, 216, 78));
                 v.Tri(-7, 2.6f, -9, -1.4f, -4.4f, 0.4f, Vg.Col(255, 216, 78), L, 1);
@@ -82,7 +76,6 @@ internal static class NeedPainter
 
             default:
             {
-                // Corazón que late, con su tirita.
                 var beat = 1 + (0.07f * MathF.Max(0, MathF.Sin(t * 3.4f)));
                 BigHeart(v.At(new Vector2(0, 0.4f), 0, beat), 8.4f, Vg.Col(232, 72, 96));
                 var p = v.At(new Vector2(1.2f, 1), -0.6f);
@@ -93,13 +86,11 @@ internal static class NeedPainter
         }
     }
 
-    /// <summary>Corazón con contorno, sombra y brillo, de radio <paramref name="r"/>.</summary>
     internal static void BigHeart(Vg v, float r, uint col)
     {
         Span<Vector2> pts = stackalloc Vector2[26];
         for (var i = 0; i < pts.Length; i++)
         {
-            // La curva del corazón de toda la vida.
             var a = i * MathF.Tau / pts.Length;
             var s = MathF.Sin(a);
             pts[i] = new Vector2(s * s * s * 16, -((13 * MathF.Cos(a)) - (5 * MathF.Cos(2 * a)) - (2 * MathF.Cos(3 * a)) - MathF.Cos(4 * a)) - 2) * (r / 16);
@@ -109,7 +100,6 @@ internal static class NeedPainter
         v.Ellipse(-r * 0.46f, -r * 0.44f, r * 0.24f, r * 0.16f, Vg.Lighten(col, 0.7f));
     }
 
-    /// <summary>El dibujito de la necesidad, suelto, para la ventana pequeña.</summary>
     public static void Small(ImDrawListPtr dl, Vector2 c, float r, int index, float t)
     {
         dl.AddCircleFilled(c, r, Vg.Col(255, 248, 234), 20);
@@ -117,7 +107,6 @@ internal static class NeedPainter
         Icon(new Vg(dl, c, r / 10.5f), index, t);
     }
 
-    /// <summary>Medallón con el dibujo de la necesidad: aro de latón o de piedra y el fondo de su color.</summary>
     private static void Medal(ImDrawListPtr dl, Vector2 c, float r, int index, uint accent, float t)
     {
         var inner = r - (2.4f * S);
@@ -125,7 +114,6 @@ internal static class NeedPainter
         Icon(new Vg(dl, c, inner / 9.2f), index, t);
     }
 
-    /// <summary>Barra entera, de <paramref name="size"/> de grande: el tubo empieza detrás del medallón y llega hasta el final.</summary>
     public static void Need(ImDrawListPtr dl, Vector2 pos, Vector2 size, int index, float value, uint col, string text, float t)
     {
         var r = size.Y / 2;
@@ -134,7 +122,6 @@ internal static class NeedPainter
         var b = new Vector2(pos.X + size.X, pos.Y + size.Y - (2 * S));
         var v = Math.Clamp(value / 100f, 0, 1);
 
-        // Si está muy baja, el tubo se enciende en rojo para que se vea.
         if (value < 25)
         {
             var pulse = 0.5f + (0.5f * MathF.Sin(t * 4.5f));
@@ -152,9 +139,6 @@ internal static class NeedPainter
         dl.AddText(at, Vg.Col(255, 255, 255), text);
     }
 
-    /// <summary>
-    /// Tubo de cristal con líquido. <paramref name="lead"/>: lo que tapa el medallón por la izquierda (el líquido cuenta a partir de ahí).
-    /// </summary>
     public static void Tube(ImDrawListPtr dl, Vector2 a, Vector2 b, uint col, float fraction, float lead, float t, int seed)
     {
         var h = b.Y - a.Y;
@@ -163,7 +147,6 @@ internal static class NeedPainter
         var rim = (fat ? 2.6f : 1.4f) * S;
         fraction = Math.Clamp(fraction, 0, 1);
 
-        // Funda de madera o piedra y el hueco por dentro.
         dl.AddRectFilled(a + new Vector2(0, 1.4f * S), b + new Vector2(0, 1.4f * S), Vg.Col(0, 0, 0, 80), r);
         UiKit.Fill(dl, a, b, r, Classic ? Vg.Col(168, 178, 196) : Vg.Col(206, 148, 92), Classic ? Vg.Col(66, 72, 86) : Vg.Col(84, 50, 32));
         if (fat)
@@ -179,13 +162,11 @@ internal static class NeedPainter
         {
             x = Math.Max(x, p.X + (ir * 2));
             var end = new Vector2(x, q.Y);
-            // El líquido: claro por arriba, su color en medio y una sombra honda abajo.
             UiKit.Fill(dl, p, end, ir, Vg.Lighten(col, 0.16f), Vg.Darken(col, 0.34f));
             if (fat)
                 UiKit.Rim(dl, p + new Vector2(0.8f * S), end - new Vector2(0.8f * S), ir - (0.6f * S), 1.4f * S, Vg.WithAlpha(Vg.Lighten(col, 0.7f), 0.7f), Vg.WithAlpha(Vg.Darken(col, 0.6f), 0.6f));
             if (fat)
             {
-                // Burbujas que van hacia el final del líquido.
                 var span = x - from - (ir * 2);
                 var n = Math.Clamp((int)(span / (38 * S)), 0, 9);
                 for (var i = 0; i < n; i++)
@@ -197,13 +178,11 @@ internal static class NeedPainter
                     dl.AddCircleFilled(new Vector2(bx, by), br, Vg.WithAlpha(Vg.Lighten(col, 0.55f), 0.55f), 8);
                 }
 
-                // El borde del líquido, un poco más claro.
                 if (fraction < 0.985f)
                     dl.AddRectFilled(new Vector2(x - (3.2f * S), p.Y + (ir * 0.4f)), new Vector2(x - (1.4f * S), q.Y - (ir * 0.4f)), Vg.WithAlpha(Vg.Lighten(col, 0.7f), 0.75f), S);
             }
         }
 
-        // Marcas de cada cuarto y el brillo del cristal.
         if (fat)
         {
             for (var i = 1; i < 4; i++)
@@ -218,14 +197,12 @@ internal static class NeedPainter
         if (!fat)
             return;
 
-        // Remate de latón o de hierro en la punta.
         var cap = new Vector2(b.X - (r * 0.95f), a.Y - (0.6f * S));
         UiKit.Fill(dl, cap, new Vector2(b.X, b.Y + (0.6f * S)), r * 0.8f, Classic ? Vg.Col(222, 229, 241) : Vg.Col(255, 222, 146), Classic ? Vg.Col(92, 100, 116) : Vg.Col(158, 96, 42), ImDrawFlags.RoundCornersRight);
         dl.AddRect(cap, new Vector2(b.X, b.Y + (0.6f * S)), Classic ? RimDark : L, r * 0.8f, ImDrawFlags.RoundCornersRight, 1.1f * S);
         dl.AddLine(cap + new Vector2(2.4f * S, 2.4f * S), new Vector2(cap.X + (2.4f * S), b.Y - (4 * S)), Classic ? Vg.Col(214, 221, 233) : Vg.Col(255, 226, 154), 1.2f * S);
     }
 
-    /// <summary>Corazones de cariño: llenos con volumen (el último late) y los que faltan, tallados en hueco.</summary>
     public static void Hearts(ImDrawListPtr dl, Vector2 pos, float size, int full, int total, float t)
     {
         for (var i = 0; i < total; i++)

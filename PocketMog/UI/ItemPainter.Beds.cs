@@ -5,10 +5,8 @@ using static PocketMog.UI.Craft;
 
 namespace PocketMog.UI;
 
-/// <summary>Camas y asientos. Origen abajo en el centro, en el suelo.</summary>
 public static partial class ItemPainter
 {
-    /// <summary>Colchón con su sábana y las costuras del canto.</summary>
     private static void Mattress(Vg v, float x0, float y0, float x1, float y1)
     {
         Block(v, x0, y0, x1, y1, 2.6f, Linen, 1.3f);
@@ -22,7 +20,6 @@ public static partial class ItemPainter
         {
             case "furn_bed":
             {
-                // Cama de roble con cabecero labrado y colcha de flores.
                 Shadow(v, 0, 0, 52);
                 Leg(v, -44, -10, 0, 6, Walnut);
                 Leg(v, 44, -10, 0, 6, Walnut);
@@ -40,7 +37,6 @@ public static partial class ItemPainter
 
             case "furn_bed_straw":
             {
-                // Montón de paja atado, con una manta de retales y una margarita.
                 Shadow(v, 0, 0, 50, 4);
                 var straw = Vg.Col(240, 206, 116);
                 var deep = Vg.Col(196, 150, 70);
@@ -67,7 +63,6 @@ public static partial class ItemPainter
 
             case "furn_bed_hammock":
             {
-                // Hamaca de tela trenzada entre dos postes, que se mece un poco.
                 var sway = icon ? 0 : MathF.Sin(time * 1.1f) * 2.2f;
                 foreach (var s in new[] { -1, 1 })
                 {
@@ -86,7 +81,6 @@ public static partial class ItemPainter
                         v.Line((s * 44) - 2, -54 + (i * 1.8f), (s * 44) + 5, -54 + (i * 1.8f), Vg.Col(240, 222, 178), 1.1f);
                 }
 
-                // La tela: dos bordes y rayas que siguen la caída.
                 Vector2 Edge(float k, float d) => new(-37 + (k * 74) + sway, -38 + (MathF.Sin(k * MathF.PI) * d));
                 Span<Vector2> cloth = stackalloc Vector2[26];
                 for (var i = 0; i < 13; i++)
@@ -118,7 +112,6 @@ public static partial class ItemPainter
 
             case "furn_bed_bunk":
             {
-                // Litera con dos colchas, escalera y un banderín.
                 Shadow(v, 0, 0, 50);
                 Mattress(v, -40, -30, 41, -18);
                 Pillow(v, -28, -33, 9.6f, 4.2f, White, Vg.Col(170, 214, 178));
@@ -153,7 +146,6 @@ public static partial class ItemPainter
 
             case "furn_bed_cloud":
             {
-                // Nube con almohada, arcoíris pequeño y estrellas que titilan.
                 var bob = icon ? 0 : MathF.Sin(time * 1.5f) * 2;
                 Shadow(v, 0, 0, 42 - bob, 3);
                 var w = v.At(new Vector2(0, bob));
@@ -172,7 +164,6 @@ public static partial class ItemPainter
 
             case "furn_bed_canopy":
             {
-                // Dosel con cortinas recogidas, guirnalda y colcha de corazones.
                 Shadow(v, 0, 0, 52);
                 var rose = Vg.Col(238, 146, 184);
                 Leg(v, -44, -10, 0, 6, Walnut);
@@ -215,7 +206,6 @@ public static partial class ItemPainter
 
             case "furn_bed_royal":
             {
-                // Cama real: cabecero capitoné con corona, colcha morada y oro.
                 Shadow(v, 0, 0, 54);
                 var wine = Vg.Col(168, 48, 82);
                 foreach (var x in new[] { -42f, 42f })
@@ -249,7 +239,6 @@ public static partial class ItemPainter
         return true;
     }
 
-    /// <summary>Corona pequeña; origen en el centro de la base.</summary>
     private static void Crown(Vg v)
     {
         MogPainter.Solid(v, new Vector2(0, -4), new Vector2[] { new(-9, 0), new(-11, -10), new(-5.4f, -5.4f), new(0, -13), new(5.4f, -5.4f), new(11, -10), new(9, 0) }, Gold, Vg.Darken(Gold, 0.2f), L, 1.4f, 0.86f, -0.3f, -0.2f);
@@ -267,7 +256,6 @@ public static partial class ItemPainter
         {
             case "furn_sofa_bench":
             {
-                // Banco de madera con cojines y un mantel de ganchillo.
                 Shadow(v, 0, 0, 40);
                 foreach (var s in new[] { -1, 1 })
                 {
@@ -292,7 +280,6 @@ public static partial class ItemPainter
 
             case "furn_sofa_armchair":
             {
-                // Sillón de orejas de terciopelo, con cojín y tapete.
                 Shadow(v, 0, 0, 32);
                 var fab = Vg.Col(206, 116, 84);
                 Leg(v, -21, -6, 0, 5, Walnut, -1);
@@ -318,7 +305,6 @@ public static partial class ItemPainter
 
             case "furn_sofa_chester":
             {
-                // Chester de cuero: capitoné, brazos enrollados y tachuelas.
                 Shadow(v, 0, 0, 48);
                 var hide = Vg.Col(154, 82, 54);
                 foreach (var x in new[] { -34f, 34f })
@@ -343,7 +329,6 @@ public static partial class ItemPainter
 
             case "furn_sofa_corner":
             {
-                // Rinconera verde con cojines y una manta colgada del brazo.
                 Shadow(v, 0, 0, 52);
                 var sage = Vg.Col(134, 172, 132);
                 foreach (var x in new[] { -44f, 42f })
@@ -370,7 +355,6 @@ public static partial class ItemPainter
 
             case "furn_sofa_chaise":
             {
-                // Diván de terciopelo con voluta y patas doradas.
                 Shadow(v, 0, 0, 46);
                 var plum = Vg.Col(164, 82, 178);
                 foreach (var s in new[] { -1, 1 })
@@ -401,7 +385,6 @@ public static partial class ItemPainter
 
             case "furn_sofa_cloud":
             {
-                // Sofá nube con mofletes, manta de estrellas y pompón.
                 var bob = icon ? 0 : MathF.Sin(time * 1.8f) * 1.5f;
                 Shadow(v, 0, 0, 42 - bob, 3);
                 var w = v.At(new Vector2(0, bob));
@@ -426,12 +409,10 @@ public static partial class ItemPainter
 
             case "furn_mogthrone":
             {
-                // Trono moguri: alas doradas, terciopelo capitoné y un pompón de corona.
                 Shadow(v, 0, 0, 46, 4.4f);
                 var velvet = Vg.Col(214, 52, 74);
                 foreach (var s in new[] { -1, 1 })
                 {
-                    // Alas a los lados del respaldo.
                     var wing = v.At(new Vector2(s * 26, -82));
                     wing.Stretch = new Vector2(s, 1);
                     for (var i = 0; i < 4; i++)
@@ -469,7 +450,6 @@ public static partial class ItemPainter
 
             case "furn_beanbag":
             {
-                // Puf mullido de gajos con su asa.
                 Shadow(v, 0, 1, 37, 4);
                 var sun = Vg.Col(248, 190, 92);
                 MogPainter.Solid(v, new Vector2(0, -11), Soft(new(-36, -5), new(-33, -14), new(-24, -23), new(-12, -28), new(0, -29.6f), new(12, -28), new(24, -23), new(33, -14), new(36, -5), new(30, 2), new(14, 4.4f), new(-14, 4.4f), new(-30, 2)), sun, Vg.Darken(sun, 0.18f), L, 1.6f, 0.92f, -0.6f, -1);
@@ -484,7 +464,6 @@ public static partial class ItemPainter
 
             case "furn_cushion":
             {
-                // Cojín enorme de suelo, con borlas y un corazón bordado.
                 Shadow(v, 0, 3, 43, 4);
                 var pink = Vg.Col(248, 164, 200);
                 foreach (var s in new[] { -1, 1 })

@@ -7,13 +7,8 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Lo que enseña el menú de la izquierda y el título de cada pantalla. Los menús van por grupos, cada grupo de un color: tu moogle, jugar,
-/// el campo y lo que consigues. Cada uno avisa de lo que tienes pendiente y explica para qué sirve.
-/// </summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Color del grupo de cada menú.</summary>
     private static uint TabColor(int id) => id switch
     {
         CareTab or WardrobeTab or HomeTab or ShopTab => Vg.Col(235, 135, 175),
@@ -22,7 +17,6 @@ public sealed partial class MainWindow
         _ => Vg.Col(130, 165, 240),
     };
 
-    /// <summary>Nombre del menú en los textos «hint.*».</summary>
     private static string TabName(int id) => id switch
     {
         CareTab => "care",
@@ -41,16 +35,12 @@ public sealed partial class MainWindow
 
     private static string[] Hints(string menu, int count) => Enumerable.Range(0, count).Select(i => Hint(menu, i)).ToArray();
 
-    /// <summary>Explicación de la pestaña y, debajo, lo que tiene pendiente.</summary>
     private static string WithHint(string menu, int sub, string? pending) => pending == null ? Hint(menu, sub) : Hint(menu, sub) + "\n\n" + pending;
 
-    /// <summary>Pestaña con algo esperando: brilla en dorado y lleva el globo rojo con cuántas cosas son.</summary>
     private static TileTab PendingTab(FontAwesomeIcon icon, string label, int index, int count, string tip) => new(icon, label, TileColor(index), count, tip, true, $"{label} ({count})");
 
-    /// <summary>Frase de los premios del bestiario que faltan por recoger.</summary>
     private static string PrizesText(int count) => count == 1 ? Loc.T("hint.pending_bestiary") : Loc.T("hint.pending_bestiary_n", count);
 
-    /// <summary>Lo que hay pendiente en un menú: cuántas cosas y el texto que lo dice (nulo = nada).</summary>
     private (int Count, string? Text) Pending(int id)
     {
         switch (id)
@@ -106,7 +96,6 @@ public sealed partial class MainWindow
         return tiles;
     }
 
-    /// <summary>Pestaña abierta dentro del menú: número y nombre (nulo si el menú no tiene pestañas).</summary>
     private (int Index, string? Label) SubPage()
     {
         switch (tab)
@@ -153,7 +142,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Dónde estás («Huerto » Semillas») y para qué sirve; o el aviso de lo último que has hecho.</summary>
     private void PageHeader()
     {
         var (id, icon, key) = Tabs[Math.Max(0, Array.FindIndex(Tabs, x => x.Id == tab))];
@@ -161,7 +149,6 @@ public sealed partial class MainWindow
         var title = Loc.T(key) + (sub != null ? " » " + sub : string.Empty);
         var hint = sub != null ? Hint(TabName(id), index) : Loc.T("hint." + TabName(id));
         TrackHelp();
-        // Los textos de varios párrafos, uno a uno: así lo primero que se lee es corto.
         var texts = HelpTexts().SelectMany(t => t.Split("\n\n", StringSplitOptions.RemoveEmptyEntries)).ToList();
         if (PageTitle(icon, TabColor(id), title, hint, message != null && DateTime.UtcNow < messageUntil ? message : null, texts.Count > 0 ? Loc.T("help.button") : null, helpOpen))
             ToggleHelp();

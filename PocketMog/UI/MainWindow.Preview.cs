@@ -13,10 +13,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Vista previa antes de comprar o desbloquear: fondos, muebles, pelajes, pompones, alas, sombreros, accesorios,
-/// trajes, títulos, juguetes y comida. Se ve tu moogle en tu habitación con el objeto puesto, de día, al atardecer o de noche.
-/// </summary>
 public sealed partial class MainWindow
 {
     private const string PreviewPopup = "##itempreview";
@@ -25,13 +21,10 @@ public sealed partial class MainWindow
     private bool openPreview;
     private int previewLight;
 
-    /// <summary>Logro del que se mira el premio (null: se mira un objeto suelto).</summary>
     private string? previewAchv;
 
-    /// <summary>Dónde está la ventana principal, para centrar la vista previa y oscurecer lo de detrás.</summary>
     private (Vector2 A, Vector2 B) mainRect;
 
-    /// <summary>Pide abrir la vista previa de un objeto (se abre en el siguiente <see cref="DrawItemPreview"/>).</summary>
     private void PreviewItem(string id, string? achievement = null)
     {
         previewId = id;
@@ -39,10 +32,8 @@ public sealed partial class MainWindow
         openPreview = true;
     }
 
-    /// <summary>Se puede previsualizar (todo menos "nada").</summary>
     private static bool CanPreview(ItemDef item) => item.Kind != ItemKind.GardenDecor && !item.Id.EndsWith("_none", StringComparison.Ordinal);
 
-    /// <summary>Miniatura de fondo que abre la vista previa al pulsarla.</summary>
     private void BgThumbButton(string id, Vector2 size)
     {
         var pos = ImGui.GetCursorScreenPos();
@@ -55,7 +46,6 @@ public sealed partial class MainWindow
             EyeOverlay(dl, pos, size);
     }
 
-    /// <summary>Icono de objeto que abre la vista previa al pulsarlo.</summary>
     private void PreviewIconButton(ItemDef item, float size, MogLook look)
     {
         var pos = ImGui.GetCursorScreenPos();
@@ -70,7 +60,6 @@ public sealed partial class MainWindow
             UiKit.WrapTip(tip + (CanPreview(item) ? "\n\n" + Loc.T("bgprev.tip") : string.Empty));
     }
 
-    /// <summary>Recuadro al pasar el ratón por un objeto de la tienda: nombre, qué hace y sus bonos.</summary>
     private string ItemTip(ItemDef item)
     {
         var lines = new List<string> { Loc.T(item.NameKey) };
@@ -99,7 +88,6 @@ public sealed partial class MainWindow
         UiKit.WrapTip(Loc.T("bgprev.tip"));
     }
 
-    /// <summary>Los objetos entre los que se pasa con las flechas: los de la misma clase (y la misma parte, si es ropa).</summary>
     private static ItemDef[] PreviewList(ItemDef item)
     {
         if (item.Found)
@@ -117,11 +105,9 @@ public sealed partial class MainWindow
         return list.Where(CanPreview).ToArray();
     }
 
-    /// <summary>Tu moogle como va ahora (si aún es un huevo, un moogle niño).</summary>
     private MogLook PreviewBase()
         => Service.Look() is var look && look.Stage == Stage.Egg ? look with { Stage = Stage.Child } : look;
 
-    /// <summary>Tu moogle con la prenda puesta (si el objeto es ropa).</summary>
     private MogLook PreviewLook(ItemDef item)
     {
         var look = PreviewBase();
@@ -139,10 +125,6 @@ public sealed partial class MainWindow
         };
     }
 
-    /// <summary>
-    /// Dibuja la ventanita de vista previa si está abierta. Llamar una vez por frame, fuera de los PushId de las filas.
-    /// Arriba, qué es; en medio, cómo queda (la ropa, comparada con la de ahora); debajo, qué hace y qué se puede hacer con ello.
-    /// </summary>
     private void DrawItemPreview()
     {
         if (openPreview)
@@ -164,7 +146,6 @@ public sealed partial class MainWindow
         if (!popup || previewId == null || Catalog.Get(previewId) is not { } item)
             return;
 
-        // Lo de detrás se oscurece: así se ve que esto va encima.
         var dl = ImGui.GetWindowDrawList();
         var (wa, wb) = (ImGui.GetWindowPos(), ImGui.GetWindowPos() + ImGui.GetWindowSize());
         dl.PushClipRectFullScreen();
@@ -178,7 +159,6 @@ public sealed partial class MainWindow
         DrawPreviewScene(item, new Vector2(width, Math.Clamp(width * 0.5f, 150 * S, Math.Max(150 * S, room))));
         PreviewArrows(item, all, width);
 
-        // La luz solo importa en lo que va en la casa.
         if (item.Kind is ItemKind.Background or ItemKind.Furniture)
         {
             var lights = new (FontAwesomeIcon, string)[]
@@ -201,7 +181,6 @@ public sealed partial class MainWindow
         DrawPreviewActions(item);
     }
 
-    /// <summary>Qué se está mirando: su dibujo, de qué tipo es y su nombre; si es un premio, de qué logro. A la derecha, cerrar.</summary>
     private void PreviewHeader(ItemDef item)
     {
         var width = ImGui.GetContentRegionAvail().X;
@@ -244,7 +223,6 @@ public sealed partial class MainWindow
         ImGui.SetCursorPosY(bottom + (8 * S));
     }
 
-    /// <summary>Flechas para pasar al anterior o al siguiente de su clase (o a otro premio del mismo logro), con el puesto en medio.</summary>
     private void PreviewArrows(ItemDef item, ItemDef[] all, float width)
     {
         if (all.Length < 2)
@@ -264,10 +242,8 @@ public sealed partial class MainWindow
         previewNext = ImGui.GetItemRectSize().X;
     }
 
-    /// <summary>Lo que ocupa el botón «Siguiente», para pegarlo a la derecha.</summary>
     private float previewNext = 100;
 
-    /// <summary>Qué hace el objeto y cómo se consigue o si ya es tuyo.</summary>
     private IEnumerable<(string Text, Vector4 Color)> PreviewFacts(ItemDef item)
     {
         var white = new Vector4(0.94f, 0.92f, 0.9f, 1);
@@ -282,7 +258,6 @@ public sealed partial class MainWindow
         if (item.ShowsBonus)
             yield return (BonusText(item), BonusColor);
 
-        // Todo lo que da el logro, por si además trae nueces o sellos.
         if (previewAchv != null && AchievementRewards.Names(previewAchv, Sim.Pet.Name) is { Count: > 1 } names)
             yield return (Loc.T("achv.reward", string.Join(", ", names)), Dim);
 
@@ -309,7 +284,6 @@ public sealed partial class MainWindow
             yield return (Loc.T("prev.free"), Dim);
     }
 
-    /// <summary>Lo que se prueba: la ropa, en el probador; lo de la casa, en tu habitación.</summary>
     private void DrawPreviewScene(ItemDef item, Vector2 size)
     {
         var pos = ImGui.GetCursorScreenPos();
@@ -335,7 +309,6 @@ public sealed partial class MainWindow
         return pose;
     }
 
-    /// <summary>El probador: a un lado tu moogle como va ahora y al otro, más grande, con la prenda puesta. La comida y los juguetes, en su tarima.</summary>
     private void PreviewStage(ImDrawListPtr dl, ItemDef item, Vector2 pos, Vector2 size)
     {
         var u = size.Y / 330f;
@@ -378,7 +351,6 @@ public sealed partial class MainWindow
 
         if (item.Kind == ItemKind.PaissaSkin)
         {
-            // El Paissa como va ahora y, más grande, con el aspecto nuevo; a ratos canta y a ratos anda.
             var pose = ((int)(Time / 4) % 3) switch { 0 => PaissaPainter.Pose.Idle, 1 => PaissaPainter.Pose.Walk, _ => PaissaPainter.Pose.Sing };
             FittingRoom.Podium(v, -half * 0.5f, 66, false);
             PaissaPainter.Draw(v.At(new Vector2(-half * 0.5f, -62), 0, 1.7f), PaissaPainter.Pose.Idle, Time, false, 0, null, 0, Garden.Data.ButlerSkin);
@@ -407,7 +379,6 @@ public sealed partial class MainWindow
         FittingRoom.Arrow(v, -half * 0.13f, -118, Time);
     }
 
-    /// <summary>Tu habitación con el fondo a probar, o con el mueble nuevo iluminado y lo demás en penumbra.</summary>
     private void PreviewRoom(ImDrawListPtr dl, ItemDef item, Vector2 pos, Vector2 size)
     {
         var background = item.Kind == ItemKind.Background ? item.Id : Sim.Profile.Background;
@@ -441,7 +412,6 @@ public sealed partial class MainWindow
         ScenePainter.Hour = savedHour;
     }
 
-    /// <summary>Los botones: usarlo si ya es tuyo, o comprarlo con su precio al lado. Al final, cerrar.</summary>
     private void DrawPreviewActions(ItemDef item)
     {
         var owned = item.Kind != ItemKind.Food && Sim.Has(item.Id);
@@ -487,7 +457,6 @@ public sealed partial class MainWindow
 
                 case ItemKind.PaissaSkin:
                 {
-                    // Sin Paissa todavía no hay a quién ponérselo.
                     if (!Garden.Data.Butler)
                         break;
                     var on = Garden.Data.ButlerSkin == item.Id;

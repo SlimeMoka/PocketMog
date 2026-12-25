@@ -7,10 +7,6 @@ using PocketMog.Localization;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Trile de pompones: cinco trucos de un moogle mago. Cada uno trae su trampa (humo, dos pompones, pompón saltarín...).
-/// Fallar no acaba la función, y una vez por partida la lupa descarta un vaso vacío.
-/// </summary>
 internal sealed class CupsGame : SoloGame
 {
     private const int Rounds = 5;
@@ -65,12 +61,10 @@ internal sealed class CupsGame : SoloGame
         Grand,
     }
 
-    /// <summary>Un movimiento de vasos, por huecos: A y B se cambian (C y D son la otra pareja o el tercero del giro).</summary>
     private readonly record struct Move(Trick Trick, int A, int B, int C, int D, float Time);
 
     public int Round { get; private set; }
 
-    /// <summary>Trucos acertados.</summary>
     public int Right { get; private set; }
 
     public int BestStreak { get; private set; }
@@ -116,7 +110,6 @@ internal sealed class CupsGame : SoloGame
         Plan();
     }
 
-    /// <summary>Decide todos los movimientos del truco antes de empezar.</summary>
     private void Plan()
     {
         moves.Clear();
@@ -208,7 +201,6 @@ internal sealed class CupsGame : SoloGame
         }
     }
 
-    /// <summary>Aplica el movimiento que acaba de terminar.</summary>
     private void Land()
     {
         var m = moves[step];
@@ -247,7 +239,6 @@ internal sealed class CupsGame : SoloGame
         {
             if (moves[step].Trick == Trick.Hop)
             {
-                // El pompón rojo salta a otro vaso; no cae donde está el azul.
                 do
                     HopTo = H.Rng.Next(Count);
                 while (HopTo == red || HopTo == blue);
@@ -324,8 +315,6 @@ internal sealed class CupsGame : SoloGame
             parts.Add(new HudPart(v => v.Star(0, 0, 10, Vg.Col(255, 150, 96), clock * 2), "x" + streak, Vg.Col(255, 196, 136)));
     }
 
-    // ---------------- Dibujo ----------------
-
     private static void Pompom(Vg v, bool isBlue, float t)
     {
         var col = isBlue ? Vg.Col(84, 142, 232) : Vg.Col(232, 74, 84);
@@ -335,7 +324,6 @@ internal sealed class CupsGame : SoloGame
         v.Ellipse(-2.8f, -3.2f, 2.7f, 2, Vg.Lighten(col, 0.65f));
     }
 
-    /// <summary>Dónde está cada vaso a mitad del movimiento, con su altura, tamaño e inclinación.</summary>
     private (Vector2 At, float Scale, float Tilt) CupAt(int cup)
     {
         var slot = slotOf[cup];
@@ -385,7 +373,6 @@ internal sealed class CupsGame : SoloGame
         return (home, 1.2f, 0);
     }
 
-    /// <summary>Lo levantado que está el vaso (0-1).</summary>
     private float LiftOf(int cup)
     {
         static float Up(float t, float up, float down, float end) => t < up ? 1 - MathF.Pow(1 - (t / up), 3) : t < down ? 1 : Math.Max(0, 1 - ((t - down) / Math.Max(0.01f, end - down)));
@@ -413,7 +400,6 @@ internal sealed class CupsGame : SoloGame
         Magician(v, t);
         Table(v, t);
 
-        // Los de detrás primero: el orden lo da la altura en la mesa.
         foreach (var cup in Enumerable.Range(0, Count).OrderBy(i => CupAt(i).At.Y))
         {
             var (at, size, tilt) = CupAt(cup);
@@ -532,13 +518,11 @@ internal sealed class CupsGame : SoloGame
         }
     }
 
-    /// <summary>Teatro: telón de terciopelo, focos, estrellas colgando, tarima y candilejas.</summary>
     private void Stage(Vg v, float t)
     {
         var w = W;
         GameArt.Grad(v, -20, -20, w + 20, 270, Vg.Col(52, 28, 78), Vg.Col(126, 62, 120));
 
-        // Paño de fondo con pliegues, luna y estrellas colgadas de hilos.
         for (var x = -10f; x < w + 20; x += 26)
         {
             v.Rect(x, -20, x + 11, 262, Vg.Col(255, 200, 255, 10));
@@ -560,18 +544,15 @@ internal sealed class CupsGame : SoloGame
         moon.Circle(-22, 14, 8, Vg.Col(244, 206, 116));
         moon.Circle(26, -20, 6, Vg.Col(244, 206, 116));
 
-        // Tarima.
         GameArt.Planks(v, w, 262, 340, 4, Vg.Col(176, 112, 72));
         v.Ellipse(w / 2, 292, w * 0.4f, 27, Vg.Col(255, 236, 180, 40));
 
-        // Focos.
         foreach (var s in stackalloc[] { -1, 1 })
         {
             var from = new Vector2((w / 2) + (s * w * 0.4f), 6);
             GameArt.Beam(v, from, new Vector2((w / 2) + (s * 14) + (MathF.Sin((t * 0.8f) + s) * 14), 292), 82, Vg.Col(255, 246, 200), 0.055f);
         }
 
-        // Telón a los lados y arriba, con su fleco dorado.
         var red = Vg.Col(188, 50, 70);
         var deep = Vg.Col(136, 30, 58);
         var line = Vg.Col(84, 20, 44);
@@ -650,7 +631,6 @@ internal sealed class CupsGame : SoloGame
         v.Ellipse(c - (half * 0.35f), TableY - 1, half * 0.36f, 3.4f, Vg.Col(255, 255, 255, 34));
     }
 
-    /// <summary>Tu moogle en primera fila y las candilejas.</summary>
     private void Audience(Vg v, float t)
     {
         for (var x = 26f; x < W - 80; x += 44)

@@ -8,12 +8,6 @@ using PocketMog.Localization;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Zoom de una escena (habitación o huerto) que sigue al moogle.
-/// La escena se dibuja normal y luego se amplían sus vértices, así vale para todo lo que se pinta en ella.
-/// Rueda del ratón sobre la escena o los botones + / − de la esquina. Donde se puede arrastrar (<see cref="CanDrag"/>),
-/// la vista se queda donde la deje el jugador y vuelve sola a seguir al moogle cuando pasa un rato sin hacer nada.
-/// </summary>
 public sealed unsafe class SceneZoom
 {
     public const float MaxZoom = 3.5f;
@@ -28,39 +22,30 @@ public sealed unsafe class SceneZoom
 
     public bool Zoomed => shown > 1.01f;
 
-    /// <summary>Botones + / − en la esquina (la ventana pequeña va solo con la rueda).</summary>
     public bool ShowControls { get; init; } = true;
 
-    /// <summary>El ratón estaba sobre la escena (la ventana no debe desplazarse con la rueda).</summary>
     public bool Hovered => hoveredFrame >= ImGui.GetFrameCount() - 1;
 
     private int hoveredFrame = -10;
 
-    /// <summary>Con zoom, la escena se mueve arrastrando con el botón izquierdo.</summary>
     public bool CanDrag { get; init; }
 
-    /// <summary>El jugador está arrastrando la vista ahora mismo.</summary>
     public bool Dragging => armed && moved;
 
-    /// <summary>Centro de la vista elegido a mano, en fracción de la escena (nulo = sigue al moogle).</summary>
     private Vector2? held;
     private Vector2 grab;
     private Vector2 grabCenter;
     private bool armed;
     private bool moved;
 
-    /// <summary>Segundos sin hacer nada tras los que la vista vuelve sola a seguir al moogle.</summary>
     private const float ReturnAfter = 7;
 
     private float idle;
 
-    /// <summary>La vista está volviendo al moogle: más despacio que cuando le sigue.</summary>
     private bool returning;
 
-    /// <summary>Ya ha arrastrado la vista alguna vez: no hace falta el cartel que lo explica.</summary>
     private static bool dragKnown;
 
-    /// <summary>Haciendo algo en las ventanas del moogle: pulsar, rueda, un menú abierto o el ratón moviéndose por la escena.</summary>
     private bool InUse()
     {
         var io = ImGui.GetIO();
@@ -71,7 +56,6 @@ public sealed unsafe class SceneZoom
         return io.WantCaptureMouse && (io.MouseWheel != 0 || ImGui.IsMouseDown(ImGuiMouseButton.Left) || ImGui.IsMouseDown(ImGuiMouseButton.Right));
     }
 
-    /// <summary>Vuelve a seguir al moogle.</summary>
     public void Follow()
     {
         returning |= held != null;
@@ -79,12 +63,6 @@ public sealed unsafe class SceneZoom
         armed = moved = false;
     }
 
-    /// <summary>
-    /// El clic izquierdo sobre la escena. Sin zoom cuenta al pulsar, como siempre; con zoom, al soltar sin haber arrastrado:
-    /// así mover la vista no planta ni cosecha nada. Se llama justo después del InvisibleButton.
-    /// </summary>
-    /// <param name="over">El ratón está sobre un botón de la escena: ese clic no es para ella.</param>
-    /// <param name="busy">Se está arrastrando otra cosa (un adorno) o jugando: la vista no se mueve.</param>
     public bool Click(bool pressed, bool active, bool released, bool over, bool busy)
     {
         var mouse = ImGui.GetMousePos();
@@ -123,13 +101,10 @@ public sealed unsafe class SceneZoom
         return released && !moved;
     }
 
-    /// <summary>Centro de la vista más cercano a <paramref name="center"/> que no enseña nada de fuera de la escena.</summary>
     private Vector2 Inside(Vector2 center) => Vector2.Clamp(center, new Vector2(0.5f / shown), new Vector2(1 - (0.5f / shown)));
 
-    /// <summary>Antes de dibujar la escena (justo después del InvisibleButton que la ocupa).</summary>
     public void Begin(ImDrawListPtr dl, Vector2 sceneMin, Vector2 sceneSize, bool hovered)
     {
-        // Si la escena cambia de sitio o de tamaño, la vista se queda en el mismo punto.
         if (topLeft != Vector2.Zero && size.X > 0 && size.Y > 0 && (min != sceneMin || size != sceneSize))
             topLeft = sceneMin + ((topLeft - min) / size * sceneSize);
         min = sceneMin;
@@ -153,7 +128,6 @@ public sealed unsafe class SceneZoom
         active = true;
     }
 
-    /// <summary>Después de dibujar: amplía todo lo dibujado desde <see cref="Begin"/> centrándolo en <paramref name="focus"/> (pantalla, sin zoom).</summary>
     public void End(ImDrawListPtr dl, Vector2 focus, float dt)
     {
         if (!active)
@@ -163,7 +137,6 @@ public sealed unsafe class SceneZoom
         if (MathF.Abs(shown - target) < 0.002f)
             shown = target;
 
-        // Ventana visible (en coordenadas sin zoom), centrada en el moogle (o donde la dejó el jugador) y sin salirse de la escena.
         var view = size / shown;
         if (held != null)
         {
@@ -192,10 +165,8 @@ public sealed unsafe class SceneZoom
             v[i].Pos = min + ((v[i].Pos - topLeft) * shown);
     }
 
-    /// <summary>Punto de pantalla → punto de la escena sin zoom (para saber qué hay bajo el ratón).</summary>
     public Vector2 ToScene(Vector2 screen) => Zoomed ? topLeft + ((screen - min) / shown) : screen;
 
-    /// <summary>Punto de la escena sin zoom → pantalla.</summary>
     public Vector2 ToScreen(Vector2 scene) => Zoomed ? min + ((scene - topLeft) * shown) : scene;
 
     public float Factor => Zoomed ? shown : 1;
@@ -209,10 +180,8 @@ public sealed unsafe class SceneZoom
         return new[] { new Vector2(x, y), new Vector2(x - (r * 2.3f), y), new Vector2(x - (r * 4.6f), y), new Vector2(x - (r * 6.9f), y) };
     }
 
-    /// <summary>Cuántos botones hay ahora: + y −; con zoom, también el de verla entera; y con la vista movida, el de seguir al moogle.</summary>
     private int ButtonCount => !Zoomed ? 2 : held == null ? 3 : 4;
 
-    /// <summary>El ratón está sobre los botones de zoom (la escena no debe tomar ese clic).</summary>
     public bool OverControls(Vector2 mouse)
     {
         if (!ShowControls)
@@ -228,7 +197,6 @@ public sealed unsafe class SceneZoom
         return false;
     }
 
-    /// <summary>Botones + / − / volver, abajo a la derecha. Se ven al pasar el ratón por la escena o con zoom puesto.</summary>
     public void DrawControls(ImDrawListPtr dl, bool hovered)
     {
         if (!ShowControls || !hovered && !Zoomed)
@@ -277,7 +245,6 @@ public sealed unsafe class SceneZoom
         }
     }
 
-    /// <summary>Al lado de los botones, mientras no lo haya probado: que se puede arrastrar. Si no cabe, no sale (también lo dice el botón de acercar).</summary>
     private void DragHint(ImDrawListPtr dl, float right, float y)
     {
         var s = ImGuiHelpers.GlobalScale;

@@ -5,11 +5,8 @@ using System.Numerics;
 
 namespace PocketMog.Pet;
 
-/// <summary>Los recados del día, los paquetes de correos y las historias de los vecinos.</summary>
 public sealed partial class TownSim
 {
-    // ---------------- Recados ----------------
-
     private static ErrandData MakeErrand(string neighbor, ErrandKind kind, Random r)
     {
         var others = OrderCatalog.Neighbors.Select(n => n.Id).Where(id => id != neighbor).OrderBy(_ => r.Next()).ToList();
@@ -76,19 +73,15 @@ public sealed partial class TownSim
         sim.Touch();
     }
 
-    /// <summary>Huellas que hay hasta el final del rastro y segundos que tarda en enfriarse un plato.</summary>
     private const int TrailSteps = 6;
     public const int HotSeconds = 100;
 
     private long Clock => new DateTimeOffset(sim.Now).ToUnixTimeSeconds();
 
-    /// <summary>Lo que le queda de calor a lo que lleva, de 0 a 1.</summary>
     public float Heat(ErrandData e) => Math.Clamp((e.Until - Clock) / (float)HotSeconds, 0, 1);
 
-    /// <summary>Un rastro: cada huella está a la vista de la anterior y nunca vuelve sobre sus pasos.</summary>
     private List<TownPoint> Trail(Random r)
     {
-        // Si se mete en un rincón, se prueba otro comienzo.
         var best = Tracks(r);
         for (var i = 0; i < 20 && best.Count < TrailSteps; i++)
         {
@@ -119,7 +112,6 @@ public sealed partial class TownSim
         return list;
     }
 
-    /// <summary>Detrás de árboles y arbustos del pueblo, repartidos.</summary>
     private static List<TownPoint> HidingPlaces(Random r)
     {
         var list = new List<TownPoint>();
@@ -136,10 +128,8 @@ public sealed partial class TownSim
         return list;
     }
 
-    /// <summary>A esta distancia pilla a quien está escondido.</summary>
     public const float HideReach = 64;
 
-    /// <summary>Arregla lo que está roto, si lleva lo que hace falta.</summary>
     public bool Fix(ErrandData e)
     {
         if (e.State != ErrandState.Active || e.Kind != ErrandKind.Repair || !Take(e.Item, e.Need))
@@ -152,7 +142,6 @@ public sealed partial class TownSim
         return true;
     }
 
-    /// <summary>Saca cosas del bolsillo, si hay bastantes.</summary>
     private bool Take(string item, int count)
     {
         var left = Data.Pocket.GetValueOrDefault(item) - count;
@@ -165,7 +154,6 @@ public sealed partial class TownSim
         return true;
     }
 
-    /// <summary>Recoge una de las cosas de un recado.</summary>
     public void PickErrand(ErrandData e, TownPoint spot)
     {
         if (e.State != ErrandState.Active || spot.Done)
@@ -174,7 +162,6 @@ public sealed partial class TownSim
         Advance(e);
     }
 
-    /// <summary>Casi alcanza al pollito: a la tercera se deja coger.</summary>
     public bool CatchChick(ErrandData e)
     {
         if (e.State != ErrandState.Active)
@@ -190,7 +177,6 @@ public sealed partial class TownSim
         sim.Touch();
     }
 
-    /// <summary>Lo que trae para este vecino de parte de otros. Se entrega aquí mismo y dice de quién venía y qué era.</summary>
     public List<(string From, string What)> Deliver(string neighbor)
     {
         EnsureDay();
@@ -242,7 +228,6 @@ public sealed partial class TownSim
         return list;
     }
 
-    /// <summary>Cierra un recado hecho y lo paga.</summary>
     public void FinishErrand(ErrandData e)
     {
         if (e.State != ErrandState.Ready)
@@ -255,11 +240,8 @@ public sealed partial class TownSim
         AddBond(e.Neighbor, TownCatalog.ErrandBond);
     }
 
-    // ---------------- Correos ----------------
-
     public int ParcelsLeft => Math.Max(0, TownCatalog.ParcelsPerDay - Data.ParcelsToday - Data.Parcels.Count);
 
-    /// <summary>Coge los paquetes que queden por repartir hoy, para vecinos distintos.</summary>
     public int TakeParcels()
     {
         EnsureDay();
@@ -271,9 +253,6 @@ public sealed partial class TownSim
         return n;
     }
 
-    // ---------------- Historias ----------------
-
-    /// <summary>Las historias que cuenta un vecino: la suya y la que comparte con otro.</summary>
     public static IEnumerable<string> TalesOf(string neighbor)
     {
         yield return neighbor;
@@ -287,7 +266,6 @@ public sealed partial class TownSim
             Data.Stories[tale] = s = new TownStory { Format = 1 };
         if (s.Format == 0)
         {
-            // De cuando cada capítulo era un solo encargo: sigue por ese mismo, con lo que ya llevara hecho.
             s.Format = 1;
             s.Step = s.Active ? TaleCatalog.Chapter(tale, s.Chapter).Legacy : 0;
         }
@@ -295,7 +273,6 @@ public sealed partial class TownSim
         return s;
     }
 
-    /// <summary>El paso por el que va una historia.</summary>
     public StepDef StepOf(string tale)
     {
         var s = StoryOf(tale);
@@ -305,7 +282,6 @@ public sealed partial class TownSim
 
     public bool StoryOver(string tale) => StoryOf(tale).Chapter > TaleCatalog.ChaptersOf(tale);
 
-    /// <summary>Le toca contar un capítulo nuevo.</summary>
     public bool StoryReady(string tale)
     {
         var s = StoryOf(tale);
@@ -314,7 +290,6 @@ public sealed partial class TownSim
         return TaleCatalog.Duo(tale) is { } d ? DuoOpen(d) : Hearts(tale) >= TownCatalog.HeartsFor(s.Chapter);
     }
 
-    /// <summary>Hay confianza con los dos para que cuenten lo suyo.</summary>
     public bool DuoOpen(DuoDef d) => Hearts(d.Owner) >= TaleCatalog.DuoHearts && Hearts(d.Other) >= TaleCatalog.DuoHearts;
 
     public void AcceptStory(string tale)
@@ -350,7 +325,6 @@ public sealed partial class TownSim
         sim.Touch();
     }
 
-    /// <summary>La historia en la que hay que ir a hablar con ese vecino (nulo: ninguna).</summary>
     public string? TaleFor(string neighbor)
         => Data.Stories.Where(x => x.Value.Active).Select(x => x.Key).FirstOrDefault(id => StepOf(id) is { Goal: StoryGoal.Talk } step && step.Who == neighbor && !StoryOf(id).Met.Contains(neighbor));
 
@@ -361,7 +335,6 @@ public sealed partial class TownSim
         sim.Touch();
     }
 
-    /// <summary>Lo que lleva y lo que hace falta del paso en marcha.</summary>
     public (int Got, int Need) StoryProgress(string tale)
     {
         if (StoryOver(tale))
@@ -379,7 +352,6 @@ public sealed partial class TownSim
         return (Math.Min(got, c.Need), c.Need);
     }
 
-    /// <summary>El paso está listo para seguir hablando con quien la cuenta (los rompecabezas y las preguntas se hacen con él).</summary>
     public bool StoryDone(string tale)
     {
         if (!StoryOver(tale) && StepOf(tale).Goal is StoryGoal.Order or StoryGoal.Riddle)
@@ -390,7 +362,6 @@ public sealed partial class TownSim
 
     public bool LastStep(string tale) => StoryOf(tale).Step >= TaleCatalog.Chapter(tale, StoryOf(tale).Chapter).Steps.Length - 1;
 
-    /// <summary>Pasa al paso siguiente. Falso si ya era el último: falta acabar el capítulo.</summary>
     public bool StoryNext(string tale)
     {
         var s = StoryOf(tale);
@@ -402,14 +373,12 @@ public sealed partial class TownSim
         return true;
     }
 
-    /// <summary>Entrega lo que pedía el paso, si pedía algo.</summary>
     private void Hand(string tale)
     {
         if (StepOf(tale) is { Goal: StoryGoal.Give } step)
             Take(step.What, step.Need);
     }
 
-    /// <summary>Acaba el capítulo, lo paga y se queda con lo que ha decidido. Devuelve cuál era.</summary>
     public int FinishStory(string tale, int pick = 0)
     {
         var s = StoryOf(tale);
@@ -443,7 +412,6 @@ public sealed partial class TownSim
         return chapter;
     }
 
-    /// <summary>Lo que trae una decisión.</summary>
     private void Reward(string what)
     {
         var cut = what.IndexOf(':');
@@ -470,7 +438,6 @@ public sealed partial class TownSim
         Tell(new TownNews("pick", null, 0, 0, n, kind));
     }
 
-    /// <summary>Contadores de la partida que miran las historias y los contratos.</summary>
     public long Counter(string what)
     {
         var p = sim.Profile;
@@ -497,7 +464,6 @@ public sealed partial class TownSim
         };
     }
 
-    /// <summary>Ya no puede subir más (todo donado, todas las obras hechas...): el capítulo se da por cumplido.</summary>
     private bool Spent(string what) => what switch
     {
         "works" => Data.Works.Count >= TownCatalog.Works.Length,
@@ -505,8 +471,6 @@ public sealed partial class TownSim
         "sets" => Data.Sets.Count >= MuseumCatalog.Sets.Length,
         _ => false,
     };
-
-    // ---------------- El contrato de Mogtaro ----------------
 
     public (string What, int Need) Contract
     {
@@ -542,7 +506,6 @@ public sealed partial class TownSim
         var d = Data;
         d.ContractOn = false;
 
-        // El de hoy ya está hecho, aunque se cogiera otro día.
         d.ContractDay = DailyCatalog.GameDay(sim.Now);
         d.Contracts++;
         d.Shards += TownCatalog.ContractShards;

@@ -6,10 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Tenis visto de lado contra un bot, a dos juegos. El moogle corre hacia el ratón; el clic golpea y el clic derecho hace una dejada.
-/// Cuanto más centrada llega la pelota, mejor sale el golpe; tres golpes perfectos cargan el «golpe kupo».
-/// </summary>
 internal sealed class TennisGame : SoloGame
 {
     private const float Ground = 270, Gravity = 430, NetTop = 38, Ball = 5, Reach = 38, K = 0.66f;
@@ -53,10 +49,8 @@ internal sealed class TennisGame : SoloGame
 
     private enum Phase
     {
-        /// <summary>El que saca tiene la pelota en la mano.</summary>
         Serve,
 
-        /// <summary>La pelota está en el aire, lista para sacar.</summary>
         Toss,
         Play,
         Point,
@@ -92,10 +86,7 @@ internal sealed class TennisGame : SoloGame
 
     private float RunBot => H.By(135f, 156f, 176f) * Math.Clamp(W / 440, 0.85f, 1.3f);
 
-    /// <summary>Dónde está la pelota y si viene hacia el jugador, para las pruebas.</summary>
     public (Vector2 Ball, Vector2 Speed, bool ToMe, bool Serving, bool Tossed, int Bounces, float MyX) Look => (ball, speed, toMe, phase == Phase.Serve && mineServe, phase == Phase.Toss && mineServe, bounces, me.X);
-
-    // ---------------- Reglas ----------------
 
     private void Ready()
     {
@@ -122,7 +113,6 @@ internal sealed class TennisGame : SoloGame
         bot.Swing += dt;
         me.Armed = Math.Max(0, me.Armed - dt);
 
-        // El que saca se queda en el fondo hasta golpear.
         var serving = phase is Phase.Serve or Phase.Toss;
         Run(me, serving && mineServe ? 46 : Math.Clamp(mouse, 20, Net - 24), RunMe, dt);
         Run(bot, botGoal, RunBot, dt);
@@ -153,7 +143,6 @@ internal sealed class TennisGame : SoloGame
 
         if (input.Click || input.Space || input.RightClick)
         {
-            // Se puede pulsar un pelín antes de que llegue.
             me.Armed = 0.2f;
             me.Drop = input.RightClick;
             if (me.Swing > 0.3f && !toMe)
@@ -187,7 +176,6 @@ internal sealed class TennisGame : SoloGame
         var hit = mineServe ? (input.Click || input.Space) && speed.Y > -170 : speed.Y > H.By(60f, 30f, 10f);
         if (hit)
         {
-            // Arriba del todo es donde mejor se pega.
             quality = Math.Clamp(1 - (MathF.Abs(speed.Y) / 190), 0.05f, 1);
             if (!mineServe)
                 quality = H.Dice(H.By(0.2f, 0.4f, 0.6f), 1);
@@ -205,7 +193,6 @@ internal sealed class TennisGame : SoloGame
         if (ball.Y < Ground - 26 || speed.Y < 0)
             return;
 
-        // Se le ha caído: una segunda oportunidad.
         if (mineServe && faults++ == 0)
         {
             Fx.Say(ball + new Vector2(0, -40), T("tennis2.fault"), Vg.Col(255, 190, 150));
@@ -217,7 +204,6 @@ internal sealed class TennisGame : SoloGame
         Score(!mineServe);
     }
 
-    /// <summary>Lanza la pelota para que bote en <paramref name="x"/>, con la altura justa para pasar la red.</summary>
     private void Strike(bool mine, float x, float time)
     {
         toMe = mine;
@@ -238,7 +224,6 @@ internal sealed class TennisGame : SoloGame
         H.Sound(SoundCue.Click);
         if (!mine)
         {
-            // El bot tarda un poco en reaccionar y a veces calcula mal.
             botThink = H.By(0.42f, 0.28f, 0.16f) + H.Dice(0, 0.1f);
             var hard = (quality * 0.2f) + (super ? 0.35f : 0) + (Math.Min(rally, 20) * 0.006f);
             botMiss = H.Chance(H.By(0.27f, 0.21f, 0.17f) + (hard * H.By(0.8f, 0.5f, 0.32f)));
@@ -261,7 +246,6 @@ internal sealed class TennisGame : SoloGame
         longest = Math.Max(longest, rally);
         if (quality < 0.16f && H.Chance(0.4))
         {
-            // Le da con el marco: se queda en la red.
             Fx.Say(ball + new Vector2(0, -24), T("tennis2.frame"), Vg.Col(255, 170, 150));
             speed = new Vector2((Net - ball.X) * 1.6f, -110);
             toMe = false;
@@ -310,7 +294,6 @@ internal sealed class TennisGame : SoloGame
         if (botThink > 0)
             return;
 
-        // Va a donde caerá la pelota después de botar.
         var land = Landing();
         botGoal = Math.Clamp(land, Net + 24, W - 18);
         var ready = ball.X > Net + 18 && InReach(bot.X) && (bounces == 1 ? speed.Y > -40 || ball.X > bot.X : ball.Y < Ground - 60 && quality < 0.4f && H.Hard);
@@ -358,7 +341,6 @@ internal sealed class TennisGame : SoloGame
         if (trail.Count > 14)
             trail.RemoveAt(0);
 
-        // La red.
         if ((before - Net) * (ball.X - Net) <= 0 && ball.Y > Ground - NetTop && before != ball.X)
         {
             speed = new Vector2(-speed.X * 0.14f, speed.Y * 0.3f);
@@ -370,7 +352,6 @@ internal sealed class TennisGame : SoloGame
 
         if (ball.Y < Ground - Ball)
         {
-            // Se ha ido muy lejos sin que nadie llegue.
             if (live && (ball.X < -40 || ball.X > W + 40))
                 Score(!toMe);
             return;
@@ -462,8 +443,6 @@ internal sealed class TennisGame : SoloGame
         MogPainter.Draw(v.At(new Vector2(0, 26), 0, 0.42f), look with { Hat = "hat_none", Busy = true }, p, 0);
     }
 
-    // ---------------- Dibujo ----------------
-
     public override void Draw(Vg v, float t)
     {
         Court(v, t);
@@ -471,7 +450,6 @@ internal sealed class TennisGame : SoloGame
         Player(v, bot, Rival.Profile.Look, true, t);
         NetPost(v);
 
-        // Estela y pelota.
         for (var i = 0; i < trail.Count; i++)
         {
             var a = (i + 1f) / trail.Count;
@@ -481,7 +459,6 @@ internal sealed class TennisGame : SoloGame
         v.Ellipse(ball.X, Ground + 3, 6 * Math.Clamp(1 - ((Ground - ball.Y) / 260), 0.3f, 1), 1.8f, Vg.Col(60, 24, 14, 90));
         GameProps.TennisBall(v.At(ball), turn);
 
-        // Donde va a botar, para saber a dónde correr.
         if (phase == Phase.Play && toMe && bounces == 0 && speed.X != 0)
         {
             var h = Ground - Ball - ball.Y;
@@ -525,7 +502,6 @@ internal sealed class TennisGame : SoloGame
             p.Mouth = s.Swing < 0.25f ? Mouth.Shout : Mouth.Smile;
         }
 
-        // La raqueta va en la mano que da a la red.
         var hit = Math.Clamp(s.Swing / 0.24f, 0, 1);
         var active = s.Swing < 0.42f && !over;
         var tossing = phase == Phase.Toss && (mineServe != right);
@@ -542,7 +518,6 @@ internal sealed class TennisGame : SoloGame
             (hand, angle) = (new Vector2(20, -78), -1.1f);
         }
 
-        // Dibujado mirando a la derecha y, para el rival, como en un espejo.
         (p.ReachL, p.ReachR, p.Free) = (1, 1, true);
         p.HandR = hand;
         p.HandL = tossing ? new Vector2(-6, -88) : new Vector2(-25, -34);
@@ -574,7 +549,6 @@ internal sealed class TennisGame : SoloGame
         TacklePainter.Fist(m, look, hands.Right, hands.R, t);
     }
 
-    /// <summary>Raqueta con el mango en la mano (origen) y las cuerdas hacia arriba.</summary>
     internal static void Racket(Vg v, uint col)
     {
         var line = MogPainter.Line;
@@ -613,7 +587,6 @@ internal sealed class TennisGame : SoloGame
             v.Line(x - 3, y, x + 3, y, Vg.Col(170, 158, 150), 1);
     }
 
-    /// <summary>Estadio al sol: gradas con moogles, marcador, árboles, vallas y pista de tierra batida.</summary>
     private void Court(Vg v, float t)
     {
         var w = W;
@@ -629,7 +602,6 @@ internal sealed class TennisGame : SoloGame
             ScenePainter.Foliage(v, x, 120, r * 1.2f, Vg.Col(98, 168, 102), i, t);
         }
 
-        // Gradas: dos filas de público que salta con los puntos.
         var party = cheerMe > 0 || cheerBot > 0 || Outcome != null;
         for (var row = 0; row < 2; row++)
         {
@@ -648,7 +620,6 @@ internal sealed class TennisGame : SoloGame
             }
         }
 
-        // Valla con anuncios.
         v.Rect(-sp, 210, w + sp, 240, Vg.Col(62, 122, 104), Vg.Col(34, 70, 66), 1.8f);
         v.Line(-sp, 213, w + sp, 213, Vg.Col(120, 184, 156), 1.4f);
         for (var i = 0; i < (w / 92) + 1; i++)
@@ -664,7 +635,6 @@ internal sealed class TennisGame : SoloGame
                 v.Star(x + (s * 20), 226, 4, Vg.Col(255, 255, 255, 220));
         }
 
-        // Tierra batida con sus líneas.
         GameArt.Grad(v, -sp, 240, w + sp, 342, Vg.Col(226, 138, 92), Vg.Col(192, 98, 66));
         v.Rect(-sp, 240, w + sp, 243, Vg.Col(150, 76, 58));
         for (var i = 0; i < 46; i++)

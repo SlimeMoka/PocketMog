@@ -67,7 +67,6 @@ public enum Tuft
     Leaf,
 }
 
-/// <summary>La cara que eliges al crear el moogle. Los colores son índices de paletas.</summary>
 public sealed class FaceData
 {
     public EyeStyle Eyes { get; set; } = EyeStyle.Classic;
@@ -80,13 +79,10 @@ public sealed class FaceData
 
     public Tuft Tuft { get; set; } = Tuft.None;
 
-    /// <summary>Color de ojos (0 = oscuro de siempre).</summary>
     public int EyeColor { get; set; }
 
-    /// <summary>Color de nariz (0 = roja de siempre).</summary>
     public int NoseColor { get; set; }
 
-    /// <summary>Color de mofletes (0 = rosa de siempre; el último = sin mofletes).</summary>
     public int BlushColor { get; set; }
 
     public const int EyeColors = 6;

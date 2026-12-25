@@ -11,7 +11,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El rato de mimos: de cerca, se le acaricia frotando con la mano, se le quitan las pajas con el cepillo y se le da una manzana.</summary>
 public sealed partial class FarmView
 {
     private enum CareTool
@@ -62,7 +61,6 @@ public sealed partial class FarmView
             face = MathF.Sign(c.At.X - at.X);
         c.Face = -face;
 
-        // Se pone a un lado, sin taparlo.
         var room = RanchPainter.BeastHalf(c.Data.Kind) + 50;
         at = BarnMap.Nearest(c.At + new Vector2(c.Face * room, 12), Stalls);
         if (MathF.Abs(at.X - c.At.X) < room - 6)
@@ -78,7 +76,6 @@ public sealed partial class FarmView
         var (half, high) = (RanchPainter.BeastHalf(c.Data.Kind), RanchPainter.BeastHeight(c.Data.Kind));
         for (var i = 0; i < Straws; i++)
         {
-            // Repartidas por el lomo y el costado.
             var a = (i + (rng.NextSingle() * 0.7f)) * MathF.Tau / Straws;
             var r = 0.35f + (rng.NextSingle() * 0.5f);
             tufts.Add(new Tuft { At = new Vector2(MathF.Cos(a) * half * 0.72f * r, (-high * 0.44f) + (MathF.Sin(a) * high * 0.25f * r)), Turn = rng.NextSingle() * 3 });
@@ -93,7 +90,6 @@ public sealed partial class FarmView
         target = null;
     }
 
-    /// <summary>El sitio donde más le gusta hoy, en su propio dibujo (mirando a la derecha).</summary>
     private Vector2 Sweet(Critter c)
     {
         var seed = c.Data.Id * 7;
@@ -134,7 +130,6 @@ public sealed partial class FarmView
             var sweet = Vector2.Distance(p, Sweet(c)) < 15;
             purr = 0.35f;
 
-            // Mientras se le acaricia, se le oye a gusto; en su sitio preferido, más.
             if (strokeIn <= 0)
             {
                 strokeIn = sweet ? 1 : 1.5f;
@@ -204,7 +199,6 @@ public sealed partial class FarmView
             careTool = Farm.PettedToday(c.Data) ? CareTool.Brush : CareTool.Hand;
     }
 
-    /// <summary>Se acerca al animal durante el rato de mimos.</summary>
     private TownCam CareCam(TownCam from, float width)
     {
         if (careZoom <= 0.001f)
@@ -218,7 +212,6 @@ public sealed partial class FarmView
         var a = careEye - new Vector2(view.X / 2, view.Y * 0.69f);
         a = new Vector2(Math.Clamp(a.X, 0, MathF.Max(0, width - view.X)), Math.Clamp(a.Y, 0, BarnMap.Height - view.Y));
 
-        // Entre las dos cámaras el centro viaja recto en pantalla.
         var w = near <= from.Scale ? 1 : (1 - MathF.Pow(from.Scale / near, k)) / (1 - (from.Scale / near));
         return new TownCam(from.Min, from.Size, Vector2.Lerp(from.At, a, Math.Clamp(w, 0, 1)), scale);
     }
@@ -241,7 +234,6 @@ public sealed partial class FarmView
         var s = ImGuiHelpers.GlobalScale;
         var line = ImGui.GetTextLineHeight();
 
-        // Arriba: nombre, cariño y lo que falta por hacer, cada barra con su nombre encima.
         var name = c.Data.Name;
         var pet = Farm.PettedToday(c.Data) ? 1 : Math.Clamp(rub, 0, 1);
         var left = tufts.Count(f => f.Off == null);
@@ -294,7 +286,6 @@ public sealed partial class FarmView
         for (var i = 0; i < lines.Count; i++)
             dl.AddText(new Vector2(min.X + ((size.X - ImGui.CalcTextSize(lines[i]).X) / 2), ty + (i * line)), Vg.Col(255, 246, 220), lines[i]);
 
-        // Lo que se lleva en la mano, en el sitio del puntero.
         if (overHud || !hoveredNow)
             return;
         ImGui.SetMouseCursor(ImGuiMouseCursor.None);
@@ -314,7 +305,6 @@ public sealed partial class FarmView
         }
     }
 
-    /// <summary>La manita del moogle, con sus almohadillas.</summary>
     private void Paw(Vg v)
     {
         var fur = MogPainter.FurColors(Look().Fur, t).Fur;
@@ -328,7 +318,6 @@ public sealed partial class FarmView
             v.Circle(x, y, 2.3f, Vg.Col(255, 172, 186));
     }
 
-    /// <summary>Pajas enganchadas en el pelo, y la manzana que se come.</summary>
     private void DrawCareOn(Vg v, Critter c)
     {
         foreach (var f in tufts)
@@ -342,7 +331,6 @@ public sealed partial class FarmView
             }
 
             var o = v.At(p, f.Turn + ((1 - fade1) * 4), 0.68f);
-            // Un manojito de pajas casi paralelas.
             foreach (var ink in new[] { true, false })
             {
                 foreach (var (y, a, r) in new[] { (-1.6f, 0.12f, 5.6f), (0.2f, -0.16f, 7f), (1.8f, 0.05f, 5f) })

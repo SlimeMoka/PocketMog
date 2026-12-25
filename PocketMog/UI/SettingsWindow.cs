@@ -12,7 +12,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Ventana de ajustes (se abre con el engranaje): general, ventana pequeña, voz y sonido, habla y datos.</summary>
 public sealed class SettingsWindow : Window
 {
     private static readonly (FontAwesomeIcon, string)[] TabKeys =
@@ -51,7 +50,6 @@ public sealed class SettingsWindow : Window
 
     public override void OnOpen() => renameBuffer = Sim.Pet.Name;
 
-    /// <summary>Solo con el personaje dentro del juego.</summary>
     public override bool DrawConditions() => Plugin.InGame;
 
     public override void PreDraw()
@@ -92,7 +90,6 @@ public sealed class SettingsWindow : Window
     }
 
 
-    /// <summary>Lo más buscado, siempre arriba: quitar el sonido y los mensajes del moogle de un clic.</summary>
     private void QuickToggles()
     {
         var changed = false;
@@ -115,7 +112,6 @@ public sealed class SettingsWindow : Window
         ImGui.Spacing();
     }
 
-    /// <summary>Siguiente interruptor rápido en la misma línea, o en la de abajo si no cabe.</summary>
     private static void NextToggle(string key)
     {
         ImGui.SameLine(0, 24 * S);
@@ -224,12 +220,9 @@ public sealed class SettingsWindow : Window
         return changed;
     }
 
-    // ---------------- Copias de seguridad ----------------
-
     private System.Collections.Generic.List<Game.SaveStore.Backup>? backups;
     private double backupsAt;
 
-    /// <summary>Copias del moogle de este personaje, para recuperarlo si algo sale mal (por ejemplo, al cambiar de versión).</summary>
     private void DrawBackups()
     {
         Section(Loc.T("set.backups"), FontAwesomeIcon.LifeRing);
@@ -439,7 +432,6 @@ public sealed class SettingsWindow : Window
             ImGui.TextWrapped(Loc.T("set.newegg.desc", Sim.Pet.Name));
             if (Sim.Adventure.Away)
             {
-                // De aventura no: el huevo nuevo heredaría el viaje.
                 newEggStep = 0;
                 ImGui.TextColored(Dim, Loc.T("set.newegg_away", Sim.Pet.Name));
             }
@@ -477,7 +469,6 @@ public sealed class SettingsWindow : Window
         }
         else
         {
-            // Triple confirmación, como en el Blackjack.
             ImGui.TextColored(Bad, Loc.T("set.confirm" + resetStep));
             using (ImRaii.PushColor(ImGuiCol.Button, new Vector4(0.55f, 0.15f, 0.15f, 1)))
             {

@@ -4,12 +4,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Las cosechas (37, cada una con su dibujo) y los sobres de semillas.</summary>
 public static partial class GardenPainter
 {
-    // ---------------- Piezas ----------------
-
-    /// <summary>Forma blanda con volumen: contorno suavizado, sombra abajo a la derecha y color encima.</summary>
     internal static void Skin(Vg v, uint col, float thick, params Vector2[] pts)
     {
         var mid = Vector2.Zero;
@@ -29,7 +25,6 @@ public static partial class GardenPainter
             v.Ellipse(x + (rx * 0.5f), y + (ry * 1.5f), MathF.Min(rx, ry) * 0.36f, MathF.Min(rx, ry) * 0.36f, col);
     }
 
-    /// <summary>Hoja de helecho: un tallo con pares de hojitas (zanahoria, hierbas).</summary>
     internal static void Frond(Vg v, float x, float y, float len, float angle, uint col, int pairs = 4)
     {
         var (s, c) = MathF.SinCos(angle);
@@ -51,7 +46,6 @@ public static partial class GardenPainter
         v.Line(x, y, tip.X, tip.Y, Vg.Darken(col, 0.16f), 0.8f);
     }
 
-    /// <summary>Penacho de hojas anchas con tallo (rábanos, nabos, remolachas).</summary>
     internal static void TopLeaves(Vg v, float x, float y, float len, uint leaf, uint stalk, int n = 3, float spread = 0.5f)
     {
         for (var i = 0; i < n; i++)
@@ -66,7 +60,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Rabito con hojita de una fruta.</summary>
     internal static void Stem(Vg v, float x, float y, uint leaf, float k = 1)
     {
         v.Curve(x, y, x, y - (3 * k), x + (1.4f * k), y - (4.6f * k), L, 2.6f * k);
@@ -74,7 +67,6 @@ public static partial class GardenPainter
         Sprig(v, x + (0.6f * k), y - (2.6f * k), 8.4f * k, -0.4f, leaf);
     }
 
-    /// <summary>Estrellita de hojas de encima de un tomate o una fresa.</summary>
     internal static void Calyx(Vg v, float x, float y, float r, uint leaf, int n = 5, float flat = 0.62f)
     {
         for (var i = 0; i < n; i++)
@@ -87,14 +79,12 @@ public static partial class GardenPainter
         v.Curve(x, y, x - 0.3f, y - (r * 0.5f), x + (r * 0.24f), y - (r * 0.86f), Vg.Darken(leaf, 0.1f), r * 0.17f);
     }
 
-    /// <summary>Raicillas de un bulbo.</summary>
     internal static void Rootlets(Vg v, float x, float y, uint col)
     {
         for (var i = -2; i <= 2; i++)
             v.Curve(x + (i * 0.9f), y, x + (i * 1.3f), y + 1.6f, x + (i * 1.9f), y + 3 - (MathF.Abs(i) * 0.4f), Vg.Mix(L, col, 0.45f), 0.9f);
     }
 
-    /// <summary>Calabaza de gajos con su rabo; también sirve para la dorada.</summary>
     private static void Pumpkin(Vg v, float x, float y, float r, uint col, uint leaf)
     {
         v.Ellipse(x, y, r * 1.12f, r * 0.86f, L);
@@ -113,7 +103,6 @@ public static partial class GardenPainter
         v.Curve(x + (r * 0.14f), y - (r * 0.8f), x + (r * 0.7f), y - (r * 1.2f), x + (r * 0.76f), y - (r * 0.8f), Vg.Darken(leaf, 0.1f), r * 0.07f);
     }
 
-    /// <summary>Seta con laminillas; <paramref name="spots"/> = motas del sombrero (0 círculos, 1 estrellas).</summary>
     internal static void Shroom(Vg v, float x, float y, float h, float w, uint cap, int spots, bool face)
     {
         Skin(v, Vg.Col(252, 242, 222), 1.1f, new(x - (w * 0.3f), y), new(x - (w * 0.24f), y - (h * 0.5f)), new(x - (w * 0.2f), y - h), new(x + (w * 0.2f), y - h), new(x + (w * 0.24f), y - (h * 0.5f)), new(x + (w * 0.3f), y), new(x, y + (h * 0.08f)));
@@ -145,12 +134,10 @@ public static partial class GardenPainter
         v.Ellipse(x + (w * 0.17f), y - (h * 0.44f), w * 0.05f, w * 0.03f, Vg.Col(255, 170, 170));
     }
 
-    /// <summary>Ramillete de uvas o bayas redondas con brillo.</summary>
     internal static void Berry(Vg v, float x, float y, float r, uint col)
     {
         v.Circle(x, y, r, Vg.Darken(col, 0.06f), L, MathF.Max(0.7f, r * 0.22f));
 
-        // La luz que atraviesa la fruta por abajo y el reflejo de arriba.
         v.Soft(x + (r * 0.3f), y + (r * 0.4f), r * 0.6f, r * 0.42f, Vg.Lighten(col, 0.42f), 0.5f);
         v.Soft(x - (r * 0.34f), y - (r * 0.38f), r * 0.5f, r * 0.4f, Vg.Lighten(col, 0.85f), 0.55f);
         Gloss(v, x - (r * 0.36f), y - (r * 0.42f), r * 0.24f, r * 0.17f, Vg.Col(255, 255, 255, 240));
@@ -160,9 +147,6 @@ public static partial class GardenPainter
 
     internal static float Twinkle(float t, float seed) => MathF.Max(0, MathF.Sin((t * 3) + seed));
 
-    // ---------------- Cosechas ----------------
-
-    /// <summary>La cosecha de un cultivo, en un cuadro de -16 a 16.</summary>
     public static void Produce(Vg v, string id, float t)
     {
         var (fruit, leaf) = ColorsOf(id);
@@ -184,7 +168,6 @@ public static partial class GardenPainter
                 Skin(v, fruit, 1.4f, new(-3.6f, -6), new(0, -7.6f), new(3.6f, -6), new(6, 0), new(8.6f, 6), new(6, 12.4f), new(0, 14.4f), new(-6.4f, 12), new(-8.4f, 5.6f), new(-5.6f, 0));
                 Gloss(v, -4, 3, 1.5f, 4.4f, Vg.WithAlpha(Vg.Lighten(fruit, 0.65f), 0.9f));
                 Gloss(v, -2.4f, 9.4f, 0.8f, 1, Vg.WithAlpha(Vg.Lighten(fruit, 0.65f), 0.9f));
-                // El tallo hace de sombrero de mago.
                 MogPainter.Horn(v, new Vector2(-7, -4), new Vector2(-3, -7), new Vector2(3.6f, -15.4f), new Vector2(4, -8), new Vector2(7, -4), leaf, L, 1.2f);
                 for (var i = -1; i <= 1; i++)
                     MogPainter.Feather(v, new Vector2(i * 3, -5.4f), new Vector2(i * 6, 0.8f - (MathF.Abs(i) * 1.6f)), 1.7f, i == 0 ? Vg.Lighten(leaf, 0.16f) : leaf, L, 0.9f);
@@ -198,7 +181,6 @@ public static partial class GardenPainter
                 Skin(v, fruit, 1.4f, new(0, -7), new(6, -8), new(11, -2), new(10, 6), new(4, 11.6f), new(-4, 11.6f), new(-10, 6), new(-11, -2), new(-6, -8));
                 Crease(v, 0, -6.6f, 3.6f, 2, 0.6f, 11, Vg.WithAlpha(deep, 0.75f), 1.1f);
                 Gloss(v, -6, -1.6f, 1.8f, 3.4f);
-                // Alitas de hada.
                 var fl = MathF.Sin(t * 5) * 0.12f;
                 foreach (var s in new[] { -1, 1 })
                 {
@@ -241,7 +223,6 @@ public static partial class GardenPainter
                 foreach (var k in new[] { -0.8f, -0.36f, 0.36f, 0.8f })
                     v.Curve(k * 2.6f, -6, k * 13, 3, k * 3, 12, Vg.WithAlpha(k < 0 ? Vg.Lighten(fruit, 0.4f) : deep, 0.8f), 1);
                 Gloss(v, -5.6f, 1, 1.6f, 3.4f);
-                // Adornos de oro de Thavnair.
                 v.Curve(-10.6f, 5, 0, 9.4f, 10.6f, 5, L, 2.8f);
                 v.Curve(-10.4f, 5, 0, 9.3f, 10.4f, 5, Craft.Gold, 1.5f);
                 for (var i = -1; i <= 1; i++)
@@ -258,7 +239,6 @@ public static partial class GardenPainter
                     v.Ellipse(x, y + 0.2f, 0.5f, 0.8f, Vg.Col(255, 232, 130));
                 }
 
-                // Miel que le resbala por encima.
                 Skin(v, Vg.Col(255, 200, 84), 1.1f, new(-9.4f, -4), new(-5, -8), new(5, -8), new(9.4f, -4), new(7.6f, -2), new(6, 1.4f), new(4, -2.4f), new(1, -2.6f), new(-1.4f, 3), new(-3.4f, -2), new(-6.4f, -2.4f), new(-8, 0));
                 Gloss(v, -5.6f, -5.4f, 2, 0.9f);
                 Gloss(v, -1.5f, 0.6f, 0.4f, 1);
@@ -289,7 +269,6 @@ public static partial class GardenPainter
 
                 VineLeaf(v, -4.6f, -9, 5.6f, leaf, -0.4f);
                 v.Curve(2, -10, 7, -12, 7.6f, -8.6f, Vg.Darken(leaf, 0.1f), 0.9f);
-                // Coronita real.
                 v.Poly(new Vector2[] { new(3.6f, -10.4f), new(3, -15), new(5.4f, -12.8f), new(7.2f, -16), new(9, -12.8f), new(11.4f, -15), new(10.8f, -10.4f) }, Craft.Gold, L, 1);
                 v.Circle(7.2f, -12, 0.8f, Vg.Col(236, 96, 120));
                 break;
@@ -299,7 +278,6 @@ public static partial class GardenPainter
                 var glow = 0.5f + (0.5f * MathF.Sin(t * 2.5f));
                 var line = Vg.Mix(Vg.Col(90, 200, 210), Vg.Col(214, 255, 250), glow);
                 ScenePainter.Orb(v, 0, 2.6f, 12, 11.4f, Vg.Col(84, 156, 166), 1.4f, L);
-                // Circuitos alaganos que se encienden.
                 foreach (var pts in new[]
                 {
                     new Vector2[] { new(-11, 1), new(-6, 1), new(-4, 4), new(2, 4), new(4.6f, 1), new(11, 1) },
@@ -419,7 +397,6 @@ public static partial class GardenPainter
                 foreach (var (x, y) in new[] { (0f, -3f), (-6f, 5f), (6f, 5.6f) })
                 {
                     ScenePainter.Orb(v, x, y, 5.9f, 5.9f, fruit, 1.3f, L);
-                    // Media luna brillante en cada baya.
                     v.Circle(x + 0.6f, y + 0.6f, 2.9f, Vg.Col(255, 246, 196));
                     v.Circle(x + 1.9f, y - 0.2f, 2.6f, Vg.Lighten(fruit, 0.04f));
                     Gloss(v, x - 2.4f, y - 2.8f, 1.1f, 0.8f);
@@ -468,7 +445,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Carita de mandrágora (ojos grandes y boca abierta).</summary>
     private static void Face(Vg v, float x, float y, float k, bool blink)
     {
         foreach (var s in new[] { -1, 1 })
@@ -488,7 +464,6 @@ public static partial class GardenPainter
         v.Ellipse(x, y + (3.7f * k), 1 * k, 0.6f * k, Vg.Col(250, 140, 140));
     }
 
-    /// <summary>Copito de escarcha.</summary>
     private static void Frost(Vg v, float x, float y, float r, uint col)
     {
         if (Vg.Fine)
@@ -510,7 +485,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Hoja de parra de cinco picos.</summary>
     private static void VineLeaf(Vg v, float x, float y, float r, uint col, float turn)
     {
         Span<Vector2> p = stackalloc Vector2[11];
@@ -531,9 +505,6 @@ public static partial class GardenPainter
         }
     }
 
-    // ---------------- Sobres ----------------
-
-    /// <summary>Un sobre de semillas con el dibujo del cultivo.</summary>
     public static void SeedPacket(Vg v, string id, float t)
     {
         var (fruit, leaf) = ColorsOf(id);
@@ -543,7 +514,6 @@ public static partial class GardenPainter
         Craft.Round(v, -11, -14, 11, 15, 1.4f, Vg.Darken(paper, 0.12f), L, 1.4f);
         Craft.Round(v, -10.2f, -13.2f, 9.6f, 13.8f, 1.2f, paper);
 
-        // Solapa con dientes, ventanita con cielo y tierra, y cenefa.
         Span<Vector2> flap = stackalloc Vector2[13];
         flap[0] = new Vector2(-11, -14);
         flap[1] = new Vector2(11, -14);
@@ -556,7 +526,6 @@ public static partial class GardenPainter
         v.Arc(0, 2.6f, 7.6f, 7.6f, 3.4f, 5.2f, Craft.White, 0.9f);
         Produce(v.At(new Vector2(0, 2.8f), 0, 0.5f), id, t);
 
-        // Semillitas abajo.
         foreach (var x in new[] { -7.4f, 7.4f })
             Sprig(v, x, 13, 4, x < 0 ? -0.9f : -2.2f, leaf);
         for (var i = -1; i <= 1; i++)

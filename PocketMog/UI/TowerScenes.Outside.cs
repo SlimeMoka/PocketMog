@@ -4,16 +4,13 @@ using PocketMog.UI.Games;
 
 namespace PocketMog.UI;
 
-/// <summary>La torre vista desde fuera, con una franja por cada tramo: las que ya ha superado tienen las ventanas encendidas.</summary>
 internal static partial class TowerScenes
 {
-    /// <summary>Color de cada tramo, de abajo arriba.</summary>
     public static readonly uint[] Bands =
     {
         C(134, 170, 118), C(166, 108, 92), C(204, 152, 88), C(120, 190, 158), C(92, 138, 186), C(194, 96, 74), C(166, 212, 240), C(140, 94, 160), C(244, 226, 214), C(104, 90, 176),
     };
 
-    /// <summary>Tejadillo de tejas, recortado como un lazo.</summary>
     private static void Eave(Vg v, float x, float y, float half, uint col, uint line)
     {
         v.Fan(new Vector2(x, y), new Vector2[] { new(x - half + 6, y - 7), new(x + half - 6, y - 7), new(x + half + 6, y + 3), new(x - half - 6, y + 3) }, col, line, 1.4f);
@@ -28,8 +25,6 @@ internal static partial class TowerScenes
         v.Line(x - half + 4, y - 5.4f, x + half - 4, y - 5.4f, Vg.WithAlpha(Vg.Lighten(col, 0.6f), 0.7f), 1.3f);
     }
 
-    /// <param name="cleared">Tramos superados (0 a 10).</param>
-    /// <param name="hour">Hora de Eorzea, para el cielo.</param>
     public static void Outside(Vg v, float w, float t, int cleared, float hour)
     {
         var (day, _) = ScenePainter.LightAt(hour);
@@ -51,7 +46,6 @@ internal static partial class TowerScenes
         for (var i = 0; i < 5; i++)
             GameArt.Cloud(v, (((i * w * 0.24f) + (t * (3 + i))) % (w + 160)) - 80, 40 + (i * 37 % 110), 0.8f + (i % 3 * 0.2f), cloud, Vg.Darken(cloud, 0.12f), 0);
 
-        // Colinas y bosque.
         var far = Vg.Mix(C(150, 196, 170), C(64, 72, 112), night);
         GameArt.Ground(v, w, x => 196 - (MathF.Sin((x * 0.013f) + 1) * 20), H + Out, far);
         for (var i = 0; i < (int)(w / 17) + 2; i++)
@@ -68,7 +62,6 @@ internal static partial class TowerScenes
         GameArt.Ground(v, w, x => 232 - (MathF.Exp(-MathF.Pow((x - (w * 0.64f)) / 130, 2)) * 16), H + Out, grass, Vg.Darken(grass, 0.35f), 1.8f);
         GameArt.Grad(v, -Out, 270, w + Out, H + Out, Vg.WithAlpha(Vg.Darken(grass, 0.3f), 0), Vg.WithAlpha(Vg.Darken(grass, 0.3f), 0.8f));
 
-        // Camino.
         var cx = w * 0.64f;
         var path = Vg.Mix(C(226, 204, 164), C(118, 106, 128), night);
         v.Fan(new Vector2(cx - 60, 270), new Vector2[] { new(cx - 15, 226), new(cx + 15, 226), new(cx + 6, 250), new(cx - 50, 280), new(cx - 120, 330 + Out), new(cx - 260, 330 + Out), new(cx - 130, 286), new(cx - 40, 254) }, path, Vg.Darken(path, 0.3f), 1.5f);
@@ -78,7 +71,6 @@ internal static partial class TowerScenes
             v.Ellipse(cx - 8 - (k * k * 170) + ((Rnd(i, 4) - 0.5f) * 18), 236 + (k * 84), 5 + (k * 9), 2 + (k * 3), Vg.Darken(path, 0.12f));
         }
 
-        // La torre: diez franjas, algo torcidas, cada una con su color y su ventana.
         var lean = 0f;
         const float bh = 17.2f;
         for (var i = 0; i < 10; i++)
@@ -102,7 +94,6 @@ internal static partial class TowerScenes
             v.Line(x - half, y, x - half, y - bh, line, 1.8f);
             v.Line(x + half, y, x + half, y - bh, line, 1.8f);
 
-            // Ventanas: encendidas si el tramo está superado.
             var lit = i < cleared;
             for (var s = -1; s <= 1; s += 2)
             {
@@ -117,7 +108,6 @@ internal static partial class TowerScenes
 
             Eave(v, x, y - bh + 3, half, Vg.Darken(i % 2 == 0 ? C(178, 78, 96) : C(96, 84, 158), night * 0.3f), line);
 
-            // Detalle propio de cada tramo.
             switch (i)
             {
                 case 0 or 3:
@@ -152,7 +142,6 @@ internal static partial class TowerScenes
             }
         }
 
-        // Tejado con el pompón y banderines.
         var top = 226 - (10 * bh);
         var tx = cx + lean;
         v.Fan(new Vector2(tx, top - 8), new Vector2[] { new(tx - 27, top + 3), new(tx - 12, top - 12), new(tx, top - 26), new(tx + 12, top - 12), new(tx + 27, top + 3) }, Vg.Mix(C(196, 74, 98), C(110, 48, 96), night), line, 1.9f);
@@ -164,7 +153,6 @@ internal static partial class TowerScenes
         v.Circle(tx + sway, top - 36, 7.6f, C(246, 96, 116), line, 1.7f);
         v.Circle(tx + sway - 2.4f, top - 38.6f, 2.2f, C(255, 220, 220));
 
-        // Puerta con escalones y antorchas.
         StoneArch(v, cx, 228, 11, 24, 5, Vg.Mix(C(196, 190, 176), C(90, 84, 122), night), line);
         Arch(v, cx, 228, 11, 24, C(122, 76, 58), line, 1.6f);
         v.Line(cx, 228, cx, 204, line, 1.4f);
@@ -182,7 +170,6 @@ internal static partial class TowerScenes
         for (var i = 0; i < 12; i++)
             GameArt.Tuft(v, Rnd(i, 14) * w, 262 + (Rnd(i, 15) * 60), 9, Vg.Darken(grass, 0.16f), t);
 
-        // Letrero de madera.
         var sign = v.At(new Vector2(w * 0.4f, 262), 0.03f);
         sign.Line(0, 0, 0, -38, line, 5.4f);
         sign.Line(0, 0, 0, -38, C(146, 98, 68), 3);

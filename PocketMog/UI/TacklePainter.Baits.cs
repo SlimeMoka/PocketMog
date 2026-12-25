@@ -4,7 +4,6 @@ using V2 = System.Numerics.Vector2;
 
 namespace PocketMog.UI;
 
-/// <summary>Los cebos, uno a uno.</summary>
 internal static partial class TacklePainter
 {
     private static readonly uint Snow = Vg.Col(255, 255, 255);
@@ -18,7 +17,6 @@ internal static partial class TacklePainter
         return Craft.Soft(o);
     }
 
-    /// <summary>Ojito brillante de los bichos del bote.</summary>
     private static void Peep(Vg v, float x, float y, float r, uint iris)
     {
         v.Ellipse(x, y, r, r * 1.16f, Snow, Edge, 0.9f);
@@ -27,7 +25,6 @@ internal static partial class TacklePainter
         v.Circle(x - (r * 0.24f), y - (r * 0.4f), r * 0.3f, Snow);
     }
 
-    /// <summary>Icono de un cebo, dentro de ±22 unidades.</summary>
     public static void Bait(Vg v, string id, float t)
     {
         switch (id)
@@ -67,7 +64,6 @@ internal static partial class TacklePainter
         foreach (var (x, y, r) in stackalloc[] { (-13f, 15.4f, 1.3f), (3f, 14.4f, 1f), (12f, 17f, 1.4f), (-4f, 18f, 1.1f) })
             v.Circle(x, y, r, Vg.Col(176, 124, 90));
 
-        // Los anillos, de la cola a la cabeza.
         const int n = 15;
         Span<V2> at = stackalloc V2[n];
         for (var i = 0; i < n; i++)
@@ -120,7 +116,6 @@ internal static partial class TacklePainter
         v.Soft(-5, -6, 8, 5, Vg.Col(255, 248, 222), 0.95f);
         v.Stroke(13, 2, 11, 9, 4, 12.6f, Vg.Col(255, 232, 180), 1.2f);
 
-        // Huellas de los dedos y pliegues de la masa.
         v.Stroke(-10, 4, -5, 8, 1, 6, Vg.Col(204, 146, 86), 1.2f);
         v.Stroke(2, -9, 7, -6, 8, -1, Vg.Col(214, 158, 98), 1.1f);
         v.Stroke(-11.4f, -2, -9, 0, -6, -1, Vg.Col(214, 158, 98), 1);
@@ -141,20 +136,17 @@ internal static partial class TacklePainter
         var dark = Vg.Col(212, 92, 76);
         var wave = MathF.Sin(t * 2) * 1.4f;
 
-        // Antenas y patitas por detrás.
         v.Stroke(12, -7, 21, -12 + wave, 17, -21 + wave, dark, 1.3f, 0.3f);
         v.Stroke(13, -6, 24, -8, 22, -16 - wave, dark, 1.3f, 0.3f);
         for (var i = 0; i < 5; i++)
             v.Stroke(-4 + (i * 3.4f), 0, -5 + (i * 3.4f), 4, -7 + (i * 3.4f) + MathF.Sin((t * 5) + i), 8, dark, 1.7f, 0.4f);
 
-        // La cola en abanico.
         foreach (var (a, l) in stackalloc[] { (1.05f, 11f), (1.5f, 12.4f), (1.95f, 11f) })
         {
             var (s, c) = MathF.SinCos(a - 0.4f);
             MogPainter.Feather(v, new V2(-4, 11.6f), new V2(-3 + (c * l), 12 + (s * l * 0.62f)), 3, shell, Edge, 1.2f, dark);
         }
 
-        // El cuerpo, placa a placa desde la cola.
         const int n = 7;
         for (var i = 0; i < n; i++)
         {
@@ -169,7 +161,6 @@ internal static partial class TacklePainter
             p.Soft(r * 0.5f, 0, r * 0.4f, 2.6f, Vg.Col(255, 226, 196), 0.6f);
         }
 
-        // La cabeza, con su pincho.
         MogPainter.Horn(v, new V2(6, -10), new V2(12, -13), new V2(19, -11.6f), new V2(14, -9.4f), new V2(9, -7), shell, Edge, 1.2f);
         v.Fan(new V2(6, -5), S(-3, -8, 2, -12.6f, 9, -11.4f, 14, -7, 13, -2.6f, 7, 0.6f, 0, 0), shell, Edge, 1.5f);
         v.Soft(3, -8.6f, 5, 2.6f, Snow, 0.8f);
@@ -203,7 +194,6 @@ internal static partial class TacklePainter
             v.Circle(s * 8.2f, -16.4f, 1.4f, Vg.Col(255, 240, 140), Edge, 0.7f);
         }
 
-        // El farolillo.
         var glow = Vg.Mix(Vg.Col(232, 206, 70), Vg.Col(255, 248, 140), lit);
         v.Fan(new V2(0, 9), S(-5.8f, 2, -7, 8, -5, 14.6f, 0, 18, 5, 14.6f, 7, 8, 5.8f, 2), glow, Edge, 1.5f);
         v.Soft(0, 10, 5, 6, Snow, 0.5f + (0.5f * lit));
@@ -234,7 +224,6 @@ internal static partial class TacklePainter
         v.Soft(0, 7, 10, 9, Vg.Col(255, 232, 140), 0.85f);
         v.Soft(6, 11, 6, 4, Vg.Col(206, 104, 30), 0.45f);
 
-        // La larva, acurrucada y roncando.
         var grub = Vg.Col(255, 240, 206);
         for (var pass = 0; pass < 2; pass++)
         {
@@ -261,7 +250,6 @@ internal static partial class TacklePainter
         v.Ellipse(2.4f, 3.4f, 1, 0.6f, Vg.Col(255, 130, 120, 170));
         v.Circle(5.2f, 3.8f, 0.6f, Vg.Col(150, 80, 60));
 
-        // Reflejos de la resina, burbujas y una hojita atrapada.
         v.Stroke(-9.6f, 9, -11.4f, 0, -4.4f, -9, Snow, 2.4f, 0.1f);
         v.Circle(-7, 12.4f, 1, Vg.WithAlpha(Snow, 0.9f));
         v.Stroke(12, 5, 10.4f, 12, 3, 15.6f, Vg.Col(255, 226, 150), 1.4f);
@@ -288,7 +276,6 @@ internal static partial class TacklePainter
         Hook(v, -8, 9, 0.62f);
         var p = v.At(new V2(-6, 11), 0.5f + sway);
 
-        // Barbas largas de fuego, de fuera adentro.
         for (var i = 5; i >= 0; i--)
         {
             foreach (var s in stackalloc[] { -1f, 1f })
@@ -304,12 +291,10 @@ internal static partial class TacklePainter
         p.Stroke(0, 1, 0.4f, -16, 0, -33, Vg.Col(176, 60, 40), 1.6f, 0.4f);
         p.Stroke(0, 1, 0.4f, -16, 0, -31, Vg.Col(255, 244, 206), 0.8f, 0.4f);
 
-        // El ojo de la punta, como los de un pavo real de fuego.
         p.Circle(0, -26, 2.7f, Vg.Col(90, 190, 230), Vg.Col(150, 50, 40), 0.9f);
         p.Circle(0, -26, 1.3f, Vg.Col(44, 74, 150));
         p.Circle(-0.7f, -26.8f, 0.6f, Snow);
 
-        // El hilo que la ata al anzuelo.
         Craft.Round(p, -2.6f, -4, 2.6f, 1.6f, 1, Vg.Col(240, 200, 98), Edge, 1.2f);
         for (var i = 0; i < 3; i++)
             p.Line(-2.2f, -2.4f + (i * 1.5f), 2.2f, -3 + (i * 1.5f), Vg.Col(176, 116, 44), 0.7f);
@@ -336,7 +321,6 @@ internal static partial class TacklePainter
         foreach (var x in stackalloc[] { -4f, 0.6f, 4.4f })
             q.Stroke(x, -8, x * 0.8f, -15, x * 0.3f, -22, Vg.WithAlpha(Snow, 0.6f), 0.8f);
 
-        // La roca celeste, con sus cráteres y la estrella dentro.
         var edge = Vg.Col(48, 44, 96);
         v.Fan(new V2(5, 6), S(-4.6f, 7, -3.4f, 0, 2, -4, 9, -3.4f, 14.4f, 2, 15, 9, 10, 15, 3, 16, -3, 12.6f), Vg.Col(112, 160, 240), edge, 1.6f);
         v.Soft(1.4f, 1, 6, 5, Vg.Col(214, 240, 255), 0.95f);
@@ -357,7 +341,6 @@ internal static partial class TacklePainter
             Glimmer(v, -16 + (i * 10), 12 - (i * 9) + (i % 2 * 12), 3.4f * MathF.Max(0, MathF.Sin((t * 2.4f) + (i * 1.7f))), Vg.Col(236, 248, 255));
     }
 
-    /// <summary>El anzuelo solo, con su ojal, su púa y un cabo de hilo.</summary>
     private static void Hook(Vg v, float x, float y, float k)
     {
         var h = v.At(new V2(x, y), 0, k);

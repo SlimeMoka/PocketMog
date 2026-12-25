@@ -3,10 +3,8 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>Las criaturas de las aventuras, una a una. Miran a la izquierda (al moogle) y tienen los pies en el origen.</summary>
 public static partial class AdventurePainter
 {
-    /// <summary>Una criatura. Origen: entre sus pies. <paramref name="fade"/>: 1 = entera, 0 = desaparecida.</summary>
     public static void Enemy(Vg v, string kind, float t, float fade = 1, bool hurt = false)
     {
         if (hurt)
@@ -54,20 +52,16 @@ public static partial class AdventurePainter
 
     private static float Hop(float t) => MathF.Abs(MathF.Sin(t * 5)) * 4;
 
-    // ---------------- Pradera y bosque ----------------
-
     private static void Slime(Foe f)
     {
         var b = MathF.Sin(f.T * 5);
         f.Shadow(21 + b);
         f = f.At(0, -Hop(f.T) * 0.4f, 1 + (b * 0.05f), 1 - (b * 0.07f));
         var green = f.C(112, 208, 142, 240);
-        // Brotecito en la cabeza.
         f.V.Curve(1, -31, 2, -37, 5 + b, -41, f.C(80, 145, 80), 2.2f);
         f.V.Ellipse(0 + b, -41, 6, 3, f.C(130, 205, 90), f.Line, 1);
         f.V.Ellipse(10 + b, -43, 6, 3.2f, f.C(110, 190, 80), f.Line, 1);
         f.Blob(green, -23, -4, -22, -15, -13, -28, 0, -32, 13, -28, 22, -15, 23, -4, 14, 0, 0, -1, -14, 0);
-        // Burbujas por dentro y brillo de gelatina.
         f.V.Circle(12, -8, 3, f.C(185, 245, 200, 150));
         f.V.Circle(16, -15, 1.8f, f.C(185, 245, 200, 150));
         f.V.Circle(-15, -7, 2.2f, f.C(185, 245, 200, 150));
@@ -125,7 +119,6 @@ public static partial class AdventurePainter
             f.V.Curve(x, 2 - h, x + 3, 2, x, 2 + h, dark, 3.6f);
         f.V.Curve(0, 11, -2, 15, -5, 15, f.Line, 1.6f);
         f.V.Curve(5, 12, 4, 16, 1, 17, f.Line, 1.6f);
-        // Collar de pelo y cabeza.
         f.Tufts(-5, 0, 6, 8, -1.3f, 1.3f, 5, 3.5f, f.C(255, 236, 170));
         f.Ball(-11, -1, 9.5f, 9, honey);
         f.V.Curve(-14, -9, -17, -16, -22, -16, f.Line, 1.5f);
@@ -181,7 +174,6 @@ public static partial class AdventurePainter
         f.V.Curve(-20, -3.4f, 0, -1.8f, 22, -2.4f, Vg.WithAlpha(f.C(200, 160, 115), 0.8f), 1.6f);
         var shell = f.C(206, 128, 92);
         f.Ball(7, -23, 18, 17, shell);
-        // Espiral.
         var prev = new Vector2(7 + 15.5f, -23);
         for (var i = 1; i <= 46; i++)
         {
@@ -384,7 +376,6 @@ public static partial class AdventurePainter
         f.Blob(bark, -13, -3, -11, -18, -11, -34, 0, -40, 11, -34, 11, -18, 13, -3, 0, -5);
         foreach (var (x, y0, y1) in new[] { (-8f, -34f, -28f), (8.6f, -30f, -20f), (-9f, -14f, -7f), (5f, -11f, -7f), (0f, -10f, -6f) })
             f.V.Curve(x, y0, x + 1.4f, (y0 + y1) / 2, x, y1, dark, 1.4f);
-        // Copa.
         var top = f.At(sway, 0);
         foreach (var (x, y, r, g) in new[] { (-16f, -42f, 9.5f, 0f), (16f, -42f, 9.5f, 0f), (-8f, -52f, 10.5f, 0.06f), (9f, -52f, 10f, 0.06f), (0f, -45f, 13f, 0.12f) })
             top.Ball(x, y, r, r * 0.92f, Vg.Lighten(f.C(100, 170, 82), g), 1.3f);
@@ -402,8 +393,6 @@ public static partial class AdventurePainter
         f.V.Line(9.4f, -33, 1.8f, -30, dark, 2);
         f.V.Fan(new Vector2(-0.4f, -16), new Vector2[] { new(-6, -18), new(-3, -17), new(-1, -19), new(2, -17), new(6, -18), new(3.4f, -13), new(0, -14), new(-3, -12.4f) }, f.C(66, 42, 42), f.Line, 1);
     }
-
-    // ---------------- Costa y agua ----------------
 
     private static void Crab(Foe f)
     {
@@ -444,7 +433,6 @@ public static partial class AdventurePainter
         f = f.At(0, -50 + (MathF.Sin(f.T * 3) * 6), rot: MathF.Sin(f.T * 1.5f) * 0.05f);
         var white = f.C(250, 250, 252);
         var gray = f.C(176, 190, 212);
-        // Ala de atrás.
         var back = f.At(3, -4, 1, flap);
         back.Blob(f.C(150, 164, 190), -4, 0, 2, -14, 14, -23, 18, -20, 12, -8, 8, 1);
         f.V.Fan(new Vector2(18, 1), new Vector2[] { new(11, -4), new(25, -5), new(22, -1), new(27, 1), new(22, 3), new(23, 7), new(11, 5) }, white, f.Line, 1.2f);
@@ -457,7 +445,6 @@ public static partial class AdventurePainter
         f.V.Circle(-28, -2.6f, 1.3f, f.C(230, 80, 70));
         f.Eye(-14, -8.6f, 3.2f, f.C(70, 130, 180), brow: 0.6f);
         f.Cheeks(-11, -11, -3, 2.2f);
-        // Ala de delante, con las puntas oscuras.
         var w = f.At(4, -2, 1, flap);
         w.Blob(f.C(70, 74, 96), 14, -20, 25, -28, 28, -25, 22, -14, 14, -12);
         w.Blob(gray, -6, 1, -3, -12, 8, -21, 19, -23, 20, -14, 12, -3, 6, 4);
@@ -483,7 +470,6 @@ public static partial class AdventurePainter
         f.V.Poly(new Vector2[] { new(14, -28), new(20, -24), new(23, -16), new(16, -14), new(12, -20) }, plate, f.C(60, 104, 78), 1.2f);
         f.V.Poly(new Vector2[] { new(-1, -16), new(8, -16), new(11, -12.5f), new(-5, -12.5f) }, plate, f.C(60, 104, 78), 1.2f);
         f.V.Curve(-13, -26, -8, -33, 0, -34.5f, f.C(220, 245, 205, 210), 2);
-        // Florecita en el caparazón.
         for (var i = 0; i < 5; i++)
             f.V.Circle(17 + (MathF.Cos(i * 1.257f) * 3), -34 + (MathF.Sin(i * 1.257f) * 3), 2.2f, f.C(255, 186, 206), f.Line, 0.6f);
         f.V.Circle(17, -34, 1.7f, f.C(255, 226, 110));
@@ -572,12 +558,9 @@ public static partial class AdventurePainter
         f.V.Curve(-13, -20, -14.5f, -21, -14.6f, -22, f.Line, 1.4f);
         f.V.Curve(12, -20, 13.5f, -21, 13.6f, -22, f.Line, 1.4f);
         f.Cheeks(-14, 13, -17);
-        // Hoja de nenúfar en la cabeza.
         f.V.Fan(new Vector2(0, -37), new Vector2[] { new(-11, -37), new(-6, -40.5f), new(2, -41), new(10, -38.5f), new(4, -37), new(9, -35), new(0, -33.6f), new(-8, -34.5f) }, f.C(82, 172, 112), f.Line, 1.1f);
         f.V.Circle(-3, -39.6f, 2.4f, f.C(255, 180, 208), f.Line, 0.8f);
     }
-
-    // ---------------- Cuevas, ruinas y noche ----------------
 
     private static void Bat(Foe f)
     {
@@ -670,7 +653,6 @@ public static partial class AdventurePainter
 
         f.Blob(stone, -19, -14, -21, -30, -17, -43, 0, -46, 17, -43, 21, -30, 19, -14, 0, -9);
         f.V.Fan(new Vector2(13, -41), new Vector2[] { new(2, -45.6f), new(12, -45), new(18, -42), new(20.6f, -34), new(16, -36), new(13, -33), new(10, -39), new(5, -39) }, moss, f.Line, 1);
-        // Runa del pecho y grietas.
         var k = 0.6f + (0.4f * MathF.Sin(f.T * 3));
         f.V.Circle(0, -27, 10, Vg.WithAlpha(rune, 0.22f * k));
         f.V.Poly(new Vector2[] { new(0, -35), new(6, -27), new(0, -19), new(-6, -27) }, f.C(70, 74, 92), f.Line, 1.2f);
@@ -694,7 +676,6 @@ public static partial class AdventurePainter
         var fur = f.C(128, 104, 118);
         f = f.At(0, 0);
         var m = f.At(0, -Hop(f.T) * 0.4f);
-        // Pico al hombro.
         var pick = m.At(19, -18, rot: 0.35f + (dig * 0.12f));
         pick.V.Line(0, 14, 0, -22, f.Line, 4.2f);
         pick.V.Line(0, 14, 0, -22, f.C(190, 135, 84), 2.4f);
@@ -709,7 +690,6 @@ public static partial class AdventurePainter
             h.Ball(1.4f, 0, 6.6f, 5.6f, f.C(244, 180, 172), 1.2f);
         }
 
-        // Casco con farol.
         m.V.Tri(-5, -45, -25, -57, -27, -40, f.C(255, 246, 180, 60));
         m.Blob(f.C(250, 200, 74), -17, -33, -14, -43, -5, -49, 5, -49, 14, -43, 17, -33, 0, -35);
         m.V.Line(0, -49, 0, -36, f.C(212, 150, 46), 2.6f);
@@ -721,7 +701,6 @@ public static partial class AdventurePainter
         m.V.Line(-6, -20, -14, -19, f.Line, 0.9f);
         m.V.Line(2, -20, 10, -19, f.Line, 0.9f);
         m.V.Rect(-3.6f, -17.4f, -0.4f, -13.6f, f.C(255, 255, 250), f.Line, 0.8f);
-        // Montón de tierra.
         var soil = f.C(150, 110, 82);
         foreach (var (x, y, r) in new[] { (-21f, -3f, 5.4f), (20f, -3f, 5.8f), (-12f, -4f, 6f), (11f, -4f, 6.4f), (-1f, -3f, 6.6f) })
             f.Ball(x, y, r, r * 0.8f, soil, 1.2f);
@@ -745,7 +724,6 @@ public static partial class AdventurePainter
         f.Blob(cloth, -11, -12, -12, -26, -10, -37, 0, -39, 10, -37, 12, -26, 11, -12, 0, -9);
         foreach (var (y0, y1) in new[] { (-32f, -29f), (-25f, -27f), (-20f, -17f), (-13f, -15f) })
             f.V.Curve(-11, y0, 0, y1 + 2.4f, 11, y1, fold, 1.4f);
-        // Amuleto.
         f.V.Curve(-8, -36, 0, -28, 8, -36, f.C(236, 186, 70), 1.6f);
         f.Ball(0, -30, 3.4f, 3.4f, f.C(70, 180, 190), 1);
         f.Limb(-7, -32, -16, -36, -24, -34 + arms, 5.8f, cloth);
@@ -772,7 +750,6 @@ public static partial class AdventurePainter
         var gold = f.C(240, 196, 88);
         var swing = MathF.Sin(f.T * 2.4f) * 2;
         f.Shadow(23);
-        // Capa.
         f.Blob(f.C(150, 54, 76), -8, -38, 9, -38, 18 + swing, -6, 6, -4, -8, -5, -15 + (swing * 0.5f), -7);
         foreach (var side in new[] { -1, 1 })
         {
@@ -788,7 +765,6 @@ public static partial class AdventurePainter
         f.Ball(14, -37, 7.4f, 6.6f, steel, 1.3f);
         f.V.Circle(14, -36, 1.4f, gold);
 
-        // Brazo de la espada: por delante del cuerpo, con la espada agarrada por la empuñadura.
         var grip = new Vector2(-21, -19.4f + swing);
         f.Limb(-15.4f, -32, -23.4f, -28, grip.X, grip.Y, 5.4f, dark);
         f.Ball(-14, -37, 7.4f, 6.6f, steel, 1.3f);
@@ -803,17 +779,14 @@ public static partial class AdventurePainter
         sw.Blob(gold, -8, -8.2f, -4, -7.4f, 4, -7.4f, 8, -8.2f, 7.4f, -4.4f, 0, -3.6f, -7.4f, -4.4f);
         sw.V.Circle(0, -5.8f, 1.3f, f.C(214, 70, 92), f.Line, 0.7f);
 
-        // Guantelete cerrado alrededor de la empuñadura: puño, dedos y pulgar.
         sw.Ball(0.2f, 0.6f, 5.2f, 4.5f, steel, 1.3f);
         for (var i = 0; i < 3; i++)
             sw.V.Curve(-4, -1.3f + (i * 2), -0.4f, -0.5f + (i * 2), 2, -1.1f + (i * 2), dark, 1);
         sw.V.Curve(2.4f, -3, 4.6f, -1, 3.6f, 2.6f, dark, 1.2f);
 
-        // Escudo.
         var sh = f.At(20, -20 - swing);
         sh.Blob(f.C(196, 74, 88), -9, -10, 0, -12, 9, -10, 9, 2, 0, 13, -9, 2);
         sh.V.Star(0, -1, 5, gold, 0);
-        // Yelmo vacío, con penacho y luz dentro.
         f = f.At(-1, -49 + (MathF.Sin(f.T * 3) * 0.8f));
         f.Blob(f.C(214, 70, 92), 0, -12, 4, -20, 13, -20 + (swing * 0.5f), 21, -10 + swing, 17, -7 + swing, 9, -10);
         f.Blob(steel, -12, 2, -11, -8, 0, -14, 11, -8, 12, 2, 8, 10, 0, 11.6f, -8, 10);
@@ -825,8 +798,6 @@ public static partial class AdventurePainter
             f.V.Line((i * 3) - 1, 6, (i * 3) - 1, 9, dark, 1.3f);
     }
 
-    // ---------------- Desierto ----------------
-
     private static void Scorpion(Foe f)
     {
         var body = f.C(214, 138, 74);
@@ -834,7 +805,6 @@ public static partial class AdventurePainter
         var sting = MathF.Sin(f.T * 4) * 2.5f;
         var step = MathF.Sin(f.T * 7);
         f.Shadow(26);
-        // Cola por piezas, con aguijón.
         var pts = new Vector2[] { new(17, -13), new(26, -19), new(29, -29 + (sting * 0.3f)), new(25 + (sting * 0.5f), -39), new(16 + sting, -44) };
         for (var i = 0; i < pts.Length; i++)
             f.Ball(pts[i].X, pts[i].Y, 6.4f - (i * 0.45f), 6 - (i * 0.4f), i % 2 == 0 ? body : Vg.Lighten(body, 0.1f), 1.2f);
@@ -915,7 +885,6 @@ public static partial class AdventurePainter
             f.V.Poly(new Vector2[] { new(x - 3.6f, y), new(x, y - 2.8f), new(x + 3.6f, y), new(x, y + 2.8f) }, dark);
         f.Limb(4, -17, -15, -22, -7 + wave, -37, 9, skin);
         f.V.Curve(-2, -16, -13, -22, -9.6f + wave, -36, f.C(252, 236, 180), 3);
-        // Capucha de cobra y cabeza.
         f = f.At(-7 + wave, -40);
         f.Blob(skin, -4, 8, -14, 2, -14, -8, 0, -13, 13, -8, 13, 2, 4, 8);
         f.Patch(f.C(250, 232, 172), -3, 6, -10, 1, -10, -6, 0, -9, 9, -6, 9, 1, 3, 6);
@@ -933,8 +902,6 @@ public static partial class AdventurePainter
             f.V.Line(-7, 8, -9.4f, 11, f.C(230, 66, 84), 1.2f);
         }
     }
-
-    // ---------------- Montaña y nieve ----------------
 
     private static void Yeti(Foe f)
     {
@@ -960,7 +927,6 @@ public static partial class AdventurePainter
             a.Ball(5.4f, 25, 5.4f, 4.4f, ice, 1.2f);
             a.V.Line(3.6f, 25, 3.6f, 29, f.Line, 1);
             a.V.Line(7, 25, 7, 29, f.Line, 1);
-            // Cuernos.
             f.V.Curve(side * 11, -51, side * 21, -52, side * 20, -62, f.Line, 6);
             f.V.Curve(side * 11, -51, side * 21, -52, side * 20, -61.4f, f.C(206, 176, 140), 3.8f);
         }
@@ -1003,7 +969,6 @@ public static partial class AdventurePainter
         f.Cheeks(-9.6f, 7.6f, -38.4f, 2.2f);
         f.Blob(orange, -5.6f, -39.4f, -1, -41.6f, 3.6f, -39.4f, -1, -34.6f);
         f.V.Line(-4, -38.8f, 2, -38.8f, f.Line, 0.9f);
-        // Bufanda al viento.
         var red = f.C(228, 82, 88);
         f.Blob(red, 8, -31, 15, -32 + step, 22, -27 + (step * 2), 21, -22 + (step * 2), 13, -26 + step);
         f.Blob(red, -14, -33, -10, -30, 0, -28.6f, 10, -30, 14, -33, 13, -27, 0, -23.6f, -13, -27);
@@ -1028,7 +993,6 @@ public static partial class AdventurePainter
         f.Limb(-7, 7, -8, 13, -11, 18, 3.4f, gold);
         foreach (var i in new[] { -1, 0, 1 })
             f.V.Line(-11, 18, -14 + (i * 2.4f), 21.6f, f.Line, 1.5f);
-        // Pecho y cabeza de águila.
         f.Tufts(-9, 0, 8, 9, 0.5f, 3.2f, 5, 4, white);
         f.Ball(-9, -3, 9, 11, white, 1.3f);
         f.V.Arc(-10, -1, 3, 2.4f, 0.3f, 2.8f, f.C(210, 196, 172), 1.2f);
@@ -1052,8 +1016,6 @@ public static partial class AdventurePainter
         w.V.Curve(9, -2, 13, -6, 18, -10, Vg.Darken(col, 0.2f), 1.4f);
         w.V.Curve(-3, -5, -1, -14, 7, -22, w.C(255, 255, 255, 190), 1.8f);
     }
-
-    // ---------------- Fuego, cielo y estrellas ----------------
 
     private static void Salamander(Foe f)
     {
@@ -1099,7 +1061,6 @@ public static partial class AdventurePainter
         f.V.Tri(-11.4f, 12.6f, -3, 12, 0, 24, f.C(110, 184, 238));
         f.V.Tri(-3, 12, 11.4f, 12.6f, 0, 24, f.C(80, 148, 214));
         f.V.Line(-11, -11, -2, -23, f.C(255, 255, 255, 230), 1.8f);
-        // Cristalitos en los hombros.
         f.V.Poly(new Vector2[] { new(-13, 6), new(-20, -6), new(-15, -5), new(-10.6f, 2) }, f.C(196, 160, 250), f.Line, 1.1f);
         f.V.Poly(new Vector2[] { new(12, 8), new(20, -5), new(15, -5), new(10, 3) }, f.C(174, 136, 240), f.Line, 1.1f);
         f.Eyes(-7, 4.6f, 0.4f, 3.9f, f.C(110, 90, 220), brow: 0.5f);
@@ -1161,7 +1122,6 @@ public static partial class AdventurePainter
         f.Tooth(-10, 7, 1.1f);
         f.Eye(-4.6f, -2.6f, 4, f.C(250, 190, 70), brow: 0.6f);
         f.Cheeks(3, 3, 3.6f, 2.4f);
-        // Humillo de la nariz.
         for (var i = 0; i < 2; i++)
         {
             var k = ((f.T * 0.5f) + (i * 0.5f)) % 1;
@@ -1205,7 +1165,6 @@ public static partial class AdventurePainter
         f = f.At(0, -31 - Hop(f.T), rot: MathF.Sin(f.T * 2) * 0.1f);
         f.V.Circle(0, 0, 30, f.C(255, 235, 140, 30));
         f.V.Circle(0, 0, 24, f.C(255, 235, 140, 42));
-        // Estela de cometa.
         foreach (var (i, col) in new[] { (0, f.C(150, 190, 255, 150)), (1, f.C(255, 180, 220, 150)), (2, f.C(255, 236, 160, 170)) })
             f.V.Curve(6, -4 + (i * 6), 20, -8 + (i * 5) + (MathF.Sin((f.T * 4) + i) * 2), 32, -14 + (i * 7), col, 4 - (i * 0.6f));
         Span<float> xy = stackalloc float[20];

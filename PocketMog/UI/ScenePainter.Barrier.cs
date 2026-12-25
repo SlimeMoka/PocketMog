@@ -5,12 +5,10 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Las barreras de la granja que cortan el paso al tractor, con su señal.</summary>
 public static partial class ScenePainter
 {
     private static readonly uint SignRed = Vg.Col(222, 66, 66);
 
-    /// <summary>Un tramo de barrera entre dos puntos del suelo, de rayas rojas y blancas. <paramref name="bump"/>: cuánto tiembla (0 a 1).</summary>
     public static void Barrier(ImDrawListPtr dl, TownCam cam, Vector2 a, Vector2 b, bool first, bool last, float bump, float t)
     {
         var c = Ground(dl, cam, t);
@@ -25,7 +23,6 @@ public static partial class ScenePainter
             const float high = 11;
             Vector2 At(float k, float up) => (d * k) - new Vector2(0, h - high + up);
 
-            // Canto de arriba, para que la tabla tenga grosor.
             v.Poly(new[] { At(0, high) + new Vector2(0, 0), At(1, high), At(1, high) + new Vector2(2.4f, -2.6f), At(0, high) + new Vector2(2.4f, -2.6f) }, Vg.Darken(paint, 0.12f), Craft.L, 1.2f);
             v.Poly(new[] { At(0, 0), At(1, 0), At(1, high), At(0, high) }, paint, Craft.L, 1.6f);
             var n = Math.Max(2, (int)MathF.Round(len / 13));
@@ -46,7 +43,6 @@ public static partial class ScenePainter
             BarrierPost(v, d.X, d.Y, t, b.X);
     }
 
-    /// <summary>Poste con su lucecita, que parpadea despacio.</summary>
     private static void BarrierPost(Vg v, float x, float y, float t, float seed)
     {
         var p = v.At(new Vector2(x, y));
@@ -71,7 +67,6 @@ public static partial class ScenePainter
             v.Line(x, y, x + (k * 2.4f) + sway, y - h + Math.Abs(k), Vg.Col(88, 156, 78), 1.5f);
     }
 
-    /// <summary>La señal: tractores no, y debajo un cartelito verde con la cabeza de un moogle y la flecha hacia el hueco.</summary>
     public static void NoTractorSign(ImDrawListPtr dl, TownCam cam, Vector2 at, Vector2 way, float bump, float t)
     {
         var c = Ground(dl, cam, t);
@@ -87,7 +82,6 @@ public static partial class ScenePainter
         s.Arc(0, 0, 22.6f, 22.6f, 3.5f, 5.3f, Vg.Col(255, 170, 160, 190), 2);
         s.Circle(0, 0, 18.6f, Vg.Col(255, 252, 244), Vg.Darken(SignRed, 0.3f), 1.1f);
 
-        // El tractor, en silueta con su relieve.
         var ink = Vg.Col(64, 58, 82);
         s.Poly(new Vector2[] { new(-9, -10), new(2, -10), new(2.6f, -3), new(12, -2), new(12, 5), new(-10, 5) }, ink);
         s.Poly(new Vector2[] { new(-6.6f, -7.8f), new(0, -7.8f), new(0.6f, -2.6f), new(-6.6f, -2.6f) }, Vg.Col(176, 214, 232));
@@ -101,7 +95,6 @@ public static partial class ScenePainter
         foreach (var y in new[] { -21.6f, 21.6f })
             s.Circle(0, y, 1.3f, Vg.Col(255, 226, 214), Craft.L, 0.8f);
 
-        // Por aquí se pasa a pie.
         var g = v.At(new Vector2(0, -42));
         Craft.Round(g, -20, -11, 20, 11, 4, Vg.Col(86, 166, 104), Craft.L, 1.8f);
         Craft.Round(g, -17.6f, -8.8f, 17.6f, 8.8f, 3, 0, Vg.Col(236, 250, 230), 1.2f);

@@ -5,13 +5,11 @@ using System.Numerics;
 
 namespace PocketMog.Pet;
 
-/// <summary>Un sitio de la granja en el que se hace algo. (X, Y): el centro de su base.</summary>
 public sealed record FarmPlace(string Id, float X, float Y, float Half, float Height)
 {
     public Vector2 Stand => new(X, Y + 38);
 }
 
-/// <summary>Plano de la granja: edificios arriba, el prado de los animales en medio y el campo grande abajo.</summary>
 public static class FarmMap
 {
     public const float Width = 1700;
@@ -19,13 +17,11 @@ public static class FarmMap
     public const float Top = 282;
     public const float Bottom = 1086;
 
-    /// <summary>El campo: esquina de arriba a la izquierda y tamaño de cada casilla.</summary>
     public const float FieldX = 234;
     public const float FieldY = 650;
     public const float TileW = 88;
     public const float TileH = 64;
 
-    /// <summary>El prado, con valla por abajo y por la derecha.</summary>
     public const float MeadowLeft = 170;
     public const float MeadowRight = 985;
     public const float MeadowTop = 372;
@@ -35,7 +31,6 @@ public static class FarmMap
     public const float PondRx = 96;
     public const float PondRy = 36;
 
-    /// <summary>Donde se aparca el tractor.</summary>
     public static readonly Vector2 Parking = new(1090, 348);
     public static readonly Vector2 Entry = new(130, 352);
     public static readonly Vector2 Trough = new(812, 424);
@@ -61,10 +56,8 @@ public static class FarmMap
         new("bush", 700, 396, 18, 0), new("rock", 214, 548, 18, 0),
     };
 
-    /// <summary>Árboles que se pueden sacudir: su número en <see cref="Props"/>.</summary>
     public static readonly int[] Trees = Enumerable.Range(0, Props.Length).Where(i => Props[i].Kind is "oak" or "sakura").ToArray();
 
-    /// <summary>Rincones donde puede salir algo que recoger; los dos primeros, a la orilla del estanque.</summary>
     public static readonly Vector2[] ForageSpots =
     {
         new(236, 536), new(404, 538),
@@ -72,19 +65,16 @@ public static class FarmMap
         new(1010, 592), new(1330, 380), new(1440, 330), new(1560, 420), new(1656, 480), new(1510, 620), new(1636, 760), new(1580, 960), new(1420, 1062), new(700, 340),
     };
 
-    /// <summary>La caseta del perrito, el tablón de encargos y juegos, y la campana de la comida.</summary>
     public static readonly Vector2 Kennel = new(472, 268);
     public static readonly Vector2 Board = new(836, 264);
     public static readonly Vector2 Bell = new(914, 418);
 
-    /// <summary>Por dónde entran y salen los animales del granero.</summary>
     public static readonly Vector2 BarnDoor = new(604, 262);
 
     public static FarmPlace? Place(string id) => Places.FirstOrDefault(p => p.Id == id);
 
     public static float FieldRight => FieldX + (FarmCatalog.Columns * TileW);
 
-    /// <summary>Casilla que hay en ese punto (puede caer fuera del campo).</summary>
     public static (int Col, int Row) TileAt(Vector2 p) => ((int)MathF.Floor((p.X - FieldX) / TileW), (int)MathF.Floor((p.Y - FieldY) / TileH));
 
     public static Vector2 Center(int col, int row) => new(FieldX + ((col + 0.5f) * TileW), FieldY + ((row + 0.5f) * TileH));
@@ -95,14 +85,12 @@ public static class FarmMap
         return (dx * dx) + (dy * dy) < 1;
     }
 
-    /// <summary>Lo que corta el paso al tractor donde el camino llega al prado: dos barreras unidas a la valla, cada una con un hueco para ir a pie.</summary>
     public static readonly (Vector2 A, Vector2 B)[] Barriers =
     {
         (new(942, 316), new(MeadowRight, 376)),
         (new(98, MeadowBottom), new(MeadowLeft, MeadowBottom)),
     };
 
-    /// <summary>La señal de cada barrera y hacia dónde queda su hueco.</summary>
     public static readonly (Vector2 At, Vector2 Way)[] Signs =
     {
         (new(1012, 392), new(-1, -0.8f)),
@@ -122,23 +110,17 @@ public static class FarmMap
         return false;
     }
 
-    /// <summary>¿Se puede pisar ahí?</summary>
     public static bool Free(Vector2 p) => Open(p) && !Barred(p);
 
-    /// <summary>Lo mismo para los animales y el perro, que se cuelan por debajo de las barreras.</summary>
     public static bool Open(Vector2 p) => p.X > 40 && p.X < Width - 40 && p.Y > Top && p.Y < Bottom && !InPond(p.X, p.Y, 8);
 
-    /// <summary>Por dónde pasa el tractor: ni por el prado ni por la arboleda.</summary>
     public static bool FreeForTractor(Vector2 p) => p.X > 118 && p.X < Width - 118 && p.Y > 318 && p.Y < Bottom - 8 && (p.X > MeadowRight + 78 || p.Y > MeadowBottom + 22);
 
-    /// <summary>¿Está al otro lado de una barrera, donde el tractor no llega?</summary>
     public static bool BehindBarrier(Vector2 p) => p.X < MeadowRight + 78 && p.Y < MeadowBottom + 22 && p.Y > Top - 40;
 
-    /// <summary>¿Cabe un animal ahí?</summary>
     public static bool Pasture(Vector2 p) => p.X > MeadowLeft + 30 && p.X < MeadowRight - 44 && p.Y > MeadowTop && p.Y < MeadowBottom - 20 && !InPond(p.X, p.Y, 26)
         && (MathF.Abs(p.X - Trough.X) > 74 || MathF.Abs(p.Y - Trough.Y) > 16);
 
-    /// <summary>El punto libre más cercano.</summary>
     public static Vector2 Nearest(Vector2 p, Func<Vector2, bool> free)
     {
         if (free(p))

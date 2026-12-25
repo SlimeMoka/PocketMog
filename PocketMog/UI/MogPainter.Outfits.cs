@@ -3,14 +3,12 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>Los trajes del moogle.</summary>
 public static partial class MogPainter
 {
     private static readonly uint Snow = Vg.Col(252, 251, 247);
     private static readonly uint Leather = Vg.Col(140, 92, 56);
     private static readonly uint Brass = Vg.Col(246, 206, 96);
 
-    /// <summary>Flor de cinco pétalos.</summary>
     internal static void Blossom(Vg v, float x, float y, float r, uint petal, uint heart, uint line, float rot = 0)
     {
         if (v.Rich && Vg.Fine && r * v.Scale > 9)
@@ -64,7 +62,6 @@ public static partial class MogPainter
         v.Circle(x - (r * 0.06f), y - (r * 0.08f), r * 0.23f, heart);
     }
 
-    /// <summary>La manga que le toca por la ropa que lleva.</summary>
     private static Sleeve SleeveOf(MogLook look)
     {
         if (look.AdvBody is { } gear)
@@ -101,7 +98,6 @@ public static partial class MogPainter
         };
     }
 
-    /// <summary>Ropa: sigue el contorno del cuerpo desde los hombros, así que encaja con cualquier etapa y tipo de cuerpo.</summary>
     private static void DrawOutfit(Vg vg, string outfit, Geo g, uint line, float time)
     {
         if (outfit == "outfit_none")
@@ -109,7 +105,6 @@ public static partial class MogPainter
         var c = new Cloth(vg, TorsoOf(g), g.HeadY + g.HeadRy - 3, line, time);
         var k = c.K;
 
-        // Cuello cruzado de kimono: dos tiras, la izquierda por encima.
         void Cross(uint col, uint trim, float low)
         {
             c.Piece(col, line, 1, new(0.62f, -0.1f), new(0.34f, -0.1f), new(-0.3f, low), new(-0.08f, low + 0.08f));
@@ -131,7 +126,6 @@ public static partial class MogPainter
                 break;
             case "outfit_sweater":
             {
-                // Jersey de lana con rayas, canalé y un copo de punto.
                 var col = Vg.Col(92, 154, 216);
                 c.Body(col, 0.93f);
                 foreach (var s in new[] { 0.24f, 0.72f })
@@ -170,7 +164,6 @@ public static partial class MogPainter
 
             case "outfit_overalls":
             {
-                // Peto vaquero con sus pespuntes, tirantes y bolsillo.
                 var col = Vg.Col(84, 118, 182);
                 var thread = Vg.Col(250, 206, 120);
                 foreach (var side in new[] { -1, 1 })
@@ -220,7 +213,6 @@ public static partial class MogPainter
 
             case "outfit_raincoat":
             {
-                // Chubasquero brillante con las gotas resbalando.
                 var col = Vg.Col(252, 214, 68);
                 c.Body(col);
                 var hem = c.Skirt(0.4f, 1.12f, 4.6f, col, 3);
@@ -290,7 +282,6 @@ public static partial class MogPainter
                     c.Piece(i % 2 == 0 ? steel : Vg.Darken(steel, 0.08f), line, 1.1f, new((i * 0.38f) - 0.19f, 0.66f), new((i * 0.38f) + 0.19f, 0.66f), new((i * 0.36f) + 0.15f, 0.93f), new(i * 0.36f, 0.99f), new((i * 0.36f) - 0.15f, 0.93f));
                 c.Belt(0.58f, Leather, Brass, 0.12f);
 
-                // Escudo con el pompón en el pecho.
                 var o = c.P(0, 0.39f);
                 Horn(vg, o + new Vector2(-6 * k, -5.6f * k), o + new Vector2(-6 * k, 3 * k), o + new Vector2(0, 7 * k), o + new Vector2(6 * k, 3 * k), o + new Vector2(6 * k, -5.6f * k), Vg.Col(58, 92, 178), line, 1.2f);
                 Horn(vg, o + new Vector2(-4.4f * k, -4.4f * k), o + new Vector2(-4.6f * k, 2 * k), o + new Vector2(0, 5 * k), o + new Vector2(0, 2 * k), o + new Vector2(0, -4.4f * k), Vg.Col(98, 136, 220));
@@ -309,7 +300,6 @@ public static partial class MogPainter
                     for (var i = 0; i < 2; i++)
                         c.Drop(side * (0.09f + (i * 0.09f)), 0.1f, 0.42f - (i * 0.14f), Vg.Col(212, 212, 224), 0.8f);
 
-                    // Solapas de raso.
                     c.Piece(Vg.Col(84, 80, 102), line, 1.1f, new(side * 0.44f, -0.1f), new(side * 0.8f, 0.04f), new(side * 0.62f, 0.26f), new(side * 0.7f, 0.32f), new(side * 0.05f, 0.72f));
                     c.Drop(side * 0.6f, 0.62f, 0.72f, Vg.Col(96, 92, 116), 3);
                 }
@@ -339,7 +329,6 @@ public static partial class MogPainter
                 for (var i = -5; i <= 5; i++)
                     c.Drop(i * 0.15f, 0.87f, 0.95f, Vg.Darken(col, 0.32f), 0.9f);
 
-                // Capucha echada hacia atrás y cordones.
                 c.Band(-0.08f, 0.15f, Vg.Lighten(col, 0.08f), 3.2f, 1.4f);
                 c.Stripe(0.02f, Vg.Darken(col, 0.24f), 1.6f, -0.8f, 0.8f);
                 foreach (var side in new[] { -1, 1 })
@@ -432,7 +421,6 @@ public static partial class MogPainter
 
             case "outfit_courier":
             {
-                // Uniforme de cartero, con el sobre alado en el pecho.
                 var col = Vg.Col(208, 58, 56);
                 c.Body(col);
                 c.Folds(col);
@@ -471,7 +459,6 @@ public static partial class MogPainter
 
                 c.Belt(0.54f, Leather, Brass);
 
-                // Nota bordada en hilo dorado.
                 var o = c.P(0.56f, 0.34f);
                 vg.Ellipse(o.X - (1.4f * k), o.Y + (2 * k), 1.6f * k, 1.2f * k, Brass);
                 vg.Line(o.X, o.Y + (2 * k), o.X, o.Y - (3 * k), Brass, 1 * k);
@@ -491,7 +478,6 @@ public static partial class MogPainter
                 c.Body(col);
                 var hem = c.Skirt(0.42f, 1.2f, 3.2f, col, 4);
 
-                // Triángulos dorados en el bajo.
                 for (var i = 1; i < hem.Length - 1; i += 2)
                 {
                     var p = hem[i] * new Vector2(0.94f, 1);
@@ -527,7 +513,6 @@ public static partial class MogPainter
                 vg.Line(o.X, o.Y + (1 * k), o.X + (1.4f * k), o.Y - (4 * k), Vg.Col(170, 112, 64), 1.7f * k);
                 vg.Ellipse(o.X + (1.8f * k), o.Y - (5 * k), 1.6f * k, 2.2f * k, Vg.Col(208, 150, 92), line, 0.8f);
 
-                // Pañuelo rojo al cuello.
                 c.Band(-0.05f, 0.11f, Vg.Col(222, 70, 72), 1.8f, 1.2f);
                 c.Knot(0, 0.12f, Vg.Col(222, 70, 72), 5);
                 break;
@@ -543,7 +528,6 @@ public static partial class MogPainter
                 c.StitchDown(0.36f, 0.72f, 0.92f, Vg.Col(250, 236, 200), 3);
                 c.StitchDown(0.72f, 0.7f, 0.9f, Vg.Col(250, 236, 200), 3);
 
-                // Telaraña bordada.
                 var o = c.P(-0.5f, 0.74f);
                 var web = Vg.Col(200, 170, 226, 210);
                 for (var i = 0; i < 4; i++)
@@ -569,7 +553,6 @@ public static partial class MogPainter
 
             case "outfit_gardener":
             {
-                // Camisa de cuadros con mandil verde y la palita en el bolsillo.
                 c.Body(Vg.Col(246, 234, 208));
                 foreach (var u in new[] { -0.8f, -0.5f, 0.5f, 0.8f })
                     c.Drop(u, 0, 0.94f, Vg.Col(232, 150, 110, 150), 1.6f);
@@ -635,7 +618,6 @@ public static partial class MogPainter
                 var hem = c.Skirt(0.52f, 1.14f, 4, Vg.Col(52, 58, 88), 6);
                 c.Hem(hem, Vg.Col(190, 200, 230), 0.9f);
 
-                // Placas atadas con cordón rojo.
                 foreach (var side in new[] { -1, 1 })
                 {
                     for (var r = 0; r < 3; r++)
@@ -667,7 +649,6 @@ public static partial class MogPainter
                 var coat = Vg.Col(52, 46, 58);
                 for (var i = 0; i < 4; i++)
                 {
-                    // Chorreras de la camisa.
                     var p = c.P(0, 0.12f + (i * 0.1f));
                     vg.Curve(p.X - (3.6f * k), p.Y, p.X, p.Y + (3 * k), p.X + (3.6f * k), p.Y, Vg.Col(196, 196, 212), 1.2f * k);
                 }
@@ -696,7 +677,6 @@ public static partial class MogPainter
 
             case "outfit_chocobo":
             {
-                // Disfraz de plumas, en filas.
                 var col = Vg.Col(254, 220, 92);
                 c.Body(col);
                 for (var r = 4; r >= 0; r--)
@@ -764,7 +744,6 @@ public static partial class MogPainter
                 {
                     for (var i = 0; i < 3; i++)
                     {
-                        // Volutas bordadas.
                         var p = c.P(side * 0.56f, 0.34f + (i * 0.2f));
                         vg.Arc(p.X, p.Y, 2.2f * k, 2 * k, 0, 4.4f, Brass, 1 * k);
                     }
@@ -793,7 +772,6 @@ public static partial class MogPainter
 
             case "outfit_angler":
             {
-                // Chaleco lleno de bolsillos, con moscas prendidas.
                 c.Body(Vg.Col(150, 196, 220));
                 for (var i = 0; i < 5; i++)
                     c.Stripe(0.1f + (i * 0.19f), Vg.Col(236, 246, 250), 2.6f, -0.4f, 0.4f);
@@ -822,7 +800,6 @@ public static partial class MogPainter
 
             case "outfit_fruit":
             {
-                // Peto de la huerta, con frutas estampadas y cuello de hojas.
                 var col = Vg.Col(255, 230, 150);
                 c.Body(col);
                 var hem = c.Skirt(0.56f, 1.08f, 6, col, 4);
@@ -898,7 +875,6 @@ public static partial class MogPainter
                 c.Belt(0.6f, Vg.Col(108, 76, 48), Brass);
                 c.Pocket(0.62f, 0.62f, 9, 8, Leather);
 
-                // Brújula colgada del cinturón.
                 var o = c.P(-0.46f, 0.82f);
                 vg.Circle(o.X, o.Y, 3.4f * k, Brass, line, 1);
                 vg.Circle(o.X, o.Y, 2.4f * k, Snow);
@@ -916,7 +892,6 @@ public static partial class MogPainter
                 c.Hem(hem, Vg.Col(120, 150, 240), 2.6f, 2);
                 c.Hem(hem, Vg.Col(255, 236, 150), 0.9f, 4.2f);
 
-                // Constelación unida con hilo de luz.
                 ReadOnlySpan<Vector2> sky = new Vector2[] { new(-0.64f, 0.3f), new(-0.4f, 0.44f), new(-0.52f, 0.68f), new(-0.16f, 0.8f), new(0.2f, 0.66f), new(0.54f, 0.8f), new(0.6f, 0.5f), new(0.4f, 0.32f) };
                 for (var i = 0; i < sky.Length; i++)
                 {

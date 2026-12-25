@@ -3,10 +3,8 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Una canción del Teatro del Pompón: cada carácter es media pulsación (0 a 5, la nota; punto, silencio).</summary>
 public sealed record SongDef(string Id, int Hearts, float Bpm, string Notes)
 {
-    /// <summary>Lo que dura cada carácter, en segundos.</summary>
     public float Step => 30 / Bpm;
 
     public IEnumerable<(float At, int Pitch)> Beats => Notes.Where(c => c != ' ').Select((c, i) => (i * Step, c)).Where(x => x.c != '.').Select(x => (x.Item1, x.c - '0'));
@@ -16,7 +14,6 @@ public sealed record SongDef(string Id, int Hearts, float Bpm, string Notes)
 
 public static class ConcertSongs
 {
-    /// <summary>De más tranquila a más rápida. Las de abajo se abren con el cariño de Momimo.</summary>
     public static readonly SongDef[] All =
     {
         new("lullaby", 0, 84, "0.2.4.2. 1.3.2... 0.2.4.5. 4.2.1... 3.3.4.2. 1.1.2.0. 0.2.4.2. 1.0.0..."),

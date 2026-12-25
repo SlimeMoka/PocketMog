@@ -11,10 +11,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Un concierto en el Teatro del Pompón o en el quiosco de la plaza: las notas llegan rodando por cuatro cuerdas y hay que tocarlas al pasar por su aro, con las
-/// flechas o pulsando el aro. Mide lo mismo que el pueblo: nada cambia de sitio al empezar.
-/// </summary>
 public sealed class TownConcert
 {
     private const float Lead = 2.6f;
@@ -44,7 +40,6 @@ public sealed class TownConcert
     private string cheer = string.Empty;
     private readonly float[] pressed = { -9, -9, -9, -9 };
 
-    /// <summary>El pueblo, si se toca en el quiosco de la plaza; nulo en el teatro.</summary>
     private readonly TownView? plaza;
 
     public TownConcert(Plugin plugin, SongDef song, TownView? plaza = null)
@@ -61,7 +56,6 @@ public sealed class TownConcert
 
     public bool Outdoors => plaza != null;
 
-    /// <summary>De 0 a 100.</summary>
     public int Score => (int)MathF.Round(100 * points / notes.Count);
 
     public int Best => best;
@@ -70,7 +64,6 @@ public sealed class TownConcert
 
     public bool Quit { get; private set; }
 
-    /// <summary>Las notas graves van por las cuerdas de abajo y las agudas por las de arriba.</summary>
     private static int LaneOf(List<(float At, int Pitch)> beats, int i) => beats[i].Pitch switch { 0 => 3, 1 or 2 => 2, 3 or 4 => 1, _ => 0 };
 
     public void Draw(Vector2 size)
@@ -89,7 +82,6 @@ public sealed class TownConcert
         dl.PushClipRect(min, min + size, true);
         if (plaza != null)
         {
-            // El quiosco entero, por encima del pentagrama, con el pueblo alrededor.
             using var crop = Vg.Crop(dl);
             var stand = TownMap.WorkSpots["stage"].At();
             var scale = size.Y / 338;
@@ -105,7 +97,6 @@ public sealed class TownConcert
             Players(dl, cam, now, new Vector2(482, 218), new Vector2(300, 216), 0.95f, new Vector2(210, 190), 34);
         }
 
-        // El pentagrama ocupa la parte de abajo.
         var top = min.Y + (size.Y * 0.62f);
         var lane = (size.Y * 0.36f) / 4;
         var ring = min.X + MathF.Max(size.X * 0.14f, lane);
@@ -141,7 +132,6 @@ public sealed class TownConcert
             var y = top + ((n.Lane + 0.5f) * lane);
             if (n.Hit >= 0)
             {
-                // Tocada: sale volando en estrellitas.
                 var k = (time - n.Hit) / 0.45f;
                 if (k >= 1)
                     continue;
@@ -228,7 +218,6 @@ public sealed class TownConcert
         }
     }
 
-    /// <summary>Momimo acompañando y tu moogle cantando al micrófono; <paramref name="notesAt"/> y <paramref name="gap"/>, por dónde suben los corazones.</summary>
     private void Players(ImDrawListPtr dl, TownCam cam, float now, Vector2 band, Vector2 singer, float body, Vector2 notesAt, float gap)
     {
         var nb = TownView.Neighbor("momimo");
@@ -261,7 +250,6 @@ public sealed class TownConcert
         if (combo < 5)
             return;
 
-        // Con racha, notas y corazones por el escenario.
         for (var i = 0; i < Math.Min(8, combo / 4); i++)
         {
             var k = ((now * 0.4f) + (i * 0.37f)) % 1;
@@ -298,7 +286,6 @@ public sealed class TownConcert
             Center(cheer, top - (line * 2.2f) - ((time - cheerAt) * 26 * s), Vg.Col(255, 236, 150, (int)(255 * (1 - ((time - cheerAt) / 0.6f)))), 1.35f);
         }
 
-        // Marcador y barra de la canción.
         var info = Loc.T("town.concert.score", Score, combo);
         var a = min + (new Vector2(8, 7) * s);
         var box = ImGui.CalcTextSize(info) + (new Vector2(18, 8) * s);

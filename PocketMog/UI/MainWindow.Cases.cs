@@ -10,7 +10,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>El cuaderno de casos: las pistas que se tienen y los sospechosos, que se tachan pulsando en su cara.</summary>
 public sealed partial class MainWindow
 {
     private void CaseSection()
@@ -119,7 +118,6 @@ public sealed partial class MainWindow
         Village.WalkToThing(kind, id);
     }
 
-    /// <summary>Los siete sospechosos con sus tres costumbres. Pulsar en uno lo tacha o lo destacha.</summary>
     private void SuspectRow(TownCase c)
     {
         var all = Town.Suspects.ToList();

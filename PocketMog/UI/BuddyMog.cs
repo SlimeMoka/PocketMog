@@ -4,7 +4,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Un moogle que está de visita: pasea por la casa como el tuyo, hace gestos y juega.</summary>
 public sealed class BuddyMog
 {
     private static readonly PetData Fine = new() { Happiness = 90, Energy = 90, Hunger = 90, Hygiene = 90 };
@@ -24,7 +23,6 @@ public sealed class BuddyMog
 
     public bool Doing => script != null;
 
-    /// <summary>Cuánto se le nota el gesto o la charla: abre la boca al hablar.</summary>
     public bool Talking { get; set; }
 
     public void Do(string emote)

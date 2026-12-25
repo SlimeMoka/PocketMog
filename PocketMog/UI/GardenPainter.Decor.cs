@@ -4,13 +4,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Los adornos grandes del huerto: agua, casitas, molino, figuras y espantapájaros. La base va en el origen.</summary>
 public static partial class GardenPainter
 {
-    /// <summary>
-    /// Un adorno suelto (barril, pozo, espantapájaros, hallazgos...) con la base en el origen.
-    /// <paramref name="glow"/>: añade sus luces a las de la escena.
-    /// </summary>
     public static void Object(Vg v, string id, float t, bool glow = true)
     {
         if (FindCatalog.Parse(id) is { Kind: FindKind.GardenDecor } found)
@@ -43,9 +38,6 @@ public static partial class GardenPainter
         }
     }
 
-    // ---------------- Piezas ----------------
-
-    /// <summary>Hierba a los pies de un adorno, de <paramref name="x0"/> a <paramref name="x1"/>.</summary>
     private static void Feet(Vg v, float x0, float x1, float t, float y = 1.6f)
     {
         Tuft(v, x0, y, 0.7f, t, 2);
@@ -56,7 +48,6 @@ public static partial class GardenPainter
 
     private static void Post(Vg v, float x, float y0, float y1, float w, uint col) => Craft.Wood(v, x - (w / 2), y0, x + (w / 2), y1, col, 0.9f, true, 1.2f);
 
-    /// <summary>Viga entre dos puntos.</summary>
     private static void Beam(Vg v, float x0, float y0, float x1, float y1, float w, uint col)
     {
         v.Line(x0, y0, x1, y1, L, w + 1.8f);
@@ -65,7 +56,6 @@ public static partial class GardenPainter
         v.Line(x0 + n.X, y0 + n.Y, x1 + n.X, y1 + n.Y, Vg.Lighten(col, 0.3f), w * 0.26f);
     }
 
-    /// <summary>Ventanita de cuatro cristales que se enciende de noche.</summary>
     private static void Window(Vg v, float x, float y, float w, float h, uint frame, bool glow, bool round = false)
     {
         var lit = Vg.Mix(Vg.Col(158, 206, 232), Vg.Col(255, 216, 128), Dark);
@@ -87,7 +77,6 @@ public static partial class GardenPainter
             ScenePainter.AddLight(v.P(x, y), 3 * v.Scale, Vg.Col(255, 210, 120));
     }
 
-    /// <summary>Puertecita de tablas con arco, bisagras y pomo; la base en (x, y).</summary>
     private static void Door(Vg v, float x, float y, float w, float h, uint col)
     {
         var hw = w / 2;
@@ -108,7 +97,6 @@ public static partial class GardenPainter
         Craft.Knob(v, x + (hw * 0.6f), y - (h * 0.42f), 1.1f);
     }
 
-    /// <summary>Muro de piedras redondeadas por hiladas.</summary>
     private static void Stones(Vg v, float x0, float x1, float y0, float y1, int rows, uint col, int seed = 0)
     {
         var rh = (y1 - y0) / rows;
@@ -132,7 +120,6 @@ public static partial class GardenPainter
 
     private static uint Water => Vg.Mix(Vg.Col(74, 104, 170), Vg.Col(118, 200, 232), 1 - (Dark * 0.7f));
 
-    /// <summary>Superficie de agua ovalada con reflejos y ondas.</summary>
     private static void Pool(Vg v, float x, float y, float rx, float ry, float t, int rings = 1)
     {
         var w = Water;
@@ -146,7 +133,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Nenúfar con su muesca y, si se quiere, su flor.</summary>
     private static void LilyPad(Vg v, float x, float y, float r, bool flower)
     {
         var g = Vg.Col(116, 188, 108);
@@ -159,8 +145,6 @@ public static partial class GardenPainter
             MogPainter.Feather(v, new Vector2(x - (r * 0.2f), y - 0.4f), new Vector2(x - (r * 0.2f) + (i * 1.7f), y - 4.6f + (MathF.Abs(i) * 0.9f)), 1.1f, i % 2 == 0 ? Vg.Col(255, 196, 218) : Vg.Col(255, 226, 238), Vg.Col(190, 96, 130), 0.7f);
         v.Circle(x - (r * 0.2f), y - 0.9f, 0.9f, Craft.Gold);
     }
-
-    // ---------------- Agua ----------------
 
     private static void Barrel(Vg v, float t)
     {
@@ -183,7 +167,6 @@ public static partial class GardenPainter
         Pool(v, 0, -25.8f, 8.8f, 2.5f, t);
         LilyPad(v, -4, -25.6f, 3, false);
 
-        // Cazo colgado del borde y una gota que cae de la espita.
         v.Curve(8.4f, -27, 12.6f, -33, 11.6f, -38, L, 3);
         v.Curve(8.4f, -27, 12.6f, -33, 11.6f, -38, Vg.Col(222, 168, 112), 1.5f);
         v.Circle(7.8f, -26.4f, 2.6f, Vg.Col(196, 142, 92), L, 1);
@@ -201,12 +184,10 @@ public static partial class GardenPainter
         Craft.Shadow(v, 1, 0, 23, 4);
         var rope = -37 + (MathF.Sin(t * 0.8f) * 3);
 
-        // Boca, con el agua al fondo.
         v.Ellipse(0, -22, 18.6f, 4.6f, stone, L, 1.4f);
         v.Ellipse(0, -21.6f, 14.8f, 3, Vg.Col(52, 50, 76), L, 1);
         v.Ellipse(1, -20.8f, 9, 1.4f, Vg.Col(98, 146, 190));
 
-        // Postes, manivela y cubo.
         Post(v, -15, -52, -20, 3.6f, wood);
         Post(v, 15, -52, -20, 3.6f, wood);
         Beam(v, -15, -46, 15, -46, 2.6f, Vg.Col(206, 152, 100));
@@ -222,17 +203,14 @@ public static partial class GardenPainter
         v.Line(-2.8f, rope + 5.6f, -2.4f, rope + 8.8f, Vg.Lighten(wood, 0.34f), 0.9f);
         v.Ellipse(0, rope + 2, 4.4f, 1.1f, Water);
 
-        // Brocal de piedra (delante del cubo).
         Craft.Round(v, -19, -21, 19, 0.6f, 2.4f, Vg.Darken(stone, 0.34f), L, 1.5f);
         Stones(v, -18.2f, 18.2f, -20, 0, 4, stone, 160);
         v.Rect(11, -20, 18.2f, 0, Vg.Col(60, 40, 70, 34));
         Craft.Block(v, -20.4f, -24, 20.4f, -19.4f, 1.6f, Vg.Lighten(stone, 0.16f), 1.3f);
 
-        // Tejadillo.
         ScenePainter.Roof(v, 0, -50, 24, 7, 15, Vg.Col(222, 104, 84));
         Craft.Knob(v, 0, -67.4f, 2.2f);
 
-        // Musgo y flores.
         for (var i = 0; i < 4; i++)
             v.Ellipse(-16 + (i * 2.8f), -23.6f + (i % 2 * 0.6f), 2.2f, 1.7f, i % 2 == 0 ? Vg.Col(134, 190, 100) : Vg.Col(110, 168, 88));
         Sprig(v, -14, -21, 6, 1.5f, Vg.Col(120, 184, 92));
@@ -251,7 +229,6 @@ public static partial class GardenPainter
                 ScenePainter.Orb(v, c * 27, -7 + (s * 7.4f), 3.8f + Rnd(i, 7), 2.6f + (Rnd(i, 8) * 0.8f), Vg.Mix(Vg.Col(196, 192, 194), Vg.Col(170, 176, 196), Rnd(i, 9)), 1);
         }
 
-        // Juncos detrás.
         for (var i = 0; i < 4; i++)
         {
             var sway = MathF.Sin((t * 1.2f) + i) * 1.6f;
@@ -269,7 +246,6 @@ public static partial class GardenPainter
         MogPainter.Feather(v, new Vector2(25, -8), new Vector2(31, -20), 1.7f, Vg.Col(112, 176, 88), L, 0.8f);
         Pool(v, 0, -7, 26, 7.4f, t, 2);
 
-        // Carpas.
         for (var i = 0; i < 2; i++)
         {
             var a = (t * 0.45f) + (i * 3.1f);
@@ -285,7 +261,6 @@ public static partial class GardenPainter
         LilyPad(v, -12, -8.6f, 6, true);
         LilyPad(v, -4, -4, 4, false);
 
-        // Ranita sobre su hoja.
         LilyPad(v, 12, -5.4f, 5.4f, false);
         var hop = MathF.Max(0, MathF.Sin(t * 1.1f) - 0.86f) * 16;
         var g = Vg.Col(130, 208, 104);
@@ -323,7 +298,6 @@ public static partial class GardenPainter
         v.Arc(0, -7, 25, 5.4f, 3.4f, 4.8f, Craft.White, 1);
         Pool(v, 0, -6.6f, 23, 4.8f, t, 2);
 
-        // Columna con su plato, y un pompón de remate.
         v.Poly(new Vector2[] { new(-5, -5), new(5, -5), new(2.8f, -11), new(2.6f, -30), new(-2.6f, -30), new(-2.8f, -11) }, stone, L, 1.3f);
         v.Rect(0.8f, -29, 2.2f, -11, Vg.Darken(stone, 0.18f));
         v.Line(-1.4f, -28, -1.4f, -12, Craft.White, 0.9f);
@@ -334,7 +308,6 @@ public static partial class GardenPainter
         v.Rect(-1.4f, -41, 1.4f, -36, stone, L, 1);
         Pom(v, 0, -43.6f, 3.8f, Vg.Col(255, 150, 176));
 
-        // Chorros.
         var jet = Vg.Col(232, 248, 255, 215);
         foreach (var s in new[] { -1, 1 })
         {
@@ -381,7 +354,6 @@ public static partial class GardenPainter
             v.Line(-13, y - 0.6f, -2, y - 0.6f, Vg.Col(222, 226, 240), 0.8f);
         }
 
-        // Gota pintada en el centro.
         MogPainter.Horn(v, new Vector2(-2.6f, -51), new Vector2(-2.4f, -53.4f), new Vector2(0, -56.6f), new Vector2(2.4f, -53.4f), new Vector2(2.6f, -51), Vg.Col(128, 208, 246), L, 0.9f);
         v.Circle(0, -51, 2.6f, Vg.Col(128, 208, 246));
         v.Arc(0, -51, 2.7f, 2.7f, 0, MathF.PI, L, 0.9f);
@@ -389,13 +361,11 @@ public static partial class GardenPainter
         ScenePainter.Roof(v, 0, -61.6f, 19, 2, 12, Vg.Col(104, 148, 204));
         Craft.Knob(v, 0, -75.4f, 1.9f, Vg.Col(240, 110, 130));
 
-        // Escalera de mano.
         Beam(v, -6.4f, -42, -8, 0, 1.1f, Vg.Lighten(wood, 0.2f));
         Beam(v, -1.4f, -42, -2.6f, 0, 1.1f, Vg.Lighten(wood, 0.2f));
         for (var i = 0; i < 7; i++)
             v.Line(-7.7f + (i * 0.23f), -4 - (i * 5.4f), -2.5f + (i * 0.18f), -4 - (i * 5.4f), Vg.Lighten(wood, 0.3f), 1.3f);
 
-        // Grifo y gota.
         v.Line(15, -46, 21, -46, L, 3.4f);
         v.Line(15, -46, 21, -46, Vg.Col(238, 194, 96), 1.8f);
         v.Line(21, -46.6f, 21, -42.6f, L, 3.4f);
@@ -406,8 +376,6 @@ public static partial class GardenPainter
         v.Ellipse(21, 0, 4 + (d * 2.4f), 1.2f, 0, Vg.Col(190, 230, 255, (int)(200 * (1 - d))), 0.9f);
         Feet(v, -15, 14, t);
     }
-
-    // ---------------- Casitas ----------------
 
     private static void Shed(Vg v, float t, bool glow)
     {
@@ -427,7 +395,6 @@ public static partial class GardenPainter
         v.Rect(-24, -40, 24, 0, 0, L, 1.5f);
         Stones(v, -25, 25, -4.6f, 0.4f, 1, Vg.Col(186, 182, 188), 180);
 
-        // Puerta con aspa y un corazón calado.
         Craft.Wood(v, -9.4f, -26, 7.4f, 0, Vg.Col(148, 96, 64), 0.8f, true, 1.3f);
         Beam(v, -8, -2.4f, 6, -23.6f, 2, Vg.Col(184, 126, 84));
         Beam(v, -8.6f, -24, 6.6f, -24, 2, Vg.Col(184, 126, 84));
@@ -443,7 +410,6 @@ public static partial class GardenPainter
             MogPainter.Blossom(v, 11.8f + (i * 2.8f), -23.6f - (i % 2 * 1.2f), 1.8f, i % 2 == 0 ? Vg.Col(255, 178, 200) : Vg.Col(255, 230, 130), Vg.Col(246, 180, 66), L);
         }
 
-        // Rastrillo y pala apoyados.
         Beam(v, -21, -2, -17, -33, 1.4f, Vg.Col(224, 174, 116));
         v.Line(-20, -33.4f, -13.8f, -32.6f, L, 2.6f);
         v.Line(-20, -33.4f, -13.8f, -32.6f, Vg.Col(172, 176, 194), 1.4f);
@@ -454,14 +420,12 @@ public static partial class GardenPainter
 
         ScenePainter.Roof(v, 0, -39, 30, 8, 22, Vg.Col(112, 160, 122));
 
-        // Veleta de pompón.
         v.Line(0, -61, 0, -69, L, 1.4f);
         var turn = MathF.Sin(t * 0.7f) * 5;
         v.Line(-turn, -67, turn, -67, L, 1.6f);
         v.Tri(turn, -69, turn, -65, turn + (turn >= 0 ? 3.4f : -3.4f), -67, Craft.Gold, L, 0.8f);
         Pom(v, 0, -71.4f, 2.6f, Vg.Col(240, 96, 110));
 
-        // Hiedra por la esquina.
         var ivy = Vg.Col(108, 174, 88);
         v.Curve(23, 0, 27, -18, 22, -38, Vg.Darken(ivy, 0.4f), 1.4f);
         for (var i = 0; i < 7; i++)
@@ -489,7 +453,6 @@ public static partial class GardenPainter
         v.Circle(0, -51, 4.6f, Vg.Col(255, 246, 230), L, 1);
         v.Circle(0, -51, 3.3f, Vg.Col(66, 44, 58));
 
-        // Un pollito asomado de vez en cuando.
         var peek = MathF.Max(0, MathF.Sin(t * 0.9f)) * 3;
         if (peek > 0.8f)
         {
@@ -502,7 +465,6 @@ public static partial class GardenPainter
         Beam(v, 0, -45.6f, 0, -44.4f, 1.4f, Vg.Col(206, 152, 100));
         v.Heart(0, -59.6f, 1.6f, Vg.Col(244, 120, 142));
 
-        // Tejado a dos aguas con tejitas.
         var roof = Vg.Col(232, 112, 100);
         foreach (var s in new[] { -1, 1 })
         {
@@ -513,7 +475,6 @@ public static partial class GardenPainter
 
         v.Line(-1, -71, -12.6f, -59.6f, Vg.Lighten(roof, 0.4f), 0.9f);
 
-        // El pájaro, dando saltitos en la repisa.
         var hop = MathF.Abs(MathF.Sin(t * 3)) * 2;
         var b = v.At(new Vector2(12.6f, -44.4f - hop));
         var y = Vg.Col(255, 212, 92);
@@ -538,7 +499,6 @@ public static partial class GardenPainter
         Beam(v, -11.6f, -5, 11.6f, -5, 1.6f, Vg.Col(150, 100, 66));
         Craft.Wood(v, -17, -15.6f, 17, -11.6f, Vg.Col(196, 140, 92), 1, false, 1.3f);
 
-        // Cesto de paja en rollos.
         for (var i = 0; i < 6; i++)
         {
             var w = 13.6f * MathF.Sqrt(1 - (i * i * 0.0256f));
@@ -557,7 +517,6 @@ public static partial class GardenPainter
         v.Ellipse(0, -20, 3.4f, 3, Vg.Col(96, 58, 48), L, 1);
         v.Ellipse(0, -17.4f, 4.6f, 1.1f, Vg.Col(206, 152, 100), L, 0.8f);
 
-        // Miel que chorrea y su tarro.
         var honey = Vg.Col(255, 184, 56);
         v.Curve(7, -29, 9.4f, -26, 8.6f, -20, honey, 2.4f);
         v.Circle(8.6f, -19.4f, 1.7f, honey);
@@ -576,7 +535,6 @@ public static partial class GardenPainter
         Feet(v, -16, 16, t);
     }
 
-    /// <summary>Abejita regordeta mirando hacia <paramref name="dir"/>.</summary>
     private static void Bee(Vg v, float t, float dir)
     {
         var b = v;
@@ -600,7 +558,6 @@ public static partial class GardenPainter
         v.Poly(new Vector2[] { new(5, 0), new(3.4f, -62.6f), new(6.8f, -62.6f), new(9.4f, -32), new(12.2f, 0) }, Vg.Darken(wall, 0.15f));
         for (var i = 0; i < 9; i++)
         {
-            // Ladrillitos que asoman entre el encalado.
             var y = -12 - (Rnd(i, 191) * 46);
             var x = -7 + (Rnd(i, 192) * 11);
             Craft.Round(v, x, y, x + 3.6f, y + 1.8f, 0.5f, i % 2 == 0 ? Vg.Col(232, 176, 140) : Vg.Col(240, 206, 168));
@@ -612,11 +569,9 @@ public static partial class GardenPainter
         Window(v, 0, -43, 3.8f, 3.8f, Vg.Col(222, 168, 116), false, true);
         Craft.Round(v, -10.4f, -34.4f, 10.4f, -32.2f, 0.8f, Vg.Col(206, 150, 100), L, 1);
 
-        // Caperuza.
         ScenePainter.Roof(v, 0, -62, 10.6f, 1.6f, 13, Vg.Col(228, 106, 92));
         Craft.Knob(v, 0, -76.6f, 1.8f);
 
-        // Aspas de celosía con su lona.
         var hub = new Vector2(0, -64);
         for (var i = 0; i < 4; i++)
         {
@@ -631,13 +586,10 @@ public static partial class GardenPainter
 
         Craft.Knob(v, hub.X, hub.Y, 3.4f);
 
-        // Sacos de harina a la puerta.
         Sack(v.At(new Vector2(-12.6f, -6), -0.08f, 0.62f), Vg.Col(240, 220, 184));
         Sack(v.At(new Vector2(12.8f, -5), 0.1f, 0.52f), Vg.Col(228, 200, 160));
         Feet(v, -18, 18, t);
     }
-
-    // ---------------- Figuras ----------------
 
     private static void Chocobo(Vg v, float t)
     {
@@ -655,24 +607,20 @@ public static partial class GardenPainter
                 Beam(v, x, -1.6f, x + toe, 0, 1.4f, c);
         }
 
-        // Cola en abanico.
         for (var i = 0; i < 4; i++)
         {
             var sway = MathF.Sin((t * 2) + i) * 0.8f;
             MogPainter.Feather(v, new Vector2(-12, -25 + bob), new Vector2(-28 + (i * 3.4f), -29 - (i * 4.4f) + bob + sway), 3.2f, i % 2 == 0 ? yellow : Vg.Lighten(yellow, 0.24f), L, 1.1f, shade);
         }
 
-        // Cuerpo y cuello.
         Span<Vector2> body = stackalloc Vector2[] { new(-15, -26 + bob), new(-12, -34 + bob), new(-3, -37 + bob), new(4, -40 + bob), new(5, -48 + bob), new(12.6f, -48 + bob), new(14.4f, -38 + bob), new(15.4f, -27 + bob), new(11, -16 + bob), new(1, -12.6f + bob), new(-9, -16 + bob) };
         MogPainter.Solid(v, new Vector2(1, -26 + bob), Craft.Soft(body.ToArray()), yellow, shade, L, 1.5f, 0.92f, -0.6f, -0.8f);
         for (var i = 0; i < 4; i++)
             v.Curve(6 + (i % 2 * 3), -37 + (i * 4) + bob, 8 + (i % 2 * 3), -34 + (i * 4) + bob, 10 + (i % 2 * 3), -37 + (i * 4) + bob, shade, 1);
 
-        // Ala plegada.
         for (var i = 2; i >= 0; i--)
             MogPainter.Feather(v, new Vector2(3, -29 + (i * 1.4f) + bob), new Vector2(-14 + (i * 2.4f), -24 + (i * 4) + bob), 3.6f, i == 0 ? Vg.Lighten(yellow, 0.16f) : yellow, L, 1.1f, shade);
 
-        // Cabeza con cresta.
         for (var i = 0; i < 3; i++)
             MogPainter.Feather(v, new Vector2(6 - (i * 0.6f), -58 + (i * 1.4f) + bob), new Vector2(3 - (i * 4.6f), -69 + (i * 4) + bob + MathF.Sin((t * 2.4f) + i)), 2.2f, Vg.Lighten(yellow, 0.2f), L, 1.1f);
         v.Circle(9, -52 + bob, 8.4f, shade, L, 1.5f);
@@ -690,7 +638,6 @@ public static partial class GardenPainter
             v.Circle(12.7f, -52.8f + bob, 0.4f, Vg.Col(150, 190, 240));
         }
 
-        // Pañuelo con cascabel.
         v.Curve(3.6f, -44 + bob, 9, -39.6f + bob, 14, -43.6f + bob, L, 4.8f);
         v.Curve(3.8f, -44 + bob, 9, -39.8f + bob, 13.8f, -43.6f + bob, Vg.Col(232, 92, 104), 3);
         Craft.Knob(v, 9.6f, -39.6f + bob, 1.9f);
@@ -709,7 +656,6 @@ public static partial class GardenPainter
         v.Text(-14, -38.5f, "Kupo!", Vg.Col(98, 56, 50), 11);
         v.Heart(16, -28.4f, 1.5f, Vg.Col(238, 104, 124));
 
-        // Orejitas y pompón de moogle sobre la tabla.
         foreach (var s in new[] { -1, 1 })
             MogPainter.Horn(v, new Vector2(s * 15.4f, -40.8f), new Vector2(s * 17, -48), new Vector2(s * 12.6f, -50.6f), new Vector2(s * 8.4f, -46), new Vector2(s * 8, -40.8f), Craft.Linen, L, 1.2f);
         var sway = MathF.Sin(t * 1.6f) * 1.4f;
@@ -745,7 +691,6 @@ public static partial class GardenPainter
         Feet(v, -11, 12, t);
     }
 
-    /// <summary>Flor de girasol: dos coronas de pétalos y las pipas en espiral.</summary>
     private static void SunHead(Vg v, float k)
     {
         for (var ring = 0; ring < 2; ring++)
@@ -787,7 +732,6 @@ public static partial class GardenPainter
             }
         }
 
-        // Paja por las mangas y por debajo de la camisa.
         Straw(-20, -41, 2.7f, 5, 8);
         Straw(20, -41, 0.44f, 5, 8);
         for (var i = 0; i < 6; i++)
@@ -809,7 +753,6 @@ public static partial class GardenPainter
                 w.Line(-11, y, 11, y, Vg.WithAlpha(Vg.Darken(shirt, 0.3f), 0.6f), 1.2f);
         }
 
-        // Parches cosidos, botones y cuerda en la cintura.
         var patch = mog ? Vg.Col(255, 206, 120) : Vg.Col(238, 128, 98);
         Craft.Round(w, 3.6f, -33.6f, 10, -27.4f, 0.8f, patch, L, 0.9f);
         Craft.Stitch(w, new Vector2(4.6f, -32.6f), new Vector2(9.4f, -32.6f), Craft.White, 1.8f);
@@ -845,7 +788,6 @@ public static partial class GardenPainter
             for (var i = -1; i <= 1; i++)
                 w.Line(i * 2.2f, -49.2f + (i == 0 ? 0.6f : 0), i * 2.2f, -47.2f + (i == 0 ? 0.6f : 0), L, 0.8f);
 
-            // Sombrero de paja con cinta y un cuervo de visita.
             var hat = Vg.Col(232, 184, 100);
             w.Ellipse(0, -60.4f, 16.4f, 3.8f, Vg.Darken(hat, 0.2f), L, 1.4f);
             w.Ellipse(0, -60.9f, 15.4f, 2.8f, hat);
@@ -860,7 +802,6 @@ public static partial class GardenPainter
         Feet(v, -8, 9, t);
     }
 
-    /// <summary>Cuervo regordete que no se asusta de nada.</summary>
     private static void Crow(Vg v, float t)
     {
         var black = Vg.Col(84, 80, 118);
@@ -920,7 +861,6 @@ public static partial class GardenPainter
         v.Star(0, -7.8f, 1.5f, Vg.Col(255, 250, 220));
         var skin = Vg.Col(240, 208, 156);
 
-        // Hojas de la cabeza, por detrás.
         for (var i = 0; i < 5; i++)
         {
             var a = -MathF.PI * (0.14f + (i * 0.18f));
@@ -954,7 +894,6 @@ public static partial class GardenPainter
         Feet(v, -16, 16, t);
     }
 
-    /// <summary>Nuez kupo con su caperuza rayada, su rabito y su brillo.</summary>
     internal static void Nut(Vg v, float x, float y, float r, uint col = 0)
     {
         var nut = col == 0 ? Vg.Col(206, 142, 78) : col;
@@ -997,14 +936,12 @@ public static partial class GardenPainter
         var tilt = MathF.Sin(t * 0.6f) * 0.03f;
         Craft.Shadow(v, 0, -1, 11 - (bob * 0.4f), 3);
 
-        // Cuerda a una estaca.
         v.Curve(3, -30 + bob, 14, -10, 13, -2, Vg.Col(236, 214, 170), 1);
         Beam(v, 13, -3.4f, 14, 0.6f, 1.6f, Vg.Col(176, 122, 80));
         var b = v.At(new Vector2(0, -38 + bob), tilt);
         foreach (var x in new[] { -14f, -5f, 5f, 14f })
             b.Line(x, -40, x * 0.55f, -3, Vg.Mix(L, Vg.Col(170, 130, 90), 0.4f), 1);
 
-        // Orejas, globo y franjas.
         foreach (var s in new[] { -1, 1 })
         {
             MogPainter.Horn(b, new Vector2(s * 21, -60), new Vector2(s * 30, -74), new Vector2(s * 23, -80), new Vector2(s * 12, -78), new Vector2(s * 11, -72), Craft.Linen, L, 1.4f);
@@ -1033,7 +970,6 @@ public static partial class GardenPainter
         b.Curve(0, -77, 0.6f, -81, sway, -83.6f, L, 1.5f);
         Pom(b, sway, -87, 4.4f, Vg.Col(240, 88, 104));
 
-        // Barquilla de mimbre con saquitos.
         var wicker = Vg.Col(222, 172, 106);
         Craft.Round(b, -8.4f, -3, 8.4f, 9, 2, Vg.Darken(wicker, 0.24f), L, 1.4f);
         Craft.Round(b, -7.8f, -2.4f, 6.8f, 7.4f, 1.8f, wicker);
@@ -1053,9 +989,6 @@ public static partial class GardenPainter
         Feet(v, -12, 9, t);
     }
 
-    // ---------------- Hallazgos de los mapas ----------------
-
-    /// <summary>Adornos encontrados en los mapas: parterre, estatua de moogle o seto recortado, con el color del mapa.</summary>
     private static void Found(Vg v, FindInfo f, float t)
     {
         var col = Vg.Hsv(f.Hue, 0.5f, 1);
@@ -1064,7 +997,6 @@ public static partial class GardenPainter
         {
             case 0:
             {
-                // Parterre redondo con borde de piedras.
                 Craft.Shadow(v, 1, 0.6f, 29, 6);
                 v.Ellipse(0, -5, 25, 7, Vg.Col(122, 82, 58), L, 1.2f);
                 v.Ellipse(0, -5.6f, 22, 5.4f, Vg.Col(148, 102, 70));
@@ -1096,7 +1028,6 @@ public static partial class GardenPainter
 
             case 1:
             {
-                // Estatua de moogle en su pedestal.
                 var stone = Vg.Mix(Vg.Col(216, 212, 222), col, 0.3f);
                 Craft.Shadow(v, 1, 0, 19, 3.2f);
                 Craft.Block(v, -17, -5, 17, 0.6f, 1.2f, Vg.Darken(stone, 0.12f), 1.3f);
@@ -1137,7 +1068,6 @@ public static partial class GardenPainter
 
             default:
             {
-                // Seto recortado con forma de moogle, en su maceta.
                 var green = Vg.Col(104, 178, 96);
                 Craft.Shadow(v, 1, 0, 14, 3);
                 v.Line(0, -10, 0, -20, L, 3);

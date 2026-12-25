@@ -12,10 +12,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Ventana emergente arriba en el centro de la pantalla cuando consigues un logro, con el premio.
-/// Enseña los logros de uno en uno, unos segundos cada uno, aunque la ventana grande esté cerrada.
-/// </summary>
 public sealed class AchievementToast : Window
 {
     private const double ShowSeconds = 5;
@@ -38,7 +34,6 @@ public sealed class AchievementToast : Window
 
     public override bool DrawConditions()
     {
-        // Los logros esperan en la cola hasta que entras con el personaje.
         if (!Plugin.InGame)
             return false;
         if (current != null && (DateTime.UtcNow - shownUtc).TotalSeconds >= ShowSeconds)

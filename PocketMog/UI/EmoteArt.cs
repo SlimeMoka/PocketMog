@@ -3,17 +3,12 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Lo que acompaña a los gestos del moogle (ver <see cref="EmoteMoves"/>): lo que lleva en las manos, los dibujitos sobre la cabeza
-/// (exclamación, gota, bombilla...) y los efectos alrededor (corazones, polvo, llamas, confeti...).
-/// </summary>
 internal static class EmoteArt
 {
     private static readonly uint White = Vg.Col(255, 255, 255);
     private static readonly uint Gold = Vg.Col(250, 204, 92);
     private static readonly uint Ink = Vg.Col(78, 58, 46);
 
-    /// <summary>Color de una luz, un pincel o un aura por su letra.</summary>
     private static uint Tint(string name)
     {
         var at = name.IndexOf(':');
@@ -40,12 +35,8 @@ internal static class EmoteArt
         return x - MathF.Floor(x);
     }
 
-    /// <summary>Sube, se queda y se va: 0 a 1 a 0.</summary>
     private static float Fade(float t, float len) => t < 0 || t > len ? 0 : Math.Min(1, Math.Min(t * 8, (len - t) * 3));
 
-    // ---------------- En las manos ----------------
-
-    /// <summary>Lo que va por detrás de la manita (la agarra). <paramref name="hand"/>: el centro de la mano.</summary>
     public static void Prop(Vg vg, string name, Vector2 hand, int side, in MogPose pose, float time, uint line)
     {
         var h = hand + new Vector2(0, 1);
@@ -54,7 +45,6 @@ internal static class EmoteArt
         {
             case "point":
             {
-                // El dedo apunta hacia fuera, siguiendo el brazo; delante de la cara, hacia arriba.
                 var out_ = MathF.Abs(hand.X) > 24 ? new Vector2(side, hand.Y < -56 ? -0.8f : -0.1f) : new Vector2(0, -1);
                 out_ = Vector2.Normalize(out_) * 9;
                 v.Line(0, 0, out_.X, out_.Y, line, 6);
@@ -66,7 +56,6 @@ internal static class EmoteArt
 
             case "stick":
             {
-                // Barra de luz de animador: brilla y deja estela.
                 var col = Tint(name);
                 var s = v.At(Vector2.Zero, (hand.X * 0.014f) + (MathF.Sin(time * 9) * 0.05f));
                 s.Line(0, -6, 0, -27, Vg.WithAlpha(col, 0.22f), 15);
@@ -154,7 +143,6 @@ internal static class EmoteArt
 
             case "fan":
             {
-                // Abanico abierto.
                 var f = v.At(Vector2.Zero, side * 0.35f);
                 Span<Vector2> pts = stackalloc Vector2[13];
                 pts[0] = new Vector2(0, 3);
@@ -209,7 +197,6 @@ internal static class EmoteArt
                 break;
             case "ear":
             {
-                // Orejas de conejo: con las manos sobre la cabeza.
                 var e = v.At(Vector2.Zero, side * (0.12f + (MathF.Sin(time * 10) * 0.12f)));
                 MogPainter.Horn(e, new Vector2(-5.4f, 2), new Vector2(-9, -16), new Vector2(side * 2, -28), new Vector2(9, -16), new Vector2(5.4f, 2), Vg.Col(255, 252, 248), line, 1.5f);
                 MogPainter.Horn(e, new Vector2(-2.6f, -2), new Vector2(-5, -14), new Vector2(side * 1.4f, -23), new Vector2(5, -14), new Vector2(2.6f, -2), Vg.Col(250, 178, 192));
@@ -218,7 +205,6 @@ internal static class EmoteArt
         }
     }
 
-    /// <summary>Lo que va por delante de la manita.</summary>
     public static void PropFront(Vg vg, string name, Vector2 hand, int side, in MogPose pose, float time, uint line)
     {
         var v = vg.At(hand + new Vector2(0, 1));
@@ -302,7 +288,6 @@ internal static class EmoteArt
 
             case "cookie":
             {
-                // Galleta de calabaza.
                 var f = v.At(new Vector2(-1, -6));
                 foreach (var x in new[] { -4.4f, 4.4f, 0f })
                     f.Ellipse(x, 0, 4.4f, 6.4f, Vg.Col(246, 158, 66), line, 1.2f);
@@ -389,7 +374,6 @@ internal static class EmoteArt
 
             case "cup":
             {
-                // Vaso de cada ciudad: hojas de Gridania, soles de Ul'dah y olas de Limsa.
                 var kind = name[^1];
                 var col = kind switch { 'g' => Vg.Col(112, 178, 98), 'u' => Vg.Col(226, 160, 70), _ => Vg.Col(206, 72, 70) };
                 var f = v.At(new Vector2(3, -5), pose.LookY < -0.5f ? 1.1f : pose.Mouth == Mouth.Ooh ? 0.55f : 0);
@@ -468,7 +452,6 @@ internal static class EmoteArt
             }
 
             case "frame":
-                // Los dedos en escuadra, para encuadrar la foto.
                 foreach (var d in new[] { new Vector2(-side * 9, 0), new Vector2(0, (hand.Y < -58 ? 1 : -1) * 9f) })
                 {
                     v.Line(0, 0, d.X, d.Y, line, 5.4f);
@@ -551,7 +534,6 @@ internal static class EmoteArt
         f.Poly(new Vector2[] { new(-w, -9), new(0, -6), new(w, -9), new(w, 7), new(0, 10), new(-w, 7) }, cover, line, 1.4f);
         if (wide)
         {
-            // Por dentro, con sus renglones.
             f.Poly(new Vector2[] { new(-w + 1.6f, -8.4f), new(0, -5.6f), new(0, 7.6f), new(-w + 1.6f, 5) }, Vg.Col(255, 250, 236), line, 0.8f);
             f.Poly(new Vector2[] { new(w - 1.6f, -8.4f), new(0, -5.6f), new(0, 7.6f), new(w - 1.6f, 5) }, Vg.Col(255, 246, 226), line, 0.8f);
             for (var i = 0; i < 3; i++)
@@ -593,12 +575,8 @@ internal static class EmoteArt
         }
     }
 
-    // ---------------- Sobre la cabeza ----------------
-
-    /// <summary>Dibujito de cómico junto a la cabeza.</summary>
     public static void Mark(Vg hv, string name, float hy, float rx, float ry, float t, float time)
     {
-        // Sale de golpe, un poco más grande, y se queda.
         var k = Math.Min(1, t / 0.16f);
         var pop = k * (1 + (0.35f * MathF.Sin(k * MathF.PI)));
         var side = hv.At(new Vector2(rx + 6, hy - ry + 2), 0.12f, pop);
@@ -629,7 +607,6 @@ internal static class EmoteArt
             case "anger":
             case "vein":
             {
-                // La vena de enfado de los tebeos.
                 var b = side.At(new Vector2(-8, 4), 0.2f, 1 + (0.14f * MathF.Sin(time * 10)));
                 foreach (var (w, c) in new[] { (5.2f, Ink), (2.9f, Vg.Col(236, 70, 66)) })
                 {
@@ -671,7 +648,6 @@ internal static class EmoteArt
             }
 
             case "dots":
-                // Pensando: puntos que van saliendo.
                 for (var i = 0; i < 3; i++)
                 {
                     var show = Math.Clamp((((t * 1.5f) % 2.2f) * 2) - i, 0, 1);
@@ -682,7 +658,6 @@ internal static class EmoteArt
                 break;
             case "gloom":
             {
-                // Nube gris y rayas de bajón.
                 for (var i = 0; i < 5; i++)
                     hv.Line(-rx + 8 + (i * 5), hy - ry + 1 - (i * 1.6f), -rx + 8 + (i * 5), hy - ry + 12 - (i * 1.4f) + (MathF.Sin((time * 2) + i) * 1.4f), Vg.Col(74, 78, 140, (int)(200 * k)), 1.7f);
                 var b = hv.At(new Vector2(rx * 0.7f, hy - ry - 14 + (MathF.Sin(time * 1.6f) * 1.6f)), 0, pop);
@@ -745,9 +720,6 @@ internal static class EmoteArt
         }
     }
 
-    // ---------------- Alrededor ----------------
-
-    /// <summary>Lo que va detrás del moogle: auras, llamas, destellos de fondo.</summary>
     public static void Behind(Vg v, in MogPose pose, float time)
     {
         var name = pose.Fx!;
@@ -758,7 +730,6 @@ internal static class EmoteArt
         {
             case "burst":
             {
-                // Rayos que se abren de golpe.
                 var a = Fade(t, 1);
                 for (var i = 0; i < 14; i++)
                 {
@@ -783,7 +754,6 @@ internal static class EmoteArt
                 var big = Kind(name) == "lotus" ? Fade(t, 1.2f) : 0;
                 if (big > 0)
                 {
-                    // Flor de fuego.
                     for (var layer = 0; layer < 2; layer++)
                     {
                         for (var i = 0; i < 8; i++)
@@ -806,7 +776,6 @@ internal static class EmoteArt
             }
 
             case "charge":
-                // Energía que se recoge hacia dentro.
                 for (var i = 0; i < 16; i++)
                 {
                     var k = 1 - (((time * 1.1f) + Rnd(i)) % 1);
@@ -820,7 +789,6 @@ internal static class EmoteArt
             case "flare":
             case "ultima":
             {
-                // La gran explosión: cúpula, aros y rayos.
                 var a = Fade(t, 1.4f);
                 var hot = name == "flare";
                 var (c0, c1) = hot ? (Vg.Col(96, 150, 255), Vg.Col(214, 238, 255)) : (Vg.Col(190, 90, 250), Vg.Col(255, 226, 255));
@@ -855,7 +823,6 @@ internal static class EmoteArt
 
             case "light":
             {
-                // Luz suave que baja del cielo.
                 var a = Math.Min(1, t * 1.6f);
                 v.Poly(new Vector2[] { new(-20, -290), new(20, -290), new(46, 2), new(-46, 2) }, Vg.WithAlpha(Vg.Col(255, 244, 190), 0.22f * a));
                 v.Poly(new Vector2[] { new(-12, -290), new(12, -290), new(27, 2), new(-27, 2) }, Vg.WithAlpha(Vg.Col(255, 250, 216), 0.26f * a));
@@ -899,7 +866,6 @@ internal static class EmoteArt
 
     private static void Aura(Vg v, uint col, float time, float a, float jump)
     {
-        // Resplandor ovalado y lenguas de llama que nacen en corro alrededor de los pies.
         v.Ellipse(0, -48 - jump, 62, 52, Vg.WithAlpha(col, 0.12f * a));
         v.Ellipse(0, -46 - jump, 52, 47, Vg.WithAlpha(col, 0.14f * a));
         for (var layer = 0; layer < 2; layer++)
@@ -915,7 +881,6 @@ internal static class EmoteArt
             }
         }
 
-        // Chispas que suben.
         for (var i = 0; i < 8; i++)
         {
             var k = ((time * 1.3f) + Rnd(i)) % 1;
@@ -923,7 +888,6 @@ internal static class EmoteArt
         }
     }
 
-    /// <summary>Lo que va por delante. <paramref name="left"/> y <paramref name="right"/>: dónde han quedado las manos.</summary>
     public static void Front(Vg v, Vg hv, in MogPose pose, float hy, Vector2 left, Vector2 right, float time)
     {
         var name = pose.Fx!;
@@ -936,7 +900,6 @@ internal static class EmoteArt
             case "clink":
             case "punch":
             {
-                // Rayitas del golpe.
                 var k = t / 0.3f;
                 if (k >= 1)
                     break;
@@ -963,7 +926,6 @@ internal static class EmoteArt
             case "dust":
             case "dustL":
             {
-                // Polvo a ras de suelo.
                 var big = name == "thump" ? 0.6f : 1;
                 var k = t / 0.5f;
                 if (k >= 1)
@@ -1009,7 +971,6 @@ internal static class EmoteArt
             case "tears":
                 foreach (var s in new[] { -1, 1 })
                 {
-                    // Dos chorros y gotas que saltan.
                     hv.Curve(s * 14, hy + 5, s * 22, hy + 9, s * 24, hy + 22, Vg.Col(120, 190, 250, 220), 3.6f);
                     hv.Curve(s * 14, hy + 5, s * 22, hy + 9, s * 24, hy + 22, Vg.Col(214, 238, 255, 230), 1.4f);
                     for (var i = 0; i < 2; i++)
@@ -1054,7 +1015,6 @@ internal static class EmoteArt
 
             case "bigheart":
             {
-                // El corazón que forma con los brazos: por delante de todo, para que se vea entero.
                 var grow = Math.Min(1, t * 3.2f);
                 var pop = grow < 1 ? 1.15f * MathF.Sin(grow * 1.8f) : 1 + (0.07f * MathF.Sin(time * 5));
                 var h = v.At(new Vector2(0, -101 - pose.Jump), MathF.Sin(time * 2.4f) * 0.06f, pop);
@@ -1066,7 +1026,6 @@ internal static class EmoteArt
                 h.At(new Vector2(-8.6f, -7.6f), -0.6f).Ellipse(0, 0, 4, 2.4f, White);
                 h.Circle(-11.6f, -1.6f, 1.3f, White);
 
-                // Corazoncitos que salen de los lados.
                 for (var i = 0; i < 6; i++)
                 {
                     var k = ((time * 0.6f) + (i / 6f)) % 1;
@@ -1140,7 +1099,6 @@ internal static class EmoteArt
                 break;
             case "wall":
             {
-                // El cristal invisible.
                 var a = 0.6f + (0.2f * MathF.Sin(time * 2));
                 v.Rect(-34, -84, 34, -8, Vg.WithAlpha(Vg.Col(196, 230, 255), 0.16f * a), Vg.WithAlpha(White, 0.75f * a), 1.6f);
                 v.Line(-28, -56, -12, -78, Vg.WithAlpha(White, 0.7f * a), 2.4f);
@@ -1173,7 +1131,6 @@ internal static class EmoteArt
                 break;
             case "keys":
             {
-                // Teclado de luz.
                 var p = v.At(new Vector2(0, -22 - pose.Jump));
                 p.Poly(new Vector2[] { new(-22, -5), new(22, -5), new(27, 7), new(-27, 7) }, Vg.Col(120, 226, 250, 110), Vg.Col(190, 246, 255, 230), 1.3f);
                 for (var r = 0; r < 3; r++)
@@ -1295,7 +1252,6 @@ internal static class EmoteArt
 
             case "paint":
             {
-                // Brochazo en el aire que chorrea.
                 var a = Math.Min(1, (1.6f - t) * 2);
                 if (a <= 0)
                     break;
@@ -1405,6 +1361,5 @@ internal static class EmoteArt
         }
     }
 
-    /// <summary>La tostada que lleva en la boca cuando sale corriendo.</summary>
     public static void MouthToast(Vg hv, float hy, uint line) => Toast(hv.At(new Vector2(-4, hy + 21), 0.35f, 0.9f), line);
 }

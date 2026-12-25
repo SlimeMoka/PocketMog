@@ -5,7 +5,6 @@ using PocketMog.UI.Games;
 
 namespace PocketMog.UI;
 
-/// <summary>Los efectos de cada habilidad en la escena de la torre. <c>k</c> va de 0 a 1; a partir de 0,8 está llegando al blanco.</summary>
 internal static class TowerFx
 {
     private static uint C(int r, int g, int b, int a = 255) => Vg.Col(r, g, b, a);
@@ -16,10 +15,8 @@ internal static class TowerFx
 
     private static float Bell(float k) => MathF.Sin(Math.Clamp(k, 0, 1) * MathF.PI);
 
-    /// <summary>Lo que se acerca para dar el golpe (si no, lo lanza desde su sitio).</summary>
     public static bool Close(SkillArt a) => a is SkillArt.Slash or SkillArt.Flurry or SkillArt.Smash or SkillArt.Bash or SkillArt.Fists or SkillArt.Shadow or SkillArt.Coin or SkillArt.Drill;
 
-    /// <summary><paramref name="to"/>: el centro de cada blanco (vacío si es para sí mismo). Los pies de quien lo hace están en <paramref name="from"/>.</summary>
     public static void Cast(Vg v, SkillArt art, uint col, Vector2 from, ReadOnlySpan<Vector2> to, float k, float t, bool limit)
     {
         var me = from - new Vector2(0, 46);
@@ -471,14 +468,12 @@ internal static class TowerFx
                 break;
 
             default:
-                // Luz del cielo sobre cada blanco.
                 foreach (var p in to)
                     Beam(v, p + new Vector2(0, 36), k, col, big, t);
                 break;
         }
     }
 
-    /// <summary>Lo que se hace a sí mismo: curarse, cubrirse, animarse...</summary>
     private static void Aura(Vg v, SkillArt art, uint col, Vector2 from, float k, float t)
     {
         var c = from - new Vector2(0, 46);
@@ -592,7 +587,6 @@ internal static class TowerFx
         }
     }
 
-    /// <summary>Lo que se ve justo al dar el golpe.</summary>
     public static void Hit(Vg v, Vector2 at, uint col, float k, bool crit, bool magic)
     {
         var a = 1 - Math.Clamp(k, 0, 1);

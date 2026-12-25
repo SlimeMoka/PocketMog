@@ -4,13 +4,8 @@ using Dalamud.Bindings.ImGui;
 
 namespace PocketMog.UI;
 
-/// <summary>El encuadre para dibujar cualquiera dentro de una ficha.</summary>
 public static partial class AdventurePainter
 {
-    /// <summary>
-    /// Lo que ocupa cada criatura con toda su animación (vuelos, saltos y aleteos), desde el punto entre sus pies.
-    /// Medido fotograma a fotograma: si cambias el dibujo de una, vuelve a medirla.
-    /// </summary>
     private static (float Left, float Top, float Right, float Bottom) EnemyBox(string kind) => kind switch
     {
         "slime" => (-26, -52, 26, 4),
@@ -51,10 +46,6 @@ public static partial class AdventurePainter
         _ => (-34, -86, 42, 4),
     };
 
-    /// <summary>
-    /// Una criatura dentro de un cuadro, sin que nada de su movimiento se salga: se encoge si no cabe, se centra a lo
-    /// ancho y las que vuelan bajan lo justo. <paramref name="scale"/>: el tamaño que tendría si cupiera entera.
-    /// </summary>
     public static void EnemyIn(ImDrawListPtr dl, Vector2 min, Vector2 size, string kind, float t, float scale)
     {
         var b = EnemyBox(kind);
@@ -62,7 +53,6 @@ public static partial class AdventurePainter
         var s = MathF.Min(scale, MathF.Min((size.X - (pad * 2)) / (b.Right - b.Left), (size.Y - (pad * 2)) / (b.Bottom - b.Top)));
         var x = min.X + (size.X / 2) - ((b.Left + b.Right) / 2 * s);
 
-        // De pie sobre el borde de abajo; las que vuelan, a media altura.
         var y = b.Bottom < -4
             ? min.Y + (size.Y / 2) - ((b.Top + b.Bottom) / 2 * s)
             : MathF.Max(min.Y + size.Y - pad - (MathF.Max(0, b.Bottom) * s), min.Y + pad - (b.Top * s));

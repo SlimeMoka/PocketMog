@@ -3,10 +3,6 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Telas sobre el tronco de un moogle. La altura <c>s</c> va de 0 (justo bajo la barbilla) a 1 (abajo del todo), y <c>u</c> de -1 a 1,
-/// así una prenda encaja igual en un bebé, en uno regordete o en uno delgado.
-/// </summary>
 internal readonly struct Cloth
 {
     public readonly Vg V;
@@ -14,7 +10,6 @@ internal readonly struct Cloth
     public readonly uint Line;
     public readonly float Time;
 
-    /// <summary>Tamaño de los adornos (1 en un adulto).</summary>
     public readonly float K;
     private readonly float top;
 
@@ -34,17 +29,14 @@ internal readonly struct Cloth
 
     public float Half(float s) => T.Half(S(s));
 
-    /// <summary>La prenda entera, desde los hombros hasta la altura <paramref name="s1"/>.</summary>
     public void Body(uint col, float s1 = 1, float grow = 0.8f) => T.Wrap(V, -0.97f, S(s1), col, Line, grow);
 
     public void Band(float s0, float s1, uint col, float grow = 1.1f, float thick = 1.2f, float u0 = -1, float u1 = 1) => T.Wrap(V, S(s0), S(s1), col, Line, grow, thick, u0, u1);
 
-    /// <summary>Cinta lisa, sin borde (rayas, ribetes).</summary>
     public void Stripe(float s, uint col, float thick, float u0 = -0.95f, float u1 = 0.95f) => T.Seam(V, S(s), col, thick * K, u0, u1);
 
     public void Drop(float u, float s0, float s1, uint col, float thick) => T.Drop(V, u, S(s0), S(s1), col, thick * K);
 
-    /// <summary>Costura a puntadas alrededor del cuerpo.</summary>
     public void Stitch(float s, uint col, float u0 = -0.9f, float u1 = 0.9f, int n = 12)
     {
         for (var i = 0; i < n; i++)
@@ -63,7 +55,6 @@ internal readonly struct Cloth
         }
     }
 
-    /// <summary>Pieza de tela con las esquinas en (u, s): sus bordes siguen la curva del cuerpo.</summary>
     public void Piece(uint col, uint line, float thick, params ReadOnlySpan<Vector2> corners)
     {
         const int per = 5;
@@ -93,7 +84,6 @@ internal readonly struct Cloth
         V.Circle(p.X - (r * 0.32f), p.Y - (r * 0.36f), r * 0.26f, Vg.WithAlpha(Vg.Col(255, 255, 255), 0.8f));
     }
 
-    /// <summary>Bolsillo con solapa y pespunte.</summary>
     public void Pocket(float u, float s, float w, float h, uint col, bool flap = true)
     {
         var p = P(u, s);
@@ -112,7 +102,6 @@ internal readonly struct Cloth
         V.Line(p.X - (w * 0.4f), p.Y + (h * 0.22f), p.X + (w * 0.4f), p.Y + (h * 0.22f), Vg.Darken(col, 0.3f), 0.8f);
     }
 
-    /// <summary>Arrugas suaves de la tela.</summary>
     public void Folds(uint col)
     {
         var c = Vg.WithAlpha(Vg.Darken(col, 0.3f), 0.75f);
@@ -123,7 +112,6 @@ internal readonly struct Cloth
         }
     }
 
-    /// <summary>Falda con vuelo desde la altura <paramref name="s0"/> hasta casi el suelo. Devuelve los puntos del bajo.</summary>
     public Vector2[] Skirt(float s0, float flare, float hem, uint col, int folds = 4, bool ragged = false)
     {
         const int n = 17;
@@ -164,7 +152,6 @@ internal readonly struct Cloth
 
     private static Vector2 Bow(Vector2 a, Vector2 b, float k, int side) => Vector2.Lerp(a, b, k) + new Vector2(side * MathF.Sin(k * MathF.PI) * 1.2f, 0);
 
-    /// <summary>Ribete que recorre el bajo de una falda.</summary>
     public void Hem(ReadOnlySpan<Vector2> edge, uint col, float thick, float up = 2)
     {
         Span<Vector2> pts = stackalloc Vector2[edge.Length];
@@ -173,7 +160,6 @@ internal readonly struct Cloth
         V.Outline(pts, col, thick * K, false);
     }
 
-    /// <summary>Cuello de pelo.</summary>
     public void Ruff(uint col, float size = 1)
     {
         var p = P(0, 0.03f);
@@ -182,7 +168,6 @@ internal readonly struct Cloth
         MogPainter.Fuzz(V, -0.4f, p.Y - 1.2f, w * 0.9f, 3.5f * K * size, 16, 1.6f * K, 0.5f, col);
     }
 
-    /// <summary>Cinturón con hebilla.</summary>
     public void Belt(float s, uint col, uint buckle, float h = 0.13f)
     {
         Band(s, s + h, col, 1.5f, 1.1f);
@@ -196,7 +181,6 @@ internal readonly struct Cloth
         V.Line(p.X, p.Y, p.X + (r * 0.7f), p.Y, Vg.Lighten(buckle, 0.4f), 0.9f * K);
     }
 
-    /// <summary>Gema engarzada.</summary>
     public void Gem(float u, float s, float r, uint col, uint setting)
     {
         var p = P(u, s);
@@ -213,14 +197,12 @@ internal readonly struct Cloth
         V.Star(p.X, p.Y, r * K, col, rot);
     }
 
-    /// <summary>Florecita de cinco pétalos.</summary>
     public void Flower(float u, float s, float r, uint petal, uint heart, float rot = 0)
     {
         var p = P(u, s);
         MogPainter.Blossom(V, p.X, p.Y, r * K, petal, heart, Vg.WithAlpha(Vg.Darken(petal, 0.35f), 0.8f), rot);
     }
 
-    /// <summary>Lazada de una faja: nudo y dos cabos que se mueven.</summary>
     public void Knot(float u, float s, uint col, float len = 9)
     {
         var p = P(u, s);

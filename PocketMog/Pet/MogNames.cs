@@ -2,10 +2,6 @@ using System;
 
 namespace PocketMog.Pet;
 
-/// <summary>
-/// Nombres de moogle al azar: a veces uno de la lista, a veces uno nuevo hecho con sílabas
-/// al estilo moogle (Mog-, Ku-, Pu-, -li, -nel, -po...).
-/// </summary>
 public static class MogNames
 {
     private static readonly string[] Classic =

@@ -6,13 +6,11 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Las casas, los negocios y el museo por dentro.</summary>
 public static partial class ScenePainter
 {
     private const float FloorLine = TownRoom.Floor;
     private const float WallTop = -40;
 
-    /// <summary>Todo lo que queda detrás del moogle y del dueño.</summary>
     public static void TownInterior(ImDrawListPtr dl, TownCam cam, TownRoom room, TownSim town, float t, bool raining)
     {
         Lights.Clear();
@@ -48,7 +46,6 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    /// <summary>Lo que va entre el dueño y el moogle: el mostrador.</summary>
     public static void TownCounter(ImDrawListPtr dl, TownCam cam, TownRoom room, TownSim town, float t)
     {
         var c = Ground(dl, cam, t);
@@ -77,7 +74,6 @@ public static partial class ScenePainter
             {
                 var v = Counter(c, x, y, 94, Vg.Col(70, 148, 148), Vg.Col(250, 246, 234));
 
-                // La balanza, el tampón y una pila de cartas.
                 v.Line(-54, -44, -54, -66, Craft.L, 3.4f);
                 v.Line(-70, -64, -38, -64, Craft.Gold, 3);
                 foreach (var s in new[] { -1, 1 })
@@ -104,7 +100,6 @@ public static partial class ScenePainter
                 v.Curve(18, -60, 25, -70, 22, -78, Vg.Col(240, 244, 255), 6);
                 Craft.Pot(v, 3, -44, 6, 5, 8, Vg.Col(70, 80, 130));
 
-                // Las tijeras de inaugurar, en su cojín.
                 Craft.Pillow(v, 54, -46, 34, 10, Vg.Col(206, 70, 100), Craft.Gold);
                 v.Line(44, -50, 66, -57, Craft.Gold, 3);
                 v.Line(44, -57, 66, -50, Craft.Gold, 3);
@@ -116,7 +111,6 @@ public static partial class ScenePainter
 
             case "forge":
             {
-                // El yunque en su tocón, con una pieza al rojo, delante de Mogferro.
                 var v = Stand(c, 366, 294);
                 Craft.Shadow(v, 0, 0, 40, 7);
                 Craft.Wood(v, -23, -22, 23, 0, Craft.Walnut, 5, true, 1.8f);
@@ -142,7 +136,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Lo de delante del todo: el felpudo de la salida y lo que asoma en las esquinas.</summary>
     public static void TownInteriorFront(ImDrawListPtr dl, TownCam cam, TownRoom room, float t)
     {
         var c = Ground(dl, cam, t);
@@ -158,7 +151,6 @@ public static partial class ScenePainter
         }
         else if (room.Id == "theatre")
         {
-            // Las butacas de la primera fila.
             for (var i = 0; i < 7; i++)
             {
                 var x = 60 + (i * 97);
@@ -176,9 +168,6 @@ public static partial class ScenePainter
         }
     }
 
-    // ---------------- Piezas ----------------
-
-    /// <summary>Un mueble de la tienda, puesto ahí.</summary>
     private static void Furn(Ctx c, float x, float y, string id, float k = 1) => ItemPainter.Furniture(Stand(c, x, y, k), id, c.T);
 
     private static Vg Counter(Ctx c, float x, float y, float half, uint col, uint top)
@@ -200,7 +189,6 @@ public static partial class ScenePainter
         return v;
     }
 
-    /// <summary>Timbre de mostrador: peana torneada, cúpula dorada y un botón con forma de pompón.</summary>
     private static void Bell(Vg v, float x, float y)
     {
         v.Ellipse(x + 1, y + 0.6f, 12, 2.6f, Vg.Col(40, 20, 40, 60));
@@ -236,7 +224,6 @@ public static partial class ScenePainter
         Stars,
     }
 
-    /// <summary>Paredes, zócalo, techo con vigas y suelo de una habitación.</summary>
     private static void Shell(Ctx c, float w, uint wall, Wallpaper paper, uint dado, uint floor, int tiles, uint beam)
     {
         var v = c.Vg;
@@ -295,7 +282,6 @@ public static partial class ScenePainter
                 break;
         }
 
-        // Zócalo de cuarterones.
         if (dado != 0)
         {
             v.Rect(-10, FloorLine - 46, w + 10, FloorLine, dado);
@@ -306,14 +292,12 @@ public static partial class ScenePainter
 
         v.Rect(-10, FloorLine - 8, w + 10, FloorLine, Vg.Darken(dado != 0 ? dado : wall, 0.2f), Vg.Darken(dado != 0 ? dado : wall, 0.42f), 1.1f);
 
-        // Techo.
         v.Rect(-10, WallTop - 100, w + 10, -14, Vg.Darken(beam, 0.24f));
         Craft.Wood(v, -10, -18, w + 10, 2, beam, 1, false, 1.8f);
         for (var x = 46f; x < w; x += 118)
             Craft.Wood(v, x - 8, -24, x + 8, 12, Vg.Darken(beam, 0.08f), 2, true, 1.6f);
         c.Dl.AddRectFilledMultiColor(c.P(-10, 2), c.P(w + 10, 40), Vg.Col(30, 16, 30, 70), Vg.Col(30, 16, 30, 70), Vg.Col(30, 16, 30, 0), Vg.Col(30, 16, 30, 0));
 
-        // Suelo.
         v.Rect(-10, FloorLine, w + 10, 420, floor);
         float Slant(float x, float y) => (w / 2) + ((x - (w / 2)) * (1 + ((y - FloorLine) / 560)));
         if (tiles == 0)
@@ -350,7 +334,6 @@ public static partial class ScenePainter
 
         c.Dl.AddRectFilledMultiColor(c.P(-10, FloorLine), c.P(w + 10, FloorLine + 30), Vg.Col(30, 16, 30, 90), Vg.Col(30, 16, 30, 90), Vg.Col(30, 16, 30, 0), Vg.Col(30, 16, 30, 0));
 
-        // El felpudo de la salida.
         var mat = v.At(new Vector2(w / 2, 394));
         Craft.Round(mat, -44, -9, 44, 14, 4, Vg.Col(196, 122, 86), Vg.Col(120, 70, 56), 1.8f);
         Craft.Round(mat, -38, -5, 38, 10, 3, 0, Vg.Col(240, 206, 150), 1.4f);
@@ -359,7 +342,6 @@ public static partial class ScenePainter
 
     private static void Carpet(Ctx c, float x, float y, float rx, float ry, uint col, uint trim) => Craft.Rug(Stand(c, x, y), rx, ry, col, trim);
 
-    /// <summary>Lámpara colgada del techo.</summary>
     private static void Hanging(Ctx c, float x, float drop, uint shade)
     {
         var v = Stand(c, x, 0).At(Vector2.Zero, MathF.Sin((c.T * 0.7f) + x) * 0.02f);
@@ -377,7 +359,6 @@ public static partial class ScenePainter
         art(v);
     }
 
-    /// <summary>Balda de madera con sus palomillas.</summary>
     private static Vg Shelf(Ctx c, float x, float y, float half, uint wood)
     {
         var v = Stand(c, x, y);
@@ -396,14 +377,11 @@ public static partial class ScenePainter
         v.Line(x - 4.4f, -h + 2, x - 4.4f, -5, Vg.Col(255, 255, 255, 150), 1.4f);
     }
 
-    // ---------------- La Marmita Feliz ----------------
-
     private static void KitchenInside(Ctx c, TownRoom r)
     {
         var v = c.Vg;
         Shell(c, r.Width, Vg.Col(255, 232, 190), Wallpaper.Plain, Vg.Col(236, 150, 100), Vg.Col(206, 118, 84), 1, Vg.Col(150, 98, 68));
 
-        // Cenefa de azulejos.
         for (var x = 0; x * 22 < r.Width; x++)
         {
             Craft.Round(v, (x * 22) + 1, 164, (x * 22) + 21, 184, 2, x % 2 == 0 ? Vg.Col(255, 250, 238) : Vg.Col(150, 200, 206), Vg.Col(196, 150, 120), 1);
@@ -411,7 +389,6 @@ public static partial class ScenePainter
                 v.Heart((x * 22) + 11, 172, 4, Vg.Col(232, 100, 92));
         }
 
-        // El fogón de la gran marmita.
         var h = Stand(c, 98, 262);
         Craft.Block(h, -78, -230, 78, -128, 4, Vg.Col(226, 196, 170), 2);
         h.Poly(new Vector2[] { new(-84, -128), new(84, -128), new(74, -142), new(-74, -142) }, Craft.Walnut, Craft.L, 1.6f);
@@ -441,7 +418,6 @@ public static partial class ScenePainter
             h.Circle(MathF.Sin((f * 7) + (i * 2)) * 16, -84 - (f * 60), 6 + (f * 9), Vg.Col(255, 255, 255, (int)(110 * MathF.Sin(f * MathF.PI))));
         }
 
-        // Sartenes, ristras y la pizarra del plato del día.
         Craft.Wood(v, 210, 34, 450, 41, Craft.Walnut, 2);
         for (var i = 0; i < 7; i++)
         {
@@ -472,7 +448,6 @@ public static partial class ScenePainter
         for (var i = 0; i < 4; i++)
             b.Line(-38, -3 + (i * 8), 30 - (i % 2 * 16), -3 + (i * 8), Vg.Col(240, 244, 236, 200), 1.8f);
 
-        // La despensa.
         var cab = Stand(c, 566, 262);
         Craft.Block(cab, -62, -196, 62, 0, 4, Vg.Col(176, 118, 80), 2);
         cab.Rect(-54, -188, 54, -8, Vg.Col(110, 70, 54));
@@ -497,14 +472,11 @@ public static partial class ScenePainter
         Hanging(c, 446, 62, Vg.Col(222, 96, 84));
     }
 
-    // ---------------- Correos ----------------
-
     private static void PostInside(Ctx c, TownRoom r, TownSim town)
     {
         var v = c.Vg;
         Shell(c, r.Width, Vg.Col(176, 224, 214), Wallpaper.Planks, Vg.Col(92, 164, 162), Vg.Col(206, 154, 106), 0, Vg.Col(236, 146, 82));
 
-        // El casillero, con una carta en cada hueco.
         var p = Stand(c, 104, 262);
         Craft.Block(p, -82, -204, 82, 0, 4, Vg.Col(196, 134, 88), 2);
         for (var j = 0; j < 5; j++)
@@ -525,7 +497,6 @@ public static partial class ScenePainter
             Craft.Knob(p, -51 + (i * 51), -19, 3);
         }
 
-        // Mapa de rutas con chinchetas e hilo.
         Picture(c, 330, 108, 170, 108, Craft.Walnut, Vg.Col(250, 238, 206), m =>
         {
             m.Fan(new Vector2(-10, 0), Craft.Soft(new(-70, -20), new(-30, -40), new(30, -34), new(68, -10), new(60, 28), new(10, 36), new(-50, 30)), Vg.Col(176, 214, 150), Vg.Col(120, 160, 110), 1.4f);
@@ -542,7 +513,6 @@ public static partial class ScenePainter
         clock.Line(0, 0, MathF.Sin(Hour % 12 / 12 * MathF.Tau) * 6, -MathF.Cos(Hour % 12 / 12 * MathF.Tau) * 6, Craft.L, 2.6f);
         clock.Line(0, 0, MathF.Sin(Hour % 1 * MathF.Tau) * 9, -MathF.Cos(Hour % 1 * MathF.Tau) * 9, Vg.Col(222, 80, 84), 1.8f);
 
-        // Los paquetes que quedan por repartir, bien a la vista, y la saca.
         var left = town.ParcelsLeft;
         var s = Stand(c, 566, 270);
         Craft.Shadow(s, 0, 0, 74, 8);
@@ -577,15 +547,12 @@ public static partial class ScenePainter
         Craft.Round(v, x + (w * 0.14f), y - (h * 0.4f), x + (w * 0.42f), y - (h * 0.14f), 1, Craft.White, Craft.L, 0.8f);
     }
 
-    // ---------------- Teatro ----------------
-
     private static void TheatreInside(Ctx c, TownRoom r)
     {
         var v = c.Vg;
         Shell(c, r.Width, Vg.Col(112, 70, 128), Wallpaper.Stripes, Vg.Col(86, 50, 96), Vg.Col(150, 60, 82), 2, Vg.Col(214, 168, 90));
         var red = Vg.Col(196, 52, 80);
 
-        // Embocadura dorada, fondo pintado y tarima.
         v.Rect(116, 16, 544, 250, Craft.Gold, Craft.L, 2.2f);
         v.Rect(130, 30, 530, 250, Vg.Col(56, 62, 118));
         for (var i = 0; i < 40; i++)
@@ -600,7 +567,6 @@ public static partial class ScenePainter
         for (var i = 1; i < 12; i++)
             v.Line(130 + (i * 33.3f), 196, 110 + (i * 36.6f), 220, Vg.Col(166, 114, 76), 1.4f);
 
-        // El piano en escena y el foco.
         Furn(c, 420, 214, "furn_piano", 0.9f);
         var beam = 300 + (MathF.Sin(c.T * 0.5f) * 26);
         v.Fan(new Vector2(beam, 120), new Vector2[] { new(322, 30), new(338, 30), new(beam + 66, 210), new(beam - 66, 210) }, Vg.Col(255, 246, 196, 44));
@@ -612,7 +578,6 @@ public static partial class ScenePainter
             v.Circle(x, 219, 3.4f, Vg.Col(255, 250, 220));
         }
 
-        // Telón recogido.
         foreach (var s in new[] { -1, 1 })
         {
             float X(float d) => 330 + (s * (200 - d));
@@ -638,7 +603,6 @@ public static partial class ScenePainter
         for (var i = 0; i < 21; i++)
             v.Circle(120 + (i * 21), 17, 4, ((int)(c.T * 3) + i) % 3 != 0 ? Vg.Col(255, 246, 190) : Vg.Col(206, 150, 70), Craft.L, 1);
 
-        // Carteles a los lados y la taquilla.
         Picture(c, 58, 96, 74, 98, Craft.Gold, Vg.Col(246, 206, 214), p =>
         {
             NoteBig(p, 0, 2, 1.4f, Vg.Col(196, 52, 80));
@@ -674,8 +638,6 @@ public static partial class ScenePainter
         n.Line(-2, -19, 16, -23, Craft.L, 5);
     }
 
-    // ---------------- Ayuntamiento ----------------
-
     private static void HallInside(Ctx c, TownRoom r, TownSim town)
     {
         var v = c.Vg;
@@ -684,7 +646,6 @@ public static partial class ScenePainter
         v.Line(296, FloorLine, 260, 420, Craft.Gold, 3.4f);
         v.Line(384, FloorLine, 420, 420, Craft.Gold, 3.4f);
 
-        // El retrato oficial (con más corona que cabeza).
         Picture(c, 340, 88, 104, 124, Craft.Gold, Vg.Col(110, 150, 200), p =>
         {
             var m = p.At(new Vector2(0, 58), 0, 0.92f);
@@ -705,7 +666,6 @@ public static partial class ScenePainter
             k.Fan(new Vector2(0, -6), new Vector2[] { new(-22, 0), new(-26, -21), new(-12, -11), new(0, -28), new(12, -11), new(26, -21), new(22, 0) }, Craft.Gold, Craft.L, 2);
         }
 
-        // Buzón de sugerencias y las medallas.
         var box = Stand(c, 92, 262);
         Craft.Shadow(box, 0, 0, 46, 6);
         Craft.Block(box, -40, -92, 40, 0, 4, Vg.Col(176, 120, 82), 2);
@@ -716,7 +676,6 @@ public static partial class ScenePainter
         MogPainter.DrawPom(box, PomShape.Round, Vg.Col(206, 66, 98), new Vector2(0, -24), 10, Craft.L, c.T);
         Pane(c, Stand(c, 92, 142), 0, 0, 58, 84, Craft.Gold, true);
 
-        // La maqueta del pueblo: las obras hechas, en su sitio; las que faltan, en gris.
         var t = Stand(c, 590, 264);
         Craft.Shadow(t, 0, 0, 76, 8);
         foreach (var s in new[] { -1, 1 })
@@ -748,14 +707,11 @@ public static partial class ScenePainter
         Hanging(c, 484, 40, Vg.Col(226, 184, 104));
     }
 
-    // ---------------- La Fragua ----------------
-
     private static void ForgeInside(Ctx c, TownRoom r, TownSim town)
     {
         var v = c.Vg;
         Shell(c, r.Width, Vg.Col(128, 116, 126), Wallpaper.Stone, 0, Vg.Col(140, 126, 130), 2, Vg.Col(116, 78, 62));
 
-        // El horno, con campana y fuelle.
         var h = Stand(c, 104, 264);
         h.Fan(new Vector2(0, -190), new Vector2[] { new(-30, -290), new(30, -290), new(86, -128), new(-86, -128) }, Vg.Col(96, 88, 104), Craft.L, 2.2f);
         for (var i = 0; i < 6; i++)
@@ -785,7 +741,6 @@ public static partial class ScenePainter
         for (var i = 1; i <= 6; i++)
             v.Ellipse(104, 284, 24 * i, 6.5f * i, Vg.Col(255, 140, 60, (int)(11 * glow)));
 
-        // Herramientas colgadas y herraduras.
         Craft.Wood(v, 214, 60, 484, 68, Craft.Walnut, 2);
         for (var i = 0; i < 8; i++)
         {
@@ -811,13 +766,11 @@ public static partial class ScenePainter
             }
         }
 
-        // Las armaduras del escaparate: aquí se cambian los aspectos.
         var rack = Stand(c, 590, 262);
         Craft.Block(rack, -72, -200, 72, 0, 4, Vg.Col(122, 82, 64), 2);
         rack.Rect(-64, -192, 64, -10, Vg.Col(74, 52, 56));
         foreach (var (x, y, col) in new[] { (-34f, -100f, Vg.Col(196, 206, 226)), (34f, -100f, Vg.Col(236, 190, 96)) })
         {
-            // Un yelmo en su percha, con visera, remaches, carrillera y penacho de plumas.
             var y2 = rack.At(new Vector2(x, y));
             y2.Soft(0, -34, 32, 40, Vg.Lighten(col, 0.3f), 0.2f);
             Craft.Wood(y2, -24, 0, 24, 6, Craft.Oak, 1, false, 1.4f);
@@ -844,7 +797,6 @@ public static partial class ScenePainter
             y2.Curve(-19, -12.6f, 0, -5, 19, -12.6f, x < 0 ? Craft.Gold : Vg.Col(214, 222, 238), 2.2f);
         }
 
-        // Cuatro espadas distintas, en su balda con muescas.
         Craft.Wood(rack, -62, -34, 62, -28, Craft.Oak, 1, false, 1.4f);
         foreach (var (x, a, kind) in new[] { (-44f, -0.12f, 0), (-16f, 0.06f, 1), (14f, -0.05f, 2), (44f, 0.12f, 3) })
         {
@@ -867,7 +819,6 @@ public static partial class ScenePainter
             s.Circle(0, -12.6f, 1.7f, kind switch { 0 => Vg.Col(222, 80, 90), 1 => Vg.Col(110, 200, 150), 2 => Vg.Col(190, 130, 230), _ => Vg.Col(110, 180, 236) }, Craft.L, 0.8f);
         }
 
-        // El barril de templar.
         Barrel(new Ctx(c, c.P(470, 272), 2), 0, 0);
         var water = Stand(c, 470, 272);
         water.Ellipse(0, -49, 15, 4, Vg.Col(120, 184, 220));
@@ -875,14 +826,11 @@ public static partial class ScenePainter
         SmithShelf(c, 786, 262, town);
     }
 
-    // ---------------- Museo ----------------
-
     private static void MuseumInside(Ctx c, TownRoom r, TownSim town)
     {
         var v = c.Vg;
         Shell(c, r.Width, Vg.Col(226, 218, 204), Wallpaper.Plain, Vg.Col(126, 94, 84), Vg.Col(222, 214, 204), 1, Vg.Col(150, 116, 88));
 
-        // Vidriera del centro: un pompón de colores.
         var g = Stand(c, 380, 90);
         g.Circle(0, 0, 66, Vg.Col(150, 116, 88), Craft.L, 2.2f);
         for (var ring = 0; ring < 2; ring++)
@@ -899,7 +847,6 @@ public static partial class ScenePainter
         g.Circle(0, 0, 12, Vg.Col(255, 226, 130), Vg.Col(90, 66, 60), 2);
         v.Fan(new Vector2(380, 200), new Vector2[] { new(330, 90), new(430, 90), new(520, 360), new(240, 360) }, Vg.Col(255, 240, 190, 24));
 
-        // Cuatro arcos, uno por sala, con su letrero y lo que lleva donado.
         foreach (var spot in r.Spots)
         {
             if (!spot.Id.StartsWith("wing_", StringComparison.Ordinal))
@@ -922,7 +869,6 @@ public static partial class ScenePainter
                 default: GardenPainter.Produce(icon, "ruby_tomato", c.T); break;
             }
 
-            // La barra de lo que lleva: se llena de dorado.
             var sets = MuseumCatalog.InWing(wing).Sum(s => s.Pieces.Length);
             var k = town.DonatedIn(wing) / (float)Math.Max(1, sets);
             Craft.Round(d, -36, -34, 36, -24, 4, Vg.Col(60, 44, 54), Craft.Gold, 1.6f);
@@ -957,7 +903,6 @@ public static partial class ScenePainter
         _ => Vg.Col(214, 112, 104),
     };
 
-    /// <summary>El esqueleto que encuentran Relikupo y tu moogle. Origen en el centro; ocupa unas 120 × 60 unidades.</summary>
     internal static void BabyDragon(Vg v)
     {
         var bone = Vg.Col(244, 234, 210);
@@ -984,14 +929,12 @@ public static partial class ScenePainter
             v.Ellipse(x + 4, 31, 6, 2.6f, bone, line, 1.3f);
         }
 
-        // Alitas.
         v.Line(4, -8, -10, -38, line, 5);
         v.Line(4, -8, -10, -38, bone, 3.2f);
         foreach (var (x, y) in new[] { (-34f, -28f), (-30f, -14f), (-20f, -6f) })
             v.Line(-10, -38, x, y, bone, 2.4f);
     }
 
-    /// <summary>Una sala: una vitrina por colección. Lo donado, a todo color; lo que falta, en sombra.</summary>
     private static void WingInside(Ctx c, TownCam cam, TownRoom room, MuseumWing wing, TownSim town)
     {
         var v = c.Vg;
@@ -1023,7 +966,6 @@ public static partial class ScenePainter
         v.Line(x0, 366, x1, 366, Craft.Gold, 3);
         c.Dl.AddRectFilledMultiColor(c.P(x0, FloorLine), c.P(x1, FloorLine + 30), Vg.Col(20, 10, 30, 110), Vg.Col(20, 10, 30, 110), Vg.Col(20, 10, 30, 0), Vg.Col(20, 10, 30, 0));
 
-        // La puerta de vuelta.
         if (cam.Left < 130)
         {
             var d = Stand(c, 50, 250);
@@ -1055,7 +997,6 @@ public static partial class ScenePainter
         v.Ellipse(0, 2, half + 12, 9, Vg.Col(20, 10, 30, 110));
         var wood = full ? Vg.Col(226, 178, 84) : Vg.Col(140, 98, 78);
 
-        // La peana.
         Craft.Block(v, -half - 6, -44, half + 6, 0, 3, wood, 2);
         Craft.Round(v, -44, -34, 44, -9, 3, full ? Vg.Col(255, 240, 190) : Vg.Col(226, 212, 190), Craft.L, 1.6f);
         for (var i = 0; i < n; i++)
@@ -1091,7 +1032,6 @@ public static partial class ScenePainter
 
                 for (var i = 0; i < n; i++)
                 {
-                    // Cada uno nada a su altura, de lado a lado.
                     var speed = 0.06f + (Rnd(i, index + 9) * 0.05f);
                     var ph = (c.T * speed) + Rnd(i, index + 5);
                     var tri = MathF.Abs((ph % 1 * 2) - 1);
@@ -1137,7 +1077,6 @@ public static partial class ScenePainter
 
             default:
             {
-                // Vitrina de baldas: tesoros sobre cojines, cosechas en cestitas.
                 var treasure = set.Wing == MuseumWing.Treasures;
                 Craft.Round(v, -half, top, half, low, 5, treasure ? Vg.Col(96, 56, 74) : Vg.Col(250, 240, 214), Craft.L, 2.4f);
                 var cols = n > 12 ? 6 : n > 8 ? 5 : 4;
@@ -1156,7 +1095,6 @@ public static partial class ScenePainter
                         v.Ellipse(cx, cy - 3, step * 0.36f, 4, Vg.Col(196, 146, 96), Craft.L, 1.2f);
                     if (!town.Donated(set.Pieces[i]))
                     {
-                        // Hueco por llenar.
                         v.Circle(cx, cy - 8 - (k * 14), k * 9, Vg.Col(255, 255, 255, 34), Vg.Col(255, 255, 255, 80), 1.2f);
                         continue;
                     }
@@ -1177,7 +1115,6 @@ public static partial class ScenePainter
         if (!full)
             return;
 
-        // Completa: corona de laurel y destellos.
         v.Circle(0, top - 6, 13, Craft.Gold, Craft.L, 1.8f);
         v.Star(0, top - 6, 9, Vg.Col(255, 250, 220));
         for (var i = 0; i < 5; i++)
@@ -1193,8 +1130,6 @@ public static partial class ScenePainter
         v.Poly(new Vector2[] { new(half - 50, low - 6), new(half - 18, top + 8), new(half - 10, top + 8), new(half - 42, low - 6) }, Vg.Col(255, 255, 255, 26));
         Craft.Round(v, -half, top, half, low, 6, 0, Craft.L, 2.4f);
     }
-
-    // ---------------- Casas ----------------
 
     private static void HouseInside(Ctx c, TownRoom r)
     {
@@ -1315,7 +1250,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Balda con las cosas de cada casa.</summary>
     private static void HangShelf(Ctx c, float x, float y, float half, int kind)
     {
         var v = Shelf(c, x, y, half, kind is 5 or 9 or 10 ? Craft.Walnut : Craft.Oak);
@@ -1349,7 +1283,6 @@ public static partial class ScenePainter
                 Craft.Round(v, 26, -19, 44, -1, 1, Craft.White, Craft.L, 1.2f);
                 break;
             case 7:
-                // Ovillos y agujas de tejer, que dirá que no son suyos.
                 foreach (var (dx, col) in new[] { (-24f, Vg.Col(222, 90, 90)), (-4f, Vg.Col(98, 150, 210)), (18f, Vg.Col(246, 200, 100)) })
                 {
                     Orb(v, dx, -9, 9, 8.6f, col, 1.4f);

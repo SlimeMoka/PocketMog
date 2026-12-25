@@ -7,15 +7,12 @@ using M = PocketMog.UI.MogPainter;
 
 namespace PocketMog.UI;
 
-/// <summary>Las piezas de equipo sueltas, sin moogle, para las listas.</summary>
 public static partial class AdventureGear
 {
     private static readonly Dictionary<string, (float K, Vector2 Mid)> Fits = new();
 
-    /// <summary>Sin las manitas que agarran el arma.</summary>
     private static bool bare;
 
-    /// <summary>Icono de una pieza, encajado en un cuadro de -16 a 16 centrado en (0,0).</summary>
     public static unsafe void Icon(Vg v, GearItem g, float t)
     {
         const float box = 31;
@@ -26,7 +23,6 @@ public static partial class AdventureGear
             return;
         }
 
-        // La primera vez se mide lo que ocupa.
         using var whole = Vg.Whole();
         var dl = v.Dl;
         var from = dl.VtxBuffer.Size;

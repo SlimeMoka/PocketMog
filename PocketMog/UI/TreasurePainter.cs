@@ -3,7 +3,6 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>Los tesoros de las aventuras, cada uno con su dibujo. Caben en un cuadro de -16 a 16, centrado en (0,0).</summary>
 public static partial class TreasurePainter
 {
     private static readonly uint L = Craft.L;
@@ -12,15 +11,11 @@ public static partial class TreasurePainter
     private static readonly uint Leaf = Vg.Col(116, 190, 92);
     private static readonly uint Stone = Vg.Col(172, 174, 184);
 
-    // ---------------- Piezas ----------------
-
     private static void Soft(Vg v, float x, float y, uint col, params Vector2[] pts)
         => MogPainter.Solid(v, new Vector2(x, y), Craft.Soft(pts), col, Vg.Darken(col, 0.2f), L, 1.5f, 0.88f);
 
     private static void Hard(Vg v, float x, float y, uint col, params Vector2[] pts)
         => MogPainter.Solid(v, new Vector2(x, y), pts, col, Vg.Darken(col, 0.22f), L, 1.5f, 0.88f);
-
-    // ---------------- Cada tesoro ----------------
 
     public static void Draw(Vg v, string id, float t)
     {
@@ -76,7 +71,6 @@ public static partial class TreasurePainter
                     v.Arc(i * 3.6f, -5.6f, 2, 2.2f, 0.2f, MathF.PI - 0.2f, Vg.Col(192, 140, 92), 1);
                 v.Curve(0, -11, 0, -13, 3, -15, L, 3);
 
-                // Una carita de moogle tallada.
                 v.Arc(-2.8f, 3.4f, 1.3f, 1.2f, MathF.PI, MathF.Tau, L, 1.1f);
                 v.Arc(2.8f, 3.4f, 1.3f, 1.2f, MathF.PI, MathF.Tau, L, 1.1f);
                 v.Circle(0, 5.4f, 1.3f, Vg.Col(232, 86, 92), L, 0.7f);
@@ -491,7 +485,6 @@ public static partial class TreasurePainter
             case "tr_mirage":
                 Flask(v, Vg.Col(255, 196, 140), t);
 
-                // Dentro, una palmera en miniatura.
                 v.Ellipse(0, 10, 6.4f, 1.9f, Vg.Col(246, 222, 150));
                 v.Curve(0, 9.6f, 1.6f, 5, 0.4f, 1.4f, Vg.Col(146, 92, 58), 1.5f);
                 foreach (var a in stackalloc[] { -2.8f, -2.2f, -0.9f, -0.3f })

@@ -13,10 +13,6 @@ using PocketMog.UI;
 
 namespace PocketMog.Game;
 
-/// <summary>
-/// El corazón del plugin: hace vivir al moogle cada fotograma, guarda, revisa logros, anima,
-/// le hace hablar y sonar, y escucha lo que pasa en el juego (mazmorras, niveles, muertes, AFK).
-/// </summary>
 public sealed class PetService : IDisposable
 {
     private const uint AfkStatus = 17;
@@ -60,7 +56,6 @@ public sealed class PetService : IDisposable
         GameWeather.Init(data);
         FindCatalog.PlaceName = Maps.Name;
 
-        // Hasta entrar con un personaje no hay moogle cargado: cada personaje tiene el suyo.
         Sim = new PetSim(new SaveData());
         Achievements = new AchievementEngine(Sim);
         Sounds = new Sounds(config, log);
@@ -76,21 +71,14 @@ public sealed class PetService : IDisposable
         clientState.Login += OnLogin;
     }
 
-    /// <summary>Identificador interno del personaje cuyo moogle está cargado (0 = ninguno todavía).</summary>
     public ulong Character { get; private set; }
 
-    /// <summary>Se ha cargado el moogle de otro personaje.</summary>
     public event Action? CharacterChanged;
 
     private bool wasInGame;
 
-    /// <summary>Acabas de entrar al juego: saluda cuando esté cargado el moogle de este personaje (no el del anterior).</summary>
     private bool loginGreet;
 
-    /// <summary>
-    /// Al entrar con un personaje se carga su moogle (y se guarda el del anterior).
-    /// Al salir al menú se guarda; el moogle no vive mientras no hay personaje dentro.
-    /// </summary>
     private void CheckCharacter()
     {
         var inGame = Plugin.InGame;
@@ -111,18 +99,15 @@ public sealed class PetService : IDisposable
         Character = id;
         var data = store.Load(id);
         var failed = store.LastLoadFailed;
-        // Si el moogle se había perdido, vuelve solo, sin que el jugador tenga que hacer nada.
         var rescued = store.AutoRescue(id, data, out var from);
         Sim.Load(rescued ?? data);
         alerted.Clear();
         warnedNeed = null;
         PendingToasts.Clear();
-        // El bocadillo era del moogle anterior; y lo de su aventura no vale para este.
         Speech.Clear();
         ResetAdventureTalk();
         Achievements.Reload();
 
-        // Lo que pasó con el juego cerrado (o con otro personaje) se aplica nada más cargar.
         Sim.Tick(false);
         Achievements.Check();
         PendingToasts.Clear();
@@ -135,10 +120,8 @@ public sealed class PetService : IDisposable
             Rescued?.Invoke(new RescueInfo(null, DateTime.Now, true));
     }
 
-    /// <summary>Qué pasó al recuperar solo un moogle (para el aviso): nombre (null = no había copia), fecha de la copia y si la partida no se podía leer.</summary>
     public sealed record RescueInfo(string? Name, DateTime When, bool Unreadable);
 
-    /// <summary>El moogle se ha recuperado solo de una copia (o la partida no se pudo leer y no había copia).</summary>
     public event Action<RescueInfo>? Rescued;
 
     public PetSim Sim { get; }
@@ -155,23 +138,18 @@ public sealed class PetService : IDisposable
 
     public ActionWatcher Actions { get; } = new();
 
-    /// <summary>Mapa de los hallazgos en el que estás (0 = ninguno).</summary>
     public uint CurrentMap { get; private set; }
 
-    /// <summary>Logros recién conseguidos que la ventana emergente aún no ha enseñado.</summary>
     public Queue<AchievementDef> PendingToasts { get; } = new();
 
     public GameContext Game { get; private set; }
 
-    /// <summary>Reloj de la animación (segundos).</summary>
     public double Now => Animator.Time;
 
-    /// <summary>Hay un minijuego en pantalla (no se ven los bocadillos, así que no avisa). Se renueva cada fotograma.</summary>
     public bool Busy => Now < busyUntil || Sim.Away;
 
     private double busyUntil;
 
-    /// <summary>Lo llama la ventana mientras dibuja un minijuego.</summary>
     public void MarkBusy() => busyUntil = Now + 1;
 
     public void Dispose()
@@ -184,13 +162,10 @@ public sealed class PetService : IDisposable
         Save();
     }
 
-    /// <summary>No se pudo leer la partida de este personaje al cargar (está apartada como copia en Ajustes).</summary>
     public bool LoadFailed => store.LastLoadFailed;
 
-    /// <summary>Copias de seguridad del personaje de ahora.</summary>
     public System.Collections.Generic.List<SaveStore.Backup> Backups() => store.Backups(Character);
 
-    /// <summary>Recupera una copia como partida de este personaje (la de ahora se guarda antes como copia).</summary>
     public bool RestoreBackup(string path)
     {
         if (Character == 0 || !store.Restore(Character, path, out var data))
@@ -218,7 +193,6 @@ public sealed class PetService : IDisposable
         lastSave = DateTime.UtcNow;
     }
 
-    /// <summary>Lo que lleva puesto y cómo es ahora (para dibujarlo).</summary>
     public MogLook Look()
     {
         var pet = Sim.Pet;
@@ -239,7 +213,6 @@ public sealed class PetService : IDisposable
         };
     }
 
-    /// <summary>Nombre con el título elegido («Mogli el Glotón»).</summary>
     public string DisplayName
     {
         get
@@ -249,7 +222,6 @@ public sealed class PetService : IDisposable
         }
     }
 
-    /// <summary>Lo más urgente que necesita, para el bocadillo (null = nada).</summary>
     public string? UrgentNeed()
     {
         var p = Sim.Pet;
@@ -275,10 +247,8 @@ public sealed class PetService : IDisposable
 
     private double gardenTimer = 5;
 
-    /// <summary>Tiempo del juego (0 = sin conectar).</summary>
     public byte Weather { get; private set; }
 
-    /// <summary>Llueve en el juego (y entonces también en el huerto).</summary>
     public bool Raining => clientState.IsLoggedIn && GameWeather.IsRaining(Weather);
 
     private void UpdateGarden(float dt)
@@ -297,7 +267,6 @@ public sealed class PetService : IDisposable
     private double gardenSaidAt = -99999;
     private string? gardenPending;
 
-    /// <summary>Lo que pasa en el huerto: suena y, muy de vez en cuando, el moogle lo comenta.</summary>
     private void OnGardenEvent(GardenEvent e)
     {
         dirty = true;
@@ -307,7 +276,6 @@ public sealed class PetService : IDisposable
                 Sounds.Play(SoundCue.Coin);
                 break;
             case GardenEventKind.ButlerHarvested:
-                // El Paissa solo hace sonar la moneda si estás mirando el huerto (y nunca corta su propio canto).
                 if (Dalamud.Bindings.ImGui.ImGui.GetFrameCount() - UI.GardenView.LastFrame <= 2 && !UI.GardenView.ButlerSinging)
                     Sounds.Play(SoundCue.Coin);
                 break;
@@ -338,7 +306,6 @@ public sealed class PetService : IDisposable
                 break;
         }
 
-        // Lo importante (una planta muerta, enferma, madura, o que llueve) se guarda para comentarlo cuando toque.
         var category = e.Kind switch
         {
             GardenEventKind.Died => "h_dead",
@@ -348,7 +315,6 @@ public sealed class PetService : IDisposable
             GardenEventKind.HoneyReady => "h_honey",
             GardenEventKind.TreeFruit => "h_tree",
             GardenEventKind.TreeGrown => "h_tree_grown",
-            // Si con el juego cerrado solo regó (no había nada maduro), lo cuenta así.
             GardenEventKind.ButlerAway => e.Amount > 0 ? "h_butler" : "h_butler_water",
             GardenEventKind.ButlerWatered => "h_butler_water",
             GardenEventKind.ButlerJoined => "h_butler_new",
@@ -356,7 +322,6 @@ public sealed class PetService : IDisposable
             GardenEventKind.ButlerUpgraded => "h_butler_up",
             GardenEventKind.OrderDone => e.Crop != null ? "h_order_recipe" : "h_order",
             GardenEventKind.Cooked => "h_cooked",
-            // Con el Paissa, lo maduro dura segundos: no se avisa de algo que ya no estará.
             GardenEventKind.Ripe => Sim.Garden.Data.Butler ? null : "h_ripe",
             GardenEventKind.Rain => "h_rain",
             GardenEventKind.LevelUp or GardenEventKind.FarmLevelUp => "h_level",
@@ -368,7 +333,6 @@ public sealed class PetService : IDisposable
             gardenPending = null;
     }
 
-    /// <summary>Como mucho un comentario del huerto cada N minutos (30 por defecto), y nunca encima de otra frase.</summary>
     private void CheckGardenTalk()
     {
         if (!config.GardenTalk || !config.Speech || Busy || Speech.Speaking(Now))
@@ -415,7 +379,6 @@ public sealed class PetService : IDisposable
     private readonly IDataManager gameData;
     private readonly byte[] rouletteIds;
 
-    /// <summary>Si tu personaje hace un emote, el moogle hace lo mismo (si está despierto y libre).</summary>
     private void UpdateEmotes()
     {
         if (!config.MimicEmotes || !clientState.IsLoggedIn)
@@ -444,7 +407,6 @@ public sealed class PetService : IDisposable
             mimicking = false;
         }
 
-        // Si le han acariciado o dado de comer a medio baile, luego sigue con el emote.
         var resume = !started && !mimicking && emotes.Holding && Animator.Current == Anim.Idle;
         if (emotes.Current is not { } cmd || (!started && !resume))
             return;
@@ -461,7 +423,6 @@ public sealed class PetService : IDisposable
             Sim.Profile.Flags.Add("mimic_dance");
     }
 
-    /// <summary>El moogle está imitando un emote de tu personaje.</summary>
     private bool mimicking;
 
     private void OnUpdate(IFramework fw)
@@ -490,7 +451,6 @@ public sealed class PetService : IDisposable
             UI.ScenePainter.Hour = GameClock.SceneHour(config.DayCycle);
             UpdateGarden(dt);
             UpdateEmotes();
-            // Nombre de pila del personaje para las frases que lo dicen (solo en tu pantalla).
             Speech.PlayerName = config.SayPlayerName && Plugin.ObjectTable.LocalPlayer?.Name.TextValue is { Length: > 0 } full ? full.Split(' ')[0] : null;
             Speech.AwayOnly = Sim.Away;
             AdventureTalk();
@@ -526,18 +486,14 @@ public sealed class PetService : IDisposable
     }
 
 
-    /// <summary>Probabilidad de encontrar algo en cada tirada (una cada 5 minutos conectado).</summary>
     private const double FindChance = 0.04;
 
-    /// <summary>TerritoryIntendedUse de los mapas de Frontline (batallas de tres equipos).</summary>
     private const uint FrontlineIntendedUse = 18;
 
-    /// <summary>Una partida dura más que esto; si sales antes (por ejemplo, abandonando), no cuenta.</summary>
     private static readonly TimeSpan FrontlineMinTime = TimeSpan.FromMinutes(8);
 
     private DateTime? frontlineSince;
 
-    /// <summary>Al salir de un mapa de Frontline tras una partida entera, cuenta como Frontline terminada.</summary>
     private void CheckFrontline(uint territory)
     {
         var inFrontline = false;
@@ -547,7 +503,6 @@ public sealed class PetService : IDisposable
         }
         catch (Exception)
         {
-            // Sin hoja: no es Frontline.
         }
 
         if (inFrontline)
@@ -579,7 +534,6 @@ public sealed class PetService : IDisposable
             CheckFrontline(territory);
         }
 
-        // Hallazgos: rara vez, el moogle encuentra algo del mapa.
         findTimer += dt;
         if (findTimer >= 300)
         {
@@ -588,14 +542,12 @@ public sealed class PetService : IDisposable
                 AnnounceFind(found);
         }
 
-        // Comentarios sobre lo que haces.
         var job = Plugin.ObjectTable.LocalPlayer?.ClassJob.RowId ?? 0;
         var say = Actions.Update(Now, condition, job, config.ActionCommentChance / 100f);
         if (say != null && config.Speech && config.ActionComments && !Speech.Speaking(Now))
             Speech.Say(say, Sim.Pet, Now);
     }
 
-    /// <summary>Línea de Pocket Mog en el chat (si los avisos en el chat están activados).</summary>
     private void ChatLine(string text)
     {
         if (!config.ChatAlerts || !Plugin.InGame)
@@ -609,7 +561,6 @@ public sealed class PetService : IDisposable
 
 
 
-    /// <summary>Ruletas del buscador de grupos (sin las de JcJ), sacadas de la hoja del juego.</summary>
     private static byte[] LoadRoulettes(IDataManager data)
     {
         var ids = new List<byte>();
@@ -623,12 +574,10 @@ public sealed class PetService : IDisposable
         }
         catch (Exception)
         {
-            // Sin hoja, sin ruletas.
         }
 
         return ids.ToArray();
     }
-    /// <summary>Ruletas diarias que el juego marca como completadas: las nuevas dan nueces.</summary>
     private unsafe void CheckRoulettes()
     {
         var ic = FFXIVClientStructs.FFXIV.Client.Game.UI.InstanceContent.Instance();
@@ -656,7 +605,6 @@ public sealed class PetService : IDisposable
             return "?";
         }
     }
-    /// <summary>Tareas del día al día y misiones diarias del juego terminadas (tribus, sociedades aliadas...).</summary>
     private unsafe void CheckDailies()
     {
         var now = DateTime.UtcNow;
@@ -688,7 +636,6 @@ public sealed class PetService : IDisposable
         });
     }
 
-    /// <summary>Para probar los hallazgos desde los ajustes (no cuenta como trampa: solo si hay algo libre).</summary>
     public string? DebugFind()
     {
         var found = Sim.Find(CurrentMap, rng);
@@ -725,7 +672,6 @@ public sealed class PetService : IDisposable
         if (!config.GameReactions)
             return;
 
-        // La mitad de las veces comenta el tipo de contenido (mazmorra, primal o incursión); si no, algo general.
         var category = kind switch
         {
             DutyKind.Dungeon or DutyKind.DeepDungeon => "g_done_dungeon",
@@ -736,7 +682,6 @@ public sealed class PetService : IDisposable
         Speech.Say(rng.Next(2) == 0 ? category : "g_dutydone", Sim.Pet, Now);
     }
 
-    /// <summary>Has acariciado al Paissa del huerto: a veces el moogle lo comenta.</summary>
     public void ButlerPetted()
     {
         if (!config.Speech || Speech.Speaking(Now) || Sim.Pet.Sleeping || rng.NextDouble() > 0.6)
@@ -753,7 +698,6 @@ public sealed class PetService : IDisposable
 
     private void OnLogin() => loginGreet = true;
 
-    /// <summary>El saludo al entrar, ya con el moogle de este personaje cargado.</summary>
     private void LoginGreet()
     {
         if (!loginGreet)
@@ -805,14 +749,11 @@ public sealed class PetService : IDisposable
 
 
 
-    /// <summary>Lo que ya ha pasado de la aventura en curso (para comentar lo nuevo) y si estaba fuera.</summary>
     private int advSeen = -1;
 
-    /// <summary>La última pregunta de la aventura que ha dicho en voz alta.</summary>
     private string? advAsked;
     private bool wasAway;
 
-    /// <summary>Al cargar otro moogle: lo que sabía de la aventura del anterior no vale (si no, diría que ha vuelto sin haberse ido).</summary>
     private void ResetAdventureTalk()
     {
         wasAway = Sim.Adventure.Away;
@@ -820,9 +761,6 @@ public sealed class PetService : IDisposable
         advAsked = null;
     }
 
-    /// <summary>El moogle comenta lo que le pasa en la aventura y, al volver, cómo le ha ido (en su bocadillo, nunca en el chat del juego).</summary>
-
-    /// <summary>Respondes a la pregunta de la aventura: el moogle reacciona al momento.</summary>
     public AdvEvent? AnswerQuestion(int option)
     {
         if (Sim.Adventure.Answer(option) is not { } ev)
@@ -862,7 +800,6 @@ public sealed class PetService : IDisposable
             return;
         }
 
-        // Preguntas: las que caducaron las decide él; la nueva la dice en voz alta una vez.
         adv.DecideExpired();
         if (adv.OpenQuestion is { } q && q.Id + q.At != advAsked)
         {
@@ -895,7 +832,6 @@ public sealed class PetService : IDisposable
         };
         Speech.Say(category, Sim.Pet, Now);
     }
-    /// <summary>Lo que más le urge para avisar en voz alta (umbral algo más bajo que el del bocadillo).</summary>
     private string? NeedToWarn()
     {
         var p = Sim.Pet;
@@ -916,10 +852,6 @@ public sealed class PetService : IDisposable
         return null;
     }
 
-    /// <summary>
-    /// El moogle dice lo que necesita en cuanto lo necesita y lo recuerda cada pocos minutos mientras siga igual.
-    /// No interrumpe si ya está hablando ni mientras se juega a un minijuego.
-    /// </summary>
     private void CheckWarnings()
     {
         var need = config.NeedWarnings ? NeedToWarn() : null;
@@ -929,7 +861,6 @@ public sealed class PetService : IDisposable
             return;
         }
 
-        // Mismo aviso: cada N minutos. Necesidad nueva: como pronto 5 minutos tras el último aviso.
         var wait = need == warnedNeed ? Math.Max(5, config.NeedReminderMinutes) * 60.0 : 300.0;
         if (Now - warnedAt < wait || Now - Speech.LastSaid < 30 || Speech.Speaking(Now) || Busy)
             return;
@@ -940,7 +871,6 @@ public sealed class PetService : IDisposable
         }
     }
 
-    /// <summary>Avisa por el chat una vez cuando una necesidad baja mucho (y otra vez si se recupera y vuelve a bajar).</summary>
     private void CheckAlerts()
     {
         var p = Sim.Pet;

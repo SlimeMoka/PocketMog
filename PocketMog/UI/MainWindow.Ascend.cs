@@ -8,13 +8,11 @@ namespace PocketMog.UI;
 
 public sealed partial class MainWindow
 {
-    /// <summary>Al pasar el ratón por la línea de estado de un adulto: lo que le falta para la segunda evolución.</summary>
     private void AscendTip(PetData p)
     {
         if (!ImGui.IsItemHovered())
             return;
 
-        // Su personalidad, con lo bueno y lo malo; y de adulto, lo que le falta para la segunda evolución.
         var who = $"{Loc.T("pers." + p.Personality)}: {Loc.T("guide.pers.like." + p.Personality)}\n{Loc.T("guide.pers.good." + p.Personality)}\n{Loc.T("guide.pers.bad." + p.Personality)}";
         if (p.Stage != Stage.Adult)
         {

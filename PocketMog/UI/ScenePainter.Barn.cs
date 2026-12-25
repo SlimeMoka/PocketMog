@@ -5,12 +5,10 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El granero por dentro: vigas, pajar, un box para cada animal con su nombre, la paja, el comedero, las manzanas y el gramófono.</summary>
 public static partial class ScenePainter
 {
     private static readonly uint BarnStraw = Vg.Col(244, 206, 116);
 
-    /// <summary>Todo lo que queda detrás de los animales.</summary>
     public static void BarnInside(ImDrawListPtr dl, TownCam cam, FarmSim farm, float t)
     {
         Lights.Clear();
@@ -30,7 +28,6 @@ public static partial class ScenePainter
                 StallBack(c, i, farm, beam);
         }
 
-        // Paja suelta por el suelo.
         for (var i = 0; i < w / 9; i++)
         {
             var (x, y) = (Rnd(i, 131) * w, 262 + (Rnd(i, 132) * 128));
@@ -50,7 +47,6 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    /// <summary>Vigas en cruz, faroles, golondrinas y el rayo de sol (o de luna) que entra por la claraboya.</summary>
     private static void BarnRoof(Ctx c, TownCam cam, float w, uint beam)
     {
         var v = c.Vg;
@@ -72,7 +68,6 @@ public static partial class ScenePainter
 
         Craft.Wood(v, -10, 14, w + 10, 28, Vg.Lighten(beam, 0.06f), 2, false, 1.9f);
 
-        // Claraboyas redondas y su luz.
         var sky = Vg.Mix(Vg.Col(150, 208, 244), Vg.Col(52, 58, 122), c.Night);
         for (var x = 250f; x < w - 120; x += 380)
         {
@@ -100,21 +95,18 @@ public static partial class ScenePainter
             v.Poly(new Vector2[] { new(x - 6, 74), new(x + 14, 58), new(x + 176, 384), new(x + 116, 390) }, ray);
             for (var i = 0; i < 9; i++)
             {
-                // Motas de polvo que flotan en la luz.
                 var f = (Rnd(i, 141) + (c.T * 0.02f)) % 1;
                 var px = x + (150 * f) + (MathF.Sin((c.T * 0.5f) + i) * 12);
                 v.Circle(px, 74 + (300 * f), 1.3f, Vg.Col(255, 250, 220, (int)(150 * MathF.Sin(f * MathF.PI))));
             }
         }
 
-        // Faroles colgados de las vigas.
         for (var x = 155f; x < w; x += 190)
         {
             if (cam.Sees(x, 110, 30, 110))
                 BarnLamp(c, x);
         }
 
-        // Nido de golondrinas en la esquina de una viga.
         var nest = v.At(new Vector2(440, 26));
         nest.Fan(new Vector2(0, -3), Craft.Soft(new(-19, -8), new(-14, 4), new(0, 7), new(14, 4), new(19, -8), new(0, -6)), Vg.Col(176, 126, 84), Craft.L, 1.6f);
         for (var i = 0; i < 6; i++)
@@ -147,7 +139,6 @@ public static partial class ScenePainter
         Shine(v, 0, 42, 26, Warm);
     }
 
-    /// <summary>El altillo del pajar, con balas, la escalera y la polea.</summary>
     private static void Loft(Ctx c, uint beam)
     {
         var v = c.Vg;
@@ -159,7 +150,6 @@ public static partial class ScenePainter
             v.Line(4 + (i * 14), 116, -2 + (i * 14.4f), 124 + (i % 3 * 4), BarnStraw, 2);
         Craft.Wood(v, -10, 112, 174, 124, Vg.Lighten(beam, 0.12f), 2, false, 1.8f);
 
-        // Escalera apoyada en el altillo.
         var rail = Vg.Col(206, 150, 96);
         foreach (var (a, b) in new[] { (134f, 146f), (160f, 174f) })
         {
@@ -175,7 +165,6 @@ public static partial class ScenePainter
             v.Line(135 + (12 * k), y, 159 + (14 * k), y, Vg.Lighten(rail, 0.12f), 3.2f);
         }
 
-        // Polea con su gancho.
         var p = Stand(c, 108, 28);
         p.Circle(0, 8, 8, Vg.Col(150, 146, 164), Craft.L, 1.6f);
         p.Circle(0, 8, 2.6f, Craft.L);
@@ -185,7 +174,6 @@ public static partial class ScenePainter
         swing.Arc(-4, 50, 5, 6, -0.6f, 3.2f, Vg.Col(130, 128, 146), 3);
     }
 
-    /// <summary>Un box: pared de tablas claras, ventanita, cama de paja, separadores y la placa con el nombre y el cariño.</summary>
     private static void StallBack(Ctx c, int i, FarmSim farm, uint beam)
     {
         var v = c.Vg;
@@ -210,7 +198,6 @@ public static partial class ScenePainter
         }
         else
         {
-            // Herradura de la suerte y una bolsa con avena.
             v.Arc(mid - 16, 164, 8, 9, -0.9f, 4.04f, Craft.L, 6);
             v.Arc(mid - 16, 164, 8, 9, -0.9f, 4.04f, Vg.Col(176, 178, 198), 3.6f);
             v.Line(mid + 16, 148, mid + 16, 160, Craft.L, 2);
@@ -218,7 +205,6 @@ public static partial class ScenePainter
             v.Heart(mid + 16, 173, 4, Vg.Col(232, 96, 104));
         }
 
-        // Cama de paja mullida.
         v.Ellipse(mid, 262, 40, 13, Vg.Darken(BarnStraw, 0.26f));
         v.Ellipse(mid, 259, 38, 11, BarnStraw);
         for (var k = 0; k < 18; k++)
@@ -229,12 +215,10 @@ public static partial class ScenePainter
             v.At(new Vector2(sx, sy), (Rnd(k, 156) - 0.5f) * 1.4f).Line(-6, 0, 6, 0, k % 2 == 0 ? Vg.Lighten(BarnStraw, 0.34f) : Vg.Darken(BarnStraw, 0.16f), 1.7f);
         }
 
-        // Separador de la derecha (y el de la izquierda en el primero).
         if (i == 0)
             Partition(v, x0, beam);
         Partition(v, x1, beam);
 
-        // Dintel con la placa.
         Craft.Wood(v, x0 - 2, 110, x1 + 2, 122, Vg.Lighten(beam, 0.1f), 1.6f, false, 1.7f);
         var plate = v.At(new Vector2(mid, 118), MathF.Sin(i * 2.1f) * 0.02f);
         Craft.Round(plate, -37, -10, 37, 14, 4, beast == null ? Vg.Darken(Craft.Oak, 0.1f) : Vg.Lighten(Craft.Oak, 0.26f), Craft.L, 1.7f);
@@ -261,7 +245,6 @@ public static partial class ScenePainter
             LoveHeart(plate, -16 + (k * 8), 8.4f, 3.7f, Math.Clamp((beast.Love / 20) - k, 0, 1));
         if (beast.Love >= 80)
         {
-            // Escarapela de campeón.
             var r = v.At(new Vector2(x1 - 9, 134));
             r.Poly(new Vector2[] { new(-4, 3), new(-6, 17), new(-1, 13), new(1, 4) }, Vg.Col(74, 128, 200), Craft.L, 1.2f);
             r.Poly(new Vector2[] { new(4, 3), new(6, 17), new(1, 13), new(-1, 4) }, Vg.Col(94, 150, 220), Craft.L, 1.2f);
@@ -272,7 +255,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Un corazón de cariño, lleno por la parte que toca.</summary>
     internal static void LoveHeart(Vg v, float x, float y, float r, float full)
     {
         v.Heart(x, y, r * 1.24f, Craft.L);
@@ -292,7 +274,6 @@ public static partial class ScenePainter
         v.Ellipse(x, 270, 9, 2.6f, Vg.Col(50, 26, 36, 90));
     }
 
-    /// <summary>Herramientas colgadas encima del comedero.</summary>
     private static void ToolWall(Ctx c, float x)
     {
         var v = c.Vg;
@@ -304,7 +285,6 @@ public static partial class ScenePainter
             switch (i)
             {
                 case 0:
-                    // Horca.
                     g.Line(0, 4, 0, 66, Craft.L, 5);
                     g.Line(0, 4, 0, 66, Craft.Oak, 2.8f);
                     foreach (var s in new[] { -6f, 0, 6 })
@@ -317,34 +297,29 @@ public static partial class ScenePainter
                     g.Line(-6, 66, 6, 66, Vg.Col(196, 204, 222), 2.8f);
                     break;
                 case 1:
-                    // Collera con cascabeles.
                     g.Ellipse(0, 24, 13, 19, 0, Craft.L, 9);
                     g.Ellipse(0, 24, 13, 19, 0, Vg.Col(170, 92, 66), 6);
                     foreach (var (bx, by) in new[] { (-12f, 30f), (0f, 43f), (12f, 30f) })
                         Craft.Knob(g, bx, by, 3.6f, Craft.Gold);
                     break;
                 case 2:
-                    // Cepillo.
                     Craft.Round(g, -8, 6, 8, 34, 5, Craft.Oak, Craft.L, 1.6f);
                     for (var k = 0; k < 6; k++)
                         g.Line(8, 9 + (k * 4.4f), 13, 9 + (k * 4.4f), Vg.Col(246, 224, 184), 2.2f);
                     g.Heart(0, 20, 4, Vg.Col(232, 96, 104));
                     break;
                 case 3:
-                    // Cubo de ordeñar.
                     g.Arc(0, 20, 12, 17, MathF.PI, MathF.Tau, Vg.Col(130, 128, 146), 2.4f);
                     g.Poly(new Vector2[] { new(-13, 20), new(13, 20), new(10, 44), new(-10, 44) }, Vg.Col(206, 212, 226), Craft.L, 1.7f);
                     g.Ellipse(0, 20, 13, 3.6f, Vg.Col(246, 248, 255), Craft.L, 1.4f);
                     g.Line(-11.6f, 31, 11.6f, 31, Vg.Col(150, 158, 180), 1.6f);
                     break;
                 case 4:
-                    // Sombrero de paja.
                     g.Ellipse(0, 18, 18, 14, BarnStraw, Craft.L, 1.7f);
                     g.Ellipse(0, 18, 10, 8.4f, Vg.Lighten(BarnStraw, 0.2f), Craft.L, 1.4f);
                     g.Arc(0, 18, 10.6f, 9, 0, MathF.Tau, Vg.Col(214, 92, 84), 2.4f);
                     break;
                 default:
-                    // Tijeras de esquilar.
                     g.Arc(0, 12, 6, 8, MathF.PI, MathF.Tau, Vg.Col(130, 128, 146), 3.4f);
                     foreach (var s in new[] { -1, 1 })
                         g.Tri(s * 7.5f, 12, s * 2, 14, s * 1.4f, 42, Vg.Col(206, 212, 226), Craft.L, 1.4f);
@@ -353,7 +328,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>El montón de paja en el que se salta. <paramref name="squash"/>: lo hundido que está.</summary>
     public static void HayPile(ImDrawListPtr dl, TownCam cam, Vector2 at, float squash, float t)
     {
         var v = Stand(Ground(dl, cam, t), at.X, at.Y);
@@ -370,7 +344,6 @@ public static partial class ScenePainter
             v.At(new Vector2(x, y), a).Line(-8, 0, 8, 0, (i % 4) switch { 0 => Vg.Lighten(BarnStraw, 0.42f), 1 => Vg.Darken(BarnStraw, 0.24f), 2 => Vg.Col(222, 172, 88), _ => Vg.Lighten(BarnStraw, 0.16f) }, 1.9f);
         }
 
-        // Pajas que se escapan por el borde.
         for (var i = 0; i < 14; i++)
         {
             var f = i / 13f;
@@ -385,7 +358,6 @@ public static partial class ScenePainter
         Craft.Knob(fork, 0, -63, 3.4f, Vg.Col(214, 92, 84));
     }
 
-    /// <summary>Barril de manzanas; enseña las que quedan.</summary>
     public static void AppleBarrel(ImDrawListPtr dl, TownCam cam, Vector2 at, int apples, float t)
     {
         var v = Stand(Ground(dl, cam, t), at.X, at.Y);
@@ -412,7 +384,6 @@ public static partial class ScenePainter
         RanchPainter.Apple(v.At(new Vector2(0, -19.6f), 0, 0.42f), false);
     }
 
-    /// <summary>Gramófono sobre una caja. <paramref name="play"/>: está sonando.</summary>
     public static void Gramophone(ImDrawListPtr dl, TownCam cam, Vector2 at, bool play, float t)
     {
         var v = Stand(Ground(dl, cam, t), at.X, at.Y);
@@ -436,7 +407,6 @@ public static partial class ScenePainter
             Craft.Notes(v, -24, -92, t, 15);
     }
 
-    /// <summary>Felpudo de la salida, con la flecha hacia abajo.</summary>
     public static void BarnMat(ImDrawListPtr dl, TownCam cam, Vector2 at, float t)
     {
         var v = Stand(Ground(dl, cam, t), at.X, at.Y);
@@ -454,7 +424,6 @@ public static partial class ScenePainter
         v.Tri(-9, -5 + y, 9, -5 + y, 0, 2 + y, Craft.White);
     }
 
-    /// <summary>Puerta abierta con flecha, para el botón de salir.</summary>
     public static void DoorIcon(Vg v)
     {
         Craft.Round(v, -14, -18, 8, 18, 3, Vg.Col(255, 230, 160), Craft.L, 1.9f);
@@ -465,7 +434,6 @@ public static partial class ScenePainter
         v.Line(1, 0, 13, 0, Vg.Col(120, 200, 120), 4);
     }
 
-    /// <summary>Luz del granero: cálida, y más íntima de noche.</summary>
     public static void BarnLight(ImDrawListPtr dl, TownCam cam, bool raining, float t)
     {
         Lighting(dl, cam.Min, cam.Max, "bg_house", t);

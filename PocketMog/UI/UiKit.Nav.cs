@@ -9,7 +9,6 @@ namespace PocketMog.UI;
 
 public static partial class UiKit
 {
-    /// <summary>Ancho que necesita el menú vertical para que quepan el nombre más largo y su globo de aviso.</summary>
     public static float NavWidth(IReadOnlyList<TileTab> tabs)
     {
         var text = 0f;
@@ -18,10 +17,6 @@ public static partial class UiKit
         return text + (78 * S);
     }
 
-    /// <summary>
-    /// Menú vertical: un botón por fila (icono del color de su grupo, nombre y globo con lo pendiente), siempre en el mismo sitio.
-    /// Una rayita separa los grupos. En ventanas bajas las filas se aprietan y, si ni así caben, se desplaza. Devuelve el elegido.
-    /// </summary>
     public static int NavColumn(string id, IReadOnlyList<TileTab> tabs, int selected, float width)
     {
         var line = ImGui.GetTextLineHeight();
@@ -31,7 +26,6 @@ public static partial class UiKit
         foreach (var tab in tabs)
             splits += tab.Split ? 1 : 0;
 
-        // Alto de cada fila: el cómodo si cabe; si no, el justo.
         var gap = 4 * S;
         var split = 13 * S;
         var row = 34 * S;
@@ -56,7 +50,6 @@ public static partial class UiKit
         Plate(dl, start, start + size - new Vector2(0, 2 * S), PanelColor, 17, 0, 1.6f, 10, 0.55f, true);
         if (!Classic)
         {
-            // Tablones de arriba abajo.
             var boards = Math.Clamp((int)(width / (46 * S)), 2, 5);
             for (var i = 1; i < boards; i++)
             {
@@ -68,7 +61,6 @@ public static partial class UiKit
 
         Veil(dl, veilFrom, PanelVeil);
 
-        // En el hueco de debajo, si lo hay, un moogle tallado.
         var spare = size.Y - total;
         if (spare > 84 * S)
         {
@@ -110,14 +102,12 @@ public static partial class UiKit
             else if (hovered)
                 Plate(dl, p0, p1, BeamColor, (uint)i + 3, Vg.WithAlpha(tab.Accent, 0.9f), 1.4f, 8, 0.7f);
 
-            // Icono, en un medallón del color de su grupo.
             var circle = Math.Min(11 * S, (row / 2) - (2 * S));
             var c = new Vector2(p0.X + (8 * S) + (11 * S), p0.Y + (row / 2));
             IconMedal(dl, tab.Icon, c, circle, tab.Accent, on, hovered);
 
             dl.AddText(new Vector2(c.X + (18 * S), p0.Y + ((row - line) / 2)), on ? ChosenText : Classic ? Vg.Col(236, 238, 244) : Vg.Col(244, 232, 212), tab.Label);
 
-            // Aviso a la derecha: globo con el número, o un punto que late si solo es un aviso.
             var bc = new Vector2(p1.X - (13 * S), c.Y);
             if (tab.Badge > 0)
             {
@@ -141,7 +131,6 @@ public static partial class UiKit
         return selected;
     }
 
-    /// <summary>Globo rojo con un número.</summary>
     public static void CountBadge(ImDrawListPtr dl, Vector2 center, int count, float scale = 1f)
     {
         var txt = count > 99 ? "99+" : count.ToString();

@@ -11,7 +11,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>La pantalla de la derecha mientras se pasea: qué hay por hacer, el mapa, y lo de cada casa y cada negocio.</summary>
 public sealed partial class MainWindow
 {
     private static readonly Vector4 HeartColor = new(1f, 0.58f, 0.72f, 1);
@@ -73,9 +72,6 @@ public sealed partial class MainWindow
         }
     }
 
-    // ---------------- Piezas comunes ----------------
-
-    /// <summary>Un dibujo pequeño con su cantidad al lado; al señalarlo dice qué es.</summary>
     private void Chip(Action<Vg> art, string text, string tip, ref float used)
     {
         var size = 24 * S;
@@ -101,10 +97,8 @@ public sealed partial class MainWindow
             WrapTip(tip);
     }
 
-    /// <summary>«3 ramas», «1 pluma»: la cantidad con su nombre, para que se entienda sin señalarlo.</summary>
     private static string PocketText(int n, string id) => $"{n} {(n == 1 ? Loc.T("town.pk." + id).ToLowerInvariant() : Loc.T("town.pks." + id))}";
 
-    /// <summary>Lo que lleva encima del pueblo: ramas, piedras, flores, plumas, conchas y esquirlas de la fragua.</summary>
     private void PocketRow()
     {
         var used = 0f;
@@ -118,7 +112,6 @@ public sealed partial class MainWindow
         ImGui.Spacing();
     }
 
-    /// <summary>Esquirla de la fragua.</summary>
     private static void Shard(Vg v)
     {
         var col = Vg.Col(120, 206, 240);
@@ -135,7 +128,6 @@ public sealed partial class MainWindow
             Village.Leave();
         if (Village.Inside is { } room)
         {
-            // El dueño, aunque no esté (se le llama y viene), y las visitas que haya.
             var people = Village.Guests.ToList();
             if (TownView.HostOf(room) is { } host)
                 people.Insert(0, host);
@@ -157,7 +149,6 @@ public sealed partial class MainWindow
         ImGui.Spacing();
     }
 
-    /// <summary>Carita de un vecino en un cuadro.</summary>
     private void NeighborHead(string id, float size, bool happy = true)
     {
         var pos = ImGui.GetCursorScreenPos();
@@ -188,10 +179,8 @@ public sealed partial class MainWindow
         dl.AddRect(pos, max, TownView.ColorOf(id), round, ImDrawFlags.None, 2 * S);
     }
 
-    /// <summary>Corazones con un vecino y, al señalarlos, cuánto falta para el siguiente.</summary>
     private void HeartRow(string nb)
     {
-        // Los diez en una fila si caben; si no, en dos de cinco.
         var line = ImGui.GetTextLineHeight();
         var wide = ImGui.GetContentRegionAvail().X;
         var cols = wide >= line * 0.8f * TownCatalog.MaxHearts ? TownCatalog.MaxHearts : TownCatalog.MaxHearts / 2;
@@ -202,7 +191,6 @@ public sealed partial class MainWindow
         var hearts = Town.Hearts(nb);
         for (var i = 0; i < rows; i++)
         {
-            // En una fila ya llena no late ninguno: late el último que se ha ganado.
             var full = hearts - (i * cols);
             NeedPainter.Hearts(ImGui.GetWindowDrawList(), pos + new Vector2(0, i * size), size, full, cols, Time);
         }
@@ -219,7 +207,6 @@ public sealed partial class MainWindow
 
     private void GoToNeighbor(string nb)
     {
-        // Si está en la misma habitación, se habla con él sin salir a buscarlo.
         if (Village.Present(nb) && !Village.Dozing(nb))
         {
             TalkTo(nb);
@@ -230,11 +217,8 @@ public sealed partial class MainWindow
         Village.WalkToNeighbor(nb);
     }
 
-    // ---------------- La calle ----------------
-
     private void StreetPanel()
     {
-        // Con un caso entre manos, el cuaderno va primero.
         var solving = Town.Data.Case is { Active: true };
         if (solving)
             CaseSection();
@@ -248,7 +232,6 @@ public sealed partial class MainWindow
         DrawPlaces();
     }
 
-    /// <summary>Quién tiene algo que pedir y lo que está a medias, con un botón para ir hasta allí.</summary>
     private void TodoCards()
     {
         var list = new List<(string Who, string Title, string Text, bool Done, Action? Go)>();
@@ -283,7 +266,6 @@ public sealed partial class MainWindow
         using var grid = Cards("##todo", 250);
         if (!grid.Open)
             return;
-        // Una tarjeta por vecino, con todo lo suyo junto; primero, lo que ya se puede entregar.
         foreach (var group in list.GroupBy(x => x.Who).OrderByDescending(g => g.Any(x => x.Done)))
         {
             var who = group.Key;
@@ -310,7 +292,6 @@ public sealed partial class MainWindow
                     if (!SideButton(go, true, done))
                         return;
 
-                    // Si con el vecino no hay nada que hablar aún, directo a lo que falta.
                     if (!done && group.All(x => x.Go != null))
                         group.First().Go!();
                     else
@@ -319,14 +300,12 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>«Paso 2 de 3: », si el capítulo tiene varios.</summary>
     private string StepCount(string tale)
     {
         var n = TaleCatalog.Chapter(tale, Town.StoryOf(tale).Chapter).Steps.Length;
         return n < 2 ? string.Empty : Loc.T("town.step", Town.StoryOf(tale).Step + 1, n) + " ";
     }
 
-    /// <summary>Adónde lleva el botón de un recado o de una historia (nulo: con quien lo ha pedido).</summary>
     private Action? ErrandGo(ErrandData e) => e.State != ErrandState.Active ? null : e.Kind switch
     {
         ErrandKind.Parcel or ErrandKind.Gossip or ErrandKind.Hot or ErrandKind.Swap when e.To.Count > 0 => () => GoToNeighbor(e.To[0]),
@@ -342,7 +321,6 @@ public sealed partial class MainWindow
         _ => null,
     };
 
-    /// <summary>Plano pequeño del pueblo: pulsar en un sitio lleva al moogle hasta allí.</summary>
     private float MapWide => Sea.Open ? TownMap.Width : TownMap.Shore;
 
     private void TownMapBox()
@@ -378,7 +356,6 @@ public sealed partial class MainWindow
             TownMapHouse(dl, b, P(b.X, b.Y - 40), Math.Clamp(k / (0.12f * S), 0.72f, 1.35f) * S * (over == b ? 1.25f : 1), over == b);
         }
 
-        // Los vecinos que andan por la calle y tu moogle.
         foreach (var nb in Sea.Open ? OrderCatalog.Neighbors.Append(OrderCatalog.Sailor) : OrderCatalog.Neighbors)
         {
             var mark = Town.Mark(nb.Id) != null;
@@ -407,7 +384,6 @@ public sealed partial class MainWindow
         ImGui.Spacing();
     }
 
-    /// <summary>El terreno del plano: la colina, el pueblo con sus calles, el río, la playa y los árboles, con nieve en invierno.</summary>
     private void TownMapGround(ImDrawListPtr dl, Func<float, float, Vector2> p, float k, float ky)
     {
         var works = Town.Data.Works;
@@ -417,7 +393,6 @@ public sealed partial class MainWindow
         var edge = Vg.Darken(road, 0.24f);
         var ink = Vg.Col(84, 62, 58);
 
-        // Lo que aún no se ha abierto se ve apagado.
         uint Shut(uint col, string work) => works.Contains(work) ? col : Vg.Mix(col, Vg.Col(112, 112, 124), 0.6f);
         void Box(float x0, float y0, float x1, float y1, uint col, float round = 0) => dl.AddRectFilled(p(x0, y0), p(x1, y1), col, round);
 
@@ -434,7 +409,6 @@ public sealed partial class MainWindow
         for (var y = 40f; y < 1000; y += 90)
             dl.AddLine(p(TownMap.CliffX + 6, y), p(TownMap.CliffX + TownMap.CliffW - 6, y + 24), Vg.Col(112, 96, 90), S);
 
-        // La playa y el mar.
         const float bank = TownMap.RiverX + TownMap.RiverW;
         Box(bank, 0, MapWide, 1000, Shut(Vg.Col(246, 226, 178), "bridge"));
         var sea = Shut(Vg.Col(92, 178, 218), "bridge");
@@ -450,7 +424,6 @@ public sealed partial class MainWindow
         Box(TownMap.Pier.X, TownMap.SeaY - 30, TownMap.Pier.Y, TownMap.PierEnd, Shut(Vg.Col(176, 124, 80), "bridge"));
         if (Sea.Open)
         {
-            // El muelle del puerto, el faro y la barca amarrada.
             Box(TownMap.Dock.X, TownMap.SeaY - 30, TownMap.Dock.Y, TownMap.PierEnd, Vg.Col(176, 124, 80));
             for (var y = TownMap.SeaY - 10; y < TownMap.PierEnd; y += 40)
                 dl.AddLine(p(TownMap.Dock.X, y), p(TownMap.Dock.Y, y), Vg.Col(128, 84, 54), S);
@@ -463,7 +436,6 @@ public sealed partial class MainWindow
                 BoatPainter.Whole(new Vg(dl, p(TownMap.Boat.X, TownMap.Boat.Y), 0.16f * S), Sea.Look, SeaCatalog.Parts.Length, Time);
         }
 
-        // El río, con sus reflejos bajando.
         var river = Vg.Col(108, 188, 226);
         Box(TownMap.RiverX, 0, bank, 1000, river);
         dl.AddLine(p(TownMap.RiverX, 0), p(TownMap.RiverX, 1000), Vg.Col(76, 140, 176), 1.4f * S);
@@ -474,7 +446,6 @@ public sealed partial class MainWindow
             dl.AddLine(p(TownMap.RiverX + 28 + ((i * 41) % 60), y - 34), p(TownMap.RiverX + 28 + ((i * 41) % 60), y), Vg.Col(220, 244, 255, 220), 1.3f * S);
         }
 
-        // Las calles, con su borde, y la plaza.
         foreach (var grow in new[] { 9f, 0f })
         {
             var col = grow > 0 ? edge : road;
@@ -506,7 +477,6 @@ public sealed partial class MainWindow
             dl.AddCircleFilled(p(TownMap.Plaza.X, TownMap.Plaza.Y), 3 * S, river, 18);
         }
 
-        // Los árboles, con su sombra.
         foreach (var t in TownMap.Props)
         {
             if (t.Size < 60)
@@ -540,7 +510,6 @@ public sealed partial class MainWindow
 
     private static void Oval(ImDrawListPtr dl, Vector2 at, Vector2 r, uint fill, uint line = 0) => new Vg(dl, at, 1).Ellipse(0, 0, r.X, r.Y, fill, line, 1.2f * S);
 
-    /// <summary>Una casita del plano: tejado del color de quien vive en ella y, si es un sitio al que ir, su dibujo delante.</summary>
     private static void TownMapHouse(ImDrawListPtr dl, TownBuilding b, Vector2 c, float s, bool over)
     {
         var col = b.Owner != null ? TownView.ColorOf(b.Owner) : Vg.Col(92, 150, 92);
@@ -548,7 +517,6 @@ public sealed partial class MainWindow
         Oval(dl, c + (new Vector2(0, 8) * s), new Vector2(10, 3) * s, Vg.Col(40, 30, 40, 70));
         if (b.Kind == TownKind.Stall)
         {
-            // Un puesto: dos palos, el mostrador y el toldo a rayas.
             foreach (var x in new[] { -7.4f, 7.4f })
                 dl.AddLine(c + (new Vector2(x, -4) * s), c + (new Vector2(x, 8) * s), Vg.Col(124, 82, 54), 1.8f * s);
             dl.AddRectFilled(c + (new Vector2(-8, 2) * s), c + (new Vector2(8, 8) * s), Vg.Col(196, 136, 84), 1.2f * s);
@@ -565,7 +533,6 @@ public sealed partial class MainWindow
 
         if (b.Kind == TownKind.Gate && b.Id != "home")
         {
-            // Los sitios que llevan a otra pantalla son un letrero redondo.
             dl.AddLine(c + (new Vector2(0, 4) * s), c + (new Vector2(0, 9) * s), Vg.Col(124, 82, 54), 2.4f * s);
             dl.AddCircleFilled(c, 7.6f * s, col, 22);
             dl.AddCircle(c, 7.6f * s, ink, 22, 1.5f * S);
@@ -610,7 +577,6 @@ public sealed partial class MainWindow
         _ => FontAwesomeIcon.Home,
     };
 
-    /// <summary>Todos los sitios, con lo que se hace en cada uno: los negocios, las casas y las salidas del pueblo.</summary>
     private void DrawPlaces()
     {
         if (Fold("town.shops", Loc.T("town.shops"), FontAwesomeIcon.Store))
@@ -684,8 +650,6 @@ public sealed partial class MainWindow
                 });
         }
     }
-
-    // ---------------- Las casas ----------------
 
     private void HousePanel(string nb)
     {
@@ -762,8 +726,6 @@ public sealed partial class MainWindow
         ImGui.TextColored(Dim, Loc.T("town.house_tip"));
     }
 
-    // ---------------- Regalos ----------------
-
     private void GiftPicker(string nb)
     {
         Section(Loc.T("town.gift_for", TownText.Name(nb)), FontAwesomeIcon.Gift);
@@ -833,7 +795,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Dibuja un regalo y dice cómo se llama y el color de su calidad.</summary>
     private (string Name, uint? Star) GiftArt(Vg v, GiftOption g)
     {
         switch (g.Kind)

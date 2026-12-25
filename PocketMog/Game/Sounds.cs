@@ -6,7 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.Game;
 
-/// <summary>Situaciones que suenan.</summary>
 public enum SoundCue
 {
     Eat,
@@ -28,11 +27,6 @@ public enum SoundCue
     Speak,
 }
 
-/// <summary>
-/// La voz «kupo» del moogle (sintetizada con <see cref="KupoVoice"/>) y otros soniditos.
-/// Suena con el volumen de Windows, no con el del juego, por eso tiene su propio volumen.
-/// Como mucho un sonido cada poco tiempo para que no moleste.
-/// </summary>
 public sealed class Sounds : IDisposable
 {
     private const uint SndAsync = 0x0001;
@@ -53,13 +47,10 @@ public sealed class Sounds : IDisposable
         this.log = log;
     }
 
-    /// <summary>Tono base de la voz en Hz (lo ajusta la etapa y la forma del moogle).</summary>
     public float BaseHz { get; set; } = 620;
 
-    /// <summary>Voz elegida para el moogle.</summary>
     public VoiceType Voice { get; set; } = VoiceType.Classic;
 
-    /// <summary>Tono de voz según cómo es el moogle: los bebés pían, los gruñones gruñen.</summary>
     public static float VoiceFor(Stage stage, Form form, Personality personality)
     {
         var hz = stage switch
@@ -80,13 +71,10 @@ public sealed class Sounds : IDisposable
         return hz;
     }
 
-    /// <summary>Suena si los sonidos están activos y no ha sonado nada hace un momento.</summary>
     public void Play(SoundCue cue) => Play(cue, Voice, false);
 
-    /// <summary>Hace sonar una voz para probarla (en la creación y en los ajustes).</summary>
     public void Preview(VoiceType voice) => Play(SoundCue.Speak, voice, true);
 
-    /// <summary>Nota de la melodía kupo (0-5), sin esperas para que el juego vaya rápido.</summary>
     public void PlayNote(int index)
     {
         if (!config.Sounds || config.SoundVolume <= 0 || !Plugin.InGame)
@@ -126,7 +114,6 @@ public sealed class Sounds : IDisposable
         }
     }
 
-    /// <summary>Uno de los cantos del mayordomo Paissa (al acariciarlo en el huerto). Corta lo que estuviera sonando.</summary>
     public void PlayPaissa(int version)
     {
         if (!config.Sounds || config.SoundVolume <= 0 || !Plugin.InGame)
@@ -142,7 +129,6 @@ public sealed class Sounds : IDisposable
         }
     }
 
-    /// <summary>La voz de un animal de la granja, el perro o el tractor (ver <see cref="FarmVoice"/>). De fondo suena más bajito y nunca corta a otro sonido.</summary>
     public void PlayFarm(string id, bool soft = false, float level = 1, bool now = false)
     {
         if (!config.Sounds || config.SoundVolume <= 0 || !Plugin.InGame)
@@ -161,9 +147,6 @@ public sealed class Sounds : IDisposable
         }
     }
 
-    /// <summary>
-    /// Un vecino dice <paramref name="text"/> con su propia voz (ver <see cref="NeighborVoice"/>), durante <paramref name="seconds"/> segundos como mucho.
-    /// </summary>
     public void PlayNeighbor(string id, string text, float seconds = NeighborVoice.Longest, bool force = false)
     {
         if (!config.Sounds || (!config.NeighborVoices && !force) || config.SoundVolume <= 0 || !Plugin.InGame)
@@ -182,7 +165,6 @@ public sealed class Sounds : IDisposable
         }
     }
 
-    /// <summary>Calla al vecino que esté hablando (se ha pasado de página o cerrado la charla).</summary>
     public void Hush()
     {
         if (!chatting)
@@ -193,10 +175,8 @@ public sealed class Sounds : IDisposable
         busyUntil = DateTime.MinValue;
     }
 
-    /// <summary>Todavía suena algo que no es la voz de un vecino.</summary>
     public bool Busy => !chatting && DateTime.UtcNow < busyUntil;
 
-    /// <summary>El «¿mm-pi?» del tomberi de la guarida: grave, corto y con la punta hacia arriba, como una pregunta.</summary>
     public void PlayTonberry()
     {
         if (!config.Sounds || config.SoundVolume <= 0 || !Plugin.InGame)
@@ -217,7 +197,6 @@ public sealed class Sounds : IDisposable
         }
     }
 
-    /// <summary>Efecto de sonido del chat del juego (&lt;se.1&gt; a &lt;se.16&gt;), para los logros.</summary>
     public void PlayChat(int effect)
     {
         if (effect is < 1 or > 16)
@@ -240,17 +219,12 @@ public sealed class Sounds : IDisposable
         }
         catch
         {
-            // Nada que parar.
         }
 
         if (playing.IsAllocated)
             playing.Free();
     }
 
-    /// <summary>
-    /// Reproduce el WAV desde memoria sin esperar. Windows lo lee mientras suena, así que el
-    /// array se queda fijado en memoria hasta el siguiente sonido (que corta al anterior).
-    /// </summary>
     private void PlayWav(byte[] wav)
     {
         chatting = false;

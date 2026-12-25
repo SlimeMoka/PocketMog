@@ -7,29 +7,20 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El Bazar Kupo: el puesto de la calle y el mismo puesto visto de cerca, con todo su género.</summary>
 public static partial class ScenePainter
 {
     private static readonly uint StallRed = Vg.Col(206, 62, 78);
     private static readonly uint StallViolet = Vg.Col(104, 76, 150);
     private static readonly uint StallWood = Vg.Col(172, 112, 72);
 
-    /// <summary>Suelo de la trasera del puesto, de cerca (quien vende se sube a una tarima detrás del mostrador).</summary>
     private const float StallLine = 262;
 
-    // ---------------- Piezas ----------------
-
-    /// <summary>
-    /// Toldo a rayas: la tela cae de la viga (<paramref name="top"/>) al borde (<paramref name="low"/>), con ondas que mueve el aire, ribete
-    /// dorado y borlas. <paramref name="inset"/>: lo que se estrecha arriba por cada lado.
-    /// </summary>
     private static void Canopy(Vg v, float half, float top, float low, float inset, int stripes, uint cloth, float t, bool snow, float k = 1)
     {
         var line = Ink(cloth);
         var (d, e) = (half * 2 / stripes, (half - inset) * 2 / stripes);
         var h = low - top;
 
-        // Las ondas del borde, por debajo de la tela.
         for (var i = 0; i < stripes; i++)
         {
             var x = -half + (i * d);
@@ -45,14 +36,12 @@ public static partial class ScenePainter
             var col = i % 2 == 0 ? cloth : Craft.Linen;
             v.Poly(new Vector2[] { new(k0, top), new(k1, top), new(x1, low), new(x0, low) }, col, line, 0.9f * k);
 
-            // Cada paño se hunde un poco: más claro donde le da el sol y más oscuro en la costura.
             v.Poly(new Vector2[] { new(k0 + (e * 0.72f), top + k), new(k1 - 0.4f, top + k), new(x1 - 0.4f, low - k), new(x0 + (d * 0.72f), low - k) }, Vg.WithAlpha(Vg.Darken(col, 0.34f), 0.3f));
             v.Line(k0 + (e * 0.3f), top + (h * 0.14f), x0 + (d * 0.3f), low - (h * 0.2f), Vg.WithAlpha(Craft.White, i % 2 == 0 ? 0.34f : 0.8f), 1.7f * k);
         }
 
         v.Poly(new Vector2[] { new(-half + inset, top), new(half - inset, top), new(half - (inset * 0.62f), top + (h * 0.36f)), new(-half + (inset * 0.62f), top + (h * 0.36f)) }, Vg.WithAlpha(Vg.Darken(cloth, 0.5f), 0.16f));
 
-        // Ribete y borlas.
         v.Line(-half - k, low, half + k, low, Ink(Craft.Gold), 3.6f * k);
         v.Line(-half - k, low, half + k, low, Craft.Gold, 2 * k);
         for (var i = 0; i <= stripes; i++)
@@ -70,7 +59,6 @@ public static partial class ScenePainter
         if (!snow)
             return;
 
-        // Nieve encima, con sus carámbanos.
         var w = half - (inset * 0.7f);
         for (var i = 0; i <= 14; i++)
         {
@@ -86,7 +74,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>La moneda grande del Bazar Kupo, con su corazón y un brillo que la cruza.</summary>
     private static void StallCoin(Vg v, float r, float t)
     {
         v.Circle(0, 0, r, Craft.Gold, Ink(Craft.Gold), r * 0.13f);
@@ -106,10 +93,8 @@ public static partial class ScenePainter
             v.Star(r * 0.62f, -r * 0.62f, r * 0.42f * g, Vg.Col(255, 255, 255, 240), t * 0.5f);
     }
 
-    /// <summary>Un objeto de la tienda apoyado en (x, y), de <paramref name="size"/> unidades de alto.</summary>
     private static void Ware(Vg v, float x, float y, string id, float size, float t)
     {
-        // Lo del huerto se dibuja suelto, sin el recuadro de cielo de su icono.
         if (id == "gdec_fence_pom")
             GardenPainter.Fence(v.At(new Vector2(x, y), 0, size / 40), id, -20, 20, 0, t, glow: false);
         else if (id.StartsWith("gdec_", StringComparison.Ordinal))
@@ -118,7 +103,6 @@ public static partial class ScenePainter
             ItemPainter.Icon(v.At(new Vector2(x, y - (size / 2)), 0, size / 32), id, t);
     }
 
-    /// <summary>Etiqueta de precio: cartoncito con su cordel y un sello dibujado.</summary>
     private static void PriceTag(Vg v, float x, float y, float k, float turn = 0.06f)
     {
         var p = v.At(new Vector2(x, y), turn, k);
@@ -129,7 +113,6 @@ public static partial class ScenePainter
         p.Line(-1, 1.2f, 2, 1.2f, Vg.Col(150, 120, 120), 0.9f);
     }
 
-    /// <summary>Montón de fruta del país (manzanas, naranjas y uvas).</summary>
     private static void FruitHeap(Vg v, float half)
     {
         Span<uint> cols = [Vg.Col(232, 82, 74), Vg.Col(250, 168, 70), Vg.Col(172, 206, 92), Vg.Col(246, 212, 92)];
@@ -147,7 +130,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Alfombras enrolladas, de pie en un cesto.</summary>
     private static void RolledRugs(Vg v, float k)
     {
         var b = v.At(Vector2.Zero, 0, k);
@@ -177,7 +159,6 @@ public static partial class ScenePainter
         Craft.Round(b, -19.4f, -23, 19.4f, -18, 2, Vg.Lighten(straw, 0.16f), Ink(straw), 1.4f);
     }
 
-    /// <summary>Farolillos de feria colgados de un cordón, de lado a lado.</summary>
     private static void LanternString(Ctx c, float x0, float x1, float y, float sag, int n)
     {
         var v = c.Vg;
@@ -192,7 +173,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Pie de madera con un tablero inclinado y su adorno: el soporte de casi todo el género.</summary>
     private static void Plinth(Vg v, float half, float h, uint cloth)
     {
         Craft.Shadow(v, 0, 1, half + 9, 7);
@@ -208,19 +188,14 @@ public static partial class ScenePainter
         v.Line(-half - 2, -h + 0.6f, half + 2, -h + 0.6f, Craft.Gold, 1.5f);
     }
 
-    // ---------------- En la calle ----------------
-
-    /// <summary>Lo de detrás de quien vende: la trasera de tela, las baldas y lo que rodea el puesto.</summary>
     private static void BazaarFront(Ctx c, TownBuilding b, bool snow)
     {
         var v = Stand(c, b.X, b.Y);
         v.Ellipse(3, 3, 112, 12, Vg.Col(30, 26, 44, 70));
 
-        // La alfombra que asoma por debajo.
         v.Poly(new Vector2[] { new(-94, -34), new(94, -34), new(103, 5), new(-103, 5) }, Vg.Darken(StallViolet, 0.1f), Ink(StallViolet), 1.5f);
         v.Outline(new Vector2[] { new(-89, -30), new(89, -30), new(96, 2), new(-96, 2) }, Craft.Gold, 1.5f);
 
-        // Trasera de tela, con pliegues, y las baldas llenas.
         var dark = Vg.Darken(StallViolet, 0.34f);
         Craft.Round(v, -70, -118, 70, -16, 2, dark, Ink(dark), 1.4f);
         for (var i = 0; i < 9; i++)
@@ -241,7 +216,6 @@ public static partial class ScenePainter
         Ware(v, 41, -74, "food_moonmilk", 17, c.T);
         Ware(v, 58, -74, "gdec_starlights", 22, c.T);
 
-        // Los postes.
         foreach (var s in new[] { -1, 1 })
         {
             Craft.Wood(v, (s * 74) - 3.4f, -132, (s * 74) + 3.4f, 0, StallWood, 1.2f, true, 1.4f);
@@ -252,7 +226,6 @@ public static partial class ScenePainter
         RolledRugs(v.At(new Vector2(-93, 1)), 0.82f);
     }
 
-    /// <summary>Lo de delante de quien vende: el mostrador con el género, el toldo, los farolillos y la moneda.</summary>
     public static void VillageStall(ImDrawListPtr dl, TownCam cam, TownBuilding b, float t)
     {
         var c = Ground(dl, cam, t);
@@ -260,7 +233,6 @@ public static partial class ScenePainter
         var v = Stand(c, b.X, b.Y);
         StallTable(v, 80, 35, t, 1);
 
-        // Encima, a los dos lados para que se vea a quien vende.
         FruitHeap(v.At(new Vector2(-60, -38)), 11);
         Ware(v, -36, -38, "food_pomcake", 19, t);
         Ware(v, 36, -38, "toy_wand", 20, t);
@@ -268,7 +240,6 @@ public static partial class ScenePainter
         PriceTag(v, -36, -33, 0.72f);
         PriceTag(v, 47, -33, 0.72f, -0.08f);
 
-        // Cajas de fruta y un globo atado al puesto.
         Crate(c, b.X + 95, b.Y + 4, 23);
         FruitHeap(v.At(new Vector2(95, -18)), 10);
         var sway = MathF.Sin(t * 1.1f) * 3;
@@ -279,14 +250,12 @@ public static partial class ScenePainter
         foreach (var s in new[] { -1, 1 })
             Lantern(c, b.X + (s * 52), b.Y - 88, s < 0 ? Vg.Col(255, 196, 104) : Vg.Col(255, 170, 120));
 
-        // La moneda del bazar, en lo alto, con sus cintas.
         foreach (var s in new[] { -1, 1 })
             v.Poly(new Vector2[] { new(s * 5, -156), new(s * 27, -161 + (MathF.Sin((t * 2) + s) * 1.6f)), new(s * 22, -153), new(s * 27, -146 + (MathF.Sin((t * 2) + s) * 1.6f)), new(s * 5, -148) }, StallViolet, Ink(StallViolet), 1.2f);
         StallCoin(v.At(new Vector2(0, -153), MathF.Sin(t) * 0.05f), 13.4f, t);
         SealLights(dl);
     }
 
-    /// <summary>De noche, la luz cálida de los farolillos sobre el puesto: suave, sin tapar a quien vende. Va después de la luz de la hora.</summary>
     public static void StallGlow(ImDrawListPtr dl, TownCam cam, float t, bool close)
     {
         var c = Ground(dl, cam, t);
@@ -308,7 +277,6 @@ public static partial class ScenePainter
             v.Soft(x, 196, 92, 94, Warm, 0.24f * k);
     }
 
-    /// <summary>Mostrador de tablas con un paño bordado que cuelga.</summary>
     private static void StallTable(Vg v, float half, float h, float t, float k)
     {
         var line = Ink(StallWood);
@@ -318,7 +286,6 @@ public static partial class ScenePainter
             Craft.Wood(v, -half + (i * half * 2 / n), -h, -half + ((i + 1) * half * 2 / n) - (0.6f * k), 0, Vg.Darken(StallWood, Rnd(i, 5) * 0.16f), 1, true, 1.1f * k);
         Craft.Round(v, -half, -6 * k, half, 0, 1, Vg.Darken(StallWood, 0.2f), line, 1.1f * k);
 
-        // El paño, a ondas, con su cenefa.
         var m = Math.Max(5, (int)(half * 2 / (22 * k))) | 1;
         var d = half * 2 / m;
         for (var i = 0; i < m; i++)
@@ -337,12 +304,8 @@ public static partial class ScenePainter
         v.Line(-half, -h - (2.4f * k), half, -h - (2.4f * k), Vg.WithAlpha(Craft.White, 0.5f), 1.3f * k);
     }
 
-    // ---------------- De cerca ----------------
-
-    /// <summary>La plazoleta del mercado: al fondo, la calle de los negocios de verdad; delante, el puesto y todo lo que vende.</summary>
     private static void BazaarSquare(ImDrawListPtr dl, TownCam cam, TownRoom r, TownSim town, float t, bool raining)
     {
-        // El fondo es el propio pueblo, visto desde aquí y algo más lejos: se mueve más despacio que el puesto.
         const float far = 0.6f;
         var stall = TownMap.Building(r.Id)!;
         var view = cam.Size.X / cam.Scale;
@@ -362,7 +325,6 @@ public static partial class ScenePainter
 
         dl.PopClipRect();
 
-        // Un poco de aire por medio, para que destaque lo de delante.
         var c = Ground(dl, cam, t);
         var haze = raining ? Vg.Col(196, 204, 216) : Vg.Col(232, 240, 250);
         dl.AddRectFilledMultiColor(cam.Min, new Vector2(cam.Max.X, cam.ToScreen(new Vector2(0, 238)).Y), Vg.WithAlpha(haze, 0.16f), Vg.WithAlpha(haze, 0.16f), Vg.WithAlpha(haze, 0.42f), Vg.WithAlpha(haze, 0.42f));
@@ -371,7 +333,6 @@ public static partial class ScenePainter
         var snow = Seasons.Now == Season.Winter;
         Hedge(c, r.Width, snow);
 
-        // Banderines y farolillos de poste a poste.
         foreach (var x in new[] { 20f, 178f, 762f, 920f })
             FairPole(c, x, 246, 196);
         LanternString(c, 20, 178, 56, 12, 4);
@@ -388,7 +349,6 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    /// <summary>Suelo de losas en perspectiva, con el bordillo al fondo y la alfombra de la entrada.</summary>
     private static void MarketGround(Ctx c, float w)
     {
         var v = c.Vg;
@@ -424,7 +384,6 @@ public static partial class ScenePainter
 
         c.Dl.AddRectFilledMultiColor(c.P(-10, FloorLine), c.P(w + 10, FloorLine + 26), Vg.Col(60, 40, 50, 70), Vg.Col(60, 40, 50, 70), Vg.Col(60, 40, 50, 0), Vg.Col(60, 40, 50, 0));
 
-        // La alfombra por la que se llega, y la flecha de volver a la calle.
         var red = Vg.Darken(StallRed, 0.06f);
         v.Poly(new Vector2[] { new((w / 2) - 58, 300), new((w / 2) + 58, 300), new((w / 2) + 74, 412), new((w / 2) - 74, 412) }, red, Ink(red), 1.8f);
         v.Outline(new Vector2[] { new((w / 2) - 51, 304), new((w / 2) + 51, 304), new((w / 2) + 66, 410), new((w / 2) - 66, 410) }, Craft.Gold, 2.2f);
@@ -439,7 +398,6 @@ public static partial class ScenePainter
         v.Tri((w / 2) - 11, 389, (w / 2) + 11, 389, w / 2, 399, Vg.Col(255, 240, 200), Ink(Craft.Gold), 1.2f);
     }
 
-    /// <summary>Seto recortado que separa la plazoleta de la calle, con flores o con nieve.</summary>
     private static void Hedge(Ctx c, float w, bool snow)
     {
         var v = c.Vg;
@@ -466,7 +424,6 @@ public static partial class ScenePainter
         v.Circle(x, y, r * 0.6f, Vg.Col(250, 200, 80));
     }
 
-    /// <summary>Poste de feria a rayas, con su bola dorada.</summary>
     private static void FairPole(Ctx c, float x, float y, float h)
     {
         var v = Stand(c, x, y);
@@ -479,13 +436,11 @@ public static partial class ScenePainter
         Craft.Knob(v, 0, -h - 4, 5);
     }
 
-    /// <summary>Tarima con muebles: el trono, la caja de música, la ventana estrellada y las alfombras.</summary>
     private static void HomeWares(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
         Plinth(v, 62, 15, StallViolet);
 
-        // La ventana estrellada cuelga de un bastidor.
         foreach (var s in new[] { -1, 1 })
             Craft.Wood(v, -34 + (s * 25) - 2, -128, -34 + (s * 25) + 2, -20, StallWood, 1, true, 1.2f);
         Craft.Wood(v, -65, -132, -3, -126, StallWood, 1.4f, false, 1.3f);
@@ -496,7 +451,6 @@ public static partial class ScenePainter
         PriceTag(v, -38, -9, 1.1f, -0.06f);
     }
 
-    /// <summary>Lo del huerto: la fuente, el árbol de nueces, las farolas de estrella y el globo.</summary>
     private static void GardenWares(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -524,7 +478,6 @@ public static partial class ScenePainter
         AdventureGear.Icon(v.At(new Vector2(x, y - (size / 2)), 0, size / 32), g, t);
     }
 
-    /// <summary>Panoplia: el escudo de tela con las armas colgadas y la armadura en su percha.</summary>
     private static void GearWares(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -549,7 +502,6 @@ public static partial class ScenePainter
         PriceTag(v, 0, -10, 1.1f);
     }
 
-    /// <summary>La caña y la red del pompón, en un barril, con el cebo y el sedal.</summary>
     private static void TackleWares(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -562,7 +514,6 @@ public static partial class ScenePainter
         PriceTag(v, 24, -30, 1.1f, 0.3f);
     }
 
-    /// <summary>Un Paissa de escaparate, con uno de sus trajes, en su pedestal redondo.</summary>
     private static void PaissaWares(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -574,7 +525,6 @@ public static partial class ScenePainter
         v.Ellipse(0, -13, 36, 8, Vg.Lighten(StallViolet, 0.2f), Ink(StallViolet), 1.6f);
         v.Ellipse(0, -13, 30, 6, 0, Craft.Gold, 1.6f);
 
-        // Cambia de traje cada rato, con un destello.
         var skins = new[] { "paissa_pirate", "paissa_night", "paissa_tonberry" };
         var u = c.T / 9;
         PaissaPainter.Draw(v.At(new Vector2(0, -13), 0, 0.86f), PaissaPainter.Pose.Idle, c.T, true, skin: skins[(int)u % skins.Length]);
@@ -591,7 +541,6 @@ public static partial class ScenePainter
         PriceTag(v, 0, -3, 1.1f);
     }
 
-    /// <summary>La trasera del puesto, con las baldas llenas a los lados de quien vende.</summary>
     private static void StallBack(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -605,7 +554,6 @@ public static partial class ScenePainter
             v.Curve(px + 8, -170, px + 11, -90, px + 7, 4, Vg.WithAlpha(Vg.Darken(dark, 0.5f), 0.55f), 2.8f);
         }
 
-        // Estrellitas bordadas en la tela, detrás de la cabeza.
         for (var i = 0; i < 9; i++)
             v.Star(-32 + (Rnd(i, 81) * 64), -156 + (Rnd(i, 82) * 60), 1.8f + (Rnd(i, 83) * 1.8f), Vg.WithAlpha(Craft.Gold, 0.55f + (0.35f * MathF.Sin((c.T * 1.6f) + i))));
 
@@ -644,7 +592,6 @@ public static partial class ScenePainter
         StallCoin(v.At(new Vector2(0, -230), MathF.Sin(c.T) * 0.05f), 20, c.T);
     }
 
-    /// <summary>El mostrador visto de cerca: comida a un lado, juguetes al otro, y en medio la caja de los sellos.</summary>
     private static void BazaarCounter(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -658,7 +605,6 @@ public static partial class ScenePainter
         PriceTag(v, -78, -45, 1);
         PriceTag(v, 78, -45, 1, -0.08f);
 
-        // La hucha de los sellos.
         Craft.Block(v, -17, -62, 11, -50, 2, Vg.Col(120, 78, 62), 1.5f);
         Craft.Round(v, -17, -64, 11, -59, 2, Craft.Gold, Ink(Craft.Gold), 1.2f);
         v.Heart(-3, -56, 3.4f, StallRed);

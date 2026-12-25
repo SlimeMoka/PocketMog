@@ -1,12 +1,9 @@
 namespace PocketMog.Pet;
 
-/// <summary>Los 108 peces del Lago Moguri: 9 por zona (4 comunes, 2 poco comunes, 2 raros y 1 legendario).</summary>
 public static partial class LakeCatalog
 {
-    // Id, zona, rareza, forma, carácter al pelear, tamaño (cm) del más pequeño y del más grande, peso (kg) del más grande y colores (cuerpo, tripa y aletas).
     public static readonly FishDef[] Fish =
     {
-        // dock
         new("pom_minnow", "dock", FishRarity.Common, FishShape.Slim, FishMood.Nervous, 5f, 12f, 0.02f, 0x9FC7E8, 0xF4FAFF, 0x6FA0CC) { Cook = true },
         new("plank_perch", "dock", FishRarity.Common, FishShape.Classic, FishMood.Calm, 12f, 28f, 0.4f, 0xC9A56B, 0xF7E8C8, 0xA87A42) { Pattern = FishPattern.Stripes, Asked = true },
         new("biscuit_bream", "dock", FishRarity.Common, FishShape.Round, FishMood.Calm, 15f, 32f, 0.8f, 0xE8B878, 0xFFF1D6, 0xC98A4A) { Pattern = FishPattern.Scales, Cook = true, Time = FishTime.Day },
@@ -17,7 +14,6 @@ public static partial class LakeCatalog
         new("puddle_eel", "dock", FishRarity.Rare, FishShape.Eel, FishMood.Strong, 50f, 95f, 2.4f, 0x5D8F7B, 0xCFE8DA, 0x3E6B5A) { Pattern = FishPattern.Spots, Sky = FishSky.Rain },
         new("captain_kupo", "dock", FishRarity.Legend, FishShape.Koi, FishMood.Strong, 70f, 130f, 21f, 0xF7F2E6, 0xFFFFFF, 0xD9A93A) { Extra = FishExtra.Crown, Time = FishTime.Twilight },
 
-        // reeds
         new("reed_dace", "reeds", FishRarity.Common, FishShape.Slim, FishMood.Nervous, 8f, 19f, 0.1f, 0xA9C46C, 0xF3F8DC, 0x7E9B45) { Pattern = FishPattern.Stripes, Cook = true },
         new("marsh_catfish", "reeds", FishRarity.Common, FishShape.Cat, FishMood.Strong, 28f, 60f, 3.1f, 0x8A7A5C, 0xE6DCC0, 0x5F5340) { Pattern = FishPattern.Spots, Cook = true },
         new("whistle_shrimp", "reeds", FishRarity.Common, FishShape.Shrimp, FishMood.Nervous, 5f, 12f, 0.03f, 0xE79A7B, 0xFFE3D4, 0xC96F50) { Pattern = FishPattern.Stripes, Asked = true },
@@ -28,7 +24,6 @@ public static partial class LakeCatalog
         new("mud_monk", "reeds", FishRarity.Rare, FishShape.Angler, FishMood.Calm, 30f, 62f, 5.4f, 0x7C6551, 0xD8C6AE, 0xF0D479) { Extra = FishExtra.Lamp, Time = FishTime.Night },
         new("reed_dragon", "reeds", FishRarity.Legend, FishShape.Eel, FishMood.Strong, 140f, 240f, 32f, 0x5FA05A, 0xE8F0B0, 0xD9B13C) { Pattern = FishPattern.Scales, Extra = FishExtra.Horn, Time = FishTime.Twilight, Sky = FishSky.Rain },
 
-        // lilies
         new("lily_guppy", "lilies", FishRarity.Common, FishShape.Koi, FishMood.Nervous, 4f, 9f, 0.02f, 0xF29AC0, 0xFFE6F1, 0xC96BE0) { Asked = true },
         new("pad_turtlefish", "lilies", FishRarity.Common, FishShape.Round, FishMood.Calm, 14f, 30f, 0.9f, 0x7DBE6B, 0xF1F7C9, 0x4E8D4A) { Pattern = FishPattern.Scales, Extra = FishExtra.Leaf, Cook = true },
         new("petal_angel", "lilies", FishRarity.Common, FishShape.Tall, FishMood.Calm, 10f, 22f, 0.3f, 0xF7C6D9, 0xFFF5FA, 0xE87BA6) { Pattern = FishPattern.Stripes, Asked = true, Time = FishTime.Day },
@@ -39,7 +34,6 @@ public static partial class LakeCatalog
         new("spring_empress", "lilies", FishRarity.Rare, FishShape.Koi, FishMood.Jumper, 45f, 85f, 8.5f, 0xF9A8C6, 0xFFF0F6, 0xF2D16B) { Pattern = FishPattern.Scales, Extra = FishExtra.Flower, Season = Pet.Season.Spring },
         new("lily_sovereign", "lilies", FishRarity.Legend, FishShape.Koi, FishMood.Strong, 85f, 150f, 34f, 0xFFF3D0, 0xFFFFFF, 0xE85A74) { Pattern = FishPattern.Scales, Extra = FishExtra.Crown, Time = FishTime.Day, Sky = FishSky.Clear },
 
-        // falls
         new("spray_trout", "falls", FishRarity.Common, FishShape.Slim, FishMood.Strong, 22f, 45f, 1.0f, 0x8FC3D6, 0xF2FBFF, 0xE8879B) { Pattern = FishPattern.Spots, Cook = true },
         new("pebble_sculpin", "falls", FishRarity.Common, FishShape.Round, FishMood.Diver, 8f, 18f, 0.15f, 0x9C9A94, 0xE4E2DC, 0x6E6C68) { Pattern = FishPattern.Spots, Asked = true },
         new("bubble_barb", "falls", FishRarity.Common, FishShape.Classic, FishMood.Nervous, 9f, 20f, 0.18f, 0x7FD8E0, 0xEFFFFF, 0x3FA5B8) { Pattern = FishPattern.Rings, Asked = true },
@@ -50,7 +44,6 @@ public static partial class LakeCatalog
         new("veil_dancer", "falls", FishRarity.Rare, FishShape.Koi, FishMood.Nervous, 30f, 58f, 2.8f, 0xE6F4FF, 0xFFFFFF, 0x9FD0F0) { Time = FishTime.Twilight },
         new("rainbow_king", "falls", FishRarity.Legend, FishShape.Slim, FishMood.Jumper, 100f, 180f, 40f, 0xF27D9B, 0xFFF6E0, 0x56C7D9) { Pattern = FishPattern.Stripes, Extra = FishExtra.Crown, Time = FishTime.Day, Sky = FishSky.Rain },
 
-        // forest
         new("acorn_chub", "forest", FishRarity.Common, FishShape.Round, FishMood.Calm, 12f, 27f, 0.5f, 0xA8743F, 0xF0D9B5, 0x7A4F27) { Pattern = FishPattern.Half, Cook = true },
         new("root_loach", "forest", FishRarity.Common, FishShape.Eel, FishMood.Diver, 12f, 28f, 0.2f, 0x7E6145, 0xD9C3A3, 0x573F2B) { Pattern = FishPattern.Stripes, Asked = true },
         new("moss_tench", "forest", FishRarity.Common, FishShape.Classic, FishMood.Calm, 20f, 42f, 1.4f, 0x6F8F4E, 0xDDE8B8, 0x46652F) { Pattern = FishPattern.Scales, Cook = true },
@@ -61,7 +54,6 @@ public static partial class LakeCatalog
         new("fox_carp", "forest", FishRarity.Rare, FishShape.Koi, FishMood.Nervous, 40f, 74f, 5.5f, 0xF08A3C, 0xFFF4E6, 0xC4521E) { Pattern = FishPattern.Half, Extra = FishExtra.Flame, Time = FishTime.Twilight, Sky = FishSky.Clear },
         new("ancient_sturgeon", "forest", FishRarity.Legend, FishShape.Slim, FishMood.Strong, 160f, 290f, 130f, 0x5F7A5A, 0xDCE6C4, 0xC9A54A) { Pattern = FishPattern.Scales, Extra = FishExtra.Rune, Time = FishTime.Night },
 
-        // mist
         new("mire_mudfish", "mist", FishRarity.Common, FishShape.Cat, FishMood.Calm, 18f, 40f, 1.0f, 0x746A5A, 0xCFC7B4, 0x50483C) { Cook = true },
         new("ghost_shrimp", "mist", FishRarity.Common, FishShape.Shrimp, FishMood.Nervous, 6f, 14f, 0.04f, 0xD5DDEA, 0xFFFFFF, 0xA5B4CC) { Cook = true },
         new("bog_piranha", "mist", FishRarity.Common, FishShape.Tall, FishMood.Strong, 12f, 26f, 0.6f, 0x8A9A5B, 0xE4EBC4, 0xC24A3C) { Pattern = FishPattern.Spots, Asked = true },
@@ -72,7 +64,6 @@ public static partial class LakeCatalog
         new("witch_ray", "mist", FishRarity.Rare, FishShape.Flat, FishMood.Diver, 45f, 85f, 7.0f, 0x6B4F8E, 0xD9C8F0, 0x3D2B5C) { Pattern = FishPattern.Stars, Time = FishTime.Night },
         new("mire_mother", "mist", FishRarity.Legend, FishShape.Cat, FishMood.Strong, 130f, 230f, 88f, 0x4F5C4A, 0xC8D4B0, 0xB7D86A) { Pattern = FishPattern.Rings, Extra = FishExtra.Crown, Time = FishTime.Night, Sky = FishSky.Fog },
 
-        // ice
         new("ice_smelt", "ice", FishRarity.Common, FishShape.Slim, FishMood.Nervous, 9f, 20f, 0.08f, 0xC6E4F5, 0xFFFFFF, 0x8DBFE0) { Cook = true },
         new("snowball_cod", "ice", FishRarity.Common, FishShape.Round, FishMood.Calm, 24f, 50f, 2.2f, 0xEAF2FA, 0xFFFFFF, 0xA9C2DA) { Pattern = FishPattern.Spots, Cook = true },
         new("mitten_crab", "ice", FishRarity.Common, FishShape.Crab, FishMood.Calm, 10f, 22f, 0.7f, 0xD86A72, 0xFFE2E4, 0xFFFFFF) { Asked = true },
@@ -83,7 +74,6 @@ public static partial class LakeCatalog
         new("icicle_unicorn", "ice", FishRarity.Rare, FishShape.Slim, FishMood.Jumper, 70f, 130f, 16f, 0xDCEBFF, 0xFFFFFF, 0x9FB8F0) { Extra = FishExtra.Horn, Season = Pet.Season.Winter },
         new("frost_whale", "ice", FishRarity.Legend, FishShape.Round, FishMood.Strong, 170f, 320f, 260f, 0x8FB8E8, 0xFFFFFF, 0x5F8AC8) { Pattern = FishPattern.Stars, Extra = FishExtra.Frost, Time = FishTime.Night, Sky = FishSky.Snow },
 
-        // crystal
         new("quartz_tetra", "crystal", FishRarity.Common, FishShape.Classic, FishMood.Nervous, 5f, 13f, 0.04f, 0xC9B8F5, 0xF7F2FF, 0x9A82E0) { Asked = true },
         new("blind_cavefish", "crystal", FishRarity.Common, FishShape.Classic, FishMood.Calm, 10f, 22f, 0.2f, 0xF2D5CF, 0xFFF6F3, 0xD9A29A) { Cook = true },
         new("geode_puffer", "crystal", FishRarity.Common, FishShape.Puffer, FishMood.Diver, 12f, 26f, 0.9f, 0x8C86A0, 0xE6E2F2, 0xB070E0) { Pattern = FishPattern.Spots, Asked = true },
@@ -94,7 +84,6 @@ public static partial class LakeCatalog
         new("bat_ray", "crystal", FishRarity.Rare, FishShape.Flat, FishMood.Nervous, 38f, 70f, 4.6f, 0x4B4560, 0xB8AED0, 0xE06A8A) { Time = FishTime.Night },
         new("diamond_oracle", "crystal", FishRarity.Legend, FishShape.Angler, FishMood.Calm, 90f, 160f, 45f, 0xBFE6FF, 0xFFFFFF, 0xF5F0A0) { Pattern = FishPattern.Stars, Extra = FishExtra.Crystal, Time = FishTime.Night, Sky = FishSky.Clear },
 
-        // springs
         new("steam_goby", "springs", FishRarity.Common, FishShape.Round, FishMood.Calm, 8f, 19f, 0.2f, 0xF0A890, 0xFFEDE4, 0xC9705A) { Asked = true },
         new("egg_bream", "springs", FishRarity.Common, FishShape.Round, FishMood.Calm, 14f, 30f, 0.7f, 0xFFF0C8, 0xFFFFFF, 0xF2B53C) { Pattern = FishPattern.Half, Cook = true },
         new("ember_tetra", "springs", FishRarity.Common, FishShape.Classic, FishMood.Nervous, 5f, 11f, 0.03f, 0xF26B3A, 0xFFD8B8, 0xF5B53A) { Asked = true },
@@ -105,7 +94,6 @@ public static partial class LakeCatalog
         new("geyser_jelly", "springs", FishRarity.Rare, FishShape.Jelly, FishMood.Jumper, 25f, 50f, 2.4f, 0xF5B8A0, 0xFFF4EC, 0xE87A5A) { Pattern = FishPattern.Rings, Time = FishTime.Twilight },
         new("phoenix_carp", "springs", FishRarity.Legend, FishShape.Koi, FishMood.Strong, 80f, 145f, 30f, 0xF2542E, 0xFFE28A, 0xFFC23C) { Pattern = FishPattern.Scales, Extra = FishExtra.Flame, Time = FishTime.Day, Sky = FishSky.Clear },
 
-        // ruins
         new("relic_minnow", "ruins", FishRarity.Common, FishShape.Slim, FishMood.Nervous, 7f, 16f, 0.06f, 0xC8B88A, 0xF7F0D8, 0x8F7F50) { Pattern = FishPattern.Rings, Asked = true },
         new("mosaic_perch", "ruins", FishRarity.Common, FishShape.Classic, FishMood.Calm, 16f, 34f, 0.7f, 0x5AA8B0, 0xF2E6C4, 0xD98A4A) { Pattern = FishPattern.Scales, Cook = true },
         new("pillar_octo", "ruins", FishRarity.Common, FishShape.Squid, FishMood.Strong, 15f, 35f, 1.0f, 0xD98A9E, 0xFFE4EC, 0xB85C78) { Pattern = FishPattern.Spots, Cook = true },
@@ -116,7 +104,6 @@ public static partial class LakeCatalog
         new("guardian_angler", "ruins", FishRarity.Rare, FishShape.Angler, FishMood.Strong, 45f, 88f, 14f, 0x6B5B4A, 0xD8CBB4, 0x7FF0D0) { Pattern = FishPattern.Band, Extra = FishExtra.Lamp, Sky = FishSky.Fog },
         new("drowned_emperor", "ruins", FishRarity.Legend, FishShape.Sword, FishMood.Strong, 150f, 270f, 140f, 0x3E5C8A, 0xE8D9A0, 0xD9B040) { Pattern = FishPattern.Scales, Extra = FishExtra.Crown, Time = FishTime.Twilight, Sky = FishSky.Clear },
 
-        // lagoon
         new("salt_sardine", "lagoon", FishRarity.Common, FishShape.Slim, FishMood.Nervous, 10f, 22f, 0.1f, 0x8FB0C8, 0xF8FCFF, 0x5B7F9E) { Pattern = FishPattern.Spots, Cook = true },
         new("sand_flounder", "lagoon", FishRarity.Common, FishShape.Flat, FishMood.Diver, 18f, 40f, 1.1f, 0xDCC08A, 0xFBF1D8, 0xB0925A) { Pattern = FishPattern.Spots, Cook = true },
         new("clownish_fish", "lagoon", FishRarity.Common, FishShape.Classic, FishMood.Nervous, 7f, 15f, 0.08f, 0xF58A32, 0xFFFFFF, 0x2F2A35) { Pattern = FishPattern.Stripes, Asked = true },
@@ -127,7 +114,6 @@ public static partial class LakeCatalog
         new("gust_flyer", "lagoon", FishRarity.Rare, FishShape.Slim, FishMood.Jumper, 28f, 52f, 1.6f, 0x6F9FF0, 0xF0F6FF, 0xBFD8FF) { Sky = FishSky.Wind },
         new("siren_ray", "lagoon", FishRarity.Legend, FishShape.Flat, FishMood.Diver, 120f, 220f, 95f, 0x4F8FD8, 0xF4FAFF, 0xF2A8D0) { Pattern = FishPattern.Stars, Extra = FishExtra.Flower, Time = FishTime.Twilight, Season = Pet.Season.Summer },
 
-        // stars
         new("comet_minnow", "stars", FishRarity.Common, FishShape.Slim, FishMood.Nervous, 6f, 14f, 0.05f, 0xF5E08A, 0xFFFCEB, 0xF0A04A) { Asked = true },
         new("night_guppy", "stars", FishRarity.Common, FishShape.Koi, FishMood.Calm, 6f, 13f, 0.05f, 0x4A56A8, 0xCFD6FF, 0xF2D878) { Pattern = FishPattern.Stars, Asked = true },
         new("cloud_bream", "stars", FishRarity.Common, FishShape.Round, FishMood.Calm, 18f, 38f, 1.0f, 0xF4F8FF, 0xFFFFFF, 0xB8CCF0) { Cook = true },

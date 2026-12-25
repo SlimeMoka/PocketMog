@@ -10,10 +10,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El pícnic del prado: se elige la comida, se come a bocaditos, se charla con quien venga, se espantan hormigas y se buscan formas en las nubes.</summary>
 public sealed partial class RestView
 {
-    /// <summary>Bocados que tiene el plato y cielos que hay que encontrar.</summary>
     public const int Bites = 6;
     public const int SkyGoal = 5;
 
@@ -21,10 +19,8 @@ public sealed partial class RestView
     private const float ChewTime = 1.7f;
     private const float AntWalk = 7;
 
-    /// <summary>Lo grandes que son al lado del árbol y del mantel: lo mismo que por el pueblo.</summary>
     private const float SitScale = 0.88f;
 
-    /// <summary>Algo en el cielo: una nube con forma, o una estrella fugaz si es de noche.</summary>
     private sealed class SkyThing
     {
         public string Id = string.Empty;
@@ -50,19 +46,14 @@ public sealed partial class RestView
     private int antWaves;
     private bool picnicFull;
 
-    /// <summary>Lo que se ha puesto en el mantel (nulo: aún se está eligiendo).</summary>
     public string? Food => food;
 
-    /// <summary>Segundos desde que está puesta la mesa.</summary>
     public float Served => servedAt < 0 ? 0 : t - servedAt;
 
-    /// <summary>Ya no queda nada en el plato.</summary>
     public bool Emptied => eaten >= Bites;
 
-    /// <summary>Formas o estrellas que ha encontrado en este pícnic.</summary>
     public int SkyFound { get; private set; }
 
-    /// <summary>De noche no se ven las nubes: se buscan estrellas fugaces.</summary>
     public static bool StarryNow => ScenePainter.LightAt(ScenePainter.Hour).Item1 < 0.2f;
 
     private Vector2 MySeat => new((w / 2) - 94, 286);
@@ -71,7 +62,6 @@ public sealed partial class RestView
 
     private Vector2 Plate => new(w / 2, 284);
 
-    /// <summary>Con quién se come: alguien que esté libre ahora. A veces no viene nadie, y también está bien.</summary>
     public static string? PicnicGuest(TownSim town, float hour, Random rng)
     {
         var plan = TownRoutine.Plan(TownRoutine.TurnNow, hour, town.Data.Works);
@@ -79,7 +69,6 @@ public sealed partial class RestView
         return free.Count > 0 && rng.NextDouble() < 0.85 ? free[rng.Next(free.Count)] : null;
     }
 
-    /// <summary>Pone en el mantel lo que ha elegido: aquí es donde se come y se descansa. Devuelve si ha podido.</summary>
     public bool Serve(string id)
     {
         if (Kind != RestKind.Picnic || food != null)
@@ -97,7 +86,6 @@ public sealed partial class RestView
         return true;
     }
 
-    /// <summary>Con cada vecino hay dos charlas de mantel, y luego frases sueltas.</summary>
     private bool PicnicStory()
     {
         if (guest is not { } who || told >= 2 || !TownTalk.Book(who).Story.TryGetValue("picnic " + (((story + told) % 2) + 1), out var scene))
@@ -160,7 +148,6 @@ public sealed partial class RestView
         if (food == null)
             return;
 
-        // Se come solo, despacito; si se pulsa el plato, ya mismo.
         if (eaten < Bites && t - biteAt > BiteEvery)
             Bite();
         UpdateAnts();
@@ -204,8 +191,6 @@ public sealed partial class RestView
 
     private static bool OnSeat(Vector2 m, Vector2 seat) => MathF.Abs(m.X - seat.X) < 40 && m.Y < seat.Y + 8 && m.Y > seat.Y - 104;
 
-    // ---------------- El cielo ----------------
-
     private void UpdateSky(float dt)
     {
         if (StarryNow)
@@ -239,7 +224,6 @@ public sealed partial class RestView
 
     private SkyThing? SkyAt(Vector2 mouse) => mouse.Y > 128 ? null : sky.Where(s => s.FoundAt < 0 && Vector2.Distance(mouse, SkySpot(s)) < (s.Id == "star" ? 40 : 44 * s.K)).OrderBy(s => Vector2.Distance(mouse, SkySpot(s))).FirstOrDefault();
 
-    /// <summary>Ha visto una forma en una nube, o ha pedido un deseo.</summary>
     private void Spot(SkyThing s)
     {
         s.FoundAt = t;
@@ -253,11 +237,8 @@ public sealed partial class RestView
         }
     }
 
-    // ---------------- Las hormigas ----------------
-
     private bool AntsHere => antAt > 0 && t - antAt < AntWalk + 7 && (antFled < 0 || t - antFled < 2.4f);
 
-    /// <summary>Dónde va la primera de la fila: viene por la derecha del mantel, llega al plato y vuelve con su miga.</summary>
     private Vector2 AntHead
     {
         get
@@ -283,7 +264,6 @@ public sealed partial class RestView
 
         if (antAt > 0 && antFled < 0 && !antStole && t - antAt >= AntWalk && AntsHere)
         {
-            // Han llegado: se llevan una miga, y tan contentas.
             antStole = true;
             if (eaten < Bites - 1)
                 eaten++;
@@ -292,9 +272,6 @@ public sealed partial class RestView
         }
     }
 
-    // ---------------- El dibujo ----------------
-
-    /// <summary>Sentado en el suelo, atento a quien habla. <paramref name="side"/>: hacia dónde mira.</summary>
     private static MogPose Seated(float clock, bool talk, bool listen, float side, float laugh)
     {
         var p = MogPose.Neutral;
@@ -315,7 +292,6 @@ public sealed partial class RestView
         p.ReachL = p.ReachR = 1;
         if (talk)
         {
-            // Las manos también hablan.
             p.HandR = new Vector2(17 + (MathF.Sin(clock * 5) * 3), -25 + (MathF.Cos(clock * 4.1f) * 5));
             p.HandL = new Vector2(-15 + (MathF.Sin(clock * 3.3f) * 2), -20 + (MathF.Sin(clock * 4.6f) * 4));
         }
@@ -323,7 +299,6 @@ public sealed partial class RestView
         return p;
     }
 
-    /// <summary>Un bocado: se lo acerca, muerde y mastica. <paramref name="k"/>: de 0 a 1.</summary>
     private static MogPose Biting(MogPose p, float k, float clock)
     {
         var near = k < 0.25f ? k / 0.25f : Math.Max(0, 1 - ((k - 0.4f) / 0.25f));
@@ -375,7 +350,6 @@ public sealed partial class RestView
         garden.Decor.TryGetValue(GardenSlot.Fence, out var fence);
         ScenePainter.PicnicMeadow(dl, min, max, t, raining, fence);
 
-        // El mantel se extiende al llegar.
         var open = Math.Clamp(t / 0.8f, 0, 1);
         open = 1 - ((1 - open) * (1 - open) * (1 - open));
         var mid = w / 2;
@@ -388,7 +362,6 @@ public sealed partial class RestView
             ScenePainter.PicnicLantern(v.At(new Vector2(mid + 5, 254 - ((1 - ready) * 60)), 0, 0.92f), t);
         ScenePainter.PicnicJug(v.At(new Vector2(mid + 32, 258 - ((1 - ready) * 60)), 0, 0.9f), t);
 
-        // Los dos comensales; si está solo, el otro cojín lo ocupa un pajarito.
         var mine = Speaking(true);
         Diner(v, plugin.Service.Look(), MySeat, t, mine, line is { Mine: false }, 0.8f, myBite, Math.Clamp(1 - ((t - tickleAt) / 0.7f), 0, 1), Vg.Col(120, 184, 220));
         if (guest is { } who)
@@ -402,7 +375,6 @@ public sealed partial class RestView
             Birds(v.At(ItsSeat + new Vector2(0, -3)));
         }
 
-        // El plato y lo que queda en él.
         var dish = v.At(Plate - new Vector2(0, (1 - ready) * 60));
         ScenePainter.PicnicPlate(dish);
         if (food != null)
@@ -432,7 +404,6 @@ public sealed partial class RestView
             ScenePainter.PicnicParasol(v.At(new Vector2(mid, 240)), false, t);
         ScenePainter.PicnicFront(dl, min, max, t, raining);
 
-        // Lo que se acaba de encontrar en el cielo.
         foreach (var c in sky.Where(c => c.FoundAt >= 0 && t - c.FoundAt < 1.1f))
         {
             var k = (t - c.FoundAt) / 1.1f;
@@ -452,7 +423,6 @@ public sealed partial class RestView
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
     }
 
-    /// <summary>Dos pajaritos que aprovechan el cojín libre.</summary>
     private void Birds(Vg v)
     {
         for (var i = 0; i < 2; i++)

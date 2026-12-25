@@ -4,35 +4,28 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Un estado puesto en alguien.</summary>
 public sealed class Mark
 {
     public Ailment Kind;
     public int Turns;
     public float Value;
 
-    /// <summary>Recién puesto: no se gasta hasta el turno siguiente.</summary>
     public bool Fresh;
 }
 
-/// <summary>Alguien que pelea: el moogle o una criatura.</summary>
 public sealed class Fighter
 {
-    /// <summary>Criatura o jefe (en el moogle, vacío).</summary>
     public string Kind = string.Empty;
 
     public bool Boss;
 
-    /// <summary>Guardián de un piso con cofre: más grande y más fuerte.</summary>
     public bool Elite;
 
     public int MaxHp;
     public int Hp;
 
-    /// <summary>Lo que hace un golpe suyo normal, ya con su nivel.</summary>
     public float Force;
 
-    /// <summary>Daño que recibe de golpes y de hechizos (1 = normal).</summary>
     public float Armor = 1;
     public float Ward = 1;
 
@@ -45,13 +38,10 @@ public sealed class Fighter
 
     public List<Mark> Marks { get; } = new();
 
-    /// <summary>Lo que va a hacer en su próximo turno (las criaturas lo enseñan si lo están preparando).</summary>
     public string? Next;
 
-    /// <summary>Ya ha gastado el turno de prepararse.</summary>
     public bool Charged;
 
-    /// <summary>Un jefe con la mitad de la vida: cambia de táctica.</summary>
     public bool Raging;
 
     public int Step;
@@ -65,35 +55,26 @@ public sealed class Fighter
 
 public enum BeatKind
 {
-    /// <summary>Alguien usa una habilidad o un movimiento (Id).</summary>
     Act,
     Hit,
     Miss,
     Heal,
 
-    /// <summary>Le entra un estado.</summary>
     Mark,
 
-    /// <summary>El jefe es inmune o la criatura lo resiste.</summary>
     Shrug,
 
-    /// <summary>El escudo se lleva el golpe.</summary>
     Block,
 
-    /// <summary>Daño de veneno o quemadura.</summary>
     Tick,
     Down,
 
-    /// <summary>Prepara un golpe enorme.</summary>
     Windup,
 
-    /// <summary>Pierde el turno.</summary>
     Skip,
 
-    /// <summary>El jefe se enfada.</summary>
     Rage,
 
-    /// <summary>Aguanta de pie con 1 de vida.</summary>
     Endure,
     Mana,
     Steal,
@@ -101,7 +82,6 @@ public enum BeatKind
     Lose,
 }
 
-/// <summary>Una cosa que pasa en el combate, para enseñarla. Quién: -1 es el moogle; 0, 1 y 2, las criaturas.</summary>
 public readonly record struct Beat(BeatKind Kind, int Who, string Id = "", int Amount = 0, int Target = -1, bool Crit = false, int Match = 0, int HpAfter = 0, Ailment Mark = default, int Hit = 0);
 
 public enum Command
@@ -113,17 +93,12 @@ public enum Command
     Ether,
 }
 
-/// <summary>
-/// Un combate por turnos: el moogle contra una, dos o tres criaturas. Solo reglas, sin dibujos: cada orden devuelve la lista de lo que pasa.
-/// </summary>
 public sealed class TowerBattle
 {
-    /// <summary>PM que recupera cada turno, y los que da el ataque normal.</summary>
     public const int ManaTurn = 7;
     public const int ManaAttack = 8;
     public const int ManaDefend = 14;
 
-    /// <summary>Turno a partir del cual las criaturas pegan cada vez más: así ningún combate es eterno.</summary>
     public const int Patience = 20;
 
     public const float PotionHeal = 0.4f;
@@ -160,14 +135,12 @@ public sealed class TowerBattle
 
     public int Mana { get; private set; }
 
-    /// <summary>Medidor del Límite, de 0 a 1.</summary>
     public float Gauge { get; private set; }
 
     public int Potions { get; set; }
 
     public int Ethers { get; set; }
 
-    /// <summary>Nueces robadas a las criaturas.</summary>
     public int Stolen { get; private set; }
 
     public int Turn { get; private set; } = 1;
@@ -178,20 +151,16 @@ public sealed class TowerBattle
 
     public bool Over => Won || Lost;
 
-    /// <summary>Habilidades que se salvan del árbol: probabilidad de aguantar en pie, de curarse solo... (0 a 1).</summary>
     public float RescueChance { get; init; }
 
     public float SelfCure { get; init; }
 
-    /// <summary>Golpes que aguanta en pie esta subida (se gastan).</summary>
     public int Grit { get; set; }
 
-    /// <summary>Turnos que le faltan a cada habilidad.</summary>
     public Dictionary<string, int> Waits { get; } = new();
 
     public Fighter At(int who) => who < 0 ? Me : Foes[who];
 
-    /// <summary>Por qué no se puede usar (null = sí).</summary>
     public string? Cant(CombatSkill s)
     {
         if (Over)
@@ -203,10 +172,8 @@ public sealed class TowerBattle
         return Mana < s.Cost ? "battle.no_mana" : null;
     }
 
-    /// <summary>La primera criatura en pie (o la pedida, si lo está).</summary>
     public int Aim(int wanted) => wanted >= 0 && wanted < Foes.Count && Foes[wanted].Alive ? wanted : Foes.FindIndex(f => f.Alive);
 
-    /// <summary>Da una orden y juega el turno entero (salvo las rápidas, que no lo gastan).</summary>
     public List<Beat> Do(Command command, CombatSkill? skill = null, int target = 0)
     {
         var log = new List<Beat>();
@@ -251,7 +218,6 @@ public sealed class TowerBattle
         if (CheckEnd(log) || quick)
             return log;
 
-        // El ayudante pega después de él.
         if (Me.Marks.FirstOrDefault(m => m.Kind == Ailment.Ally) is { } ally && Aim(target) is var t and >= 0)
         {
             log.Add(new Beat(BeatKind.Act, -1, "ally", Target: t));
@@ -274,14 +240,12 @@ public sealed class TowerBattle
         foreach (var k in Waits.Keys.ToList())
             Waits[k]--;
 
-        // Con la vida baja, a veces se cura solo.
         if (Me.Hp < Me.MaxHp * 0.4f && rng.NextDouble() < SelfCure * 0.5f)
         {
             log.Add(new Beat(BeatKind.Act, -1, "selfcure"));
             Cure(log, -1, 0.1f);
         }
 
-        // Aturdido: pierde su turno y vuelven a pegar las criaturas.
         if (Me.Has(Ailment.Stun))
         {
             Me.Marks.RemoveAll(m => m.Kind == Ailment.Stun);
@@ -383,10 +347,8 @@ public sealed class TowerBattle
         return s.Quick;
     }
 
-    /// <summary>El daño y la vida del moogle no van a la misma escala: un ataque normal suyo quita más o menos lo que un cuarto de criatura.</summary>
     private float DrainScale => ownHpRef * 0.085f / Math.Max(1, Me.Force);
 
-    /// <summary>Un golpe de uno a otro. Devuelve el daño que ha hecho.</summary>
     private int Strike(List<Beat> log, int from, int to, float power, Element element, int kind, int hit, CombatSkill? s = null, bool quiet = false)
     {
         var a = At(from);
@@ -394,7 +356,6 @@ public sealed class TowerBattle
         if (!b.Alive)
             return 0;
 
-        // Falla por la ceguera o porque el otro esquiva.
         var miss = a.Sum(Ailment.Blind);
         var dodge = b.Dodge + b.Sum(Ailment.Evade);
         if (rng.NextDouble() < miss || rng.NextDouble() < Math.Min(0.6, dodge))
@@ -418,12 +379,10 @@ public sealed class TowerBattle
         if (to < 0 && defending)
             dmg *= 0.45f;
 
-        // Si se alarga demasiado, las criaturas pierden la paciencia y pegan cada vez más fuerte.
         if (from >= 0 && Turn > Patience)
             dmg *= 1 + (0.06f * (Turn - Patience));
         var n = Math.Max(1, (int)MathF.Round(dmg));
 
-        // El escudo se lleva lo que pueda.
         foreach (var m in b.Marks.Where(m => m.Kind == Ailment.Barrier).ToList())
         {
             var eat = Math.Min(n, (int)m.Value);
@@ -442,7 +401,6 @@ public sealed class TowerBattle
         else
             Fill(0.45f * n / Math.Max(1, Me.MaxHp));
 
-        // Devuelve el golpe.
         if (to < 0 && b.Alive && b.Sum(Ailment.Counter) is > 0 and var back && a.Alive && hit == 0)
         {
             var r = Math.Max(1, (int)(b.Force * back));
@@ -458,7 +416,6 @@ public sealed class TowerBattle
         var after = b.Hp - n;
         if (after <= 0 && to < 0)
         {
-            // Una habilidad, su aguante o la suerte pueden dejarlo en pie.
             if (b.Marks.FirstOrDefault(m => m.Kind == Ailment.Endure) is { } e)
             {
                 b.Marks.Remove(e);
@@ -504,7 +461,6 @@ public sealed class TowerBattle
         var f = At(who);
         var chance = a.Chance;
 
-        // A los jefes casi nunca se les aturde, y los guardianes lo llevan mejor que el resto.
         if (a.Kind == Ailment.Stun)
             chance *= f.Boss ? 0.35f : f.Elite ? 0.6f : 1;
         if (a.Bad && rng.NextDouble() >= chance)
@@ -536,7 +492,6 @@ public sealed class TowerBattle
         log.Add(new Beat(BeatKind.Mark, who, Mark: a.Kind, Amount: a.Turns));
     }
 
-    /// <summary>Al acabar su turno: veneno, regeneración y un turno menos en cada estado.</summary>
     private void EndTurn(List<Beat> log, int who)
     {
         var f = At(who);
@@ -553,7 +508,6 @@ public sealed class TowerBattle
 
         foreach (var m in f.Marks.ToList())
         {
-            // Lo que se pone uno mismo cuenta desde el turno en que lo usa; lo que le ponen, desde el suyo siguiente.
             if (m.Fresh && who >= 0)
             {
                 m.Fresh = false;
@@ -612,7 +566,6 @@ public sealed class TowerBattle
             Plan(f);
     }
 
-    /// <summary>Decide lo próximo que hará: los jefes siguen su orden; las criaturas mezclan golpes y movimientos especiales.</summary>
     private void Plan(Fighter f)
     {
         if (f.Boss && TowerFoes.Boss(f.Kind) is { } boss)
@@ -625,7 +578,6 @@ public sealed class TowerBattle
         var roll = rng.NextDouble();
         var pick = roll < 0.5 || f.Moves.Length == 0 ? "hit" : f.Moves[rng.Next(f.Moves.Length)];
 
-        // Curarse con la vida entera o cubrirse dos veces no tiene sentido.
         if ((pick == "sap" && f.Hp > f.MaxHp * 0.8f) || (pick is "shell" or "roar" && f.Marks.Any(m => m.Kind is Ailment.Guard or Ailment.Might)))
             pick = "hit";
         f.Next = pick;
@@ -654,7 +606,6 @@ public sealed class TowerBattle
     }
 }
 
-/// <summary>Lo que elegiría el moogle si peleara solo: el botón «Automático», y las pruebas de equilibrio.</summary>
 public static class TowerAuto
 {
     public static (Command Command, CombatSkill? Skill, int Target) Pick(TowerBattle b)
@@ -748,7 +699,6 @@ public static class TowerAuto
         if (s.Limit)
             return left > 1.6f ? score + 0.6f : 0;
 
-        // Lo caro se guarda si el combate está casi hecho.
         return score - (s.Cost * (big ? 0.008f : 0.014f));
     }
 }

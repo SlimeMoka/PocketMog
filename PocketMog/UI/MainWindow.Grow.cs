@@ -12,25 +12,18 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// El menú Huerto y su primera pantalla, Cultivar: lo que se puede hacer ahora, las parcelas y los árboles.
-/// </summary>
 public sealed partial class MainWindow
 {
-    // Los cinco submenús del huerto.
     private const int GrowSub = 0;
     private const int ShopSub = 1;
     private const int BasketSub = 2;
     private const int DecorSub = 3;
     private const int UpgradesSub = 4;
 
-    /// <summary>Parte de la pantalla a la que hay que bajar al abrirla (por ejemplo, «seeds» si no quedan semillas).</summary>
     private string? gardenJump;
 
-    /// <summary>Grupo de la tienda del huerto (semillas, abonos, remedios o árboles).</summary>
     private int gardenGroup;
 
-    /// <summary>Abre el huerto por una de sus pantallas y, si se dice, baja hasta esa parte.</summary>
     private void OpenGarden(int sub, string? part = null)
     {
         tab = GardenTab;
@@ -40,7 +33,6 @@ public sealed partial class MainWindow
             Config.Folded.Remove(part);
     }
 
-    /// <summary>Parte de la pantalla que se pliega. Sale abierta; si el jugador la cierra, se guarda y sigue cerrada otro día.</summary>
     private bool Fold(string id, string text, FontAwesomeIcon icon, string? note = null)
     {
         if (gardenJump == id)
@@ -85,7 +77,6 @@ public sealed partial class MainWindow
         if (Classic)
             UiKit.Line();
 
-        // Cada pantalla con su propio desplazamiento: al cambiar se empieza por arriba.
         using var child = ImRaii.Child("##gardenlist" + gardenSub, Vector2.Zero, false);
         if (!child)
             return;
@@ -118,7 +109,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Nivel del huerto, abono, remedio, energía, estación y tiempo, en una línea. Con el ratón encima, cada dato se explica.</summary>
     private void GardenStatus()
     {
         var level = Garden.Level;
@@ -142,7 +132,6 @@ public sealed partial class MainWindow
     {
         GardenActions();
 
-        // Parcelas.
         var open = Garden.OpenPlots;
         var note = Loc.T("garden.note_plots", open, GardenCatalog.MaxPlots) + (open < GardenCatalog.MaxPlots ? "  ·  " + Loc.T("garden.note_next", open + 1, GardenCatalog.LevelForPlot(open)) : string.Empty);
         if (Fold("plots", Loc.T("garden.tab_plots"), FontAwesomeIcon.Seedling, note))
@@ -170,9 +159,6 @@ public sealed partial class MainWindow
         DrawHives();
     }
 
-    /// <summary>
-    /// Lo que se puede hacer ahora, en botones (en dorado lo que más conviene). Lo que no, en una línea gris con el motivo.
-    /// </summary>
     private void GardenActions()
     {
         var plots = Garden.Data.Plots;
@@ -229,7 +215,6 @@ public sealed partial class MainWindow
             why.Add((pests > 0 ? Loc.T("pest.start", pests, GardenSim.PestGameCost) : Loc.T("pest.start_none")) + "\n" + pestTip);
         }
 
-        // El árbol siempre está a la vista: si se está recuperando, en gris y con lo que falta.
         var treeWait = wait > TimeSpan.Zero;
         using (ImRaii.Disabled(treeWait || playing))
         {
@@ -266,7 +251,6 @@ public sealed partial class MainWindow
             }
         }
 
-        // Semilla con la que se planta al pulsar una parcela vacía.
         var seed = SeedToPlant();
         if (seed == null)
         {
@@ -286,7 +270,6 @@ public sealed partial class MainWindow
             NotNow(Loc.T("garden.not_now", string.Join(", ", not)), string.Join("\n\n", why));
     }
 
-    /// <summary>Semillas que tienes, para elegir una: dibujo, cuántas quedan y lo que tardan. Al final, ir a por más.</summary>
     private void SeedList(string title, string tip, Action<CropDef> pick)
     {
         var mine = GardenCatalog.Crops.Where(c => Garden.Data.Seeds.TryGetValue(c.Id, out var n) && n > 0).ToList();
@@ -306,7 +289,6 @@ public sealed partial class MainWindow
             if (scroll)
                 width += ImGui.GetStyle().ScrollbarSize;
 
-            // Con muchas semillas se desliza la lista, no el título ni el botón de comprar.
             using var space = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(0, 2 * S));
             using var list = ImRaii.Child("##seedlist", new Vector2(width, (row + (2 * S)) * Math.Min(mine.Count, 7.5f)), false);
             if (list)
@@ -318,7 +300,6 @@ public sealed partial class MainWindow
                     var pos = ImGui.GetCursorScreenPos();
                     if (ImGui.Selectable("##seed", crop.Id == current, ImGuiSelectableFlags.None, new Vector2(0, row)))
                     {
-                        // Si era la última semilla, ya no está en la bolsa: no se sigue dibujando la lista.
                         pick(crop);
                         ImGui.CloseCurrentPopup();
                         break;
@@ -341,7 +322,6 @@ public sealed partial class MainWindow
         OpenGarden(ShopSub, "seeds");
     }
 
-    /// <summary>Línea gris con lo que ahora no se puede hacer y por qué.</summary>
     private static void NotNow(string text, string tip)
     {
         var line = ImGui.GetTextLineHeight();
@@ -354,7 +334,6 @@ public sealed partial class MainWindow
             WrapTip(tip);
     }
 
-    /// <summary>Una parcela: la planta, cuánto le falta, el agua y cómo está. Lo urgente, en un botón; lo demás, en «Opciones».</summary>
     private void PlotCard(CardGrid grid, int i, PlotData p)
     {
         var crop = GardenCatalog.Get(p.Crop);
@@ -364,7 +343,6 @@ public sealed partial class MainWindow
         if (!card.Visible)
             return;
 
-        // Dibujo.
         var size = 42 * S;
         var pos = IconBox(new Vector2(size), crop == null);
         if (ImGui.IsItemHovered())
@@ -380,7 +358,6 @@ public sealed partial class MainWindow
                 GardenPainter.Produce(v, crop.Id, Time);
         }
 
-        // Nombre, a todo lo ancho.
         var x = pos.X + size + (10 * S);
         var right = pos.X + card.Inner;
         ImGui.SetCursorScreenPos(new Vector2(x, pos.Y));
@@ -388,7 +365,6 @@ public sealed partial class MainWindow
         using (ImRaii.TextWrapPos(ImGui.GetCursorPosX() + (right - x)))
             ImGui.TextColored(crop == null ? Dim : new Vector4(0.95f, 0.94f, 0.92f, 1), $"{i + 1}. {(crop == null ? Loc.T("garden.plot_empty") : Loc.T(crop.NameKey))}");
 
-        // Botones, abajo a la derecha: lo que toca hacer y, si hace falta, el de opciones.
         var row = ImGui.GetCursorScreenPos();
         (string Label, Action Do)? now = null;
         if (crop == null)

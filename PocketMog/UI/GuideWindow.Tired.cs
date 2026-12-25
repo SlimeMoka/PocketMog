@@ -10,10 +10,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// «Recuperar el cansancio»: una tabla con todo lo que devuelve energía, cuánta y cada cuánto se puede repetir.
-/// Los números salen del catálogo y de RestCatalog, así que si cambian allí la tabla cambia sola. Lo que aún no se ha abierto no sale.
-/// </summary>
 public sealed partial class GuideWindow
 {
     private const ImGuiTableFlags TiredFlags = ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingStretchProp;
@@ -25,7 +21,6 @@ public sealed partial class GuideWindow
         if (Sim.Pet.Created)
             ImGui.TextColored(Dim, Loc.T("guide.tired.now", Sim.Pet.Name, $"{Sim.Pet.Energy:0}"));
 
-        // Dormir: por horas y sin espera.
         TiredTitle("guide.tired.sleep");
         using (var table = ImRaii.Table("##tiredsleep", 4, TiredFlags))
         {
@@ -42,7 +37,6 @@ public sealed partial class GuideWindow
             }
         }
 
-        // Los descansos del pueblo, cada uno con su espera.
         TiredTitle("guide.tired.places");
         using (var table = ImRaii.Table("##tiredtown", 4, TiredFlags))
         {
@@ -69,7 +63,6 @@ public sealed partial class GuideWindow
             }
         }
 
-        // Las bebidas comparten la espera: de menos a más.
         var foods = Catalog.PantryFoods.Where(i => i.Energy > 0 && Shown(i)).ToList();
         TiredTitle("guide.tired.drinks");
         var wait = Sim.BoostCooldownLeft;
@@ -97,7 +90,6 @@ public sealed partial class GuideWindow
         }
     }
 
-    /// <summary>Los platos caseros solo salen cuando ya se conoce su receta.</summary>
     private bool Shown(ItemDef item)
         => !item.Homemade || CookingCatalog.Recipes.FirstOrDefault(r => r.Dish == item.Id) is not { } recipe || Sim.Garden.KnowsRecipe(recipe);
 
@@ -122,7 +114,6 @@ public sealed partial class GuideWindow
         TiredRow(item.Id, Loc.T("item." + item.Id), $"+{item.Energy:0}", wait, have > 0 ? "x" + have : "-", have > 0);
     }
 
-    /// <summary>Una fila: el dibujo, qué es, cuánto da, cada cuánto se puede y cómo está ahora mismo.</summary>
     private static void TiredRow(string id, string name, string much, string wait, string now, bool ready)
     {
         var side = 34 * S;
@@ -154,7 +145,6 @@ public sealed partial class GuideWindow
         TiredCell(top, side, now, ready ? Good : Dim, true);
     }
 
-    /// <summary>Texto centrado en altura con el dibujo de su fila; si no cabe, baja de línea.</summary>
     private static void TiredCell(float top, float side, string text, Vector4 color, bool tint)
     {
         var wrap = Math.Max(20, ImGui.GetContentRegionAvail().X);
@@ -167,7 +157,6 @@ public sealed partial class GuideWindow
 
     private static string PerHour(float energy) => Loc.T("guide.tired.hour", $"{energy:0}");
 
-    /// <summary>«30 min», «4 h» o «1 h 30 min».</summary>
     private static string Cool(double hours)
     {
         var total = Math.Max(1, (int)Math.Ceiling((hours * 60) - 0.001));

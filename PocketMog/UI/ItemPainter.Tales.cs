@@ -6,10 +6,8 @@ using static PocketMog.UI.Craft;
 
 namespace PocketMog.UI;
 
-/// <summary>Los recuerdos de las historias entre vecinos y el corcho de los casos.</summary>
 public static partial class ItemPainter
 {
-    /// <summary>Medio cuerpo de un vecino para una foto.</summary>
     private static void Sitter(Vg v, string neighbor, Eyes eyes, Mouth mouth, float t)
     {
         if (OrderCatalog.Neighbors.FirstOrDefault(n => n.Id == neighbor) is not { } nb)
@@ -22,7 +20,6 @@ public static partial class ItemPainter
         NeighborPainter.Front(v, look, pose, nb.Id, t);
     }
 
-    /// <summary>La foto del día en que acabó una historia de dos: los dos juntos, donde pasó.</summary>
     private static void DuoPhoto(Vg v, string tale, float t)
     {
         if (TaleCatalog.Duo(tale) is not { } duo)
@@ -46,7 +43,6 @@ public static partial class ItemPainter
         {
             case "duo_oven":
             {
-                // El horno de piedra, encendido, con la campanita en el tiro.
                 var stone = Vg.Col(206, 182, 168);
                 v.Fan(new Vector2(0, -34), Soft(new(-15, -22), new(-15, -40), new(-8, -50), new(0, -52), new(8, -50), new(15, -40), new(15, -22)), stone, L, 1.4f);
                 v.Fan(new Vector2(0, -30), Soft(new(-9, -23), new(-9, -34), new(0, -40), new(9, -34), new(9, -23)), Vg.Col(74, 40, 44), L, 1.2f);
@@ -61,7 +57,6 @@ public static partial class ItemPainter
 
             case "duo_race":
             {
-                // La pancarta de la meta, con sus cuadros, y nubes.
                 foreach (var (x, y, r) in new[] { (-18f, -49f, 5f), (-12f, -51f, 6f), (21f, -46f, 5f) })
                     v.Circle(x, y, r, Vg.Col(255, 255, 255, 220));
                 foreach (var s in new[] { -1, 1 })
@@ -78,7 +73,6 @@ public static partial class ItemPainter
 
             case "duo_drawer":
             {
-                // Estantes con libros y una vitrina con el chiste húmedo.
                 foreach (var y in new[] { -47f, -34f })
                 {
                     for (var i = 0; i < 13; i++)
@@ -95,7 +89,6 @@ public static partial class ItemPainter
 
             default:
             {
-                // El telón, un foco y notas al vuelo.
                 for (var i = 0; i < 8; i++)
                     v.Curve(-32 + (i * 9), Top, -30 + (i * 9), -42, -33 + (i * 9), Low, Vg.Col(108, 34, 62), 2);
                 v.Soft(0, -34, 40, 30, Vg.Col(255, 230, 150), 0.45f);
@@ -146,7 +139,6 @@ public static partial class ItemPainter
                 break;
         }
 
-        // El brillo del cristal.
         v.Poly(new Vector2[] { new(-28, Top), new(-18, Top), new(-34, -30), new(-34, -46) }, Vg.Col(255, 255, 255, 46));
         v.Dl.PopClipRect();
         v.Rect(-X, Low, X, -5.4f, Linen, L, 1);
@@ -168,7 +160,6 @@ public static partial class ItemPainter
             v.Line(x - 1, -3.4f, x + 0.6f, 0.4f, Vg.Col(150, 92, 56), 1);
     }
 
-    /// <summary>El corcho de los casos: fotos con chinchetas, hilo rojo y todas las flechas hacia la tarta.</summary>
     private static void CaseBoard(Vg v, float t)
     {
         var cork = Vg.Col(214, 164, 108);
@@ -201,7 +192,6 @@ public static partial class ItemPainter
                     p.Line(-6, -5 + (k * 3.4f), 6 - (k % 3 * 2.6f), -5 + (k * 3.4f), Vg.Col(130, 116, 160), 1);
         }
 
-        // La tarta, en el centro de todo.
         var cake = v.At(new Vector2(0, -15));
         cake.Ellipse(0, 7, 13, 3, White, L, 1.1f);
         Round(cake, -9.6f, -4, 9.6f, 7, 2.4f, Vg.Col(240, 190, 130), L, 1.3f);
@@ -209,7 +199,6 @@ public static partial class ItemPainter
         cake.Circle(0, -9, 3, Vg.Col(232, 62, 74), L, 1.1f);
         cake.Circle(-1, -10, 0.9f, White);
 
-        // El hilo rojo de chincheta en chincheta, y de cada una a la tarta.
         var red = Vg.Col(214, 52, 60);
         for (var i = 0; i < pins.Length; i++)
         {

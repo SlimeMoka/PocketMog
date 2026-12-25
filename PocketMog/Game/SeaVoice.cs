@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 namespace PocketMog.Game;
 
-/// <summary>Los sonidos de alta mar, sintetizados como los de la granja (sin archivos): agua, arpón, truenos, cañones, gaviotas y la campana del puerto.</summary>
 public static class SeaVoice
 {
     public static readonly string[] All =
@@ -35,14 +34,12 @@ public static class SeaVoice
                 Drips(s, 0.2f, 14, rng);
                 break;
             case "sea_weak":
-                // Acierto de lleno: el golpe y dos notas que suben.
                 Tone(s, 0, 0.22f, 170, 60, 0.9f, 14);
                 Rush(s, 0, 0.3f, 1700, 420, 0.7f, rng);
                 Bell(s, 0.05f, 784, 0.32f, 7);
                 Bell(s, 0.14f, 1175, 0.36f, 6);
                 break;
             case "sea_bump":
-                // Madera que cruje.
                 Tone(s, 0, 0.26f, 128, 58, 1, 13);
                 Tone(s, 0.01f, 0.1f, 410, 300, 0.4f, 34);
                 Tone(s, 0.13f, 0.12f, 330, 250, 0.3f, 30);
@@ -62,7 +59,6 @@ public static class SeaVoice
                 Rush(s, 0, 0.36f, 900, 160, 1, rng);
                 break;
             case "sea_gull":
-                // «Aaaah, ah, ah».
                 Cry(s, 0, 0.32f, 1180, 1560, 980);
                 Cry(s, 0.38f, 0.13f, 1240, 1440, 1080);
                 Cry(s, 0.55f, 0.13f, 1200, 1400, 1040);
@@ -73,7 +69,6 @@ public static class SeaVoice
                 Tone(s, 0, 0.08f, 300, 200, 0.5f, 30);
                 break;
             case "sea_clash":
-                // Acero contra remo.
                 foreach (var (hz, force) in new[] { (1870f, 0.42f), (2790f, 0.3f), (4130f, 0.2f) })
                     Bell(s, 0, hz, force, 11);
                 Tone(s, 0, 0.07f, 520, 300, 0.6f, 36);
@@ -84,7 +79,6 @@ public static class SeaVoice
                 Rush(s, 0, 0.12f, 2600, 1100, 0.7f, rng);
                 break;
             case "sea_snap":
-                // La cuerda que se parte y silba.
                 Rush(s, 0, 0.07f, 4200, 1800, 1, rng);
                 Tone(s, 0.02f, 0.2f, 900, 220, 0.5f, 14);
                 Rush(s, 0.06f, 0.24f, 3200, 900, 0.4f, rng);
@@ -99,7 +93,6 @@ public static class SeaVoice
 
                 break;
             case "sea_beast":
-                // Un rugido de debajo del agua.
                 Growl(s, 0, 0.95f, rng);
                 Rush(s, 0.2f, 0.8f, 200, 700, 0.5f, rng);
                 break;
@@ -112,7 +105,6 @@ public static class SeaVoice
 
                 break;
             case "sea_duck":
-                // El patito de goma: aire que se aprieta y se suelta.
                 Cry(s, 0, 0.13f, 760, 1420, 1240);
                 Cry(s, 0.15f, 0.11f, 1050, 1180, 640);
                 break;
@@ -122,20 +114,17 @@ public static class SeaVoice
                 Tone(s, 0.04f, 0.09f, 420, 760, 0.35f, 26);
                 break;
             case "sea_creak":
-                // La cuerda de la hamaca, que cruje al ir y al volver.
                 Tone(s, 0, 0.11f, 236, 184, 0.3f, 20);
                 Tone(s, 0.05f, 0.1f, 292, 226, 0.22f, 24);
                 Tone(s, 0.3f, 0.12f, 208, 246, 0.24f, 18);
                 Rush(s, 0, 0.42f, 380, 900, 0.22f, rng);
                 break;
             case "sea_press":
-                // Un «pof» blandito y una campanita.
                 Tone(s, 0, 0.14f, 230, 96, 0.8f, 22);
                 Rush(s, 0, 0.12f, 800, 300, 0.3f, rng);
                 Bell(s, 0.07f, 880 + (rng.Next(4) * 110), 0.26f, 9);
                 break;
             case "camp_crackle":
-                // La leña, que chisporrotea.
                 Rush(s, 0, 0.9f, 260, 420, 0.24f, rng);
                 for (var i = 0; i < 7; i++)
                 {
@@ -155,7 +144,6 @@ public static class SeaVoice
 
                 break;
             case "camp_whoosh":
-                // La llama que prende de golpe.
                 Rush(s, 0, 0.7f, 240, 1300, 1, rng);
                 Tone(s, 0, 0.4f, 74, 128, 0.5f, 7);
                 for (var i = 0; i < 6; i++)
@@ -170,7 +158,6 @@ public static class SeaVoice
 
                 break;
             case "sea_heal":
-                // Arpegio de cajita de música.
                 foreach (var (i, hz) in new[] { (0, 659f), (1, 784f), (2, 988f), (3, 1319f) })
                     Bell(s, i * 0.11f, hz, 0.5f, 4.5f);
                 break;
@@ -191,7 +178,6 @@ public static class SeaVoice
         s[at] += v;
     }
 
-    /// <summary>Aire o agua: ruido que pasa por una banda que se mueve de un tono a otro.</summary>
     private static void Rush(List<float> s, float at, float len, float from, float to, float force, Random rng)
     {
         var start = (int)(at * Rate);
@@ -208,7 +194,6 @@ public static class SeaVoice
         }
     }
 
-    /// <summary>Un golpe con tono que cae (o sube).</summary>
     private static void Tone(List<float> s, float at, float len, float from, float to, float force, float fade)
     {
         var start = (int)(at * Rate);
@@ -231,7 +216,6 @@ public static class SeaVoice
         }
     }
 
-    /// <summary>Gotas sueltas que vuelven a caer.</summary>
     private static void Drips(List<float> s, float at, int n, Random rng)
     {
         for (var i = 0; i < n; i++)

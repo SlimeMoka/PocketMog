@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 namespace PocketMog.Pet;
 
-/// <summary>Qué es cada uno de los 6 hallazgos de un mapa.</summary>
 public enum FindKind
 {
     Fur,
@@ -14,18 +13,11 @@ public enum FindKind
     GardenDecor,
 }
 
-/// <summary>Datos de un hallazgo, sacados de su id ("find_{mapa}_{n}").</summary>
 public readonly record struct FindInfo(uint Map, int Index, FindKind Kind, float Hue, int Variant)
 {
     public string Id => FindCatalog.Id(Map, Index);
 }
 
-/// <summary>
-/// Objetos que el moogle encuentra (rara vez) en los mapas por los que pasas: seis por mapa
-/// (un pelaje, un pompón, unas alas, un juguete, un mueble y un adorno del huerto), cada uno con un color propio de ese mapa.
-/// No se venden ni se ganan con logros: solo se encuentran.
-/// El «mapa» es el nombre del lugar del juego (PlaceName), así las versiones de un mismo sitio cuentan como uno.
-/// </summary>
 public static class FindCatalog
 {
     public const int PerMap = 6;
@@ -33,7 +25,6 @@ public static class FindCatalog
 
     private static readonly Dictionary<string, ItemDef> Cache = new();
 
-    /// <summary>Nombre del lugar en el idioma del juego (lo pone el servicio con los datos del juego).</summary>
     public static Func<uint, string?>? PlaceName { get; set; }
 
     public static string Id(uint map, int index) => $"{Prefix}{map}_{index}";
@@ -52,7 +43,6 @@ public static class FindCatalog
         return new FindInfo(map, index, (FindKind)index, (h & 0xFFFF) / 65536f, (int)((h >> 16) % 3));
     }
 
-    /// <summary>El objeto de tienda equivalente, para que se pueda usar como los demás.</summary>
     public static ItemDef? Item(string id)
     {
         if (Cache.TryGetValue(id, out var def))
@@ -72,7 +62,6 @@ public static class FindCatalog
         return def;
     }
 
-    /// <summary>Parterre de flores, estatua o seto recortado.</summary>
     public static GardenSlot GardenDecorSlot(int variant) => variant switch
     {
         0 => GardenSlot.Left,
@@ -87,7 +76,6 @@ public static class FindCatalog
         _ => Slot.Rug,
     };
 
-    /// <summary>"Pelaje de Limsa Lominsa": plantilla traducida + nombre del lugar.</summary>
     public static string Name(string id, Func<string, object[], string> translate)
     {
         if (Parse(id) is not { } f)

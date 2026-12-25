@@ -5,19 +5,16 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Nombres y frases del pueblo que se montan con varios textos.</summary>
 public static class TownText
 {
     public static string Name(string neighbor) => TownView.Neighbor(neighbor).Name;
 
-    /// <summary>La cosa que ha perdido, dicha por su dueño (sección «perdidos» de sus charlas).</summary>
     public static string Lost(ErrandData e)
     {
         var list = TownTalk.Book(e.Neighbor).Of("perdidos");
         return list.Count == 0 ? Loc.T("town.pk.lost") : list[Math.Clamp(int.TryParse(e.Item, out var i) ? i : 0, 0, list.Count - 1)];
     }
 
-    /// <summary>Nombre de un sitio por dentro.</summary>
     public static string Room(string room)
     {
         if (TownRooms.WingOf(room) is { } wing)
@@ -27,10 +24,8 @@ public static class TownText
         return b.Kind == TownKind.House ? Loc.T("town.house", Name(b.Owner!)) : Loc.T(b.NameKey);
     }
 
-    /// <summary>Charlas cortas que hay entre dos vecinos (town.duo.Na y town.duo.Nb).</summary>
     public const int Duos = 16;
 
-    /// <summary>Voces de quien vende en el bazar (town.bz.cry.N), saludos, charlas, despedidas y gracias.</summary>
     public const int Cries = 12;
     public const int SailorCries = 7;
     public const int VendorHellos = 5;
@@ -38,7 +33,6 @@ public static class TownText
     public const int VendorThanks = 4;
     public const int VendorByes = 3;
 
-    /// <summary>Un sitio con su artículo, para meterlo en una frase: «la plaza», «casa de Pukla», «su casa».</summary>
     public static string Place(string neighbor, string? place)
     {
         if (place == null)
@@ -49,7 +43,6 @@ public static class TownText
         return owner == neighbor ? Loc.T("town.pl.own") : Loc.T("town.pl.house", Name(owner));
     }
 
-    /// <summary>Lo que hace un vecino en ese rato: «trabajando en La Fragua», «de visita en casa de Pukla»...</summary>
     public static string Stay(string neighbor, TownStay stay) => stay.Kind switch
     {
         "home" or "sleep" or "stroll" => Loc.T("town.st." + stay.Kind),
@@ -57,7 +50,6 @@ public static class TownText
         _ => Loc.T("town.st." + stay.Kind, Place(neighbor, stay.Building)),
     };
 
-    /// <summary>Letrero de algo de una habitación.</summary>
     public static string Spot(string room, string spot)
     {
         if (spot.StartsWith("wing_", StringComparison.Ordinal))

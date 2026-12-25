@@ -3,10 +3,6 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Postura de un fotograma (la calcula <see cref="MogAnimator"/>). Con todo a cero es el moogle de pie.
-/// Las manos y los pies se dan en las medidas del moogle adulto (origen entre los pies, y hacia abajo) y se adaptan a cada etapa y cuerpo.
-/// </summary>
 public struct MogPose
 {
     public float Bob;
@@ -21,44 +17,33 @@ public struct MogPose
     public float Chew;
     public float Blush;
 
-    /// <summary>Se mueve de lado (los pies también).</summary>
     public float X;
 
-    /// <summary>Se agacha: baja el cuerpo sin mover los pies.</summary>
     public float Dip;
 
-    /// <summary>Vueltas sobre su centro (volteretas), en vueltas completas.</summary>
     public float Flip;
 
-    /// <summary>Gira sobre sí mismo, en vueltas completas: a media vuelta está de espaldas.</summary>
     public float Spin;
 
-    /// <summary>Cabeza: se mueve, se ladea y mira arriba o abajo sin mover el cuerpo.</summary>
     public float HeadX;
     public float HeadY;
     public float HeadTilt;
     public float LookY;
 
-    /// <summary>Cejas: -1 de pena, 1 de enfado (0: las suyas).</summary>
     public float Brow;
 
-    /// <summary>Sentado en el suelo (0 a 1): enseña las plantas de los pies.</summary>
     public float Sit;
 
-    /// <summary>Hacia dónde va cada mano, y cuánto (0: la deja donde diga <see cref="ArmL"/>).</summary>
     public Vector2 HandL;
     public Vector2 HandR;
     public float ReachL;
     public float ReachR;
 
-    /// <summary>Cuánto se separa cada pie de su sitio.</summary>
     public Vector2 FootL;
     public Vector2 FootR;
 
-    /// <summary>Está haciendo un gesto con las manos: se guarda el accesorio que lleve en ellas.</summary>
     public bool Free;
 
-    /// <summary>Lo que lleva en cada mano, el efecto alrededor, el dibujito sobre la cabeza y cuánto llevan los dos últimos.</summary>
     public string? PropL;
     public string? PropR;
     public string? Fx;
@@ -66,18 +51,15 @@ public struct MogPose
     public float FxTime;
     public float MarkTime;
 
-    /// <summary>Segundos que lleva haciendo el gesto.</summary>
     public float Time;
 
     public Eyes Eyes;
     public Mouth Mouth;
 
-    /// <summary>Guiña un ojo: -1 el de la izquierda, 1 el de la derecha.</summary>
     public int Wink;
 
     public static MogPose Neutral => new() { Blush = 0.6f };
 
-    /// <summary>Paso suave de una postura a otra; la cara y lo que lleva en las manos cambian ya.</summary>
     public static MogPose Mix(in MogPose a, in MogPose b, float k)
     {
         if (k >= 1)
@@ -115,7 +97,6 @@ public struct MogPose
         return p;
     }
 
-    /// <summary>La misma postura vista en un espejo.</summary>
     public readonly MogPose Mirrored()
     {
         static Vector2 M(Vector2 v) => new(-v.X, v.Y);
@@ -128,6 +109,5 @@ public struct MogPose
         return p;
     }
 
-    /// <summary>Si uno de los dos no lleva la mano a ningún sitio, manda el otro.</summary>
     internal static Vector2 Hand(Vector2 a, float ra, Vector2 b, float rb, float k) => ra < 0.01f ? b : rb < 0.01f ? a : Vector2.Lerp(a, b, k);
 }

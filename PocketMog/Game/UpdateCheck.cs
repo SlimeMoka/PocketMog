@@ -5,10 +5,6 @@ using System.Threading.Tasks;
 
 namespace PocketMog.Game;
 
-/// <summary>
-/// Mira de vez en cuando si hay una versión nueva en el repositorio del plugin (solo lee su repo.json de GitHub)
-/// para avisar y ofrecer el botón de actualizar.
-/// </summary>
 public sealed class UpdateCheck : IDisposable
 {
     private const string RepoUrl = "https://raw.githubusercontent.com/SlimeMoka/PocketMog/main/repo.json";
@@ -24,16 +20,12 @@ public sealed class UpdateCheck : IDisposable
         Current = typeof(UpdateCheck).Assembly.GetName().Version ?? new Version(0, 0);
     }
 
-    /// <summary>Versión instalada.</summary>
     public Version Current { get; }
 
-    /// <summary>Versión más nueva publicada, si es mayor que la instalada.</summary>
     public Version? Available { get; private set; }
 
-    /// <summary>Se ha encontrado una versión nueva (la da una sola vez por versión).</summary>
     public event Action<Version>? Found;
 
-    /// <summary>Se llama en cada frame: comprueba como mucho cada media hora, en segundo plano.</summary>
     public void Tick(bool enabled)
     {
         if (!enabled || busy || DateTime.UtcNow < nextCheck)
@@ -66,7 +58,6 @@ public sealed class UpdateCheck : IDisposable
         }
         catch (Exception)
         {
-            // Sin conexión o GitHub caído: se vuelve a intentar en la próxima comprobación.
         }
         finally
         {

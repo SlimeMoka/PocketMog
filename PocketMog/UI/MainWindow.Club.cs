@@ -12,7 +12,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>La playa, la colina y el Club del Gran Árbol: lo que pasa al usar sus cosas y lo que se ve a la derecha.</summary>
 public sealed partial class MainWindow
 {
     private const int EchoCalls = 4;
@@ -20,10 +19,8 @@ public sealed partial class MainWindow
     private static readonly uint NutmegColor = Vg.Col(196, 112, 62);
     private static readonly uint EchoColor = Vg.Col(116, 150, 190);
 
-    /// <summary>El atlas del cielo está abierto en la pantalla de la derecha.</summary>
     private bool atlasOpen;
 
-    /// <summary>Dónde se abrió el atlas: al irse a otro sitio se guarda solo.</summary>
     private string? atlasAt;
 
     private void OpenAtlas()
@@ -34,7 +31,6 @@ public sealed partial class MainWindow
 
     private int nutmegSaid;
 
-    /// <summary>Algo de la playa, la colina o el árbol. Devuelve si era de aquí.</summary>
     private bool OutdoorHappened(TownEvent e)
     {
         switch (e.Kind)
@@ -76,8 +72,6 @@ public sealed partial class MainWindow
 
     public const string TreeRoom = "treehouse";
 
-    // ---------------- Los carteles ----------------
-
     private void CastleSign()
     {
         var d = Town.Data;
@@ -104,7 +98,6 @@ public sealed partial class MainWindow
         });
     }
 
-    /// <summary>Un cartel que lleva a un juego: primero cuenta de qué va y luego se elige la dificultad.</summary>
     private void GameSign(string text, MinigameKind kind, params TalkOption[] before)
     {
         Note(Loc.T(text));
@@ -148,8 +141,6 @@ public sealed partial class MainWindow
         ReadSign("sky.sign", look, find, atlas);
     }
 
-    // ---------------- El árbol por dentro ----------------
-
     private void Nutmeg(string text)
     {
         Village.Talk.Begin(null);
@@ -167,7 +158,6 @@ public sealed partial class MainWindow
                 Thought(Loc.T(Town.ClubCount == TownSim.Treasures.Length ? "club.shelf_all" : Town.ClubCount == 0 ? "club.shelf_none" : "club.shelf_some", Town.ClubCount, TownSim.Treasures.Length));
                 break;
             default:
-                // Una pista del tesoro que está más cerca y, entre medias, cosas suyas.
                 if (Town.ClubNext is { } next && nutmegSaid++ % 2 == 0)
                     Nutmeg(Loc.T("club.hint", Loc.T(next.NameKey), Loc.T(next.HowKey, next.Goal)));
                 else
@@ -214,8 +204,6 @@ public sealed partial class MainWindow
             ClubPainter.Missing(v, Time, 0);
     }
 
-    // ---------------- El atlas ----------------
-
     private void AtlasPanel()
     {
         if (IconButton(FontAwesomeIcon.ArrowLeft, Loc.T("sky.back")))
@@ -250,7 +238,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Un trozo de cielo con su constelación, o solo sus estrellas sueltas si aún no se ha encontrado.</summary>
     private void SkyCard(ImDrawListPtr dl, Vector2 pos, Vector2 size, SkyFigure f, bool got)
     {
         var max = pos + size;
@@ -268,9 +255,6 @@ public sealed partial class MainWindow
         PictureFrame(dl, pos, max);
     }
 
-    // ---------------- En la calle ----------------
-
-    /// <summary>Lo que queda hoy en la playa y en la colina, y sus juegos. Solo sale lo que ya se ha abierto.</summary>
     private void OutdoorSection()
     {
         var beach = Town.Has("bridge");
@@ -328,7 +312,6 @@ public sealed partial class MainWindow
         GameCards(OutdoorOpen, 262, 3);
     }
 
-    /// <summary>Los juegos de fuera que ya se pueden jugar.</summary>
     private MinigameKind[] OutdoorOpen => Minigames.Outdoor.Where(k => Town.OutdoorOpen(k.ToString().ToLowerInvariant())).ToArray();
 
     private void GoToPlace(string id, Vector2 at)

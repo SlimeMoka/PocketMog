@@ -5,10 +5,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Los árboles frutales (10, con sus fases) y el árbol grande de «Sacude el árbol».</summary>
 public static partial class GardenPainter
 {
-    /// <summary>Colores de cada árbol: tronco y copa.</summary>
     private static (uint Bark, uint Leaf) TreeColors(string id) => id switch
     {
         "tree_lemon" => (Vg.Col(182, 128, 82), Vg.Col(134, 200, 92)),
@@ -24,7 +22,6 @@ public static partial class GardenPainter
         _ => (Vg.Col(172, 118, 78), Vg.Col(104, 180, 92)),
     };
 
-    /// <summary>Hueco de árbol vacío: el hoyo ya cavado, la pala y un cartelito.</summary>
     public static void OrchardEmpty(Vg v, float t)
     {
         var dirt = Vg.Col(142, 98, 70);
@@ -53,10 +50,6 @@ public static partial class GardenPainter
         Tuft(v, -25, 2, 0.7f, t, 5, GrassLight);
     }
 
-    /// <summary>
-    /// Árbol frutal con la base en el origen. <paramref name="growth"/>: de 0 (recién plantado) a 1 (crecido).
-    /// <paramref name="fruit"/>: frutas que se ven colgando (las tandas listas).
-    /// </summary>
     public static void FruitTree(Vg v, string id, float growth, int fruit, float t)
     {
         var def = GardenCatalog.Tree(id);
@@ -88,7 +81,6 @@ public static partial class GardenPainter
                 break;
         }
 
-        // Pie del árbol: hierba, piedrecitas y flores.
         Tuft(w, -15, 3, 1, t, 1);
         Tuft(w, 15, 3.4f, 0.9f, t, 4, GrassLight);
         Tuft(w, -4, 4.4f, 0.7f, t, 6, GrassLight);
@@ -98,7 +90,6 @@ public static partial class GardenPainter
             MogPainter.Blossom(w, -21, 1.6f, 2.4f, Craft.White, Craft.Gold, L);
         }
 
-        // Frutas colgando cuando hay tandas listas.
         if (def == null || growth < 1 || fruit <= 0)
             return;
         ReadOnlySpan<Vector2> spots = stackalloc Vector2[] { new(-22, -70), new(18, -72), new(-4, -94), new(26, -90), new(-27, -90), new(2, -66) };
@@ -110,7 +101,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Arbolito recién plantado: una ramita atada a su tutor que va echando hojas.</summary>
     private static void Sapling(Vg v, string id, float k, uint bark, uint leaf, float t)
     {
         var sway = MathF.Sin(t * 2) * 0.6f;
@@ -166,7 +156,6 @@ public static partial class GardenPainter
         v.Curve(x0 - (w * 0.2f), y0, cx - (w * 0.2f), cy, x1 - (w * 0.2f), y1, Vg.Lighten(bark, 0.24f), w * 0.24f);
     }
 
-    /// <summary>Los de copa de hojas: limonero, manzano, naranjo, ciruelo, cerezo, árbol dragón y árbol lunar.</summary>
     private static void LeafyTree(Vg v, string id, uint bark, uint leaf, float sway, float grown, float t)
     {
         Limb(v, -3, -44, -8, -58, -20, -70, 5, bark);
@@ -175,12 +164,10 @@ public static partial class GardenPainter
         ScenePainter.Bole(v, 56, 7, bark);
         if (id == "tree_dragon")
         {
-            // Escamas en el tronco.
             for (var i = 0; i < 8; i++)
                 v.Curve(-4 + (i % 2 * 5), -12 - (i * 4.4f), -2 + (i % 2 * 5), -9 - (i * 4.4f), 0.6f + (i % 2 * 5), -12 - (i * 4.4f), Vg.Darken(bark, 0.34f), 1.1f);
         }
 
-        // Copa de atrás hacia delante, más clara arriba.
         var s = sway * 0.4f;
         ScenePainter.Foliage(v, -23 + s, -72, 19, Vg.Darken(leaf, 0.1f), 1, t, L);
         ScenePainter.Foliage(v, 23 + s, -74, 19, Vg.Darken(leaf, 0.06f), 2, t, L);
@@ -192,7 +179,6 @@ public static partial class GardenPainter
         switch (id)
         {
             case "tree_dragon":
-                // Llamitas en las puntas y brasas que suben.
                 foreach (var (x, y, h) in new[] { (-24f, -88f, 12f), (0f, -115f, 15f), (25f, -90f, 12f), (-12f, -104f, 10f), (14f, -106f, 10f) })
                     Craft.Flame(v, x + sway, y, 4, h + (MathF.Sin((t * 8) + x) * 1.6f), t, x);
                 foreach (var side in new[] { -1, 1 })
@@ -207,7 +193,6 @@ public static partial class GardenPainter
             case "tree_moon":
                 foreach (var p in at)
                     v.Star(p.X + sway, p.Y, 1.8f + (Twinkle(t, p.X) * 1.2f), Vg.Col(255, 248, 200), p.X);
-                // Media luna colgada de una rama.
                 var m = v.At(new Vector2(37 + sway, -72), MathF.Sin(t * 1.2f) * 0.1f);
                 m.Line(0, -10, 0, -2, L, 1.2f);
                 m.Circle(0, 5, 9, Vg.Col(255, 246, 190, 60));
@@ -227,7 +212,6 @@ public static partial class GardenPainter
             default:
                 if (grown is > 0.5f and < 1)
                 {
-                    // En flor justo antes de dar la primera fruta.
                     var petal = id switch { "tree_apple" => Vg.Col(255, 216, 226), "tree_plum" => Vg.Col(240, 206, 255), _ => Craft.White };
                     for (var i = 0; i < at.Length; i++)
                         MogPainter.Blossom(v, at[i].X + sway, at[i].Y, i % 2 == 0 ? 3.6f : 2.8f, petal, Craft.Gold, L, i);
@@ -235,7 +219,6 @@ public static partial class GardenPainter
 
                 if (id == "tree_apple" && grown >= 1)
                 {
-                    // Nido con un pajarito en la rama.
                     v.Ellipse(-33 + s, -62, 7, 3.4f, Vg.Col(190, 140, 90), L, 1.2f);
                     v.Circle(-33 + s, -67.4f, 3.8f, Vg.Col(120, 184, 236), L, 1.1f);
                     v.Tri(-37 + s, -68, -37 + s, -66, -40 + s, -66.8f, Vg.Col(255, 186, 80), L, 0.8f);
@@ -259,7 +242,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Media luna abierta hacia la derecha.</summary>
     internal static void Crescent(Vg v, float x, float y, float r, uint col)
     {
         Span<Vector2> p = stackalloc Vector2[24];
@@ -285,7 +267,6 @@ public static partial class GardenPainter
         foreach (var (x, y, r) in new[] { (-14f, -96f, 7f), (12f, -98f, 6f), (-24f, -76f, 5f), (22f, -80f, 5f) })
             v.Arc(x + sway, y + up, r, r * 0.8f, 3.4f, 5.4f, Vg.Col(196, 216, 242), 1.4f);
 
-        // Arcoíris pequeño que sale de la copa, y carita dormida.
         for (var i = 0; i < 5; i++)
             v.Arc(27 + sway, -86 + up, 21 - (i * 1.8f), 21 - (i * 1.8f), 4.2f, 5.9f, Vg.Hsv(i * 0.17f, 0.36f, 1), 2);
         foreach (var s in new[] { -1, 1 })
@@ -312,13 +293,11 @@ public static partial class GardenPainter
         v.Curve(-6, -6, -4, -26, -5, -40, Vg.Darken(stem, 0.14f), 1.2f);
         v.Curve(5, -8, 3, -30, 4.4f, -44, Vg.Darken(stem, 0.14f), 1.2f);
 
-        // Puertecita y ventana: aquí podría vivir alguien.
         Door(v, 0, 1, 9, 15, Vg.Col(206, 142, 96));
         v.Circle(0, -29, 4, Vg.Col(255, 230, 140), L, 1.3f);
         v.Line(0, -33, 0, -25, L, 1);
         v.Line(-4, -29, 4, -29, L, 1);
 
-        // Volante bajo el sombrero, laminillas y sombrero de estrellas.
         MogPainter.Horn(v, new Vector2(-9, -52), new Vector2(-15, -47), new Vector2(0, -42), new Vector2(15, -47), new Vector2(9, -52), Vg.Lighten(stem, 0.4f), L, 1.2f);
         v.Ellipse(sway, -60, 42, 9, Vg.Lighten(cap, 0.66f), L, 1.6f);
         for (var i = -9; i <= 9; i++)
@@ -374,7 +353,6 @@ public static partial class GardenPainter
             Glint(v, x, y, 1.4f + (Twinkle(t, s) * 3.4f), Craft.White);
     }
 
-    /// <summary>Icono de un árbol frutal (crecido y con fruta) en un recuadro.</summary>
     public static void TreeIcon(ImDrawListPtr dl, Vector2 min, Vector2 max, string id, float t)
     {
         var size = max - min;
@@ -385,9 +363,6 @@ public static partial class GardenPainter
         dl.AddRect(min, max, Vg.Col(0, 0, 0, 120), 3, ImDrawFlags.None, 1);
     }
 
-    // ---------------- Sacude el árbol ----------------
-
-    /// <summary>Fruta podrida con gusanito (no hay que cogerla).</summary>
     public static void RottenFruit(Vg v, float t)
     {
         var col = Vg.Col(168, 140, 86);
@@ -408,7 +383,6 @@ public static partial class GardenPainter
         v.Curve(0, -5, -0.4f, -8, 1.6f, -10, Vg.Col(130, 94, 62), 1.2f);
         Sprig(v, 0.4f, -8, 6.4f, 0.4f, Vg.Col(176, 144, 80));
 
-        // Agujero con el gusanito saludando.
         var wig = MathF.Sin(t * 6) * 1.5f;
         var pink = Vg.Col(248, 164, 172);
         v.Ellipse(4, 0, 2.8f, 2.2f, Vg.Darken(col, 0.56f), L, 0.8f);

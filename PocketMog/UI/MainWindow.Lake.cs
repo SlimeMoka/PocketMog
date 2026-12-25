@@ -12,13 +12,8 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Pueblo > Lago Moguri. A la izquierda, la zona elegida y la pesca; a la derecha, cuatro pestañas: las zonas de hoy,
-/// las cañas y los cebos, la nevera (vender lo pescado) y el álbum con los 108 peces.
-/// </summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Sitio del lago dentro del Pueblo.</summary>
     private const int LakePlaceSub = 2;
 
     private readonly FishingView fishView = new();
@@ -31,10 +26,8 @@ public sealed partial class MainWindow
 
     private bool OnLake => tab == TownTab && townSub == LakePlaceSub;
 
-    /// <summary>Se ve el lago a la izquierda (si duerme, está de aventura o es un huevo, se ve la casa).</summary>
     private bool LakeOnScreen => OnLake && !Sim.Away && !Sim.Pet.Sleeping && !Sim.IsEgg;
 
-    /// <summary>Zona que se está mirando (si aún no ha elegido, la primera de las abiertas).</summary>
     private LakeZoneDef LakeSpot
     {
         get
@@ -69,15 +62,11 @@ public sealed partial class MainWindow
         fishView.Reset();
     }
 
-    // ---------------- La escena ----------------
-
-    /// <summary>Lado izquierdo: la zona con el moogle y, si está pescando, el minijuego.</summary>
     private void DrawLakeScene(Vector2 size, float dt)
     {
         var zone = LakeSpot;
         var open = Lake.IsOpen(zone.Id);
 
-        // Se acaba si se duerme, se va, se cierra la zona... (pero deja terminar la pieza que tenga enganchada).
         if (fishing is { Phase: FishingPhase.Ready } && (!open || Lake.CanFish() != ActionResult.Ok))
         {
             Show(open ? Lake.CanFish() : ActionResult.Locked, open ? null : Loc.T("lake.closed_now"));
@@ -128,13 +117,11 @@ public sealed partial class MainWindow
 
         dl.PopClipRect();
 
-        // Botones, debajo de la escena.
         ImGui.Spacing();
         var tall = ImGui.GetFrameHeight() * 1.25f;
         var wide = new Vector2(size.X - tall - (6 * S), tall);
         if (fishing != null)
         {
-            // Del mismo alto que «¡A pescar!» y con la misma línea debajo, para que nada se mueva al empezar.
             if (UiKit.GameButton("lakestop", FontAwesomeIcon.DoorOpen, Loc.T("lake.stop"), UiKit.ExitColor, wide))
                 StopFishing();
             WildBigButton("lake", tall);
@@ -164,7 +151,6 @@ public sealed partial class MainWindow
         TackleBar(size.X);
     }
 
-    /// <summary>Agrandar el lago o los bosques, al lado del botón de empezar o terminar.</summary>
     private void WildBigButton(string what, float tall)
     {
         ImGui.SameLine(0, 6 * S);
@@ -174,7 +160,6 @@ public sealed partial class MainWindow
         Config.Save();
     }
 
-    /// <summary>Avanza la pesca y guarda lo que se saque.</summary>
     private void FishStep(Fishing game, float dt, bool held, bool pressed)
     {
         var before = game.Phase;
@@ -202,7 +187,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Letrero de lo que toca hacer, abajo del todo.</summary>
     internal static void FishHint(ImDrawListPtr dl, Vector2 min, Vector2 size, string text, FishingPhase phase) =>
         SceneHint(dl, min, size, text, phase == FishingPhase.Bite, phase == FishingPhase.Fight ? 74 : 12);
 
@@ -233,8 +217,6 @@ public sealed partial class MainWindow
         dl.AddText(at + new Vector2(icon + (13 * S), 4 * S), Vg.Col(255, 255, 255), name);
     }
 
-    // ---------------- El lado derecho ----------------
-
     private void DrawLake()
     {
         var total = Lake.Total;
@@ -264,7 +246,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>«De noche, llueve».</summary>
     private string LakeWeatherText()
     {
         var now = Lake.Now;
@@ -281,7 +262,6 @@ public sealed partial class MainWindow
         Section(Loc.T("lake.open_today"), FontAwesomeIcon.DoorOpen, $"{today.Length}/{LakeCatalog.Zones.Length}");
         LakeCards("##lakeopen", LakeCatalog.Zones.Where(z => today.Contains(z.Id)).Select(z => z.Id), null);
 
-        // Los nueve de la zona elegida, de un vistazo.
         var zone = LakeSpot;
         Section(Loc.T("lake.fish_of", Loc.T(zone.NameKey)), FontAwesomeIcon.Fish, $"{Lake.SpeciesIn(zone.Id)}/{LakeCatalog.InZone(zone.Id).Count()}");
         FishStrip(zone.Id);
@@ -323,7 +303,6 @@ public sealed partial class MainWindow
         },
         z => lakeZone = z);
 
-    /// <summary>Tarjetas de zonas (del lago o de los bosques) con su dibujo. <paramref name="wait"/>: días que faltan para que abra cada una.</summary>
     private void PlaceCards(string id, IEnumerable<string> zones, Dictionary<string, int>? wait, string chosenId, bool free, Func<string, string> nameKey, Action<ImDrawListPtr, Vector2, Vector2, string> scene, Action<string> facts, Action<string> pick)
     {
         var (go, here) = (Loc.T("lake.pick"), Loc.T("lake.picked"));
@@ -368,7 +347,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Fila de iconos que salta de línea. <paramref name="draw"/> dibuja uno y dice si sale ahora y su aviso.</summary>
     private static void IconStrip<T>(IEnumerable<T> items, float size, Func<T, Vector2, float, (bool Now, string Tip)> draw)
     {
         var gap = 5 * S;
@@ -398,7 +376,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Fila con los peces de una zona: en sombra los que faltan y apagados los que ahora no pican.</summary>
     private void FishStrip(string zone)
     {
         IconStrip(LakeCatalog.InZone(zone), 44 * S, (f, pos, size) =>
@@ -411,7 +388,6 @@ public sealed partial class MainWindow
         ImGui.TextColored(Dim, Loc.T("lake.strip_tip"));
     }
 
-    /// <summary>Cuándo pica: «Solo de noche · con lluvia» o «A cualquier hora».</summary>
     private static string FishWhen(FishDef f) => WhenText(f.Time, f.Sky, f.Season);
 
     private static string WhenText(FishTime time, FishSky sky, Season? when)
@@ -426,7 +402,6 @@ public sealed partial class MainWindow
         return parts.Count == 0 ? Loc.T("fish.anytime") : Loc.T("fish.only", string.Join(" · ", parts));
     }
 
-    /// <summary>Para qué sirve: cocina, vecinos o solo para vender (y siempre, el de platino, para el museo).</summary>
     private static string FishUses(FishDef f)
     {
         var parts = new List<string>();
@@ -438,8 +413,6 @@ public sealed partial class MainWindow
             parts.Add(Loc.T("fish.use_sell"));
         return string.Join(" · ", parts);
     }
-
-    // ---------------- La nevera ----------------
 
     private void LakeFridge()
     {
@@ -520,8 +493,6 @@ public sealed partial class MainWindow
             WrapTip(Loc.T(f.NameKey) + "\n" + Loc.T(f.NameKey + ".d"));
     }
 
-    // ---------------- El álbum ----------------
-
     private void LakeAlbum()
     {
         var zone = LakeSpot;
@@ -575,7 +546,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Flechas y lista para pasar de una zona del álbum a otra.</summary>
     private static void ZonePicker(string id, (string Id, string Label)[] zones, string chosen, bool free, Action<string> pick)
     {
         var at = Math.Max(0, Array.FindIndex(zones, z => z.Id == chosen));

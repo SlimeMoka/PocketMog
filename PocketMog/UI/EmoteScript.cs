@@ -5,10 +5,6 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Un gesto del moogle escrito por pasos (ver <see cref="EmoteMoves"/>). Cada paso dice cuánto dura y a qué postura llega;
-/// lo que no nombra se queda como estaba. Hay valores que además oscilan (para saludar, temblar, marcar el ritmo...).
-/// </summary>
 public sealed class EmoteScript
 {
     private enum Ch
@@ -26,7 +22,6 @@ public sealed class EmoteScript
         ["sway"] = Ch.Sway, ["blush"] = Ch.Blush, ["b"] = Ch.Brow, ["chew"] = Ch.Chew,
     };
 
-    /// <summary>Valor de un canal: base más un vaivén.</summary>
     private struct Val
     {
         public float Base;
@@ -61,10 +56,8 @@ public sealed class EmoteScript
     private float loopStart = -1;
     private float loopEnd;
 
-    /// <summary>Se repite hasta que se le pare.</summary>
     public bool Loops => loopStart >= 0;
 
-    /// <summary>Lo que dura (o la primera vuelta, si se repite).</summary>
     public float Length { get; private set; }
 
     public static EmoteScript Parse(string text)
@@ -83,7 +76,6 @@ public sealed class EmoteScript
                 continue;
             }
 
-            // Tramo que se repite unas veces, o para siempre.
             var from = i;
             while (!parts[i].Contains(']'))
                 i++;
@@ -92,7 +84,6 @@ public sealed class EmoteScript
             var times = forever ? 2 : int.Parse(tail, CultureInfo.InvariantCulture);
             for (var n = 0; n < times; n++)
             {
-                // La segunda vuelta ya enlaza con el final de la primera: esa es la que se repite.
                 if (forever && n == 1)
                     script.loopStart = t;
                 for (var j = from; j <= i; j++)
@@ -130,7 +121,6 @@ public sealed class EmoteScript
         var to = (Val[])now.Clone();
         var from = (Val[])now.Clone();
 
-        // Las volteretas completas no se deshacen.
         var whole = MathF.Round(from[(int)Ch.Flip].Base);
         from[(int)Ch.Flip].Base -= whole;
         to[(int)Ch.Flip].Base -= whole;
@@ -198,7 +188,6 @@ public sealed class EmoteScript
                     Hand(val, Ch.HrX, 1);
                     break;
                 case "B":
-                    // Las dos manos en espejo.
                     Hand(val, Ch.HlX, -1);
                     Hand(val, Ch.HrX, 1);
                     break;
@@ -214,7 +203,6 @@ public sealed class EmoteScript
             }
         }
 
-        // Una vuelta entera se baila con todo el cuerpo, de lado a lado: girar solo la cara parecería que se rompe el cuello.
         var turns = (int)MathF.Round(MathF.Abs(to[(int)Ch.Spin].Base));
         if (turns > 0)
         {
@@ -243,7 +231,6 @@ public sealed class EmoteScript
             to[k] = new Val { Base = 1 };
             if (from[k].Base < 0.01f)
             {
-                // Sale de su sitio: no arrastra la posición vieja.
                 from[(int)x] = to[(int)x];
                 from[(int)x + 1] = to[(int)x + 1];
             }
@@ -251,7 +238,6 @@ public sealed class EmoteScript
 
         void Pair(string val, Ch x, float flip)
         {
-            // x,y~ampX,ampY@frecuencia+fase
             var (body, freq, phase) = Tail(val);
             var tilde = body.IndexOf('~');
             var at = (tilde < 0 ? body : body[..tilde]).Split(',');
@@ -284,11 +270,8 @@ public sealed class EmoteScript
 
     private static float Num(string s) => float.Parse(s, CultureInfo.InvariantCulture);
 
-    /// <summary>Postura a los <paramref name="time"/> segundos de empezar.</summary>
-    /// <summary>Hace el gesto con la otra mano (del revés).</summary>
     private bool mirror;
 
-    /// <summary>El mismo gesto del revés.</summary>
     public EmoteScript Flipped()
     {
         var m = new EmoteScript { mirror = true, Length = Length, loopStart = loopStart, loopEnd = loopEnd };
@@ -345,10 +328,8 @@ public sealed class EmoteScript
         return s.Sways > 0 ? Swaying(pose, s, k) : pose;
     }
 
-    /// <summary>Se mece entero a un lado y a otro, con un saltito en cada uno y el pie contrario en el aire.</summary>
     private static MogPose Swaying(MogPose p, Step s, float k)
     {
-        // Entra y sale despacio, para enlazar con lo que venga antes y después.
         var ease = k * k * (3 - (2 * k));
         var side = MathF.Sin(ease * s.Sways * MathF.Tau);
         var room = Math.Clamp(s.Length / 0.5f, 0.6f, 1);

@@ -4,7 +4,6 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Silueta del bicho (para dibujarlo).</summary>
 public enum BugShape
 {
     Butterfly,
@@ -25,29 +24,21 @@ public enum BugShape
     Cicada,
 }
 
-/// <summary>Cómo se mueve y cómo huye.</summary>
 public enum BugMood
 {
-    /// <summary>Revolotea sin rumbo, despacio.</summary>
     Flutter,
 
-    /// <summary>Se queda quieto en el aire, tiembla y sale disparado.</summary>
     Dart,
 
-    /// <summary>Va por el suelo a saltos: hay que esperarlo donde cae.</summary>
     Hop,
 
-    /// <summary>Anda por el suelo; si se asusta, corre un rato.</summary>
     Crawl,
 
-    /// <summary>Se apaga y aparece en otro sitio.</summary>
     Blink,
 
-    /// <summary>Vuela en círculos.</summary>
     Spiral,
 }
 
-/// <summary>Una especie de los bosques. Rarezas, medallas, dibujos y adornos son los mismos que los de los peces.</summary>
 public sealed record BugDef(
     string Id,
     string Zone,
@@ -61,7 +52,6 @@ public sealed record BugDef(
     uint Light,
     uint Mark)
 {
-    /// <summary>Variante de la silueta (cuernos, colas de las alas...).</summary>
     public int Style { get; init; }
 
     public FishPattern Pattern { get; init; }
@@ -76,10 +66,8 @@ public sealed record BugDef(
 
     public string NameKey => "bug." + Id;
 
-    /// <summary>Lo que pagan por uno repetido de bronce.</summary>
     public int Price => Rarity switch { FishRarity.Common => 9, FishRarity.Uncommon => 18, FishRarity.Rare => 40, _ => 85 };
 
-    /// <summary>Va siempre por el suelo.</summary>
     public bool Ground => Mood is BugMood.Hop or BugMood.Crawl;
 }
 
@@ -122,7 +110,6 @@ public static partial class WoodsCatalog
 
     public static IEnumerable<BugDef> InZone(string zone) => Bugs.Where(b => b.Zone == zone);
 
-    /// <summary>Los bosques abiertos un día de juego: por tandas, como las zonas del lago, pero con su propio sorteo.</summary>
     public static string[] OpenZones(string gameDay) => LakeCatalog.OpenFrom(gameDay, Zones.Select(z => z.Id).ToArray(), 0x3f51);
 
     public static bool Out(BugDef b, LakeNow now) => LakeCatalog.TimeOk(b.Time, now) && LakeCatalog.SkyOk(b.Sky, now) && (b.Season == null || b.Season == now.Season);
@@ -132,7 +119,6 @@ public static partial class WoodsCatalog
     public static int PriceOf(BugDef b, FishQuality q) => LakeCatalog.PriceOf(b.Price, q);
 }
 
-/// <summary>Un bicho recién cazado: medida (cm), peso (g), medalla y lo que tiene de nuevo.</summary>
 public sealed record BugCatch(BugDef Bug, float Cm, float Grams, FishQuality Quality)
 {
     public bool New { get; init; }
@@ -140,7 +126,6 @@ public sealed record BugCatch(BugDef Bug, float Cm, float Grams, FishQuality Qua
     public bool Record { get; init; }
 }
 
-/// <summary>Lo que se apunta de cada especie en el álbum.</summary>
 public sealed class BugRecord
 {
     public int Count { get; set; }
@@ -152,35 +137,25 @@ public sealed class BugRecord
     public FishQuality Best { get; set; }
 }
 
-/// <summary>Los bosques en la partida guardada.</summary>
 public sealed class WoodsData
 {
-    /// <summary>Bichos guardados: «bicho|medalla» → cuántos.</summary>
     public Dictionary<string, int> Box { get; set; } = new();
 
-    /// <summary>Álbum: especie → récord.</summary>
     public Dictionary<string, BugRecord> Album { get; set; } = new();
 
     public int Caught { get; set; }
 
     public int Platinum { get; set; }
 
-    /// <summary>Bosques donde ha cazado algo.</summary>
     public HashSet<string> Zones { get; set; } = new();
 
-    /// <summary>Redes compradas o encontradas (la de mimbre la tiene siempre; las de logro no se apuntan) y la que usa.</summary>
     public HashSet<string>? Nets { get; set; }
 
     public string? Net { get; set; }
 
-    /// <summary>Viajes ganados en sitios donde sale la mejor red, sin encontrarla.</summary>
     public int NetTrips { get; set; }
 }
 
-/// <summary>
-/// Los Bosques Moguris: qué sale en cada bosque, cuánto mide lo que se caza y qué se hace con ello. Los bichos no valen para recetas
-/// ni encargos: el mejor de cada especie se guarda siempre para el museo y los repetidos se pueden vender.
-/// </summary>
 public sealed partial class WoodsSim
 {
     private readonly PetSim sim;
@@ -204,7 +179,6 @@ public sealed partial class WoodsSim
         }
     }
 
-    /// <summary>Hora de Eorzea y tiempo que hace: los mismos que en el lago.</summary>
     public LakeNow Now => sim.Lake.Now;
 
     public string[] OpenToday => WoodsCatalog.OpenZones(DailyCatalog.GameDay(sim.Now));
@@ -213,10 +187,8 @@ public sealed partial class WoodsSim
 
     public ActionResult CanHunt() => sim.Lake.CanFish();
 
-    /// <summary>Bichos del bosque que pueden salir ahora.</summary>
     public IEnumerable<BugDef> Around(string zone) => WoodsCatalog.InZone(zone).Where(b => WoodsCatalog.Out(b, Now));
 
-    /// <summary>Sortea uno de los que pueden salir. Los que faltan en el álbum salen un poco más.</summary>
     public BugDef Pick(string zone)
     {
         var pool = Around(zone).ToList();
@@ -234,7 +206,6 @@ public sealed partial class WoodsSim
         return pool[^1];
     }
 
-    /// <summary>Lo grande que es (0-1). Cazarlo bien (<paramref name="skill"/>, 0-1) sube las posibilidades de uno grande, como en la pesca.</summary>
     public float RollSize(float skill) => sim.Lake.RollSize(skill);
 
     public BugCatch Measure(BugDef b, float size)
@@ -247,7 +218,6 @@ public sealed partial class WoodsSim
         return new BugCatch(b, cm, Math.Max(0.01f, MathF.Round(grams, 2)), LakeCatalog.QualityOf(size)) { New = r == null, Record = r != null && cm > r.BestCm };
     }
 
-    /// <summary>Guarda lo cazado en la caja y en el álbum, y cansa un poco al moogle.</summary>
     public BugCatch Land(BugDef b, float size)
     {
         var got = Measure(b, size);
@@ -267,7 +237,6 @@ public sealed partial class WoodsSim
         return got;
     }
 
-    /// <summary>Se ha escapado: cansa menos.</summary>
     public void Miss() => Tire(WoodsCatalog.MissEnergy, 0);
 
     private void Tire(float energy, float happy)
@@ -277,11 +246,8 @@ public sealed partial class WoodsSim
         sim.Touch();
     }
 
-    // ---------------- La caja ----------------
-
     public int Total => Data.Box.Values.Sum();
 
-    /// <summary>Es la mejor medalla que hay guardada de esa especie: de esa pila siempre queda uno para el museo.</summary>
     public bool Kept(string key)
     {
         var (id, q) = LakeCatalog.ParseKey(key);
@@ -294,7 +260,6 @@ public sealed partial class WoodsSim
         return Data.Box.GetValueOrDefault(key) > 0;
     }
 
-    /// <summary>Los que se pueden vender de esa pila.</summary>
     public int Sellable(string key) => Math.Max(0, Data.Box.GetValueOrDefault(key) - (Kept(key) ? 1 : 0));
 
     public int Price(string key)
@@ -319,12 +284,9 @@ public sealed partial class WoodsSim
         return nuts;
     }
 
-    /// <summary>Lo que darían todos los repetidos.</summary>
     public int SpareValue => Data.Box.Keys.Sum(k => Price(k) * Sellable(k));
 
     public int SellSpare() => Data.Box.Keys.Select(k => (Key: k, Units: Sellable(k))).ToList().Sum(x => Sell(x.Key, x.Units));
-
-    // ---------------- Álbum ----------------
 
     public int Species => Data.Album.Count(kv => kv.Value is { Count: > 0 } && WoodsCatalog.Get(kv.Key) != null);
 

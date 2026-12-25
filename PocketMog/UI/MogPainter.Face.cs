@@ -4,7 +4,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>La cara del moogle: ojos, cejas, mofletes, marcas, nariz y boca.</summary>
 public static partial class MogPainter
 {
     private static readonly FaceData DefaultFace = new();
@@ -13,7 +12,6 @@ public static partial class MogPainter
     private static readonly uint[] NoseCols = { Vg.Col(222, 84, 78), Vg.Col(245, 150, 170), Vg.Col(160, 90, 200), Vg.Col(70, 56, 66), Vg.Col(240, 190, 60), Vg.Col(90, 150, 230) };
     private static readonly uint[] BlushCols = { Vg.Col(244, 160, 165, 150), Vg.Col(240, 110, 110, 150), Vg.Col(250, 170, 110, 150), Vg.Col(210, 150, 230, 150), 0 };
 
-    /// <summary>Muestra del color de ojos, nariz o mofletes para la pantalla de creación.</summary>
     public static uint FaceSwatch(int kind, int index) => kind switch
     {
         0 => index == 0 ? Line : EyeCols[index % EyeCols.Length],
@@ -21,12 +19,10 @@ public static partial class MogPainter
         _ => BlushCols[index % BlushCols.Length] | 0xFF000000,
     };
 
-    /// <summary>Ojo brillante: borde oscuro, iris que se aclara por abajo, pupila y dos brillos.</summary>
     private static void Eye(Vg vg, float x, float y, float rx, float ry, uint col, bool fine)
     {
         if (Vg.Fine && rx * vg.Scale > 2.4f)
         {
-            // Iris que se ilumina por abajo, pupila y dos brillos dentro de un borde de tinta.
             var dark = Vg.Mix(Vg.Darken(col, 0.62f), Vg.Col(44, 20, 38), 0.4f);
             var glow = col == Line ? Vg.Col(214, 134, 90) : Vg.Mix(Vg.Lighten(col, 0.42f), Vg.Col(255, 232, 190), 0.16f);
             var flat = vg;
@@ -63,10 +59,8 @@ public static partial class MogPainter
 
         DrawTuft(vg, face.Tuft, g, fur, shade, line);
 
-        // Hocico claro.
         vg.Soft(lx * 0.5f, hy + 13, 16, 10, Pale(fur), 0.95f, 0.2f);
 
-        // Marca alrededor del ojo: va debajo del ojo.
         if (face.Mark == FaceMark.Patch)
             Fuzz(vg, 12 + lx, eyeY, 7.6f, 7.4f, 11, 1.4f, 0.3f, Vg.Darken(fur, 0.25f));
 
@@ -122,11 +116,9 @@ public static partial class MogPainter
                     break;
             }
 
-            // Cejas: las de gruñón mandan; si no, las elegidas.
             var by = eyeY - (style is EyeStyle.Big or EyeStyle.Sparkly ? 10.5f : 9);
             if (pose.Brow > 0.15f || pose.Brow < -0.15f)
             {
-                // Las cejas del gesto: hacia dentro y abajo, enfado; hacia dentro y arriba, pena.
                 var b = pose.Brow;
                 vg.Curve(ex - (side * 4.8f), by + 0.6f + (b * 3.2f), ex + (side * 0.4f), by - 1.4f + (b * 0.6f), ex + (side * 5), by + 0.4f - (b * 2.4f), line, b > 0 ? 2.8f : 2.1f);
                 continue;
@@ -161,7 +153,6 @@ public static partial class MogPainter
             }
         }
 
-        // Mofletes.
         var blushBase = BlushCols[face.BlushColor % BlushCols.Length];
         if (blushBase != 0)
         {
@@ -184,7 +175,6 @@ public static partial class MogPainter
 
         DrawMark(vg, face.Mark, hy, Vg.Darken(fur, 0.45f), line, time);
 
-        // Gafas.
         if (look.GearForm == Form.Scholar || look.Accessory == "acc_glasses")
         {
             var frame = Vg.Col(64, 52, 74);
@@ -211,7 +201,6 @@ public static partial class MogPainter
             vg.Line(x - 4, eyeY + 2.6f, x + 0.6f, eyeY - 4.8f, Vg.WithAlpha(White, 0.55f), 1.6f);
         }
 
-        // Nariz.
         var noseR = look.Body == BodyType.Eorzean ? 1.25f : 1f;
         var nose = NoseCols[face.NoseColor % NoseCols.Length];
         var nx = lx * 0.6f;
@@ -224,7 +213,6 @@ public static partial class MogPainter
 
         if (look.Sick)
         {
-            // Gotita de sudor y termómetro de color.
             var y = hy - 7 + (MathF.Sin(time * 3) * 1.5f);
             Horn(vg, new Vector2(21.4f, y + 2), new Vector2(21.6f, y - 1), new Vector2(24.4f, y - 6), new Vector2(27, y - 1), new Vector2(27.4f, y + 2), Vg.Col(130, 196, 255), line, 1);
             vg.Ellipse(24.4f, y + 2, 3, 2.8f, Vg.Col(130, 196, 255));
@@ -348,10 +336,8 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Tirita con sus puntitos.</summary>
     private static void Plaster(Vg vg, float x, float y, float rot, uint line)
     {
-        // El giro se hace a mano: el dibujo ya puede venir girado con el moogle.
         var (sin, cos) = MathF.SinCos(rot);
         Vector2 At(float px, float py) => new(x + (px * cos) - (py * sin), y + (px * sin) + (py * cos));
         vg.Poly(new[] { At(-7, -3.2f), At(7, -3.2f), At(8.4f, -1.6f), At(8.4f, 1.6f), At(7, 3.2f), At(-7, 3.2f), At(-8.4f, 1.6f), At(-8.4f, -1.6f) }, Vg.Col(244, 208, 164), line, 1.1f);

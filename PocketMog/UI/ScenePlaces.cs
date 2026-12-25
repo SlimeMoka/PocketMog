@@ -3,7 +3,6 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>Los fondos de fuera: los de siempre y dos por cada ciudad o barrio (a = lejos, b = de cerca). En la casa ancha llevan algo más a los lados.</summary>
 public static partial class ScenePainter
 {
     private static void DrawClassic(Ctx c, string id)
@@ -69,7 +68,6 @@ public static partial class ScenePainter
             {
                 Sky(c, Vg.Col(22, 26, 70), Vg.Col(72, 70, 138), always: true);
 
-                // Vía láctea.
                 for (var i = 0; i < 44; i++)
                 {
                     var k = i / 43f;
@@ -87,7 +85,6 @@ public static partial class ScenePainter
                 for (var i = 0; i < 9; i++)
                     Bloom(c, Rnd(i, 45) * w, F + 12 + (Rnd(i, 46) * 60), 2, Vg.Col(170, 170, 240));
 
-                // Hoguera con dos troncos para sentarse, a un lado.
                 Campfire(c, w * 0.76f, F + 16);
                 Fireflies(c, c.Wide ? 14 : 8, F - 60, F + 40, Vg.Col(220, 255, 120));
                 ShootingStar(c, 0);
@@ -124,7 +121,6 @@ public static partial class ScenePainter
         var wide = c.Wide;
         switch (place)
         {
-            // ---------- Zona moogle: nubes, islas flotantes y casitas con pompón ----------
             case "moghome":
                 Sky(c, Vg.Col(160, 196, 252), Vg.Col(254, 226, 242));
                 Clouds(c, 30, Vg.Col(255, 255, 255, 245), 0.5f);
@@ -175,7 +171,6 @@ public static partial class ScenePainter
                     Puff(c, (i * w / 5) + 6, H + 1 + (i % 2 * 3), 0.9f + (Rnd(i) * 0.4f));
                 break;
 
-            // ---------- Barrio residencial junto al mar ----------
             case "mist":
                 Sky(c, Vg.Col(98, 178, 244), Vg.Col(208, 236, 252));
                 Clouds(c, 35, Vg.Col(255, 255, 255, 235));
@@ -186,7 +181,6 @@ public static partial class ScenePainter
                     if (wide)
                         Sailboat(c, 236 + (MathF.Sin(c.T * 0.12f) * 34), F - 24, 0.5f);
 
-                    // Acantilado con las casas arriba.
                     Cliff(c, w * 0.46f, F + 2, w + 4, 88, Vg.Col(196, 178, 158), Vg.Col(134, 198, 112));
                     for (var i = 0; i < 3; i++)
                         House(c, (w * 0.655f) + (i * w * 0.128f), F - 76 - (i * 5), 44, 34, Vg.Col(252, 246, 234), i == 1 ? Vg.Col(92, 140, 200) : Vg.Col(222, 92, 80), 21);
@@ -212,7 +206,6 @@ public static partial class ScenePainter
                 Gulls(c);
                 break;
 
-            // ---------- Barrio residencial del bosque con lavanda ----------
             case "lavender":
                 Sky(c, Vg.Col(142, 200, 240), Vg.Col(226, 240, 246));
                 Clouds(c, 30, Vg.Col(255, 255, 255, 215), 0.7f);
@@ -247,7 +240,6 @@ public static partial class ScenePainter
 
                 break;
 
-            // ---------- Barrio residencial del desierto ----------
             case "goblet":
                 Sky(c, Vg.Col(112, 182, 240), Vg.Col(254, 228, 184));
                 if (!b)
@@ -288,7 +280,6 @@ public static partial class ScenePainter
 
                 break;
 
-            // ---------- Barrio residencial de estilo oriental ----------
             case "shirogane":
                 Sky(c, Vg.Col(134, 190, 246), Vg.Col(250, 226, 236));
                 Clouds(c, 32, Vg.Col(255, 250, 252, 215), 0.6f);
@@ -325,7 +316,6 @@ public static partial class ScenePainter
                 Petals(c, Vg.Col(255, 190, 212));
                 break;
 
-            // ---------- Barrio residencial nevado y señorial ----------
             case "empyreum":
                 Sky(c, Vg.Col(138, 168, 218), Vg.Col(224, 232, 246));
                 Peaks(c, F, 112, Vg.Col(170, 184, 218));
@@ -366,7 +356,6 @@ public static partial class ScenePainter
                 Snow(c, 34);
                 break;
 
-            // ---------- Ciudad portuaria de piedra blanca ----------
             case "limsa":
                 Sky(c, Vg.Col(88, 174, 244), Vg.Col(208, 236, 252));
                 Clouds(c, 30, Vg.Col(255, 255, 255, 235));
@@ -385,7 +374,6 @@ public static partial class ScenePainter
                 }
                 else
                 {
-                    // Cubierta de barco.
                     Isles(c, F - 80, Vg.Col(116, 168, 186));
                     Sea(c, F - 80, F, Vg.Col(56, 146, 212));
                     if (wide)
@@ -406,7 +394,6 @@ public static partial class ScenePainter
                 Gulls(c);
                 break;
 
-            // ---------- Ciudad del bosque ----------
             case "gridania":
                 Sky(c, Vg.Col(146, 206, 230), Vg.Col(228, 244, 226));
                 for (var i = 0; i < 12 && Vg.Fine; i++)
@@ -456,7 +443,6 @@ public static partial class ScenePainter
                 Falling(c, wide ? 12 : 8);
                 break;
 
-            // ---------- Ciudad del desierto, dorada ----------
             case "uldah":
                 Sky(c, Vg.Col(104, 172, 240), Vg.Col(254, 224, 172));
                 if (!b)
@@ -487,7 +473,6 @@ public static partial class ScenePainter
 
                 break;
 
-            // ---------- Ciudad nevada de catedrales ----------
             case "ishgard":
                 Sky(c, Vg.Col(120, 146, 198), Vg.Col(212, 220, 240));
                 Peaks(c, F, 120, Vg.Col(158, 172, 208));
@@ -522,7 +507,6 @@ public static partial class ScenePainter
                 Snow(c);
                 break;
 
-            // ---------- Ciudad portuaria de estilo oriental ----------
             case "kugane":
                 Sky(c, Vg.Col(120, 184, 246), Vg.Col(254, 222, 210));
                 Clouds(c, 30, Vg.Col(255, 248, 246, 215), 0.6f);
@@ -571,7 +555,6 @@ public static partial class ScenePainter
                 Petals(c, Vg.Col(255, 190, 212), 14);
                 break;
 
-            // ---------- Ciudad del cristal ----------
             case "crystarium":
                 Sky(c, Vg.Col(130, 146, 236), Vg.Col(240, 218, 248));
                 if (!b)
@@ -601,7 +584,6 @@ public static partial class ScenePainter
                 Sparkles(c, 10, 30, F, Vg.Col(255, 250, 255));
                 break;
 
-            // ---------- Ciudad de sabios: mármol y biblioteca ----------
             case "sharlayan":
                 if (!b)
                 {
@@ -633,7 +615,6 @@ public static partial class ScenePainter
 
                 break;
 
-            // ---------- Ciudad tropical de torres doradas ----------
             case "tuliyollal":
                 Sky(c, Vg.Col(76, 182, 244), Vg.Col(250, 240, 206));
                 Clouds(c, 32, Vg.Col(255, 255, 250, 220), 0.6f);

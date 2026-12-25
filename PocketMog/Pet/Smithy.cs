@@ -6,13 +6,10 @@ namespace PocketMog.Pet;
 
 public enum SmithKind
 {
-    /// <summary>Un arma, un yelmo o una armadura, con sus estadísticas ya puestas.</summary>
     Gear,
 
-    /// <summary>Lingotes, mineral, herramientas...</summary>
     Good,
 
-    /// <summary>Un mueble de forja, que solo vende Mogferro.</summary>
     Decor,
 }
 
@@ -25,12 +22,10 @@ public enum SmithResult
     Busy,
 }
 
-/// <summary>Un hueco de la estantería de Mogferro.</summary>
 public sealed class SmithWare
 {
     public SmithKind Kind { get; set; }
 
-    /// <summary>Id del material o del mueble (vacío en las piezas de equipo).</summary>
     public string Item { get; set; } = string.Empty;
 
     public GearItem? Gear { get; set; }
@@ -38,10 +33,8 @@ public sealed class SmithWare
     public bool Sold { get; set; }
 }
 
-/// <summary>Un material de la fragua: lo que cuesta y lo que da (esquirlas, piedras, ramas o piedras de afilar).</summary>
 public sealed record SmithGood(string Id, Rarity Rarity, int Nuts, int Weight, int Shards = 0, int Stones = 0, int Branches = 0, int Whetstones = 0);
 
-/// <summary>Lo que vende Mogferro: ocho huecos elegidos al azar que cambian cada tres días.</summary>
 public static class SmithCatalog
 {
     public const int Shelf = 8;
@@ -56,7 +49,6 @@ public static class SmithCatalog
         new("ingot_mythril", Rarity.Epic, 240, 2, Shards: 8),
     };
 
-    /// <summary>Lo que se hace a golpe de martillo: nada de telas, cuero, libros ni bolas de cristal.</summary>
     private static readonly HashSet<string> Families = new() { "helm", "plate", "sword", "axe", "greataxe", "daggers", "gun" };
 
     private static readonly HashSet<string> Extras = new() { "circlet", "circlet_tiara", "circlet_laurel", "wraps_iron", "staff_ring", "staff_moon", "rod_moon" };
@@ -67,7 +59,6 @@ public static class SmithCatalog
 
     public static SmithGood Good(string id) => Goods.FirstOrDefault(g => g.Id == id) ?? Goods[0];
 
-    /// <summary>Precio sin el descuento por cariño. Las piezas cuestan bastante más de lo que dan al venderlas, y las templadas, un poco más.</summary>
     public static int Price(SmithWare w) => w.Kind switch
     {
         SmithKind.Gear => (int)(AdventureCatalog.GearPrice(w.Gear!) * 4 * (1 + (0.12f * w.Gear!.Temper))),
@@ -85,17 +76,14 @@ public static class SmithCatalog
 
 public sealed partial class TownSim
 {
-    /// <summary>Número de la tanda de género que toca (cambia cada tres días, a la hora en que cambia el día).</summary>
     private (int Batch, int Left) SmithTime()
     {
         var day = DateOnly.ParseExact(DailyCatalog.GameDay(sim.Now), "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture).DayNumber;
         return (day / SmithCatalog.Days, SmithCatalog.Days - (day % SmithCatalog.Days));
     }
 
-    /// <summary>Días que faltan para que cambie el género (de 1 a 3).</summary>
     public int SmithDaysLeft => SmithTime().Left;
 
-    /// <summary>Lo que hay ahora en la estantería.</summary>
     public IReadOnlyList<SmithWare> SmithStock
     {
         get
@@ -103,7 +91,6 @@ public sealed partial class TownSim
             var d = Data;
             var batch = SmithTime().Batch;
 
-            // Por si una versión futura quita algo de lo que había a la venta.
             var broken = d.SmithStock.Count != SmithCatalog.Shelf || d.SmithStock.Any(w => w.Kind switch
             {
                 SmithKind.Gear => w.Gear == null || AdventureCatalog.Base(w.Gear.Base) == null,
@@ -121,7 +108,6 @@ public sealed partial class TownSim
         }
     }
 
-    /// <summary>Una cosa al azar: más de la mitad son piezas de equipo; lo demás, materiales y, con suerte, un mueble de forja que aún no se tenga.</summary>
     private SmithWare MakeWare(List<SmithWare> have)
     {
         var roll = rng.NextDouble();
@@ -149,7 +135,6 @@ public sealed partial class TownSim
         var top = b.Role is { } r ? Adv.Level(r) : Enum.GetValues<Role>().Max(Adv.Level);
         var gear = AdventureCatalog.MakeGear(rng, b, Math.Clamp(top + rng.Next(-2, 2), 1, AdventureCatalog.MaxLevel), rarity);
 
-        // Algunas de las buenas ya vienen templadas de casa.
         if (rarity != Rarity.Common && rng.NextDouble() < 0.35)
         {
             gear.Temper = rng.Next(1, 4);
@@ -199,7 +184,6 @@ public sealed partial class TownSim
         return SmithResult.Ok;
     }
 
-    /// <summary>La pieza que se lleva es otra: lo que se le haga después no cambia la del hueco vendido.</summary>
     private static GearItem Copy(GearItem g) => new()
     {
         Id = Guid.NewGuid().ToString("N")[..10], Base = g.Base, Slot = g.Slot, Rarity = g.Rarity, Level = g.Level, Role = g.Role,

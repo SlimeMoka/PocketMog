@@ -16,7 +16,6 @@ using PocketMog.UI;
 
 namespace PocketMog.Game;
 
-/// <summary>Cómo es el moogle de otro jugador y su casa (lo que hace falta para dibujarlo y para que hablen).</summary>
 public sealed class PeerProfile
 {
     public string MogName { get; set; } = "Mog";
@@ -25,7 +24,6 @@ public sealed class PeerProfile
     public string Background { get; set; } = "bg_house";
     public List<string> Furniture { get; set; } = new();
 
-    /// <summary>Lo pasa a texto para mandarlo: campos separados por «;», sin «~».</summary>
     public string Encode()
     {
         var f = Look.Face ?? new FaceData();
@@ -73,7 +71,6 @@ public sealed class PeerProfile
                     Outfit = Item(11, "outfit_none"),
                     WingSize = Math.Clamp(I(12) / 100f, 0.5f, 2f),
                     Face = face,
-                    // Campo nuevo al final: las versiones de antes no lo mandan (y lo ignoran si les llega).
                     Ascended = p.Length > 24 && p[24] == "1",
                     PlainForm = p.Length > 25 && p[25] == "1",
                 },
@@ -89,7 +86,6 @@ public sealed class PeerProfile
     }
 }
 
-/// <summary>Otro jugador de la party con Pocket Mog.</summary>
 public sealed class Peer
 {
     public required string Name { get; init; }
@@ -100,17 +96,11 @@ public sealed class Peer
     public DateTime LastHeard { get; set; } = DateTime.UtcNow;
 }
 
-/// <summary>
-/// Enlaza tu moogle con el de otros jugadores de la party que tengan el plugin.
-/// Todo va por mensajes privados (/tell) solo entre los dos jugadores, y el plugin los oculta: nadie más los ve.
-/// Solo se enlaza cuando los dos pulsan «Sincronizar»; nunca de forma automática.
-/// </summary>
 public sealed class MogLink : IDisposable
 {
     public const string Marker = "~PM1~";
     private const int MaxBytes = 480;
 
-    /// <summary>Lo que puede ocupar el perfil: el privado entero, menos «/tell nombre@mundo» y la marca.</summary>
     private const int ProfileBytes = MaxBytes - 80;
     private const double SendGapMs = 1200;
 
@@ -130,17 +120,14 @@ public sealed class MogLink : IDisposable
         Plugin.Framework.Update += OnUpdate;
     }
 
-    /// <summary>(quién, tipo, campos) de los mensajes que no son del propio enlace (juegos).</summary>
     public event Action<Peer, string, string[]>? GameMessage;
 
-    /// <summary>Alguien se ha enlazado o desenlazado (para refrescar la escena).</summary>
     public event Action? PeersChanged;
 
     public IEnumerable<Peer> Peers => peers.Values;
 
     public IEnumerable<Peer> Linked => peers.Values.Where(p => p.Linked && p.Profile != null);
 
-    /// <summary>Peticiones de enlace que nos han llegado y esperan respuesta.</summary>
     public List<Peer> Requests { get; } = new();
 
     public Peer? Find(string address) => peers.TryGetValue(address, out var p) ? p : null;
@@ -151,9 +138,6 @@ public sealed class MogLink : IDisposable
         Plugin.Framework.Update -= OnUpdate;
     }
 
-    // ---------------- Party ----------------
-
-    /// <summary>Los de la party (sin ti), con su mundo.</summary>
     public static List<(string Name, string World)> PartyMembers()
     {
         var list = new List<(string, string)>();
@@ -173,15 +157,8 @@ public sealed class MogLink : IDisposable
 
     private static bool InParty(string name, string world) => PartyMembers().Any(m => m.Name == name && string.Equals(m.World, world, StringComparison.OrdinalIgnoreCase));
 
-    // ---------------- Enlace ----------------
-
-    /// <summary>Has pulsado «Sincronizar» con esta persona y esperas a que ella también lo pulse.</summary>
     public bool Waiting(Peer peer) => wanted.Contains(peer.Address) && !peer.Linked;
 
-    /// <summary>
-    /// Pulsar «Sincronizar». Solo se enlaza cuando los dos lo habéis pulsado: si el otro ya lo había hecho, queda enlazado;
-    /// si no, se queda esperando. Nunca se enlaza nada solo.
-    /// </summary>
     public void Sync(string name, string world)
     {
         var peer = GetOrAdd(name, world);
@@ -190,7 +167,6 @@ public sealed class MogLink : IDisposable
         wanted.Add(peer.Address);
         if (Requests.Remove(peer))
         {
-            // Él ya lo había pulsado: los dos de acuerdo.
             peer.Linked = true;
             Send(peer, Marker + "K~" + MyProfile());
             Notice(Loc.T("link.linked", peer.Name));
@@ -204,7 +180,6 @@ public sealed class MogLink : IDisposable
         }
     }
 
-    /// <summary>Cancelar la espera o rechazar una petición.</summary>
     public void Cancel(Peer peer)
     {
         var told = wanted.Remove(peer.Address) || Requests.Remove(peer);
@@ -221,7 +196,6 @@ public sealed class MogLink : IDisposable
         PeersChanged?.Invoke();
     }
 
-    /// <summary>Manda un mensaje de juego a un enlazado: «~PM1~T~...».</summary>
     public void SendGame(Peer peer, string type, params object[] fields)
     {
         var text = Marker + type + (fields.Length > 0 ? "~" + string.Join("~", fields.Select(f => Convert.ToString(f, CultureInfo.InvariantCulture))) : string.Empty);
@@ -241,7 +215,6 @@ public sealed class MogLink : IDisposable
             Furniture = sim.Profile.Placed.Values.Where(id => !FindCatalog.IsFind(id)).Take(8).ToList(),
         };
 
-        // Si con el nombre y los muebles no cabe en un privado, quita muebles hasta que quepa (mejor sin algún mueble que sin perfil).
         var text = profile.Encode();
         while (Encoding.UTF8.GetByteCount(text) > ProfileBytes && profile.Furniture.Count > 0)
         {
@@ -271,17 +244,13 @@ public sealed class MogLink : IDisposable
             Type = XivChatType.Echo,
         });
 
-    // ---------------- Envío ----------------
-
     private void Send(Peer peer, string text)
     {
-        // Solo uno pendiente de perfil por persona: el más nuevo.
         queue.Enqueue((peer.Address, text));
     }
 
     private void OnUpdate(IFramework framework)
     {
-        // Al salir del personaje se olvida todo; en una pantalla de carga (sin personaje un momento) solo se espera.
         if (!Plugin.ClientState.IsLoggedIn)
         {
             if (peers.Count > 0 || wanted.Count > 0 || queue.Count > 0)
@@ -314,7 +283,6 @@ public sealed class MogLink : IDisposable
         CheckProfileChanged(now);
     }
 
-    /// <summary>Quita a los que ya no están en la party (y deja de esperarlos).</summary>
     private void CheckParty()
     {
         var members = PartyMembers();
@@ -333,7 +301,6 @@ public sealed class MogLink : IDisposable
             PeersChanged?.Invoke();
     }
 
-    /// <summary>Si cambias de ropa, de fondo o de muebles, se lo cuenta a los enlazados (como mucho cada 20 s).</summary>
     private void CheckProfileChanged(DateTime now)
     {
         if (!Linked.Any() || (now - lastProfileSent).TotalSeconds < 20)
@@ -364,8 +331,6 @@ public sealed class MogLink : IDisposable
         str->Dtor(true);
     }
 
-    // ---------------- Recepción ----------------
-
     private void OnChatMessage(IHandleableChatMessage message)
     {
         if (message.LogKind is not (XivChatType.TellIncoming or XivChatType.TellOutgoing))
@@ -375,8 +340,6 @@ public sealed class MogLink : IDisposable
         if (at < 0)
             return;
 
-        // Nuestros mensajes no se ven en el chat de nadie que tenga el plugin. Los que llegan, solo si son de tu party
-        // (un privado de otra persona que por casualidad lleve la marca se sigue viendo).
         if (message.LogKind == XivChatType.TellOutgoing)
         {
             message.PreventOriginal();
@@ -412,7 +375,6 @@ public sealed class MogLink : IDisposable
         switch (type)
         {
             case "L":
-                // El otro ha pulsado «Sincronizar». Si tú también, enlazados; si no, se queda como petición.
                 if (peer.Linked)
                     break;
                 if (wanted.Contains(peer.Address))
@@ -432,8 +394,6 @@ public sealed class MogLink : IDisposable
 
                 break;
             case "K":
-                // Nos han aceptado: guardamos su moogle y le mandamos el nuestro.
-                // Solo vale si tú habías pulsado «Sincronizar» con él.
                 if (!wanted.Contains(peer.Address))
                     break;
                 peer.Profile = fields.Length > 0 ? PeerProfile.Decode(fields[0]) : null;

@@ -4,10 +4,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Las cañas y los cebos del Lago Moguri: en la mano del moogle y como icono.</summary>
 internal static partial class TacklePainter
 {
-    /// <summary>Colores de una caña: vara, anillas, empuñadura, carrete e hilo de adorno.</summary>
     private readonly record struct Look(uint Pole, uint Band, uint Grip, uint Reel, uint Knob);
 
     private static Look Of(string id) => id switch
@@ -21,9 +19,6 @@ internal static partial class TacklePainter
         _ => new(Vg.Col(206, 168, 104), Vg.Col(164, 118, 66), Vg.Col(150, 104, 66), Vg.Col(206, 92, 84), Vg.Col(250, 240, 220)),
     };
 
-    /// <summary>
-    /// La caña desde la mano hasta la punta. <paramref name="along"/>: hacia dónde sale de la mano; <paramref name="turn"/>: giro del carrete.
-    /// </summary>
     public static void Rod(Vg v, string id, Vector2 hand, Vector2 along, Vector2 tip, float turn, float t)
     {
         var c = Of(id);
@@ -42,7 +37,6 @@ internal static partial class TacklePainter
             }
         }
 
-        // Vara: se va afinando hacia la punta.
         for (var pass = 0; pass < 3; pass++)
         {
             for (var i = 0; i < 4; i++)
@@ -52,7 +46,6 @@ internal static partial class TacklePainter
             }
         }
 
-        // Nudos o anillas, y los aros por donde pasa el hilo.
         for (var i = 1; i <= 4; i++)
         {
             var p = At(i / 4.6f);
@@ -65,7 +58,6 @@ internal static partial class TacklePainter
                 v.Ellipse(p.X + (n.X * (w + 1.4f)), p.Y + (n.Y * (w + 1.4f)), 1.7f, 1.7f, 0, c.Band, 1);
         }
 
-        // Empuñadura con vueltas de cuerda.
         var low = hand - (along * 13);
         var high = hand + (along * 11);
         v.Line(low.X, low.Y, high.X, high.Y, line, 7);
@@ -79,7 +71,6 @@ internal static partial class TacklePainter
 
         v.Circle(low.X, low.Y, 3.8f, c.Band, line, 1);
 
-        // Carrete, por debajo de la vara.
         var under = new Vector2(-along.Y, along.X) * (along.X >= 0 ? 1 : -1);
         var reel = hand + (along * 15) + (under * 6);
         v.Line(reel.X, reel.Y, reel.X - (under.X * 5), reel.Y - (under.Y * 5), line, 2.4f);
@@ -98,7 +89,6 @@ internal static partial class TacklePainter
         Charm(v, id, At, low, line, c, t);
     }
 
-    /// <summary>Lo que hace especial a cada caña.</summary>
     private static void Charm(Vg v, string id, Func<float, Vector2> at, Vector2 end, uint line, Look c, float t)
     {
         switch (id)
@@ -118,7 +108,6 @@ internal static partial class TacklePainter
 
             case "oak":
             {
-                // Bellota colgando.
                 var p = end + new Vector2(0, 5 + MathF.Sin(t * 2));
                 v.Line(end.X, end.Y, p.X, p.Y, line, 1);
                 v.Ellipse(p.X, p.Y + 4, 2.8f, 3.6f, Vg.Col(206, 142, 78), line, 0.9f);
@@ -140,7 +129,6 @@ internal static partial class TacklePainter
                 break;
             case "captain":
             {
-                // Banderín a rayas y timón en el extremo.
                 var p = at(0.74f);
                 var wave = MathF.Sin(t * 4) * 1.4f;
                 v.Tri(p.X, p.Y - 1, p.X + 1, p.Y + 9, p.X + 13, p.Y + 5 + wave, Vg.Col(250, 246, 236), line, 1);
@@ -157,7 +145,6 @@ internal static partial class TacklePainter
 
             case "pompom":
             {
-                // Su propia antena con pompón, y alitas en la empuñadura.
                 var p = at(0.9f);
                 var bob = MathF.Sin(t * 3) * 1.2f;
                 v.Curve(p.X, p.Y, p.X - 5, p.Y - 5, p.X - 5 + bob, p.Y - 10, line, 1.5f);
@@ -175,7 +162,6 @@ internal static partial class TacklePainter
 
             case "star":
             {
-                // Constelación a lo largo de la vara y una estrella en la punta.
                 for (var i = 0; i < 5; i++)
                 {
                     var p = at(0.2f + (i * 0.15f));
@@ -192,7 +178,6 @@ internal static partial class TacklePainter
         }
     }
 
-    /// <summary>Mano cerrada por encima del mango: con esto se ve que lo sujeta.</summary>
     public static void Fist(Vg v, MogLook look, Vector2 at, float r, float t)
     {
         var (fur, shade) = MogPainter.FurColors(look.Fur, t);
@@ -203,7 +188,6 @@ internal static partial class TacklePainter
             v.Line(at.X + (r * 0.34f), at.Y + (i * r * 0.42f), at.X + (r * 0.8f), at.Y + (i * r * 0.4f), Vg.WithAlpha(line, 0.75f), 0.9f);
     }
 
-    /// <summary>Icono de una caña, dentro de ±26 unidades.</summary>
     public static void RodIcon(Vg v, string id, float t)
     {
         var hand = new Vector2(-12, 12);
@@ -211,9 +195,6 @@ internal static partial class TacklePainter
         Rod(v, id, hand, Vector2.Normalize(tip - hand), tip, 0.7f, t);
     }
 
-    // ---------------- Redes ----------------
-
-    /// <summary>Colores de una red: palo, empuñadura, aro, malla.</summary>
     private static (uint Pole, uint Grip, uint Ring, uint Mesh) NetLook(string id) => id switch
     {
         "bamboo" => (Vg.Col(168, 200, 96), Vg.Col(196, 150, 96), Vg.Col(196, 216, 120), Vg.Col(246, 255, 236)),
@@ -225,7 +206,6 @@ internal static partial class TacklePainter
         _ => (Vg.Col(206, 154, 96), Vg.Col(200, 80, 76), Vg.Col(240, 196, 96), Vg.Col(250, 252, 255)),
     };
 
-    /// <summary>El palo de la red, del extremo de abajo al aro.</summary>
     public static void Pole(Vg v, string id, Vector2 a, Vector2 b, float t)
     {
         var c = NetLook(id);
@@ -263,14 +243,12 @@ internal static partial class TacklePainter
         }
         else if (id == "pompom")
         {
-            // Lazo rojo.
             var p = Vector2.Lerp(g, b, 0.3f);
             v.Tri(p.X, p.Y, p.X - 5, p.Y - 3, p.X - 5, p.Y + 3, Vg.Col(232, 86, 92), line, 0.8f);
             v.Tri(p.X, p.Y, p.X + 5, p.Y - 3, p.X + 5, p.Y + 3, Vg.Col(232, 86, 92), line, 0.8f);
         }
     }
 
-    /// <summary>Aro con su bolsa de malla. <paramref name="bag"/>: hacia dónde cuelga la bolsa.</summary>
     public static void Hoop(Vg v, string id, Vector2 at, float rot, Vector2 r, Vector2 bag, float t)
     {
         var c = NetLook(id);
@@ -312,7 +290,6 @@ internal static partial class TacklePainter
 
         if (id == "moon")
         {
-            // Estrellitas enredadas en la malla.
             for (var i = 0; i < 4; i++)
             {
                 var p = (tail * (0.25f + (i * 0.17f))) + (side * (i % 2 == 0 ? 5 : -5));
@@ -377,7 +354,6 @@ internal static partial class TacklePainter
         }
     }
 
-    /// <summary>Icono de una red, dentro de ±28 unidades.</summary>
     public static void NetIcon(Vg v, string id, float t)
     {
         Pole(v, id, new Vector2(-19, 21), new Vector2(0, -1), t);

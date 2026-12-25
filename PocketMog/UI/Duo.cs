@@ -9,21 +9,18 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El otro moogle de una partida o de una visita: el de un compañero de party o un bot inventado.</summary>
 public sealed class Buddy
 {
     private static readonly string[] BotOwners = { "Kupolina", "Mogtaro", "Pompón", "Nutsy", "Kuponzo", "Moglin", "Plumilla", "Kupello" };
 
     public required PeerProfile Profile { get; init; }
 
-    /// <summary>El jugador (null si es un bot).</summary>
     public Peer? Peer { get; init; }
 
     public bool IsBot => Peer == null;
 
     public string MogName => Profile.MogName;
 
-    /// <summary>Un bot con nombre, cara y ropa al azar (de todo el catálogo, no solo lo tuyo).</summary>
     public static Buddy Bot(Random rng)
     {
         string Pick(SkinPart part, string none, int noneChance)
@@ -61,15 +58,9 @@ public sealed class Buddy
         };
     }
 
-    /// <summary>Nombre para los marcadores: «Mogli (Fulano)» o «Mogli (bot)».</summary>
     public string Label => IsBot ? $"{MogName} ({Loc.T("duo.bot")})" : $"{MogName} ({Peer!.Name.Split(' ')[0]})";
 }
 
-/// <summary>
-/// Los moogles de los compañeros enlazados visitan tu casa y charlan con el tuyo.
-/// Las frases van por parejas (uno dice y el otro responde) y dependen de los muebles, el fondo, la ropa,
-/// la personalidad y la hora. Cada jugador ve su propia charla.
-/// </summary>
 public sealed class DuoChat
 {
     private readonly Plugin plugin;
@@ -89,10 +80,8 @@ public sealed class DuoChat
 
     public DuoChat(Plugin plugin) => this.plugin = plugin;
 
-    /// <summary>Lo que dice ahora tu moogle en la charla (null = nada).</summary>
     public string? MyLine { get; private set; }
 
-    /// <summary>A quién le habla tu moogle (para mirarle).</summary>
     public float? MyLookAt { get; private set; }
 
     public IEnumerable<Peer> Visitors => plugin.Link.Linked.Take(3);
@@ -108,7 +97,6 @@ public sealed class DuoChat
         return mog;
     }
 
-    /// <summary>Lo que dice ese visitante ahora (null = nada).</summary>
     public string? LineOf(Peer peer)
     {
         if (talkingWith != peer.Address || lineA == null)
@@ -120,7 +108,6 @@ public sealed class DuoChat
 
     private DuoPlay.Player Mine(MogAnimator anim)
     {
-        // Si en mitad del juego le mandas otra cosa, lo deja y te hace caso.
         var plays = anim.Plays;
         return new DuoPlay.Player
         {
@@ -139,7 +126,6 @@ public sealed class DuoChat
 
     public void Update(float dt, MogAnimator anim)
     {
-        // La escena se puede dibujar en dos ventanas a la vez: solo se avanza una vez por fotograma.
         if (ImGui.GetFrameCount() == lastFrame)
             return;
         lastFrame = ImGui.GetFrameCount();
@@ -199,7 +185,6 @@ public sealed class DuoChat
         var who = visitors[rng.Next(visitors.Count)];
         var free = anim.Current == Anim.Idle && !anim.Hold && !plugin.Service.Sim.Pet.Sick && plugin.Service.Sim.Pet.Stage != Stage.Egg;
 
-        // La primera vez se saludan; luego, unas veces charlan y otras juegan a algo.
         if (!greeted.Contains(who.Address) || rng.Next(100) < 40)
         {
             if (free)
@@ -214,7 +199,6 @@ public sealed class DuoChat
         while (kind == lastPlay);
         lastPlay = kind;
 
-        // Si hay dos visitas, a veces juegan entre ellas.
         var other = visitors.FirstOrDefault(v => v != who);
         if (other != null && (!free || rng.Next(3) == 0))
             play.Start(kind, Theirs(MogOf(who)), Theirs(MogOf(other)));
@@ -241,7 +225,6 @@ public sealed class DuoChat
         {
             Add("duo_generic", rng.Next(2) == 0, weight: 4);
 
-            // Tu casa: lo comenta el que viene de visita.
             var bg = sim.Profile.Background;
             var bgName = Name(bg);
             if (bg == "bg_marble")
@@ -261,7 +244,6 @@ public sealed class DuoChat
                 Add("duo_theiritem", true, Name(theirs[rng.Next(theirs.Count)]), 2);
             Add("duo_theirhome", true, Name(them.Background));
 
-            // Ropa: cada uno alaba la del otro.
             var myLook = plugin.Service.Look();
             if (them.Look.Hat != "hat_none" && Fits(them.Look.Hat))
                 Add("duo_hat", true, Name(them.Look.Hat), 2);
@@ -272,7 +254,6 @@ public sealed class DuoChat
             if (myLook.Outfit != "outfit_none" && Fits(myLook.Outfit))
                 Add("duo_outfit", false, Name(myLook.Outfit));
 
-            // Personalidad del que empieza.
             Add("duo_p_" + sim.Pet.Personality, true, weight: 2);
             Add("duo_p_" + them.Personality, false, weight: 2);
 
@@ -300,7 +281,6 @@ public sealed class DuoChat
         lineTime = 0;
     }
 
-    /// <summary>Las frases en español hablan en masculino singular («¡Qué X tan bonito!»): lo que se llama en femenino o en plural no se nombra.</summary>
     private static bool Fits(string id)
     {
         if (Loc.Current != Language.Spanish)
@@ -311,7 +291,6 @@ public sealed class DuoChat
 
     private static string Name(string id) => Catalog.Get(id) is { } def ? Loc.T(def.NameKey) : id;
 
-    /// <summary>Las parejas de frases de una categoría (sin caer en las frases sueltas del moogle).</summary>
     public static IReadOnlyList<string> DuoLines(string category)
     {
         if (Loc.Data(Loc.Current).Phrases.TryGetValue(category, out var list) && list.Length > 0)
@@ -319,7 +298,6 @@ public sealed class DuoChat
         return Loc.Data(Language.English).Phrases.TryGetValue(category, out list) ? list : Array.Empty<string>();
     }
 
-    /// <summary>Los visitantes, para dibujarlos por orden de cercanía. <paramref name="floor"/>: el centro del rodapié, en pantalla.</summary>
     public void AddActors(List<(float Y, Action Draw)> actors, ImDrawListPtr dl, Vector2 floor, float unit, float scale, float t)
     {
         foreach (var peer in Visitors)
@@ -332,7 +310,6 @@ public sealed class DuoChat
         }
     }
 
-    /// <summary>Lo que va por delante de todos: la pelota con la que juegan y los nombres.</summary>
     public void DrawOver(ImDrawListPtr dl, Vector2 floor, float unit, float scale, float t)
     {
         play.Draw(dl, floor, unit, t);
@@ -349,7 +326,6 @@ public sealed class DuoChat
         }
     }
 
-    /// <summary>Sus bocadillos, sin salirse de la ventana.</summary>
     public void DrawLines(ImDrawListPtr dl, Vector2 floor, float unit, float scale, Vector2 min, Vector2 max, SceneZoom? zoom)
     {
         foreach (var peer in Visitors)

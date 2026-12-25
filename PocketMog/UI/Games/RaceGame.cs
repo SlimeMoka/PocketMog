@@ -8,10 +8,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Gran Premio de la Granja: cuatro tractores, cuatro calles. Con el ratón se cambia de calle y manteniendo pulsado se gasta zanahoria en
-/// ir a toda mecha. Hay balas de paja, barro, rampas, charcos de nueces y zanahorias; los rivales también saben esquivar.
-/// </summary>
 internal sealed class RaceGame : SoloGame
 {
     private const float Base = 150, Fast = 226, Muddy = 82, Size = 0.52f;
@@ -111,12 +107,10 @@ internal sealed class RaceGame : SoloGame
 
     public float LaneY(int i) => RoadTop + ((i + 0.72f) * (RoadBottom - RoadTop) / 4);
 
-    /// <summary>Lo que ve un jugador, para las pruebas: su sitio, su zanahoria y lo que viene.</summary>
     public (float X, float Y, float Turbo, IEnumerable<(string Kind, float X, int Lane)> Ahead) Look => (Mine.X, Mine.Y, Mine.Turbo, things.Where(o => !o.Gone && o.X > Mine.X && o.X < Mine.X + 300).Select(o => (o.What.ToString(), o.X, o.Lane)));
 
     private void Track()
     {
-        // Nunca se cierran las cuatro calles: en cada tramo queda al menos una libre.
         for (var x = 420f; x < length - 180; x += H.Dice(118, 176))
         {
             var lanes = Enumerable.Range(0, 4).OrderBy(_ => H.Rng.Next()).ToArray();
@@ -230,7 +224,6 @@ internal sealed class RaceGame : SoloGame
                 (best, most) = (i, worth);
         }
 
-        // De vez en cuando se despistan, más cuanto más fácil.
         if (!H.Chance(H.By(0.34, 0.2, 0.1)))
             k.Lane = Math.Clamp(best, k.Lane - 1, k.Lane + 1);
         k.Boosting = k.Turbo > (k.Boosting ? 0.05f : 0.55f) && H.Chance(H.By(0.35, 0.55, 0.8));
@@ -249,7 +242,6 @@ internal sealed class RaceGame : SoloGame
         var want = k.Stun > 0 ? 40 : k.Mud > 0 ? Muddy : k.Boosting ? Fast : k.Rush > 0 ? Fast * 0.92f : Base;
         if (!k.Me)
         {
-            // Si se escapan mucho aflojan, y si se quedan atrás aprietan: siempre hay carrera.
             var gap = k.X - Mine.X;
             want *= k.Pace * (gap > 170 ? 0.92f : gap < -200 ? 1.08f : 1);
         }
@@ -338,7 +330,6 @@ internal sealed class RaceGame : SoloGame
         }
     }
 
-    /// <summary>El que llega por detrás a otro se queda pegado y le da un empujoncito; de lado, se separan.</summary>
     private void Bumps(float dt)
     {
         foreach (var a in karts)
@@ -399,8 +390,6 @@ internal sealed class RaceGame : SoloGame
             3.4f));
     }
 
-    // ---------------- Dibujo ----------------
-
     private float ScreenX(float x) => (W * 0.3f) + x - cam;
 
     private Vector2 Spot(Kart k) => new(ScreenX(k.X), k.Y - k.Height);
@@ -440,7 +429,6 @@ internal sealed class RaceGame : SoloGame
 
     private void Crowd(Vg v, float y, float t)
     {
-        // Talud de hierba, gradería de paja y moogles que animan.
         GameArt.Grad(v, -12, y - 36, W + 12, y + 4, Vg.Col(172, 216, 116), Vg.Col(126, 188, 96));
         var gap = 62f;
         var first = (int)MathF.Floor((cam - (W * 0.3f) - 40) / gap);
@@ -479,7 +467,6 @@ internal sealed class RaceGame : SoloGame
             FarmStage.Post(v, x, y, 20, i % 4 == 0);
             if (i % 4 == 0)
             {
-                // Banderitas entre los postes altos.
                 for (var k = 0; k < 8; k++)
                 {
                     var q = (k + 0.5f) / 8;
@@ -497,7 +484,6 @@ internal sealed class RaceGame : SoloGame
         var from = cam - (W * 0.3f) - 30;
         for (var lane = 0; lane < 4; lane++)
         {
-            // Rodadas de cada calle y, entre calle y calle, matas y piedras.
             var ly = LaneY(lane);
             foreach (var d in new[] { -9f, 3f })
             {
@@ -549,7 +535,6 @@ internal sealed class RaceGame : SoloGame
                 FarmStage.Bale(m.At(new Vector2(0, 4)), o.Seed);
                 break;
             case What.Ramp:
-                // Tablones sobre una bala, con flechas que se encienden.
                 var side = Vg.Darken(Craft.Oak, 0.2f);
                 m.Ellipse(2, 12, 30, 5, Vg.Col(60, 40, 30, 90));
                 m.Poly(new Vector2[] { new(-28, 12), new(22, -10), new(22, 12) }, side, Craft.L, 1.8f);
@@ -595,7 +580,6 @@ internal sealed class RaceGame : SoloGame
         var m = v.At(at - new Vector2(0, up), tilt, Size);
         if (k.Boosting)
         {
-            // Fuego de zanahoria por el tubo y rayas de velocidad.
             for (var i = 0; i < 3; i++)
             {
                 var q = ((t * 5) + (i / 3f)) % 1;
@@ -617,18 +601,15 @@ internal sealed class RaceGame : SoloGame
         if (!k.Me || finished > 0)
             return;
 
-        // Flechita para no perderse de vista.
         var a = v.At(new Vector2(at.X - 8, at.Y - up - 66 - (MathF.Abs(MathF.Sin(t * 4)) * 4)));
         a.Tri(-6, -8, 6, -8, 0, 2, Vg.Col(255, 226, 110), Craft.L, 1.7f);
         a.Line(-3, -6.4f, 2, -6.4f, Craft.White, 1.4f);
     }
 
-    /// <summary>Arco de salida o de meta, con los pies a los dos lados del camino y su línea a cuadros.</summary>
     private void Arch(Vg v, float x, bool goal, float t)
     {
         if (x < -120 || x > W + 120)
             return;
-        // La línea cruza el camino un poco en diagonal y la portada queda detrás, de cara.
         const float lean = 14, half = 66;
         var (y0, y1) = (RoadTop + 2, RoadBottom);
         float At(float y) => x + lean - (2 * lean * (y - y0) / (y1 - y0));
@@ -663,7 +644,6 @@ internal sealed class RaceGame : SoloGame
             Pole(c - half, y0);
             Pole(c + half, y0);
 
-            // La pancarta ondea de un poste al otro: orla dorada, cuadros a los lados y el emblema en el centro.
             const int n = 16;
             Vector2 Edge(float k, float down) => new(c - half + (k * half * 2), y0 - 106 + down + (MathF.Sin((k * 7) + (t * 3)) * 1.6f) + (MathF.Sin(k * MathF.PI) * 5));
             void Band(float a, float b, uint col)
@@ -690,7 +670,6 @@ internal sealed class RaceGame : SoloGame
                 }
             }
 
-            // Flecos con borlas.
             for (var i = 0; i <= n; i += 2)
             {
                 var e = Edge(i / (float)n, 40);
@@ -715,7 +694,6 @@ internal sealed class RaceGame : SoloGame
         }));
         stack.Add((y1 + 1, () =>
         {
-            // Mojón con su banderín, delante.
             var b = v.At(new Vector2(At(y1) - 2, y1 + 3));
             b.Ellipse(0, 0, 10, 3, Vg.Col(60, 40, 30, 90));
             b.Line(0, 0, 0, -44, Craft.L, 5);
@@ -765,7 +743,6 @@ internal sealed class RaceGame : SoloGame
         v.Line(-3.6f, -7.6f, -3, -2, Craft.White, 1.6f);
     }
 
-    /// <summary>La escena de su tarjeta.</summary>
     public static void Banner(Vg v, float w, MogLook look, bool lit, float t)
     {
         var go = t * (lit ? 120 : 60);

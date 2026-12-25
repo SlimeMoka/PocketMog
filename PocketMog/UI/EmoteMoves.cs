@@ -3,25 +3,16 @@ using System.Collections.Generic;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// La coreografía de cada emote del juego (por su comando en inglés) y de las acciones del moogle (las que empiezan por «@»).
-/// <para>Pasos separados por «|»: segundos (con «!» arranca de golpe, «=» a ritmo fijo, «&lt;» acelera, «o» se pasa y vuelve) y a qué postura llega.
-/// [ a | b ]3 se repite tres veces y [ a | b ]* hasta que tu personaje pare.</para>
-/// <para>x y dip lean flip spin sq: cuerpo (spin=1 es una vuelta bailada: se mece entero a los lados, no gira la cabeza); hx hy ht lx ly: cabeza y mirada; L R (o B, en espejo): manos; l r: pies; e m b: ojos, boca y cejas;
-/// pL pR: lo que lleva; fx mk: efecto y dibujito. valor~vaivén@veces por segundo+fase. La mano principal es L: la derecha del moogle, visto de frente.</para>
-/// </summary>
 public static class EmoteMoves
 {
     private static readonly Dictionary<string, EmoteScript?> Cache = new();
     private static Dictionary<string, string>? texts;
 
-    /// <summary>El gesto de un comando, o null si no tiene uno propio.</summary>
     public static EmoteScript? Find(string name)
     {
         if (Cache.TryGetValue(name, out var s))
             return s;
 
-        // «gesto~» es ese gesto con la otra mano.
         if (name.EndsWith('~'))
             return Cache[name] = Find(name[..^1])?.Flipped();
         return Cache[name] = Texts.TryGetValue(name, out var text) ? EmoteScript.Parse(text) : null;
@@ -52,7 +43,6 @@ public static class EmoteMoves
     }
 
     private const string Table = """
-        # ---------- Saludos ----------
         wave: .28! L=-31,-60 e=happy m=open ht=.07 lean=-.03 | 1.9 L=-31,-60~6,1.5@2.3 ht=.07~.03@1.15 | .35 rest
         goodbye: .3! L=-33,-74 e=happy m=open lean=.05 y=2 | 2.2 L=-32,-74~8,2@1.7 lean=0~.05@1.7 ht=0~.05@1.7 | .4 rest
         bow: .25 L=-4,-26 R=20,-20 e=open | .5 hy=13 ly=1.3 dip=2 sq=.05 e=closed sway=.5 | .75 | .55 hy=0 ly=0 dip=0 sq=0 e=happy | .35 rest
@@ -72,7 +62,6 @@ public static class EmoteMoves
         handover: .3 B=8,-26 pR=gift | .5 B=9,-24 hy=4 ly=.6 dip=1 lean=-.06 L=-14,-28 R=-4,-28 e=happy | 1 | .4 rest
         attend: .4 L=-3,-30 R=17,-16 e=closed hy=5 ly=.5 | [ 1.6 L=-3,-30~0,.6@.4 e=open | 1.6 e=closed ]*
 
-        # ---------- Alegría ----------
         cheer: .16 dip=4 B=22,-24 | .24! dip=0 B=31,-74 hop=10 e=happy m=shout | [ .2 B=30,-62 dip=2 | .24 B=32,-78 dip=0 hop=10 ]4 | .35 rest
         clap: .22 B=9,-34 e=happy m=open | [ .1! B=2,-34 ht=.04 fx=clap | .13 B=11,-35 ht=-.04 ]9 | .35 rest
         joy: .2 B=5,-36 e=happy m=open | [ .22 hop=6 lx=-1 ht=-.1 | .22 hop=6 lx=1 ht=.1 ]4 | .35 rest
@@ -101,7 +90,6 @@ public static class EmoteMoves
         spirit: .3 B=16,-38 b=.5 m=flat dip=2 | [ .18! B=17,-44 dip=0 m=shout e=tight | .32 B=16,-34 dip=3 m=flat e=open ]*
         determined: .4 L=-10,-32 e=closed m=flat | .25! L=-14,-40 e=open b=.6 sq=-.03 fx=spark | 1.1 L=-14,-40~.4,.4@9 | .35 rest
 
-        # ---------- Pena y vergüenza ----------
         cry: .35 B=8,-52 e=closed m=wavy b=-1 hy=4 fx=tears | 2.3 hy=5~1.4@3 sq=.02~.02@3 B=8,-52~1.5,1@3 | .5 rest
         upset: .3 B=20,-30 e=tight m=frown b=-1 fx=tears | [ .2 l=0,-5 lean=.05 B=20,-24 | .2 l=0,0 r=0,-5 lean=-.05 B=20,-36 ]5 | .4 r=0,0 | .2 rest
         sulk: .4 spin=-.12 lx=1 hy=5 ly=.7 e=half m=frown L=-9,-20 R=9,-20 mk=gloom | 1.8 r=0~2,0@1.2 | .4 rest
@@ -123,7 +111,6 @@ public static class EmoteMoves
         ouch: .15! e=tight m=wavy b=-1 hop=2 | 2 x=0~.5@10 mk=vein | .3 rest
         endure: .2 e=tight m=grin b=.5 | 2.4 ht=0~.02@10 | .3 rest
 
-        # ---------- Enfado ----------
         angry: .25! B=19,-24 e=open m=frown b=1 lean=.05 mk=anger | [ .16 r=0,-6 sq=-.03 | .12! r=0,0 sq=.05 fx=thump ]4 | .5 L=12,-28 R=-12,-26 spin=.06 e=closed | .6 | .35 rest
         furious: .2! B=29,-62 e=tight m=shout b=1 mk=anger blush=1.6 | [ .15 l=0,-7 B=29,-68 lean=.06 | .13! l=0,0 B=27,-54 fx=thump | .15 r=0,-7 B=29,-68 lean=-.06 | .13! r=0,0 B=27,-54 fx=thump ]3 | .4 rest
         fume: .3 L=11,-29 R=-11,-26 e=closed m=frown b=1 mk=anger blush=1.4 | [ .25 sq=.05 hy=2 | .4 sq=-.04 hy=-1 fx=steam ]3 | .35 rest
@@ -136,7 +123,6 @@ public static class EmoteMoves
         annoyed: .25 e=half m=frown b=.8 | 1 lx=-1 | 1.4 lx=1 mk=vein | .3 rest
         vexed: .4 L=-7,-62 e=closed m=frown b=.6 hy=3 | .7 ht=-.08 | .4 L=-33,-34 ht=.08 e=half hy=0 m=open | .9 lx=1 mk=dots | .4 rest
 
-        # ---------- Sorpresa y gestos con las manos ----------
         surprised: .14! B=31,-54 lean=-.09 hop=8 e=wide m=shout b=-.6 mk=bang | 1.2 B=30,-52~1,1@8 | .4 rest
         shocked: .14! B=15,-50 e=wide m=shout b=-1 lean=-.07 mk=bolt | 1.5 x=0~.4@12 | .4 rest
         aback: .2! x=6 lean=-.13 B=26,-48 e=wide m=ooh r=5,0 mk=bang | .9 | .4 x=0 lean=0 r=0,0 e=half mk=sweat | .4 rest
@@ -184,7 +170,6 @@ public static class EmoteMoves
         frighten: .35 B=24,-54 hy=3 e=wide m=tongue pL=claw pR=claw fx=ghost | [ .3 B=25,-60 lean=.07 | .3 B=24,-50 lean=-.07 ]3 | .15! B=28,-66 hop=8 m=shout | .5 | .35 rest
         earwiggle: .35 B=13,-88 pL=ear pR=ear e=happy m=smile | [ .16 B=13,-84 ht=.09 | .16 B=13,-90 ht=-.09 ]5 | .35 rest
 
-        # ---------- Poses y cuerpo ----------
         pose: .35 L=-20,-22 R=18,-64 lean=.07 m=smirk r=4,0 | .9 wink=R mk=spark | .35 rest
         examineself: .35 L=-31,-36 ly=.9 lx=-1 | .7 | .35 L=-20,-24 R=31,-36 lx=1 spin=.05 | .7 | .4 off ly=0 lx=0 spin=1 e=happy | .3 rest
         visor: .3 B=20,-74 e=open m=flat | .25! B=21,-68 hy=2 | .5 | .3 B=20,-76 hy=-1 e=happy m=grin | .35 rest
@@ -226,7 +211,6 @@ public static class EmoteMoves
         divinetiara: .4 B=8,-32 e=closed m=flat | .5 B=17,-84 fx=light | .4! B=33,-52 e=open m=smile mk=spark | 1.1 | .4 rest
         pantomime: .3 B=16,-46 e=wide m=ooh fx=wall | [ .3 L=-24,-56 | .3 R=24,-56 | .3 L=-24,-34 | .3 R=24,-34 lx=1 | .3 L=-8,-46 R=8,-50 lx=0 lean=-.06 hy=1 ]2 | .4 e=happy off fx=- | .3 rest
 
-        # ---------- Voz y música ----------
         songbird: .5 L=-3,-30 R=28,-40 e=closed m=open | [ .9 R=31,-48 m=shout lean=.05 ht=.06 fx=notes | .9 R=26,-36 m=open lean=-.05 ht=-.06 | .7 L=-28,-48 m=shout ly=-.5 | .6 L=-3,-30 ly=0 m=smile ]*
         hum: .3 e=closed B=14,-20 | [ .5 ht=.12 lean=.05 fx=notes | .5 ht=-.12 lean=-.05 ]*
         conduct: .4 L=-28,-50 pL=baton R=26,-40 e=closed m=flat | [ .3 L=-24,-36 R=24,-28 dip=1 | .3 L=-36,-46 R=32,-44 fx=notes | .3 L=-22,-48 R=22,-46 | .3 L=-30,-66 R=28,-60 dip=0 ly=-.3 ]*
@@ -234,7 +218,6 @@ public static class EmoteMoves
         uchiwasshoi: .3 B=26,-52 pL=uchiwa pR=uchiwa e=happy m=open | [ .25 L=-34,-70 R=20,-34 hop=5 lean=.08 | .25 L=-20,-34 R=34,-70 hop=5 lean=-.08 ]4 | .3! B=33,-74 spin=1 m=shout fx=petals | .7 | .35 rest
         littleladiesdance: .4 B=12,-32 pL=fan pR=fan e=closed | .6 L=-32,-52 R=8,-32 lean=.07 ht=.08 | .6 L=-8,-32 R=32,-52 lean=-.07 ht=-.08 | .6 B=20,-76 spin=1 fx=petals | .6 B=26,-36 hy=4 e=happy | .4 | .4 rest
 
-        # ---------- Bailes ----------
         dance: .2 e=happy m=open B=20,-34 | [ .26 L=-30,-58 R=16,-24 lean=.1 ht=-.08 l=0,-4 | .1 l=0,0 | .26 L=-16,-24 R=30,-58 lean=-.1 ht=.08 r=0,-4 | .1 r=0,0 ]6 | .3! B=30,-66 hop=8 spin=1 | .3 rest
         stepdance: .3 B=17,-24 m=grin b=.3 | [ .22 L=-20,-44 R=14,-20 dip=4 l=-6,0 x=-4 | .22 L=-12,-22 R=20,-24 dip=0 l=0,-6 x=-2 | .22 R=20,-44 L=-14,-20 dip=4 l=0,0 r=6,0 x=4 | .22 R=12,-22 L=-20,-24 dip=0 r=0,-6 x=2 | .2 r=0,0 B=26,-50 hop=5 x=0 | .2 B=18,-24 dip=3 ]*
         harvestdance: .3 e=happy m=open B=26,-40 | [ .3 L=-30,-74 R=22,-26 hop=6 r=6,-6 lean=.09 | .15 r=0,0 | .3 L=-22,-26 R=30,-74 hop=6 l=-6,-6 lean=-.09 | .15 l=0,0 | .3 B=30,-66 hop=5 | .3 B=14,-34 spin=1 | .15 fx=notes ]*
@@ -263,7 +246,6 @@ public static class EmoteMoves
         simulationm: .3 L=-20,-36 R=20,-20 e=open m=flat | [ .1! L=-32,-36 R=32,-58 ht=.1 | .25 | .1! L=-32,-58 R=32,-36 ht=-.1 | .25 | .1! B=26,-26 ht=0 spin=.12 | .25 | .1! spin=-.12 B=28,-66 | .25 | .1! spin=0 L=-34,-46 R=34,-46 dip=4 fx=scan | .3 | .1! dip=0 B=20,-24 ]*
         simulationf: .3 B=18,-26 e=half m=smirk | [ .3 L=-14,-68 R=19,-22 x=-5 lean=.1 | .3 x=4 lean=-.09 | .3 x=-5 lean=.1 | .1! L=-34,-46 pL=point x=0 lean=0 fx=scan | .3 | .3 pL=- R=14,-68 L=-19,-22 x=5 lean=-.1 | .3 x=-4 lean=.09 | .4 spin=1 x=0 lean=0 B=30,-42 | .3 B=18,-26 wink=R ]*
 
-        # ---------- Animadores con sus luces ----------
         cheeronblue: .25 L=-26,-46 pL=stick:b e=happy m=shout R=17,-24 | [ .2 L=-30,-74 y=2 | .2 L=-26,-48 dip=2 y=0 | .2 L=-30,-74 y=2 dip=0 | .3 L=-26,-48 y=0 ]*
         cheerwaveyellow: .3 B=26,-72 pL=stick:y pR=stick:y e=happy m=open | [ .5 L=-36,-64 R=14,-80 lean=-.1 ht=-.06 | .5 L=-14,-80 R=36,-64 lean=.1 ht=.06 ]*
         cheerjumpred: .2 B=24,-44 pL=stick:r pR=stick:r e=happy m=shout | [ .32 hop=14 B=31,-78 | .14 B=24,-46 sq=.07 | .32 hop=14 B=31,-78 sq=0 spin=1 | .14 B=24,-46 sq=.07 | .02 sq=0 ]*
@@ -280,7 +262,6 @@ public static class EmoteMoves
         cheerlightblue: .3 B=8,-40 pL=stick:b pR=stick:b e=closed | [ .7 B=32,-60 e=happy m=open fx=sparkle | .5 B=30,-76 y=2 | .7 B=8,-40 y=0 e=closed m=smile ]*
         cheerlightgreen: .3 B=8,-40 pL=stick:g pR=stick:g e=closed | [ .7 B=32,-60 e=happy m=open fx=sparkle | .5 B=30,-76 y=2 | .7 B=8,-40 y=0 e=closed m=smile ]*
 
-        # ---------- Comer y beber ----------
         eatriceball: .35 L=-14,-34 R=9,-26 pL=onigiri e=happy | [ .25 L=-7,-37 m=open | .1! L=-5,-39 | .9 L=-14,-32 m=chew chew=.5~.5@2.4 e=closed blush=1.3 ]3 | .3 pL=- e=happy m=smile chew=0 L=-4,-24 | .6 fx=hearts | .35 rest
         eatapple: .3 L=-16,-32 R=8,-26 | .3 L=-8,-26~5,0@3 pL=apple | .4 | [ .22 L=-7,-37 m=open | .1! L=-5,-39 | .8 L=-15,-34 m=chew chew=.5~.5@2.8 e=happy ]3 | .35 rest
         eatchocolate: .35 L=-13,-34 R=9,-28 pL=choco e=star | [ .25 L=-6,-37 m=open | .1! L=-4,-39 | 1 L=-14,-33 m=chew chew=.4~.4@2 e=closed blush=1.5 ht=0~.08@.8 ]2 | .5 e=happy m=smile chew=0 fx=hearts | .35 rest
@@ -302,7 +283,6 @@ public static class EmoteMoves
         lominsangulp: .4 L=-14,-34 pL=cup:l e=happy | [ .3! L=-4,-42 R=18,-22 ly=-1 e=tight m=ooh lean=-.07 | 1.3 L=-4,-42~0,1@3 | .3 L=-18,-32 ly=0 lean=0 e=happy m=open blush=1.5 | .9 m=grin ]*
         toast: .35 L=-20,-36 pL=glass e=happy | .3! L=-32,-62 m=shout lean=-.05 fx=clink | .8 | .35 L=-5,-41 m=ooh e=closed ly=-.4 lean=0 | .8 | .3 L=-18,-34 ly=0 m=open e=happy blush=1.5 | .5 | .35 rest
 
-        # ---------- Con cosas en las manos ----------
         read: .4 L=-7,-28 R=7,-28 pR=book ly=1 e=half m=flat | .7 lx=-.8 | .7 lx=.8 | .3 L=-1,-32 | .2 L=-7,-28 lx=-.8 | .8 lx=.8 e=open | .5 e=happy m=smile | .4 rest
         study: .4 L=-10,-30 pL=quill R=7,-26 pR=openbook ly=.9 m=flat | [ 1.4 L=-5,-30~3,1@2.4 lx=-.4 | .5 L=-6,-37 ly=-.5 mk=dots e=half | .8 | .3 L=-10,-30 ly=.9 mk=- e=open ]*
         reference: .4 L=-6,-28 R=8,-28 pR=book ly=1 e=half | .3 L=-1,-32 | .3 L=-6,-28 | .3 L=-1,-32 | .3 L=-6,-28 lx=-.7 | .2! e=wide L=-24,-56 pL=point m=open ly=0 mk=bang | .9 e=happy | .4 rest
@@ -332,7 +312,6 @@ public static class EmoteMoves
         showleft: .4 R=33,-46 L=-17,-22 pR=sign lean=-.05 lx=1 e=happy m=open | [ 1.2 R=33,-46~0,1@1 | .5 lx=-.2 | .8 e=closed | .5 e=happy lx=1 ]*
         navigate: .4 L=-12,-30 R=12,-30 pR=map ly=.9 m=flat | .7 lx=-.7 | .6 lx=.7 | .4 L=-13,-65 ly=-.2 lx=-1.4 | .7 | .15! L=-40,-46 pL=point e=happy m=open | .9 | .35 rest
 
-        # ---------- Combate y magia ----------
         sheathe: .3 L=-20,-40 pL=blade b=.3 m=flat | .3 L=12,-26 | .2 L=16,-20 pL=- | .4 e=closed | .3 rest
         draw: .25 L=14,-22 b=.5 m=flat | .15! L=-32,-50 pL=blade fx=spark l=-4,0 | .9 dip=2 | .35 rest
         zantetsuken: .4 L=13,-22 R=16,-20 dip=5 e=closed m=flat b=.4 l=-6,0 r=5,0 | .7 | .08! x=-16 L=-36,-40 pL=blade dip=2 e=open fx=slash | .7 | .5 L=12,-26 x=-10 | .3 L=16,-20 pL=- e=closed | .15! hy=2 fx=spark | .5 x=0 l=0,0 r=0,0 dip=0 | .35 rest
@@ -345,7 +324,6 @@ public static class EmoteMoves
         adventoflight: .4 L=-6,-30 hy=3 e=closed m=flat | .5 L=-28,-80 hy=-1 ly=-.8 e=open fx=beam | 1.6 m=smile L=-28,-80~.5,1@1 | .5 rest
         allsaintscharm: .35 L=-24,-44 pL=wand m=smirk | .5 L=-24,-50~6,5@2 fx=sparkle | .15! L=-36,-46 lean=-.06 m=open e=happy fx=pumpkin | 1.2 | .35 rest
 
-        # ---------- Solo la cara ----------
         straightface: .2 e=open m=flat | 3 | .3 rest
         smile: .2 e=happy m=smile blush=1.1 | 3 ht=0~.03@.5 | .3 rest
         grin: .2 e=happy m=grin | 3 | .3 rest
@@ -370,12 +348,10 @@ public static class EmoteMoves
         content: .2 e=closed m=smile blush=1.3 ht=.06 | 3 | .3 rest
         fakesmile: .2 e=happy m=grin b=-.5 mk=sweat | 3 | .3 rest
 
-        # ---------- Agua ----------
         waterfloat: .5 lean=-1.4 y=22 x=34 B=30,-50 e=closed m=smile | [ 3 y=23~2@.4 ]*
         waterflip: .2 dip=3 | .9= dip=0 flip=1 y=16 B=28,-60 fx=bubbles | .5 y=0 e=happy | .3 rest
         sleep: .6 lean=-1.4 y=20 x=34 e=closed m=none | [ 3 sq=0~.03@.3 mk=zzz ]*
 
-        # ---------- Acciones del moogle ----------
         @play: .16 dip=3 B=20,-26 e=happy m=open | [ .26 hop=11 B=30,-60 lean=.06 wing=.6 | .1 sq=.06 B=22,-34 | .26 hop=11 B=30,-60 lean=-.06 sq=0 | .1 sq=.06 B=22,-34 wing=-.2 | .02 sq=0 ]*
         @throw: .2 dip=3 B=12,-40 ly=-.4 e=open | .16! dip=0 B=22,-66 hop=4 e=happy m=open | .5 B=22,-40 | .3 rest
         @catch: .3 B=20,-30 e=open m=smile dip=2 | .75 B=18,-58 ly=-.8 dip=0 | .25! B=12,-41 ly=0 dip=3 e=happy m=open | .3 dip=0 | .2 B=12,-40

@@ -13,10 +13,8 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Los aspectos del Paissa: el escaparate del Bazar Kupo y el vestidor del mayordomo.</summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Apartado del Paissa dentro del Bazar Kupo.</summary>
     private const int BazaarPaissa = 6;
 
     private static ItemDef[] PaissaLooks => Catalog.PaissaSkins;
@@ -25,7 +23,6 @@ public sealed partial class MainWindow
 
     private string PaissaCount => $"{PaissaLooks.Count(HasLook)}/{PaissaLooks.Length}";
 
-    /// <summary>En el Bazar: lo que se vende y, debajo, lo que se gana con logros.</summary>
     private void DrawPaissaShop()
     {
         using (ImRaii.PushColor(ImGuiCol.Text, Dim))
@@ -39,7 +36,6 @@ public sealed partial class MainWindow
             PaissaGrid("##paissawon", PaissaLooks.Where(s => s.Achievement != null), true);
     }
 
-    /// <summary>En la pestaña del mayordomo: todos, para ponérselos.</summary>
     private void PaissaWardrobe()
     {
         if (!Fold("paissa.looks", Loc.T("paissa.looks"), FontAwesomeIcon.PaintBrush, PaissaCount))
@@ -47,7 +43,6 @@ public sealed partial class MainWindow
         using (ImRaii.PushColor(ImGuiCol.Text, Dim))
             ImGui.TextWrapped(Loc.T("paissa.looks_d"));
 
-        // Quitárselo, sin tener que buscar la ficha de siempre.
         if (Garden.Data.Butler && Garden.Data.ButlerSkin != null && ActionButton(FontAwesomeIcon.Undo, Loc.T("paissa.undress"), false))
             UndressPaissa();
         PaissaGrid("##paissalooks", PaissaLooks.OrderBy(s => HasLook(s) ? 0 : 1), false);
@@ -128,7 +123,6 @@ public sealed partial class MainWindow
     private void PaissaPrice(ItemDef s)
         => SidePrice(s.Special ? StampIcon : NutIcon, (s.Special ? s.StampPrice : s.Price).ToString(), !PaissaAffords(s) ? Bad : s.Special ? StampColor : Gold);
 
-    /// <summary>Lo compra y, si el Paissa ya trabaja en el huerto, se lo pone.</summary>
     private void BuyPaissa(ItemDef s)
     {
         var r = s.Special ? Sim.BuySpecial(s.Id) : Sim.Buy(s.Id);
@@ -137,7 +131,6 @@ public sealed partial class MainWindow
             Garden.DressButler(s.Id);
     }
 
-    /// <summary>Abre el Bazar Kupo por uno de sus apartados.</summary>
     private void OpenBazaar(int kind)
     {
         tab = DailyTab;

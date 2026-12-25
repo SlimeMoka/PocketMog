@@ -8,32 +8,24 @@ internal enum FleetPower
 {
     Cannon,
 
-    /// <summary>Catalejo: enseña lo que hay en un cuadro de 3 por 3.</summary>
     Scope,
 
-    /// <summary>Salva: dispara en cruz a cinco casillas.</summary>
     Salvo,
 
-    /// <summary>Escudo: el próximo disparo que acierte rebota.</summary>
     Shield,
 
-    /// <summary>Viento a favor: un dirigible entero se va a otro sitio.</summary>
     Breeze,
 }
 
-/// <summary>Una jugada: qué se usa y en qué casilla (la del centro).</summary>
 internal readonly record struct FleetMove(FleetPower Power, int Cell);
 
-/// <summary>Lo que se sabe de una casilla del cielo del rival.</summary>
 internal enum FleetMark
 {
     Fog,
     Miss,
 
-    /// <summary>Vacía, vista con el catalejo o porque está pegada a uno hundido.</summary>
     Clear,
 
-    /// <summary>Hay un dirigible, sin tocar todavía.</summary>
     Seen,
     Hit,
     Sunk,
@@ -59,10 +51,8 @@ internal sealed class Airship
     public int Y;
     public int Length;
 
-    /// <summary>De arriba abajo en vez de a lo ancho.</summary>
     public bool Down;
 
-    /// <summary>Un bit por cada parte tocada.</summary>
     public int Hits;
 
     public bool Sunk => Hits == (1 << Length) - 1;
@@ -74,7 +64,6 @@ internal sealed class FleetSide
 {
     public List<Airship> Ships { get; } = new();
 
-    /// <summary>Lo que el otro sabe de este cielo.</summary>
     public FleetMark[] Marks { get; } = new FleetMark[FleetMatch.Size * FleetMatch.Size];
 
     public int Sparks { get; set; } = 2;
@@ -84,10 +73,6 @@ internal sealed class FleetSide
     public int Sunk => Ships.Count(s => s.Sunk);
 }
 
-/// <summary>
-/// La flota en la niebla: dos cielos de ocho por ocho con cuatro dirigibles que no pueden tocarse y tres islas donde no cabe nada. Acertar
-/// deja repetir y da chispas, que pagan los poderes. Solo reglas, sin dibujo.
-/// </summary>
 internal sealed class FleetMatch
 {
     public const int Size = 8, MostSparks = 8;
@@ -113,7 +98,6 @@ internal sealed class FleetMatch
         Shuffle(1);
     }
 
-    /// <summary>Las islas están en el mismo sitio en los dos cielos.</summary>
     public HashSet<int> Islands { get; } = new();
 
     public FleetSide[] Sides { get; } = { new(), new() };
@@ -158,7 +142,6 @@ internal sealed class FleetMatch
         }
     }
 
-    /// <summary>Cabe si no se sale, no pisa una isla y no toca a otro dirigible, ni en diagonal.</summary>
     public bool Fits(int side, int x, int y, int length, bool down, Airship? skip)
     {
         if (x < 0 || y < 0 || (down ? x >= Size || y + length > Size : y >= Size || x + length > Size))
@@ -192,7 +175,6 @@ internal sealed class FleetMatch
         }
     }
 
-    /// <summary>Casillas a las que llega un poder.</summary>
     public IEnumerable<int> Area(FleetPower p, int cell) => (p switch
     {
         FleetPower.Scope => Around(cell, false),
@@ -220,11 +202,9 @@ internal sealed class FleetMatch
         };
     }
 
-    /// <summary>Sitios con niebla adonde puede irse un dirigible.</summary>
     private IEnumerable<(int X, int Y, bool Down)> Calm(Airship ship) => Spots(Turn, ship.Length, ship)
         .Where(s => (s.X != ship.X || s.Y != ship.Y || s.Down != ship.Down) && new Airship { X = s.X, Y = s.Y, Down = s.Down, Length = ship.Length }.Cells().All(c => Sides[Turn].Marks[c] == FleetMark.Fog));
 
-    /// <summary>Hace la jugada y dice qué ha pasado. Si no se repite, el turno pasa y el otro gana una chispa.</summary>
     public List<FleetEvent> Play(FleetMove m)
     {
         var news = new List<FleetEvent>();
@@ -242,7 +222,6 @@ internal sealed class FleetMatch
             case FleetPower.Salvo:
                 foreach (var c in Area(m.Power, m.Cell).Where(c => Open(him.Marks[c])).ToList())
                 {
-                    // Uno de los disparos puede hundirlo y despejar los de al lado.
                     if (Open(him.Marks[c]))
                         Shoot(him, c, news);
                 }
@@ -279,7 +258,6 @@ internal sealed class FleetMatch
         return news;
     }
 
-    /// <summary>Un disparo. Devuelve si ha dado.</summary>
     private static bool Shoot(FleetSide him, int cell, List<FleetEvent> news)
     {
         var ship = him.Ships.FirstOrDefault(s => s.Cells().Contains(cell));
@@ -292,7 +270,6 @@ internal sealed class FleetMatch
 
         if (him.Shield)
         {
-            // Rebota, pero ahora ya se sabe que ahí hay algo.
             him.Shield = false;
             him.Marks[cell] = FleetMark.Seen;
             news.Add(new FleetEvent(FleetNews.Blocked, cell));
@@ -322,7 +299,6 @@ internal sealed class FleetMatch
     }
 }
 
-/// <summary>El bot de la flota: solo mira lo que se ve en tu cielo y calcula dónde pueden caber los que quedan.</summary>
 internal static class FleetBrain
 {
     public static FleetMove Think(FleetMatch m, GameDifficulty level, Random rng)
@@ -335,7 +311,6 @@ internal static class FleetBrain
         bool Roll(double p) => rng.NextDouble() < p;
         T By<T>(T easy, T normal, T hard) => level switch { GameDifficulty.Easy => easy, GameDifficulty.Hard => hard, _ => normal };
 
-        // Poderes, según lo listo que sea.
         if (Roll(By(0.12, 0.3, 0.55)))
         {
             var cells = Enumerable.Range(0, marks.Length).ToList();
@@ -364,7 +339,6 @@ internal static class FleetBrain
         return new FleetMove(FleetPower.Cannon, good[rng.Next(good.Count)]);
     }
 
-    /// <summary>Cuántas maneras hay de que un dirigible pase por cada casilla, con lo que se sabe.</summary>
     private static float[] Heat(FleetMatch m, int side)
     {
         var marks = m.Sides[side].Marks;

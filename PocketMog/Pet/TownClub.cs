@@ -5,7 +5,6 @@ using System.Numerics;
 
 namespace PocketMog.Pet;
 
-/// <summary>Un tesoro del Club del Gran Árbol: se cuelga solo en cuanto se cumple lo suyo.</summary>
 public sealed record ClubTreasure(string Id, int Goal)
 {
     public string NameKey => "club.t." + Id;
@@ -13,22 +12,16 @@ public sealed record ClubTreasure(string Id, int Goal)
     public string HowKey => "club.h." + Id;
 }
 
-/// <summary>La playa y la colina: el castillo de arena, las burbujas, los dientes de león, el eco, las estrellas y el club de dentro del Gran Árbol.</summary>
 public sealed partial class TownSim
 {
-    // ---------------- Dónde está cada cosa ----------------
-
     public const int DigsPerDay = 4;
     public const int FluffsPerDay = 3;
 
-    /// <summary>Pisos que tiene el castillo cuando está acabado y conchas que lleva cada uno.</summary>
     public const int CastleTop = 6;
     public const int CastleShells = 3;
 
-    /// <summary>Respuestas distintas del eco.</summary>
     public const int EchoTexts = 12;
 
-    /// <summary>Juegos de fuera, por su nombre en minúsculas.</summary>
     public static readonly string[] OutdoorGames = { "surf", "kites", "climb", "stars" };
 
     public static readonly ClubTreasure[] Treasures =
@@ -37,7 +30,6 @@ public sealed partial class TownSim
         new("kite", 2), new("acorn", 2), new("chart", 4), new("globe", 12), new("cup", 12),
     };
 
-    /// <summary>Cuánto lleva hecho de lo que pide un tesoro (nunca más de su meta).</summary>
     public int ClubProgress(ClubTreasure c)
     {
         var d = Data;
@@ -59,15 +51,12 @@ public sealed partial class TownSim
 
     public int ClubCount => Data.Club.Count;
 
-    /// <summary>El tesoro que falta y está más cerca, para las pistas de la ardilla.</summary>
     public ClubTreasure? ClubNext => Treasures.Where(c => !InClub(c.Id)).OrderByDescending(c => ClubProgress(c) / (float)c.Goal).FirstOrDefault();
 
-    /// <summary>Si ese juego de fuera ya se puede jugar: el surf, con el puente; los demás, con las escaleras de la colina.</summary>
     public bool OutdoorOpen(string game) => Has(game == "surf" ? "bridge" : "stairs");
 
     public int OutStars(string game) => Data.OutStars.GetValueOrDefault(game);
 
-    /// <summary>Cuelga lo que ya se ha ganado. Cada tesoro da unas nueces y un sello.</summary>
     private void CheckClub()
     {
         foreach (var c in Treasures)
@@ -81,9 +70,6 @@ public sealed partial class TownSim
         }
     }
 
-    // ---------------- Lo de cada día ----------------
-
-    /// <summary>Pone las burbujas de la playa y los dientes de león de hoy, también si la obra se acaba de terminar.</summary>
     private void EnsureOutdoors()
     {
         var d = Data;
@@ -114,7 +100,6 @@ public sealed partial class TownSim
         sim.Touch();
     }
 
-    /// <summary>Escarba donde salen burbujas. Devuelve lo que había: conchas, nueces, un cofrecito, un sello, una piedra o una pluma.</summary>
     public string? Dig(int index)
     {
         EnsureDay();
@@ -143,7 +128,6 @@ public sealed partial class TownSim
         return what;
     }
 
-    /// <summary>Sopla un diente de león. Devuelve si quedaba.</summary>
     public bool Blow(int index)
     {
         EnsureDay();
@@ -164,7 +148,6 @@ public sealed partial class TownSim
         return true;
     }
 
-    /// <summary>Le levanta un piso al castillo con las conchas de la mochila.</summary>
     public bool BuildCastle()
     {
         EnsureDay();
@@ -179,7 +162,6 @@ public sealed partial class TownSim
         return true;
     }
 
-    /// <summary>Grita desde el mirador. Devuelve qué contesta el eco y si es la primera vez hoy, que es la que cuenta.</summary>
     public (int Text, bool First) Shout()
     {
         EnsureDay();
@@ -195,7 +177,6 @@ public sealed partial class TownSim
         return (((Data.Echoes - 1) + (first ? 0 : rng.Next(1, EchoTexts))) % EchoTexts, first);
     }
 
-    /// <summary>Ha acabado una partida de un juego de fuera con esas estrellas.</summary>
     public void OutdoorPlayed(string game, int stars)
     {
         if (!OutdoorGames.Contains(game))
@@ -206,7 +187,6 @@ public sealed partial class TownSim
         sim.Touch();
     }
 
-    /// <summary>Apunta en el atlas una constelación. Devuelve si es nueva.</summary>
     public bool FoundSky(string id)
     {
         if (SkyCatalog.Get(id) == null || !Data.Sky.Add(id))

@@ -3,7 +3,6 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>Piezas de carpintería y costura que comparten los muebles, los fondos y el huerto: tablas, patas, cojines, marcos, macetas, llamas...</summary>
 internal static class Craft
 {
     public static readonly uint L = MogPainter.Line;
@@ -13,7 +12,6 @@ internal static class Craft
     public static readonly uint White = Vg.Col(255, 255, 255);
     public static readonly uint Linen = Vg.Col(252, 248, 238);
 
-    /// <summary>Pasa una curva suave y cerrada por los puntos dados (para telas y cosas mullidas).</summary>
     public static Vector2[] Soft(params Vector2[] p)
     {
         const int n = 7;
@@ -31,13 +29,11 @@ internal static class Craft
     private static Vector2 Spline(Vector2 a, Vector2 b, Vector2 c, Vector2 d, float t)
         => 0.5f * ((2 * b) + ((c - a) * t) + (((2 * a) - (5 * b) + (4 * c) - d) * t * t) + (((3 * b) - a - (3 * c) + d) * t * t * t));
 
-    /// <summary>Sombra en el suelo.</summary>
     public static void Shadow(Vg v, float x, float y, float rx, float ry = 3.6f)
     {
         v.Soft(x, y, rx * 1.14f, ry * 1.2f, Vg.Col(44, 24, 44), 0.4f, 0.25f);
     }
 
-    /// <summary>Rectángulo de esquinas redondeadas.</summary>
     public static void Round(Vg v, float x0, float y0, float x1, float y1, float r, uint fill, uint line = 0, float thick = 1.4f)
     {
         Span<Vector2> pts = stackalloc Vector2[16];
@@ -60,7 +56,6 @@ internal static class Craft
         }
     }
 
-    /// <summary>Bloque con volumen: sombra abajo y a la derecha, y un brillo arriba a la izquierda.</summary>
     public static void Block(Vg v, float x0, float y0, float x1, float y1, float r, uint col, float thick = 1.5f, bool shine = true)
     {
         var d = MathF.Min(2.4f, MathF.Min(x1 - x0, y1 - y0) * 0.16f);
@@ -71,7 +66,6 @@ internal static class Craft
             v.Line(x0 + r + 1.4f, y0 + 1.7f, x0 + r + 1.4f + ((x1 - x0 - (r * 2)) * 0.55f), y0 + 1.7f, Vg.Lighten(col, 0.34f), 1);
     }
 
-    /// <summary>Tabla de madera con sus vetas y algún nudo.</summary>
     public static void Wood(Vg v, float x0, float y0, float x1, float y1, uint col, float r = 1.2f, bool upright = false, float thick = 1.5f)
     {
         Block(v, x0, y0, x1, y1, r, col, thick);
@@ -106,7 +100,6 @@ internal static class Craft
         }
     }
 
-    /// <summary>Pata torneada de <paramref name="y0"/> (arriba) a <paramref name="y1"/> (suelo).</summary>
     public static void Leg(Vg v, float x, float y0, float y1, float w, uint col, float lean = 0)
     {
         var h = y1 - y0;
@@ -116,7 +109,6 @@ internal static class Craft
             Round(v, x - (w * 0.62f) + (lean * 0.3f), y0 + (h * 0.26f), x + (w * 0.62f) + (lean * 0.3f), y0 + (h * 0.26f) + MathF.Min(2.6f, h * 0.2f), 1, Vg.Lighten(col, 0.14f), L, 0.9f);
     }
 
-    /// <summary>Bola o tirador de latón con su brillo.</summary>
     public static void Knob(Vg v, float x, float y, float r, uint col = 0)
     {
         col = col == 0 ? Gold : col;
@@ -125,7 +117,6 @@ internal static class Craft
         v.Circle(x - (r * 0.32f), y - (r * 0.36f), r * 0.28f, Vg.Lighten(col, 0.7f));
     }
 
-    /// <summary>Almohada o cojín mullido, con las puntas hacia fuera y una costura.</summary>
     public static void Pillow(Vg v, float x, float y, float w, float h, uint col, uint trim = 0, float turn = 0)
     {
         var p = v.At(new Vector2(x, y), turn);
@@ -153,7 +144,6 @@ internal static class Craft
         return o;
     }
 
-    /// <summary>Puntadas de <paramref name="a"/> a <paramref name="b"/>.</summary>
     public static void Stitch(Vg v, Vector2 a, Vector2 b, uint col, float step = 3)
     {
         var len = Vector2.Distance(a, b);
@@ -167,10 +157,6 @@ internal static class Craft
         }
     }
 
-    /// <summary>
-    /// Colcha que cae por delante: la parte de arriba (<paramref name="top"/>) y el borde ondulado que cuelga hasta <paramref name="drop"/>.
-    /// <paramref name="kind"/>: 0 rombos con flores, 1 cuadros, 2 rayas, 3 retales.
-    /// </summary>
     public static void Quilt(Vg v, float x0, float x1, float top, float drop, uint col, uint trim, int kind)
     {
         const int waves = 5;
@@ -231,13 +217,11 @@ internal static class Craft
             }
         }
 
-        // Vuelta de la sábana, con su puntilla.
         Block(v, x0 - 1, top - 2.6f, x0 + MathF.Min(7, w * 0.16f), drop - (h * 0.16f), 1.6f, Linen, 1.2f, false);
         for (var y = top + 1; y < drop - (h * 0.3f); y += 3)
             v.Circle(x0 + MathF.Min(7, w * 0.16f) - 1.5f, y, 0.7f, trim);
     }
 
-    /// <summary>Marco con moldura, ingletes y hueco interior de <paramref name="inside"/>.</summary>
     public static void Frame(Vg v, float x0, float y0, float x1, float y1, float w, uint col, uint inside)
     {
         Round(v, x0, y0, x1, y1, 1.6f, Vg.Darken(col, 0.18f), L, 1.6f);
@@ -250,7 +234,6 @@ internal static class Craft
             v.Line(x, y, x + (x < x1 ? w : -w), y + (y < y1 ? w : -w), Vg.Darken(col, 0.34f), 0.8f);
     }
 
-    /// <summary>Maceta con labio, sombra y una cenefa. <paramref name="y"/> es la base.</summary>
     public static void Pot(Vg v, float x, float y, float top, float bottom, float h, uint col, uint band = 0)
     {
         MogPainter.Solid(v, new Vector2(x, y - (h * 0.45f)), new Vector2[] { new(x - top, y - h + 2), new(x + top, y - h + 2), new(x + bottom, y - 1), new(x + (bottom * 0.7f), y), new(x - (bottom * 0.7f), y), new(x - bottom, y - 1) }, col, Vg.Darken(col, 0.22f), L, 1.4f, 0.9f, -0.6f, -0.4f);
@@ -267,7 +250,6 @@ internal static class Craft
         v.Ellipse(x, y - h - 0.4f, top * 0.86f, 1.5f, Vg.Col(92, 62, 48));
     }
 
-    /// <summary>Llama en capas, con la base en (x, y).</summary>
     public static void Flame(Vg v, float x, float y, float w, float h, float t, float seed = 0)
     {
         void Tongue(float k, uint col, float s)
@@ -291,7 +273,6 @@ internal static class Craft
             v.Soft(x, y - (h * 0.1f), w * 0.42f, h * 0.16f, Vg.Col(255, 255, 240), 0.9f);
     }
 
-    /// <summary>Vela con su gota de cera; la mecha queda en y - h. Devuelve dónde está la llama.</summary>
     public static Vector2 Candle(Vg v, float x, float y, float r, float h, float t, float seed = 0)
     {
         Block(v, x - r, y - h, x + r, y, r * 0.5f, Vg.Col(253, 246, 226), 1.1f, false);
@@ -302,7 +283,6 @@ internal static class Craft
         return new Vector2(x, y - h - 4);
     }
 
-    /// <summary>Alfombra ovalada con cenefa, brillo de pelo y flecos en los extremos.</summary>
     public static void Rug(Vg v, float rx, float ry, uint col, uint trim, bool fringe = true)
     {
         if (fringe)
@@ -325,7 +305,6 @@ internal static class Craft
         v.Ellipse(0, 0, rx * 0.82f, ry * 0.77f, 0, Vg.WithAlpha(trim, 0.55f), 0.8f);
     }
 
-    /// <summary>Paño colgado con la parte de abajo en punta(s), que ondea <paramref name="wave"/>.</summary>
     public static void Pennant(Vg v, float half, float y0, float y1, float cut, uint col, uint trim, float wave)
     {
         var pts = new Vector2[] { new(-half, y0), new(half, y0), new(half + (wave * 0.4f), (y0 + y1) / 2), new(half + wave, y1), new(wave * 0.8f, y1 + cut), new(-half + wave, y1), new(-half + (wave * 0.4f), (y0 + y1) / 2) };
@@ -344,7 +323,6 @@ internal static class Craft
         }
     }
 
-    /// <summary>Barra de cortina o estandarte con remates.</summary>
     public static void Rod(Vg v, float half, float y, uint col)
     {
         v.Line(-half, y, half, y, L, 4.6f);
@@ -354,7 +332,6 @@ internal static class Craft
         Knob(v, half + 1, y, 3);
     }
 
-    /// <summary>Copa o trofeo; origen de la base en (x, y).</summary>
     public static void Cup(Vg v, float x, float y, float k, uint col)
     {
         var c = v.At(new Vector2(x, y), 0, k);
@@ -372,7 +349,6 @@ internal static class Craft
         c.Star(0.6f, -16.4f, 2.6f, Vg.Lighten(col, 0.55f));
     }
 
-    /// <summary>Nubecita mullida con volumen: bolas de <paramref name="puffs"/> (x, y, radio).</summary>
     public static void Cloud(Vg v, ReadOnlySpan<Vector3> puffs, uint col, uint shade, uint line)
     {
         foreach (var p in puffs)
@@ -383,7 +359,6 @@ internal static class Craft
             v.Circle(p.X - (p.Z * 0.08f), p.Y - (p.Z * 0.16f), p.Z * 0.84f, col);
     }
 
-    /// <summary>Botones de capitoné en rombo.</summary>
     public static void Tufted(Vg v, float x0, float y0, float x1, float y1, int cols, int rows, uint col, uint button)
     {
         var deep = Vg.Darken(col, 0.24f);
@@ -412,7 +387,6 @@ internal static class Craft
         }
     }
 
-    /// <summary>Dos notas que suben (música sonando).</summary>
     public static void Notes(Vg v, float x, float y, float time, float size = 17)
     {
         for (var i = 0; i < 2; i++)

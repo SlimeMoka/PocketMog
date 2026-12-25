@@ -7,7 +7,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Ficha de una captura (pez o bicho): el dibujo en grande, nombre, medidas, medalla y lo que toca hacer. Va encima de todo y centrada.</summary>
 internal static class CatchCard
 {
     public static void Draw(ImDrawListPtr dl, Vector2 min, Vector2 size, float t, float shown, string title, string facts, FishQuality q, FishRarity rarity, bool isNew, bool isRecord, string? note, Action<Vg> art)
@@ -22,7 +21,6 @@ internal static class CatchCard
         var tall = Math.Clamp(size.Y - ((name.Count + 2 + foot.Count) * lineH) - (52 * gs), 44 * gs, 92 * gs);
         var height = tall + ((name.Count + 2 + foot.Count) * lineH) + (26 * gs);
 
-        // Entra con un saltito.
         var pop = Math.Clamp(shown * 5, 0, 1);
         var at = new Vector2(min.X + ((size.X - width) / 2), min.Y + ((size.Y - height) / 2) + ((1 - pop) * 30 * gs));
         var end = at + new Vector2(width, height);
@@ -32,7 +30,6 @@ internal static class CatchCard
         dl.AddRectFilled(at, end, Vg.Col(255, 250, 236), 14 * gs);
         dl.AddRect(at, end, Vg.Darken(col, 0.25f), 14 * gs, ImDrawFlags.None, 3 * gs);
 
-        // Rayos y pez.
         var mid = new Vector2(at.X + (width / 2), at.Y + (8 * gs) + (tall / 2));
         dl.PushClipRect(at + new Vector2(3 * gs), new Vector2(end.X - (3 * gs), at.Y + (8 * gs) + tall), true);
         var ray = new Vg(dl, mid, gs);

@@ -5,10 +5,6 @@ using PocketMog.Game;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Atrapa nueces: el gran nogal suelta nueces y hay que cogerlas con la cesta. Un clic salta (para los globos con ayudas).
-/// Cada nuez llena el medidor de fiesta; al llenarse, llueven nueces doradas y no caen bombas. A ratos sopla el viento y una ardilla tira puñados.
-/// </summary>
 internal sealed class CatchGame : SoloGame
 {
     private const float Floor = 300, MogScale = 0.92f, FeverNeed = 14, FeverTime = 4.5f, JumpTime = 0.62f, JumpHigh = 52;
@@ -85,7 +81,6 @@ internal sealed class CatchGame : SoloGame
 
     private float Lift => jump < 0 ? 0 : MathF.Sin(Math.Min(1, jump / JumpTime) * MathF.PI) * JumpHigh;
 
-    /// <summary>Altura de la boca de la cesta.</summary>
     private float Mouth => Floor - 42 - Lift;
 
     public override float Left => 1 - (clock / Seconds);
@@ -215,7 +210,6 @@ internal sealed class CatchGame : SoloGame
 
     private Vector2 SquirrelAt() => new((W * 0.08f) + (squirrelX * W * 0.84f), Branch(squirrelX) - 5);
 
-    /// <summary>Altura de la rama grande, de 0 (izquierda) a 1 (derecha).</summary>
     private static float Branch(float k) => 78 - (MathF.Sin(k * MathF.PI) * 20) + (MathF.Sin(k * 9) * 3);
 
     private void Rain(float dt)
@@ -241,7 +235,6 @@ internal sealed class CatchGame : SoloGame
             Fx.Add(BitShape.Leaf, new Vector2(drops[^1].Pos.X, 50), new Vector2(H.Dice(-14, 14), 20), 2.4f, Vg.Col(120, 180, 84), 3.4f, 30);
     }
 
-    /// <summary>De vez en cuando cruza un globo con una ayuda colgando: hay que saltar para cogerla.</summary>
     private void Gift(float dt)
     {
         if (balloon == null)
@@ -312,7 +305,6 @@ internal sealed class CatchGame : SoloGame
             if (d.Pos.X < 10 || d.Pos.X > W - 10)
                 (d.Pos.X, d.Vel.X) = (Math.Clamp(d.Pos.X, 10, W - 10), -d.Vel.X * 0.5f);
 
-            // Entra por la boca de la cesta, o le da la cesta al subir de un salto.
             var mouth = Mouth;
             if (!d.Bounced && d.Pos.Y >= mouth - 7 && was <= mouth + 20 && MathF.Abs(d.Pos.X - x) < Reach && d.Vel.Y > 0)
             {
@@ -345,7 +337,6 @@ internal sealed class CatchGame : SoloGame
         }
     }
 
-    /// <summary>Al empezar la fiesta las bombas que quedan se deshacen (fuera del repaso de la lista, que si no se desordena).</summary>
     private void NoBombs()
     {
         clearBombs = false;
@@ -432,8 +423,6 @@ internal sealed class CatchGame : SoloGame
             parts.Add(new HudPart(v => v.Star(0, 0, 10, Vg.Col(255, 150, 96), clock * 2), "x" + combo, Vg.Col(255, 196, 136)));
     }
 
-    // ---------------- Dibujo ----------------
-
     public override void Draw(Vg v, float t)
     {
         Grove(v, t);
@@ -461,7 +450,6 @@ internal sealed class CatchGame : SoloGame
                 GameProps.GoldSparks(o, t);
         }
 
-        // Hierba por delante, para que el moogle esté dentro del claro.
         for (var gx = -4f; gx < W + 10; gx += 19)
             GameArt.Tuft(v, gx, 333, 13 + (MathF.Abs(MathF.Sin(gx)) * 7), Vg.Col(74, 138, 72), t);
         if (Fever)
@@ -548,7 +536,6 @@ internal sealed class CatchGame : SoloGame
         }
     }
 
-    /// <summary>Medidor de fiesta, a la izquierda: una nuez dorada que se va llenando.</summary>
     private void FeverBar(Vg v, float t)
     {
         const float X = 15, Top = 96, Bottom = 246;
@@ -589,14 +576,12 @@ internal sealed class CatchGame : SoloGame
         ItemPainter.Food(v.At(new Vector2(12, -2), 0, 0.42f), "kupo_nut", 0);
     }
 
-    /// <summary>El claro del gran nogal: bosque al fondo, tronco enorme, la rama por donde corre la ardilla y la copa cargada de nueces.</summary>
     private void Grove(Vg v, float t)
     {
         var w = W;
         GameArt.Grad(v, -20, -20, w + 20, 190, Vg.Col(118, 196, 236), Vg.Col(222, 244, 226));
         GameArt.Grad(v, -20, 190, w + 20, 260, Vg.Col(222, 244, 226), Vg.Col(236, 240, 190));
 
-        // Rayos de sol, colinas y arboleda lejana.
         for (var i = 0; i < 4; i++)
         {
             var bx = (w * (0.12f + (i * 0.26f))) + (MathF.Sin((t * 0.3f) + i) * 8);
@@ -613,7 +598,6 @@ internal sealed class CatchGame : SoloGame
 
         GameArt.Ground(v, w, x0 => 238 + (MathF.Sin((x0 * 0.013f) + 2) * 7), 350, Vg.Col(146, 202, 108), Vg.Col(108, 166, 88), 1.8f);
 
-        // Tronco enorme en el centro, con puerta y ventana de una casita.
         var c = w / 2;
         var trunk = v.At(new Vector2(c, 286));
         trunk.Ellipse(0, 0, 118, 12, Vg.Col(60, 92, 50, 90));
@@ -634,7 +618,6 @@ internal sealed class CatchGame : SoloGame
             GameArt.Flower(trunk, s * 27, 0, 15, s < 0 ? Vg.Col(248, 150, 176) : Vg.Col(250, 214, 110), t);
         GardenPainter.Sprig(trunk, -30, -116, 10, -2.4f, Vg.Col(126, 184, 88));
 
-        // Copa de fondo, ramas y nueces que cuelgan.
         for (var i = 0; i <= (int)(w / 52) + 1; i++)
             ScenePainter.Foliage(v, i * 52, 24 + (MathF.Sin(i * 2.2f) * 8), 42, Vg.Col(98, 162, 84), i * 5, t);
         var bark = Vg.Col(150, 104, 80);
@@ -670,7 +653,6 @@ internal sealed class CatchGame : SoloGame
         for (var i = 0; i <= (int)(w / 60) + 1; i++)
             ScenePainter.Foliage(v, 18 + (i * 60), -2 + (MathF.Sin(i * 1.4f) * 6), 38, Vg.Col(124, 188, 92), (i * 7) + 2, t);
 
-        // Suelo del claro.
         GameArt.Ground(v, w, x0 => 286 + (MathF.Sin(x0 * 0.03f) * 2.4f), 350, Vg.Col(122, 186, 92), Vg.Col(86, 146, 74), 1.8f);
         for (var i = 0; i < (int)(w / 34); i++)
         {

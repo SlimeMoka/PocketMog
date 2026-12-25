@@ -8,7 +8,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Barras de necesidades e iconos de objetos dibujados con <see cref="Vg"/>.</summary>
 public static class Bars
 {
     public static readonly string[] NeedKeys = { "need.hunger", "need.happy", "need.energy", "need.hygiene", "need.health" };
@@ -18,11 +17,9 @@ public static class Bars
         Vg.Col(240, 150, 60), Vg.Col(240, 200, 60), Vg.Col(110, 170, 240), Vg.Col(90, 200, 210), Vg.Col(230, 90, 110),
     };
 
-    /// <summary>Color de la barra: el suyo, que tira a rojo cuando está baja.</summary>
     public static uint ColorFor(int index, float value)
         => value < 25 ? Vg.Mix(Vg.Col(220, 60, 60), BaseColors[index], value / 25f) : BaseColors[index];
 
-    /// <summary>Barra con su medallón, etiqueta y valor.</summary>
     public static void Need(int index, float value, string label, float width)
     {
         var size = new Vector2(width, 25 * ImGuiHelpers.GlobalScale);
@@ -35,10 +32,6 @@ public static class Bars
         NeedPainter.Need(ImGui.GetWindowDrawList(), pos, size, index, value, ColorFor(index, value), $"{label} {Math.Round(value)}", (float)ImGui.GetTime());
     }
 
-    /// <summary>
-    /// Barra de progreso sencilla con su texto a la derecha. Se adapta al ancho que queda:
-    /// si el texto no cabe al lado, la barra se acorta; y si ni así cabe, el texto va debajo (partido en líneas).
-    /// </summary>
     public static void Progress(float fraction, Vector2 size, uint color, string? overlay = null)
     {
         var dl = ImGui.GetWindowDrawList();
@@ -56,7 +49,6 @@ public static class Bars
             }
             else
             {
-                // No cabe al lado: barra a todo lo ancho y el texto debajo.
                 ProgressBar(dl, pos, fraction, size, color);
                 ImGui.Dummy(size);
                 using (ImRaii.TextWrapPos(0))
@@ -78,7 +70,6 @@ public static class Bars
     private static void ProgressBar(ImDrawListPtr dl, Vector2 bar, float fraction, Vector2 size, uint color)
         => NeedPainter.Tube(dl, bar, bar + size, color, fraction, 0, (float)ImGui.GetTime(), 5);
 
-    /// <summary>Reserva un cuadro y dibuja el icono del objeto dentro (recortado al cuadro). Devuelve si se ha pulsado.</summary>
     public static bool ItemIcon(string id, float size, float time, bool dim = false, string? buttonId = null, MogLook? look = null, bool selected = false)
     {
         var pos = ImGui.GetCursorScreenPos();
@@ -106,10 +97,6 @@ public static class Bars
         return clicked;
     }
 
-    /// <summary>
-    /// Miniatura del moogle con la prenda o el color puesto, encajada en un cuadro de 40×40 unidades
-    /// centrado en el origen del <paramref name="vg"/>. El pompón se enseña en grande.
-    /// </summary>
     public static void SkinIcon(Vg vg, string id, float time, MogLook? baseLook = null)
     {
         var item = Catalog.Get(id);
@@ -137,13 +124,11 @@ public static class Bars
         };
         look = look with { Stage = Stage.Child, Form = Form.None };
 
-        // Alas: se acerca a la espalda; sombreros: a la cabeza; lo demás: el moogle entero.
         var v = vg;
         switch (item?.Part)
         {
             case SkinPart.Hat:
             {
-                // Desde un poco por encima del sombrero hasta los ojos, centrado en el cuadro.
                 var (hy, _, ry) = MogPainter.HeadOf(look);
                 var top = hy - ry - 30;
                 var bottom = hy + (ry * 0.5f);

@@ -12,7 +12,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Lo que se hace en cada negocio del pueblo: cocina, correos, teatro, ayuntamiento, fragua y museo.</summary>
 public sealed partial class MainWindow
 {
     private static readonly Vector4 ForgeColor = new(1f, 0.72f, 0.42f, 1);
@@ -21,10 +20,7 @@ public sealed partial class MainWindow
     private string? forgePiece;
     private string? forgeSure;
 
-    /// <summary>Colección del museo a la que hay que bajar (se ha pulsado en su vitrina).</summary>
     private string? museumJump;
-
-    // ---------------- La Marmita Feliz ----------------
 
     private void KitchenPanel()
     {
@@ -65,8 +61,6 @@ public sealed partial class MainWindow
 
         ImGui.TextColored(Dim, Loc.T("town.plates_count", Town.Data.Plates));
     }
-
-    // ---------------- Oficina de Correos ----------------
 
     private void PostPanel()
     {
@@ -116,8 +110,6 @@ public sealed partial class MainWindow
         ImGui.TextColored(Dim, Loc.T("town.parcels_total", Town.Data.ParcelsDone));
     }
 
-    // ---------------- Teatro del Pompón ----------------
-
     private void TheatrePanel()
     {
         Section(Loc.T("town.concert_t"), FontAwesomeIcon.Music);
@@ -156,8 +148,6 @@ public sealed partial class MainWindow
                 });
         }
     }
-
-    // ---------------- Ayuntamiento ----------------
 
     private void HallPanel()
     {
@@ -214,12 +204,9 @@ public sealed partial class MainWindow
         }
     }
 
-    // ---------------- La Fragua ----------------
-
     private static string LookName(string key)
         => ForgeCatalog.ParseLook(key) is { } l ? Loc.T("gear." + l.Base.Id) + " (" + Loc.T("adv.rarity." + l.Rarity) + ")" : Loc.T("item." + key);
 
-    /// <summary>Lo que se le ha hecho a una pieza en la fragua (nulo si nada).</summary>
     private static string? ForgeNote(GearItem g)
     {
         var parts = new List<string>();
@@ -309,7 +296,6 @@ public sealed partial class MainWindow
         ImGui.Dummy(new Vector2(h));
     }
 
-    /// <summary>Precio de un trabajo: nueces y esquirlas.</summary>
     private void ForgePrice(ForgeCost c)
     {
         if (c.Nuts > 0)
@@ -387,7 +373,6 @@ public sealed partial class MainWindow
                             forgePiece = g.Id;
                         break;
                     default:
-                        // Se pierde la pieza: hay que pulsar dos veces.
                         if (SideButton(forgeSure == "m" + g.Id ? labels[5] + "##m" : labels[3], true, forgeSure == "m" + g.Id))
                         {
                             if (forgeSure != "m" + g.Id)
@@ -424,7 +409,6 @@ public sealed partial class MainWindow
             });
     }
 
-    /// <summary>Las cinco estrellas del temple.</summary>
     private void TemperStars(int temper)
     {
         var size = ImGui.GetTextLineHeight();
@@ -442,7 +426,6 @@ public sealed partial class MainWindow
         Service.Sounds.Play(g == null ? SoundCue.Coin : SoundCue.Celebrate);
     }
 
-    /// <summary>Elegir el aspecto de una pieza: los aprendidos y la ropa del armario, viendo cómo le queda.</summary>
     private void ForgeLooks(GearItem g)
     {
         if (IconButton(FontAwesomeIcon.Undo, Loc.T("town.look_other")))
@@ -520,7 +503,6 @@ public sealed partial class MainWindow
             }
         }
 
-        // Cómo le queda lo que se señala, en su sitio de arriba.
         var end = ImGui.GetCursorScreenPos();
         ImGui.SetCursorScreenPos(preview);
         GearPreview(trying);
@@ -529,8 +511,6 @@ public sealed partial class MainWindow
         ImGui.Spacing();
         ImGui.TextColored(Dim, Loc.T("town.look_learn"));
     }
-
-    // ---------------- Museo Moguri ----------------
 
     private static readonly (MuseumWing Wing, FontAwesomeIcon Icon)[] Wings =
     {
@@ -586,7 +566,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Lo que se puede donar ahora mismo (de una sala o de todas).</summary>
     private void DonationList(MuseumWing? wing)
     {
         var list = Town.Donations().Where(e => wing == null || e.Wing == wing).ToList();
@@ -626,7 +605,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Se sabe cómo es: los peces y los bichos que no se han pescado o cazado nunca salen en sombra.</summary>
     private bool Known(Exhibit e) => Town.Donated(e) || e.Wing switch
     {
         MuseumWing.Fish => Lake.Data.Album.ContainsKey(e.Id),
@@ -634,7 +612,6 @@ public sealed partial class MainWindow
         _ => true,
     };
 
-    /// <summary>Una pieza del museo en su cuadro; las que faltan, apagadas. Devuelve si se ha pulsado.</summary>
     private bool ExhibitIcon(Exhibit e, float size, bool dim, string note)
     {
         using var id = ImRaii.PushId(e.Key);

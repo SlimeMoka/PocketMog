@@ -14,10 +14,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Modo ampliado: la habitación a la izquierda y, a la derecha, cuidados, tienda, casa, armario,
-/// minijuegos, colección de hallazgos y logros. Los ajustes van en su propia ventana (engranaje).
-/// </summary>
 public sealed partial class MainWindow : Window, IDisposable
 {
     private const int CareTab = 0;
@@ -31,7 +27,6 @@ public sealed partial class MainWindow : Window, IDisposable
     private const int DailyTab = 8;
     private const int TownTab = 9;
 
-    /// <summary>Menús en el orden en que se ven: primero el moogle, luego lo que hacéis fuera y al final lo del día y lo conseguido.</summary>
     private static readonly (int Id, FontAwesomeIcon Icon, string Key)[] Tabs =
     {
         (CareTab, FontAwesomeIcon.Heart, "tab.care"),
@@ -63,7 +58,6 @@ public sealed partial class MainWindow : Window, IDisposable
     private readonly ListFilter achvFilter = new();
     private readonly ListFilter decorFilter = new();
 
-    /// <summary>Zoom de la habitación en la ventana grande.</summary>
     private readonly SceneZoom roomZoom = new() { CanDrag = true };
     private ItemKind shopKind = ItemKind.Food;
     private int wardrobeView = 1;
@@ -84,12 +78,10 @@ public sealed partial class MainWindow : Window, IDisposable
 
     public override void PreDraw()
     {
-        // Con la letra muy grande (escala de Dalamud), el tamaño mínimo no puede ser mayor que la pantalla.
         var fit = ImGui.GetIO().DisplaySize * 0.9f / Math.Max(0.5f, Dalamud.Interface.Utility.ImGuiHelpers.GlobalScale);
         UiKit.Classic = Config.ClassicHud;
         UiKit.Transparency = Config.WindowTransparency;
         SizeConstraints = new WindowSizeConstraints { MinimumSize = Vector2.Min(new Vector2(820, 600), fit), MaximumSize = new Vector2(float.MaxValue, float.MaxValue) };
-        // Con una partida en marcha, un clic perdido tampoco arrastra la ventana.
         Flags = InGame ? Flags | ImGuiWindowFlags.NoMove : Flags & ~ImGuiWindowFlags.NoMove;
         UiKit.PushTheme();
     }
@@ -114,7 +106,6 @@ public sealed partial class MainWindow : Window, IDisposable
         ResetScenes();
     }
 
-    /// <summary>Otra partida (moogle nuevo, copia recuperada u otro personaje): el pueblo y la granja empiezan de cero, sin nada a medias de la anterior.</summary>
     private void ResetScenes()
     {
         townView = null;
@@ -136,10 +127,8 @@ public sealed partial class MainWindow : Window, IDisposable
         Service.Save();
     }
 
-    /// <summary>Solo con el personaje dentro del juego: en el menú o la selección de personaje no sale.</summary>
     public override bool DrawConditions() => Plugin.InGame;
 
-    /// <summary>Proporción más alta que puede tener la escena del lago, los bosques y los juegos del huerto.</summary>
     private const float CoreRatio = 4 / 3f;
 
     public override void Draw()
@@ -164,7 +153,6 @@ public sealed partial class MainWindow : Window, IDisposable
         ImGui.Unindent(HeaderPad * S);
         BeamEnd("header", headerY);
 
-        // Tres columnas: el menú, siempre en el mismo sitio; el moogle con sus barras; y la pantalla elegida.
         var all = ImGui.GetContentRegionAvail().X;
         var body = ImGui.GetCursorScreenPos();
         var tiles = MainTiles();
@@ -173,11 +161,7 @@ public sealed partial class MainWindow : Window, IDisposable
         tab = Tabs[NavColumn("mainnav", tiles, Math.Max(0, Array.FindIndex(Tabs, x => x.Id == tab)), navWidth)].Id;
         ImGui.SameLine(0, 9 * S);
 
-        // La escena se encoge con la ventana para que la pantalla de la derecha tenga sitio. Mientras se juega o se decora en ella, se agranda.
         var free = all - navWidth - (20 * S);
-        // La casa es más ancha que alta y los minijuegos tienen su propio tamaño: nunca encogen la escena al empezar.
-        // En los juegos del huerto la escena nunca encoge: se queda igual de ancha o crece.
-        // En el lago la escena mide lo mismo se esté pescando o no: al darle a «¡A pescar!» no tiene que cambiar nada de sitio.
         if (fishing != null && !OnLake)
             StopFishing();
         if (hunting != null && !InWoods)
@@ -186,7 +170,6 @@ public sealed partial class MainWindow : Window, IDisposable
             EndVoyage();
         if (rest != null && !RestOnScreen)
             EndRest();
-        // Con el juego en grande, la pantalla de la derecha no está: si la partida ha acabado y se elige otra del menú, se cierra el juego.
         if (games.Result != null && Config.GamesBig && tab != tabBefore)
             games.Stop();
         var playing = games.Active != MinigameKind.None;
@@ -202,13 +185,10 @@ public sealed partial class MainWindow : Window, IDisposable
                 : arranging
                     ? Math.Min(600 * S, Math.Max(200 * S, free - (250 * S)))
                     : wideWidth;
-        // En la torre la escena también mide siempre lo mismo, se esté peleando o no.
         if (TowerOnScreen)
             leftWidth = gameSize.X;
         var sceneSize = playing || TowerOnScreen ? gameSize : new Vector2(leftWidth, lake ? Math.Max(leftWidth / ScenePainter.WideRatio, Math.Min(leftWidth / CoreRatio, Math.Min(290 * S, ImGui.GetContentRegionAvail().Y - (5 * ((25 * S) + ImGui.GetStyle().ItemSpacing.Y)) - (170 * S)))) : leftWidth / ScenePainter.WideRatio);
 
-        // El huerto en grande: la escena se queda con casi todo el ancho y la pantalla de la derecha, con lo justo para sus botones.
-        // Si sobra alto debajo de las barras, también crece hacia abajo. Mide lo mismo jugando, decorando o sin hacer nada.
         if (!playing && ((tab == GardenTab && Config.GardenBig) || ((TownOnScreen || FarmOnScreen) && Config.TownBig) || AwayOnScreen || (TownOnScreen && (puzzle != null || ((Village.Talk.Open || concert != null) && leftWidth < 380 * S)))))
         {
             leftWidth = Math.Max(leftWidth, free - Math.Clamp(free * 0.29f, 255 * S, 360 * S));
@@ -216,7 +196,6 @@ public sealed partial class MainWindow : Window, IDisposable
             sceneSize = new Vector2(leftWidth, Math.Clamp(ImGui.GetContentRegionAvail().Y - bars, leftWidth / ScenePainter.WideRatio, leftWidth / ((puzzle != null && TownOnScreen) || AwayOnScreen ? 1.25f : 1.6f)));
         }
 
-        // Las demás escenas en grande: la casa, la torre, el lago, los bosques y los minijuegos.
         var broad = Math.Max(leftWidth, free - Math.Clamp(free * 0.29f, 255 * S, 360 * S));
         towerCanGrow = broad > leftWidth * 1.05f;
         var gameBig = playing && Config.GamesBig;
@@ -232,7 +211,6 @@ public sealed partial class MainWindow : Window, IDisposable
         }
         else if (TowerOnScreen && Config.TowerBig && towerCanGrow)
         {
-            // Debajo tienen que caber la vida, los PM, el Límite y los botones del combate.
             leftWidth = broad;
             var under = (3 * (ImGui.GetFontSize() + (10 * S) + ImGui.GetStyle().ItemSpacing.Y)) + (2 * (GameButtonHeight + ImGui.GetStyle().ItemSpacing.Y)) + (34 * S);
             sceneSize = new Vector2(broad, Math.Clamp(ImGui.GetContentRegionAvail().Y - under, broad / 1.82f, broad / 1.45f));
@@ -244,7 +222,6 @@ public sealed partial class MainWindow : Window, IDisposable
             sceneSize = new Vector2(broad, Math.Clamp(ImGui.GetContentRegionAvail().Y - under, broad / ScenePainter.WideRatio, broad / CoreRatio));
         }
 
-        // Con el ratón sobre la escena, la rueda hace zoom y no mueve la columna.
         var wheelZoom = roomZoom.Hovered || (tab == GardenTab && rest == null && gardenView?.Zoom.Hovered == true) || (TownOnScreen && Village.Hovered) || (FarmOnScreen && FarmScene.Hovered);
         using (var left = ImRaii.Child("##left", new Vector2(leftWidth, 0), false, ImGuiWindowFlags.NoScrollbar | (wheelZoom ? ImGuiWindowFlags.NoScrollWithMouse : ImGuiWindowFlags.None)))
         {
@@ -277,18 +254,12 @@ public sealed partial class MainWindow : Window, IDisposable
             LockRest(new Vector2(body.X, headerY), body, navWidth, ImGui.GetItemRectMin(), ImGui.GetItemRectMax());
     }
 
-    // ---------------- Cabecera y escena ----------------
-
-    /// <summary>Margen de la cabecera dentro de su viga, a cada lado.</summary>
     private const float HeaderPad = 5;
 
-    /// <summary>Nombres cortos de los botones de la cabecera, para cuando caben.</summary>
     private static readonly string[] HeadIcons = { "ui.head_guide", "ui.head_news", "ui.head_party", "ui.head_mini", "tab.settings" };
 
-    /// <summary>Los botones de la cabecera llevan su nombre.</summary>
     private bool headNames;
 
-    /// <summary>Botón de la cabecera: el dibujo, con su nombre si cabe, y la explicación al señalarlo.</summary>
     private bool HeadButton(FontAwesomeIcon icon, string id, string name, string tip)
     {
         if (!headNames)
@@ -306,13 +277,11 @@ public sealed partial class MainWindow : Window, IDisposable
         var sp = style.ItemSpacing.X;
         var avail = ImGui.GetContentRegionAvail().X - (HeaderPad * S);
 
-        // Lo de la izquierda: nombre (grande) y fase · forma · personalidad · edad.
         var form = p.Stage is Stage.Adult or Stage.Teen ? " · " + FormText.Name(p.Form, p.Ascended && p.Stage == Stage.Adult) : string.Empty;
         var info = $"{Loc.T("stage." + p.Stage)}{form} · {Loc.T("pers." + p.Personality)} · {Loc.T("ui.age", FormatAge(p.AgeHours))}";
         var nameW = SignWidth(Service.DisplayName);
         var leftW = nameW + sp + ImGui.CalcTextSize(info).X;
 
-        // Lo de la derecha, medido de verdad: relojes, nueces, sellos y los tres botones.
         var line = ImGui.GetTextLineHeight();
         var clocks = $"{Loc.T("ui.et")} {GameClock.Format(GameClock.EorzeaHour)}   {Loc.T("ui.lt")} {GameClock.RealNow:HH:mm}";
         var nutsText = $"{Sim.Profile.Nuts}";
@@ -323,7 +292,6 @@ public sealed partial class MainWindow : Window, IDisposable
                 return ImGui.CalcTextSize(icon.ToIconString()).X;
         }
 
-        // Guía, novedades, party, reducir, idioma y ajustes (y el botón verde de actualizar si hay versión nueva).
         var update = plugin.Updates.Available != null;
         var buttons = IconW(FontAwesomeIcon.InfoCircle) + IconW(FontAwesomeIcon.Newspaper) + IconW(FontAwesomeIcon.UserFriends) + IconW(FontAwesomeIcon.CompressAlt) + IconW(FontAwesomeIcon.Cog) + ImGui.CalcTextSize("EN").X + (style.FramePadding.X * 12) + (12 * S) + (sp * 5) + (ImGui.GetFrameHeight() * 1.9f) + sp
             + (update ? IconW(FontAwesomeIcon.Download) + (style.FramePadding.X * 2) + sp : 0);
@@ -333,11 +301,8 @@ public sealed partial class MainWindow : Window, IDisposable
         var veilW = 62 * S;
         var right = money + buttons + (showClocks ? clockW : 0) + veilW + (14 * S);
 
-        // Con sitio de sobra, los botones llevan su nombre al lado del dibujo.
         var labels = HeadIcons.Sum(k => ImGui.CalcTextSize(Loc.T(k)).X + (6 * S));
 
-        // Si no cabe todo en una línea: primero los relojes pasan a ser solo el icono (con la hora en el tooltip);
-        // si aún no cabe, la parte de la derecha baja a su propia línea.
         var compactClocks = showClocks && leftW + right + (20 * S) > avail;
         if (compactClocks)
             right -= ImGui.CalcTextSize(clocks).X + sp;
@@ -376,7 +341,6 @@ public sealed partial class MainWindow : Window, IDisposable
             ImGui.SameLine(0, 16 * S);
         }
 
-        // Transparencia de las ventanas, al lado de la hora.
         if (TransparencySlider(veilW, Loc.T("ui.veil_tip", (int)MathF.Round(Transparency * 100)), out var veilDone))
             Config.WindowTransparency = Transparency;
         if (veilDone)
@@ -392,7 +356,6 @@ public sealed partial class MainWindow : Window, IDisposable
             UiKit.WrapTip(Loc.T("ui.nuts") + "\n" + Loc.T("ui.next_nut", $"{(int)left.TotalMinutes}:{left.Seconds:00}"));
         }
 
-        // Sellos kupo, la moneda del Bazar Kupo.
         ImGui.SameLine(0, 10 * S);
         StampIcon();
         ImGui.SameLine();
@@ -413,7 +376,6 @@ public sealed partial class MainWindow : Window, IDisposable
         if (HeadButton(FontAwesomeIcon.CompressAlt, "mini", "ui.head_mini", Loc.T("ui.reduce_tip")))
             plugin.ShowMini();
         ImGui.SameLine();
-        // Estilo de la interfaz: madera (nuevo) o clásico; cada jugador elige el suyo.
         if (UiKit.StyleSwitch(Loc.T(Config.ClassicHud ? "ui.hud_classic" : "ui.hud_wood")))
         {
             Config.ClassicHud = !Config.ClassicHud;
@@ -426,7 +388,6 @@ public sealed partial class MainWindow : Window, IDisposable
             StyleHint(ImGui.GetItemRectMin(), ImGui.GetItemRectMax());
 
         ImGui.SameLine();
-        // Cambio de idioma de un clic, sin entrar en los ajustes.
         var other = Loc.Current == Language.Spanish ? Language.English : Language.Spanish;
         if (UiKit.Button(Loc.Current == Language.Spanish ? "ES##lang" : "EN##lang"))
         {
@@ -444,10 +405,8 @@ public sealed partial class MainWindow : Window, IDisposable
 
 
 
-    /// <summary>Periódico: abre las novedades. Parpadea en dorado si hay una versión nueva instalada sin leer o una actualización disponible.</summary>
     private void NewsButton()
     {
-        // Versión nueva publicada: un botón aparte que abre el instalador de Dalamud listo para actualizar.
         if (plugin.Updates.Available is { } v)
         {
             var glow = 0.6f + (0.4f * MathF.Sin(Time * 5));
@@ -471,7 +430,6 @@ public sealed partial class MainWindow : Window, IDisposable
                 plugin.NewsWindow.Show();
         }
     }
-    /// <summary>Icono de información: abre la guía. Parpadea en dorado hasta que se abre por primera vez.</summary>
     private void GuideButton()
     {
         var news = plugin.GuideWindow.News.Count > 0;
@@ -492,7 +450,6 @@ public sealed partial class MainWindow : Window, IDisposable
         {
             if (games.Result == null)
                 Service.MarkBusy();
-            // En grande, si sobra ancho, el juego va centrado.
             var side = Config.GamesBig ? Math.Max(0, (width - sceneSize.X) / 2) : 0;
             sceneTop.X += side;
             ImGui.SetCursorPosX(ImGui.GetCursorPosX() + side);
@@ -531,12 +488,10 @@ public sealed partial class MainWindow : Window, IDisposable
         }
         else
         {
-            // En el modo decorar no hay zoom ni caricias: los clics son para mover muebles.
             if (tab != HomeTab)
                 decorating = false;
             var sceneMin = ImGui.GetCursorScreenPos();
             var petted = RoomView.Draw(plugin, sceneSize, true, 1.5f * sceneSize.Y / 330f, "##room", decorating ? null : roomZoom);
-            // Al pulsar, la escena se queda con el clic: sin esto, justo en ese momento el botón creería que el ratón no está encima.
             var overScene = ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem);
             var overBig = HomeOnScreen && BigToggle(sceneMin, sceneSize, overScene, Config.HomeBig, "home", null, () => Config.HomeBig = !Config.HomeBig);
             if (overBig || bigHeld)
@@ -567,7 +522,6 @@ public sealed partial class MainWindow : Window, IDisposable
         for (var i = 0; i < values.Length; i++)
             Bars.Need(i, values[i], Loc.T(Bars.NeedKeys[i]), width);
 
-        // Cariño en corazones.
         var heart = ImGui.GetTextLineHeight() * 1.3f;
         var love = ImGui.GetCursorScreenPos();
         ImGui.Dummy(new Vector2(heart * 5, heart));
@@ -576,7 +530,6 @@ public sealed partial class MainWindow : Window, IDisposable
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + ((heart - ImGui.GetTextLineHeight()) / 2));
         ImGui.TextColored(Dim, Loc.T("ui.affection"));
 
-        // Heridas de aventura.
         if (Sim.Adventure.Data.Injury > 0)
         {
             var inj = Sim.Adventure.Data;
@@ -585,7 +538,6 @@ public sealed partial class MainWindow : Window, IDisposable
                 UiKit.WrapTip(Loc.T("adv.injury_tip", Sim.Pet.Name, (int)inj.InjuryCare, (int)AdventureSim.CarePerLevel));
         }
 
-        // Etapa siguiente.
         var next = (int)p.Stage;
         if (next < PetSim.StageHours.Length)
         {
@@ -597,18 +549,14 @@ public sealed partial class MainWindow : Window, IDisposable
         NowLeft(width);
     }
 
-    // ---------------- Pestañas ----------------
-
     private void DrawTabs()
     {
-        // Al salir del huerto se apagan «probar adorno» y «mover adornos» (si no, siguen puestos al volver).
         if (tab != GardenTab)
         {
             gardenTry = null;
             gardenArranging = false;
         }
 
-        // Peleando en la torre hace falta el sitio para las órdenes.
         if (towerFight == null)
             PageHeader();
 
@@ -653,15 +601,9 @@ public sealed partial class MainWindow : Window, IDisposable
         }
     }
 
-    /// <summary>Objetos encontrados en mapas de un tipo.</summary>
     private IEnumerable<ItemDef> Finds(ItemKind kind, SkinPart part = SkinPart.None)
         => Sim.Profile.Owned.Where(FindCatalog.IsFind).OrderBy(id => id, StringComparer.Ordinal).Select(Catalog.Get).OfType<ItemDef>().Where(i => i.Kind == kind && (part == SkinPart.None || i.Part == part));
 
-    /// <summary>
-    /// Los botones de «Cuidados», cada uno con su dibujo animado y el nombre al lado. Todos miden lo mismo (lo que ocupa el
-    /// texto más largo, contando «Apagar la luz» y «Despertar»), así ninguno cambia de tamaño al pulsarlo. Van en una, dos o
-    /// cuatro columnas según el hueco.
-    /// </summary>
     private void CareTiles(float size)
     {
         var medicine = Sim.PantryCount("medicine");
@@ -685,7 +627,6 @@ public sealed partial class MainWindow : Window, IDisposable
             var (label, paint, act) = tiles[i];
             var pos = ImGui.GetCursorScreenPos();
             bool pressed;
-            // Tras una caricia el botón se apaga y cuenta los segundos hasta la siguiente.
             var wait = i == 1 ? Sim.CaressWait : 0;
             using var off = ImRaii.Disabled(wait > 0);
             if (wait > 0)
@@ -753,7 +694,6 @@ public sealed partial class MainWindow : Window, IDisposable
             _ => Catalog.Skins.Where(s => !s.Starter && !s.Id.EndsWith("_none", StringComparison.Ordinal)).ToArray(),
         };
 
-        // Con texto en el buscador se busca en toda la tienda, no solo en la pestaña.
         var items = shopFilter.Searching ? kinds.SelectMany(ItemsOf).ToArray() : ItemsOf(shopKind);
         bool Unlocked(ItemDef i) => i.Kind == ItemKind.Food ? Sim.PantryCount(i.Id) > 0 : Sim.Has(i.Id);
         shopFilter.Draw("shopfilter", items.Count(Unlocked), items.Length);
@@ -786,7 +726,6 @@ public sealed partial class MainWindow : Window, IDisposable
         }
         else
         {
-            // Muebles y ropa: un apartado plegable por tipo, con lo que ya tienes de cada uno.
             foreach (var group in ItemGroups.Order)
             {
                 var list = shown.Where(i => ItemGroups.Of(i) == group).ToList();
@@ -821,7 +760,6 @@ public sealed partial class MainWindow : Window, IDisposable
         _ => FontAwesomeIcon.Star,
     };
 
-    /// <summary>Un objeto de la tienda: dibujo, qué hace y, a la derecha, el precio y los botones.</summary>
     private void ShopCard(CardGrid grid, ItemDef item, MogLook look, float side, string buy, string buy5, string see)
     {
         using var id = ImRaii.PushId(item.Id);
@@ -917,7 +855,6 @@ public sealed partial class MainWindow : Window, IDisposable
 
     private void DrawHome()
     {
-        // Lo que ayudan los muebles a descansar (camas, sofás, cojines).
         var sleepBonus = (int)MathF.Round((Sim.BedMultiplier - 1) * 100);
         var awakeSave = (int)MathF.Round((1 - Sim.AwakeMultiplier) * 100);
         using (ImRaii.PushFont(UiBuilder.IconFont))
@@ -971,12 +908,10 @@ public sealed partial class MainWindow : Window, IDisposable
         }
     }
 
-    /// <summary>Formas que vienen con ropa propia (gorro, bufanda, bolsa, capa...).</summary>
     private static bool HasFormGear(Form form) => form is not (Form.None or Form.TeenGood or Form.TeenGrumpy or Form.Classic or Form.Grumpy);
 
     private void DrawWardrobe()
     {
-        // 0 = títulos, 1-6 = partes, 7 = cara.
         var parts = new[] { SkinPart.None, SkinPart.Fur, SkinPart.Pom, SkinPart.Wings, SkinPart.Hat, SkinPart.Accessory, SkinPart.Outfit };
         var sub = new (FontAwesomeIcon, string)[]
         {
@@ -1022,7 +957,6 @@ public sealed partial class MainWindow : Window, IDisposable
             ImGui.Spacing();
         }
 
-        // La ropa que trae su evolución se puede quitar (la forma y sus bonus siguen igual).
         if (part is SkinPart.Hat or SkinPart.Accessory or SkinPart.Outfit && Sim.Pet.Created && HasFormGear(Sim.Pet.Form))
         {
             UiKit.Check("wardrobe.form_gear", !Sim.Profile.PlainForm, v =>
@@ -1072,8 +1006,6 @@ public sealed partial class MainWindow : Window, IDisposable
         }
     }
 
-    // ---------------- Colección: hallazgos, álbum de formas y logros ----------------
-
     private void DrawCollection()
     {
         var sub = new TileTab[]
@@ -1098,8 +1030,6 @@ public sealed partial class MainWindow : Window, IDisposable
         }
     }
 
-    // ---------------- Ayudantes ----------------
-
     private void IconGrid(IEnumerable<string> ids, float size, Action<string> onClick, Func<string, string> tooltip, Func<string, string?>? badge)
     {
         var flow = new Flow(size);
@@ -1123,7 +1053,6 @@ public sealed partial class MainWindow : Window, IDisposable
 
 
 
-    /// <summary>Aviso de que el aspecto está fijo, con el botón para usar una Poción de fantasía.</summary>
     private void FantasiaBox(string whatKey)
     {
         ImGui.TextColored(Dim, Loc.T(whatKey));
@@ -1148,7 +1077,6 @@ public sealed partial class MainWindow : Window, IDisposable
 
     private static int SimFantasiaPrice => PetSim.FantasiaPrice;
 
-    /// <summary>Fila de la Poción de fantasía en la tienda (arriba de la comida).</summary>
     private void FantasiaShopRow()
     {
         var buy = Loc.T("shop.buy");
@@ -1182,7 +1110,6 @@ public sealed partial class MainWindow : Window, IDisposable
         ImGui.Spacing();
     }
 
-    /// <summary>Marca en la esquina de un icono: "check" (puesto), "star" (hallazgo) o un texto corto ("x3").</summary>
     private static void Badge(Vector2 pos, float size, string b)
     {
         var dl = ImGui.GetWindowDrawList();
@@ -1200,19 +1127,16 @@ public sealed partial class MainWindow : Window, IDisposable
         dl.AddText(at, icon == FontAwesomeIcon.Star ? Vg.Col(255, 225, 110) : icon == FontAwesomeIcon.Check ? Vg.Col(140, 230, 140) : Vg.Col(255, 240, 200), text);
     }
 
-    /// <summary>Estrellita dorada de «hallazgo» en la esquina de un cuadro.</summary>
     private static void FoundStar(Vector2 at)
     {
         using var font = ImRaii.PushFont(UiBuilder.IconFont);
         ImGui.GetWindowDrawList().AddText(at, Vg.Col(255, 225, 110), FontAwesomeIcon.Star.ToIconString());
     }
-    /// <summary>De qué logro sale un objeto y cómo se consigue, aunque ya lo tengas. Null si no viene de un logro.</summary>
     private string? AchievementOrigin(ItemDef? item)
     {
         if (item?.Achievement is not { } id)
             return null;
 
-        // Los secretos no se destripan hasta que los consigues.
         var done = Sim.Profile.Achievements.ContainsKey(id);
         if (!done && AchievementList.ById.TryGetValue(id, out var a) && a.Hidden)
             return Loc.T("item.from_secret");
@@ -1228,7 +1152,6 @@ public sealed partial class MainWindow : Window, IDisposable
 
 
 
-    /// <summary>Cuántos objetos con bono hay puestos (de dos) y lo que da cada uno ahora.</summary>
     private void BonusCount(System.Collections.Generic.IEnumerable<string> placed)
     {
         var active = BonusRules.Active(placed);
@@ -1239,7 +1162,6 @@ public sealed partial class MainWindow : Window, IDisposable
         if (ImGui.IsItemHovered())
             UiKit.WrapTip(Loc.T("bonus.count_tip", BonusRules.MaxItems));
     }
-    /// <summary>Si no se ha podido poner un objeto porque ya hay dos con bono, lo explica.</summary>
     private void PlaceResult(bool ok, bool garden)
     {
         if (ok)
@@ -1257,7 +1179,6 @@ public sealed partial class MainWindow : Window, IDisposable
         messageUntil = DateTime.UtcNow.AddSeconds(4);
     }
 
-    /// <summary>Nombre y cantidad de una comida; en las bebidas de energía, también cuánto falta para poder tomarla.</summary>
     private string FoodTip(string id)
     {
         var tip = $"{Loc.T("item." + id)} x{Sim.PantryCount(id)}";
@@ -1269,10 +1190,8 @@ public sealed partial class MainWindow : Window, IDisposable
 
     private static string WaitText(TimeSpan left) => $"{(int)left.TotalHours}:{left.Minutes:00}";
 
-    /// <summary>«5 h 12 min 08 s» (o «12 min 08 s» si falta menos de una hora).</summary>
     private static string ResetText(TimeSpan left) => left.TotalHours >= 1 ? $"{(int)left.TotalHours} h {left.Minutes:00} min {left.Seconds:00} s" : $"{left.Minutes} min {left.Seconds:00} s";
 
-    /// <summary>«30 min», «1 h 30 min», «24 h».</summary>
     private static string Hours(float h)
     {
         var min = Math.Max(1, (int)MathF.Ceiling((h * 60) - 0.01f));

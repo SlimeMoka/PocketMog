@@ -6,7 +6,6 @@ using static PocketMog.UI.GardenPainter;
 
 namespace PocketMog.UI;
 
-/// <summary>Las comidas y bebidas de la despensa. Todas caben en un cuadro de -16 a 16 centrado en (0,0).</summary>
 public static partial class ItemPainter
 {
     private static readonly uint Cream = Vg.Col(255, 246, 226);
@@ -15,15 +14,11 @@ public static partial class ItemPainter
     private static readonly uint Choco = Vg.Col(116, 68, 46);
     private static readonly uint Red = Vg.Col(234, 70, 74);
 
-    // ---------------- Piezas ----------------
-
-    /// <summary>La nuez kupo entera: cuerpo, cascabillo con escamas y rabito.</summary>
     private static void Kernel(Vg v, uint shell, uint cap)
     {
         MogPainter.Solid(v, new Vector2(0, 2), Soft(new(-10.4f, -5), new(0, -6.4f), new(10.4f, -5), new(10.8f, 2), new(8, 9), new(3, 12.8f), new(0, 14.8f), new(-3, 12.8f), new(-8, 9), new(-10.8f, 2)), shell, Vg.Darken(shell, 0.24f), L, 1.6f, 0.9f, -0.6f, -0.6f);
         for (var i = 0; i < 9; i++)
         {
-            // Vetas de la cáscara.
             var q = (i / 4f) - 1;
             v.Stroke(q * 7.6f, -2.4f, q * 9.6f, 4, q * 3.4f, 12 - (MathF.Abs(q) * 2), Clear(i % 2 == 0 ? Vg.Darken(shell, 0.34f) : Vg.Lighten(shell, 0.5f), 0.5f), 0.7f, 0.1f);
         }
@@ -51,7 +46,6 @@ public static partial class ItemPainter
         v.Curve(0, -12.4f, 0.4f, -14.6f, 2.4f, -15.8f, Vg.Lighten(cap, 0.2f), 1.6f);
     }
 
-    /// <summary>Rayo amarillo de las cosas que dan energía.</summary>
     private static void Bolt(Vg v, float x, float y, float k, uint col, uint line = 0)
     {
         Vector2 P(float a, float b) => new(x + (a * k), y + (b * k));
@@ -59,7 +53,6 @@ public static partial class ItemPainter
         v.Fan(P(0, 0), pts, col, line == 0 ? L : line, 1);
     }
 
-    /// <summary>Estrella gordita de puntas redondeadas, con volumen.</summary>
     private static void SoftStar(Vg v, float x, float y, float r, uint col, uint line, float thick)
     {
         var pts = new Vector2[10];
@@ -72,7 +65,6 @@ public static partial class ItemPainter
         MogPainter.Solid(v, new Vector2(x, y), Soft(pts), col, Vg.Darken(col, 0.18f), line, thick, 0.88f, -0.3f, -0.4f);
     }
 
-    /// <summary>Envoltorio con las puntas en zigzag, tumbado y centrado (medio ancho <paramref name="w"/>).</summary>
     private static void Wrapper(Vg v, float x0, float x1, float h, uint col, bool left, bool right)
     {
         Block(v, x0, -h, x1, h, 1.4f, col, 1.4f, false);
@@ -90,8 +82,6 @@ public static partial class ItemPainter
             v.Line(x + (s * 0.8f), -h + 1.6f, x + (s * 0.8f), h - 1.6f, Vg.Darken(col, 0.3f), 0.8f);
         }
     }
-
-    // ---------------- Comidas ----------------
 
     public static void Food(Vg v, string id, float time)
     {
@@ -123,7 +113,6 @@ public static partial class ItemPainter
                 Table(v, 0, 13.2f, 10);
                 Skin(v, skin, 1.4f, new(0, -7.4f), new(5.4f, -9.8f), new(11.4f, -7), new(13.2f, 0), new(10.4f, 8.6f), new(4.6f, 13.2f), new(0, 11.8f), new(-4.6f, 13.2f), new(-10.4f, 8.6f), new(-13.2f, 0), new(-11.4f, -7), new(-5.4f, -9.8f));
 
-                // Mejilla dorada y las vetas que bajan desde el rabito.
                 v.Soft(4.6f, 3, 6, 7, Vg.Col(255, 176, 70), 0.6f);
                 for (var i = 0; i < 17; i++)
                 {
@@ -134,7 +123,6 @@ public static partial class ItemPainter
 
                 Specks(v, 0, 1.4f, 11, 9.6f, 34, Clear(Vg.Col(255, 226, 170), 0.85f), 0.3f, 4);
 
-                // El hueco del rabito.
                 v.Ellipse(0, -6.6f, 4.8f, 1.7f, Vg.Col(120, 24, 26, 180));
                 v.Ellipse(0, -6.3f, 3.2f, 1, Vg.Col(120, 110, 40, 160));
                 v.Stroke(0, -6, 0.2f, -10, 2.4f, -13.4f, L, 2.6f, 0.8f);
@@ -142,13 +130,11 @@ public static partial class ItemPainter
                 v.Stroke(-0.3f, -7, -0.2f, -10, 1.9f, -13, Vg.Col(214, 164, 112), 0.5f);
                 Leaf(v, 0.8f, -9.6f, 11, -0.42f, Herb);
 
-                // Reflejo de ventana.
                 v.Soft(-7, -2, 3, 5, White, 0.4f);
                 v.Poly(new Vector2[] { new(-9.6f, -4), new(-7, -5.6f), new(-6.6f, -1), new(-9.4f, 0) }, Clear(White, 0.9f));
                 v.Poly(new Vector2[] { new(-9.4f, 1), new(-6.7f, 0.1f), new(-6.7f, 2.6f), new(-8.8f, 3.6f) }, Clear(White, 0.75f));
                 v.Stroke(11.4f, 3.4f, 9.4f, 8, 5.4f, 11, Clear(Vg.Col(255, 170, 150), 0.8f), 0.8f);
 
-                // Gota de agua.
                 v.Ellipse(3.4f, 6, 1.1f, 1.4f, Clear(White, 0.36f), Clear(White, 0.9f), 0.3f);
                 v.Circle(3, 5.5f, 0.35f, White);
                 break;
@@ -175,7 +161,6 @@ public static partial class ItemPainter
                 b.Stroke(-13, 5.4f, 0, 11, 13, 4.6f, Clear(Vg.Col(120, 58, 26), 0.5f), 3, 0.2f);
                 for (var i = 0; i < 4; i++)
                 {
-                    // Cada corte: borde tostado, miga y sus alveolos.
                     var x = -9.4f + (i * 6.2f);
                     Skin(b, Vg.Col(172, 98, 42), 0.7f, new(x - 2, 3.4f), new(x - 0.8f, -3), new(x + 2.8f, -6.8f), new(x + 3.6f, -2), new(x + 1.6f, 3.2f));
                     Skin(b, crumb, 0, new(x - 1.2f, 2.8f), new(x, -2.6f), new(x + 2.7f, -5.8f), new(x + 2.8f, -2), new(x + 1.2f, 2.6f));
@@ -184,14 +169,12 @@ public static partial class ItemPainter
                         b.Ellipse(x + 0.6f + ((Rnd(k, 160 + i) - 0.3f) * 1.4f), 1.6f - (k * 1.2f), 0.34f, 0.24f, Clear(Vg.Col(206, 142, 76), 0.9f));
                 }
 
-                // Harina por encima y costra agrietada.
                 for (var i = 0; i < 40; i++)
                     b.Ellipse(-12.6f + (Rnd(i, 170) * 25), -4.6f + (Rnd(i, 171) * 10), 0.24f + (Rnd(i, 172) * 0.4f), 0.2f + (Rnd(i, 173) * 0.2f), Clear(Vg.Col(255, 250, 236), 0.85f));
                 for (var i = 0; i < 5; i++)
                     b.Stroke(-11 + (i * 5), 6.4f, -10 + (i * 5), 5.4f, -8.6f + (i * 5), 6.2f, Clear(Vg.Col(120, 58, 26), 0.6f), 0.45f);
                 Shine(b, -13, -1.6f, -10, -5.8f, -4, -7, 0.8f, 0.7f);
 
-                // Una espiga al lado.
                 v.Stroke(2, 14.4f, 8, 12, 12.8f, 4, Vg.Mix(L, Vg.Col(180, 130, 50), 0.3f), 1.8f, 0.5f);
                 v.Stroke(2, 14.4f, 8, 12, 12.8f, 4, Vg.Col(224, 182, 88), 1, 0.5f);
                 for (var i = 0; i < 9; i++)
@@ -216,7 +199,6 @@ public static partial class ItemPainter
                 v.Fan(new Vector2(7.4f, 10), new Vector2[] { new(4.6f, 6.4f), new(6.4f, 7.4f), new(8.4f, 4.6f), new(10.4f, 5.4f), new(10.4f, 11.4f), new(4.6f, 14.6f) }, Vg.Darken(blue, 0.26f), L, 0.8f);
                 v.Rect(-9, -5, 4.6f, 14.6f, Vg.Col(253, 253, 255), L, 1.3f);
 
-                // Oleaje de leche.
                 v.Fan(new Vector2(-2, 11), new Vector2[] { new(-9, 7), new(-7.4f, 5.8f), new(-5.6f, 5.6f), new(-3.6f, 6.6f), new(-2.2f, 7.8f), new(-0.4f, 8.8f), new(1.2f, 8.7f), new(3, 7.4f), new(4.6f, 6.4f), new(4.6f, 14.6f), new(-9, 14.6f) }, blue, L, 0.9f);
                 v.Stroke(-8.4f, 7.6f, -5, 5, -2, 8.8f, Clear(White, 0.85f), 0.7f);
                 v.Stroke(-1.4f, 9.4f, 1.4f, 10, 4, 7.8f, Clear(White, 0.85f), 0.7f);
@@ -237,7 +219,6 @@ public static partial class ItemPainter
                     v.Circle(x - (r1 * 0.3f), y - (r1 * 0.3f), r1 * 0.26f, White);
                 }
 
-                // Gotas de frío.
                 foreach (var (x, y) in new[] { (3.2f, 0f), (-8f, 9.6f), (2.6f, 4.6f), (8f, 1f) })
                     v.Ellipse(x, y, 0.45f, 0.66f, Vg.Col(196, 222, 255), Vg.Col(120, 156, 210), 0.3f);
                 break;
@@ -248,7 +229,6 @@ public static partial class ItemPainter
                 Dishware(v, 11.6f, 14.4f, Cream, Vg.Col(240, 130, 156));
                 Mug(v, 10, -4, 11.6f, Cream, Vg.Col(196, 108, 44));
 
-                // Filo dorado, guirnalda de flores y rodaja de limón.
                 v.Arc(0, -4, 9.7f, 3, 0.1f, 3, Vg.Darken(Gold, 0.1f), 0.7f);
                 v.Stroke(-8.8f, 6.4f, -2, 9, 8.8f, 5, Vg.Col(110, 168, 96), 0.7f, 0.3f);
                 foreach (var (x, y, a) in new[] { (-6.6f, 7f, -2.4f), (-3.6f, 7.8f, 0.7f), (4.4f, 6.6f, -1.2f), (6.8f, 5.8f, 0.6f) })
@@ -262,7 +242,6 @@ public static partial class ItemPainter
                 v.Circle(-12, 3, 0.4f, L);
                 v.Heart(-12, 5.8f, 1.4f, Red);
 
-                // Cucharilla en el plato.
                 v.Line(5.6f, 14.4f, 13.4f, 11.4f, Vg.Col(120, 90, 50), 1.6f);
                 v.Line(5.6f, 14.4f, 13.4f, 11.4f, Gold, 0.9f);
                 v.Ellipse(4.6f, 14.6f, 1.8f, 0.9f, Gold, Vg.Col(120, 90, 50), 0.5f);
@@ -275,7 +254,6 @@ public static partial class ItemPainter
                 Table(v, 0, 13, 12);
                 Skin(v, Vg.Col(255, 254, 250), 1.5f, new(0, -14), new(4.6f, -11), new(10, -1), new(14, 7), new(12, 11.6f), new(5, 12.8f), new(-5, 12.8f), new(-12, 11.6f), new(-14, 7), new(-10, -1), new(-4.6f, -11));
 
-                // Los granos, uno a uno.
                 for (var i = 0; i < 120; i++)
                 {
                     var y = -12 + (((i * 0.618034f) % 1) * 23.4f);
@@ -290,7 +268,6 @@ public static partial class ItemPainter
 
                 Berry(v, 0, -9.4f, 2.2f, Vg.Col(222, 58, 74));
 
-                // Alga con sus fibras.
                 var nori = Vg.Col(38, 70, 54);
                 Skin(v, nori, 1.2f, new(-6.8f, 4.6f), new(0, 4), new(6.8f, 4.6f), new(6.4f, 13), new(0, 13.8f), new(-6.4f, 13));
                 for (var i = 0; i < 26; i++)
@@ -342,7 +319,6 @@ public static partial class ItemPainter
                 Egg(v, 0.8f, -4.6f, 4.2f, -0.3f);
                 Slice(v, -1.6f, -0.4f, 3, 0.84f, Vg.Col(246, 92, 62));
 
-                // Aros de cebolla, aceitunas y maíz.
                 foreach (var (x, y) in new[] { (4.4f, -1.4f), (-9.6f, -0.8f) })
                 {
                     v.Arc(x, y, 2.2f, 1.6f, 0, MathF.Tau, Vg.Col(116, 40, 110), 1.1f);
@@ -363,7 +339,6 @@ public static partial class ItemPainter
                     v.Ellipse(x - 0.26f, y - 0.24f, 0.3f, 0.2f, White);
                 }
 
-                // Cuenco de madera con sus anillos.
                 Skin(v, Oak, 1.4f, new(-15, 1), new(-6, 4.4f), new(6, 4.4f), new(15, 1), new(13.6f, 7.4f), new(8, 12.8f), new(0, 14), new(-8, 12.8f), new(-13.6f, 7.4f));
                 for (var i = 0; i < 4; i++)
                     v.Stroke(-13.4f + (i * 1.3f), 4.6f + (i * 2), 0, 9 + (i * 2.1f), 13.4f - (i * 1.3f), 4.6f + (i * 2), Clear(Vg.Darken(Oak, 0.36f), 0.55f), 0.5f, 0.2f);
@@ -381,7 +356,6 @@ public static partial class ItemPainter
                 Chopsticks(v, 15.4f, -15, 4, -2, Vg.Col(120, 62, 44));
                 Basin(v, -1.6f, 15.2f, 13.6f, bowl, soup);
 
-                // Alga, fideos, huevo, naruto, brotes y panceta.
                 var nori = Vg.Col(42, 74, 56);
                 Skin(v, nori, 1, new(-12.6f, -11.6f), new(-6.8f, -12.8f), new(-5, -2), new(-10.6f, -0.6f));
                 for (var i = 0; i < 12; i++)
@@ -406,7 +380,6 @@ public static partial class ItemPainter
                 v.Arc(9.2f, -2.4f, 1.1f, 0.6f, 0, 4, Vg.Col(255, 226, 204), 0.6f);
                 Egg(v, -4.4f, -4, 3.9f, 0.2f);
 
-                // Naruto con su espiral.
                 Under(v, 3.2f, -4.4f, 3.4f, 3);
                 Span<Vector2> gear = stackalloc Vector2[36];
                 for (var i = 0; i < 36; i++)
@@ -432,7 +405,6 @@ public static partial class ItemPainter
                     v.Ellipse(x, y, 0.36f, 0.22f, Vg.Col(104, 172, 80));
                 }
 
-                // Greca blanca del cuenco, en espiral cuadrada.
                 v.Stroke(-13.6f, 3.6f, 0, 9.4f, 13.6f, 3.6f, Vg.Col(255, 226, 206), 0.6f, 0.5f);
                 v.Stroke(-10.6f, 8.8f, 0, 13.6f, 10.6f, 8.8f, Vg.Col(255, 226, 206), 0.6f, 0.5f);
                 for (var i = -3; i <= 3; i++)
@@ -456,7 +428,6 @@ public static partial class ItemPainter
                 Table(v, 0, 12.8f, 11);
                 Skin(v, dough, 1.4f, new(-2, -13), new(4, -12.4f), new(5, -8), new(9.4f, -7.6f), new(10.4f, -3), new(13.4f, -0.6f), new(12.4f, 5.6f), new(7.6f, 11), new(1, 13), new(-6, 11.8f), new(-11.4f, 7), new(-13.2f, 0), new(-11, -7.2f), new(-7, -11.4f));
 
-                // Borde tostado, grietas y poros.
                 v.Arc(0, 0, 12, 12, -0.1f, 4.4f, Clear(Vg.Col(166, 92, 38), 0.5f), 1.8f);
                 v.Soft(-3, -2, 7, 6.4f, Vg.Col(255, 222, 152), 0.7f);
                 Specks(v, 0, 0, 11, 11, 60, Clear(Vg.Col(164, 96, 44), 0.7f), 0.3f, 5);
@@ -470,7 +441,6 @@ public static partial class ItemPainter
                 foreach (var (x, y, r, a) in new[] { (-5.4f, -6f, 2.5f, 0.2f), (0.9f, -4.4f, 2f, -0.3f), (-8f, 1.8f, 2f, 0.4f), (-1f, 2.6f, 2.7f, -0.1f), (6.6f, 1.4f, 2.2f, 0.3f), (3.6f, 8f, 2.1f, 0.1f), (-4.8f, 8.2f, 1.9f, -0.4f), (9.4f, 5.4f, 1.3f, 0f) })
                     Chunk(v, x, y, r, Choco, a);
 
-                // Marca del mordisco y migas.
                 v.Stroke(4.2f, -11.8f, 4, -8.4f, 8.8f, -7.4f, Clear(Vg.Col(255, 232, 176), 0.9f), 1.2f);
                 v.Stroke(9.2f, -6.8f, 9.4f, -3.4f, 12.6f, -1, Clear(Vg.Col(255, 232, 176), 0.9f), 1.2f);
                 foreach (var (x, y, r) in new[] { (9f, -11f, 1.2f), (12.6f, -8f, 0.9f), (12f, -12.6f, 0.7f), (13.6f, -4.6f, 0.6f) })
@@ -484,7 +454,6 @@ public static partial class ItemPainter
                 var cone = Vg.Col(232, 166, 88);
                 v.Rotation = MathF.Sin(time * 1.6f) * 0.03f;
 
-                // Cucurucho con su rejilla en relieve y el papelito de abajo.
                 v.Poly(new Vector2[] { new(-8.4f, 0), new(8.4f, 0), new(1.2f, 15.6f), new(0, 16.4f), new(-1.2f, 15.6f) }, cone, L, 1.3f);
                 for (var i = 0; i < 6; i++)
                 {
@@ -506,7 +475,6 @@ public static partial class ItemPainter
                 foreach (var (x, y) in new[] { (-1.4f, 10.8f), (1.4f, 11f), (0f, 13.2f) })
                     v.Heart(x, y, 0.85f, Vg.Col(246, 110, 146));
 
-                // Barquillo relleno.
                 var w = v.At(new Vector2(6.6f, -11), 0.5f);
                 Round(w, -1.7f, -6, 1.7f, 5, 0.7f, Vg.Col(222, 154, 88), L, 1);
                 for (var i = 0; i < 5; i++)
@@ -514,7 +482,6 @@ public static partial class ItemPainter
                 w.Ellipse(0, -6, 1.6f, 0.6f, Choco, L, 0.6f);
                 w.Line(-1, -4.6f, -1, 4, Clear(White, 0.7f), 0.4f);
 
-                // Bola de vainilla y bola de fresa que chorrea.
                 var top = Vg.Col(255, 240, 200);
                 Skin(v, top, 1.2f, new(-6.6f, -7), new(-5.2f, -11.6f), new(0, -14.2f), new(5.2f, -11.6f), new(6.6f, -7), new(3, -5), new(-3, -5));
                 Specks(v, 0, -9.4f, 5.4f, 3.6f, 20, Clear(Vg.Col(96, 62, 40), 0.8f), 0.2f, 3);
@@ -551,11 +518,9 @@ public static partial class ItemPainter
                 Dishware(v, 10.4f, 15.6f, China, Vg.Col(250, 160, 184));
                 Under(v, 0, 11, 11, 2.4f, 0.5f);
 
-                // Charquito de caramelo.
                 Syrup(v, Vg.Col(170, 84, 26), new(-13, 10.6f), new(-8, 8.4f), new(8, 8.4f), new(13.2f, 10.8f), new(9, 13.4f), new(2, 13.2f), new(-3, 14.4f), new(-9, 13.4f));
                 Skin(v, egg, 1.3f, new(-7.4f + wob, -7), new(0, -7.6f), new(7.4f + wob, -7), new(9.6f + (wob * 0.5f), 1), new(11.4f, 9.6f), new(6, 11.8f), new(-6, 11.8f), new(-11.4f, 9.6f), new(-9.6f + (wob * 0.5f), 1));
 
-                // Las ondas del molde y la luz que lo atraviesa.
                 for (var i = -3; i <= 3; i++)
                 {
                     v.Stroke((i * 2.4f) + wob, -5, (i * 2.9f) + (wob * 0.5f), 2, i * 3.4f, 11 - (MathF.Abs(i) * 0.3f), Clear(Vg.Col(214, 134, 34), 0.5f), 1, 0.2f);
@@ -583,7 +548,6 @@ public static partial class ItemPainter
                 Dishware(v, 10.6f, 15.8f, China, Vg.Col(255, 160, 190));
                 Under(v, 0, 10, 13, 3, 0.5f);
 
-                // Corte (izquierda) y costado con nata (derecha).
                 v.Poly(new Vector2[] { new(-13, -2), new(3, 2), new(3, 13), new(-13, 8.4f) }, sponge, L, 1.2f);
                 v.Poly(new Vector2[] { new(3, 2), new(13, -4), new(13, 6.4f), new(3, 13) }, Vg.Col(255, 232, 238), L, 1.2f);
                 for (var i = 0; i < 70; i++)
@@ -593,7 +557,6 @@ public static partial class ItemPainter
                     v.Ellipse(-12.4f + (t * 14.8f), y + (t * 4.1f), 0.24f + (Rnd(i, 202) * 0.3f), 0.2f + (Rnd(i, 203) * 0.2f), Clear(i % 3 == 0 ? Vg.Col(255, 240, 196) : Vg.Col(206, 142, 60), 0.75f));
                 }
 
-                // Las dos capas de nata con sus fresas cortadas.
                 v.Poly(new Vector2[] { new(-13, 1.4f), new(3, 5.6f), new(3, 9), new(-13, 4.4f) }, Vg.Col(255, 250, 244), Vg.Col(206, 160, 130), 0.5f);
                 for (var i = 0; i < 5; i++)
                 {
@@ -608,13 +571,11 @@ public static partial class ItemPainter
                 v.Soft(-1, -5.4f, 6, 2, White, 0.8f);
                 v.Stroke(-10.6f, -4.5f, 0, -7.4f, 6, -8.6f, White, 0.7f);
 
-                // Peine de la nata en el costado y chorretones.
                 for (var i = 0; i < 4; i++)
                     v.Stroke(3.6f, 5 + (i * 2.2f), 8, 3 + (i * 2), 12.4f, -0.6f + (i * 2), Clear(Vg.Col(226, 150, 176), 0.6f), 0.6f, 0.6f);
                 foreach (var (x, y, len) in new[] { (5.4f, 0.6f, 2.6f), (8f, -1f, 4.2f), (10.8f, -2.6f, 2.8f) })
                     Drip(v, x, y, len, 1.1f, Vg.Col(255, 170, 196));
 
-                // Cordón de nata.
                 for (var i = 0; i < 4; i++)
                     Whip(v, 4.4f + (i * 2.7f), -0.8f - (i * 1.6f), 1.75f);
                 for (var i = 0; i < 3; i++)
@@ -635,7 +596,6 @@ public static partial class ItemPainter
                 Under(v, 0, 8, 11.4f, 2.4f, 0.55f);
                 Skin(v, roast, 1.4f, new(-12, 3), new(-10, -4), new(-3, -8.6f), new(4, -8), new(10, -3), new(11.4f, 4), new(6, 8.4f), new(-6, 8.6f));
 
-                // Piel crujiente: tostados, poros y glaseado.
                 v.Stroke(-11, 4, 0, 11.4f, 10.6f, 5, Clear(Vg.Col(110, 44, 18), 0.6f), 3, 0.2f);
                 v.Soft(-3, -4, 6.4f, 3.6f, Vg.Col(255, 196, 96), 0.75f);
                 Specks(v, 0, 0, 9.6f, 6.4f, 44, Clear(Vg.Col(128, 54, 20), 0.6f), 0.28f, 4);
@@ -646,7 +606,6 @@ public static partial class ItemPainter
                 foreach (var (x, len) in new[] { (-6.4f, 3f), (4.4f, 3.6f), (8.2f, 2.2f) })
                     Drip(v, x, 3, len, 0.9f, Vg.Col(222, 122, 40));
 
-                // Muslos con sus gorritos de papel rizado.
                 foreach (var s in new[] { -1, 1 })
                 {
                     var g = v.At(new Vector2(s * 7, 1.6f), s * 0.66f);
@@ -694,7 +653,6 @@ public static partial class ItemPainter
                     v.Circle(x, y, 0.4f + (Rnd(i, 210) * 0.5f), Vg.Col(230, 255, 240, (int)(110 * (1 - f))), Vg.Col(240, 255, 246, (int)(230 * (1 - f))), 0.25f);
                 }
 
-                // Etiqueta de papel, con las esquinas dobladas.
                 Round(v, -5.9f, 1.8f, 6.1f, 11.2f, 1, Vg.Col(120, 140, 120, 110));
                 Round(v, -6, 1.4f, 6, 10.8f, 1, Vg.Col(255, 250, 234), L, 0.9f);
                 Round(v, -5.1f, 2.3f, 5.1f, 9.9f, 0.6f, 0, Vg.Col(206, 96, 90), 0.4f);
@@ -704,7 +662,6 @@ public static partial class ItemPainter
                 v.Line(-2.7f, 5.3f, -1, 5.3f, Clear(White, 0.8f), 0.4f);
                 v.Poly(new Vector2[] { new(6, 8.8f), new(6, 10.8f), new(4, 10.8f) }, Vg.Col(222, 212, 190), L, 0.5f);
 
-                // Cristal: reflejos, cuello y corcho atado.
                 v.Soft(-7.4f, 4, 1.2f, 6, White, 0.6f);
                 Shine(v, -7.9f, 10.4f, -8.8f, 4, -7, -1, 1);
                 v.Ellipse(-5.4f, -2.8f, 1.5f, 0.7f, Clear(White, 0.95f));
@@ -720,7 +677,6 @@ public static partial class ItemPainter
                 v.Stroke(-3.6f, -9.2f, 0, -8.4f, 3.6f, -9.2f, Vg.Col(226, 74, 80), 0.9f, 0.9f);
                 MogPainter.Ribbon(v, 2.6f, -8.4f, 0.26f, Vg.Col(226, 74, 80), L);
 
-                // Una cápsula y una pastilla al lado.
                 var pill = v.At(new Vector2(11.4f, 12.8f), -0.5f);
                 Under(pill, 0, 0.8f, 3, 1.4f);
                 Round(pill, -3.2f, -1.6f, 3.2f, 1.6f, 1.6f, White, L, 0.9f);
@@ -737,7 +693,6 @@ public static partial class ItemPainter
                 Dishware(v, 11.6f, 15, China, mug);
                 Mug(v, 10.6f, -4.4f, 11.4f, mug, Vg.Col(136, 78, 42));
 
-                // Crema con dibujo de hoja.
                 v.Ellipse(0, -3.4f, 7.6f, 1.75f, Vg.Col(196, 134, 80));
                 v.Ellipse(0, -3.4f, 6.2f, 1.35f, Vg.Col(255, 238, 210));
                 foreach (var i in new[] { -2, -1, 0, 1, 2 })
@@ -745,7 +700,6 @@ public static partial class ItemPainter
                 v.Line(-5, -3.4f, 5, -3.4f, Vg.Col(170, 104, 56), 0.4f);
                 Specks(v, 3, -3.4f, 3, 0.8f, 8, Vg.Col(110, 60, 34), 0.2f, 4);
 
-                // Banda de punto con la carita.
                 v.Stroke(-9.9f, 2.4f, 0, 5.4f, 9.9f, 2.4f, Vg.Lighten(mug, 0.6f), 0.7f, 0.6f);
                 v.Stroke(-8.4f, 8.6f, 0, 11.6f, 8.4f, 8.6f, Vg.Lighten(mug, 0.6f), 0.7f, 0.6f);
                 foreach (var x in new[] { -7f, 7f })
@@ -760,7 +714,6 @@ public static partial class ItemPainter
                     b.Stroke(-1.6f, -0.7f, -0.2f, -1.2f, 1, -0.9f, Clear(Vg.Col(255, 214, 170), 0.9f), 0.45f);
                 }
 
-                // Terrón de azúcar.
                 Chunk(v, 11.4f, 12, 2, Vg.Col(252, 250, 250), 0.1f);
                 Steam(v, 0, -7.4f, time);
                 break;
@@ -772,20 +725,17 @@ public static partial class ItemPainter
                 Table(v, 0, 14.6f, 7.6f);
                 Skin(v, can, 1.4f, new(-6, -13), new(6, -13), new(8, -9.4f), new(8, 10), new(6.4f, 14), new(-6.4f, 14), new(-8, 10), new(-8, -9.4f));
 
-                // Relámpagos de fondo y franja de abajo.
                 v.Fan(new Vector2(0, 9), new Vector2[] { new(-7.7f, 6), new(-3.4f, 3.4f), new(-1.8f, 6), new(2.6f, 2.6f), new(3.6f, 5), new(7.7f, 1), new(7.7f, 10), new(5.8f, 13), new(-5.8f, 13), new(-7.7f, 10) }, Vg.Col(16, 96, 82));
                 v.Stroke(-7.7f, 6, -3.4f, 3, -1.8f, 6, Vg.Col(190, 255, 120), 0.6f);
                 v.Stroke(-1.8f, 6, 2.6f, 2.2f, 3.6f, 5, Vg.Col(190, 255, 120), 0.6f);
                 v.Stroke(3.6f, 5, 6, 2.6f, 7.7f, 1, Vg.Col(190, 255, 120), 0.6f);
 
-                // Metal: luces y sombras verticales.
                 v.Veil(new Vector2(-7.6f, -9), new Vector2(-4.4f, -10), new Vector2(-4.4f, 12), new Vector2(-7.6f, 10), Clear(White, 0), Clear(White, 0.6f), Clear(White, 0.5f), Clear(White, 0));
                 v.Veil(new Vector2(-4.4f, -10), new Vector2(-2.8f, -10), new Vector2(-2.8f, 12), new Vector2(-4.4f, 12), Clear(White, 0.6f), Clear(White, 0), Clear(White, 0), Clear(White, 0.5f));
                 v.Veil(new Vector2(3.4f, -10), new Vector2(7.7f, -9), new Vector2(7.7f, 10), new Vector2(3.4f, 12), Clear(Umbra, 0), Clear(Umbra, 0.5f), Clear(Umbra, 0.5f), Clear(Umbra, 0));
                 v.Line(7.2f, -8, 7.2f, 9, Clear(Vg.Col(160, 255, 210), 0.8f), 0.5f);
                 v.Stroke(-6.4f, 13, 0, 14.4f, 6.4f, 13, Vg.Col(206, 214, 226), 1.2f, 0.8f);
 
-                // Tapa, anilla y borde.
                 v.Ellipse(0, -13, 6.6f, 2.1f, Vg.Col(164, 172, 190), L, 1.1f);
                 v.Ellipse(0, -13.2f, 5.6f, 1.6f, Vg.Col(232, 236, 244), Vg.Col(120, 128, 150), 0.4f);
                 v.Ellipse(-1.6f, -13, 1.9f, 0.75f, Vg.Col(60, 64, 84));
@@ -816,7 +766,6 @@ public static partial class ItemPainter
                 var tilt = MathF.Sin(time * 2) * 0.8f;
                 Skin(v, Vg.Col(48, 104, 236), 0, new(-9.5f, 2.6f + tilt), new(-4.6f, 3.4f + (tilt * 0.4f)), new(0, 2.8f), new(4.6f, 3.4f - (tilt * 0.4f)), new(9.5f, 2.6f - tilt), new(8.6f, 8.6f), new(4.4f, 13), new(-4.4f, 13), new(-8.6f, 8.6f));
 
-                // Éter: capas de luz y polvo de estrellas flotando.
                 v.Soft(2, 9.4f, 7, 4.4f, Vg.Col(120, 214, 255), 0.85f);
                 v.Soft(-3.4f, 7, 4, 2.6f, Vg.Col(170, 120, 255), 0.6f);
                 v.Stroke(-9, 3 + tilt, 0, 4, 9, 3 - tilt, Vg.Col(190, 232, 255), 0.7f, 0.4f);
@@ -838,7 +787,6 @@ public static partial class ItemPainter
                 v.Ellipse(-7, 10, 0.8f, 0.6f, White);
                 v.Arc(0, 4.6f, 9.6f, 9.6f, 0.1f, 1.2f, Clear(White, 0.7f), 0.7f);
 
-                // Cuello con anillo de plata grabada y corcho.
                 v.Rect(-3.2f, -10, 3.2f, -5.2f, glass, Vg.Col(56, 60, 110), 1.2f);
                 v.Line(-1.9f, -9.4f, -1.9f, -6, White, 0.7f);
                 Round(v, -4.8f, -7.4f, 4.8f, -4.4f, 1, Vg.Col(188, 200, 226), L, 1.1f);
@@ -850,7 +798,6 @@ public static partial class ItemPainter
                 Specks(v, 0, -12.4f, 2.8f, 2, 14, Clear(Vg.Darken(cork, 0.4f), 0.75f), 0.3f, 3);
                 v.Line(-2.6f, -14.2f, 1.4f, -14.2f, Clear(White, 0.75f), 0.5f);
 
-                // Etiqueta colgando.
                 v.Curve(4, -5.6f, 8, -6, 10, -3, Vg.Col(120, 84, 60), 0.6f);
                 var tag = v.At(new Vector2(11, -0.4f), MathF.Sin(time * 1.4f) * 0.08f);
                 tag.Poly(new Vector2[] { new(-2.4f, -1.8f), new(-0.9f, -3.4f), new(0.9f, -3.4f), new(2.4f, -1.8f), new(2.4f, 3.4f), new(-2.4f, 3.4f) }, Vg.Col(255, 246, 222), L, 0.8f);
@@ -869,7 +816,6 @@ public static partial class ItemPainter
                 var cup = Vg.Col(216, 232, 208);
                 Mug(v, 8.8f, -3.6f, 12.4f, cup, Vg.Col(140, 196, 66), 0);
 
-                // Cerámica moteada, esmalte que chorrea y bambú pintado.
                 Specks(v, 0, 5.6f, 7.4f, 5.6f, 30, Clear(Vg.Col(120, 140, 110), 0.6f), 0.26f, 6);
                 Skin(v, Vg.Col(126, 186, 160), 0, new(-8.6f, -1.6f), new(-4, 0.6f), new(4, 0.6f), new(8.6f, -1.6f), new(8.4f, 1.6f), new(6, 1.4f), new(4.6f, 3.6f), new(2.4f, 1.8f), new(-0.4f, 2.4f), new(-2.4f, 4.6f), new(-4.4f, 2), new(-6.6f, 3.2f), new(-8.4f, 1.4f));
                 v.Stroke(-7.6f, -0.4f, 0, 2.2f, 7.6f, -0.4f, Clear(White, 0.6f), 0.6f, 0.3f);
@@ -887,7 +833,6 @@ public static partial class ItemPainter
                 Shine(v, -7.2f, 4.6f, -7.4f, 8, -5.6f, 10.6f, 0.9f);
                 Leaf(v, -2.4f, -2.8f, 4.4f, 0.2f, Herb);
 
-                // Dulce de arroz y hojas de té.
                 v.Ellipse(-11, 12, 2.2f, 1.5f, Vg.Col(255, 196, 208), L, 0.8f);
                 v.Ellipse(-11.6f, 11.4f, 0.8f, 0.4f, White);
                 Leaf(v, 9.4f, 13.4f, 4, -0.7f, Herb);
@@ -903,7 +848,6 @@ public static partial class ItemPainter
                 var oat = Vg.Col(206, 138, 66);
                 Skin(b, oat, 1.2f, new(-15, -3.4f), new(-13.4f, -5.4f), new(-2, -5.4f), new(-2, 5.4f), new(-12, 5.4f), new(-14.4f, 4), new(-13.4f, 1.8f), new(-15.4f, 0));
 
-                // Copos de avena, pasas, almendra y chocolate apretados.
                 for (var i = 0; i < 34; i++)
                 {
                     var f = b.At(new Vector2(-13 + (((i * 0.618034f) % 1) * 11.6f), -4.4f + (((i * 0.754878f) % 1) * 8.8f)), Rnd(i, 232) * 3.1f);
@@ -916,7 +860,6 @@ public static partial class ItemPainter
                     MixPiece(b.At(new Vector2(x, y), x), r, k);
                 Shine(b, -13, -4.4f, -8, -5, -3, -4.8f, 0.5f, 0.6f);
 
-                // Papel rasgado y envoltorio.
                 b.Fan(new Vector2(0, 0), new Vector2[] { new(-3.6f, -6), new(-2.2f, -3.8f), new(-3.8f, -1.8f), new(-2.4f, 0.4f), new(-3.8f, 2.6f), new(-2.4f, 4.4f), new(-3.4f, 6), new(1, 6), new(1, -6) }, Vg.Col(232, 236, 246), L, 0.8f);
                 Wrapper(b, -1.4f, 12.6f, 6.4f, Vg.Col(236, 100, 40), true, true);
                 b.Poly(new Vector2[] { new(-0.6f, 2.6f), new(11.8f, 0.4f), new(11.8f, 5.6f), new(-0.6f, 5.6f) }, Vg.Col(255, 176, 60));
@@ -936,7 +879,6 @@ public static partial class ItemPainter
                     MixPiece(v.At(new Vector2(x, y), a), r, c);
                 }
 
-                // Bolsa de papel, con sus dobleces y el borde en zigzag.
                 Skin(v, paper, 1.4f, new(-11, -2.4f), new(-7.6f, -0.6f), new(-4, -2.4f), new(0, -0.6f), new(4, -2.4f), new(7.6f, -0.6f), new(11, -2.4f), new(10, 6), new(9.4f, 13.4f), new(0, 14.4f), new(-9.4f, 13.4f), new(-10, 6));
                 v.Stroke(-10, -1, 0, 1.6f, 10, -1, Clear(Vg.Lighten(paper, 0.6f), 0.8f), 0.7f, 0.4f);
                 foreach (var (x0, y0, cx, cy, x1, y1) in new[] { (-9f, 2f, -6.4f, 4f, -7.4f, 7f), (8.6f, 1f, 7f, 5f, 8.4f, 8f), (-6f, 13f, -4f, 11.6f, -5f, 10f), (5.6f, 13f, 6f, 11.4f, 8f, 11f) })
@@ -966,7 +908,6 @@ public static partial class ItemPainter
                 Block(b, -14.4f, -8, 6, 8, 1.4f, Vg.Darken(Choco, 0.1f), 1.3f, false);
                 for (var i = 0; i < 6; i++)
                 {
-                    // Cada onza: bisel claro arriba, oscuro abajo y su nuez grabada.
                     var (x, y) = (-13.6f + ((i % 3) * 5.6f), -7.2f + ((i / 3) * 7.4f));
                     b.Poly(new Vector2[] { new(x, y), new(x + 5.2f, y), new(x + 4.2f, y + 1), new(x + 1, y + 1), new(x + 1, y + 5.8f), new(x, y + 6.8f) }, Vg.Lighten(Choco, 0.4f));
                     b.Poly(new Vector2[] { new(x + 5.2f, y), new(x + 5.2f, y + 6.8f), new(x, y + 6.8f), new(x + 1, y + 5.8f), new(x + 4.2f, y + 5.8f), new(x + 4.2f, y + 1) }, Vg.Darken(Choco, 0.36f));
@@ -976,7 +917,6 @@ public static partial class ItemPainter
                     b.Line(x + 0.6f, y + 0.4f, x + 3.4f, y + 0.4f, Clear(White, 0.55f), 0.35f);
                 }
 
-                // Papel de plata arrugado y envoltorio.
                 b.Fan(new Vector2(4, 0), new Vector2[] { new(-0.4f, -8.8f), new(1.6f, -5.4f), new(-1, -2.6f), new(1.4f, 0.6f), new(-0.8f, 3.6f), new(1.6f, 6), new(-0.2f, 8.8f), new(8, 8.8f), new(8, -8.8f) }, Vg.Col(222, 228, 242), L, 1);
                 foreach (var (y0, y1, k) in new[] { (-7f, -4f, 0.6f), (-3f, -1f, 0.3f), (0.6f, 3f, 0.7f), (4.4f, 7f, 0.4f) })
                 {
@@ -997,7 +937,6 @@ public static partial class ItemPainter
                 b.Ellipse(8.7f, -0.7f, 0.7f, 0.46f, Clear(White, 0.9f));
                 b.Line(5.6f, -5.6f, 5.6f, 5.6f, Clear(White, 0.6f), 0.5f);
 
-                // Una onza suelta.
                 Chunk(v, -12.6f, 11, 2.4f, Choco, 0.2f);
                 break;
             }
@@ -1010,7 +949,6 @@ public static partial class ItemPainter
                 v.Ellipse(0, 12.5f, 13.2f, 3, Vg.Darken(clay, 0.06f));
                 v.Ellipse(0, 12.5f, 11.6f, 2.4f, 0, Gold, 0.5f);
 
-                // Raíz de ginseng asomando, con sus raicillas y anillos.
                 var root = Vg.Col(244, 206, 134);
                 foreach (var (x0, y0, cx, cy, x1, y1, w) in new[] { (6f, -3f, 9f, -8f, 7.4f, -14f, 3.2f), (8f, -9f, 11f, -10f, 13f, -13.4f, 1.7f), (7.8f, -7f, 5.4f, -9f, 4.2f, -12.4f, 1.6f), (8.4f, -5f, 11f, -5.4f, 12.6f, -7.4f, 1.2f) })
                 {
@@ -1028,7 +966,6 @@ public static partial class ItemPainter
                 Berry(v, 1, -1.9f, 0.9f, Vg.Col(206, 40, 44));
                 Berry(v, 2.8f, -2.3f, 0.8f, Vg.Col(206, 40, 44));
 
-                // Cenefa dorada con medallón.
                 v.Stroke(-9.7f, 1.2f, 0, 4.6f, 9.7f, 1.2f, Gold, 0.8f, 0.6f);
                 v.Stroke(-9.5f, 2.6f, 0, 6, 9.5f, 2.6f, Gold, 0.45f, 0.6f);
                 foreach (var x in new[] { -6.6f, -4.4f, 4.8f, 7f })
@@ -1045,7 +982,6 @@ public static partial class ItemPainter
                 Straw(v, 2.4f, 8, 7, -15.6f, Vg.Col(76, 190, 226));
                 Glass(v, 9, 6, -7, 14, -5.4f, Vg.Col(176, 66, 156), Vg.Col(246, 120, 158), time);
 
-                // Remolinos de yogur y trocitos de fruta.
                 for (var i = 0; i < 3; i++)
                 {
                     v.Stroke(-6.4f + (i * 0.6f), 0.4f + (i * 4.2f), -1, -2.4f + (i * 4.4f), 2, 1.4f + (i * 4), Clear(Vg.Col(255, 220, 236), 0.75f), 1.5f, 0.1f);
@@ -1058,7 +994,6 @@ public static partial class ItemPainter
                 Berry(v, -5.6f, -8.6f, 2.5f, Vg.Col(70, 84, 196));
                 Berry(v, 3.6f, -8.4f, 2, Vg.Col(70, 84, 196));
 
-                // Frambuesa, grano a grano.
                 Under(v, 0, -9.4f, 2.6f, 2);
                 v.Circle(-0.4f, -10.6f, 2.6f, Vg.Col(150, 16, 56), L, 1);
                 for (var i = 0; i < 12; i++)
@@ -1072,7 +1007,6 @@ public static partial class ItemPainter
                 Leaf(v, -1.2f, -12.8f, 5, -2.1f, Herb);
                 Leaf(v, -0.6f, -12.8f, 4.6f, -1, Vg.Lighten(Herb, 0.14f));
 
-                // Corona de los arándanos.
                 foreach (var (x, y) in new[] { (-5.3f, -9.6f), (3.9f, -9.2f) })
                     for (var i = 0; i < 5; i++)
                         v.Tri(x - 0.7f, y, x + 0.1f, y + 0.4f, x + (MathF.Cos(i * 1.26f) * 0.9f), y + (MathF.Sin(i * 1.26f) * 0.6f), Vg.Col(36, 42, 116));
@@ -1087,7 +1021,6 @@ public static partial class ItemPainter
                 var b = v.At(Vector2.Zero, -0.32f);
                 Wrapper(b, -12.4f, 12.4f, 7.4f, Vg.Col(48, 82, 206), true, true);
 
-                // Franjas doradas, destellos y brillo del plástico.
                 foreach (var s in new[] { -1, 1 })
                 {
                     b.Poly(new Vector2[] { new(s * 11.4f, -7), new(s * 7.4f, -7), new(s * 9.6f, 7), new(s * 12, 7) }, Gold);
@@ -1118,7 +1051,6 @@ public static partial class ItemPainter
                 var glow = 0.5f + (0.5f * MathF.Sin(time * 3.2f));
                 v.Soft(0, 3, 18, 17, Vg.Col(196, 130, 255), 0.4f + (0.36f * glow));
 
-                // Alitas doradas con sus plumas.
                 foreach (var s in new[] { -1, 1 })
                 {
                     for (var i = 0; i < 5; i++)
@@ -1126,7 +1058,6 @@ public static partial class ItemPainter
                     Berry(v, s * 8.6f, 1.6f, 1.2f, Vg.Col(255, 130, 200));
                 }
 
-                // Frasco tallado: cada cara con su luz.
                 var glass = Vg.Col(236, 220, 255);
                 v.Fan(new Vector2(0, 4), new Vector2[] { new(-3.6f, -6), new(3.6f, -6), new(10, 1), new(9, 7.6f), new(0, 15.4f), new(-9, 7.6f), new(-10, 1) }, glass, Vg.Col(70, 40, 110), 1.4f);
                 v.Poly(new Vector2[] { new(-3.6f, -5.4f), new(3.6f, -5.4f), new(3.6f, 1), new(-3.6f, 1) }, Clear(White, 0.5f));
@@ -1148,7 +1079,6 @@ public static partial class ItemPainter
                 v.Poly(new Vector2[] { new(-8.4f, 0.4f), new(-4, -4), new(-3.2f, -3), new(-6.8f, 0.8f) }, Clear(White, 0.95f));
                 Glint(v, 2.6f, 6, 2.4f + (glow * 1.8f), White);
 
-                // Cuello, collar grabado y tapón de rubí rosa.
                 v.Rect(-2.8f, -11, 2.8f, -8, glass, L, 1);
                 v.Line(-1.7f, -10.6f, -1.7f, -8.4f, White, 0.7f);
                 Round(v, -4.8f, -8.6f, 4.8f, -5, 1, Gold, L, 1.1f);
@@ -1167,7 +1097,6 @@ public static partial class ItemPainter
                 v.Soft(0, -1, 18, 17, Vg.Col(255, 226, 110), 0.5f + (MathF.Sin(time * 2) * 0.16f));
                 Table(v, 0, 15, 14);
 
-                // Cojín de terciopelo con borlas.
                 var velvet = Vg.Col(178, 36, 78);
                 Skin(v, velvet, 1.3f, new(-15.4f, 6.4f), new(-8, 7.6f), new(0, 7), new(8, 7.6f), new(15.4f, 6.4f), new(14.4f, 11), new(15.4f, 15.6f), new(8, 15), new(0, 16), new(-8, 15), new(-15.4f, 15.6f), new(-14.4f, 11));
                 v.Soft(-5, 10, 7, 2.4f, Vg.Col(255, 130, 160), 0.6f);
@@ -1194,7 +1123,6 @@ public static partial class ItemPainter
 
             case "food_starcandy":
             {
-                // Palito a rayas en espiral.
                 v.Line(0, 3, 0, 16.4f, Vg.Mix(L, Vg.Col(200, 60, 110), 0.3f), 2.9f);
                 v.Line(0, 3, 0, 16, White, 2);
                 for (var i = 0; i < 6; i++)
@@ -1208,7 +1136,6 @@ public static partial class ItemPainter
                 SoftStar(c, 0, 0.1f, 5, Vg.Col(104, 196, 255), Vg.Col(40, 110, 200), 0.6f);
                 SoftStar(c, 0, 0, 2.2f, White, Vg.Col(120, 190, 240), 0.4f);
 
-                // Azúcar en cristales y brillo de caramelo.
                 for (var i = 0; i < 22; i++)
                 {
                     var (s, q) = MathF.SinCos(i * 2.4f);
@@ -1236,7 +1163,6 @@ public static partial class ItemPainter
                 Table(v, 0, 14.6f, 8.6f);
                 Skin(v, Vg.Col(222, 230, 255), 1.4f, new(-4, -9), new(4, -9), new(5, -5), new(9.4f, 0), new(9.6f, 10), new(7.4f, 14), new(-7.4f, 14), new(-9.6f, 10), new(-9.4f, 0), new(-5, -5));
 
-                // Cielo embotellado: noche en degradado, nubes de leche, luna y constelación.
                 var wave = MathF.Sin(time * 2) * 0.5f;
                 Skin(v, Vg.Col(56, 62, 158), 0, new(-8.2f, 0), new(-3, -1.4f + wave), new(3, -0.4f - wave), new(8.2f, 0), new(8.4f, 9), new(6.2f, 12.8f), new(-6.2f, 12.8f), new(-8.4f, 9));
                 v.Soft(0, 9, 8, 4.4f, Vg.Col(186, 130, 230), 0.8f);
@@ -1263,7 +1189,6 @@ public static partial class ItemPainter
                 v.Line(-3, -14, 1.6f, -14, Clear(White, 0.75f), 0.5f);
                 MogPainter.Ribbon(v, 0, -7.4f, 0.58f, Vg.Col(255, 196, 74), L);
 
-                // Lunita colgando del lazo.
                 v.Line(5, -5.4f, 6.6f, -2.4f, Vg.Col(150, 110, 50), 0.5f);
                 Crescent(v, 7, -1, 1.7f, Gold);
                 break;
@@ -1275,7 +1200,6 @@ public static partial class ItemPainter
                 Dishware(v, 11.6f, 16.2f, China, Gold);
                 Under(v, 0, 11.4f, 12, 2.6f, 0.5f);
 
-                // Piso de abajo: nata estriada y chorretones de fresa.
                 Skin(v, Vg.Col(255, 240, 246), 1.3f, new(-12, 2), new(0, 4.4f), new(12, 2), new(12, 9.6f), new(8, 12.4f), new(0, 13.4f), new(-8, 12.4f), new(-12, 9.6f));
                 for (var i = -6; i <= 6; i++)
                 {
@@ -1294,7 +1218,6 @@ public static partial class ItemPainter
 
                 v.Arc(0, 1.8f, 11.4f, 3.1f, 3.3f, 4.5f, Clear(White, 0.95f), 0.7f);
 
-                // Piso de arriba, con glaseado lila.
                 Under(v, 0, 1.4f, 8.4f, 2, 0.4f);
                 var lilac = Vg.Col(188, 142, 246);
                 Skin(v, Vg.Col(255, 248, 236), 1.3f, new(-8, -6.4f), new(0, -4.6f), new(8, -6.4f), new(8, -0.6f), new(5, 1.6f), new(0, 2.4f), new(-5, 1.6f), new(-8, -0.6f));
@@ -1308,7 +1231,6 @@ public static partial class ItemPainter
 
                 v.Arc(0, -6.6f, 7.6f, 2.1f, 3.3f, 4.5f, Clear(White, 0.95f), 0.6f);
 
-                // Perlas, pompones de nata y cerezas.
                 for (var i = -4; i <= 4; i++)
                 {
                     var q = i / 4.3f;
@@ -1324,7 +1246,6 @@ public static partial class ItemPainter
                     Berry(v, s * 9.6f, -2, 1.5f, Red);
                 }
 
-                // El gran pompón de arriba.
                 var bob = MathF.Sin(time * 3) * 0.6f;
                 v.Curve(0, -7.4f, bob * 0.4f, -9.6f, bob, -11, L, 1.4f);
                 Berry(v, bob, -13, 3.6f, Vg.Col(232, 48, 78));
@@ -1336,7 +1257,6 @@ public static partial class ItemPainter
             }
 
             default:
-                // Algo sin dibujo propio: una fiambrera de moogle.
                 Table(v, 0, 11.6f, 13);
                 Block(v, -13, -5, 13, 11, 3, Vg.Col(255, 164, 192), 1.4f);
                 Round(v, -13.6f, -9, 13.6f, -3, 2.4f, Vg.Col(255, 214, 226), L, 1.3f);
@@ -1346,7 +1266,6 @@ public static partial class ItemPainter
         }
     }
 
-    /// <summary>Un fruto seco: almendra (0), avellana (1), anacardo (2) o pasa (3).</summary>
     private static void MixPiece(Vg v, float r, int kind)
     {
         switch (kind)

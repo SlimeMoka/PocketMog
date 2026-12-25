@@ -7,10 +7,8 @@ using PocketMog.Localization;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>Los marcadores de los minijuegos: tabla de arriba, consejo de abajo, cuenta atrás y resultado con estrellas. Se adaptan al ancho y a la letra.</summary>
 internal static class GameHud
 {
-    /// <summary>Cuánto crecen los letreros: en grande van con la escena; en el tamaño de siempre, 1.</summary>
     public static float Zoom { get; private set; } = 1;
 
     private static float U => UiKit.S * Zoom;
@@ -21,7 +19,6 @@ internal static class GameHud
 
     private static uint White => Vg.Col(255, 248, 232);
 
-    /// <summary>Tabla (o losa), siempre opaca para que se lea encima de la escena.</summary>
     public static void Panel(ImDrawListPtr dl, Vector2 a, Vector2 b, uint seed)
     {
         dl.AddRectFilled(a, b, UiKit.Classic ? Vg.Col(40, 43, 51) : Vg.Col(60, 36, 24), 6 * UiKit.S);
@@ -72,7 +69,6 @@ internal static class GameHud
         if (left < 0)
             return;
 
-        // Barra de lo que queda: verde, ámbar y roja (que late cuando se acaba).
         left = Math.Clamp(left, 0, 1);
         var p0 = new Vector2(a.X + (9 * u), b.Y - (8.5f * u));
         var p1 = new Vector2(b.X - (9 * u), b.Y - (3.5f * u));
@@ -94,7 +90,6 @@ internal static class GameHud
         UiKit.Write(dl, text, size, at, col);
     }
 
-    /// <summary>Abajo: lo que hay que hacer ahora.</summary>
     public static void Hint(ImDrawListPtr dl, Vector2 min, Vector2 max, string text)
     {
         var u = U;
@@ -131,7 +126,6 @@ internal static class GameHud
         Big(dl, (min + max) / 2, Loc.T("game2.go"), (max.Y - min.Y) * (0.12f + ((1 - k) * 0.1f)), Vg.Col(255, 226, 120), Math.Min(1, k * 2));
     }
 
-    /// <summary>Cartel con el resultado: estrellas (si las hay), título, puntos, datos curiosos y nueces ganadas.</summary>
     public static void Card(ImDrawListPtr dl, Vector2 min, Vector2 max, float age, GameOutcome end, int stars, int reward, bool record, string? note, float t)
     {
         if (age <= 0)
@@ -160,7 +154,6 @@ internal static class GameHud
         if (note != null)
             Add(note, soft, 0.95f);
 
-        // En ventanas pequeñas se encoge la letra para que quepa entera.
         var lh = Font;
         var head = stars >= 0 ? 44 * u : 6 * u;
         var tall = lines.Sum(l => (l.Size * lh) + (3 * u)) + head + (18 * u);

@@ -5,17 +5,12 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Dibuja el huerto: la tierra de cada parcela, las plantas en cada etapa (sanas, secas, enfermas o muertas),
-/// la cosecha, las herramientas del moogle y los adornos. Todo en unidades de la escena (330 de alto).
-/// </summary>
 public static partial class GardenPainter
 {
     private static readonly uint Ink = MogPainter.Line;
     private static readonly uint Wood = Vg.Col(150, 105, 65);
     private static readonly uint WoodDark = Vg.Col(105, 72, 45);
 
-    /// <summary>Color del fruto y de la hoja de cada cultivo.</summary>
     public static (uint Fruit, uint Leaf) ColorsOf(string id) => id switch
     {
         "coerthas_carrot" => (Vg.Col(240, 130, 40), Vg.Col(90, 170, 70)),
@@ -58,9 +53,6 @@ public static partial class GardenPainter
         _ => Vg.Col(255, 255, 255),
     };
 
-    // ---------------- Herramientas ----------------
-
-    /// <summary>De dónde sale el agua (el centro de la alcachofa), respecto al origen de la regadera inclinada así.</summary>
     public static Vector2 CanRose(float tilt)
     {
         var (sin, cos) = MathF.SinCos(tilt);
@@ -73,7 +65,6 @@ public static partial class GardenPainter
         MogPainter.WateringCan(v, MogPainter.Line);
     }
 
-    /// <summary>Cesta de mimbre trenzado, con el asa y un paño.</summary>
     public static void Basket(Vg v)
     {
         var line = MogPainter.Line;
@@ -95,7 +86,6 @@ public static partial class GardenPainter
             }
         }
 
-        // Paño de cuadros que asoma por el borde.
         v.Poly(new Vector2[] { new(-7, -4), new(3, -4), new(0.4f, 0.4f), new(-2, -1.4f), new(-4.6f, 0.8f) }, Vg.Col(250, 244, 236), line, 0.9f);
         v.Line(-5.4f, -3.4f, -3.6f, -0.6f, Vg.Col(226, 96, 92), 0.9f);
         v.Line(-1.4f, -3.4f, -0.6f, -1, Vg.Col(226, 96, 92), 0.9f);
@@ -105,7 +95,6 @@ public static partial class GardenPainter
             v.Line(x, -5, x + 1, -3.6f, dark, 0.8f);
     }
 
-    /// <summary>Saquito de tela atado, con su etiqueta: semillas o abono según el color.</summary>
     public static void Sack(Vg v, uint col)
     {
         var line = MogPainter.Line;
@@ -120,7 +109,6 @@ public static partial class GardenPainter
         MogPainter.Feather(v, new Vector2(-1.8f, 5.2f), new Vector2(2.4f, 1.2f), 1.5f, Vg.Col(120, 188, 96), line, 0.7f, Vg.Col(72, 134, 68));
     }
 
-    /// <summary>Frasco de remedio con su corcho, líquido verde que burbujea y una cruz.</summary>
     public static void Bottle(Vg v)
     {
         var line = MogPainter.Line;
@@ -146,7 +134,6 @@ public static partial class GardenPainter
         v.Line(-0.8f, -11.2f, -0.8f, -9.8f, Vg.Col(240, 204, 156), 0.8f);
     }
 
-    /// <summary>Pala de jardín con mango de madera.</summary>
     public static void Shovel(Vg v, float swing)
     {
         var line = MogPainter.Line;

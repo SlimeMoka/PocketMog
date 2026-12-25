@@ -7,10 +7,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Constelaciones: el telescopio va con el ratón y solo dentro del cristal se ven bien las estrellas. En la carta está el dibujo;
-/// hay que encontrarlo en el cielo y unirlo por orden, desde la que parpadea. Las tres que salen quedan apuntadas en el atlas.
-/// </summary>
 internal sealed class StarsGame : SoloGame
 {
     public const int Figures = 3;
@@ -43,7 +39,6 @@ internal sealed class StarsGame : SoloGame
         total = host.By(95f, 85f, 80f);
         lens = new Vector2(W * 0.5f, 170);
 
-        // Primero las que faltan en el atlas; en fácil, solo las seis sencillas (y si ya están, cualquiera de ellas).
         var pool = host.Easy ? SkyCatalog.All.Take(6) : host.Hard ? SkyCatalog.All.Skip(3) : SkyCatalog.All;
         list.AddRange(pool.OrderBy(f => host.Sky.Contains(f.Id) ? 1 : 0).ThenBy(_ => host.Rng.Next()).Take(Figures));
         Next();
@@ -51,28 +46,23 @@ internal sealed class StarsGame : SoloGame
 
     private readonly record struct Dot(Vector2 At, int Step, float Size, int Seed);
 
-    /// <summary>Las constelaciones completadas, para el atlas.</summary>
     public List<string> Found { get; } = new();
 
     public override float Left => 1 - Math.Clamp(time / total, 0, 1);
 
     public override string Hint => show > 0 ? string.Empty : linked == 0 ? T("stars.hint_first") : T("stars.hint");
 
-    /// <summary>Lo que ve un jugador, para las pruebas: la estrella que toca, dónde está la lente y si se está enseñando una.</summary>
     public (Vector2 Next, Vector2 Lens, bool Wait, Vector2 Decoy) Look => (
         dots.FirstOrDefault(d => d.Step == Want).At,
         lens,
         show > 0,
         dots.Where(d => d.Step < 0).Select(d => d.At).FirstOrDefault());
 
-    /// <summary>La que hay que tocar ahora. En las cerradas se acaba volviendo a la primera.</summary>
     private int Want => linked % figure.Stars.Length;
 
     private int Links => figure.Closed ? figure.Stars.Length + 1 : figure.Stars.Length;
 
     private float Low => H.Low - 34;
-
-    // ---------------- Reglas ----------------
 
     private void Next()
     {
@@ -88,7 +78,6 @@ internal sealed class StarsGame : SoloGame
         var box = new Vector2((half.X * c) + (half.Y * s) + 14, (half.X * s) + (half.Y * c) + 12);
         var (y0, y1) = (H.Top + box.Y, Low - box.Y);
 
-        // La carta ocupa la esquina de abajo a la izquierda: el dibujo cae en el resto.
         var x0 = Math.Min(W - box.X - 6, box.X + 118);
         centre = new Vector2(H.Dice(x0, Math.Max(x0, W - box.X - 6)), y0 >= y1 ? (H.Top + Low) / 2 : H.Dice(y0, y1));
         for (var i = 0; i < figure.Stars.Length; i++)
@@ -162,7 +151,6 @@ internal sealed class StarsGame : SoloGame
         if (linked < Links)
             return;
 
-        // Completa: brilla entera y se apunta.
         show = 2.6f;
         var clean = wrongNow == 0;
         var worth = 8 + (clean ? 3 : 0) + (figure.Stars.Length > 7 ? 2 : 0);
@@ -208,9 +196,6 @@ internal sealed class StarsGame : SoloGame
         parts.Add(new HudPart(v => GameArt.Lens(v.At(new Vector2(-2, -2), 0, 0.9f)), $"{Math.Min(Figures, Found.Count + (Outcome == null && show <= 0 ? 1 : 0))}/{Figures}"));
     }
 
-    // ---------------- Dibujo ----------------
-
-    /// <summary>El cielo de noche: la vía láctea, las estrellitas de lejos, el perfil de la colina y el pueblo.</summary>
     private static void Night(Vg v, float w, float t, float low)
     {
         GameArt.Grad(v, -12, -20, w + 12, 200, Vg.Col(18, 22, 62), Vg.Col(44, 48, 110));
@@ -230,7 +215,6 @@ internal sealed class StarsGame : SoloGame
             v.Circle(x, y, 0.5f + (ScenePainter.Rnd(i, 43) * 0.7f), Vg.Col(210, 220, 255, 60 + (int)(70 * MathF.Abs(MathF.Sin((t * (0.6f + ScenePainter.Rnd(i, 44))) + i)))));
         }
 
-        // De vez en cuando, una fugaz.
         var q = (t % 7) / 0.9f;
         if (q < 1)
         {
@@ -269,7 +253,6 @@ internal sealed class StarsGame : SoloGame
             near = 1;
         var twinkle = 1 + (0.18f * MathF.Sin((t * 3) + d.Seed));
 
-        // Fuera del cristal son todas iguales. Dentro, las del dibujo tiran a doradas (en difícil, no).
         var gold = d.Step >= 0 && !H.Hard;
         var col = gold ? Vg.Col(255, 232, 150) : H.Hard && d.Step >= 0 ? Vg.Col(226, 232, 255) : Vg.Col(190, 210, 255);
         var r = (2.2f + (near * 3.6f * d.Size)) * twinkle;
@@ -282,7 +265,6 @@ internal sealed class StarsGame : SoloGame
     {
         Night(v, W, t, H.Low - 36);
 
-        // Lo que ya está unido.
         var line = Vg.Col(255, 236, 160);
         var links = Math.Min(linked, Links) - 1;
         for (var i = 0; i < links; i++)
@@ -300,7 +282,6 @@ internal sealed class StarsGame : SoloGame
             v.Arc(p.X, p.Y, 9, 9, 0, MathF.Tau, line, 1.8f);
         }
 
-        // La primera parpadea siempre; las demás, si tardas.
         if (show <= 0 && Outcome == null && (linked == 0 || idle > H.By(4f, 7f, 11f)))
         {
             var p = Place(Want);
@@ -320,7 +301,6 @@ internal sealed class StarsGame : SoloGame
         Chart(v, t);
     }
 
-    /// <summary>El cristal del telescopio: un aro de latón con su brillo.</summary>
     private void Glass(Vg v, float t)
     {
         var m = v.At(lens);
@@ -339,7 +319,6 @@ internal sealed class StarsGame : SoloGame
         m.Line(0, -5, 0, 5, Vg.Col(255, 255, 255, 90), 1);
     }
 
-    /// <summary>La carta de la esquina: el dibujo entero y por dónde se va.</summary>
     private void Chart(Vg v, float t)
     {
         var m = v.At(new Vector2(58, Low - 30), -0.03f);
@@ -367,15 +346,12 @@ internal sealed class StarsGame : SoloGame
             m.Circle(x, y, 2.6f, Vg.Col(226, 96, 96), Craft.L, 1.1f);
     }
 
-    // ---------------- La portada ----------------
-
     public static void Banner(Vg v, float w, MogLook look, bool lit, float t)
     {
         Night(v.At(Vector2.Zero, 0, 0.5f), w * 2, t, 152);
         var f = SkyCatalog.Get("moogle")!;
         ClubPainter.Figure(v.At(new Vector2(w * 0.66f, 40), 0, 0.7f), f, lit ? 1 : 0.35f + (0.65f * MathF.Abs(MathF.Sin(t * 0.4f))), Vg.Col(255, 232, 150), t);
 
-        // El telescopio y tu moogle asomado.
         var m = v.At(new Vector2(w * 0.3f, 97));
         foreach (var x in new[] { -13f, 0f, 13f })
         {

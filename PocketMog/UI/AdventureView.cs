@@ -7,21 +7,14 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// La escena mientras el moogle está de aventura: el sitio con su luz, el moogle caminando y lo que le va pasando
-/// (combates, hallazgos, descansos). Sale en la ventana grande y en la pequeña en lugar de la casa.
-/// </summary>
 public static class AdventureView
 {
-    /// <summary>Segundos de cada escena: camina un rato y luego le pasa algo.</summary>
     private const float Cycle = 16f;
 
     private const float WalkTime = 7f;
 
-    /// <summary>Unidades de escena que anda por segundo.</summary>
     private const float Speed = 34f;
 
-    /// <summary>Dibuja la aventura. Devuelve si se ha hecho clic sobre el moogle (de momento no hace nada: está lejos).</summary>
     public static bool Draw(Plugin plugin, Vector2 size, float moogleScale, string id, SceneZoom? zoom = null)
     {
         var service = plugin.Service;
@@ -42,7 +35,6 @@ public static class AdventureView
         anim.AllowWander = false;
         anim.ExternalWalk = 0;
 
-        // Qué escena toca ahora: va repasando lo que le ha pasado (lo último, más a menudo).
         var cycle = (int)MathF.Floor(t / Cycle);
         var phase = t - (cycle * Cycle);
         var soFar = adv.SoFar.ToList();
@@ -60,7 +52,6 @@ public static class AdventureView
 
         dl.PushClipRect(min, max, true);
 
-        // Zoom como en la casa y el huerto: rueda del ratón o botones de la esquina.
         zoom?.Begin(dl, min, size, hovered);
         AdventurePainter.Place(dl, min, max, active.Place, t, scroll, ScenePainter.Hour);
 
@@ -87,7 +78,6 @@ public static class AdventureView
         var scale = moogleScale * 0.9f;
         var ev2Kind = ev2?.Kind ?? AdvEventKind.Walk;
 
-        // Las preguntas respondidas se ven como un hallazgo, un descanso o un paseo según cómo salieron.
         if (ev2Kind == AdvEventKind.Choice)
             ev2Kind = ev2!.Result switch { "good" or "found" => AdvEventKind.Find, "rest" => AdvEventKind.Rest, _ => AdvEventKind.Walk };
         var blow = 0f;
@@ -96,7 +86,6 @@ public static class AdventureView
             case AdvEventKind.Win:
             case AdvEventKind.Lose:
             {
-                // Entra la criatura, pelean y gana uno de los dos.
                 var enter = Math.Clamp(k * 4, 0, 1);
                 var at = Vector2.Lerp(enemyFeet + new Vector2(size.X * 0.4f, 0), enemyFeet, enter);
                 var fight = Math.Clamp((k - 0.25f) / 0.5f, 0, 1);
@@ -120,7 +109,6 @@ public static class AdventureView
                 }
                 else if (end > 0 && !won && ev2.Healed)
                 {
-                    // Perdió, pero se cura al momento: un destello verde y vuelve a sonreír.
                     healGlow = end;
                     var better = end > 0.35f;
                     pose.Eyes = better ? Eyes.Happy : Eyes.Dizzy;
@@ -141,7 +129,6 @@ public static class AdventureView
 
             case AdvEventKind.Find:
             {
-                // Un cofrecito que se abre con un destello.
                 var chest = new Vg(dl, enemyFeet - new Vector2(size.X * 0.14f, 0), scale);
                 var open = Math.Clamp((k - 0.3f) * 3, 0, 1);
                 AdventurePainter.Chest(chest, open);
@@ -161,7 +148,6 @@ public static class AdventureView
 
             case AdvEventKind.Rest:
             {
-                // Hoguera y a descansar un poco.
                 var fire = new Vg(dl, feet + new Vector2(size.X * 0.12f, 0), scale);
                 AdventurePainter.Campfire(fire, t);
                 pose.Eyes = Eyes.Half;
@@ -187,7 +173,6 @@ public static class AdventureView
         if (healGlow > 0)
             HealSparkles(new Vg(dl, feet, scale), healGlow, t, sim.Pet.Stage);
 
-        // Con zoom se sigue al moogle; si pelea o abre un cofre, se encuadra también lo que tiene delante.
         var body = feet - new Vector2(0, MogPainter.HeightOf(sim.Pet.Stage) * 0.5f * scale);
         var focus = ev2Kind is AdvEventKind.Win or AdvEventKind.Lose or AdvEventKind.Find
             ? new Vector2((feet.X + enemyFeet.X) / 2, body.Y)
@@ -197,7 +182,6 @@ public static class AdventureView
             sim.Touch();
         Vector2 Screen(Vector2 p) => zoom?.ToScreen(p) ?? p;
 
-        // Dónde está y cuánto le queda.
         var left = Math.Max(0, (active.EndUtc - sim.Now).TotalHours);
         var label = $"{Loc.T("adv.place." + active.Place)} · {GardenView.GardenTime(left)}";
         var pad = new Vector2(6, 3);
@@ -214,7 +198,6 @@ public static class AdventureView
         else if (question != null)
             RoomView.SpeechBubble(dl, bubbleAt, Loc.T("adv.q." + question.Id) + " " + Loc.T("adv.q_hint_scene"), min, max, Math.Max(0.85f, Math.Min(1f, moogleScale)));
 
-        // Te está preguntando algo: un signo de interrogación que bota sobre su cabeza, y doble clic para ir a las opciones.
         if (question != null)
         {
             var qp = Screen(new Vector2(mogX + (22 * scale), headTop - (6 * scale) - (MathF.Abs(MathF.Sin(t * 4)) * 5 * scale)));
@@ -233,7 +216,6 @@ public static class AdventureView
     }
 
 
-    /// <summary>Destello verde de curación: un halo y crucecitas que suben.</summary>
     private static void HealSparkles(Vg v, float k, float t, Stage stage)
     {
         var h = MogPainter.HeightOf(stage);
@@ -251,7 +233,6 @@ public static class AdventureView
 
         v.Star(0, -h - 6, 5 + (2 * a), Vg.Col(200, 255, 210, (int)(255 * a)), t * 2);
     }
-    /// <summary>El aspecto del moogle con el casco y la armadura que lleva puestos (solo se ven de aventura y en la Ficha).</summary>
     public static MogLook Dressed(PetSim sim, MogLook look)
     {
         var adv = sim.Adventure;
@@ -263,7 +244,6 @@ public static class AdventureView
         return body == null ? look : Wear(look, body);
     }
 
-    /// <summary>Le pone un casco o una armadura, con el aspecto que se le haya fundido en la fragua (puede ser ropa del armario).</summary>
     public static MogLook Wear(MogLook look, GearItem g)
     {
         var cloth = g.Look != null && ForgeCatalog.ParseLook(g.Look) == null;
@@ -278,7 +258,6 @@ public static class AdventureView
         };
     }
 
-    /// <summary>La pieza tal y como se ve: con el tipo y la rareza de su aspecto.</summary>
     public static GearItem Seen(GearItem g)
     {
         var (type, rarity) = ForgeCatalog.LookOf(g);
@@ -286,11 +265,9 @@ public static class AdventureView
     }
 
 
-    /// <summary>El arma que lleva puesta para ese rol, tal y como se ve (null si no lleva ninguna suya).</summary>
     public static GearItem? WeaponOf(AdventureSim adv, Role role)
         => adv.Equipped(GearSlot.Weapon) is { } w && (w.Role == null || w.Role == role) ? Seen(w) : null;
 
-    /// <summary>Lo que lleva en la mano: la versión del arma que lleva puesta o, con la básica, la del rol o la especialización. Las raras brillan en azul y las épicas en morado con chispitas.</summary>
     public static void HeldItem(Vg v, Role role, string? spec, MogPose pose, MogLook look, string? weapon = null, Rarity rarity = Rarity.Common, float time = 0, float swing = 0)
         => AdventureGear.Weapon(v, role, spec, pose, look, weapon, rarity, time, swing);
 }

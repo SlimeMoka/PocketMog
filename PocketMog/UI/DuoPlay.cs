@@ -6,10 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Lo que hacen juntos dos moogles en casa: se buscan, se ponen uno enfrente del otro y se saludan, bailan, chocan las manos,
-/// se abrazan, se pasan una pelota o juegan a pillar. Lo ve cada jugador en su casa; no se manda nada a nadie.
-/// </summary>
 public sealed class DuoPlay
 {
     public enum Kind
@@ -22,7 +18,6 @@ public sealed class DuoPlay
         Tag,
     }
 
-    /// <summary>Uno de los dos: el tuyo o un visitante.</summary>
     public sealed class Player
     {
         public required RoomWalker Walker { get; init; }
@@ -31,7 +26,6 @@ public sealed class DuoPlay
 
         public required Action Stop { get; init; }
 
-        /// <summary>Si le han interrumpido (tu moogle, porque le has mandado otra cosa).</summary>
         public Func<bool> Interrupted { get; init; } = () => false;
     }
 
@@ -53,7 +47,6 @@ public sealed class DuoPlay
 
     public bool With(RoomWalker w) => a?.Walker == w || b?.Walker == w;
 
-    /// <summary>Lo separados que se ponen, según a qué jueguen.</summary>
     private float Gap => kind switch
     {
         Kind.HighFive => 88,
@@ -64,10 +57,8 @@ public sealed class DuoPlay
         _ => 100,
     };
 
-    /// <summary>Quedan en un sitio libre entre los dos. Falso si no hay hueco.</summary>
     public bool Start(Kind what, Player one, Player two)
     {
-        // «a» es siempre el de la izquierda.
         (a, b) = one.Walker.X <= two.Walker.X ? (one, two) : (two, one);
         kind = what;
         (time, count, beat, acting) = (0, 0, 0, false);
@@ -176,7 +167,6 @@ public sealed class DuoPlay
         }
     }
 
-    /// <summary>Hace algo una sola vez, al llegar a ese segundo.</summary>
     private void One(float at, Action what)
     {
         var bit = 1 << (int)(at * 2);
@@ -216,7 +206,6 @@ public sealed class DuoPlay
         if (beat > 0)
             return;
 
-        // Quien la tiene la lanza y el otro se prepara para cogerla.
         if (count > 0)
             fromA = !fromA;
         (fromA ? a : b)!.Do("@throw");
@@ -248,7 +237,6 @@ public sealed class DuoPlay
             return;
         }
 
-        // El que huye: lejos del otro; si se queda sin sitio, le hace un quiebro y se va hacia el otro lado.
         var away = prey.Walker.X >= hunter.Walker.X ? 1 : -1;
         var room = RoomWalker.Reach - (away * prey.Walker.X);
         if (prey.Walker.Arrived || prey.Walker.Stuck || time < 0.1f)
@@ -261,7 +249,6 @@ public sealed class DuoPlay
         if (MathF.Abs(prey.Walker.X - hunter.Walker.X) > 66 || MathF.Abs(prey.Walker.Y - hunter.Walker.Y) > 16)
             return;
 
-        // ¡Pillado! Se cambian los papeles.
         hunter.Walker.LookAt(prey.Walker.X);
         prey.Walker.LookAt(hunter.Walker.X);
         hunter.Do(away > 0 ? "@tag" : "@tag~");
@@ -271,7 +258,6 @@ public sealed class DuoPlay
         beat = 1.25f;
     }
 
-    /// <summary>La pelota en el aire y las estrellitas al chocar las manos. <paramref name="floor"/>: el centro del rodapié.</summary>
     public void Draw(ImDrawListPtr dl, Vector2 floor, float unit, float t)
     {
         if (a == null || b == null || !acting)

@@ -1,6 +1,5 @@
 namespace IconArt;
 
-/// <summary>Icono de Pocket Mog: un moogle sonriente con su pompón dentro de una burbuja de bolsillo.</summary>
 public static class Icon
 {
     public static string Build()

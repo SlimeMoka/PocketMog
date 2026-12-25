@@ -6,15 +6,10 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// El pícnic en el prado del huerto, visto de cerca (330 de alto): el cielo con sus nubes de formas, el prado con el árbol grande, el mantel con la
-/// cesta y lo que pasa por delante.
-/// </summary>
 public static partial class ScenePainter
 {
     private const float PicnicLawn = 140;
 
-    /// <summary>El color del mantel, según la estación.</summary>
     internal static uint PicnicCloth => Seasons.Now switch
     {
         Season.Spring => Vg.Col(240, 122, 158),
@@ -23,7 +18,6 @@ public static partial class ScenePainter
         _ => Vg.Col(82, 138, 204),
     };
 
-    /// <summary>Solo el cielo: las nubes con forma van justo después, por detrás de las colinas.</summary>
     public static void PicnicSky(ImDrawListPtr dl, Vector2 min, Vector2 max, float t, bool raining)
     {
         Lights.Clear();
@@ -35,7 +29,6 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    /// <summary>Las formas que toman las nubes; cada una tiene sus frases en «rest_cloud_…».</summary>
     internal static readonly string[] CloudShapes = { "pom", "fish", "heart", "chocobo", "boat", "whale", "nut", "castle", "paissa", "tonberry" };
 
     private static Vector3[] CloudPuffs(string id) => id switch
@@ -52,7 +45,6 @@ public static partial class ScenePainter
         _ => new Vector3[] { new(0, 8, 15), new(-6, 21, 12), new(7, 21, 12), new(-15, 25, 7), new(16, 25, 7), new(0, -11, 13), new(0, -23, 5), new(-17, 6, 5), new(-24, 9, 4), new(-28, 16, 6), new(17, 7, 5), new(24, 4, 4), new(31, -1, 3), new(36, -6, 2.2f) },
     };
 
-    /// <summary>Una nube con forma. <paramref name="found"/>: de 0 a 1, lo que brilla porque ya la han visto.</summary>
     internal static void ShapeCloud(Vg v, string id, float t, float found, bool grey)
     {
         var (day, dusk) = LightAt(Hour);
@@ -73,7 +65,6 @@ public static partial class ScenePainter
             v.Circle(p.X - (p.Z * 0.07f), p.Y - (p.Z * 0.1f), (p.Z * 0.92f) + puff, light);
         }
 
-        // Los remolinos que le dan volumen.
         for (var i = 0; i < puffs.Length; i += 2)
         {
             var p = puffs[i];
@@ -81,7 +72,6 @@ public static partial class ScenePainter
                 v.Arc(p.X, p.Y, p.Z * 0.62f, p.Z * 0.6f, 0.5f, 2.1f, Vg.WithAlpha(low, 0.75f), 1.6f);
         }
 
-        // Lo justo para que se reconozca.
         var ink = Vg.Mix(low, Vg.Col(76, 96, 150), 0.42f);
         switch (id)
         {
@@ -122,7 +112,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Una estrella fugaz: la cabeza en el origen y la cola hacia atrás. <paramref name="k"/>: de 0 a 1, por dónde va.</summary>
     internal static void ShootingStar(Vg v, float k, bool wished)
     {
         var a = MathF.Sin(Math.Clamp(k, 0, 1) * MathF.PI);
@@ -133,7 +122,6 @@ public static partial class ScenePainter
         v.Star(0, 0, 5.4f, Vg.WithAlpha(Craft.White, a), k * 5);
     }
 
-    /// <summary>El prado: colinas, la valla del huerto, el árbol grande con sus luces y las flores de la estación.</summary>
     public static void PicnicMeadow(ImDrawListPtr dl, Vector2 min, Vector2 max, float t, bool raining, string? fence)
     {
         var c = new Ctx(dl, min, max, t, Hour);
@@ -142,7 +130,6 @@ public static partial class ScenePainter
         HolyMount(c, c.W * 0.7f, PicnicLawn - 4, 58, Vg.Mix(Vg.Col(124, 142, 196), Vg.Col(172, 178, 216), c.Day));
         Hills(c, PicnicLawn, look.Snow ? Vg.Col(196, 212, 224) : Vg.Mix(look.Grass, Vg.Col(120, 170, 170), 0.4f), look.Snow ? Vg.Col(222, 234, 240) : Vg.Mix(look.Grass, Vg.Col(130, 188, 150), 0.3f), 58);
 
-        // La casita del huerto, a lo lejos, con su chimenea.
         var home = Stand(c, c.W * 0.86f, PicnicLawn + 1, 1.05f);
         for (var i = 0; i < 4; i++)
         {
@@ -163,7 +150,6 @@ public static partial class ScenePainter
 
         AddLight(home.P(-13, -12), 9 * c.S, Warm);
 
-        // La hierba, que se va haciendo honda hacia delante, y el caminito.
         var grass = look.Grass;
         Strip(c, x => PicnicLawn + (MathF.Sin((x * 0.016f) + 2) * 3), H, grass, Vg.Lighten(grass, 0.35f), 2.2f);
         c.Grad(180, H, Vg.WithAlpha(grass, 0), Vg.WithAlpha(Vg.Darken(grass, 0.26f), 0.85f));
@@ -178,14 +164,12 @@ public static partial class ScenePainter
                 Tuft(c, x, y, k, Vg.Darken(grass, 0.16f + (Rnd(i, 415) * 0.1f)), i);
         }
 
-        // Luz que se cuela entre las hojas.
         if (c.Day > 0.4f && !raining)
         {
             for (var i = 0; i < 9; i++)
                 v.Ellipse((c.W * 0.05f) + (i * 26) + (MathF.Sin((t * 0.5f) + i) * 3), 238 + (i * 31 % 58), 11 + (i % 3 * 4), 3.6f, Vg.Col(255, 255, 210, (int)(60 * c.Day)));
         }
 
-        // El árbol grande, con una casita para pájaros, y otro al fondo.
         var trunk = Vg.Col(136, 94, 72);
         var far = c.W * 0.965f;
         if (Seasons.Now == Season.Spring)
@@ -201,7 +185,6 @@ public static partial class ScenePainter
 
         BirdHouse(Stand(c, c.W * 0.085f, 168), t, look.Snow);
 
-        // La guirnalda de bombillas, del árbol grande al otro.
         var (from, to) = (new Vector2(c.W * 0.15f, 118), new Vector2(c.W * 0.9f, 142));
         var sag = new Vector2((from.X + to.X) / 2, 188);
         v.Curve(from.X, from.Y, sag.X, sag.Y, to.X, to.Y, Vg.Col(96, 72, 66), 1.4f);
@@ -218,7 +201,6 @@ public static partial class ScenePainter
             AddLight(b.P(0, 6), 6.4f * c.S, col);
         }
 
-        // Las flores, las setas o el muñeco de nieve.
         for (var i = 0; i < 15; i++)
         {
             var (x, y) = (Rnd(i, 421) * c.W, 192 + (Rnd(i, 422) * 128));
@@ -243,7 +225,6 @@ public static partial class ScenePainter
         Lighting(dl, min, max, "picnic", t);
     }
 
-    /// <summary>Una casita para pájaros colgada del tronco, con quien vive dentro.</summary>
     private static void BirdHouse(Vg v, float t, bool snow)
     {
         Craft.Block(v, -8.6f, -14, 8.6f, 3, 1.6f, Vg.Col(130, 182, 206), 1.4f);
@@ -260,16 +241,12 @@ public static partial class ScenePainter
         }
     }
 
-    // ---------------- El mantel ----------------
-
-    /// <summary>Un punto del mantel: <paramref name="u"/> y <paramref name="q"/>, de 0 a 1, a lo ancho y a lo hondo.</summary>
     private static Vector2 OnCloth(float mid, float u, float q, float open)
     {
         var half = (116 + (42 * q)) * open;
         return new Vector2(mid + (((u * 2) - 1) * half), 232 + (82 * q) + (MathF.Sin((u * 9) + (q * 4)) * 0.8f));
     }
 
-    /// <summary>El mantel de cuadros, con sus flecos. <paramref name="open"/>: de 0 a 1, lo que se ha extendido ya.</summary>
     public static void PicnicBlanket(Vg v, float mid, float open, float t)
     {
         var red = PicnicCloth;
@@ -280,7 +257,6 @@ public static partial class ScenePainter
         open = Math.Clamp(open, 0.05f, 1);
         v.Ellipse(mid, 278, 166 * open, 50, Vg.Col(30, 60, 34, 60));
 
-        // Los flecos, por delante y por detrás.
         for (var i = 0; i <= 44; i++)
         {
             var u = i / 44f;
@@ -303,7 +279,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Los hilos de la tela y el pespunte del borde.
         for (var j = 1; j < ny * 3; j++)
         {
             var (a, b) = (OnCloth(mid, 0, j / (ny * 3f), open), OnCloth(mid, 1, j / (ny * 3f), open));
@@ -316,7 +291,6 @@ public static partial class ScenePainter
             Craft.Stitch(v, a, b, Vg.WithAlpha(Vg.Darken(red, 0.3f), 0.8f), 4);
         }
 
-        // Arrugas suaves y una esquina doblada.
         v.Curve(mid - (96 * open), 250, mid - (60 * open), 262, mid - (20 * open), 256, Vg.Col(120, 60, 70, 50), 3);
         v.Curve(mid + (30 * open), 300, mid + (70 * open), 292, mid + (118 * open), 300, Vg.Col(120, 60, 70, 50), 3);
         if (open > 0.98f)
@@ -326,14 +300,12 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>La cesta de mimbre, con la servilleta, el pan y la botella asomando.</summary>
     internal static void PicnicBasket(Vg v, float t, bool open = true)
     {
         Craft.Shadow(v, 2, 2, 31, 5.4f);
         var cane = Vg.Col(218, 162, 96);
         if (open)
         {
-            // La botella y la barra de pan.
             var b = v.At(new Vector2(-12, -20), -0.16f);
             var glass = Seasons.Now == Season.Winter ? Vg.Col(196, 92, 84) : Vg.Col(120, 190, 150);
             Craft.Round(b, -5, -18, 5, 4, 3.4f, glass, Craft.L, 1.5f);
@@ -348,7 +320,6 @@ public static partial class ScenePainter
                 l.Curve(-3.6f, -19 + (i * 6), 0, -21 + (i * 6), 3.8f, -17.4f + (i * 6), Vg.Col(255, 226, 168), 2);
         }
 
-        // El asa, el cuerpo trenzado y el borde.
         v.Arc(0, -21, 24, 24, MathF.PI, MathF.Tau, Craft.L, 5.4f);
         v.Arc(0, -21, 24, 24, MathF.PI, MathF.Tau, cane, 3.2f);
         for (var i = 0; i < 13; i++)
@@ -370,7 +341,6 @@ public static partial class ScenePainter
             }
         }
 
-        // La servilleta de cuadros, que cuelga.
         var red = PicnicCloth;
         v.Fan(new Vector2(2, -18), Craft.Soft(new(-16, -21), new(18, -21), new(14, -12), new(4, -5), new(-7, -12)), Craft.Linen, Craft.L, 1.4f);
         foreach (var x in new[] { -8f, 0f, 8f })
@@ -384,7 +354,6 @@ public static partial class ScenePainter
         v.Heart(0, -26 + (MathF.Sin(t * 2) * 0.3f), 3.4f, Vg.Col(236, 88, 110));
     }
 
-    /// <summary>La jarra (de limonada o de chocolate caliente) con sus dos vasos.</summary>
     internal static void PicnicJug(Vg v, float t)
     {
         var hot = Seasons.Now == Season.Winter;
@@ -426,7 +395,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>El plato grande del centro. Encima van los trozos de lo que se come.</summary>
     internal static void PicnicPlate(Vg v)
     {
         v.Ellipse(1, 3, 37, 9.4f, Vg.Col(110, 50, 60, 70));
@@ -440,7 +408,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Un cojín en el que se sienta cada uno.</summary>
     internal static void PicnicCushion(Vg v, uint col)
     {
         v.Ellipse(0, 4, 35, 9, Vg.Col(110, 50, 60, 70));
@@ -451,7 +418,6 @@ public static partial class ScenePainter
             Craft.Knob(v, s * 34, 0.6f, 2.6f, Craft.Gold);
     }
 
-    /// <summary>Una hormiga con su miga. <paramref name="load"/>: lleva comida; <paramref name="flee"/>: huye.</summary>
     internal static void PicnicAnt(Vg v, float t, bool load, bool flee)
     {
         var ink = Vg.Col(74, 46, 52);
@@ -474,7 +440,6 @@ public static partial class ScenePainter
             v.Fan(new Vector2(-1, -8), Craft.Soft(new(-5, -6), new(-3, -11), new(2, -10.6f), new(4, -7), new(0, -5)), Vg.Col(248, 214, 142), Craft.L, 1);
     }
 
-    /// <summary>La sombrilla grande para cuando llueve: <paramref name="back"/>, el palo (por detrás); si no, la tela.</summary>
     internal static void PicnicParasol(Vg v, bool back, float t)
     {
         var red = PicnicCloth;
@@ -498,7 +463,6 @@ public static partial class ScenePainter
         sway.Curve(-118, -10, -60, -34, -8, -42, Vg.Col(255, 255, 255, 130), 3);
         Craft.Knob(sway, 0, -47, 5, Craft.Gold);
 
-        // Las gotas que resbalan por el borde.
         for (var i = 0; i < 9; i++)
         {
             var k = ((t * 1.1f) + (i * 0.37f)) % 1;
@@ -506,7 +470,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Lo de delante: hierbas altas y flores, mariposas o luciérnagas, lo que cae del cielo y la luz.</summary>
     public static void PicnicFront(ImDrawListPtr dl, Vector2 min, Vector2 max, float t, bool raining)
     {
         var c = new Ctx(dl, min, max, t, Hour);
@@ -549,7 +512,6 @@ public static partial class ScenePainter
 
         SealLights(dl);
 
-        // De noche, un velo suave: a los que comen los alumbra el farol del mantel.
         if (c.Night > 0.02f)
         {
             dl.AddRectFilled(min, max, Vg.Col(24, 26, 78, (int)(44 * c.Night)));
@@ -557,7 +519,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>El farol que se enciende en el mantel al anochecer.</summary>
     internal static void PicnicLantern(Vg v, float t)
     {
         v.Soft(0, -16, 46, 40, Vg.Col(255, 206, 120), 0.75f + (0.05f * MathF.Sin(t * 8)), 0.1f);
@@ -578,14 +539,12 @@ public static partial class ScenePainter
             var x = ((i * 61) + (Rnd(i, 351) * 20)) % c.W;
             var y = (((c.T * (330 + (i % 5 * 40))) + (i * 53)) % (H + 30)) - 20;
 
-            // Debajo de la sombrilla no llueve.
             if (MathF.Abs(x - (c.W / 2)) < 150 && y > 108)
                 continue;
             c.Vg.Line(x, y, x - 3, y + 13, Vg.Col(222, 236, 250, 120), 1);
         }
     }
 
-    /// <summary>El rincón del pícnic en el huerto: el mantel doblado con la cesta encima. <paramref name="done"/>: hoy ya se ha hecho.</summary>
     public static void PicnicCorner(Vg v, bool done, float t)
     {
         var red = PicnicCloth;
@@ -606,7 +565,6 @@ public static partial class ScenePainter
         PicnicBasket(v.At(new Vector2(-4, -2), 0, 0.92f), t, !done);
         if (done)
         {
-            // Unas migas y un pajarito que aprovecha.
             foreach (var (x, y) in new[] { (24f, 0f), (28f, 2f), (21f, 2.6f) })
                 v.Circle(x, y, 1, Vg.Col(222, 170, 104));
             var peck = MathF.Max(0, MathF.Sin(t * 3.4f)) * 0.5f;

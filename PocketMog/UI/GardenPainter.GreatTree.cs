@@ -6,17 +6,14 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Cómo está el árbol viejo de «Sacude el árbol».</summary>
 public enum TreeMood
 {
     Asleep,
     Awake,
 
-    /// <summary>Le hacen cosquillas.</summary>
     Laughing,
 }
 
-/// <summary>Dibujos de «Sacude el árbol»: el árbol viejo con su cara, el cajón, el panal, las abejas y la fruta que cae.</summary>
 public static partial class GardenPainter
 {
     private static Vector2 Bent(float x, float h, float sway) => new(x + TreeShake.Bend(h, sway), -h + (MathF.Abs(sway) * h * 0.0004f));
@@ -31,16 +28,12 @@ public static partial class GardenPainter
         _ => (i % 3) switch { 0 => Vg.Col(150, 196, 172), 1 => Vg.Col(128, 180, 160), _ => Vg.Col(170, 210, 190) },
     };
 
-    /// <summary>
-    /// El árbol viejo, con el pie en el origen. <paramref name="half"/> es la media anchura de la copa y <paramref name="sway"/>, lo que se dobla.
-    /// </summary>
     public static void GreatTree(Vg v, float half, float sway, TreeMood mood, float laugh, Season season, float bird, float t)
     {
         var bark = Vg.Col(176, 122, 82);
         var dark = Vg.Darken(bark, 0.24f);
         Craft.Shadow(v, 0, 3, 74, 9);
 
-        // Copa de atrás.
         for (var i = 0; i < 7; i++)
         {
             var x = -half + 26 + (i * (half - 26) / 3);
@@ -48,7 +41,6 @@ public static partial class GardenPainter
             ScenePainter.Foliage(v, p.X, p.Y, 38, Vg.Darken(LeafOf(season, i), 0.2f), i + 20, t, L);
         }
 
-        // Raíces, ramas y tronco.
         foreach (var s in stackalloc[] { -1f, 1f })
         {
             Limb(v, s * 22, -8, s * 38, -6, s * 58, 4, 8, dark);
@@ -62,7 +54,6 @@ public static partial class GardenPainter
         Trunk(v, sway, bark, dark);
         TreeFace(v, sway, mood, laugh, t);
 
-        // Ramita baja con un pajarito, que sale volando con el primer empujón.
         var twig = Bent(58, 132, sway);
         var root = Bent(17, 118, sway);
         Limb(v, root.X, root.Y, root.X + 20, root.Y - 3, twig.X, twig.Y, 5, bark);
@@ -70,7 +61,6 @@ public static partial class GardenPainter
         if (bird < 3)
             Bird(v, bird <= 0 ? twig + new Vector2(-7, -6) : twig + new Vector2(-7 + (bird * 150), -6 - (bird * 95) + (MathF.Sin(bird * 7) * 7)), bird > 0, t);
 
-        // Copa de arriba y de delante: cada mata se mueve un poco a su aire.
         for (var i = 0; i < 5; i++)
         {
             var x = (i - 2) * half * 0.33f;
@@ -98,7 +88,6 @@ public static partial class GardenPainter
             }
         }
 
-        // Al pie: setas, hierba y florecitas.
         Shroom(v, 50, 6, 9, 8, Vg.Col(236, 96, 92), 0, true);
         Shroom(v, 61, 8, 6, 5, Vg.Col(236, 96, 92), 0, false);
         var tuft = season == Season.Winter ? Vg.Col(190, 216, 196) : GrassLight;
@@ -125,7 +114,6 @@ public static partial class GardenPainter
         {
             for (var i = 0; i < n; i++)
             {
-                // Corteza, sombra a la derecha en dos tonos y luz a la izquierda.
                 var (from, to, col) = pass switch { 0 => (0f, 1f, bark), 1 => (0.6f, 1f, Vg.Mix(bark, dark, 0.55f)), 2 => (0.82f, 1f, dark), _ => (0.05f, 0.17f, Vg.Lighten(bark, 0.2f)) };
                 var up = new Vector2(0, -0.7f);
                 q[0] = Vector2.Lerp(left[i], right[i], from);
@@ -139,7 +127,6 @@ public static partial class GardenPainter
         v.Outline(left, L, 2.4f, false);
         v.Outline(right, L, 2.4f, false);
 
-        // Vetas que siguen la curva, un nudo y musgo.
         foreach (var (x, h0, h1) in stackalloc[] { (-0.62f, 12f, 52f), (-0.3f, 6f, 38f), (0.1f, 16f, 60f), (0.44f, 8f, 46f), (-0.7f, 66f, 84f), (0.66f, 62f, 88f), (-0.5f, 128f, 150f), (0.3f, 126f, 152f), (0.7f, 100f, 128f) })
         {
             var (a, b, c) = (Bent(x * TrunkHalf(h0), h0, sway), Bent((x * TrunkHalf((h0 + h1) / 2)) + 1.6f, (h0 + h1) / 2, sway), Bent(x * TrunkHalf(h1), h1, sway));
@@ -153,7 +140,6 @@ public static partial class GardenPainter
             v.Ellipse(-38 + (i * 6.4f), 1 - (i * 1.5f) + (i % 2 * 2), 5.4f, 3.4f, i % 2 == 0 ? Vg.Col(124, 176, 84) : Vg.Col(148, 198, 100));
     }
 
-    /// <summary>Cara de abuelo en la corteza: cejas y bigote de musgo.</summary>
     private static void TreeFace(Vg v, float sway, TreeMood mood, float laugh, float t)
     {
         var f = v.At(Bent(-1, 103, sway), sway * 0.006f);
@@ -184,14 +170,12 @@ public static partial class GardenPainter
                     break;
             }
 
-            // Mejillas y cejas de musgo.
             f.Ellipse(s * 12.6f, 6.4f, 3, 2, Vg.Col(255, 140, 120, mood == TreeMood.Laughing ? 190 : 120));
             var brow = mood == TreeMood.Laughing ? -9.6f : mood == TreeMood.Awake ? -8.4f : -6.6f;
             for (var i = 0; i < 3; i++)
                 f.Ellipse(x + (s * ((i * 2.9f) - 2.6f)), brow + (i * i * 0.5f), 2.5f, 1.9f, i == 1 ? Vg.Lighten(moss, 0.16f) : moss, L, 0.8f);
         }
 
-        // Boca, bigote y nariz de nudo.
         if (mood == TreeMood.Laughing)
         {
             f.Ellipse(0, 14, 5.6f, 5 + jolt, Vg.Col(120, 48, 48), L, 1.4f);
@@ -253,7 +237,6 @@ public static partial class GardenPainter
         b.Line(1.6f, 5.4f, 1.6f, 7.6f, L, 1);
     }
 
-    /// <summary>Pasa a oro todo lo dibujado desde ese vértice (la línea sigue oscura).</summary>
     private static unsafe void Gild(ImDrawListPtr dl, int from)
     {
         var p = (ImDrawVert*)dl.VtxBuffer.Data;
@@ -266,7 +249,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Una fruta del juego, de unas 12 unidades de radio, con su halo si es de oro o su hoja si baja despacio.</summary>
     public static void TreeFruitArt(Vg v, TreeFruitKind kind, string crop, bool floaty, float t)
     {
         switch (kind)
@@ -295,7 +277,6 @@ public static partial class GardenPainter
 
         if (floaty)
         {
-            // Una hoja grande que hace de paracaídas.
             v.Line(-9, -19, -1, -9, L, 1.1f);
             v.Line(9, -19, 1, -9, L, 1.1f);
             var leaf = Vg.Col(134, 200, 92);
@@ -306,7 +287,6 @@ public static partial class GardenPainter
         Produce(v.At(Vector2.Zero, 0, 0.6f), crop, t);
     }
 
-    /// <summary>Panal con sus abejas dando vueltas.</summary>
     private static void Hive(Vg v, float t)
     {
         var honey = Vg.Col(246, 190, 84);
@@ -334,7 +314,6 @@ public static partial class GardenPainter
         v.Circle(dir * 2.6f, -0.6f, 0.7f, L);
     }
 
-    /// <summary>Enjambre enfadado en el suelo, con el panal roto.</summary>
     public static void Swarm(Vg v, float left, float t)
     {
         var a = Math.Clamp(left * 2, 0, 1);
@@ -348,7 +327,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>El cajón de la fruta, con el pie en el origen. Se va llenando con lo que se ha cogido.</summary>
     public static void FruitCrate(Vg v, IReadOnlyList<string> crops, float bump, float t)
     {
         Craft.Shadow(v, 0, 2, 34, 6);
@@ -356,7 +334,6 @@ public static partial class GardenPainter
         var oak = Vg.Col(214, 156, 98);
         Craft.Round(v, -25, -31, 25, -6, 2, Vg.Col(98, 62, 42), L, 1.5f);
 
-        // Montón de fruta: cinco, cuatro y tres.
         var shown = Math.Min(12, crops.Count);
         for (var i = 0; i < shown; i++)
         {
@@ -373,7 +350,6 @@ public static partial class GardenPainter
                 v.Circle(s * 23, y, 1.1f, Vg.Col(120, 100, 96), L, 0.6f);
         }
 
-        // Un pompón pintado.
         v.Circle(0, -12.6f, 7.4f, Vg.Col(255, 244, 220), L, 1.1f);
         v.Curve(-1, -8.4f, -1, -12, 1, -14, Vg.Col(120, 72, 52), 1.3f);
         v.Circle(1.2f, -15, 2.7f, Vg.Col(232, 72, 84), L, 0.8f);

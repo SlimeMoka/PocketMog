@@ -11,7 +11,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Aventura: elegir sitio y salir, el viaje en marcha, la vuelta y el historial.</summary>
 public sealed partial class MainWindow
 {
     private static readonly Vector4 Rosy = new(1f, 0.6f, 0.75f, 1);
@@ -19,12 +18,9 @@ public sealed partial class MainWindow
     private static readonly Vector4 Orange = new(1f, 0.7f, 0.4f, 1);
     private static readonly Vector4 BaitColor = new(0.6f, 0.82f, 1f, 1);
 
-    /// <summary>Al elegir sitio en la lista, la página sube para enseñarlo.</summary>
     private bool tripJump;
 
     private static Vector4 OutcomeColor(AdvOutcome o) => o switch { AdvOutcome.Success => Good, AdvOutcome.Partial => Gold, AdvOutcome.Recalled => Orange, _ => Bad };
-
-    // ---------------- Salida ----------------
 
     private void AdventureDeparture()
     {
@@ -76,7 +72,6 @@ public sealed partial class MainWindow
         return ratio >= 1.25f ? (Loc.T("adv.easy"), Good) : ratio >= 0.95f ? (Loc.T("adv.fair"), Gold) : ratio >= 0.75f ? (Loc.T("adv.hard"), Orange) : (Loc.T("adv.deadly"), Bad);
     }
 
-    /// <summary>El sitio elegido, en grande: su paisaje, sus criaturas paseando y flechas para pasar al anterior o al siguiente.</summary>
     private void PlacePostcard(PlaceDef[] places, PlaceDef chosen)
     {
         var w = ImGui.GetContentRegionAvail().X;
@@ -92,7 +87,6 @@ public sealed partial class MainWindow
             using var crop = Vg.Crop(dl);
             AdventurePainter.Place(dl, pos, max, chosen.Id, Time, Time * 9, ScenePainter.Hour);
 
-            // Sus criaturas, en fila sobre el camino.
             var n = chosen.Enemies.Length;
             var room = w - (76 * S);
             var cell = Math.Min(room / n, h * 0.62f);
@@ -107,7 +101,6 @@ public sealed partial class MainWindow
 
         PictureFrame(dl, pos, max);
 
-        // Letrero con el nombre y chapa de peligro.
         var fs = ImGui.GetFontSize();
         var name = Capital(Loc.T("adv.place." + chosen.Id));
         var level = Loc.T("adv.rec_level", chosen.Level);
@@ -128,7 +121,6 @@ public sealed partial class MainWindow
         dl.AddRect(da, db, ImGui.ColorConvertFloat4ToU32(col), 8 * S, ImDrawFlags.None, 1.7f * S);
         Write(dl, danger, fs * 1.05f, da + new Vector2(9.5f * S, 5 * S), ImGui.ColorConvertFloat4ToU32(col));
 
-        // Flechas para pasar de sitio.
         var at = Array.IndexOf(places, chosen);
         foreach (var side in stackalloc[] { -1, 1 })
         {
@@ -154,7 +146,6 @@ public sealed partial class MainWindow
         ImGui.TextColored(col, chance);
     }
 
-    /// <summary>Criaturas y tesoros del sitio, cada uno con su dibujo y su nombre.</summary>
     private void PlaceFinds(PlaceDef place)
     {
         var chips = new List<LootChip>();
@@ -170,7 +161,6 @@ public sealed partial class MainWindow
         LootRow(chips);
     }
 
-    /// <summary>Los tiempos de viaje, cada uno con su reloj.</summary>
     private void DurationTiles()
     {
         var n = AdventureCatalog.Durations.Length;
@@ -194,7 +184,6 @@ public sealed partial class MainWindow
             var col = Vg.Col(120, 176, 240);
             Plate(dl, pos, pos + new Vector2(w, h), Vg.Mix(PanelColor, col, on ? 0.34f : over ? 0.18f : 0.04f), (uint)i + 81, on ? Vg.Col(250, 212, 118) : Vg.WithAlpha(col, over ? 0.8f : 0.35f), on ? 2.2f : 1.3f, 8, 0.8f);
 
-            // Reloj: el trozo pintado es lo que dura (de las 8 horas más largas).
             var c = pos + new Vector2(w / 2, 22 * S);
             var r = 14.5f * S;
             var part = Math.Clamp((float)(AdventureCatalog.Durations[i] / AdventureCatalog.Durations[^1]), 0.06f, 1);
@@ -221,7 +210,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Todos los sitios con su paisaje, su nivel y lo difíciles que son. Al pulsar uno, sube para verlo en grande.</summary>
     private void PlaceTiles(PlaceDef[] places)
     {
         var avail = ImGui.GetContentRegionAvail().X;
@@ -256,7 +244,6 @@ public sealed partial class MainWindow
             SceneThumbs.Draw(dl, a, b, place.Id, (p, q) => AdventurePainter.Place(dl, p, q, place.Id, over ? Time : 2, 0, 13), over);
             dl.AddRect(a, b, MogPainter.Line, 3 * S, ImDrawFlags.None, 1.6f * S);
 
-            // Nivel en una chapita.
             var lv = Loc.T("sktree.level", place.Level);
             var ls = ImGui.CalcTextSize(lv) * 0.85f;
             var la = a + new Vector2(3 * S);
@@ -274,12 +261,8 @@ public sealed partial class MainWindow
         }
     }
 
-    // ---------------- Lo que trae: dibujo y nombre ----------------
-
-    /// <summary>Algo encontrado: su dibujo (esquina y lado), su nombre y su color.</summary>
     private readonly record struct LootChip(Action<ImDrawListPtr, Vector2, float> Draw, string Text, Vector4 Color, string? Tip = null, bool Star = false);
 
-    /// <summary>Dibujos hechos en unidades de 40×40, centrados en su cuadro.</summary>
     private static Action<ImDrawListPtr, Vector2, float> Art(Action<Vg> draw) => (dl, p, s) => draw(new Vg(dl, p + new Vector2(s / 2), s / 42));
 
     private LootChip TreasureChip(TreasureDef t, int n) =>
@@ -295,7 +278,6 @@ public sealed partial class MainWindow
 
     private LootChip PaissaChip(string id) => new(Art(v => PaissaPainter.PartIcon(v, id, Time)), $"{Loc.T("pp." + id)} ({Loc.T("adv.paissa_word")})", Gold, Star: true);
 
-    /// <summary>Etiquetas con dibujo que saltan de línea solas.</summary>
     private static void LootRow(IReadOnlyList<LootChip> chips, float width = 0)
     {
         var avail = width > 0 ? width : ImGui.GetContentRegionAvail().X;
@@ -337,7 +319,6 @@ public sealed partial class MainWindow
         ImGui.Dummy(new Vector2(avail, chips.Count == 0 ? 0 : at.Y + h - start.Y));
     }
 
-    /// <summary>Lo que trajo: objeto del Paissa, equipo (y lo que no cupo), mueble o árbol, semillas, cañas, cebos y tesoros.</summary>
     private void ResultLoot(AdventureResult r, bool justBack)
     {
         var chips = new List<LootChip>();
@@ -369,9 +350,6 @@ public sealed partial class MainWindow
             ImGui.TextColored(Bad, Loc.T("adv.gear_left", r.GearLeft));
     }
 
-    // ---------------- Vuelta ----------------
-
-    /// <summary>Miniatura de un sitio con su marco.</summary>
     private void PlaceThumb(string place, Vector2 size)
     {
         var pos = ImGui.GetCursorScreenPos();
@@ -426,12 +404,8 @@ public sealed partial class MainWindow
         ImGui.Spacing();
     }
 
-    // ---------------- Historial ----------------
-
-    /// <summary>Las últimas aventuras (como mucho 5): dónde, con qué rol, cómo fue, cuándo volvió, qué consiguió y qué trajo.</summary>
     private void AdventureHistory()
     {
-        // Las partidas de antes del historial tienen al menos la última aventura.
         var list = Adv.Data.History is { Count: > 0 } h ? h : Adv.Data.Last is { } last ? new List<AdventureResult> { last } : new List<AdventureResult>();
         if (list.Count == 0)
         {
@@ -472,8 +446,6 @@ public sealed partial class MainWindow
         }
     }
 
-    // ---------------- En viaje ----------------
-
     private void AdventureProgress()
     {
         if (Adv.Data.Active is not { } a)
@@ -511,7 +483,6 @@ public sealed partial class MainWindow
             LogRow(e);
     }
 
-    /// <summary>Una línea del diario del viaje: su dibujo, la hora, lo que pasó y, si encontró algo, qué.</summary>
     private void LogRow(AdvEvent e)
     {
         var (text, col, icon) = e.Kind switch
@@ -572,25 +543,17 @@ public sealed partial class MainWindow
         ImGui.SetCursorScreenPos(next);
     }
 
-    /// <summary>Abre la pestaña Aventura en el viaje (donde salen las opciones de la pregunta).</summary>
     public void ShowAdventureTrip()
     {
         tab = AdventureTab;
         advSub = 0;
     }
 
-    /// <summary>Último fotograma en que se vio la pregunta, y desde cuándo está a la vista sin cortes.</summary>
     private int questionFrame = -10;
     private long questionSince;
 
-    /// <summary>
-    /// Las opciones no se pueden pulsar hasta un momento después de que la pregunta aparezca:
-    /// así un clic que iba a otra cosa (el doble clic que abre la ventana, cambiar de pestaña...)
-    /// no responde sin querer.
-    /// </summary>
     private const int QuestionArmMs = 800;
 
-    /// <summary>La pregunta que te está haciendo, con un botón por opción. Si no respondes a tiempo, decide él.</summary>
     private void QuestionBox()
     {
         if (Adv.OpenQuestion is not { } q || QuestionCatalog.Get(q.Id) is not { } def)
@@ -622,7 +585,6 @@ public sealed partial class MainWindow
         ImGui.Spacing();
     }
 
-    /// <summary>Texto del registro para una pregunta ya respondida.</summary>
     private (string Text, Vector4 Col) ChoiceLine(AdvEvent e)
     {
         var option = Loc.T($"adv.q.{e.Question}.{e.Option}");
@@ -632,11 +594,9 @@ public sealed partial class MainWindow
         return ($"{who} {result}", col);
     }
 
-    /// <summary>Nombre de lo que dio un efecto: un tesoro o una cosecha rara («crop:id»).</summary>
     private static string BuffSource(string source) =>
         source.StartsWith("crop:", StringComparison.Ordinal) ? Loc.T("crop." + source[5..]) : Loc.T("adv.tr." + source);
 
-    /// <summary>Hacerle volver antes de tiempo, con aviso de lo que cuesta.</summary>
     private void RecallButton()
     {
         if (!recallAsk)

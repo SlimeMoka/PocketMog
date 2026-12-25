@@ -7,10 +7,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// A la copa: el moogle rebota solo de rama en rama y con el ratón se lleva a los lados. Las setas lanzan más, las hojas secas se rompen,
-/// los columpios se mueven y los escarabajos pinchan (salvo si se les cae encima). Con un clic, aleteo de emergencia.
-/// </summary>
 internal sealed class ClimbGame : SoloGame
 {
     private const float Gravity = 640, Bounce = 338, Spring = 545, MostFlaps = 3;
@@ -86,10 +82,8 @@ internal sealed class ClimbGame : SoloGame
 
     public override string Hint => saved > 0 ? T("climb.saved") : T("climb.hint");
 
-    /// <summary>Media anchura de la copa por donde se sube.</summary>
     private float Half => Math.Min(168, (W / 2) - 34);
 
-    /// <summary>Lo que ve un jugador, para las pruebas: su sitio en la escena, si cae, cuánto cae al centro la mejor rama y si hay peligro.</summary>
     public (Vector2 At, float Vy, float Aim, bool Danger, int Flaps) Look
     {
         get
@@ -100,8 +94,6 @@ internal sealed class ClimbGame : SoloGame
             return (Screen(pos), vel.Y, Screen(new Vector2(aim, 0)).X, vel.Y < -120 && (pick == null || MathF.Abs(aim - pos.X) > 60 || pos.Y < cam + 30), flaps);
         }
     }
-
-    // ---------------- El árbol ----------------
 
     private void Build(float to)
     {
@@ -125,7 +117,6 @@ internal sealed class ClimbGame : SoloGame
             var s = new Step { At = new Vector2(x, built), Base = x, Kind = kind, Phase = H.Dice(0, 6), Half = kind == Kind.Mushroom ? 22 : H.By(31f, 27f, 24f) };
             steps.Add(s);
 
-            // Debajo de una hoja que se rompe siempre queda otra rama buena cerca.
             lastX = x;
             if (kind == Kind.Leaf)
             {
@@ -147,8 +138,6 @@ internal sealed class ClimbGame : SoloGame
                 bugs.Add(new Bug { At = new Vector2(0, built + 30), Base = built + 30, Wide = H.Dice(50, Half - 20), Phase = H.Dice(0, 6) });
         }
     }
-
-    // ---------------- Reglas ----------------
 
     public override void Update(float dt, in GameInput input)
     {
@@ -317,7 +306,6 @@ internal sealed class ClimbGame : SoloGame
             End();
     }
 
-    /// <summary>Se ha caído: pierde un corazón y una burbuja lo devuelve a la rama más cercana.</summary>
     private void Drop()
     {
         Hurt(new Vector2(Screen(pos).X, H.Low - 20));
@@ -375,8 +363,6 @@ internal sealed class ClimbGame : SoloGame
         parts.Add(new HudPart(v => Pennon(v), $"{(int)(best / 40)}/{(int)(goal / 40)} m"));
     }
 
-    // ---------------- Dibujo ----------------
-
     private Vector2 Screen(Vector2 p) => new((W / 2) + p.X, H.Low - 22 - (p.Y - cam));
 
     private static void Acorn(Vg v)
@@ -406,7 +392,6 @@ internal sealed class ClimbGame : SoloGame
         }
     }
 
-    /// <summary>El fondo: al principio, el bosque; más arriba, el cielo; y en la copa, las primeras estrellas.</summary>
     private static void Sky(Vg v, float w, float k, float cam, float t)
     {
         var up = k < 0.6f ? Vg.Mix(Vg.Col(104, 184, 178), Vg.Col(104, 178, 240), k / 0.6f) : Vg.Mix(Vg.Col(104, 178, 240), Vg.Col(112, 104, 194), (k - 0.6f) / 0.4f);
@@ -415,7 +400,6 @@ internal sealed class ClimbGame : SoloGame
         for (var i = 0; i < 26 && k > 0.65f; i++)
             v.Star(ScenePainter.Rnd(i, 51) * w, ScenePainter.Rnd(i, 52) * 200, 1.6f + (MathF.Abs(MathF.Sin((t * 2) + i)) * 1.4f), Vg.Col(255, 250, 214, (int)(255 * Math.Min(1, (k - 0.65f) * 5))));
 
-        // Copas de otros árboles, que se van quedando abajo.
         for (var i = 0; i < 9; i++)
         {
             var y = 150 + (i % 3 * 56) + (cam * 0.22f);
@@ -457,7 +441,6 @@ internal sealed class ClimbGame : SoloGame
             var at = new Vector2(c + ((ScenePainter.Rnd(n, 57) - 0.5f) * half), y - 30);
             if (pick == 0)
             {
-                // Una ventanita encendida: aquí vive alguien.
                 var m = v.At(at);
                 m.Circle(0, 0, 13, Craft.Walnut, Craft.L, 2);
                 m.Circle(0, 0, 9, Vg.Col(255, 224, 130), Craft.L, 1.4f);
@@ -513,7 +496,6 @@ internal sealed class ClimbGame : SoloGame
 
             case Kind.Swing:
             {
-                // Lo lleva un pájaro por el aire: las cuerdas se juntan en un aro y él lo agarra con las patas.
                 var way = MathF.Cos((t * 1.2f) + s.Phase);
                 var m = v.At(new Vector2(x, y + sink));
                 var ring = new Vector2(way * 3, -39 + (MathF.Sin((t * 9) + s.Phase) * 1.4f));
@@ -570,7 +552,6 @@ internal sealed class ClimbGame : SoloGame
         }
     }
 
-    /// <summary>De dónde sale: del tronco, adelgazando.</summary>
     private static void Branch(Vg v, float x, float y, float centre, float thick)
     {
         if (MathF.Abs(x - centre) < 40)
@@ -581,7 +562,6 @@ internal sealed class ClimbGame : SoloGame
         v.Curve(from, y + 24, (from + x) / 2, y + 18, x, y + 3, Vg.Col(188, 140, 100), thick * 0.24f);
     }
 
-    /// <summary>Escarabajo volador con cara de mal genio.</summary>
     private static void Beetle(Vg v, float t, float dead)
     {
         var a = dead >= 0 ? Math.Max(0, 1 - (dead * 1.3f)) : 1;
@@ -611,7 +591,6 @@ internal sealed class ClimbGame : SoloGame
         Sky(v, W, k, cam, t);
         Trunk(v, W, k, cam, t);
 
-        // El suelo, mientras se ve.
         var ground = Screen(Vector2.Zero).Y + 4;
         foreach (var s in steps.OrderBy(s => s.At.Y))
         {
@@ -651,7 +630,6 @@ internal sealed class ClimbGame : SoloGame
 
         Mog(v, t);
 
-        // Hojas de la copa por delante, en los bordes.
         for (var i = 0; i < 8; i++)
         {
             var left = i % 2 == 0;
@@ -694,10 +672,8 @@ internal sealed class ClimbGame : SoloGame
             GameArt.Bubble(v.At(at + new Vector2(0, -22)), 36, t);
     }
 
-    /// <summary>El pájaro que lleva el columpio, sujeto al aro (0, 0). Mira hacia donde va; con el moogle encima, aletea con todas sus fuerzas.</summary>
     private static void Carrier(Vg v, float way, float t, float load)
     {
-        // Se da la vuelta poco a poco al cambiar de lado.
         var dir = Math.Clamp(way * 5, -1, 1);
         if (MathF.Abs(dir) < 0.35f)
             dir = dir < 0 ? -0.35f : 0.35f;
@@ -707,7 +683,6 @@ internal sealed class ClimbGame : SoloGame
         var ink = ScenePainter.Ink(blue);
         var beat = MathF.Sin(t * (load > 0.05f ? 26 : 15));
 
-        // Ala de detrás y cola.
         Wing(b.At(new Vector2(3, -7), 0.16f), beat * 0.9f, Vg.Darken(deep, 0.1f), ink, 0.86f);
         foreach (var (turn, len) in new[] { (0.34f, 17f), (0.12f, 20f), (-0.1f, 17f) })
         {
@@ -716,7 +691,6 @@ internal sealed class ClimbGame : SoloGame
             q.Line(-3, 0, -len + 4, 0.2f, Vg.WithAlpha(ink, 0.5f), 1);
         }
 
-        // Patas, agarradas al aro.
         foreach (var x in stackalloc[] { -2.6f, 2.8f })
         {
             b.Line(x, 8, x * 0.9f, 15, ScenePainter.Ink(beak), 3.4f);
@@ -725,13 +699,11 @@ internal sealed class ClimbGame : SoloGame
                 b.Curve(x * 0.9f, 14.4f, (x * 0.9f) + (i * 2.4f), 15, (x * 0.9f) + (i * 1.9f), 18.4f, beak, 1.7f);
         }
 
-        // Cuerpo redondito con la tripa clara.
         b.Fan(new Vector2(0, 0), Craft.Soft(new(-13, -1), new(-8, -9), new(3, -11.5f), new(12, -6), new(13.5f, 2), new(7, 9.4f), new(-4, 9.6f), new(-11, 5)), blue, ink, 1.9f);
         b.Fan(new Vector2(4, 4), Craft.Soft(new(-5, 6.4f), new(0, 1), new(8, -1.6f), new(12, 1.4f), new(7, 8), new(0, 8.6f)), cream);
         foreach (var (x, y) in new[] { (1f, 4.4f), (5f, 3f), (4f, 6.4f) })
             b.Curve(x - 1.6f, y, x, y + 1.8f, x + 1.6f, y, Vg.Col(232, 206, 170), 1.1f);
 
-        // Cabeza, con su cresta.
         var h = b.At(new Vector2(11, -11), (MathF.Sin(t * 2.3f) * 0.06f) + (load * 0.12f));
         foreach (var (x, y, turn) in new[] { (-4f, -7.4f, -0.5f), (-1.4f, -8.6f, -0.16f), (1.6f, -8.4f, 0.16f) })
             h.At(new Vector2(x, y), turn + (beat * 0.08f)).Fan(new Vector2(0, -3), Craft.Soft(new(-1.8f, 1), new(-1.6f, -4), new(0, -7.4f), new(1.6f, -4), new(1.8f, 1)), deep, ink, 1.2f);
@@ -743,7 +715,6 @@ internal sealed class ClimbGame : SoloGame
         h.Ellipse(1.4f, 4.4f, 2.5f, 1.6f, Vg.Col(255, 156, 160, 190));
         if (load > 0.05f)
         {
-            // Aprieta los ojos: ¡cómo pesa!
             h.Line(2, -3.6f, 5.4f, -1.8f, Craft.L, 1.7f);
             h.Line(2, 0, 5.4f, -1.8f, Craft.L, 1.7f);
             h.Fan(new Vector2(-7, -9), Craft.Soft(new(-7, -13), new(-5, -8.6f), new(-7, -6.6f), new(-9, -8.6f)), Vg.Col(170, 220, 255), Vg.Col(90, 150, 210), 1);
@@ -762,7 +733,6 @@ internal sealed class ClimbGame : SoloGame
         Wing(b.At(new Vector2(-1, -6)), beat, deep, ink, 1);
     }
 
-    /// <summary>Un ala abierta, con sus tres filas de plumas. <paramref name="beat"/>: de -1 (abajo) a 1 (arriba).</summary>
     private static void Wing(Vg v, float beat, uint col, uint ink, float k)
     {
         var w = v.At(Vector2.Zero, -0.35f, k);
@@ -781,8 +751,6 @@ internal sealed class ClimbGame : SoloGame
         foreach (var (x, y) in new[] { (-5f, -5f), (-1f, -8f), (1f, -3f) })
             w.Curve(x - 2, y, x, y - 2.4f, x + 2, y, Vg.WithAlpha(ink, 0.4f), 1);
     }
-
-    // ---------------- La portada ----------------
 
     public static void Banner(Vg v, float w, MogLook look, bool lit, float t)
     {

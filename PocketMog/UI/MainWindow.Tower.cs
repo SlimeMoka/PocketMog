@@ -12,14 +12,12 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Aventura → Torre: la escena de la izquierda, las órdenes del combate y la pantalla para elegir por dónde subir.</summary>
 public sealed partial class MainWindow
 {
     private const int TowerSub = 5;
 
     private readonly TowerView towerView = new();
 
-    /// <summary>El combate que se está enseñando (sigue aquí hasta que se ve el final, aunque ya esté decidido).</summary>
     private TowerBattle? towerFight;
     private List<string> towerFoes = new();
     private bool towerAuto;
@@ -40,18 +38,14 @@ public sealed partial class MainWindow
         public void Win() => sounds.Play(SoundCue.Win);
     }
 
-    /// <summary>A la izquierda se ve la torre (si el moogle puede estar allí).</summary>
     private bool TowerOnScreen => tab == AdventureTab && advSub == TowerSub && games.Active == MinigameKind.None
         && (towerFight != null || (Sim.Pet.Created && !Sim.Away && !Sim.Pet.Sleeping && Sim.Pet.Stage != Stage.Egg));
 
-    /// <summary>Piso recién superado que todavía se está celebrando.</summary>
     private TowerFloorResult? TowerWon => towerFight == null && Adv.TowerFloor is { Won: true } r && (Adv.Data.Tower != null || (r.Top && !towerSeen)) ? r : null;
 
     private static string FoeName(string id) => SkillText.Foe(id);
 
     private static int ClearedZones(AdventureSim adv) => Enumerable.Range(1, 10).Count(i => adv.TowerBeaten(i * 10));
-
-    // ---------------- La escena ----------------
 
     private void DrawTowerScene(Vector2 size, float dt)
     {
@@ -135,7 +129,6 @@ public sealed partial class MainWindow
             return;
         towerView.Play(b.Do(command, skill, towerView.Target));
 
-        // El premio (o la caída) se guarda ya, antes de enseñar nada.
         if (b.Over)
             Adv.TowerSettle();
     }
@@ -147,9 +140,6 @@ public sealed partial class MainWindow
         towerView.Reset();
     }
 
-    // ---------------- Debajo de la escena ----------------
-
-    /// <summary>Vida, PM y Límite, y los botones del combate. Devuelve false si no está subiendo (se ven las barras de siempre).</summary>
     private bool TowerPanel(float width)
     {
         var fight = towerFight;
@@ -204,13 +194,11 @@ public sealed partial class MainWindow
                 TowerFlee();
         }
 
-        // Los estados, debajo: así los botones no se mueven cuando aparece o se pasa uno.
         ImGui.Spacing();
         MarkRow(towerView.Marks(-1), width, true);
         return true;
     }
 
-    /// <summary>Barra de vida, PM o Límite con su icono en un medallón y el número encima.</summary>
     private void VitalBar(FontAwesomeIcon icon, uint col, float value, string text, float width, string tip, int seed)
     {
         var fs = ImGui.GetFontSize();
@@ -233,7 +221,6 @@ public sealed partial class MainWindow
         WriteOutlined(dl, text, fs, new Vector2(pos.X + h + Math.Max(4 * S, (width - h - ts.X) / 2), pos.Y + ((h - ts.Y) / 2)), Vg.Col(255, 255, 255), Vg.Col(26, 16, 18, 190), 1.1f * S);
     }
 
-    /// <summary>Los estados con su dibujo, su nombre y los turnos que les quedan.</summary>
     private void MarkRow(IReadOnlyList<(Ailment Kind, int Turns)> marks, float width, bool names)
     {
         if (marks.Count == 0)
@@ -261,8 +248,6 @@ public sealed partial class MainWindow
         ImGui.Dummy(new Vector2(width, y + icon));
     }
 
-    // ---------------- Las órdenes ----------------
-
     private void TowerOrders()
     {
         var b = towerFight!;
@@ -275,7 +260,6 @@ public sealed partial class MainWindow
         var ready = !towerView.Busy && !b.Over && !towerAuto;
         Section(Loc.T("battle.head", b.Floor, Loc.T("tower.zone." + TowerFoes.ZoneOf(b.Floor).Id)), FontAwesomeIcon.Dungeon, Loc.T("battle.turn", b.Turn));
 
-        // De quién es el turno, siempre en el mismo sitio.
         var w = ImGui.GetContentRegionAvail().X;
         var dl = ImGui.GetWindowDrawList();
         var pos = ImGui.GetCursorScreenPos();
@@ -288,12 +272,10 @@ public sealed partial class MainWindow
         dl.PopClipRect();
         ImGui.Dummy(new Vector2(w, h));
 
-        // Rivales.
         ImGui.Spacing();
         FoeRows(b, ready);
         ImGui.Spacing();
 
-        // Órdenes de siempre.
         var gap = 6 * S;
         var cols = w >= 400 * S ? 4 : 2;
         var cw = (w - (gap * (cols - 1))) / cols;
@@ -360,7 +342,6 @@ public sealed partial class MainWindow
         return clicked;
     }
 
-    /// <summary>Cada rival: vida, debilidades, estados y lo que prepara. Al pulsarlo pasa a ser el blanco.</summary>
     private void FoeRows(TowerBattle b, bool ready)
     {
         var w = ImGui.GetContentRegionAvail().X;
@@ -410,7 +391,6 @@ public sealed partial class MainWindow
             var by = pos.Y + line + (10 * S);
             NeedPainter.Tube(dl, new Vector2(x, by), new Vector2(right, by + (11 * S)), Vg.Col(226, 84, 88), hp / max, 0, Time, i + 20);
 
-            // Tercera línea: los estados o, si prepara algo, el aviso.
             var ly = by + (14 * S);
             if (f is { Charged: true, Alive: true, Next: { } next })
             {
@@ -491,7 +471,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Lo que se trajo de la última subida.</summary>
     private void TowerSummaryCard()
     {
         if (Adv.TowerLast is not { } last)
@@ -532,8 +511,6 @@ public sealed partial class MainWindow
         }
     }
 
-    // ---------------- Fuera del combate ----------------
-
     private void AdventureTower()
     {
         if (Sim.Away)
@@ -567,7 +544,6 @@ public sealed partial class MainWindow
             WrapTip(Loc.T("tower.energy_tip", Sim.Pet.Name, Loc.N($"{Adv.TowerEnergy:0.#}")));
     }
 
-    /// <summary>Al pie de la torre: cómo fue la última y por dónde empezar.</summary>
     private void TowerFoot()
     {
         if (Adv.TowerLast != null)
@@ -587,7 +563,6 @@ public sealed partial class MainWindow
         ImGui.TextColored(Dim, Loc.T("tower.zones_tip"));
         ImGui.Spacing();
 
-        // La más alta abierta es la recomendada.
         var best = Enumerable.Range(0, TowerFoes.Zones.Length).Last(Adv.TowerOpen);
         using var grid = Cards("##towerzones", 300, 2);
         if (!grid.Open)
@@ -629,7 +604,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>El jefe de un tramo sobre los colores de su sala, con candado o con la marca de vencido.</summary>
     private void ZoneIcon(int zone, BossDef boss, bool open, bool beaten, Vector2 size)
     {
         var pos = IconBox(size);
@@ -654,7 +628,6 @@ public sealed partial class MainWindow
             WrapTip(FoeName(boss.Id) + "\n" + Loc.T("tower.boss_desc." + boss.Id) + "\n\n" + ElementLines(boss.Weak, boss.Resist));
     }
 
-    /// <summary>En plena subida: lo ganado en el último piso, el camino hasta el jefe y lo que espera en el siguiente.</summary>
     private void TowerClimb(TowerRun run)
     {
         if (TowerWon is { } won)
@@ -741,7 +714,6 @@ public sealed partial class MainWindow
         ImGui.TextColored(Dim, Loc.T("tower.leave_tip", run.Nuts, run.Nuts / 2));
     }
 
-    /// <summary>Los diez pisos del tramo en fila: los superados, el de ahora, el del cofre y el del jefe.</summary>
     private void FloorPath(TowerRun run, TowerZone zone)
     {
         var w = ImGui.GetContentRegionAvail().X;
@@ -779,7 +751,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Premio del piso recién superado.</summary>
     private void TowerPrizeCard(TowerFloorResult r)
     {
         Section(Loc.T(r.Kind == FloorKind.Boss ? "tower.won_boss" : "tower.won", r.Floor), FontAwesomeIcon.Trophy);
@@ -819,7 +790,6 @@ public sealed partial class MainWindow
             ImGui.TextColored(Good, Loc.T("tower.banked", Sim.Pet.Name));
     }
 
-    /// <summary>Ha llegado arriba del todo.</summary>
     private void TowerTop(TowerFloorResult r)
     {
         TowerPrizeCard(r);
@@ -833,7 +803,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Premios de la semana por el piso más alto superado.</summary>
     private void TowerWeek()
     {
         var now = DateTime.UtcNow;

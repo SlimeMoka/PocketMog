@@ -3,10 +3,6 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Pincel para las criaturas de las aventuras: cuerpos con volumen (borde en sombra, luz arriba a la izquierda), ojos que parpadean,
-/// patas y cuernos. Todo se desvanece con <see cref="Fade"/> y pone cara de dolor con <see cref="Hurt"/>.
-/// </summary>
 internal readonly struct Foe
 {
     public readonly Vg V;
@@ -26,7 +22,6 @@ internal readonly struct Foe
 
     public uint C(int r, int g, int b, int a = 255) => Vg.Col(r, g, b, (int)(a * Fade));
 
-    /// <summary>El mismo pincel movido, girado y estirado.</summary>
     public Foe At(float x, float y, float sx = 1, float sy = 1, float rot = 0)
     {
         var v = V;
@@ -38,7 +33,6 @@ internal readonly struct Foe
 
     public void Shadow(float rx, float x = 0) => V.Soft(x, 0.5f, rx * 1.15f, rx * 0.17f, C(40, 22, 46), 0.42f, 0.2f);
 
-    /// <summary>Bola con volumen.</summary>
     public void Ball(float x, float y, float rx, float ry, uint col, float thick = 1.4f)
     {
         if (Vg.Fine)
@@ -53,10 +47,8 @@ internal readonly struct Foe
         V.Ellipse(x - (rx * 0.3f), y - (ry * 0.42f), rx * 0.4f, ry * 0.26f, Vg.WithAlpha(Vg.Lighten(col, 0.55f), 0.6f));
     }
 
-    /// <summary>Cuerpo de contorno suave que pasa por los puntos (x, y seguidos). Tiene que verse entero desde su centro.</summary>
     public void Blob(uint col, params ReadOnlySpan<float> xy) => Shape(col, true, 1.4f, xy);
 
-    /// <summary>Mancha suave, sin borde ni volumen (barrigas, dibujos de la piel).</summary>
     public void Patch(uint col, params ReadOnlySpan<float> xy) => Shape(col, false, 0, xy);
 
     private void Shape(uint col, bool volume, float thick, ReadOnlySpan<float> xy)
@@ -104,10 +96,8 @@ internal readonly struct Foe
         return new Vector2(xy[i * 2], xy[(i * 2) + 1]);
     }
 
-    /// <summary>Pata, brazo o cola: un tubo curvo con borde y brillo.</summary>
     public void Limb(float x0, float y0, float cx, float cy, float x1, float y1, float w, uint col)
     {
-        // Muy doblado (un codo cerrado), una línea gruesa sacaría picos: se hace con tramos redondos.
         var (ax, ay, bx, by) = (cx - x0, cy - y0, x1 - cx, y1 - cy);
         if ((ax * bx) + (ay * by) < 0.45f * MathF.Sqrt(((ax * ax) + (ay * ay)) * ((bx * bx) + (by * by))))
         {
@@ -138,14 +128,12 @@ internal readonly struct Foe
         V.Curve(x0 - o, y0 - o, cx - o, cy - o, x1 - o, y1 - o, Vg.WithAlpha(Vg.Lighten(col, 0.35f), 0.55f), w * 0.28f);
     }
 
-    /// <summary>Cuerno, diente u oreja: triángulo con media cara más clara. El último punto es la punta.</summary>
     public void Spike(float x0, float y0, float x1, float y1, float tx, float ty, uint col, float thick = 1.2f)
     {
         V.Tri(x0, y0, x1, y1, tx, ty, Vg.Darken(col, 0.14f), Line, thick);
         V.Tri(x0, y0, (x0 + x1) / 2, (y0 + y1) / 2, tx, ty, Vg.Lighten(col, 0.12f));
     }
 
-    /// <summary>Ojo con iris de color y brillos. <paramref name="brow"/>: ceja, positiva si está enfadada (baja hacia el centro).</summary>
     public void Eye(float x, float y, float r, uint iris, float brow = 0, bool left = true)
     {
         var side = left ? 1 : -1;
@@ -180,7 +168,6 @@ internal readonly struct Foe
         Eye(x1, y, r, iris, brow, left: false);
     }
 
-    /// <summary>Ojo que brilla (golems, momias, armaduras).</summary>
     public void Glow(float x, float y, float r, uint col)
     {
         var k = 0.75f + (0.25f * MathF.Sin(T * 3));
@@ -201,7 +188,6 @@ internal readonly struct Foe
         V.Ellipse(x1, y, r, r * 0.65f, C(250, 120, 130, 130));
     }
 
-    /// <summary>Boca: sonrisa cerrada o, si abre, con lengua.</summary>
     public void Mouth(float x, float y, float w, bool open = false)
     {
         if (Hurt)
@@ -222,7 +208,6 @@ internal readonly struct Foe
 
     public void Tooth(float x, float y, float s) => V.Tri(x - s, y, x + s, y, x, y + (s * 1.9f), C(255, 252, 240), Line, 0.7f);
 
-    /// <summary>Mechones de pelo en punta por un arco de elipse.</summary>
     public void Tufts(float x, float y, float rx, float ry, float a0, float a1, int n, float len, uint col)
     {
         for (var i = 0; i < n; i++)
@@ -234,7 +219,6 @@ internal readonly struct Foe
         }
     }
 
-    /// <summary>Chispas que suben (fuego, magia).</summary>
     public void Sparks(float x, float y, float w, float h, int n, uint col, float r = 1.6f)
     {
         for (var i = 0; i < n; i++)
@@ -244,7 +228,6 @@ internal readonly struct Foe
         }
     }
 
-    /// <summary>Llama de tres capas con la base en (x, y).</summary>
     public void Flame(float x, float y, float w, float h, uint outer, uint mid, uint core, float seed = 0)
     {
         var f = MathF.Sin((T * 9) + seed) * w * 0.16f;

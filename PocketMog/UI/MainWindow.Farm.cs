@@ -12,10 +12,8 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>La granja: la escena de la izquierda y, a la derecha, el campo, los animales, el tractor y el almacén.</summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Pestaña de la granja dentro del menú Pueblo.</summary>
     private const int FarmSub = 5;
 
     private FarmView? farmView;
@@ -27,7 +25,6 @@ public sealed partial class MainWindow
 
     private FarmSim Farm => Sim.Farm;
 
-    /// <summary>Se está viendo la granja a la izquierda, en vez de la casa.</summary>
     private bool FarmOnScreen => tab == TownTab && townSub == FarmSub && Farm.Open && Town.CanWalk;
 
     private void DrawFarmScene(Vector2 size)
@@ -121,8 +118,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Lo que falta para abrirla: el huerto al máximo.</summary>
-    /// <summary>Paisaje de detrás del tractor en las fichas.</summary>
     private void Countryside(ImDrawListPtr dl, Vector2 pos, Vector2 size)
     {
         const float zoom = 0.8f;
@@ -178,8 +173,6 @@ public sealed partial class MainWindow
         if (dim)
             dl.AddRectFilled(pos, pos + new Vector2(size), Vg.Col(20, 20, 30, 130), 6 * S);
     }
-
-    // ---------------- El campo ----------------
 
     private void FieldPanel()
     {
@@ -276,9 +269,6 @@ public sealed partial class MainWindow
         }
     }
 
-    // ---------------- Diversión ----------------
-
-    /// <summary>Encargos del día, juegos propios y lo que queda por tocar hoy.</summary>
     private void FunPanel()
     {
         var tasks = Farm.Tasks;
@@ -316,7 +306,6 @@ public sealed partial class MainWindow
                             }
                             else if (SideButton(go, Town.CanWalk, true))
                             {
-                                // Ya va en el tractor: no hay que bajarse.
                                 if (place != "tractor" || !FarmScene.Driving)
                                     FarmScene.WalkTo(place);
                             }
@@ -372,8 +361,6 @@ public sealed partial class MainWindow
                 });
         }
     }
-
-    // ---------------- Los animales ----------------
 
     private void BeastPanel()
     {
@@ -444,7 +431,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Un nombre que no tenga ya otro animal.</summary>
     private string BeastName()
     {
         var names = Loc.T("farm.names").Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
@@ -553,8 +539,6 @@ public sealed partial class MainWindow
         v.Line(7, 1, -7, 16, Craft.White, 1.8f);
         v.Circle(0, -7, 3, Craft.White, Craft.L, 1);
     }
-
-    // ---------------- El tractor ----------------
 
     private void PieceRow()
     {
@@ -742,8 +726,6 @@ public sealed partial class MainWindow
         }
     }
 
-    // ---------------- El almacén ----------------
-
     private void StorePanel()
     {
         Section(Loc.T("farm.silo_t"), FontAwesomeIcon.Leaf, Farm.Data.Silo.Values.Sum().ToString());
@@ -828,9 +810,6 @@ public sealed partial class MainWindow
         Service.Sounds.Play(SoundCue.Coin);
     }
 
-    // ---------------- Las piezas, en la fragua ----------------
-
-    /// <summary>Apartado de la fragua en el que se forjan las piezas del tractor.</summary>
     private const int PiecesMode = 4;
 
     private void ForgePieces()

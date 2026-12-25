@@ -5,16 +5,10 @@ using Dalamud.Bindings.ImGui;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Miniaturas de paisajes. Un paisaje entero son muchísimos triángulos, así que la primera vez se dibuja y se guarda ya
-/// recortado y sin lo que a ese tamaño no se ve; las siguientes solo se copia, y se pueden enseñar muchas a la vez.
-/// </summary>
 internal static unsafe class SceneThumbs
 {
-    /// <summary>Los puntos se ajustan a trocitos de píxel de este tamaño: lo más pequeño se junta y desaparece sin dejar huecos.</summary>
     private const float Grid = 0.5f;
 
-    /// <summary>Lo que se guarda como mucho, antes de empezar de nuevo.</summary>
     private const int Most = 90;
 
     private static readonly Dictionary<(string, int, int), (ImDrawVert[] Vtx, ushort[] Idx)> Saved = new();
@@ -23,10 +17,8 @@ internal static unsafe class SceneThumbs
     private static readonly Dictionary<(int, int, uint), ushort> Map = new();
     private static Vector2 white;
 
-    /// <summary>Dibuja la miniatura. <paramref name="live"/>: con movimiento (más caro; solo para la señalada).</summary>
     public static void Draw(ImDrawListPtr dl, Vector2 min, Vector2 max, string id, Action<Vector2, Vector2> scene, bool live = false)
     {
-        // A píxeles enteros: así la copia queda igual de nítida en cualquier sitio.
         min = new Vector2(MathF.Floor(min.X), MathF.Floor(min.Y));
         max = new Vector2(MathF.Floor(max.X), MathF.Floor(max.Y));
         var size = max - min;
@@ -117,7 +109,6 @@ internal static unsafe class SceneThumbs
                     Cut(va, vb, vd, clip);
                 }
 
-                // No cabe en una sola tanda: se queda sin guardar.
                 if (Vtx.Count > 60000)
                     return;
             }
@@ -126,7 +117,6 @@ internal static unsafe class SceneThumbs
         Saved[key] = Hidden(key.Wide, key.High);
     }
 
-    /// <summary>Quita lo que queda tapado por algo opaco que va delante (en un bosque, más de la mitad) y devuelve lo que se ve.</summary>
     private static (ImDrawVert[] Vtx, ushort[] Idx) Hidden(int wide, int high)
     {
         var (w, h) = ((int)(wide / Grid), (int)(high / Grid));
@@ -183,7 +173,6 @@ internal static unsafe class SceneThumbs
 
     private static Vector2 Snap(Vector2 p) => new(MathF.Round(p.X / Grid) * Grid, MathF.Round(p.Y / Grid) * Grid);
 
-    /// <summary>El punto, o el que ya hay igual (mismo sitio y mismo color).</summary>
     private static ushort Index(ImDrawVert v)
     {
         var at = ((int)(v.Pos.X / Grid), (int)(v.Pos.Y / Grid), v.Col);
@@ -195,7 +184,6 @@ internal static unsafe class SceneThumbs
         return i;
     }
 
-    /// <summary>Recorta un triángulo que se sale del cuadro y guarda lo que queda dentro.</summary>
     private static void Cut(ImDrawVert a, ImDrawVert b, ImDrawVert c, Vector4 clip)
     {
         Span<ImDrawVert> poly = stackalloc ImDrawVert[9];

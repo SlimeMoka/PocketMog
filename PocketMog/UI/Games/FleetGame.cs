@@ -8,10 +8,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Flota en la niebla: se colocan cuatro dirigibles y se busca la flota del rival entre las nubes, con chispas para usar poderes. Las reglas
-/// están en <see cref="FleetMatch"/>.
-/// </summary>
 internal sealed class FleetGame : VersusGame
 {
     private const int Size = FleetMatch.Size;
@@ -37,12 +33,10 @@ internal sealed class FleetGame : VersusGame
         Place,
         Aim,
 
-        /// <summary>El proyectil va por el aire.</summary>
         Shot,
         Rest,
     }
 
-    /// <summary>Lo que hay en juego, para las pruebas.</summary>
     public (bool Placing, bool MyTurn, FleetMatch Match) Look => (phase == Phase.Place, phase == Phase.Aim && match.Turn == Me && wait <= 0, match);
 
     public override string Hint => phase switch
@@ -53,8 +47,6 @@ internal sealed class FleetGame : VersusGame
         Phase.Aim => T("fleet.hint" + (int)power),
         _ => string.Empty,
     };
-
-    // ---------------- Partida ----------------
 
     public override void Update(float dt, in GameInput input)
     {
@@ -112,7 +104,6 @@ internal sealed class FleetGame : VersusGame
             if (input.Held)
                 return;
 
-            // Se suelta donde esté, si cabe.
             var (x, y) = Spot();
             if (match.Fits(Me, x, y, moving.Length, moving.Down, moving))
             {
@@ -153,14 +144,12 @@ internal sealed class FleetGame : VersusGame
         }
     }
 
-    /// <summary>Casilla donde caería el que se lleva con el ratón.</summary>
     private (int X, int Y) Spot()
     {
         var p = (Mouse - grab - Corner(Me)) / Cell;
         return ((int)MathF.Floor(p.X), (int)MathF.Floor(p.Y));
     }
 
-    /// <summary>Lo gira donde está; si no cabe, busca el hueco más cercano.</summary>
     private void Spin(Airship s)
     {
         var best = (X: -1, Y: 0, Far: 99);
@@ -195,7 +184,6 @@ internal sealed class FleetGame : VersusGame
             H.Sound(SoundCue.Click);
             power = p;
 
-            // El escudo no necesita apuntar.
             if (p == FleetPower.Shield)
                 Fire(new FleetMove(p, 0));
             return;
@@ -325,18 +313,14 @@ internal sealed class FleetGame : VersusGame
 
     private static void Spark(Vg v) => v.Fan(new Vector2(0, 0), new Vector2[] { new(3, -11), new(-7, 2), new(-1.4f, 2), new(-3, 11), new(7, -2.4f), new(1.4f, -2.4f) }, Vg.Col(255, 220, 90), MogPainter.Line, 1.5f);
 
-    // ---------------- Medidas ----------------
-
     private float Room => H.Low - H.Top;
 
-    /// <summary>Alto de la cubierta donde están los capitanes; en ventanas muy pequeñas se quita para que quepan los mapas.</summary>
     private float Deck => (Room - 84) / Size >= 17 ? 64 : phase == Phase.Place ? 26 : 0;
 
     private float Cell => Math.Max(10, Math.Min((W - 84) / (Size * 2), (Room - 13 - Label - Deck) / Size));
 
     private Vector2 Corner(int side) => new(side == Me ? (W / 2) - 30 - (Cell * Size) : (W / 2) + 30, H.Top + Label + 9);
 
-    /// <summary>Alto del rótulo de cada cielo: en ventanas pequeñas la letra ocupa más.</summary>
     private float Label => Math.Max(12, H.Top * 0.36f);
 
     private float Foot => Corner(Me).Y + (Cell * Size);
@@ -358,8 +342,6 @@ internal sealed class FleetGame : VersusGame
     private Vector2 MixAt => new(Corner(Me).X + (Cell * 4) - 49, Math.Min(H.Low - 13, Foot + 20));
 
     private Vector2 ReadyAt => MixAt + new Vector2(98, 0);
-
-    // ---------------- Dibujo ----------------
 
     public override void Draw(Vg v, float t)
     {
@@ -396,7 +378,6 @@ internal sealed class FleetGame : VersusGame
         Rules(v, "duo.Fleet.desc");
     }
 
-    /// <summary>Los proyectiles: suben en arco desde la cubierta de quien dispara.</summary>
     private void Shell(Vg v, float t)
     {
         var side = match.Turn;
@@ -486,7 +467,6 @@ internal sealed class FleetGame : VersusGame
         }
     }
 
-    /// <summary>Un cielo: marco de latón, cuadrícula, islas, dirigibles y niebla.</summary>
     private void Map(Vg v, int side, float t)
     {
         var (c, wide) = (Corner(side), Cell * Size);
@@ -515,7 +495,6 @@ internal sealed class FleetGame : VersusGame
             Craftship(v, side, ship, t);
         }
 
-        // Lo que se ha visto con el catalejo: solo la silueta de esa parte.
         for (var i = 0; i < s.Marks.Length; i++)
         {
             var at = CellAt(side, i);
@@ -564,7 +543,6 @@ internal sealed class FleetGame : VersusGame
 
     private static uint SideInk(int side) => side == Me ? Vg.Col(255, 206, 196) : Vg.Col(200, 224, 255);
 
-    /// <summary>El que se está colocando: sombra verde o roja donde caería.</summary>
     private void Carrying(Vg v, float t)
     {
         var s = moving!;
@@ -582,7 +560,6 @@ internal sealed class FleetGame : VersusGame
         Ship(v.At(mid, s.Down ? MathF.PI / 2 : 0, Cell / 26), s.Length, 0, false, t);
     }
 
-    /// <summary>La mira sobre la casilla (o el cuadro) que tocaría.</summary>
     private void Aim(Vg v, int side, float t)
     {
         if (side != (power == FleetPower.Breeze ? Me : Foe))
@@ -621,7 +598,6 @@ internal sealed class FleetGame : VersusGame
         Ship(v.At(mid, s.Down ? MathF.PI / 2 : 0, Cell / 26), s.Length, s.Hits, s.Sunk, t);
     }
 
-    /// <summary>Dirigible visto desde arriba, con la proa a la derecha. Cada casilla mide 26.</summary>
     internal static void Ship(Vg v, int length, int hits, bool sunk, float t)
     {
         var half = (length * 13f) - 2;
@@ -632,7 +608,6 @@ internal sealed class FleetGame : VersusGame
         var light = sunk ? Vg.Col(150, 142, 160) : Vg.Col(255, 248, 232);
         v.At(new Vector2(3, 5)).Ellipse(0, 0, half, 9.4f, Vg.Col(40, 60, 110, 70));
 
-        // Timones y hélices.
         foreach (var s in stackalloc[] { -1, 1 })
         {
             v.Fan(new Vector2(-half + 5, s * 7), new Vector2[] { new(-half + 11, s * 4), new(-half - 1, s * 11.6f), new(-half - 2.4f, s * 8), new(-half + 2, s * 2) }, Vg.Darken(col, 0.2f), ink, 1.3f);
@@ -646,7 +621,6 @@ internal sealed class FleetGame : VersusGame
         v.Ellipse(0, 0, half, 9.2f, Vg.Darken(col, 0.18f), ink, 1.8f);
         v.Ellipse(0.4f, -0.8f, half - 1.4f, 7.6f, col);
 
-        // Gajos de la lona, más claros en el centro.
         for (var i = -length; i <= length; i++)
         {
             var x = i * half / (length + 0.6f);
@@ -691,7 +665,6 @@ internal sealed class FleetGame : VersusGame
         v.Circle(-1.4f, y - 10, 2, Vg.Col(160, 214, 134));
     }
 
-    /// <summary>Cielo del atardecer sobre un mar de nubes, con islas a lo lejos y la cubierta de madera de cada capitán.</summary>
     private void Heaven(Vg v, float t)
     {
         var w = W;
@@ -708,7 +681,6 @@ internal sealed class FleetGame : VersusGame
             GameArt.Cloud(v, x, 40 + (i * 37), 0.7f + (i % 2 * 0.3f), Vg.Col(255, 240, 240), Vg.Col(222, 176, 206), 0);
         }
 
-        // Mar de nubes en tres capas.
         for (var k = 0; k < 3; k++)
         {
             var col = Vg.Mix(Vg.Col(222, 176, 214), Vg.Col(255, 250, 246), k / 2f);
@@ -726,7 +698,6 @@ internal sealed class FleetGame : VersusGame
             return;
         for (var side = 0; side < 2; side++)
         {
-            // Proa de madera con barandilla, faroles y banderín.
             var (x, half, y) = (Corner(side).X + (Cell * 4), Cell * 4, Foot + 42);
             var wood = Vg.Col(188, 124, 82);
             v.Fan(new Vector2(x, y + 20), new Vector2[] { new(x - half, y), new(x + half, y), new(x + (half * 0.8f), y + 34), new(x + (half * 0.5f), y + 62), new(x - (half * 0.5f), y + 62), new(x - (half * 0.8f), y + 34) }, wood, MogPainter.Line, 2);

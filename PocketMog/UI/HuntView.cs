@@ -8,10 +8,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Dibuja la caza encima de un bosque: el moogle corriendo (o volando) con su red, el bicho, las chispas, la barra de tiempo
-/// y la ficha de lo que se caza. Las reglas están en <see cref="BugHunt"/>.
-/// </summary>
 public sealed class HuntView
 {
     private const float MogScale = 0.66f;
@@ -21,12 +17,10 @@ public sealed class HuntView
     private float cheer;
     private Vector2 rest = new(110, 288);
 
-    /// <summary>Una hojita o chispa que salta.</summary>
     private record struct Bit(Vector2 Pos, Vector2 Vel, float Life, uint Col, bool Star);
 
     public BugCatch? Caught { get; set; }
 
-    /// <summary>Línea de abajo de la ficha.</summary>
     public string? CardFoot { get; set; }
 
     public void Reset()
@@ -37,7 +31,6 @@ public sealed class HuntView
         cheer = 0;
     }
 
-    /// <summary>Pasa un punto de la pantalla a unidades de la escena.</summary>
     public static Vector2 ToScene(Vector2 screen, Vector2 min, Vector2 size) => (screen - min) / (size.Y / 330f);
 
     public static float WidthOf(Vector2 size) => size.X / (size.Y / 330f);
@@ -59,7 +52,6 @@ public sealed class HuntView
             var feet = FeetOf(game);
             var ground = GroundOf(feet);
 
-            // El que está más atrás se pinta antes.
             var behind = game.Pos.Y < ground - 6;
             if (behind)
                 Bug(v, game, t);
@@ -76,10 +68,8 @@ public sealed class HuntView
         cheer = Math.Max(0, cheer - dt);
     }
 
-    /// <summary>La red que se ve cuando no está cazando.</summary>
     public NetDef NetShown { get; set; } = NetCatalog.Basic;
 
-    /// <summary>Consejo de cada momento.</summary>
     public static string Hint(BugHunt game) => game.Phase switch
     {
         HuntPhase.Rustle => Loc.T("hunt.rustle"),
@@ -92,8 +82,6 @@ public sealed class HuntView
         HuntPhase.Lost => Loc.T("hunt.lost"),
         _ => string.Empty,
     };
-
-    // ---------------- Lo que pasa ----------------
 
     private void Listen(BugHunt game, Sounds sounds)
     {
@@ -183,12 +171,8 @@ public sealed class HuntView
         }
     }
 
-    // ---------------- El moogle ----------------
-
-    /// <summary>El moogle va detrás del aro, por el lado contrario al que mira. Si la red sube mucho, vuela.</summary>
     private static Vector2 FeetOf(BugHunt game) => new(game.Net.X - (game.Facing ? 46 : -46), Math.Min(314, game.Net.Y + 34));
 
-    /// <summary>A qué altura del suelo le cae la sombra.</summary>
     private static float GroundOf(Vector2 feet) => Math.Max(feet.Y, 250 + ((feet.Y - 118) * 0.16f));
 
     private void Idle(Vg v, MogLook look, MogPose pose, float w, float t)
@@ -200,7 +184,6 @@ public sealed class HuntView
         m.Scale = v.Scale * 0.78f;
         MogPainter.Draw(m, look, pose, t);
 
-        // Con la red al hombro.
         var hands = MogPainter.HandsAt(look, pose);
         var hand = rest + (hands.Right * 0.78f);
         var along = Vector2.Normalize(new Vector2(1, -0.86f));
@@ -244,7 +227,6 @@ public sealed class HuntView
 
         if (air > 3)
         {
-            // Volando: la sombra, en el suelo.
             var k = 1 - Math.Clamp(air / 260, 0, 0.6f);
             v.Ellipse(feet.X, ground, 19 * k, 4 * k, Vg.Col(30, 26, 30, (int)(80 * k)));
         }
@@ -263,8 +245,6 @@ public sealed class HuntView
     private Vector2 lastHand;
     private float handSize = 4;
 
-    // ---------------- La red ----------------
-
     private void Net(Vg v, BugHunt game, MogLook look, Vector2 feet, float t)
     {
         var dir = game.Facing ? 1 : -1;
@@ -275,7 +255,6 @@ public sealed class HuntView
         var r = game.Radius;
         var tool = game.Tool.Id;
 
-        // Dónde va a caer el redazo.
         if (game.Phase is HuntPhase.Chase or HuntPhase.Rustle)
         {
             var on = Vector2.Distance(game.Net, game.At) <= r + 2 && game.Seen > 0.25f && game.Phase == HuntPhase.Chase;
@@ -292,7 +271,6 @@ public sealed class HuntView
 
         if (game.Phase == HuntPhase.Caught)
         {
-            // El bicho, dentro de la bolsa.
             var jig = MathF.Sin(t * 22) * 2.2f * Math.Max(0, 1 - (game.Clock * 0.7f));
             var at = game.Net + new Vector2(jig, 0);
             TacklePainter.Pole(v, tool, hand - ((at - hand) * 0.16f), at - (Vector2.Normalize(at - hand) * r * 0.7f), t);
@@ -306,14 +284,12 @@ public sealed class HuntView
             return;
         }
 
-        // En reposo va algo levantada, por delante de la cara; al pulsar, coge impulso y cae justo en el círculo.
         var arc = game.SwingArc;
         var angle = hit - (dir * (arc < 0 ? 0.36f - (arc * 2.2f) : 0.36f * (1 - arc)));
         var (sin, cos) = MathF.SinCos(angle);
         var tip = hand + (new Vector2(cos, sin) * len);
         if (game.Swing >= 0 && arc > 0.15f)
         {
-            // Estela del golpe.
             for (var i = 0; i < 5; i++)
             {
                 var back = angle - (dir * (0.16f + (i * 0.15f)) * Math.Min(1, arc));
@@ -329,8 +305,6 @@ public sealed class HuntView
         TacklePainter.Hoop(v, tool, tip, angle, new Vector2(r * 0.78f, r * (game.Swing >= 0 ? 0.9f : 0.66f)), push, t);
         TacklePainter.Fist(v, look, hand, handSize, t);
     }
-
-    // ---------------- El bicho ----------------
 
     private static void Bug(Vg v, BugHunt game, float t)
     {
@@ -353,7 +327,6 @@ public sealed class HuntView
         var k = Math.Clamp(1 - ((floor - at.Y) / 300), 0.35f, 1) * size;
         v.Ellipse(at.X, floor, 16 * k, 3.6f * k, Vg.Col(30, 26, 30, (int)(85 * k)));
 
-        // Los de fuego frío, las estrellas... a los legendarios les brilla algo.
         if (bug.Rarity == FishRarity.Legend)
         {
             for (var i = 0; i < 4; i++)
@@ -365,7 +338,6 @@ public sealed class HuntView
 
         if (game.Fleeing)
         {
-            // Rayitas de velocidad.
             var back = game.Vel.LengthSquared() > 1 ? Vector2.Normalize(game.Vel) : new Vector2(1, 0);
             for (var i = -1; i <= 1; i++)
             {
@@ -391,7 +363,6 @@ public sealed class HuntView
         var top = at.Y - (20 * size) - 8;
         if (game.Tired)
         {
-            // Sin aliento: gotas de sudor y estrellitas.
             for (var i = 0; i < 3; i++)
             {
                 var a = (t * 4) + (i * MathF.Tau / 3);
@@ -412,14 +383,12 @@ public sealed class HuntView
 
         if (game.Breath < 0.98f && !game.Tired && game.Phase == HuntPhase.Chase)
         {
-            // Fuelle que le queda: cuando se vacía, se para.
             var y = at.Y + (20 * size) + 7;
             v.Rect(at.X - 15, y - 2.6f, at.X + 15, y + 2.6f, Vg.Col(24, 28, 46, 200), Vg.Col(255, 246, 224, 200), 1);
             v.Rect(at.X - 13.6f, y - 1.4f, at.X - 13.6f + (27.2f * Math.Clamp(game.Breath, 0, 1)), y + 1.4f, Vg.Mix(Vg.Col(250, 120, 80), Vg.Col(130, 220, 130), game.Breath));
         }
     }
 
-    /// <summary>Matojo que se agita antes de que salga el bicho.</summary>
     private static void Bush(Vg v, Vector2 at, float clock, float t)
     {
         var grow = Math.Clamp(clock * 5, 0, 1);
@@ -444,9 +413,6 @@ public sealed class HuntView
         }
     }
 
-    // ---------------- Marcadores ----------------
-
-    /// <summary>Arriba: el tiempo que queda y, en los raros, cuántos redazos hacen falta.</summary>
     private static void Marks(Vg v, BugHunt game, float w, float t)
     {
         var pips = game.Needed > 1 ? game.Needed : 0;
@@ -458,7 +424,6 @@ public sealed class HuntView
         var hurry = k < 0.3f && MathF.Sin(t * 12) > 0;
         v.Rect(x0 + 16, y - 4, x0 + 16 + ((x1 - x0 - 16) * k), y + 4, hurry ? Vg.Col(255, 150, 120) : Vg.Mix(Vg.Col(236, 86, 70), Vg.Col(128, 216, 132), Math.Min(1, k * 1.6f)));
 
-        // Reloj.
         v.Circle(x0 + 4, y, 7, Vg.Col(255, 250, 236), Vg.Col(120, 84, 60), 1.4f);
         var a = -MathF.PI / 2 + ((1 - k) * MathF.Tau);
         v.Line(x0 + 4, y, x0 + 4 + (MathF.Cos(a) * 5), y + (MathF.Sin(a) * 5), Vg.Col(120, 84, 60), 1.6f);
@@ -472,7 +437,6 @@ public sealed class HuntView
         }
     }
 
-    /// <summary>Ficha de lo cazado.</summary>
     public void Card(ImDrawListPtr dl, Vector2 min, Vector2 size, float t, float shown)
     {
         if (Caught is not { } c)
@@ -480,9 +444,7 @@ public sealed class HuntView
         CatchCard.Draw(dl, min, size, t, shown, Loc.T(c.Bug.NameKey), $"{Size(c.Cm)} · {Weight(c.Grams)}", c.Quality, c.Bug.Rarity, c.New, c.Record, CardFoot, v => BugPainter.Draw(v, c.Bug, t));
     }
 
-    /// <summary>«3,24 cm» o «23,4 cm».</summary>
     public static string Size(float cm) => cm < 10 ? Loc.N($"{cm:0.00} cm") : Loc.N($"{cm:0.0} cm");
 
-    /// <summary>«0,82 g» o «12,4 g».</summary>
     public static string Weight(float grams) => grams < 10 ? Loc.N($"{grams:0.00} g") : Loc.N($"{grams:0.0} g");
 }

@@ -5,10 +5,8 @@ using static PocketMog.UI.Craft;
 
 namespace PocketMog.UI;
 
-/// <summary>Herramientas de mano, sus iconos y los brazos anchos de los aperos.</summary>
 public static partial class RanchPainter
 {
-    /// <summary>La herramienta en la mano: el origen es por donde se agarra y apunta a la derecha.</summary>
     public static void Tool(Vg v, FarmTool tool, string seed, bool working, float t)
     {
         var steel = Vg.Col(196, 204, 222);
@@ -64,7 +62,6 @@ public static partial class RanchPainter
         }
     }
 
-    /// <summary>Icono de una faena, centrado y de unos 40 de ancho.</summary>
     public static void ToolIcon(Vg v, FarmTool tool, string seed, float t)
     {
         switch (tool)
@@ -89,7 +86,6 @@ public static partial class RanchPainter
         }
     }
 
-    /// <summary>Otro cuerpo del apero sobre el surco de al lado, unido por un brazo que mide <paramref name="link"/> hacia el del medio.</summary>
     public static void Arm(Vg v, TractorLook k, FarmTool tool, float roll, float t, bool moving, float link)
     {
         var p = PaintOf(k.Skin, k.Body);
@@ -97,7 +93,6 @@ public static partial class RanchPainter
         v.Line(-2, -17, -2, link - 17, Vg.Col(150, 146, 164), 3.4f);
         if (tool is FarmTool.Plow or FarmTool.Sow)
         {
-            // El mismo apero, sin la barra de enganche.
             Implement(v, k, p, tool, roll, t, moving, 0, null);
             return;
         }
@@ -118,7 +113,6 @@ public static partial class RanchPainter
             return;
         }
 
-        // Molinete que siega y echa la cosecha al remolque.
         var w = v.At(new Vector2(-2, -13), roll * 2);
         for (var i = 0; i < 6; i++)
         {

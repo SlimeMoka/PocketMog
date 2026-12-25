@@ -9,23 +9,16 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Dibuja la pesca encima de una zona del lago: el moogle con su caña, las sombras de los peces, el hilo, la barra de tensión,
-/// las salpicaduras y la ficha de lo que se pesca. La usan el Lago Moguri y la pesca de la pestaña Juegos.
-/// </summary>
 public sealed class FishingView
 {
     private readonly List<Drop> drops = new();
     private readonly Random rng = new();
     private float cheer;
 
-    /// <summary>Una gota de agua que salta.</summary>
     private record struct Drop(Vector2 Pos, Vector2 Vel, float Life);
 
-    /// <summary>Lo pescado, para enseñar su ficha.</summary>
     public FishCatch? Caught { get; set; }
 
-    /// <summary>Línea de abajo de la ficha (qué hacer ahora o los puntos que da).</summary>
     public string? CardFoot { get; set; }
 
     public void Reset()
@@ -36,14 +29,11 @@ public sealed class FishingView
         cheer = 0;
     }
 
-    /// <summary>Dónde cae el corcho en la escena según lo lejos que se lance (en unidades de la escena).</summary>
     private static Vector2 Spot(float at, float lane, float w)
         => new(ScenePainter.LakePierEnd + 34 + (at * (w - ScenePainter.LakePierEnd - 98)), 262 - (at * 92) + (lane * 13));
 
-    /// <summary>La caña que se ve cuando no está pescando.</summary>
     public RodDef RodShown { get; set; } = TackleCatalog.Reed;
 
-    /// <summary>Todo: zona, sombras, moogle, hilo y carteles. <paramref name="game"/> null: solo el paisaje con el moogle en la orilla.</summary>
     public void Draw(ImDrawListPtr dl, Vector2 min, Vector2 size, string zone, LakeNow now, Fishing? game, MogLook look, MogPose idle, Sounds sounds, float t, float dt)
     {
         var max = min + size;
@@ -57,7 +47,6 @@ public sealed class FishingView
             Listen(game, sounds, w);
             foreach (var shadow in game.Shadows)
             {
-                // El que pelea se dibuja aparte.
                 if (shadow != game.Target || game.Phase is FishingPhase.Ready or FishingPhase.Power or FishingPhase.Flying or FishingPhase.Waiting)
                     Shadow(v, shadow, w, t, game.Gear.Rod.Senses);
             }
@@ -77,7 +66,6 @@ public sealed class FishingView
         cheer = Math.Max(0, cheer - dt);
     }
 
-    /// <summary>Consejo de cada momento, para que se sepa qué hay que hacer.</summary>
     public static string Hint(Fishing game) => game.Phase switch
     {
         FishingPhase.Ready => Loc.T("fishing.ready"),
@@ -89,8 +77,6 @@ public sealed class FishingView
         FishingPhase.Lost => Loc.T("fishing.lost." + game.Loss.ToString().ToLowerInvariant()),
         _ => string.Empty,
     };
-
-    // ---------------- Lo que pasa ----------------
 
     private void Listen(Fishing game, Sounds sounds, float w)
     {
@@ -173,13 +159,10 @@ public sealed class FishingView
         }
     }
 
-    // ---------------- Bajo el agua ----------------
-
     private static void Shadow(Vg v, FishShadow f, float w, float t, bool senses)
     {
         var p = Spot(f.At, f.Lane, w);
         Shade(v, p, f.Size * (1.1f - (f.At * 0.35f)), f.Right, f.Seen, t + f.Beat, 1);
-        // A los legendarios les brilla algo.
         if (f.Fish.Rarity == FishRarity.Legend)
         {
             var k = MathF.Max(0, MathF.Sin((t * 2.2f) + f.Beat));
@@ -187,7 +170,6 @@ public sealed class FishingView
         }
         else if (senses && f.Fish.Rarity == FishRarity.Rare)
         {
-            // Con la caña del capitán también se notan los raros.
             var k = 0.5f + (0.5f * MathF.Sin((t * 2.6f) + f.Beat));
             v.Star(p.X, p.Y - 4, 2 + (2.4f * k), Vg.Col(170, 226, 255, 90 + (int)(150 * k)), t);
         }
@@ -203,7 +185,6 @@ public sealed class FishingView
         v.Tri(p.X - (dir * 11 * size), p.Y, p.X - (dir * 20 * size), p.Y - (4.4f * size) + wag, p.X - (dir * 20 * size), p.Y + (4.4f * size) + wag, col);
     }
 
-    /// <summary>Diana en el agua donde va a caer el corcho.</summary>
     private static void Aim(Vg v, Fishing game, float w, float t)
     {
         var p = Spot(game.Power, 0, w);
@@ -213,7 +194,6 @@ public sealed class FishingView
         v.Ellipse(p.X, p.Y, r, r * 0.4f, 0, col, 2);
         v.Ellipse(p.X, p.Y, r * 0.45f, r * 0.18f, Vg.WithAlpha(col, 0.7f));
 
-        // Recorrido del lanzamiento, a puntitos.
         var from = new Vector2(ScenePainter.LakePierEnd + 6, 176);
         for (var i = 1; i < 12; i++)
         {
@@ -222,8 +202,6 @@ public sealed class FishingView
             v.Circle(q.X, q.Y, 1.7f, Vg.WithAlpha(col, 0.75f));
         }
     }
-
-    // ---------------- Moogle, caña e hilo ----------------
 
     private Vector2 Angler(ImDrawListPtr dl, Vector2 min, float s, Fishing? game, MogLook look, MogPose idle, float t)
     {
@@ -279,7 +257,6 @@ public sealed class FishingView
         var feet = min + (foot * s);
         MogPainter.Draw(new Vg(dl, feet, s * 0.78f), look, pose, t);
 
-        // La caña sale de la mano y se dobla con la tensión.
         var v = new Vg(dl, min, s);
         var hands = MogPainter.HandsAt(look, pose);
         var hand = foot + (hands.Right * 0.78f);
@@ -326,7 +303,6 @@ public sealed class FishingView
                     v.Rect(q.X - 2.6f, q.Y - (9 * pop), q.X + 2.6f, q.Y + 2, Vg.Col(255, 255, 255));
                     v.Circle(q.X, q.Y + 7, 2.7f, Vg.Col(255, 255, 255));
 
-                    // Cuánto queda para enganchar.
                     v.Arc(q.X, q.Y, 19.5f, 19.5f, -MathF.PI / 2, (-MathF.PI / 2) + (MathF.Tau * Math.Clamp(1 - (game.Clock / game.BiteWindow), 0, 1)), Vg.Col(255, 230, 110), 3);
                 }
 
@@ -340,7 +316,6 @@ public sealed class FishingView
                 var p = Spot(at, MathF.Sin(t * 1.7f) * 0.7f, w) + new Vector2(MathF.Sin(t * 2.6f) * 9, 0);
                 if (game.Leap > 0)
                 {
-                    // Salto: se ve de verdad qué pez es.
                     var up = MathF.Sin(game.Leap * MathF.PI);
                     var q = p - new Vector2(0, up * 58);
                     var e = v;
@@ -360,7 +335,6 @@ public sealed class FishingView
                     v.Ellipse(p.X, p.Y + 1, 4 + (ring * 20), 1.6f + (ring * 7), 0, Vg.Col(255, 255, 255, (int)(200 * (1 - ring))), 1.4f);
                 }
 
-                // El hilo tiembla y enrojece cuando está a punto de partirse.
                 var shake = game.Danger * MathF.Sin(t * 60) * 2.4f;
                 var sag = (1 - game.Tension) * 26;
                 var hot = Vg.Mix(line, Vg.Col(255, 90, 70), game.Danger);
@@ -386,7 +360,6 @@ public sealed class FishingView
                 break;
             default:
             {
-                // Hilo recogido, con el corcho colgando de la punta.
                 var sway = MathF.Sin(t * 2) * 3;
                 v.Line(tip.X, tip.Y, tip.X + sway, tip.Y + 22, line, 1.1f);
                 Bobber(v, new Vector2(tip.X + sway, tip.Y + 28), 0.9f, sway * 0.03f);
@@ -401,16 +374,12 @@ public sealed class FishingView
         e.Origin = v.P(p);
         e.Scale = v.Scale * size;
         e.Rotation = rot;
-        // Un pompón de corcho.
         e.Line(0, -9, 0, -4, Vg.Col(90, 60, 50), 1.6f);
         e.Circle(0, 0, 5.6f, Vg.Col(255, 252, 245), Vg.Col(90, 50, 50), 1);
         e.Fan(new Vector2(0, -1), new Vector2[] { new(-5.4f, 0), new(-4.6f, -3.2f), new(-2.4f, -5), new(0, -5.6f), new(2.4f, -5), new(4.6f, -3.2f), new(5.4f, 0) }, Vg.Col(232, 72, 82));
         e.Circle(-1.8f, -2.8f, 1.1f, Vg.Col(255, 200, 205));
     }
 
-    // ---------------- Marcadores ----------------
-
-    /// <summary>La barra de tensión (a la derecha) y lo que falta para sacarlo (arriba).</summary>
     internal static void Gauge(Vg v, Fishing game, float w, float t, float x0 = ScenePainter.LakePierEnd + 8)
     {
         const float top = 64, bottom = 268;
@@ -424,7 +393,6 @@ public sealed class FishingView
         v.Rect(x - 9, Y(hi), x + 9, Y(lo), game.InZone ? Vg.Col(116, 224, 128) : Vg.Col(84, 176, 102));
         v.Rect(x - 9, Y(game.Zone + (game.Half * game.Gear.Rod.Gold)), x + 9, Y(game.Zone - (game.Half * game.Gear.Rod.Gold)), game.InGold ? Vg.Col(255, 226, 104) : Vg.Col(236, 186, 66));
 
-        // Marcador: un pomponcito que sube al recoger.
         var y = Y(game.Tension);
         v.Line(x - 14, y, x + 14, y, Vg.Col(255, 255, 255), 3);
         v.Circle(x, y, 7.4f, Vg.Col(240, 74, 86), Vg.Col(255, 255, 255), 2);
@@ -434,7 +402,6 @@ public sealed class FishingView
 
         UiKit.BarName(v, new Vector2(w - 6, top - 14), 1, 1, Loc.T("bar.tension"));
 
-        // Lo que queda para la orilla: el pez va hacia el moogle.
         var x1 = w - 72;
         v.Rect(x0 - 6, 72, x1 + 6, 92, Vg.Col(24, 28, 46, 190), Vg.Col(255, 246, 224), 1.6f);
         v.Rect(x0, 78, x1, 86, Vg.Col(52, 60, 86));
@@ -448,9 +415,6 @@ public sealed class FishingView
         UiKit.BarName(v, new Vector2(x0 - 4, 94), 0, 0, Loc.T("bar.shore", (int)(game.Progress * 100)));
     }
 
-    /// <summary>
-    /// Ficha de la captura: el pez en grande, su nombre, medida, peso, medalla y lo que vale. Va encima de todo y centrada.
-    /// </summary>
     public void Card(ImDrawListPtr dl, Vector2 min, Vector2 size, float t, float shown)
     {
         if (Caught is not { } c)
@@ -458,9 +422,7 @@ public sealed class FishingView
         CatchCard.Draw(dl, min, size, t, shown, Loc.T(c.Fish.NameKey), $"{Size(c.Cm)} · {Weight(c.Kg)}", c.Quality, c.Fish.Rarity, c.New, c.Record, CardFoot, v => FishPainter.Draw(v, c.Fish, t));
     }
 
-    /// <summary>«23,4 cm» o «1,2 m».</summary>
     public static string Size(float cm) => cm >= 100 ? Loc.N($"{cm / 100:0.00} m") : Loc.N($"{cm:0.0} cm");
 
-    /// <summary>«340 g» o «2,15 kg».</summary>
     public static string Weight(float kg) => kg < 1 ? $"{Math.Max(1, MathF.Round(kg * 1000)):0} g" : $"{kg:0.00} kg";
 }

@@ -12,12 +12,9 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Colección (hallazgos, álbum y logros) y los títulos del armario.</summary>
 public sealed partial class MainWindow
 {
     private static readonly Vector4 NameColor = new(1f, 0.95f, 0.86f, 1);
-
-    // ---------------- Armario: títulos ----------------
 
     private void DrawTitles()
     {
@@ -67,8 +64,6 @@ public sealed partial class MainWindow
         }
     }
 
-    // ---------------- Hallazgos ----------------
-
     private void DrawFinds()
     {
         var visited = Sim.Profile.VisitedMaps;
@@ -108,7 +103,6 @@ public sealed partial class MainWindow
             Bars.Progress(have / (float)FindCatalog.PerMap, new Vector2(card.Inner - (46 * S), 9 * S), have == FindCatalog.PerMap ? Vg.Col(120, 214, 110) : Vg.Col(235, 130, 110), $"{have}/{FindCatalog.PerMap}");
             ImGui.Spacing();
 
-            // Los seis hallazgos caben siempre en una fila.
             var gap = 6 * S;
             var size = MathF.Min(46 * S, MathF.Floor((card.Inner - (gap * (FindCatalog.PerMap - 1))) / FindCatalog.PerMap));
             for (var i = 0; i < FindCatalog.PerMap; i++)
@@ -135,7 +129,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Cabecera de una parte de la colección: icono, cuenta y barra.</summary>
     private static void CollectionHead(string id, FontAwesomeIcon icon, uint tint, string text, float frac, string? extra = null)
     {
         using var card = Card(id);
@@ -161,18 +154,14 @@ public sealed partial class MainWindow
         ImGui.EndGroup();
     }
 
-    /// <summary>Interrogación grabada, para lo que aún no se ha descubierto.</summary>
     private static void Unknown(ImDrawListPtr dl, Vector2 center, float px)
     {
         var ts = Measure("?", px);
         WriteOutlined(dl, "?", px, center - (ts / 2), Vg.Col(255, 236, 200, 120), Vg.Col(20, 10, 14, 120), S);
     }
 
-    // ---------------- Logros ----------------
-
     private void DrawAchievements()
     {
-        // Los del puerto no se enseñan hasta que se puede llegar a él.
         var list = AchievementList.All.Where(a => !a.Id.StartsWith("sea_", StringComparison.Ordinal) || Sea.Open || Service.Achievements.IsUnlocked(a.Id)).ToArray();
         var total = list.Length;
         var done = Service.Achievements.UnlockedCount;
@@ -200,7 +189,6 @@ public sealed partial class MainWindow
                         continue;
                     using var card = grid.Next();
 
-                    // Los que quedan fuera de la vista solo reservan su sitio: con más de 200 logros se nota.
                     if (card.Visible)
                         AchievementCard(card, a, unlocked, secret, see);
                 }
@@ -241,15 +229,12 @@ public sealed partial class MainWindow
         });
     }
 
-    // ---------------- Álbum de formas ----------------
-
     private void DrawAlbum()
     {
         var raised = AlbumForms.Count(Sim.Profile.FormsRaised.Contains);
         CollectionHead("albumhead", FontAwesomeIcon.BookOpen, Vg.Col(170, 130, 235), Loc.T("achv.album"), raised / (float)AlbumForms.Length, Loc.T("collection.album_count", raised, AlbumForms.Length));
         ImGui.Spacing();
 
-        // Cada forma en su retrato, con el nombre en una placa; los nombres largos se parten en dos líneas.
         var gap = ImGui.GetStyle().ItemSpacing.X;
         var avail = ImGui.GetContentRegionAvail().X;
         var columns = Math.Max(2, (int)((avail + gap) / ((116 * S) + gap)));
@@ -302,7 +287,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Parte un nombre en una o dos líneas para que quepa en <paramref name="width"/>.</summary>
     private static string[] SplitName(string name, float width)
     {
         var cut = name.LastIndexOf(' ');

@@ -10,7 +10,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Qué mostrar de una lista: todo, solo lo desbloqueado o solo lo que falta.</summary>
 public enum ListShow
 {
     All,
@@ -18,10 +17,6 @@ public enum ListShow
     Locked,
 }
 
-/// <summary>
-/// Barra de filtro para listas largas (tienda, logros, adornos): tres botones Todo / Desbloqueados / Por desbloquear
-/// con su cuenta, y un buscador con lupa que ignora mayúsculas y tildes.
-/// </summary>
 public sealed class ListFilter
 {
     private string search = string.Empty;
@@ -29,19 +24,15 @@ public sealed class ListFilter
 
     public ListShow Show { get; private set; } = ListShow.All;
 
-    /// <summary>Hay texto en el buscador.</summary>
     public bool Searching => folded.Length > 0;
 
-    /// <summary>Cuenta de lo que se ha dibujado en este fotograma (para el «no hay nada»).</summary>
     public int Shown { get; private set; }
 
-    /// <summary>Dibuja la barra. <paramref name="unlocked"/> y <paramref name="total"/> son para las cuentas de los botones.</summary>
     public void Draw(string id, int unlocked, int total, string? hint = null)
     {
         using var pid = ImRaii.PushId(id);
         Shown = 0;
 
-        // Botones tipo píldora.
         var labels = new[]
         {
             (ListShow.All, FontAwesomeIcon.ThList, Loc.T("filter.all"), total),
@@ -79,7 +70,6 @@ public sealed class ListFilter
             ImGui.SameLine(0, 4 * S);
         }
 
-        // Buscador con lupa.
         ImGui.SameLine(0, 10 * S);
         var avail = ImGui.GetContentRegionAvail().X;
         if (avail < 170 * S)
@@ -114,7 +104,6 @@ public sealed class ListFilter
         }
     }
 
-    /// <summary>¿Se muestra esta fila? <paramref name="texts"/>: nombre y lo que se pueda buscar (descripción, tipo...).</summary>
     public bool Matches(bool unlocked, params string?[] texts)
     {
         if (Show == ListShow.Unlocked && !unlocked)
@@ -141,7 +130,6 @@ public sealed class ListFilter
         return true;
     }
 
-    /// <summary>Mensaje si el filtro lo ha dejado todo fuera.</summary>
     public void DrawEmpty()
     {
         if (Shown > 0)
@@ -153,7 +141,6 @@ public sealed class ListFilter
         ImGui.TextColored(Dim, Loc.T(Searching ? "filter.none_search" : "filter.none"));
     }
 
-    /// <summary>Minúsculas y sin tildes, para que «cafe» encuentre «Café».</summary>
     private static string Fold(string s)
     {
         var d = s.Trim().ToLowerInvariant().Normalize(NormalizationForm.FormD);

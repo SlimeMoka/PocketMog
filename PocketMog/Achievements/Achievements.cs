@@ -13,7 +13,6 @@ public enum Tier
     Platinum,
 }
 
-/// <summary>Icono del logro (la interfaz lo convierte en un símbolo).</summary>
 public enum Badge
 {
     Egg,
@@ -37,10 +36,6 @@ public enum Badge
     Bug,
 }
 
-/// <summary>
-/// Un logro. Nombre y descripción: "achv.{Id}" y "achv.{Id}.desc".
-/// <see cref="Progress"/> da (actual, meta); se consigue al llegar a la meta.
-/// </summary>
 public sealed record AchievementDef(string Id, Tier Tier, Badge Badge, Func<SaveData, (long Current, long Goal)> Progress)
 {
     public bool Hidden { get; init; }
@@ -54,25 +49,20 @@ public static class AchievementList
 {
     private static readonly Form[] AdultForms = { Form.Classic, Form.Chef, Form.Playful, Form.Scholar, Form.Adventurer, Form.Grumpy, Form.Royal, Form.Courier, Form.Bard, Form.Dreamer, Form.Mage, Form.Gardener, Form.Sweetheart };
 
-    /// <summary>Especies de alta mar que ya ha sacado.</summary>
     private static int SeaSpecies(SaveData d) => d.Profile.Sea.Album.Count(a => a.Value is { Count: > 0 } && SeaCatalog.Is(a.Key));
 
-    /// <summary>Las 9 semillas nuevas del huerto.</summary>
     private static readonly string[] ExoticCrops = { "garlean_garlic", "honey_strawberry", "frost_turnip", "sylkis_bud", "la_noscean_orange", "royal_grape", "cieldalaes_pineapple", "allagan_melon", "starlight_cherry" };
 
-    /// <summary>Los 15 adornos nuevos del huerto.</summary>
     private static readonly string[] NewDecor = { "gdec_gnome", "gdec_sundial", "gdec_nophica", "gdec_pots_herbs", "gdec_pots_flowers", "gdec_bug_hotel", "gdec_ladybug_house", "gdec_greenhouse", "gdec_owl_post", "gdec_compost", "gdec_wormery", "gdec_compost_mog", "gdec_mushroom_lamps", "gdec_fence_bamboo", "gdec_path_wood" };
 
     public static readonly AchievementDef[] All =
     {
-        // Crecer.
         Flag("hatch", Tier.Bronze, Badge.Egg, "hatched"),
         Flag("child", Tier.Bronze, Badge.Egg, "stage_Child"),
         Flag("teen", Tier.Silver, Badge.Star, "stage_Teen"),
         Flag("adult", Tier.Gold, Badge.Crown, "stage_Adult"),
         Count("generation_2", Tier.Silver, Badge.Egg, d => d.Profile.Generation, 2),
 
-        // Evoluciones.
         FormA("form_classic", Tier.Silver, Badge.Star, Form.Classic),
         FormA("form_chef", Tier.Gold, Badge.Food, Form.Chef),
         FormA("form_playful", Tier.Gold, Badge.Play, Form.Playful),
@@ -90,7 +80,6 @@ public static class AchievementList
         Count("ascend_5", Tier.Platinum, Badge.Crown, d => d.Profile.FormsAscended?.Count ?? 0, 5),
         Count("forms_all", Tier.Platinum, Badge.Crown, d => AdultForms.Count(d.Profile.FormsRaised.Contains), AdultForms.Length),
 
-        // Comida.
         Count("feed_10", Tier.Bronze, Badge.Food, d => d.Profile.TotalFeeds, 10),
         Count("feed_100", Tier.Silver, Badge.Food, d => d.Profile.TotalFeeds, 100),
         Count("feed_500", Tier.Gold, Badge.Food, d => d.Profile.TotalFeeds, 500),
@@ -100,7 +89,6 @@ public static class AchievementList
         Flag("midnight_snack", Tier.Bronze, Badge.Moon, "midnight_snack") with { Hidden = true },
         Flag("tummy_ache", Tier.Bronze, Badge.Medicine, "tummy_ache") with { Hidden = true },
 
-        // Cuidados.
         Count("play_10", Tier.Bronze, Badge.Play, d => d.Profile.TotalPlays, 10),
         Count("play_50", Tier.Silver, Badge.Play, d => d.Profile.TotalPlays, 50),
         Count("play_100", Tier.Gold, Badge.Play, d => d.Profile.TotalPlays, 100),
@@ -116,7 +104,6 @@ public static class AchievementList
         Flag("poop_3", Tier.Bronze, Badge.Clean, "poop_3") with { Hidden = true },
         Flag("night_owl", Tier.Silver, Badge.Moon, "night_owl") with { Hidden = true },
 
-        // Aventuras en el juego.
         Count("duty_1", Tier.Bronze, Badge.Sword, d => d.Profile.TotalDuties, 1),
         Count("duty_10", Tier.Silver, Badge.Sword, d => d.Profile.TotalDuties, 10),
         Count("duty_25", Tier.Gold, Badge.Sword, d => d.Profile.TotalDuties, 25),
@@ -193,7 +180,6 @@ public static class AchievementList
         Count("levelup_5", Tier.Silver, Badge.Star, d => d.Profile.TotalLevelUps, 5),
         Count("deaths_10", Tier.Bronze, Badge.Skull, d => d.Profile.TotalDeaths, 10) with { Hidden = true },
 
-        // Minijuegos.
         Count("minigame_1", Tier.Bronze, Badge.Game, d => d.Profile.MinigamesPlayed, 1),
         Count("catch_20", Tier.Silver, Badge.Game, d => d.Profile.CatchBest, 20),
         Count("catch_50", Tier.Gold, Badge.Game, d => d.Profile.CatchBest, 50),
@@ -211,7 +197,6 @@ public static class AchievementList
         Count("simon_win", Tier.Gold, Badge.Game, d => d.Profile.GameBest.GetValueOrDefault("simon_normal") >= 12 || d.Profile.GameBest.GetValueOrDefault("simon_hard") >= 15 ? 1 : 0, 1),
         Count("games_all", Tier.Platinum, Badge.Medal, d => new[] { "catch", "cups", "simon", "flight", "cake", "memory", "whack" }.Count(g => Best(d, g) > 0), 7),
 
-        // Huerto.
         Count("garden_plant_1", Tier.Bronze, Badge.Leaf, d => d.Profile.Garden.Planted, 1),
         Count("garden_plant_50", Tier.Silver, Badge.Leaf, d => d.Profile.Garden.Planted, 50),
         Count("garden_harvest_10", Tier.Bronze, Badge.Leaf, d => d.Profile.Garden.Harvested, 10),
@@ -240,7 +225,6 @@ public static class AchievementList
         Count("farm_level_15", Tier.Silver, Badge.Leaf, d => GardenSkills.LevelFor(d.Profile.Garden.FarmXp), 15),
         Count("farm_level_25", Tier.Platinum, Badge.Leaf, d => GardenSkills.LevelFor(d.Profile.Garden.FarmXp), GardenSkills.MaxLevel),
 
-        // Lago Moguri.
         Count("lake_10", Tier.Bronze, Badge.Fish, d => d.Profile.Lake?.Caught ?? 0, 10),
         Count("lake_100", Tier.Silver, Badge.Fish, d => d.Profile.Lake?.Caught ?? 0, 100),
         Count("lake_species_36", Tier.Silver, Badge.Fish, d => d.Profile.Lake?.Album?.Count ?? 0, 36),
@@ -254,7 +238,6 @@ public static class AchievementList
         Count("woods_zones", Tier.Silver, Badge.Bug, d => d.Profile.Woods?.Zones?.Count ?? 0, WoodsCatalog.Zones.Length),
         Count("woods_platinum", Tier.Gold, Badge.Star, d => d.Profile.Woods?.Platinum ?? 0, 1),
 
-        // Aventura.
         Count("adv_first", Tier.Bronze, Badge.Sword, d => d.Profile.Adventure.Count, 1),
         Count("adv_trips_25", Tier.Silver, Badge.Sword, d => d.Profile.Adventure.Count, 25),
         Count("adv_trips_100", Tier.Gold, Badge.Sword, d => d.Profile.Adventure.Count, 100),
@@ -293,7 +276,6 @@ public static class AchievementList
         Count("garden_compost_25", Tier.Silver, Badge.Leaf, d => d.Profile.Garden.CompostCollected, 25),
         Count("garden_tree_10", Tier.Silver, Badge.Play, d => d.Profile.Garden.TreeGames, 10),
 
-        // Árboles frutales.
         Count("orchard_plant_1", Tier.Bronze, Badge.Leaf, d => d.Profile.Garden.TreesPlanted.Count, 1),
         Count("orchard_harvest_10", Tier.Silver, Badge.Leaf, d => d.Profile.Garden.OrchardHarvests, 10),
         Count("orchard_harvest_50", Tier.Gold, Badge.Leaf, d => d.Profile.Garden.OrchardHarvests, 50),
@@ -302,13 +284,11 @@ public static class AchievementList
         Count("orchard_kinds_5", Tier.Gold, Badge.Crown, d => d.Profile.Garden.TreesPlanted.Count, 5),
         Count("orchard_all", Tier.Platinum, Badge.Crown, d => Catalog.GardenTrees.Count(x => d.Profile.Owned.Contains(x.Id)), Catalog.GardenTrees.Length),
 
-        // Minijuegos del huerto.
         Count("garden_squash_500", Tier.Gold, Badge.Play, d => d.Profile.Garden.Squashed, 500),
         Count("garden_pest_games_25", Tier.Silver, Badge.Play, d => d.Profile.Garden.PestGames, 25),
         Count("garden_tree_golden_25", Tier.Silver, Badge.Star, d => d.Profile.Garden.TreeGolden, 25),
         Count("garden_tree_caught_300", Tier.Gold, Badge.Play, d => d.Profile.Garden.TreeCaught, 300),
 
-        // Abono, semillas, adornos y bonos nuevos.
         Count("garden_compost_100", Tier.Gold, Badge.Leaf, d => d.Profile.Garden.CompostCollected, 100),
         Count("garden_compost_bins", Tier.Silver, Badge.Shop, d => new[] { "gdec_compost", "gdec_wormery", "gdec_compost_mog" }.Count(d.Profile.Owned.Contains), 3),
         Count("garden_exotic", Tier.Gold, Badge.Leaf, d => ExoticCrops.Count(d.Profile.Garden.CropsHarvested.Contains), 9),
@@ -318,7 +298,6 @@ public static class AchievementList
         Count("garden_boost_3", Tier.Bronze, Badge.Star, d => d.Profile.Garden.Boosted?.Count(d.Profile.Garden.Decor.ContainsValue) ?? 0, 3),
         Count("garden_guardian", Tier.Gold, Badge.Crown, d => d.Profile.Garden.Skills.Contains("p_guardian") ? 1 : 0, 1),
 
-        // El pueblo: historias, cariño, museo, negocios y fragua.
         Count("story_pukla", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("pukla")?.Chapter > TownCatalog.Chapters ? 1 : 0, 1),
         Count("story_mogtaro", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("mogtaro")?.Chapter > TownCatalog.Chapters ? 1 : 0, 1),
         Count("story_kupalo", Tier.Gold, Badge.Heart, d => d.Profile.Town.Stories.GetValueOrDefault("kupalo")?.Chapter > TownCatalog.Chapters ? 1 : 0, 1),
@@ -373,7 +352,6 @@ public static class AchievementList
         Count("forge_look", Tier.Bronze, Badge.Sword, d => d.Profile.Town.Fused, 1),
         Count("forge_looks_20", Tier.Silver, Badge.Sword, d => d.Profile.Town.Looks.Count, 20),
 
-        // La granja.
         Count("farm_open", Tier.Silver, Badge.Medal, d => d.Profile.Farm.Open ? 1 : 0, 1),
         Count("farm_tiles_100", Tier.Bronze, Badge.Food, d => d.Profile.Farm.TilesHarvested, 100),
         Count("farm_tiles_1000", Tier.Gold, Badge.Food, d => d.Profile.Farm.TilesHarvested, 1000),
@@ -397,7 +375,6 @@ public static class AchievementList
         Count("farm_hay_50", Tier.Bronze, Badge.Star, d => d.Profile.Farm.HayJumps, 50),
         Count("farm_games_30", Tier.Gold, Badge.Medal, d => d.Profile.Farm.GamesPlayed, 30),
 
-        // La playa, la colina y el club del Gran Árbol.
         Count("sand_dig_25", Tier.Bronze, Badge.Star, d => d.Profile.Town.DugTotal, 25),
         Count("sand_castle", Tier.Silver, Badge.Crown, d => d.Profile.Town.Castle, TownSim.CastleTop),
         Count("hill_fluff_30", Tier.Silver, Badge.Leaf, d => d.Profile.Town.FluffTotal, 30),
@@ -407,7 +384,6 @@ public static class AchievementList
         Count("club_5", Tier.Silver, Badge.Leaf, d => d.Profile.Town.Club.Count, 5),
         Count("club_all", Tier.Platinum, Badge.Crown, d => d.Profile.Town.Club.Count, TownSim.Treasures.Length),
 
-        // El puerto y alta mar.
         Count("sea_boat", Tier.Silver, Badge.Star, d => d.Profile.Sea.Built, SeaCatalog.Parts.Length),
         Count("sea_trip_10", Tier.Bronze, Badge.Star, d => d.Profile.Sea.Trips, 10),
         Count("sea_caught_100", Tier.Silver, Badge.Fish, d => d.Profile.Sea.Caught, 100),
@@ -422,16 +398,13 @@ public static class AchievementList
         Count("sea_request_20", Tier.Silver, Badge.Medal, d => d.Profile.Sea.RequestsDone, 20),
         Count("sea_heal_5", Tier.Bronze, Badge.Medicine, d => d.Profile.Sea.Heals, 5),
 
-        // Mayordomo Paissa.
         Count("paissa_part_1", Tier.Bronze, Badge.Star, d => d.Profile.Garden.Butler ? 5 : d.Profile.Adventure.PaissaParts.Count, 1),
         Count("garden_butler", Tier.Platinum, Badge.Crown, d => d.Profile.Garden.Butler ? 1 : 0, 1),
         Count("garden_butler_100", Tier.Gold, Badge.Leaf, d => d.Profile.Garden.ButlerHarvests, 100),
 
-        // Aventura y diarias.
         Flag("adv_zoom", Tier.Bronze, Badge.Sword, "adv_zoom"),
         Count("daily_tasks_500", Tier.Platinum, Badge.Crown, d => d.Profile.TotalDailyTasks, 500),
 
-        // Nueces, tienda y casa.
         Flag("first_buy", Tier.Bronze, Badge.Shop, "bought"),
         Flag("mimic", Tier.Bronze, Badge.Play, "mimic"),
         Flag("mimic_dance", Tier.Silver, Badge.Play, "mimic_dance"),
@@ -447,10 +420,8 @@ public static class AchievementList
         Count("map_complete_5", Tier.Gold, Badge.Crown, CompletedMaps, 5),
         Count("maps_25", Tier.Silver, Badge.Calendar, d => d.Profile.VisitedMaps.Count, 25),
         Count("maps_100", Tier.Gold, Badge.Calendar, d => d.Profile.VisitedMaps.Count, 100),
-        // Los fondos de coleccionista (solo con un código) no cuentan: si no, nadie más podría conseguirlo.
         Count("backgrounds_all", Tier.Gold, Badge.Leaf, d => Catalog.Backgrounds.Count(b => !b.CodeOnly && d.Profile.Owned.Contains(b.Id)), Catalog.Backgrounds.Count(b => !b.CodeOnly)),
 
-        // Constancia.
         Count("days_3", Tier.Bronze, Badge.Calendar, d => d.Profile.DaysSeen.Count, 3),
         Count("days_7", Tier.Silver, Badge.Calendar, d => d.Profile.DaysSeen.Count, 7),
         Count("days_30", Tier.Platinum, Badge.Calendar, d => d.Profile.DaysSeen.Count, 30),
@@ -459,12 +430,10 @@ public static class AchievementList
 
     public static readonly IReadOnlyDictionary<string, AchievementDef> ById = All.ToDictionary(a => a.Id);
 
-    /// <summary>Mejor marca de un minijuego en cualquier dificultad.</summary>
     private static long Best(SaveData d, string game)
         => d.Profile.GameBest.Where(kv => kv.Key.StartsWith(game + "_", StringComparison.Ordinal)).Select(kv => (long)kv.Value).DefaultIfEmpty(0).Max();
 
 
-    /// <summary>El nivel más alto entre sus roles de aventura.</summary>
     private static long AdvTopLevel(SaveData d)
         => d.Profile.Adventure.Xp.Values.Select(AdventureCatalog.LevelFor).DefaultIfEmpty(1).Max();
     private static long CompletedMaps(SaveData d)
@@ -473,7 +442,6 @@ public static class AchievementList
     private static AchievementDef Flag(string id, Tier tier, Badge badge, string flag)
         => new(id, tier, badge, d => (d.Profile.Flags.Contains(flag) ? 1 : 0, 1));
 
-    /// <summary>Objetos del Bazar Kupo que tienes (sin contar comidas).</summary>
     private static long SpecialOwned(SaveData d) => Catalog.ById.Values.Count(i => i.Special && i.Kind is not (ItemKind.Food or ItemKind.PaissaSkin) && d.Profile.Owned.Contains(i.Id));
 
     private static long Duty(SaveData d, string kind) => d.Profile.DutyKinds.TryGetValue(kind, out var n) ? n : 0;
@@ -485,7 +453,6 @@ public static class AchievementList
         => new(id, tier, badge, d => (d.Profile.FormsRaised.Contains(form) ? 1 : 0, 1));
 }
 
-/// <summary>Revisa los logros contra los datos y da los nuevos (con sus premios).</summary>
 public sealed class AchievementEngine
 {
     private readonly PetSim sim;
@@ -498,11 +465,8 @@ public sealed class AchievementEngine
 
     public int UnlockedCount => sim.Profile.Achievements.Count;
 
-    /// <summary>Busca logros nuevos. Repite por si conseguir uno completa otro (como «10 logros»).</summary>
-    /// <summary>Ya se han repasado los premios de los logros que se tenían (por si un logro viejo da ahora un premio nuevo).</summary>
     private bool rewardsChecked;
 
-    /// <summary>Al cargar otro moogle se vuelven a repasar los premios de sus logros.</summary>
     public void Reload() => rewardsChecked = false;
 
     public void Check()

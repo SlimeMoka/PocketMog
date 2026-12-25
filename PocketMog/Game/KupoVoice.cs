@@ -4,7 +4,6 @@ using System.Text;
 
 namespace PocketMog.Game;
 
-/// <summary>Voces que se pueden elegir para el moogle.</summary>
 public enum VoiceType
 {
     Classic,
@@ -18,7 +17,6 @@ public enum VoiceType
     Chirpy,
 }
 
-/// <summary>Cómo cambia cada voz la síntesis.</summary>
 public readonly record struct VoiceProfile(
     float Pitch = 1f,
     float Speed = 1f,
@@ -45,16 +43,10 @@ public readonly record struct VoiceProfile(
     };
 }
 
-/// <summary>
-/// Sintetiza la «voz» del moogle: chirridos cortos tipo «ku-PO!» hechos con ondas, sin usar
-/// ningún archivo de audio. Cada sonido es una lista de sílabas con su consonante, su tono,
-/// su duración y su vibrato. Devuelve un WAV (16 bits, mono) listo para reproducir.
-/// </summary>
 public static class KupoVoice
 {
     public const int Rate = 22050;
 
-    /// <summary>Consonante con la que empieza la sílaba (un golpecito de ruido).</summary>
     public enum Consonant
     {
         None,
@@ -64,13 +56,8 @@ public static class KupoVoice
         F,
     }
 
-    /// <summary>
-    /// Una sílaba. <paramref name="Pitch"/> y <paramref name="PitchEnd"/> multiplican el tono base;
-    /// <paramref name="Bright"/> (0-1) es lo «abierta» que suena (u → o → a).
-    /// </summary>
     public readonly record struct Syllable(Consonant Start, float Pitch, float PitchEnd, float Seconds, float Bright = 0.5f, float Vibrato = 0, float Gap = 0.025f, float Volume = 1f);
 
-    /// <summary>Las sílabas de cada sonido.</summary>
     public static Syllable[] Phrase(SoundCue cue, Random rng)
     {
         Syllable S(Consonant c, float p, float pe, float sec, float bright = 0.5f, float vib = 0, float gap = 0.025f, float vol = 1)
@@ -78,40 +65,31 @@ public static class KupoVoice
 
         return cue switch
         {
-            // «ku-PO!»: lo típico.
             SoundCue.Speak => rng.Next(3) switch
             {
                 0 => new[] { S(Consonant.K, 1f, 1.05f, 0.08f, 0.2f), S(Consonant.P, 1.3f, 1.2f, 0.15f, 0.6f, 0.02f) },
                 1 => new[] { S(Consonant.K, 1.1f, 1.15f, 0.07f, 0.2f), S(Consonant.P, 1.25f, 1.45f, 0.14f, 0.6f) },
                 _ => new[] { S(Consonant.K, 1f, 1f, 0.06f, 0.2f), S(Consonant.P, 1.2f, 1.1f, 0.07f, 0.6f), S(Consonant.P, 1.35f, 1.5f, 0.12f, 0.6f) },
             },
-            // Ñam, ñam, ñam.
             SoundCue.Eat => new[]
             {
                 S(Consonant.M, 1.1f, 1.05f, 0.07f, 0.3f), S(Consonant.M, 1.2f, 1.1f, 0.07f, 0.3f), S(Consonant.M, 1.1f, 1.25f, 0.1f, 0.4f, 0, 0.06f),
             },
-            // «¡kupopo!» rápido y hacia arriba.
             SoundCue.Play => new[]
             {
                 S(Consonant.K, 1.1f, 1.15f, 0.06f, 0.2f), S(Consonant.P, 1.25f, 1.3f, 0.06f, 0.6f), S(Consonant.P, 1.45f, 1.7f, 0.12f, 0.7f),
             },
-            // Burbujas: «pu-pu-pu» agudito.
             SoundCue.Clean => new[]
             {
                 S(Consonant.P, 1.5f, 1.6f, 0.05f, 0.1f, 0, 0.04f, 0.8f), S(Consonant.P, 1.7f, 1.8f, 0.05f, 0.1f, 0, 0.04f, 0.8f), S(Consonant.P, 1.6f, 2f, 0.07f, 0.1f, 0, 0.04f, 0.8f),
             },
-            // «kupooo~» feliz con vibrato.
             SoundCue.Pet => new[] { S(Consonant.K, 1.1f, 1.15f, 0.07f, 0.2f), S(Consonant.P, 1.3f, 1.35f, 0.32f, 0.5f, 0.05f) },
-            // Bostezo suave y largo hacia abajo.
             SoundCue.Sleep => new[] { S(Consonant.F, 1.05f, 0.75f, 0.5f, 0.1f, 0.015f, 0.02f, 0.55f) },
-            // «¿ku?»
             SoundCue.Wake => new[] { S(Consonant.K, 0.95f, 1.4f, 0.16f, 0.3f) },
-            // Pío de recién nacido.
             SoundCue.Hatch => new[]
             {
                 S(Consonant.P, 1.8f, 2f, 0.07f, 0.3f), S(Consonant.P, 1.9f, 2.3f, 0.1f, 0.4f), S(Consonant.K, 1.6f, 2f, 0.14f, 0.5f, 0.03f),
             },
-            // Arpegio: «ku-po-KUPO!»
             SoundCue.Evolve => new[]
             {
                 S(Consonant.K, 1f, 1f, 0.08f, 0.3f), S(Consonant.P, 1.26f, 1.26f, 0.08f, 0.5f), S(Consonant.K, 1.5f, 1.5f, 0.08f, 0.5f),
@@ -122,21 +100,14 @@ public static class KupoVoice
                 S(Consonant.K, 1.1f, 1.1f, 0.06f, 0.3f), S(Consonant.P, 1.3f, 1.3f, 0.06f, 0.5f), S(Consonant.P, 1.5f, 1.5f, 0.06f, 0.6f),
                 S(Consonant.P, 1.8f, 1.95f, 0.18f, 0.7f, 0.03f),
             },
-            // «ku... po» triste, cayendo.
             SoundCue.Sad or SoundCue.Lose => new[] { S(Consonant.K, 1f, 0.95f, 0.12f, 0.2f, 0, 0.08f, 0.8f), S(Consonant.P, 0.9f, 0.7f, 0.28f, 0.3f, 0.02f, 0.03f, 0.8f) },
-            // «¡kuu!» enfadado.
             SoundCue.Cranky => new[] { S(Consonant.K, 0.8f, 0.75f, 0.2f, 1f, 0, 0.02f, 0.9f) },
-            // Monedita (no es voz): dos notas.
             SoundCue.Coin or SoundCue.Buy => new[] { S(Consonant.None, 1.5f, 1.5f, 0.06f, 0.9f, 0, 0.005f, 0.6f), S(Consonant.None, 2f, 2f, 0.14f, 0.9f, 0, 0.02f, 0.6f) },
             SoundCue.Click => new[] { S(Consonant.None, 1.6f, 1.6f, 0.025f, 0.6f, 0, 0.005f, 0.4f) },
             _ => new[] { S(Consonant.K, 1f, 1f, 0.08f, 0.2f), S(Consonant.P, 1.3f, 1.2f, 0.15f, 0.6f) },
         };
     }
 
-    /// <summary>
-    /// Genera el WAV. <paramref name="baseHz"/>: tono base (más agudo de bebé).
-    /// <paramref name="volume"/>: 0-1.
-    /// </summary>
     public static byte[] Render(Syllable[] syllables, float baseHz, float volume, Random rng, VoiceProfile? voice = null)
     {
         var p = voice ?? VoiceProfile.For(VoiceType.Classic);
@@ -152,7 +123,6 @@ public static class KupoVoice
         var breathLp = 0f;
         foreach (var s in syllables)
         {
-            // Consonante: golpe de ruido filtrado.
             var burst = s.Start switch
             {
                 Consonant.K => 0.018f,
@@ -173,7 +143,6 @@ public static class KupoVoice
 
             pos += (int)(burstN * 0.6f);
 
-            // Vocal: onda con armónicos, deslizamiento de tono y envolvente.
             var n = (int)(s.Seconds * p.Speed * Rate);
             var attack = s.Start == Consonant.M ? 0.25f : 0.08f;
             for (var i = 0; i < n && pos + i < samples.Length; i++)
@@ -196,21 +165,18 @@ public static class KupoVoice
                     + (0.05f + (0.25f * bright)) * MathF.Sin(ph * 3)
                     + (0.12f * bright * MathF.Sin(ph * 4));
 
-                // Dúo: una segunda voz por encima.
                 if (p.Chorus > 0)
                 {
                     phase2 += hz * p.Chorus / Rate;
                     wave += 0.5f * MathF.Sin((float)(phase2 * Math.Tau));
                 }
 
-                // Susurro: mezcla aire con la voz.
                 if (p.Breath > 0)
                 {
                     breathLp += 0.35f * ((((float)rng.NextDouble() * 2) - 1) - breathLp);
                     wave = (wave * (1 - p.Breath)) + (breathLp * p.Breath * 2.2f);
                 }
 
-                // Enfadado: un poco de aspereza.
                 if (s.Bright >= 1f)
                     wave = Math.Clamp(wave * 1.8f, -1.2f, 1.2f);
 
@@ -223,7 +189,6 @@ public static class KupoVoice
             pos += n + (int)(s.Gap * p.Speed * Rate);
         }
 
-        // Normaliza un poco y aplica el volumen.
         var peak = 0.001f;
         foreach (var v in samples)
             peak = Math.Max(peak, Math.Abs(v));

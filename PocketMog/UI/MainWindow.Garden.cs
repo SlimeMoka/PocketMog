@@ -12,29 +12,24 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>El huerto: la escena, los trabajos en cada parcela, semillas, cesta para vender y adornos.</summary>
 public sealed partial class MainWindow
 {
     private static readonly GardenSlot[] DecorSlots = { GardenSlot.Compost, GardenSlot.Fence, GardenSlot.Path, GardenSlot.Left, GardenSlot.Right, GardenSlot.Scarecrow, GardenSlot.Corner, GardenSlot.Pots, GardenSlot.Lights };
 
-    /// <summary>Modo «mover adornos» del huerto (solo en la pestaña Adornos).</summary>
     private bool gardenArranging;
 
     private GardenView? gardenView;
     private int gardenSub;
     private string? seedChoice;
 
-    /// <summary>Adorno que se está probando en la escena (sin comprarlo ni ponerlo).</summary>
     private string? gardenTry;
 
     private GardenSim Garden => Sim.Garden;
 
     private GardenView GardenScene => gardenView ??= new GardenView(plugin);
 
-    /// <summary>La escena del huerto en la columna izquierda. Pulsar una parcela hace lo que toca.</summary>
     private void DrawGardenScene(Vector2 size, float dt)
     {
-        // El pícnic ocupa el sitio de la escena mientras dura.
         if (rest != null)
         {
             Service.MarkBusy();
@@ -47,7 +42,6 @@ public sealed partial class MainWindow
         if (tab != GardenTab || gardenSub != DecorSub)
             gardenTry = null;
 
-        // Mover adornos y árboles: desde Decorar o desde Cultivar; al salir de esas pestañas se apaga.
         if (tab != GardenTab || (gardenSub != DecorSub && gardenSub != GrowSub))
             gardenArranging = false;
 
@@ -75,7 +69,6 @@ public sealed partial class MainWindow
         }
         else if (GardenScene.TreeClicked is >= 0 and var treeSlot)
         {
-            // Árbol con fruta: se recoge; si no, se abre esa parte de Cultivar.
             if (Garden.Orchard[treeSlot].Ready > 0)
                 CollectTree(treeSlot);
             else
@@ -100,13 +93,8 @@ public sealed partial class MainWindow
     }
 
 
-    /// <summary>Parcela del menú del clic derecho en la escena del huerto.</summary>
     private int plotMenu = -1;
 
-    /// <summary>
-    /// Menú del clic derecho de una parcela (en la escena o en la lista): regar, abonar, cosechar si está madura, curar si está enferma
-    /// y arrancar (con confirmación). Vacía: elegir qué plantar. Seca: quitarla.
-    /// </summary>
     private void PlotMenuPopup(int index)
     {
         using var pop = ImRaii.Popup("##plotmenu");
@@ -155,7 +143,6 @@ public sealed partial class MainWindow
         if (ImGui.MenuItem(Loc.T("garden.menu_uproot_yes", Loc.T(crop.NameKey))))
             ShowGarden(Garden.Clear(index), Loc.T("garden.ok_clear"));
     }
-    /// <summary>«Abonar»: los abonos que hay, con lo que hace cada uno y los sacos que quedan.</summary>
     private void FertilizeMenu(int index, PlotData p, bool ripe)
     {
         if (p.Fertilized || ripe)
@@ -182,7 +169,6 @@ public sealed partial class MainWindow
             OpenGarden(ShopSub, "ferts");
     }
 
-    /// <summary>Lo lógico en cada parcela: plantar, regar, cosechar, curar o quitar la planta muerta.</summary>
     private void SmartPlot(int index)
     {
         if (index >= Garden.OpenPlots)
@@ -230,7 +216,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>La semilla elegida, o la primera que haya si esa se ha acabado.</summary>
     private string? SeedToPlant()
     {
         var seeds = Garden.Data.Seeds;
@@ -257,9 +242,6 @@ public sealed partial class MainWindow
         messageUntil = DateTime.UtcNow.AddSeconds(4);
     }
 
-    // ---------------- Pestaña ----------------
-
-    /// <summary>Mensaje de «Regar todo» / «Cosechar todo»: si se ha quedado sin energía a medias, lo dice.</summary>
     private void AllDone(int done, int wanted, float cost, string okText)
     {
         if (done == 0)
@@ -273,7 +255,6 @@ public sealed partial class MainWindow
             ShowGarden(GardenResult.Ok, okText);
     }
 
-    /// <summary>Coge el martillo: empieza «Aplasta bichos» en la escena.</summary>
     private void StartPestGame()
     {
         if (GardenScene.GameActive)
@@ -291,7 +272,6 @@ public sealed partial class MainWindow
             GardenScene.StartPestGame();
     }
 
-    /// <summary>Empieza «Sacude el árbol».</summary>
     private void StartTreeGame()
     {
         if (GardenScene.GameActive)
@@ -316,7 +296,6 @@ public sealed partial class MainWindow
         messageUntil = DateTime.UtcNow.AddSeconds(4);
     }
 
-    /// <summary>Huerto > Tienda: todo lo que se compra para el huerto. Un botón por grupo y, debajo, solo lo de ese grupo.</summary>
     private void DrawGardenShop()
     {
         var owned = GardenCatalog.Trees.Count(d => Garden.HasTree(d.Id));
@@ -362,7 +341,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Lo que hace un abono, en datos cortos: «+25 % de velocidad · Calidad: buena».</summary>
     private DotPart[] FertilizerTags(FertilizerDef f)
     {
         var speed = f.Speed + (Garden.Has("g_compost") ? 0.25f : 0);
@@ -382,7 +360,6 @@ public sealed partial class MainWindow
         var level = Garden.Level;
         var (buy, buy5) = (Loc.T("shop.buy"), Loc.T("shop.buy5"));
         var side = SideWidth(buy, buy5);
-        // Primero las que se pueden comprar; luego las de otra estación y las que piden más nivel.
         foreach (var crop in GardenCatalog.Crops.Where(c => !c.Rare).OrderBy(c => c.Level > level ? 2 : Seasons.InSeason(c) ? 0 : 1))
         {
             using var id = ImRaii.PushId(crop.Id);
@@ -533,7 +510,6 @@ public sealed partial class MainWindow
                 {
                     if (SideButton(Loc.T("garden.sell1")))
                         ShowGarden(GardenResult.Ok, Loc.T("garden.ok_sold", Garden.Sell(key, 1)));
-                    // Con una sola unidad sobra el segundo botón (y con la misma etiqueta, ImGui lo trataba como el mismo y no respondía).
                     if (count > 1 && SideButton(sellAll + "##selln"))
                         ShowGarden(GardenResult.Ok, Loc.T("garden.ok_sold", Garden.Sell(key, count)));
                     if (food == null)
@@ -547,7 +523,6 @@ public sealed partial class MainWindow
     }
 
 
-    /// <summary>Lo que quita de hambre y da de alegría y salud una cosecha.</summary>
     private static string CropMealTip(CropDef crop, CropQuality quality)
     {
         var (hunger, happy, health) = PetSim.CropFood(crop, quality);
@@ -557,7 +532,6 @@ public sealed partial class MainWindow
         return tip;
     }
 
-    /// <summary>En «Cuidar»: lo que hay en la cesta del huerto, para dárselo de comer.</summary>
     private void DrawCropMeals(float size)
     {
         var keys = Garden.Data.Basket.Where(kv => kv.Value > 0 && GardenCatalog.Get(GardenCatalog.ParseKey(kv.Key).Crop) is { SellPrice: > 0 })
@@ -592,7 +566,6 @@ public sealed partial class MainWindow
                 Show(Sim.EatCrop(key));
         }
     }
-    /// <summary>Lo que hace un adorno: sus bonos, o el abono que da si es una abonera.</summary>
     private static string DecorEffect(ItemDef item)
     {
         if (GardenCatalog.Compost(item.Id) is { } c)
@@ -600,7 +573,6 @@ public sealed partial class MainWindow
         return item.HasBonus ? BonusText(item) : Loc.T("bonus.decor_only");
     }
 
-    /// <summary>Cuántos bonos de adornos hay activos (de tres) y cuánto baja cada uno.</summary>
     private void GardenBonusCount()
     {
         var active = BonusRules.Active(Garden.PlacedDecor.Where(Garden.IsBoosted));
@@ -611,7 +583,6 @@ public sealed partial class MainWindow
         if (ImGui.IsItemHovered())
             UiKit.WrapTip(Loc.T("garden.boost_tip", BonusRules.MaxItems));
 
-        // El total que dan ahora los bonos activos, ya con la rebaja y el máximo aplicados.
         var lines = new System.Collections.Generic.List<string>();
         void Add(System.Func<ItemDef, float> pick, string key)
         {
@@ -638,7 +609,6 @@ public sealed partial class MainWindow
             ImGui.TextColored(Good, line);
     }
 
-    /// <summary>Activa o quita el bono de un adorno puesto, y avisa si ya hay tres.</summary>
     private void ToggleGardenBoost(string id)
     {
         if (Garden.ToggleBoost(id))
@@ -660,7 +630,6 @@ public sealed partial class MainWindow
 
         ImGui.Spacing();
 
-        // Mover adornos por la escena, como los muebles de la casa.
         if (IconButton(gardenArranging ? FontAwesomeIcon.Check : FontAwesomeIcon.ArrowsAlt, Loc.T(gardenArranging ? "decor.done" : "garden.arrange")))
         {
             gardenArranging = !gardenArranging;
@@ -728,7 +697,6 @@ public sealed partial class MainWindow
         _ => FontAwesomeIcon.Leaf,
     };
 
-    /// <summary>Un adorno: dibujo (al pulsarlo se pone, se quita o se prueba), lo que da y sus botones.</summary>
     private void DecorCard(CardGrid grid, ItemDef item, bool inUse)
     {
         var owned = Sim.Has(item.Id);
@@ -749,7 +717,6 @@ public sealed partial class MainWindow
             gardenTry = null;
             if (!ok || Garden.Data.Extra?.Count > before)
             {
-                // Los de más van a los prados: la vista va a enseñar dónde ha quedado.
                 message = ok ? Loc.T("garden.extra_placed") : Loc.T("garden.extra_full", GardenSim.MaxExtra);
                 messageUntil = DateTime.UtcNow.AddSeconds(5);
             }

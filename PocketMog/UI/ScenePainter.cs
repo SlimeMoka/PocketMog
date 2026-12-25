@@ -7,37 +7,26 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Fondos de la habitación (con detalles animados), su luz según la hora (día, atardecer y noche)
-/// y los muebles colocados en sus huecos. Todo se dibuja en unidades de una escena de 330 de alto.
-/// </summary>
 public static partial class ScenePainter
 {
-    /// <summary>Altura del suelo, en fracción de la escena.</summary>
     public const float FloorAt = 0.74f;
 
     private const float H = 330f;
 
-    /// <summary>Ancho de la casa en la ventana grande y ancho de la habitación de siempre, que queda en el centro.</summary>
     public const float WideW = 600f;
     public const float CoreW = 440f;
 
-    /// <summary>Proporción (ancho entre alto) de la casa ancha.</summary>
     public const float WideRatio = WideW / H;
 
-    /// <summary>Lo que se está pintando es la casa ancha de la ventana grande.</summary>
     private static bool wideHouse;
     private const float F = H * FloorAt;
 
-    /// <summary>Faroles que alumbran a su alrededor (el del tomberi): siguen encendidos con la luz apagada.</summary>
     private static readonly List<Glow> Lanterns = new();
 
-    /// <summary>Hora (0-24) con la que se ilumina el fondo. La pone el servicio cada fotograma.</summary>
     public static float Hour { get; set; } = 12;
 
     public static bool IsIndoor(string bg) => bg is "bg_house" or "bg_saucer" or "bg_sharlayan_b" || IsNewInterior(bg);
 
-    /// <summary>Luz del día (0 = noche cerrada, 1 = pleno día) y cuánto atardecer hay (0-1).</summary>
     public static (float Day, float Dusk) LightAt(float hour)
     {
         float day;
@@ -53,7 +42,6 @@ public static partial class ScenePainter
         return (Math.Clamp(day, 0, 1), Math.Clamp(dusk, 0, 1));
     }
 
-    /// <summary>Lo que necesitan los pintores de cada sitio.</summary>
     private readonly struct Ctx
     {
         public readonly ImDrawListPtr Dl;
@@ -78,7 +66,6 @@ public static partial class ScenePainter
             (Day, Dusk) = LightAt(hour);
         }
 
-        /// <summary>El mismo sitio con el origen en otro punto (en pantalla) y a otra escala: para lo que se desplaza por el camino.</summary>
         public Ctx(Ctx b, Vector2 origin, float k)
         {
             (Dl, Min, Max, W, T, Day, Dusk) = (b.Dl, origin, b.Max, b.W, b.T, b.Day, b.Dusk);
@@ -88,25 +75,18 @@ public static partial class ScenePainter
 
         public float Night => 1 - Day;
 
-        /// <summary>Casa ancha: hay más sitio a los lados y los fondos llevan algo más.</summary>
         public bool Wide => wideHouse;
 
         public Vector2 P(float x, float y) => Min + (new Vector2(x, y) * S);
 
-        /// <summary>Degradado vertical entre dos alturas (en unidades).</summary>
         public void Grad(float y0, float y1, uint top, uint bottom)
             => Dl.AddRectFilledMultiColor(P(0, y0), new Vector2(Max.X, Min.Y + (y1 * S)), top, top, bottom, bottom);
 
         public void Band(float y0, float y1, uint col) => Dl.AddRectFilled(P(0, y0), new Vector2(Max.X, Min.Y + (y1 * S)), col);
 
-        /// <summary>Un punto de luz que brilla de noche (ventanas, farolillos...).</summary>
         public void Light(float x, float y, float r, uint col) => AddLight(P(x, y), r * S, col);
     }
 
-    /// <summary>
-    /// Dibuja el fondo. Con <paramref name="light"/> = false no aplica la luz del día/noche: entonces hay que llamar a
-    /// <see cref="Lighting"/> después de los muebles para que también se oscurezcan y brillen las lámparas.
-    /// </summary>
     public static void Background(ImDrawListPtr dl, Vector2 min, Vector2 max, string id, float time, bool light = true, bool wide = false)
     {
         wideHouse = wide;
@@ -126,7 +106,6 @@ public static partial class ScenePainter
         wideHouse = false;
         SealLights(dl);
 
-        // El tomberi de la guarida: sin muebles se pinta ya; con muebles, entre ellos según lo cerca que esté cada uno.
         tonberryPending = null;
         tonberryPath = null;
         if (id == TonberryBg)
@@ -137,7 +116,6 @@ public static partial class ScenePainter
                 tonberryPending = (min, max, time);
         }
 
-        // Si luego van muebles (light = false), lo de delante lo pinta quien llama, después de ellos.
         if (light)
             Foreground(dl, min, max, id, time);
 
@@ -149,7 +127,6 @@ public static partial class ScenePainter
     {
         var (pos, r, col, _) = light;
         var flick = (0.9f + (0.1f * MathF.Sin((time * 7) + pos.X))) * seen;
-        // Varias capas muy finas, para que alumbre sin tapar la llama o la ventana que hay debajo.
         var core = Vg.Lighten(col, 0.35f);
         dl.AddCircleFilled(pos, r * 3.4f, Vg.WithAlpha(col, 0.08f * glow * flick), 24);
         dl.AddCircleFilled(pos, r * 2.3f, Vg.WithAlpha(col, 0.13f * glow * flick), 20);
@@ -158,13 +135,11 @@ public static partial class ScenePainter
         dl.AddCircleFilled(pos, r * 0.62f, Vg.WithAlpha(core, 0.4f * glow * flick), 14);
     }
 
-    /// <summary>Luz de la hora: atardecer anaranjado, noche azulada y las luces encendidas.</summary>
     public static void Lighting(ImDrawListPtr dl, Vector2 min, Vector2 max, string id, float time)
     {
         var c = new Ctx(dl, min, max, time, Hour);
         var indoor = IsIndoor(id);
         var seen = Visible(dl, Lights);
-        // Luz: noche azulada y atardecer anaranjado (menos dentro de casa), y luego las lucecitas.
         var night = c.Night * (indoor ? 0.45f : 1f);
         if (c.Dusk > 0.01f && !indoor)
             dl.AddRectFilled(min, max, Vg.Col(255, 120, 60, (int)(c.Dusk * 45)));
@@ -179,7 +154,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>"bg_limsa_b" → "limsa" (b = true). Null si no es un fondo de zona.</summary>
     public static string? PlaceOf(string id, out bool b)
     {
         b = id.EndsWith("_b", StringComparison.Ordinal);
@@ -188,10 +162,6 @@ public static partial class ScenePainter
         return id[3..^2];
     }
 
-    /// <summary>
-    /// La parte de la escena donde está la habitación de siempre: en la casa ancha, el centro; en la ventana pequeña, toda.
-    /// Los sitios de los muebles se miden respecto a ella, así lo que ya estaba puesto no se mueve.
-    /// </summary>
     public static (Vector2 Min, Vector2 Max) Core(Vector2 min, Vector2 max, bool wide)
     {
         if (!wide)
@@ -201,16 +171,12 @@ public static partial class ScenePainter
         return (new Vector2(middle - half, min.Y), new Vector2(middle + half, max.Y));
     }
 
-    /// <summary>Hasta dónde se puede llevar un mueble hacia los lados en la casa ancha (en fracciones de la habitación de siempre).</summary>
     public const float WideReach = ((WideW - CoreW) / 2 / CoreW) - 0.03f;
 
-    /// <summary>Sitio de siempre de cada hueco, en fracciones del ancho y del alto de la habitación.</summary>
     public static Vector2 DefaultSpot(Slot slot)
     {
-        // Las alturas se dan en unidades de la escena (alto = H) respecto al suelo.
         float Y(float fromFloor) => FloorAt + (fromFloor / H);
 
-        // El segundo, el tercero... del mismo sitio salen un poco más hacia el centro, para que se vean y se puedan coger.
         if (FurnitureSpots.Turn(slot) is > 0 and var turn)
         {
             var first = DefaultSpot(FurnitureSpots.Base(slot));
@@ -240,7 +206,6 @@ public static partial class ScenePainter
         };
     }
 
-    /// <summary>Recuadro aproximado de un mueble respecto a su punto de apoyo, en unidades de la escena (para seleccionarlo y moverlo).</summary>
     public static (Vector2 Min, Vector2 Max) Bounds(Slot slot) => FurnitureSpots.Base(slot) switch
     {
         Slot.Ceiling or Slot.CeilingLeft or Slot.CeilingRight => (new(-50, 0), new(50, 80)),
@@ -249,10 +214,8 @@ public static partial class ScenePainter
         _ => (new(-55, -100), new(55, 8)),
     };
 
-    /// <summary>El fondo de la casa ancha tiene algo de pie a la derecha (la armadura): esos dos sitios se corren para no quedar detrás.</summary>
     private static bool rightWingTaken;
 
-    /// <summary>Dónde va cada mueble puesto (en pantalla), en el orden en que se dibuja: alfombra primero y luego de arriba abajo.</summary>
     public static List<(Slot Slot, string Id, Vector2 At, bool Moved)> FurnitureLayout(Vector2 min, Vector2 max, IReadOnlyDictionary<Slot, string> placed, IReadOnlyDictionary<string, FurniturePos>? moved, bool wide = false)
     {
         (min, max) = Core(min, max, wide);
@@ -266,7 +229,6 @@ public static partial class ScenePainter
             if (!isMoved && rightWingTaken && (slot is Slot.FloorFarRight or Slot.WallFarRight))
                 spot.X -= 38 / CoreW;
 
-            // Sin la casa ancha solo se ve el centro.
             if (!wide && (FurnitureSpots.IsExtra(slot) || spot.X is < 0 or > 1))
                 continue;
             list.Add((slot, id, min + (spot * size), isMoved));
@@ -275,7 +237,6 @@ public static partial class ScenePainter
         return list.OrderBy(f => FurnitureSpots.Base(f.Item1) == Slot.Rug ? 0 : 1).ThenBy(f => FurnitureSpots.IsCeiling(f.Item1) ? 0 : 1).ThenBy(f => f.Item3.Y).ToList();
     }
 
-    /// <summary>Muebles de la pared y del suelo. Se dibujan antes que el moogle.</summary>
     public static void Furniture(ImDrawListPtr dl, Vector2 min, Vector2 max, IReadOnlyDictionary<Slot, string> placed, float time, bool walls = true, IReadOnlyDictionary<string, FurniturePos>? moved = null, bool wide = false, bool track = false)
     {
         var h = max.Y - min.Y;
@@ -301,7 +262,6 @@ public static partial class ScenePainter
                 var middle = (at.X - ((min.X + max.X) / 2)) / s;
                 RoomFloor.Pieces.Add(new RoomFloor.Piece(id, middle + left, middle + right, from));
 
-                // Lo que está tan adelante como los moogles se dibuja luego, con ellos (ver FrontFurniture).
                 if (from > RoomFloor.FrontFrom)
                 {
                     late.Add((id, at, s));
@@ -309,7 +269,6 @@ public static partial class ScenePainter
                 }
             }
 
-            // Lo que está más adelante que el tomberi se pinta encima de él (la alfombra va siempre debajo).
             if (walker is { } w0 && FurnitureSpots.Base(slot) != Slot.Rug && at.Y > walkerY)
             {
                 DrawTonberryWalker(dl, w0.Min, w0.Max, w0.T);
@@ -318,7 +277,6 @@ public static partial class ScenePainter
 
             var pos = at;
 
-            // Fuera de casa no hay pared ni techo: lo de pared va en un tablón con postes y lo del techo cuelga de una viga.
             if (!walls && FurnitureSpots.IsWall(slot))
             {
                 if (!isMoved)
@@ -344,10 +302,8 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Lo que ocupa cada mueble por abajo, a izquierda y derecha de su punto de apoyo (se mide al dibujarlo).</summary>
     private static readonly Dictionary<string, (float Left, float Right)> Extents = new();
 
-    /// <summary>Los muebles de delante, que se dibujan entre los moogles.</summary>
     private static readonly List<(string Id, Vector2 At, float S)> late = new();
 
     private static (Vector2 Min, Vector2 Max, float T)? lateWalker;
@@ -363,7 +319,6 @@ public static partial class ScenePainter
         var (left, right) = (0f, 0f);
         for (var i = from; i < dl.VtxBuffer.Size; i++)
         {
-            // Solo la parte de abajo: con la copa de una planta no se tropieza.
             if ((v[i].Col >> 24) < 120 || pos.Y - v[i].Pos.Y > 34 * s)
                 continue;
             left = Math.Min(left, (v[i].Pos.X - pos.X) / s);
@@ -373,10 +328,6 @@ public static partial class ScenePainter
         Extents[id] = (Math.Max(-110, left), Math.Min(110, right));
     }
 
-    /// <summary>
-    /// Dibuja por orden de cercanía a los moogles de la casa, los muebles que están a su altura o más adelante y el tomberi.
-    /// La luz del fondo ya está puesta, así que a los muebles se les da aquí la misma.
-    /// </summary>
     public static unsafe void Actors(ImDrawListPtr dl, Vector2 min, Vector2 max, string bg, float time, List<(float Y, Action Draw)> actors)
     {
         var all = new List<(float Y, Action Draw)>(actors);
@@ -414,7 +365,6 @@ public static partial class ScenePainter
             a.Draw();
     }
 
-    /// <summary>Lo mismo que poner encima un color con esa opacidad.</summary>
     private static uint Dye(uint col, int r, int g, int b, float k)
     {
         uint Mix(int shift, int to)
@@ -426,7 +376,6 @@ public static partial class ScenePainter
         return (col & 0xFF000000) | Mix(0, r) | Mix(8, g) | Mix(16, b);
     }
 
-    /// <summary>Tablón con dos postes para colgar cosas de pared en los fondos de exterior. Origen: base del objeto.</summary>
     private static void OutdoorStand(Vg v, float toFloor)
     {
         foreach (var side in new[] { -1, 1 })
@@ -442,7 +391,6 @@ public static partial class ScenePainter
             Craft.Knob(v, side * 38, -73.4f, 1.7f, Vg.Col(190, 184, 196));
     }
 
-    /// <summary>Viga de madera arriba de la escena, para colgar lo del techo en los fondos de exterior.</summary>
     private static void OutdoorBeam(Vg v)
     {
         foreach (var side in new[] { -1, 1 })
@@ -456,7 +404,6 @@ public static partial class ScenePainter
             Craft.Knob(v, x, 3, 1.6f, Vg.Col(190, 184, 196));
     }
 
-    /// <summary>Miniatura de un fondo para la tienda y la casa.</summary>
     public static void Thumbnail(ImDrawListPtr dl, Vector2 min, Vector2 max, string id, float time)
     {
         dl.PushClipRect(min, max, true);

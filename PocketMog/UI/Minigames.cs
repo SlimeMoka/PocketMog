@@ -41,10 +41,6 @@ public enum GameDifficulty
     Hard,
 }
 
-/// <summary>
-/// Los minijuegos de la ventana grande. Cada juego está en su archivo de la carpeta Games (reglas y dibujo);
-/// aquí está lo común: empezar, el «3, 2, 1», los marcadores, el resultado con estrellas y el premio.
-/// </summary>
 public sealed class Minigames
 {
     private readonly Plugin plugin;
@@ -68,19 +64,15 @@ public sealed class Minigames
         fx = new GameFx(rng);
     }
 
-    /// <summary>Los que se juegan solo, en el orden de la ventana.</summary>
     public static readonly MinigameKind[] Solo =
     {
         MinigameKind.Catch, MinigameKind.Cups, MinigameKind.Simon, MinigameKind.Flight, MinigameKind.Cake, MinigameKind.Memory, MinigameKind.Whack,
     };
 
-    /// <summary>Los de la granja: se juegan desde allí.</summary>
     public static readonly MinigameKind[] Farm = { MinigameKind.Herd, MinigameKind.Truffle, MinigameKind.Race };
 
-    /// <summary>Los de la playa, la colina y el árbol del pueblo.</summary>
     public static readonly MinigameKind[] Outdoor = { MinigameKind.Surf, MinigameKind.Kites, MinigameKind.Climb, MinigameKind.Stars };
 
-    /// <summary>Los que se juegan contra un rival.</summary>
     public static readonly MinigameKind[] Versus = { MinigameKind.Tennis, MinigameKind.Hangman, MinigameKind.Cards, MinigameKind.Snow, MinigameKind.Fleet };
 
     public static bool IsVersus(MinigameKind kind) => kind >= MinigameKind.Tennis;
@@ -89,7 +81,6 @@ public sealed class Minigames
 
     public GameDifficulty Difficulty { get; private set; }
 
-    /// <summary>Resumen del final de la partida; null mientras se juega.</summary>
     public string? Result { get; private set; }
 
     private float RewardMult => Difficulty switch
@@ -101,7 +92,6 @@ public sealed class Minigames
 
     public static string Key(MinigameKind kind, GameDifficulty diff) => $"{kind.ToString().ToLowerInvariant()}_{diff.ToString().ToLowerInvariant()}";
 
-    /// <summary>Rondas para completar la melodía (la última tiene tantas notas como rondas).</summary>
     public static int SimonGoal(GameDifficulty d) => d switch
     {
         GameDifficulty.Easy => 8,
@@ -109,7 +99,6 @@ public sealed class Minigames
         _ => 15,
     };
 
-    /// <summary>Nubes que hay que pasar para llegar a la meta del vuelo.</summary>
     public static int FlightGoalFor(GameDifficulty d) => d switch
     {
         GameDifficulty.Easy => 20,
@@ -177,7 +166,6 @@ public sealed class Minigames
         fx.Clear();
     }
 
-    /// <summary>Dibuja y juega en el rectángulo de la escena.</summary>
     public void Draw(Vector2 size, float dt)
     {
         if (game == null)
@@ -233,7 +221,6 @@ public sealed class Minigames
         dl.PopClipRect();
     }
 
-    /// <summary>Avanza la partida. Aparte del dibujo, para poder probarla.</summary>
     private void Step(in GameInput input, float dt)
     {
         go = Math.Max(0, go - dt);
@@ -263,7 +250,6 @@ public sealed class Minigames
             endAge += dt;
             game.After(dt);
 
-            // Cada estrella ganada suena y salpica.
             for (var i = 0; i < stars; i++)
             {
                 var at = 1.1f + (i * 0.35f);
@@ -275,7 +261,6 @@ public sealed class Minigames
         fx.Update(dt);
     }
 
-    /// <summary>Premia, guarda el récord de esa dificultad y cuenta la partida.</summary>
     private void Finish(GameOutcome end)
     {
         var sim = plugin.Service.Sim;
@@ -283,7 +268,6 @@ public sealed class Minigames
         var key = Key(Active, Difficulty);
         if (IsVersus(Active))
         {
-            // Aquí el «récord» son las victorias contra bots de ese nivel.
             record = false;
             stars = 0;
             if (end.Won)
@@ -331,7 +315,6 @@ public sealed class Minigames
         foreach (var flag in game!.Flags)
             profile.Flags.Add(flag);
 
-        // Las primeras partidas del día pagan entero; después, menos (para que no sean lo único que da nueces).
         var rate = sim.MinigamePayRate;
         reward = (int)MathF.Round(end.Nuts * RewardMult * rate);
         sim.OnMinigame(reward, end.Happy, Difficulty == GameDifficulty.Hard);
@@ -342,7 +325,6 @@ public sealed class Minigames
         plugin.Service.Sounds.Play(!end.Won ? SoundCue.Lose : record ? SoundCue.Win : SoundCue.Celebrate);
     }
 
-    /// <summary>El tractor con el que se corre: el de la granja, con al menos el motor y las ruedas del primer arreglo.</summary>
     private TractorLook Ride()
     {
         var k = TractorLook.Of(plugin.Service.Sim.Farm);

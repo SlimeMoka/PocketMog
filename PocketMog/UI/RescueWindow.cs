@@ -11,22 +11,14 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Ventana emergente para no perder nunca un moogle:
-/// salta sola al entrar cuando el moogle se ha recuperado solo de una copia (o si la partida no se pudo leer
-/// y no había copia), y pide confirmación antes de recuperar a mano una copia, explicando qué va a pasar.
-/// </summary>
 public sealed class RescueWindow : Window
 {
     private readonly Plugin plugin;
 
-    /// <summary>Copia que se va a recuperar a mano (pregunta de confirmación).</summary>
     private SaveStore.Backup? confirm;
 
-    /// <summary>Lo que pasó al entrar (moogle recuperado solo, o partida que no se pudo leer sin copia).</summary>
     private PetService.RescueInfo? rescued;
 
-    /// <summary>Resultado de la última recuperación, para enseñarlo en la ventana.</summary>
     private string? done;
     private bool doneOk;
 
@@ -40,7 +32,6 @@ public sealed class RescueWindow : Window
 
     private PetService Service => plugin.Service;
 
-    /// <summary>Al entrar: el moogle ha vuelto solo, o la partida no se pudo leer y no había copia.</summary>
     public void ShowRescued(PetService.RescueInfo info)
     {
         rescued = info;
@@ -49,7 +40,6 @@ public sealed class RescueWindow : Window
         Open();
     }
 
-    /// <summary>Pregunta antes de recuperar una copia.</summary>
     public void AskRestore(SaveStore.Backup backup)
     {
         confirm = backup;

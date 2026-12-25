@@ -5,22 +5,16 @@ using PocketMog.Pet;
 
 namespace PocketMog.Achievements;
 
-/// <summary>
-/// Nueces de oro y sellos kupo que dan algunos logros. Los objetos (ropa, muebles, títulos...) van en el catálogo, con su «Achievement».
-/// Cada logro se paga una sola vez, también a quien ya lo tenía.
-/// </summary>
 public static class AchievementRewards
 {
     public static readonly IReadOnlyDictionary<string, (int Nuts, int Stamps)> Coins = new Dictionary<string, (int, int)>
     {
-        // Cuidados.
         ["feed_10"] = (30, 0),
         ["play_10"] = (30, 0),
         ["clean_5"] = (30, 0),
         ["ascend_1"] = (200, 5),
         ["ascend_5"] = (600, 20),
 
-        // Contenidos del juego y diarias.
         ["dungeon_10"] = (60, 0),
         ["trial_50"] = (300, 0),
         ["extreme_1"] = (120, 3),
@@ -37,7 +31,6 @@ public static class AchievementRewards
         ["daily_all_30"] = (0, 15),
         ["special_10"] = (200, 0),
 
-        // Minijuegos.
         ["tennis_win_5"] = (100, 0),
         ["hangman_win_5"] = (100, 0),
         ["cards_win_5"] = (100, 0),
@@ -46,7 +39,6 @@ public static class AchievementRewards
         ["rivals_all"] = (300, 10),
         ["bot_win_10"] = (100, 0),
 
-        // Huerto, cocina y pueblo.
         ["season_first"] = (40, 0),
         ["cook_10"] = (40, 0),
         ["recipes_all"] = (400, 10),
@@ -65,7 +57,6 @@ public static class AchievementRewards
         ["woods_10"] = (50, 0),
         ["woods_species_all"] = (800, 25),
 
-        // Aventura.
         ["adv_first"] = (50, 0),
         ["adv_trips_100"] = (400, 10),
         ["adv_wins_100"] = (150, 0),
@@ -81,7 +72,6 @@ public static class AchievementRewards
         ["bestiary_10"] = (150, 3),
         ["tower_10"] = (150, 3),
 
-        // El pueblo.
         ["museum_all"] = (1000, 30),
         ["museum_sets_5"] = (150, 3),
         ["museum_sets_20"] = (400, 10),
@@ -133,14 +123,12 @@ public static class AchievementRewards
         ["sea_pirates_5"] = (150, 5),
         ["sea_request_20"] = (150, 5),
 
-        // Colección.
         ["furniture_all"] = (500, 15),
         ["backgrounds_all"] = (600, 15),
         ["maps_25"] = (120, 0),
         ["map_complete_1"] = (0, 5),
     };
 
-    /// <summary>Todo lo que da un logro, con sus nombres: objetos, nueces y sellos.</summary>
     public static List<string> Names(string achievement, string petName)
     {
         var list = Catalog.RewardsOf(achievement).Select(r => r.Kind == ItemKind.Title ? Loc.T(r.NameKey, petName) : Loc.T(r.NameKey)).ToList();

@@ -10,13 +10,8 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Guía > Todas las formas: cada etapa, cada forma adulta y la segunda evolución, con su dibujo, cómo se consigue y qué da.
-/// Los bonus y los premios salen del código y del catálogo, así que si cambian, la tabla cambia sola.
-/// </summary>
 public sealed partial class GuideWindow
 {
-    /// <summary>Etapas antes de adulto: etapa, forma y logro que dan al llegar.</summary>
     private static readonly (Stage Stage, Form Form, string? Achievement)[] YoungForms =
     {
         (Stage.Egg, Form.None, null),
@@ -89,10 +84,6 @@ public sealed partial class GuideWindow
         }
     }
 
-    /// <summary>
-    /// Las seis personalidades: cómo es cada una, y en verde y en rojo lo bueno y lo malo que tiene.
-    /// Los números están en PetSim (PersonalityFactor, StageHunger, MealJoy, PlayJoy, Love, Caress y Decay): si cambian ahí, hay que cambiar los textos.
-    /// </summary>
     private void PersonalityTable(MogLook look)
     {
         ImGui.Spacing();
@@ -123,13 +114,11 @@ public sealed partial class GuideWindow
 
         static void Effect(string text, Vector4 color)
         {
-            // Los que empiezan por «Sin» (o «No» en inglés) no son un efecto: van apagados.
             using (ImRaii.PushColor(ImGuiCol.Text, text[0] is '+' or '-' ? color : Dim))
                 ImGui.TextWrapped(text);
         }
     }
 
-    /// <summary>El gesto del dibujo de cada personalidad.</summary>
     private static void PersonalityPose(ref MogPose pose, Personality who, float time)
     {
         switch (who)
@@ -167,7 +156,6 @@ public sealed partial class GuideWindow
 
     private static Vector2 FormPicture => new Vector2(58, 70) * S;
 
-    /// <summary>Tu moogle de adulto, sin ropa ni accesorios (así se ve lo que lleva cada forma).</summary>
     private MogLook FormBaseLook()
         => Sim.Pet.Created
             ? plugin.Service.Look() with
@@ -187,7 +175,6 @@ public sealed partial class GuideWindow
         ImGui.TableHeadersRow();
     }
 
-    /// <summary>Una fila: dibujo, nombre (en verde si ya la has tenido) y cómo se consigue. Deja el cursor en la columna de lo que da.</summary>
     private static void FormRow(MogLook look, string name, bool mine, string how)
     {
         ImGui.TableNextRow();
@@ -218,7 +205,6 @@ public sealed partial class GuideWindow
         dl.PopClipRect();
     }
 
-    /// <summary>El bonus de una forma adulta en aventura: el del rol que mejora, o el de todos si es en todos.</summary>
     private static string FormBonusText(Form form)
     {
         var bonus = Roles.Select(r => (Role: r, Value: AdventureCatalog.FormBonus(form, r))).Where(b => b.Value > 0).ToList();
@@ -227,7 +213,6 @@ public sealed partial class GuideWindow
         return string.Join("\n", bonus.Select(b => Loc.T("guide.forms.bonus", $"{b.Value * 100:0}", Loc.T("adv.role." + b.Role))));
     }
 
-    /// <summary>Lo que regala el logro de esa forma (títulos, ropa, fondos...).</summary>
     private void Rewards(string? achievement, string key = "guide.forms.reward")
     {
         if (achievement == null)

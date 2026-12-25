@@ -10,14 +10,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Los minijuegos del huerto, que se juegan en la propia escena:
-/// <list type="bullet">
-/// <item>Aplasta bichos: los bichos asoman por las plantas con plaga; dales con el martillo antes de que se escondan.
-/// Cada parcela necesita unos cuantos golpes para quedar limpia. ¡A las mariquitas no, que son amigas!</item>
-/// <item>Sacude el árbol: tiene su propia escena (ver GardenView.Shake.cs).</item>
-/// </list>
-/// </summary>
 public sealed partial class GardenView
 {
     private bool pestOn;
@@ -28,17 +20,14 @@ public sealed partial class GardenView
     private string resultText = string.Empty;
     private float resultShown;
 
-    /// <summary>Se está viendo el cartel del resultado de un minijuego.</summary>
     public bool ShowingResult => !GameActive && resultUntil > (float)plugin.Service.Now;
 
-    /// <summary>Cierra el cartel del resultado (con un clic, pasado un momento para que no se cierre sin querer).</summary>
     public void DismissResult()
     {
         if (resultShown > 0.8f)
             resultUntil = Math.Min(resultUntil, (float)plugin.Service.Now + 0.3f);
     }
 
-    /// <summary>Parte un texto en líneas que caben en <paramref name="width"/> píxeles.</summary>
     private static List<string> WrapBanner(string text, float width)
     {
         var lines = new List<string>();
@@ -65,7 +54,6 @@ public sealed partial class GardenView
         return lines;
     }
 
-    // Aplasta bichos.
     private readonly List<Bug> bugs = new();
     private readonly Dictionary<int, int> plotHits = new();
     private readonly HashSet<int> cleaned = new();
@@ -77,7 +65,6 @@ public sealed partial class GardenView
 
     public bool GameActive => pestOn || shake != null;
 
-    /// <summary>Tipos de bicho: pulgón y oruga (un golpe), escarabajo (dos golpes) y mariquita (amiga: no hay que darle).</summary>
     private enum BugKind
     {
         Aphid,
@@ -97,7 +84,6 @@ public sealed partial class GardenView
         public float Dead;
     }
 
-    /// <summary>Empieza «Aplasta bichos» (la energía ya la ha cobrado el huerto).</summary>
     public void StartPestGame()
     {
         var garden = plugin.Service.Sim.Garden;
@@ -132,7 +118,6 @@ public sealed partial class GardenView
         anim.Hold = false;
         UpdatePests(dt, width, sim, mouse, inside);
 
-        // El moogle corre hacia donde está la acción.
         mx = Math.Clamp(mx, width * 0.1f, width * 0.9f);
         target = Math.Clamp(target, width * 0.1f, width * 0.9f);
         my += (FeetY - my) * Math.Min(1, dt * 8);
@@ -148,8 +133,6 @@ public sealed partial class GardenView
 
         anim.ExternalWalk = walk;
     }
-
-    // ---------------- Aplasta bichos ----------------
 
     private void UpdatePests(float dt, float width, PetSim sim, Vector2 mouse, bool inside)
     {
@@ -176,7 +159,6 @@ public sealed partial class GardenView
             });
         }
 
-        // Golpe de martillo.
         if (inside && ImGui.IsMouseClicked(ImGuiMouseButton.Left))
         {
             hammerT = 0.18f;
@@ -276,8 +258,6 @@ public sealed partial class GardenView
         plugin.Service.Sounds.Play(all ? SoundCue.Win : SoundCue.Celebrate);
     }
 
-    // ---------------- Dibujo ----------------
-
     private void DrawGame(Vg v, float width, float t)
     {
         foreach (var b in bugs)
@@ -286,7 +266,6 @@ public sealed partial class GardenView
             GardenPainter.Bug(At(v, b.Pos.X, b.Pos.Y, 0.9f + (0.8f * pop)), (int)b.Kind, t + b.Plot, b.Dead > 0 ? Math.Min(1, b.Dead * 3) : 0, b.Hp);
         }
 
-        // El martillo en el ratón.
         var mouse = (zoom.ToScene(ImGui.GetMousePos()) - v.Origin) / v.Scale;
         var at = hammerT > 0 ? hammerAt : mouse;
         GardenPainter.Hammer(At(v, at.X + 10, at.Y - 4, 1.1f), hammerT > 0 ? -1.1f + ((0.18f - hammerT) * 4) : -0.2f);
@@ -294,7 +273,6 @@ public sealed partial class GardenView
             ImGui.SetMouseCursor(ImGuiMouseCursor.None);
     }
 
-    /// <summary>Marcador (tiempo y aciertos) arriba y el resultado al terminar.</summary>
     private void DrawGameHud(ImDrawListPtr dl, Vector2 min, Vector2 max, float t)
     {
         var gs = ImGuiHelpers.GlobalScale;
@@ -303,7 +281,6 @@ public sealed partial class GardenView
             var left = Math.Max(0, gameLen - gameTime);
             var title = Loc.T("pest.title");
             var info = Loc.T("pest.hud", squashed, cleaned.Count, infested, (int)MathF.Ceiling(left));
-            // En una línea si cabe; si la escena es estrecha, el título arriba y los datos debajo.
             var room = max.X - min.X - (40 * gs);
             var one = title + "   " + info;
             var hudLines = ImGui.CalcTextSize(one).X <= room ? new List<string> { one } : UiKit.WrapToWidth(title + "\n" + info, room);
@@ -319,7 +296,6 @@ public sealed partial class GardenView
             return;
         }
 
-        // Cartel final: el texto se parte en líneas para que quepa en la escena, sobre un fondo oscuro.
         resultShown += ImGui.GetIO().DeltaTime;
         var a = Math.Clamp((resultUntil - t) * 2, 0, 1);
         var maxW = Math.Max(120 * gs, max.X - min.X - (60 * gs));
@@ -328,7 +304,6 @@ public sealed partial class GardenView
         var hint = Loc.T("game.click_close");
         var w = Math.Max(lines.Max(l => ImGui.CalcTextSize(l).X), ImGui.CalcTextSize(hint).X);
         var h = (lines.Count + 1) * lineH;
-        // En una escena pequeña, la letra encoge lo justo para que se vea entero.
         var fit = Math.Clamp((max.Y - min.Y - (36 * gs)) / h, 0.6f, 1);
         var (font, fontSize) = (ImGui.GetFont(), ImGui.GetFontSize() * fit);
         (w, h, lineH) = (w * fit, h * fit, lineH * fit);

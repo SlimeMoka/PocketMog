@@ -6,13 +6,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// La barca del puerto. El origen es la línea de flotación, en el centro; mira a la derecha y mide unos 132 de largo por 128 de alto. Se dibuja en
-/// dos tandas para que quien vaya a bordo quede dentro: <see cref="Back"/> (palo, vela, interior) y <see cref="Front"/> (costado y adornos).
-/// </summary>
 public static partial class BoatPainter
 {
-    /// <summary>Dónde se pone de pie quien va a bordo.</summary>
     public static readonly Vector2 Seat = new(24, -9);
 
     private const float MastX = -10;
@@ -34,7 +29,6 @@ public static partial class BoatPainter
         _ => new(Vg.Col(190, 126, 78), Vg.Col(246, 222, 178), Vg.Col(132, 80, 52)),
     };
 
-    /// <summary>Un punto del costado: <paramref name="a"/>, de popa (0) a proa (1); <paramref name="b"/>, de la borda (0) a la quilla (1).</summary>
     private static Vector2 Side(float a, float b)
     {
         static Vector2 On(Vector2[] line, float a)
@@ -48,13 +42,9 @@ public static partial class BoatPainter
 
         var (top, low) = (On(SheerLine, a), On(KeelLine, a));
 
-        // La panza sale un poco hacia fuera a media altura.
         return Vector2.Lerp(top, low, b) + new Vector2((a - 0.5f) * 5 * MathF.Sin(b * MathF.PI), 0);
     }
 
-    // ---------------- Entera ----------------
-
-    /// <summary>La barca sola, sin nadie, con las partes que estén hechas (4: entera).</summary>
     public static void Whole(Vg v, BoatLook look, int built, float t, float wind = 1)
     {
         if (built < 1)
@@ -63,13 +53,11 @@ public static partial class BoatPainter
         Front(v, look, built, t);
     }
 
-    /// <summary>Lo de detrás de quien va a bordo. <paramref name="wind"/>: lo que se hincha la vela.</summary>
     public static void Back(Vg v, BoatLook look, int built, float t, float wind = 1)
     {
         var p = PaintOf(look.Paint);
         Flagpole(v, look, built, t);
 
-        // El interior: la borda de atrás y el fondo de tablas.
         Span<Vector2> rim = stackalloc Vector2[26];
         for (var i = 0; i < 13; i++)
         {
@@ -84,7 +72,6 @@ public static partial class BoatPainter
         v.Fan(new Vector2(4, -17), rim, Vg.Darken(wood, 0.32f), Craft.L, 2);
         for (var i = 1; i < 12; i++)
         {
-            // Cuadernas.
             var q = Side(i / 12f, 0);
             var up = MathF.Sin(i / 12f * MathF.PI) * 5.2f;
             v.Line(q.X, q.Y - up + 1, q.X + 0.6f, q.Y + 0.6f, Vg.Darken(wood, 0.08f), 2.2f);
@@ -98,7 +85,6 @@ public static partial class BoatPainter
             v.Line(q0.X, q0.Y - u0, q1.X, q1.Y - u1, p.Trim, 2.4f);
         }
 
-        // Los bancos.
         foreach (var x in new[] { -36f, 44f })
             Craft.Wood(v, x - 8, -24 - (x > 0 ? 3 : 0), x + 8, -19 - (x > 0 ? 3 : 0), Craft.Oak, 1.4f, false, 1.4f);
 
@@ -113,7 +99,6 @@ public static partial class BoatPainter
         if (built >= 4)
             Rudder(v);
 
-        // El costado, con luz arriba y sombra abajo.
         const int cols = 18, rows = 7;
         Span<Vector2> pts = stackalloc Vector2[cols * rows];
         Span<uint> col = stackalloc uint[cols * rows];
@@ -132,7 +117,6 @@ public static partial class BoatPainter
 
         v.Sheet(cols, rows, pts, col);
 
-        // Tablas: junta oscura y filo claro, con sus clavos; y la veta.
         for (var j = 1; j < 5; j++)
         {
             var b = j / 5f;
@@ -158,7 +142,6 @@ public static partial class BoatPainter
             v.Line(q0.X, q0.Y, q1.X, q1.Y, Vg.WithAlpha(i % 2 == 0 ? Vg.Darken(p.Hull, 0.3f) : Vg.Lighten(p.Hull, 0.35f), 0.4f), 0.6f);
         }
 
-        // La franja de color bajo la borda.
         for (var i = 0; i < 24; i++)
         {
             var (q0, q1) = (Side(i / 24f, 0.13f), Side((i + 1) / 24f, 0.13f));
@@ -174,7 +157,6 @@ public static partial class BoatPainter
 
         v.Outline(edge, Craft.L, 2.2f);
 
-        // Roda: el madero de la proa, y la borda.
         v.Stroke(57, -9, 65, -20, 70, -39, Craft.L, 6.4f, 0.3f);
         v.Stroke(57, -9, 65, -20, 70, -39, Craft.Walnut, 4, 0.3f);
         v.Stroke(58, -12, 64.6f, -21, 68.8f, -36, Vg.Lighten(Craft.Walnut, 0.3f), 1, 0.2f);
@@ -191,7 +173,6 @@ public static partial class BoatPainter
             v.Line(q0.X, q0.Y - 1, q1.X, q1.Y - 1, Vg.Lighten(Craft.Oak, 0.4f), 0.9f);
         }
 
-        // Un ojo de buey con su aro y el cabo que cuelga de la borda.
         foreach (var a in new[] { 0.3f, 0.44f })
         {
             var q = Side(a, 0.42f);
@@ -216,11 +197,8 @@ public static partial class BoatPainter
         Light(v, look.Light, t);
     }
 
-    // ---------------- Palo y vela ----------------
-
     private static void Rigging(Vg v, BoatLook look, int built, float t, float wind)
     {
-        // Jarcia.
         var rope = Vg.Col(214, 188, 142);
         foreach (var x in new[] { -54f, 62f })
         {
@@ -243,7 +221,6 @@ public static partial class BoatPainter
 
     private static void Sail(Vg v, string id, float t, float wind)
     {
-        // Vela cuadrada colgada de la verga: se hincha hacia proa y ondea por abajo.
         var (main, second) = id switch
         {
             "sail_stripes" => (Vg.Col(255, 250, 238), Vg.Col(222, 78, 84)),
@@ -285,7 +262,6 @@ public static partial class BoatPainter
 
         if (id == "sail_stripes")
         {
-            // Las franjas, una por una, para que tengan el borde limpio.
             Span<Vector2> strip = stackalloc Vector2[2 * rows];
             Span<uint> tone = stackalloc uint[2 * rows];
             for (var s = 0; s < 6; s++)
@@ -308,7 +284,6 @@ public static partial class BoatPainter
             v.Sheet(cols, rows, pts, col);
         }
 
-        // Pliegues, costuras y remiendo.
         for (var k = 1; k < 6; k++)
         {
             for (var j = 0; j < 9; j++)
@@ -345,7 +320,6 @@ public static partial class BoatPainter
 
             case "sail_moogle":
             {
-                // Una cara de moogle bordada.
                 var s = v.At(At(0.5f, 0.54f), 0.02f);
                 var fur = Vg.Col(255, 255, 255);
                 foreach (var k in new[] { -1, 1 })
@@ -410,7 +384,6 @@ public static partial class BoatPainter
             edge[n++] = At(0, 1 - (i / 11f));
         v.Outline(edge, Vg.Darken(main, 0.62f), 1.7f);
 
-        // La verga y sus lazadas.
         v.Line(-43, -107, 28, -113.6f, Craft.L, 6);
         v.Line(-43, -107, 28, -113.6f, Craft.Oak, 3.8f);
         v.Line(-41, -108.2f, 27, -114.4f, Vg.Lighten(Craft.Oak, 0.45f), 1);
@@ -423,13 +396,11 @@ public static partial class BoatPainter
         foreach (var x in new[] { -43f, 28f })
             Craft.Knob(v, x, x < 0 ? -107 : -113.6f, 3, Craft.Gold);
 
-        // Escotas: de las puntas de abajo a la borda.
         var (l, r) = (At(0, 1), At(1, 1));
         v.Curve(l.X, l.Y, l.X - 6, l.Y + 10, -50, -23, Vg.Col(214, 188, 142), 1.2f);
         v.Curve(r.X, r.Y, r.X + 10, r.Y + 6, 54, -26, Vg.Col(214, 188, 142), 1.2f);
     }
 
-    /// <summary>La calavera de moogle de los piratas, con su pompón y dos raspas cruzadas.</summary>
     public static void Skull(Vg s, uint bone, uint dark)
     {
         for (var k = -1; k <= 1; k += 2)
@@ -458,8 +429,6 @@ public static partial class BoatPainter
         s.Curve(0, -11, 2, -15, 1, -17, bone, 1.6f);
         s.Circle(1, -19.4f, 3.6f, Vg.Col(226, 66, 78));
     }
-
-    // ---------------- Timón, ancla, bandera ----------------
 
     private static void Rudder(Vg v)
     {
@@ -550,8 +519,6 @@ public static partial class BoatPainter
         }
     }
 
-    // ---------------- Mascarones ----------------
-
     private static void Figure(Vg v, string id, float t)
     {
         switch (id)
@@ -566,7 +533,6 @@ public static partial class BoatPainter
                 break;
             case "figure_fish":
             {
-                // Un pez dorado que salta.
                 var f = v.At(new Vector2(6, -7), -0.7f);
                 var gold = Craft.Gold;
                 f.Fan(new Vector2(-10, 0), Craft.Soft(new(-8, 0), new(-17, -7), new(-14, 0), new(-17, 7)), Vg.Darken(gold, 0.14f), Craft.L, 1.4f);
@@ -585,7 +551,6 @@ public static partial class BoatPainter
                 break;
             case "figure_mermaid":
             {
-                // Una sirena moogle tallada, con la cola enroscada en la roda.
                 var tail = Vg.Col(94, 190, 180);
                 v.Stroke(1, -4, 3, 10, -8, 22, Craft.L, 9, 0.9f);
                 v.Stroke(1, -4, 3, 10, -8, 22, tail, 6.6f, 0.9f);
@@ -630,8 +595,6 @@ public static partial class BoatPainter
         }
     }
 
-    // ---------------- Luces ----------------
-
     private static void Light(Vg v, string id, float t)
     {
         switch (id)
@@ -657,7 +620,6 @@ public static partial class BoatPainter
             }
 
             case "light_fireflies":
-                // Una guirnalda de tarros con luciérnagas, del palo a la proa.
                 for (var i = 0; i < 6; i++)
                 {
                     var k = (i + 0.7f) / 6.4f;
@@ -681,8 +643,6 @@ public static partial class BoatPainter
                 break;
         }
     }
-
-    // ---------------- Cubierta ----------------
 
     private static void DeckBack(Vg v, BoatLook look, float t)
     {
@@ -770,7 +730,6 @@ public static partial class BoatPainter
 
     private static void DeckFront(Vg v, BoatLook look, float t)
     {
-        // Un salvavidas colgado de la borda, siempre.
         var q = Side(0.16f, 0.4f);
         v.Circle(q.X, q.Y, 6.6f, Craft.White, Craft.L, 1.4f);
         for (var i = 0; i < 4; i++)
@@ -779,9 +738,6 @@ public static partial class BoatPainter
         v.Arc(q.X, q.Y, 5.4f, 5.4f, 3.5f, 4.5f, Craft.White, 0.8f);
     }
 
-    // ---------------- Gaviotas ----------------
-
-    /// <summary>Una gaviota posada o volando; las de los piratas llevan pañuelo y parche.</summary>
     public static void Gull(Vg v, float t, bool fly, bool pirate)
     {
         var white = Vg.Col(252, 252, 255);
@@ -800,7 +756,6 @@ public static partial class BoatPainter
         if (fly)
             Wing(-1, Vg.Darken(gray, 0.16f));
 
-        // Cola, cuerpo y cabeza.
         for (var i = 0; i < 3; i++)
             MogPainter.Feather(v, new Vector2(-9, -11), new Vector2(-21, -10 + (i * 2.6f)), 2.6f, i == 1 ? white : Vg.Darken(white, 0.1f), Craft.L, 1);
         v.Fan(new Vector2(0, -11), Craft.Soft(new(-13, -12), new(-6, -18), new(5, -19), new(11, -14), new(9, -7), new(0, -3.6f), new(-9, -6)), white, Craft.L, 1.7f);
@@ -852,16 +807,12 @@ public static partial class BoatPainter
         }
     }
 
-    // ---------------- El barco pirata ----------------
-
-    /// <summary>El barco de los piratas, que mira a la izquierda. <paramref name="hurt"/>, de 0 a 1, lo que se ha llevado; <paramref name="flash"/>, el último golpe.</summary>
     public static void PirateShip(Vg v, float t, float hurt, float flash, bool captain = true, float[]? guns = null, float aim = 0)
     {
         var hull = Vg.Mix(Vg.Col(112, 70, 60), Craft.White, flash * 0.4f);
         var dark = Vg.Darken(hull, 0.36f);
         var trim = Vg.Col(232, 184, 86);
 
-        // Los palos y las velas negras.
         foreach (var (x, top, w) in new[] { (22f, -116f, 26f), (-16f, -134f, 32f) })
         {
             Craft.Wood(v, x - 3.4f, top, x + 3.4f, -30, Craft.Walnut, 2, true, 1.7f);
@@ -905,7 +856,6 @@ public static partial class BoatPainter
                 if (s == 0 && x < 0)
                     Skull(v.At(At(0.5f, 0.52f), 0, 0.86f), Vg.Col(250, 246, 236), sail);
 
-                // Rotos según van perdiendo las ganas.
                 if (hurt > 0.3f + (s * 0.25f))
                 {
                     var q = At(0.74f, 0.6f);
@@ -916,7 +866,6 @@ public static partial class BoatPainter
             v.Poly(new Vector2[] { new(x, top - 2), new(x + 20, top + 3 + (MathF.Sin(t * 5) * 2)), new(x, top + 9) }, Vg.Col(214, 58, 66), Craft.L, 1.3f);
         }
 
-        // El casco, con su castillo de popa a la derecha.
         var side = new Vector2[] { new(-62, -36), new(-46, -26), new(18, -24), new(30, -44), new(58, -48), new(54, -6), new(42, 10), new(-34, 12), new(-50, 0) };
         v.Fan(new Vector2(0, -8), side, hull, Craft.L, 2.4f);
         for (var i = 1; i < 6; i++)
@@ -937,14 +886,12 @@ public static partial class BoatPainter
         v.Line(36, -32.6f, 50, -32.6f, Craft.L, 1.2f);
         foreach (var x in new[] { -34f, -12f, 10f })
         {
-            // Cañones.
             Craft.Round(v, x - 6, -14, x + 6, -4, 1.4f, Vg.Col(48, 32, 36), Craft.L, 1.3f);
             v.Line(x, -9, x - 11, -10, Craft.L, 7.4f);
             v.Line(x, -9, x - 11, -10, Vg.Col(96, 100, 118), 5);
             v.Line(x - 1, -10.6f, x - 10, -11.6f, Vg.Col(190, 196, 214), 1);
             if (aim > 0)
             {
-                // Mecha encendida: va a salir la andanada.
                 v.Soft(x - 11, -10, 13, 11, Vg.Col(255, 96, 60), aim * (0.55f + (0.35f * MathF.Sin(t * 22))));
                 v.Circle(x - 11.4f, -10, 2.6f, Vg.Col(255, 226, 130, (int)(255 * aim)));
             }
@@ -963,26 +910,22 @@ public static partial class BoatPainter
             }
         }
 
-        // El mascarón: una raspa enorme.
         v.Stroke(-60, -33, -72, -36, -80, -46, Craft.L, 6, 0.4f);
         v.Stroke(-60, -33, -72, -36, -80, -46, Craft.Linen, 3.6f, 0.4f);
         for (var i = 0; i < 3; i++)
             v.Line(-67 - (i * 4), -40 - (i * 2.6f), -63 - (i * 4), -31 - (i * 3), Craft.Linen, 1.8f);
 
-        // La tripulación: gaviotas, y el capitán con su sombrero.
         Gull(v.At(new Vector2(-32, -29), 0, 0.62f), t, false, true);
         var cap = v.At(new Vector2(4, -26), MathF.Sin(t * 3) * 0.04f, 0.95f);
         if (captain)
             Captain(cap, t, hurt);
     }
 
-    /// <summary>El capitán Picofino: una gaviota gorda, con casaca y tricornio, que mira a la izquierda.</summary>
     public static void Captain(Vg v, float t, float hurt, float? sword = null, bool dizzy = false, bool hatOn = true)
     {
         var white = Vg.Col(252, 252, 255);
         var coat = Vg.Col(170, 44, 60);
         var beak = Vg.Col(255, 176, 58);
-        // Patas palmeadas, cola y casaca con solapas, charreteras y fajín.
         foreach (var s in new[] { -1, 1 })
             v.Fan(new Vector2((s * 4) - 1, 1), new Vector2[] { new((s * 4) - 6, 3), new((s * 4) - 1.4f, -1), new((s * 4) + 3, 3) }, beak, Craft.L, 1.1f);
         for (var i = 0; i < 3; i++)
@@ -1022,7 +965,6 @@ public static partial class BoatPainter
 
         if (dizzy)
         {
-            // El ojo bueno le da vueltas.
             v.Circle(2.6f, -32.4f, 3.3f, white, Craft.L, 0.9f);
             for (var i = 0; i < 10; i++)
             {
@@ -1031,11 +973,9 @@ public static partial class BoatPainter
             }
         }
 
-        // El tricornio con su pluma.
         if (hatOn)
             CaptainHat(dizzy ? v.At(new Vector2(3, -38), 0.24f + (MathF.Sin(t * 6) * 0.1f)).At(new Vector2(-1, 38)) : v, t);
 
-        // El sable en alto.
         var arm = v.At(new Vector2(-9, -14), sword ?? (-0.4f + (MathF.Sin(t * 3.4f) * 0.14f)));
         arm.Line(0, 0, -9, -4, Craft.L, 5);
         arm.Line(0, 0, -9, -4, coat, 3);

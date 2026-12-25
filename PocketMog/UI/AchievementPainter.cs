@@ -9,10 +9,6 @@ using PocketMog.UI.Games;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Medallas de los logros: una moneda labrada del metal de su nivel, con esmalte de color y, dentro, un dibujo de lo que se consiguió
-/// (el moogle de esa forma, el pez, el vecino, el plato...).
-/// </summary>
 internal static class AchievementPainter
 {
     private static readonly uint L = MogPainter.Line;
@@ -20,10 +16,7 @@ internal static class AchievementPainter
     private static readonly uint Gold = Craft.Gold;
     private static readonly uint Paper = Vg.Col(255, 246, 222);
 
-    /// <summary>Cuánto hay que encoger y mover cada dibujo para que quepa justo en su medalla (se mide la primera vez).</summary>
     private static readonly Dictionary<string, (float K, Vector2 Mid)> Fits = new();
-
-    // ---------------- Medalla ----------------
 
     private static (uint Light, uint Mid, uint Dark) Metal(Tier tier) => tier switch
     {
@@ -56,7 +49,6 @@ internal static class AchievementPainter
         _ => Vg.Col(186, 214, 122),
     };
 
-    /// <summary>Medalla entera de radio <paramref name="r"/> píxeles. Si está por conseguir, sale toda en gris.</summary>
     public static void Medal(ImDrawListPtr dl, Vector2 c, float r, AchievementDef a, bool locked, float t)
     {
         var from = dl.VtxBuffer.Size;
@@ -64,7 +56,6 @@ internal static class AchievementPainter
         var v = new Vg(dl, c, r / 24f);
         v.Circle(0, 1.6f, 23.4f, Vg.Col(0, 0, 0, 90));
 
-        // Oro y platino llevan laurel; el platino, además, una gema arriba.
         if (a.Tier >= Tier.Gold)
         {
             foreach (var s in stackalloc[] { -1f, 1f })
@@ -79,7 +70,6 @@ internal static class AchievementPainter
             }
         }
 
-        // Canto dentado, aro de metal con luz y sombra, y el esmalte.
         var teeth = a.Tier == Tier.Bronze ? 0 : 20;
         for (var i = 0; i < teeth; i++)
         {
@@ -103,7 +93,6 @@ internal static class AchievementPainter
         v.Circle(0, 0, 17, Vg.Darken(enamel, 0.24f), L, 1.2f);
         v.Circle(0, 0.6f, 15.8f, enamel);
 
-        // Rayos muy suaves desde el centro.
         var ray = Vg.WithAlpha(Vg.Col(255, 255, 255), 0.2f);
         for (var i = 0; i < 8; i++)
         {
@@ -116,7 +105,6 @@ internal static class AchievementPainter
         else
             Fitted(v, a, t);
 
-        // Brillo del esmalte y, en platino, la gema.
         v.Arc(0, 0, 15.2f, 15.2f, 3.5f, 4.5f, Vg.Col(255, 255, 255, 170), 1.3f);
         if (a.Tier > Tier.Gold)
             v.Poly(new Vector2[] { new(0, -25), new(4, -21.4f), new(0, -16.4f), new(-4, -21.4f) }, Vg.Col(124, 236, 255), L, 1.1f);
@@ -132,7 +120,6 @@ internal static class AchievementPainter
             Grey(dl, from);
     }
 
-    /// <summary>Pasa a gris azulado todo lo dibujado desde ese vértice.</summary>
     private static unsafe void Grey(ImDrawListPtr dl, int from)
     {
         var p = (ImDrawVert*)dl.VtxBuffer.Data;
@@ -144,7 +131,6 @@ internal static class AchievementPainter
         }
     }
 
-    /// <summary>Dibuja lo de dentro y lo encaja en el centro, mida lo que mida (la primera vez se mide y se recuerda).</summary>
     private static unsafe void Fitted(Vg v, AchievementDef a, float t)
     {
         const float box = 26;
@@ -173,18 +159,14 @@ internal static class AchievementPainter
         var size = (max - min) / v.Scale;
         var mid = (((min + max) / 2) - v.Origin) / v.Scale;
 
-        // Lo alargado puede asomar un poco más por el aro que lo cuadrado.
         var k = Math.Min(box * 1.12f / Math.Max(size.X, size.Y), box * 1.36f / size.Length());
 
-        // A los moogles se les dejan las alas y el pompón por encima del aro, para que se les vea bien la cara.
         if (a.Badge == Badge.Egg || a.Id is "teen" or "adult" or "cranky" or "mimic" || a.Id.StartsWith("form_", StringComparison.Ordinal) || a.Id.StartsWith("friend_", StringComparison.Ordinal) || a.Id is "ascend_1" or "ascend_5")
             k *= 1.28f;
         Fits[a.Id] = (k, mid);
         for (var i = from; i < dl.VtxBuffer.Size; i++)
             p[i].Pos = v.Origin + ((p[i].Pos - v.Origin - (mid * v.Scale)) * k);
     }
-
-    // ---------------- Qué va dentro ----------------
 
     private static void Mog(Vg v, MogLook look, float t, Eyes eyes = Eyes.Open, Mouth mouth = Mouth.Smile)
     {
@@ -214,7 +196,6 @@ internal static class AchievementPainter
             return;
         }
 
-        // Los que regalan un mueble del pueblo enseñan ese mueble.
         if ((id.StartsWith("story_", StringComparison.Ordinal) || id.StartsWith("heart_", StringComparison.Ordinal) || id.StartsWith("museum_", StringComparison.Ordinal))
             && Catalog.Furniture.FirstOrDefault(f => f.Achievement == id) is { } gift)
         {
@@ -516,7 +497,6 @@ internal static class AchievementPainter
         }
     }
 
-    /// <summary>Los que no tienen un dibujo propio, según su categoría.</summary>
     private static void ByBadge(Vg v, AchievementDef a, float t)
     {
         switch (a.Badge)
@@ -543,8 +523,6 @@ internal static class AchievementPainter
         }
     }
 
-    // ---------------- Dibujos que ya existen en el juego ----------------
-
     private static void Hatted(Vg v, string hat, float t)
         => Mog(v, new MogLook(Stage.Adult, Form.Classic, "fur_white", "pom_red", "wing_purple", hat, "acc_none") { Body = BodyType.Round }, t, Eyes.Happy, Mouth.Open);
 
@@ -564,7 +542,6 @@ internal static class AchievementPainter
 
     private static void Fish(Vg v, string id, float t) => FishPainter.Draw(v, SeaCatalog.Fish.First(f => f.Id == id), t);
 
-    /// <summary>Boya que cabecea entre dos olas, con su banderín y su farol.</summary>
     private static void Buoy(Vg v, float t)
     {
         var o = v.At(new Vector2(0, 5), MathF.Sin(t * 1.4f) * 0.09f);
@@ -591,7 +568,6 @@ internal static class AchievementPainter
         }
     }
 
-    /// <summary>Nubarrón con rayo sobre una ola encrespada.</summary>
     private static void Storm(Vg v, float t)
     {
         var flash = MathF.Max(0, MathF.Sin(t * 2.2f));
@@ -633,9 +609,6 @@ internal static class AchievementPainter
             ItemPainter.KupoStamp(v.At(new Vector2((i - ((n - 1) / 2f)) * 11, i % 2 == 0 ? 2 : -5), (i - ((n - 1) / 2f)) * 0.22f, n == 1 ? 1 : 0.8f), t);
     }
 
-    // ---------------- Dibujos propios ----------------
-
-    /// <summary>Pieza con volumen: contorno, sombra y luz.</summary>
     private static void Solid(Vg v, uint col, float thick, params Vector2[] pts)
     {
         var mid = Vector2.Zero;
@@ -701,7 +674,6 @@ internal static class AchievementPainter
         Sword(v.At(new Vector2(0, 0), 0.75f));
     }
 
-    /// <summary>El tablón de la granja, con tres notas clavadas y su tejadillo.</summary>
     private static void TaskBoard(Vg v, float t)
     {
         foreach (var x in new[] { -10f, 10f })
@@ -732,7 +704,6 @@ internal static class AchievementPainter
         v.Fan(new Vector2(0, 0), new Vector2[] { new(0, -11.6f), new(5, -9.4f), new(10, -9.4f), new(10, -1), new(7, 7), new(0, 12.4f), new(-7, 7), new(-10, -1), new(-10, -9.4f), new(-5, -9.4f) }, col, L, 1.1f);
         v.Poly(new Vector2[] { new(0, -11), new(-4.8f, -9), new(-9.4f, -9), new(-9.4f, -1), new(-6.6f, 6.6f), new(0, 11.8f) }, Vg.Lighten(col, 0.2f));
 
-        // Un pompón de emblema.
         v.Curve(0, 6, 0, 0, 2, -2, Vg.Col(255, 246, 226), 1.7f);
         v.Circle(2, -3.4f, 3.7f, Vg.Col(255, 246, 226), L, 1);
         v.Circle(1, -4.6f, 1.1f, Vg.Col(255, 255, 255));
@@ -875,7 +846,6 @@ internal static class AchievementPainter
         v.Curve(-7, -10, -6.4f, -4, -3.4f, -0.4f, Vg.Col(255, 250, 212), 1.4f);
     }
 
-    /// <summary>Hoja de calendario con argollas; con número si lo hay y una marca verde si no.</summary>
     private static void Calendar(Vg v, int number)
     {
         Craft.Round(v, -13, -11, 13, 15, 2.6f, Vg.Col(222, 206, 178), L, 1.4f);
@@ -978,7 +948,6 @@ internal static class AchievementPainter
 
     private static void Wings(Vg v)
     {
-        // Nube con alas.
         foreach (var s in stackalloc[] { -1f, 1f })
         {
             for (var i = 2; i >= 0; i--)
@@ -1000,7 +969,6 @@ internal static class AchievementPainter
         v.Curve(-1.6f, 3.6f, 0, 5.2f, 1.6f, 3.6f, L, 1.1f);
     }
 
-    /// <summary>La tarta gigante: tres pisos de sabores distintos con nata, y una guinda.</summary>
     private static void TallCake(Vg v)
     {
         v.Ellipse(0, 14.4f, 16, 3, Vg.Darken(Paper, 0.12f), L, 1.2f);

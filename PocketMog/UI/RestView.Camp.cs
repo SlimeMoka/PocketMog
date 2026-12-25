@@ -10,12 +10,10 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>La hoguera: se echan las ramas, se tuestan nubes de azúcar sin que se quemen y, mientras tanto, los vecinos cuentan historias por turnos.</summary>
 public sealed partial class RestView
 {
     public const int Marshes = 5;
 
-    /// <summary>Lo tostada que tiene que estar: templada, dorada (la buena), pasada y quemada.</summary>
     private const float Warmed = 0.5f;
     private const float Golden = 0.72f;
     private const float Brown = 0.95f;
@@ -45,31 +43,25 @@ public sealed partial class RestView
     private float gladAt = -99;
     private bool campRefused;
 
-    /// <summary>Se está acercando la nube al fuego: el ratón o la barra espaciadora siguen pulsados. Lo pone la ventana.</summary>
     public bool Held { get; set; }
 
     public bool Lit => litAt >= 0;
 
-    /// <summary>Nubes que ya se han comido (o quemado).</summary>
     public int Toasted => marsh;
 
-    /// <summary>La alegría que ha dado la merienda, cuando se acaban las nubes.</summary>
     public int Joy { get; private set; }
 
-    /// <summary>Quedan historias que nadie ha contado aún esta noche.</summary>
     public bool StoriesLeft => stories < party.Length * 2;
 
     private Vector2 Pit => new(w / 2, 268);
 
     private Vector2 CampSeat => new((w / 2) - 122, 294);
 
-    /// <summary>Quién viene: primero los que estén despiertos y, si faltan, los que se despiertan con el olor a azúcar tostado.</summary>
     public static string[] PartyFor(TownSim town, float hour, Random rng)
     {
         var plan = TownRoutine.Plan(TownRoutine.TurnNow, hour, town.Data.Works);
         var all = plan.Where(p => OrderCatalog.Neighbor(p.Key) != null).OrderBy(p => p.Value.Kind == "sleep" ? 1 : 0).ThenBy(_ => rng.Next()).Select(p => p.Key).Take(3).ToList();
 
-        // El marinero y la enfermera viven al lado: muchas noches se acercan.
         if (rng.NextDouble() < 0.55)
             all[^1] = SeaCatalog.Sailor;
         if (rng.NextDouble() < 0.4)
@@ -77,7 +69,6 @@ public sealed partial class RestView
         return all.OrderBy(_ => rng.Next()).ToArray();
     }
 
-    /// <summary>Al otro lado del fuego: dos detrás y uno delante.</summary>
     private Vector2 PartySeat(int i) => i switch
     {
         0 => new Vector2((w / 2) + 122, 292),
@@ -96,9 +87,6 @@ public sealed partial class RestView
         return PartySeat(i) - new Vector2(0, (tall * PartyScale(i)) + 12);
     }
 
-    // ---------------- Las historias ----------------
-
-    /// <summary>La siguiente historia: cada noche empieza uno, y cada uno sabe dos. Cuando se acaban, se charla.</summary>
     private void NextStory()
     {
         if (!Lit || party.Length == 0)
@@ -114,7 +102,6 @@ public sealed partial class RestView
                 Say(l.Who == 'M', l.Text, l.By is { } by && party.Contains(by) ? by : who);
             Town.Shared("fire", who);
 
-            // Lo que dice al final otro de los que escuchan.
             var others = party.Where(p => p != who).ToArray();
             if (others.Length > 0)
                 Say(false, Phrase("rest_fire_react"), others[rng.Next(others.Length)]);
@@ -130,8 +117,6 @@ public sealed partial class RestView
             Say(false, TownTalk.Pick(who, "hoguera"), who);
     }
 
-    // ---------------- Lo que pasa ----------------
-
     private void ThrowBranch()
     {
         if (thrown.Count >= RestCatalog.FireBranches || (thrown.Count > 0 && t - thrown[^1] < 0.35f))
@@ -142,7 +127,6 @@ public sealed partial class RestView
 
     private void Light()
     {
-        // Las ramas se gastan ahora: si se va antes de encenderla, no pierde nada.
         if (Town.Camp(campHour) != RestResult.Ok)
         {
             campRefused = true;
@@ -171,7 +155,6 @@ public sealed partial class RestView
 
         if (!Lit)
         {
-            // Las ramas: una con cada clic o, si no, él solo.
             if ((click || key) && t > 0.4f)
                 ThrowBranch();
             else if (t > 4 + (thrown.Count * 2.6f) + (thrown.Count > 0 ? thrown[^1] - (4 + ((thrown.Count - 1) * 2.6f)) : 0))
@@ -231,10 +214,8 @@ public sealed partial class RestView
         return null;
     }
 
-    /// <summary>Hay una nube en el palo, sin comer ni quemar.</summary>
     private bool OnStick => Lit && marsh < Marshes && t >= marshAt + 0.5f && t - eatenAt > ChewTime && burntAt < marshAt;
 
-    /// <summary>La llama no calienta siempre igual: a ratos sube y tuesta más deprisa.</summary>
     private float FlameNow => 1 + (0.32f * MathF.Sin(t * 1.15f)) + (0.14f * MathF.Sin(t * 2.9f));
 
     private void UpdateToast(float dt, Vector2 mouse)
@@ -272,7 +253,6 @@ public sealed partial class RestView
         }
     }
 
-    /// <summary>Lo dice solo si no interrumpe una historia.</summary>
     private void Blurt2(string category)
     {
         if (!Talking)
@@ -291,7 +271,6 @@ public sealed partial class RestView
             CountToast();
     }
 
-    /// <summary>Se cuentan las nubes: al acabarlas o al irse antes.</summary>
     private void CountToast()
     {
         if (Kind != RestKind.Campfire || !Lit || Joy > 0)
@@ -299,16 +278,12 @@ public sealed partial class RestView
         Joy = Town.Toasted(toastMarks.Where(m => m > 0).Sum() / Marshes);
     }
 
-    /// <summary>Se acaba el rato: lo que quede por contar, se cuenta.</summary>
     public void Close()
     {
         if (marsh > 0)
             CountToast();
     }
 
-    // ---------------- El dibujo ----------------
-
-    /// <summary>Sentado junto al fuego, con una mano hacia la lumbre. <paramref name="side"/>: dónde queda el fuego.</summary>
     private static MogPose ByFire(float clock, bool talk, bool listen, float side, float glad, Vector2 warm)
     {
         var p = Seated(clock, talk, listen, side, glad);
@@ -344,7 +319,6 @@ public sealed partial class RestView
         var body = v.At(seat + bounce, 0, k);
         MogPainter.Draw(body, look, pose, clock);
 
-        // Cada uno tuesta la suya a su ritmo, sin prisa.
         var hands = MogPainter.HandsAt(look, pose);
         var hand = seat + bounce + ((side > 0 ? hands.Right : hands.Left) * k);
         var tip = Pit + new Vector2(-side * (26 + (i * 5)), -50 - (i * 9) + (MathF.Sin(clock * 0.8f) * 4));
@@ -353,7 +327,6 @@ public sealed partial class RestView
 
     private void DrawCamp(ImDrawListPtr dl, Vector2 min, Vector2 size, float s, Vector2 mouse)
     {
-        // Aquí siempre es de noche: se queda la hora a la que se ha venido.
         var real = ScenePainter.Hour;
         ScenePainter.Hour = campHour;
         try
@@ -376,18 +349,15 @@ public sealed partial class RestView
         ScenePainter.CampScene(dl, min, max, t, raining, fire);
         if (!raining)
         {
-            // De vez en cuando, una estrella fugaz.
             var pass = t % 11;
             var from = (int)(t / 11) * 0.37f % 1;
             if (pass < 1.6f)
                 ScenePainter.ShootingStar(v.At(new Vector2((w * (0.35f + (0.4f * from))) - (pass * 60), 26 + (pass * 24))), pass / 1.6f, false);
         }
 
-        // Detrás del fuego, los que quedan más lejos.
         for (var i = party.Length - 1; i >= 1; i--)
             Camper(v, i);
 
-        // La leña y la llama. Las ramas que faltan esperan en la arena.
         var landed = thrown.Count(b => t - b > BranchFly);
         ScenePainter.CampPit(v.At(Pit), landed, fire * (0.9f + (0.1f * FlameNow)), t);
         for (var i = thrown.Count; i < RestCatalog.FireBranches; i++)
@@ -417,7 +387,6 @@ public sealed partial class RestView
             ScenePainter.CampBranch(v.At(at, k * 5.4f, 0.9f), i);
         }
 
-        // Sin fuego todavía, todo está en penumbra; con él, los baña la luz de la lumbre.
         if (fire < 1)
             dl.AddRectFilled(min, max, Vg.Col(16, 18, 58, (int)(104 * (1 - fire))));
         v.Soft(Pit.X, Pit.Y - 24, 210, 116, Vg.Col(255, 156, 74), 0.15f * fire * FlameNow);
@@ -433,7 +402,6 @@ public sealed partial class RestView
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
     }
 
-    /// <summary>Dónde está la nube: en alto, junto a la llama o camino de la boca.</summary>
     private Vector2 StickTip
     {
         get
@@ -444,7 +412,6 @@ public sealed partial class RestView
         }
     }
 
-    /// <summary>El de casa, sentado en su tronco con el palo en la mano.</summary>
     private void DrawMe(Vg v)
     {
         var seat = CampSeat;
@@ -457,7 +424,6 @@ public sealed partial class RestView
         var p = ByFire(t, talk, line is { Mine: false }, 1, 0, new Vector2(18, -22 + (lowered * 5)));
         if (burning)
         {
-            // Sopla y sopla.
             p.Eyes = Eyes.Wide;
             p.Mouth = MathF.Sin(t * 14) > 0 ? Mouth.Ooh : Mouth.Shout;
             p.LookX = 1;
@@ -468,7 +434,6 @@ public sealed partial class RestView
         }
         else if (lowered > 0.5f)
         {
-            // Muy concentrado.
             p.LookX = 1;
             p.LookY = 0.2f;
             p.Eyes = toast is >= Golden and < Brown ? Eyes.Star : Eyes.Open;
@@ -483,7 +448,6 @@ public sealed partial class RestView
         var hand = seat + (MogPainter.HandsAt(look, p).Right * SitScale);
         if (eating)
         {
-            // La nube va directa a la boca, sin palo que estorbe.
             if (chew < 0.5f)
                 ScenePainter.Marshmallow(v.At(hand + new Vector2(2, -5), 0.3f, chew < 0.3f ? 0.9f : 0.55f), lastToast, t);
             return;
@@ -527,7 +491,6 @@ public sealed partial class RestView
         }
     }
 
-    /// <summary>El anillo que dice cuánto le falta: blanco, dorado y rojo.</summary>
     private void Gauge(Vg v)
     {
         if (toast <= 0.01f && lowered <= 0.01f)
@@ -545,7 +508,6 @@ public sealed partial class RestView
         v.Circle(at.X, at.Y, 2.4f, Craft.White);
     }
 
-    /// <summary>Una nube por turno, arriba: dorada si ha salido perfecta, tostada si ha salido regular y negra si se ha quemado.</summary>
     private void ToastMarks(Vg v)
     {
         const float gap = 25;

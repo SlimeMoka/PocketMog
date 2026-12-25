@@ -5,10 +5,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>Piezas de dibujo que comparten los escenarios de los minijuegos. Medidas en unidades de la escena (alto = 330).</summary>
 internal static class GameArt
 {
-    /// <summary>Lo que se pinta de más por fuera, para que no se vean bordes cuando tiembla la escena.</summary>
     public const float Spare = 12;
 
     public static void Grad(Vg v, float x0, float y0, float x1, float y1, uint top, uint bottom)
@@ -17,7 +15,6 @@ internal static class GameArt
     public static void Side(Vg v, float x0, float y0, float x1, float y1, uint left, uint right)
         => v.Dl.AddRectFilledMultiColor(v.P(x0, y0), v.P(x1, y1), left, right, right, left);
 
-    /// <summary>Franja de terreno de lado a lado, con el borde de arriba dado por <paramref name="top"/>.</summary>
     public static void Ground(Vg v, float w, Func<float, float> top, float bottom, uint col, uint rim = 0, float thick = 1.6f)
     {
         var n = (int)((w + (Spare * 2)) / 10) + 1;
@@ -34,7 +31,6 @@ internal static class GameArt
         v.Outline(pts[..(n + 1)], rim == 0 ? col : rim, thick, false);
     }
 
-    /// <summary>Matita de hierba.</summary>
     public static void Tuft(Vg v, float x, float y, float h, uint col, float t)
     {
         var sway = MathF.Sin((t * 1.6f) + (x * 0.05f)) * h * 0.14f;
@@ -49,14 +45,12 @@ internal static class GameArt
         MogPainter.Blossom(v, x + sway, y - h, h * 0.32f, petal, Vg.Col(255, 220, 110), Vg.Darken(petal, 0.4f), sway * 0.1f);
     }
 
-    /// <summary>Nube con volumen; el centro en (x, y).</summary>
     public static void Cloud(Vg v, float x, float y, float k, uint light, uint shade, uint line)
     {
         ReadOnlySpan<Vector3> puffs = [new(-24, 3, 11), new(-10, -5, 14), new(8, -8, 16), new(24, 1, 12), new(0, 5, 13), new(14, 6, 11)];
         Craft.Cloud(v.At(new Vector2(x, y), 0, k), puffs, light, shade, line);
     }
 
-    /// <summary>Moogle con los pies en (x, y). <paramref name="flip"/> lo pone mirando al otro lado.</summary>
     public static Vg Mog(Vg v, float x, float y, float k, MogLook look, in MogPose pose, float t, bool flip = false, bool shadow = true)
     {
         var m = v.At(new Vector2(x, y), 0, k);
@@ -68,7 +62,6 @@ internal static class GameArt
         return m;
     }
 
-    /// <summary>Un moogle inventado, siempre el mismo para el mismo número.</summary>
     public static MogLook Friend(int seed, string? fur = null, string? pom = null, string? hat = null, string? outfit = null, string? wings = null)
     {
         var rng = new Random(seed);
@@ -83,7 +76,6 @@ internal static class GameArt
         };
     }
 
-    /// <summary>Postura de reposo: respira, mueve un poco las alas y parpadea.</summary>
     public static MogPose Idle(float t, float seed = 0)
     {
         var p = MogPose.Neutral;
@@ -95,7 +87,6 @@ internal static class GameArt
         return p;
     }
 
-    /// <summary>Da saltos de alegría.</summary>
     public static MogPose Cheer(float t, float seed = 0)
     {
         var p = MogPose.Neutral;
@@ -111,7 +102,6 @@ internal static class GameArt
         return p;
     }
 
-    /// <summary>Se ha quedado chafado.</summary>
     public static MogPose Glum(float t)
     {
         var p = MogPose.Neutral;
@@ -134,7 +124,6 @@ internal static class GameArt
         return p;
     }
 
-    /// <summary>Guirnalda de bombillas o banderines entre dos puntos.</summary>
     public static void Garland(Vg v, Vector2 a, Vector2 b, float sag, float t, bool lights, float step = 16)
     {
         var mid = ((a + b) / 2) + new Vector2(0, sag);
@@ -160,7 +149,6 @@ internal static class GameArt
         }
     }
 
-    /// <summary>Globo con su cuerda; el centro del globo en (0, 0), de unas 13 unidades de radio.</summary>
     public static void Balloon(Vg v, uint col, float t, float length = 16)
     {
         var line = ScenePainter.Ink(col);
@@ -172,7 +160,6 @@ internal static class GameArt
         v.At(new Vector2(-5, -7.4f), -0.6f).Ellipse(0, 0, 3.6f, 2, Vg.Col(255, 255, 255, 180));
     }
 
-    /// <summary>Corazón de vida: lleno o gastado.</summary>
     public static void Life(Vg v, bool full)
     {
         v.Heart(0, 0, 11.6f, MogPainter.Line);
@@ -181,7 +168,6 @@ internal static class GameArt
             v.Ellipse(-3.6f, -3.4f, 2.2f, 1.6f, Vg.Col(255, 220, 222));
     }
 
-    /// <summary>Reloj de bolsillo.</summary>
     public static void Clock(Vg v, float t)
     {
         v.Rect(-2.4f, -14, 2.4f, -10, Craft.Gold, MogPainter.Line, 1);
@@ -200,7 +186,6 @@ internal static class GameArt
         v.Circle(0, 0, 1.2f, MogPainter.Line);
     }
 
-    /// <summary>Lupa; el centro del cristal en (0, 0).</summary>
     public static void Lens(Vg v)
     {
         v.Line(6.4f, 6.4f, 14, 14, MogPainter.Line, 6);
@@ -234,7 +219,6 @@ internal static class GameArt
         v.Arc(-0.6f, -1.6f, 8, 8.8f, 3.5f, 4.5f, Vg.Col(255, 200, 196), 1.5f);
     }
 
-    /// <summary>Burbuja que protege, con su brillo.</summary>
     public static void Bubble(Vg v, float r, float t, float alpha = 1)
     {
         var wob = 1 + (MathF.Sin(t * 5) * 0.025f);
@@ -244,7 +228,6 @@ internal static class GameArt
         v.Circle(-r * 0.36f, -r * 0.62f, r * 0.07f, Vg.Col(255, 255, 255, (int)(230 * alpha)));
     }
 
-    /// <summary>Foco: un cono de luz desde arriba.</summary>
     public static void Beam(Vg v, Vector2 from, Vector2 to, float half, uint col, float alpha)
     {
         for (var i = 0; i < 3; i++)
@@ -254,7 +237,6 @@ internal static class GameArt
         }
     }
 
-    /// <summary>Tablón de madera de lado a lado, para suelos.</summary>
     public static void Planks(Vg v, float w, float y0, float y1, int rows, uint col)
     {
         var h = (y1 - y0) / rows;

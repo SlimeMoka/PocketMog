@@ -4,21 +4,15 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Un encargo del día en la granja: lo que se cuenta y hasta cuánto.</summary>
 public readonly record struct FarmTask(string Id, int Goal)
 {
     public string NameKey => "farm.task." + Id;
 }
 
-/// <summary>Lo divertido de la granja: arrancar el tractor, encargos del día, manzanas, el perrito, el molino, la paja y el estanque.</summary>
 public sealed partial class FarmSim
 {
-    // ---------------- El primer arranque ----------------
-
-    /// <summary>Tirones que hacen falta para que el viejo tractor arranque por primera vez.</summary>
     public const int CrankPulls = 3;
 
-    /// <summary>Un tirón a la manivela. Al tercero arranca: ya se puede conducir y arar; lo demás se repara en el taller. Devuelve si ha arrancado.</summary>
     public bool Crank()
     {
         if (Drives)
@@ -39,7 +33,6 @@ public sealed partial class FarmSim
         return true;
     }
 
-    /// <summary>Piezas para dejar el tractor al máximo y las nueces que cuestan esos arreglos (para pruebas).</summary>
     public int StockForTractor()
     {
         var jobs = FarmCatalog.Parts.SelectMany(p => Enumerable.Range(Part(p), FarmCatalog.MaxPart - Part(p)).Select(l => FarmCatalog.Job(p, l)!)).ToList();
@@ -48,8 +41,6 @@ public sealed partial class FarmSim
         Data.Apples = Math.Max(Data.Apples, 10);
         return Math.Max(0, jobs.Sum(j => j.Nuts) - sim.Profile.Nuts);
     }
-
-    // ---------------- El día ----------------
 
     private void NewDay()
     {
@@ -62,10 +53,8 @@ public sealed partial class FarmSim
         d.MillDone = d.HayDone = d.DogDone = d.SkipDone = false;
     }
 
-    /// <summary>Juegos propios de la granja.</summary>
     public static readonly string[] GameIds = { "herd", "truffle", "race" };
 
-    /// <summary>Los tres encargos de hoy: uno del campo, uno de los animales y un juego.</summary>
     public FarmTask[] Tasks
     {
         get
@@ -97,13 +86,10 @@ public sealed partial class FarmSim
 
     private static readonly string[] LandTasks = { "tiles", "drive", "apples", "forage", "skip" };
 
-    /// <summary>Con menos faena que esta y sin haber empezado, el encargo del campo se cambia por otro.</summary>
     private const int LeastTiles = 5;
 
-    /// <summary>Lo que se le puede pedir al campo hoy: nunca más de lo que hay por hacer.</summary>
     private int LandGoal(string id, int full) => Data.TasksToday.Contains(id) ? full : Math.Clamp(Data.Did.GetValueOrDefault(id) + TilesToDo(id == "drive"), 1, full);
 
-    /// <summary>Faenas que admite el campo ahora mismo: a una casilla en barbecho le quedan arar, sembrar y regar. Con el tractor, solo las de los aperos que tiene.</summary>
     private int TilesToDo(bool driving)
     {
         int Can(FarmTool tool) => !driving || Width(tool) > 0 ? 1 : 0;
@@ -116,7 +102,6 @@ public sealed partial class FarmSim
         });
     }
 
-    /// <summary>Si el campo ya está todo sembrado y regado, el encargo del campo no se podría hacer: da por bueno lo empezado o lo cambia por otro.</summary>
     private void CheckLand()
     {
         var land = Tasks[0];
@@ -139,10 +124,8 @@ public sealed partial class FarmSim
 
     public bool TaskDone(FarmTask task) => Data.TasksToday.Contains(task.Id);
 
-    /// <summary>Nueces, experiencia y manzanas de cada encargo.</summary>
     public const int TaskNuts = 8, TaskXp = 8, TaskApples = 1;
 
-    /// <summary>Apunta algo hecho; si completa un encargo, paga. Con los tres, regala una pieza para el tractor.</summary>
     private void Did(string what, int n = 1)
     {
         var d = Data;
@@ -150,7 +133,6 @@ public sealed partial class FarmSim
         Settle(what);
     }
 
-    /// <summary>Lo mejor conseguido hoy (los botes de una piedra).</summary>
     private void Reached(string what, int best)
     {
         Data.Did[what] = Math.Max(best, Data.Did.GetValueOrDefault(what));
@@ -182,7 +164,6 @@ public sealed partial class FarmSim
         }
     }
 
-    /// <summary>Ha acabado una partida de un juego de la granja.</summary>
     public void Played(string game)
     {
         if (!Data.Open || !GameIds.Contains(game))
@@ -192,11 +173,8 @@ public sealed partial class FarmSim
         sim.Touch();
     }
 
-    // ---------------- Mimos ----------------
-
     public bool TreatedToday(FarmAnimal a) => a.Treated == Data.Day;
 
-    /// <summary>Le da una manzana. Sube el cariño una vez al día; las demás, por gusto.</summary>
     public bool Treat(FarmAnimal a)
     {
         if (Data.Apples <= 0)
@@ -213,7 +191,6 @@ public sealed partial class FarmSim
         return true;
     }
 
-    /// <summary>Si ya está acariciado y cepillado, hoy ha tenido su rato de mimos completo.</summary>
     private void Cared(FarmAnimal a)
     {
         if (!PettedToday(a) || !BrushedToday(a))
@@ -222,11 +199,8 @@ public sealed partial class FarmSim
         Did("care");
     }
 
-    // ---------------- Cosas que tocar ----------------
-
     public bool Shaken(int tree) => Data.Shaken.Contains(tree);
 
-    /// <summary>Sacude un árbol: una vez al día deja caer manzanas (alguna vez, con una nuez). Nulo: hoy ya no queda nada.</summary>
     public (int Apples, int Nuts)? Shake(int tree)
     {
         if (!Data.Shaken.Add(tree))
@@ -242,7 +216,6 @@ public sealed partial class FarmSim
         return (apples, nuts);
     }
 
-    /// <summary>Lo que ha salido hoy por la granja: cada mañana, otras cosas en otros rincones.</summary>
     public const int ForagePerDay = 6;
 
     public (int Id, string Kind, System.Numerics.Vector2 At)[] Forage
@@ -266,7 +239,6 @@ public sealed partial class FarmSim
     private (int Id, string Kind, System.Numerics.Vector2 At)[]? forage;
     private string? forageDay;
 
-    /// <summary>Recoge una de esas cosas. Devuelve lo que da: nueces, manzanas, pienso o alegría, y cuánto.</summary>
     public (string Gift, int Amount)? PickUp(int id)
     {
         if (id < 0 || id >= Forage.Length || !Data.Foraged.Add(id))
@@ -301,7 +273,6 @@ public sealed partial class FarmSim
         return got;
     }
 
-    /// <summary>Raciones que da el molino al ayudarle a girar, una vez al día.</summary>
     public const int MillFeed = 3;
 
     public bool SpinMill()
@@ -314,7 +285,6 @@ public sealed partial class FarmSim
         return true;
     }
 
-    /// <summary>Salta a la paja. La primera vez del día aparece alguna nuez perdida.</summary>
     public int JumpHay()
     {
         Data.HayJumps++;
@@ -330,7 +300,6 @@ public sealed partial class FarmSim
         return 0;
     }
 
-    /// <summary>Una piedra que bota en el estanque. Devuelve si es récord; el primer buen tiro del día da una nuez.</summary>
     public (bool Record, int Nuts) Skip(int hops)
     {
         var record = hops > Data.SkipBest;
@@ -347,7 +316,6 @@ public sealed partial class FarmSim
         return (record, nuts);
     }
 
-    /// <summary>El perrito trae el palo. La primera vez del día, además, ha desenterrado algo: «nuts», «apple» o una pieza.</summary>
     public string? Fetched()
     {
         Data.Fetches++;
@@ -380,7 +348,6 @@ public sealed partial class FarmSim
         return found;
     }
 
-    /// <summary>Sombreros del espantapájaros.</summary>
     public const int Hats = 6;
 
     public void NextHat()

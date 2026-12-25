@@ -5,10 +5,8 @@ using System.Numerics;
 
 namespace PocketMog.Pet;
 
-/// <summary>Una obra del pueblo: lo que cuesta y los materiales que hacen falta.</summary>
 public sealed record WorkDef(string Id, int Nuts, (string Item, int Count)[] Needs)
 {
-    /// <summary>Obra que tiene que estar hecha antes.</summary>
     public string? After { get; init; }
 }
 
@@ -19,7 +17,6 @@ public enum GiftTaste
     Love,
 }
 
-/// <summary>Algo que ha pasado en el pueblo y hay que contar en pantalla.</summary>
 public readonly record struct TownNews(string Key, string? Who = null, int Nuts = 0, int Stamps = 0, int Amount = 0, string? Item = null);
 
 public static class TownCatalog
@@ -29,24 +26,18 @@ public static class TownCatalog
     public const int QuizPerDay = 3;
     public const int BasePickups = 12;
 
-    /// <summary>Lo que sale en el pueblo todos los días, pase lo que pase; el resto es al azar.</summary>
     public static readonly string[] DailyPickups = { "branch", "branch", "branch", "stone", "stone", "flower", "flower", "feather", "feather" };
     public const int MaxHearts = 10;
 
-    /// <summary>Corazones con los que ya son buenos amigos: ese vecino hace un regalo.</summary>
     public const int FriendHearts = 5;
     public const int Chapters = 4;
 
-    /// <summary>Puntos de cariño para cada corazón.</summary>
     public static readonly int[] HeartAt = { 60, 150, 260, 390, 540, 710, 900, 1110, 1340, 1600 };
 
-    /// <summary>Los de antes, cuando solo había cinco: sirven para pasar las partidas a los de ahora.</summary>
     public static readonly int[] OldHeartAt = { 40, 110, 220, 370, 580 };
 
-    /// <summary>Lo que como mucho suman al día la fragua y las donaciones al museo.</summary>
     public const int CraftBondPerDay = 10;
 
-    /// <summary>Lo que regala cada vecino con <see cref="FriendHearts"/> corazones: tres raciones de algo suyo.</summary>
     public static string FriendGift(string neighbor) => neighbor switch
     {
         "pukla" => "dish_farm_stew",
@@ -63,7 +54,6 @@ public static class TownCatalog
 
     public const int FriendGiftCount = 3;
 
-    /// <summary>Lo que trae cada corazón: nueces y sellos.</summary>
     public static (int Nuts, int Stamps) HeartPay(int heart) => (Math.Min(heart * 20, 100), heart switch { MaxHearts => 10, FriendHearts => 5, >= 3 => 2, _ => 1 });
 
     public const int TalkBond = 8;
@@ -71,7 +61,6 @@ public static class TownCatalog
     public const int ErrandBond = 20;
     public const int StoryBond = 30;
 
-    /// <summary>Lo que se recoge por el pueblo.</summary>
     public static readonly string[] Pickups = { "branch", "stone", "flower", "feather", "shell" };
 
     public static readonly WorkDef[] Works =
@@ -91,15 +80,12 @@ public static class TownCatalog
 
     public static WorkDef? Work(string id) => Works.FirstOrDefault(w => w.Id == id);
 
-    /// <summary>Corazones que hacen falta para cada capítulo.</summary>
     public static int HeartsFor(int chapter) => chapter switch { 1 => 0, 2 => 2, 3 => 5, _ => 8 };
 
-    /// <summary>Lo que paga cada capítulo (el último, además, su regalo).</summary>
     public static (int Nuts, int Stamps) StoryPay(int chapter) => chapter switch { 1 => (40, 1), 2 => (60, 1), 3 => (90, 2), _ => (150, 4) };
 
     public static int HeartsOf(int bond) => HeartAt.Count(p => bond >= p);
 
-    /// <summary>Lo que más le gusta a cada uno (objetos concretos) y lo que le gusta en general (clases de cosas).</summary>
     private static readonly Dictionary<string, (string[] Loves, string[] Likes)> Tastes = new()
     {
         ["pukla"] = (new[] { "thavnairian_onion", "garlean_garlic", "star_shroom", "sun_corn", "honey", "tr_honey" }, new[] { "crop", "fish" }),
@@ -122,17 +108,14 @@ public static class TownCatalog
 
     public static int GiftBond(GiftTaste taste) => taste switch { GiftTaste.Love => 20, GiftTaste.Like => 12, _ => 6 };
 
-    /// <summary>Contratos de Mogtaro: contador y cuánto hay que subirlo.</summary>
     public static readonly (string What, int Need)[] Contracts = { ("wins", 6), ("trips", 1), ("treasures", 2), ("adventures", 2), ("wins", 10) };
 
     public const int ContractNuts = 60;
     public const int ContractShards = 4;
 }
 
-/// <summary>Algo que se puede regalar o ver en la lista de regalos: de dónde sale, su id y cuántos hay.</summary>
 public readonly record struct GiftOption(string Kind, string Item, string Key, int Count);
 
-/// <summary>El pueblo: vecinos, cariño, recados, historias, obras y lo que se recoge paseando.</summary>
 public sealed partial class TownSim
 {
     private readonly PetSim sim;
@@ -155,7 +138,6 @@ public sealed partial class TownSim
         }
     }
 
-    /// <summary>Lo que hay que contar en pantalla (premios, corazones nuevos...). Lo va sacando la escena.</summary>
     public Queue<TownNews> News { get; } = new();
 
     private void Tell(TownNews news)
@@ -174,19 +156,14 @@ public sealed partial class TownSim
 
     public bool Has(string work) => Data.Works.Contains(work);
 
-    /// <summary>Se puede salir a pasear (ni huevo, ni dormido, ni de aventura).</summary>
     public bool CanWalk => !sim.IsEgg && !sim.Away && !sim.Pet.Sleeping;
 
-    // ---------------- El día ----------------
-
-    /// <summary>Prepara lo de hoy si ha cambiado el día (a la misma hora que los encargos y las diarias).</summary>
     public void EnsureDay()
     {
         var day = DailyCatalog.GameDay(sim.Now);
         var d = Data;
         if (!swept)
         {
-            // Si el plano ha cambiado con la versión, lo que quedó debajo de una casa se aparta.
             swept = true;
             ClearBuried();
         }
@@ -209,11 +186,9 @@ public sealed partial class TownSim
 
         var r = DayRandom(0x7031);
 
-        // Los recados que están en marcha se quedan hasta que los acabe; los demás son nuevos cada día.
         d.Errands.RemoveAll(e => e.State is ErrandState.Offered or ErrandState.Done);
         var busy = d.Errands.Select(e => e.Neighbor).ToHashSet();
 
-        // Cada día, recados de clases distintas.
         var kinds = new Queue<ErrandKind>(Enum.GetValues<ErrandKind>().Where(k => d.Errands.All(e => e.Kind != k)).OrderBy(_ => r.Next()));
         foreach (var nb in OrderCatalog.Neighbors.Where(n => !busy.Contains(n.Id)).OrderBy(_ => r.Next()).Take(Math.Max(0, TownCatalog.ErrandsPerDay - busy.Count)).ToList())
             d.Errands.Add(MakeErrand(nb.Id, kinds.Dequeue(), r));
@@ -226,10 +201,8 @@ public sealed partial class TownSim
 
     private bool swept;
 
-    /// <summary>Se ha cargado otra partida: hay que volver a mirar su plano.</summary>
     internal void Reloaded() => swept = false;
 
-    /// <summary>Aparta lo que está en el suelo donde ahora hay algo construido.</summary>
     private void ClearBuried()
     {
         var d = Data;
@@ -252,12 +225,10 @@ public sealed partial class TownSim
         var d = Data;
         var zones = only != null ? new[] { only } : TownMap.OpenZones(d.Works).ToArray();
 
-        // Lo fijo del día: de todo un poco en el pueblo y, con la playa abierta, una concha.
         var sure = new Queue<string>(only == null ? TownCatalog.DailyPickups.OrderBy(_ => r.Next()) : Array.Empty<string>());
         var shell = only == null && zones.Contains("beach");
         for (var i = 0; i < count; i++)
         {
-            // Con la colina o la playa abiertas, una parte sale allí.
             var zone = i == 3 && shell ? "beach" : i % 4 == 3 ? zones[r.Next(zones.Length)] : zones[0];
             var at = TownMap.RandomSpot(r, d.Works, Taken(), zone);
             var roll = r.NextDouble();
@@ -273,14 +244,12 @@ public sealed partial class TownSim
         }
     }
 
-    /// <summary>Sitios donde ya hay algo en el suelo.</summary>
     private List<Vector2> Taken() => Data.Pickups.Where(p => !p.Taken).Select(p => p.At)
         .Concat(Data.Errands.SelectMany(e => e.Spots).Concat(CaseSpots).Where(s => !s.Done).Select(s => s.At))
         .Concat(Data.Stories.Values.SelectMany(s => s.Spots).Where(s => !s.Done).Select(s => s.At)).ToList();
 
     private IEnumerable<TownPoint> CaseSpots => Data.Case?.Clues.Where(c => c.Spot != null && !c.Found).Select(c => c.Spot!) ?? Array.Empty<TownPoint>();
 
-    /// <summary>Un sitio libre a un lado de la puerta de un edificio.</summary>
     private TownPoint PlaceSpot(string building, int side)
     {
         var at = TownMap.Nearest(TownMap.Building(building)!.Door + new Vector2(side * 58, 16), Data.Works);
@@ -301,7 +270,6 @@ public sealed partial class TownSim
         return spots;
     }
 
-    /// <summary>Recoge algo del suelo. Devuelve lo que era.</summary>
     public string? Pick(int index)
     {
         var d = Data;
@@ -314,13 +282,10 @@ public sealed partial class TownSim
         return p.Kind;
     }
 
-    // ---------------- Cariño ----------------
-
     public int Bond(string neighbor) => Data.Bond.GetValueOrDefault(neighbor);
 
     public int Hearts(string neighbor) => TownCatalog.HeartsOf(Bond(neighbor));
 
-    /// <summary>De 0 a 1: lo que lleva hacia el corazón siguiente.</summary>
     public float ToNextHeart(string neighbor)
     {
         var h = Hearts(neighbor);
@@ -337,14 +302,12 @@ public sealed partial class TownSim
         var now = Hearts(neighbor);
         for (var h = d.Hearts.GetValueOrDefault(neighbor) + 1; h <= now; h++)
         {
-            // Cada corazón nuevo trae un detalle; el último, además, su foto dedicada (es un logro).
             d.Hearts[neighbor] = h;
             var (nuts, stamps) = TownCatalog.HeartPay(h);
             Pay(nuts, stamps);
             Tell(new TownNews(h == TownCatalog.MaxHearts ? "heart_max" : "heart", neighbor, nuts, stamps, h));
         }
 
-        // Al hacerse buenos amigos, un regalo suyo (una sola vez).
         if (now >= TownCatalog.FriendHearts && d.FriendGifts.Add(neighbor))
         {
             var gift = TownCatalog.FriendGift(neighbor);
@@ -355,7 +318,6 @@ public sealed partial class TownSim
         sim.Touch();
     }
 
-    /// <summary>Cariño por usar la fragua o donar al museo: suma hasta un tope al día.</summary>
     private void AddCraftBond(string neighbor, int points)
     {
         EnsureDay();
@@ -367,7 +329,6 @@ public sealed partial class TownSim
         AddBond(neighbor, points);
     }
 
-    /// <summary>Pasa el cariño de cuando había cinco corazones a los diez de ahora: se conservan los corazones y lo que se llevaba hacia el siguiente.</summary>
     private static void Rescale(TownData d)
     {
         d.BondScale = 2;
@@ -382,7 +343,6 @@ public sealed partial class TownSim
         }
     }
 
-    /// <summary>Saluda a un vecino. La primera vez del día suma cariño.</summary>
     public bool Greet(string neighbor)
     {
         EnsureDay();
@@ -399,7 +359,6 @@ public sealed partial class TownSim
         return first;
     }
 
-    /// <summary>Han tenido una charla: las tres primeras del día con cada vecino suman cariño.</summary>
     public void Chatted(string neighbor, string? charla)
     {
         var d = Data;
@@ -413,9 +372,6 @@ public sealed partial class TownSim
         sim.Touch();
     }
 
-    // ---------------- Regalos ----------------
-
-    /// <summary>Lo que se le puede regalar a alguien: comida, cosechas, peces, bichos, tesoros y lo recogido por el pueblo.</summary>
     public List<GiftOption> GiftOptions()
     {
         var list = new List<GiftOption>();
@@ -449,7 +405,6 @@ public sealed partial class TownSim
 
     public bool Gifted(string neighbor) => Data.GiftsToday.Contains(neighbor);
 
-    /// <summary>Le regala una unidad (una vez al día a cada vecino). Devuelve cuánto le ha gustado, o nulo si no se puede.</summary>
     public GiftTaste? Give(string neighbor, GiftOption gift)
     {
         EnsureDay();
@@ -484,8 +439,6 @@ public sealed partial class TownSim
         };
     }
 
-    // ---------------- Obras ----------------
-
     public bool WorkUnlocked(WorkDef w) => w.After == null || Has(w.After);
 
     public bool CanBuild(WorkDef w) => !Has(w.Id) && WorkUnlocked(w) && sim.Profile.Nuts >= w.Nuts && w.Needs.All(n => Data.Pocket.GetValueOrDefault(n.Item) >= n.Count);
@@ -505,7 +458,6 @@ public sealed partial class TownSim
 
         d.Works.Add(w.Id);
 
-        // Al abrir una zona aparecen cosas en ella el mismo día. Y si algo ha quedado debajo de la obra, se aparta.
         if (w.Id is "bridge" or "stairs")
             AddPickups(5, rng, w.Id == "bridge" ? "beach" : "hill");
         ClearBuried();
@@ -517,7 +469,6 @@ public sealed partial class TownSim
         return true;
     }
 
-    /// <summary>Llena el bolsillo con lo que falte para todas las obras por hacer. Devuelve las nueces que faltarían.</summary>
     public int StockForWorks()
     {
         var left = TownCatalog.Works.Where(w => !Has(w.Id)).ToList();
@@ -526,9 +477,6 @@ public sealed partial class TownSim
         return Math.Max(0, left.Sum(w => w.Nuts) - sim.Profile.Nuts);
     }
 
-    // ---------------- Avisos ----------------
-
-    /// <summary>Vecinos que tienen algo que decir: un recado nuevo o hecho, o su historia.</summary>
     public int Waiting
     {
         get
@@ -540,7 +488,6 @@ public sealed partial class TownSim
         }
     }
 
-    /// <summary>Lo que lleva encima de la cabeza: «?» para entregar algo ya hecho, «!» si quiere pedir algo, nada si no.</summary>
     public char? Mark(string neighbor)
     {
         if (neighbor is TownMap.Stallkeeper or SeaCatalog.Nurse)

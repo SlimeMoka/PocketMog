@@ -10,24 +10,20 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El granero por dentro y la rutina de los animales: de noche y con lluvia duermen dentro, cada uno en su sitio; por la mañana salen al prado.</summary>
 public sealed partial class FarmView
 {
     private float fade;
     private Action? pending;
     private bool music;
 
-    /// <summary>Se está dentro del granero.</summary>
     public bool Inside { get; private set; }
 
     private int Stalls => Farm.BeastRoom;
 
     private static bool Night => ScenePainter.Hour is < 6 or > 21.5f;
 
-    /// <summary>Hora de estar a cubierto.</summary>
     private bool Housed => Night || plugin.Service.Raining;
 
-    /// <summary>Animales que están ahora dentro.</summary>
     private int Indoors => critters.Count(c => c.In);
 
     private void Go(Action change)
@@ -42,7 +38,6 @@ public sealed partial class FarmView
         stride.Stop();
     }
 
-    /// <summary>Entra en el granero (y enseña al lado el apartado de los animales).</summary>
     public void EnterBarn()
     {
         if (Inside)
@@ -64,7 +59,6 @@ public sealed partial class FarmView
                 if (c.In)
                     continue;
 
-                // Si estaban en el prado, entran detrás de ti.
                 c.In = true;
                 c.At = BarnMap.Entry(Stalls) + new Vector2(((i % 5) - 2) * 26, 14 + (i / 5 * 16));
                 c.To = BarnSpot(c);
@@ -74,7 +68,6 @@ public sealed partial class FarmView
         });
     }
 
-    /// <summary>Sale otra vez a la granja.</summary>
     public void LeaveBarn()
     {
         if (!Inside)
@@ -94,7 +87,6 @@ public sealed partial class FarmView
         });
     }
 
-    /// <summary>Sale del granero trotando hacia el prado.</summary>
     private void Release(Critter c, float wait)
     {
         c.In = false;
@@ -105,7 +97,6 @@ public sealed partial class FarmView
         c.Eating = false;
     }
 
-    /// <summary>Un sitio libre por dentro: cerca de su box, o por la paja.</summary>
     private Vector2 BarnSpot(Critter c)
     {
         var i = Math.Max(0, critters.IndexOf(c));
@@ -128,7 +119,6 @@ public sealed partial class FarmView
             return;
         if (Night && !Inside)
         {
-            // Nadie mira: cada uno a su cama.
             c.At = c.To = BarnMap.Stall(i);
             c.Face = i % 2 == 0 ? 1 : -1;
             c.Hurry = false;
@@ -169,7 +159,6 @@ public sealed partial class FarmView
             c.To = BarnSpot(c);
     }
 
-    /// <summary>Se echa a dormir donde está su paja; un mimo lo despierta un ratito.</summary>
     private bool Asleep(Critter c) => Night && !c.Moving && t - c.Joy > 6 && care != c;
 
     private IEnumerable<Thing> BarnThings()
@@ -236,7 +225,6 @@ public sealed partial class FarmView
             Bubbles(dl, cam);
     }
 
-    /// <summary>Un círculo que se cierra sobre el moogle y se vuelve a abrir al otro lado de la puerta.</summary>
     private void Fade(ImDrawListPtr dl, Vector2 min, Vector2 size, TownCam cam, float dt)
     {
         if (fade <= 0)

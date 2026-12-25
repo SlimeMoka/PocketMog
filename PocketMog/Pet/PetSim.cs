@@ -49,29 +49,19 @@ public enum ActionResult
     Special,
     BoostCooldown,
 
-    /// <summary>Está de aventura.</summary>
     Away,
 }
 
-/// <summary>
-/// La vida del moogle: necesidades que bajan con el tiempo, crecimiento, evolución y los cuidados.
-/// No depende de Dalamud (se puede probar). Todas las cantidades van de 0 a 100.
-/// </summary>
 public sealed class PetSim
 {
-    /// <summary>Horas de vida para pasar a cada etapa (bebé, niño, joven, adulto).</summary>
     public static readonly double[] StageHours = { 5.0 / 60, 1.5, 5, 12 };
 
-    /// <summary>Con el juego cerrado todo baja a este ritmo...</summary>
     public const float OfflineFactor = 0.25f;
 
-    /// <summary>...y nunca por debajo de esto, así que nunca lo encuentras en estado crítico.</summary>
     public const float OfflineFloor = 30;
 
-    /// <summary>Un hueco más largo que esto se trata como tiempo con el juego cerrado.</summary>
     public static readonly TimeSpan OfflineGap = TimeSpan.FromMinutes(2);
 
-    /// <summary>Una nuez por cada 3 minutos con el personaje dentro del juego.</summary>
     public const double NutSeconds = 180;
     private static readonly TimeSpan PetCooldown = TimeSpan.FromSeconds(20);
 
@@ -97,7 +87,6 @@ public sealed class PetSim
     }
 
 
-    /// <summary>Si un mueble ha cambiado de hueco en una versión nueva, lo pasa a su sitio (sin pisar lo que ya haya allí).</summary>
     private void FixPlacedSlots()
     {
         foreach (var (slot, id) in Profile.Placed.ToList())
@@ -108,41 +97,30 @@ public sealed class PetSim
             Profile.Placed.TryAdd(f.Slot, id);
         }
     }
-    /// <summary>Algo que la interfaz puede animar o los logros contar.</summary>
     public event Action<PetEvent>? Event;
 
-    /// <summary>Ha cambiado algo que conviene guardar y revisar (logros).</summary>
     public event Action? Changed;
 
     public SaveData Data { get; private set; }
 
-    /// <summary>El huerto del moogle.</summary>
     public GardenSim Garden { get; }
 
-    /// <summary>Aventuras: ficha, equipo, salida y vuelta.</summary>
     public AdventureSim Adventure { get; }
 
-    /// <summary>El Lago Moguri: peces, zonas del día y álbum.</summary>
     public LakeSim Lake { get; }
 
     public SeaSim Sea { get; }
 
-    /// <summary>Los Bosques Moguris: bichos, bosques del día y álbum.</summary>
     public WoodsSim Woods { get; }
 
-    /// <summary>El pueblo: vecinos, recados, historias, obras, museo y fragua.</summary>
     public TownSim Town { get; }
 
-    /// <summary>La granja: animales, campo grande y tractor.</summary>
     public FarmSim Farm { get; }
 
-    /// <summary>Está de aventura: no se le puede cuidar ni trabajar en el huerto.</summary>
     public bool Away => Adventure.Away;
 
-    /// <summary>Ahora (el reloj de la simulación).</summary>
     public DateTime Now => Clock();
 
-    /// <summary>Tareas diarias, sellos kupo y premios por contenido.</summary>
     public DailySim Dailies { get; }
 
     public PetData Pet => Data.Pet;
@@ -151,7 +129,6 @@ public sealed class PetSim
 
     public bool IsEgg => Pet.Stage == Stage.Egg;
 
-    /// <summary>Hora actual; se puede cambiar en las pruebas.</summary>
     public Func<DateTime> Clock { get; set; } = () => DateTime.UtcNow;
 
     public bool Has(string id) => Profile.Owned.Contains(id);
@@ -162,31 +139,19 @@ public sealed class PetSim
 
     public bool HasPlaced(string furnitureId) => Profile.Placed.ContainsValue(furnitureId);
 
-    /// <summary>Cuánto más rápido recupera energía durmiendo con los muebles que hay puestos (camas, sofás, cojines).</summary>
     public float BedMultiplier => 1f + FurnitureSpots.BestPerSpot(Profile.Placed.Values, d => d.SleepBonus).Sum();
 
-    /// <summary>Cuánto más rápido recupera energía durmiendo, contando también al Paissa.</summary>
     public float SleepMultiplier => BedMultiplier + (Cuddles ? RestCatalog.Cuddle : 0);
 
-    /// <summary>Tiene al mayordomo Paissa: por la noche duermen juntos.</summary>
     public bool Cuddles => Garden.Data.Butler;
 
-    /// <summary>Lo que gasta de energía despierto con los muebles puestos (1 = normal; los sofás lo bajan).</summary>
     public float AwakeMultiplier => FurnitureSpots.BestPerSpot(Profile.Placed.Values, d => d.AwakeSave).Aggregate(1f, (m, save) => m * (1 - save));
 
-    /// <summary>Tope de los bonos pequeños de muebles y adornos, sumando todos los de un mismo tipo.</summary>
     public const float BonusCap = 0.15f;
 
-    /// <summary>Suma de un bono pequeño de los muebles puestos en la casa (con tope).</summary>
     public float FurnitureBonus(Func<ItemDef, float> pick)
         => Math.Min(BonusCap, BonusRules.Sum(Profile.Placed.Values, pick));
 
-    // ---------------- Tiempo ----------------
-
-    /// <summary>
-    /// Avanza la vida del moogle hasta ahora. Se llama cada fotograma; el trabajo se hace cada segundo.
-    /// <paramref name="loggedIn"/>: con un personaje conectado (solo entonces se ganan nueces por jugar).
-    /// </summary>
     public void Tick(bool loggedIn)
     {
         var now = Clock();
@@ -213,7 +178,6 @@ public sealed class PetSim
         Online(seconds, loggedIn);
     }
 
-    /// <summary>Tiempo con el juego abierto.</summary>
     public void Online(double seconds, bool loggedIn)
     {
         var hours = seconds / 3600;
@@ -237,7 +201,6 @@ public sealed class PetSim
             }
         }
 
-        // Sin crear todavía: el pompón espera en la pantalla de creación.
         if (!Pet.Created)
             return;
 
@@ -248,7 +211,6 @@ public sealed class PetSim
             return;
         }
 
-        // De aventura: sus necesidades no cambian hasta que vuelve (entonces se le nota el viaje).
         if (Away)
         {
             Adventure.CheckReturn();
@@ -281,7 +243,6 @@ public sealed class PetSim
         Changed?.Invoke();
     }
 
-    /// <summary>Tiempo con el juego cerrado: todo baja más despacio y sin pasar del suelo; duerme y no enferma.</summary>
     public void Offline(TimeSpan gap)
     {
         var hours = Math.Min(gap.TotalHours, 72);
@@ -307,7 +268,6 @@ public sealed class PetSim
         Changed?.Invoke();
     }
 
-    /// <summary>Resta sin bajar del suelo; si ya estaba por debajo, se queda como estaba.</summary>
     private static float Lower(float value, float amount)
         => value <= OfflineFloor ? value : Math.Max(OfflineFloor, value - amount);
 
@@ -321,7 +281,6 @@ public sealed class PetSim
         _ => 1f,
     } * (Pet.Personality == Personality.Glutton ? 1.3f : 1f);
 
-    /// <summary>Cuánto más rápido le baja cada necesidad según su personalidad.</summary>
     private float PersonalityFactor(string need) => (Pet.Personality, need) switch
     {
         (Personality.Sleepy, "energy") => 1.3f,
@@ -331,16 +290,12 @@ public sealed class PetSim
         _ => 1f,
     };
 
-    /// <summary>Lo que más disfrutan los glotones comiendo y los juguetones jugando.</summary>
     private const float Delight = 1.2f;
 
-    /// <summary>Felicidad que le da comer algo: al glotón, un 20 % más.</summary>
     internal float MealJoy(float happy) => happy > 0 && Pet.Personality == Personality.Glutton ? happy * Delight : happy;
 
-    /// <summary>Felicidad que le da un juguete o un minijuego: al juguetón, un 20 % más.</summary>
     internal float PlayJoy(float happy) => happy > 0 && Pet.Personality == Personality.Playful ? happy * Delight : happy;
 
-    /// <summary>Suma cariño (a los tímidos les cuesta más cogerte cariño).</summary>
     internal void Love(float amount)
     {
         if (Pet.Personality == Personality.Shy)
@@ -374,7 +329,6 @@ public sealed class PetSim
         var hygieneDecay = 5f + (4f * Pet.Poops);
         hygieneDecay *= 1 - FurnitureBonus(d => d.HygieneSave);
 
-        // A los ordenados les fastidia mucho la suciedad.
         if (Pet.Personality == Personality.Tidy)
             happyDecay += 3 * Pet.Poops;
 
@@ -383,7 +337,6 @@ public sealed class PetSim
         Pet.Energy = Clamp(Pet.Energy - (7 * PersonalityFactor("energy") * AwakeMultiplier * h));
         Pet.Hygiene = Clamp(Pet.Hygiene - (hygieneDecay * PersonalityFactor("hygiene") * h));
 
-        // Agotado: se queda dormido donde esté.
         if (Pet.Energy <= 0)
         {
             Pet.Sleeping = true;
@@ -441,16 +394,12 @@ public sealed class PetSim
         }
     }
 
-    // ---------------- Crecimiento ----------------
-
-    /// <summary>Lo que hace falta para la segunda evolución: días juntos, cariño y cuidados.</summary>
     public const int AscendDays = 10;
 
     public const float AscendLove = 95;
 
     public const double AscendQuality = 80;
 
-    /// <summary>Ya cumple lo de la segunda evolución (es adulto, con días, cariño y cuidados de sobra).</summary>
     public bool CanAscend => Pet.Stage == Stage.Adult && !Pet.Ascended && Pet.Form is not (Form.None or Form.TeenGood or Form.TeenGrumpy)
         && Pet.DaysWith >= AscendDays && Pet.Affection >= AscendLove && Pet.Quality >= AscendQuality;
 
@@ -499,7 +448,6 @@ public sealed class PetSim
         Changed?.Invoke();
     }
 
-    /// <summary>La forma adulta según cómo lo has cuidado.</summary>
     public Form ChooseAdultForm()
     {
         var q = Pet.Quality;
@@ -525,10 +473,8 @@ public sealed class PetSim
         return best.Score < 15 ? Form.Classic : best.Form;
     }
 
-    /// <summary>Despide al moogle (si era adulto queda en el álbum) y vuelve a la pantalla de creación.</summary>
     public void NewEgg()
     {
-        // Mientras está de aventura no: el huevo heredaría el viaje (la interfaz ya no lo deja).
         if (Adventure.Away)
             return;
         if (Pet.Stage == Stage.Adult)
@@ -540,10 +486,6 @@ public sealed class PetSim
         Changed?.Invoke();
     }
 
-    /// <summary>
-    /// Crea el moogle con lo elegido en la pantalla de creación. La personalidad sale al azar.
-    /// Las skins elegidas tienen que ser tuyas; si no, se queda la de siempre.
-    /// </summary>
     public void Create(string name, BodyType body, EarType ears, PomShape pomShape, string fur, string pom, string wings, float wingSize = 1f, Game.VoiceType voice = Game.VoiceType.Classic, FaceData? face = null)
     {
         Pet.Face = face?.Clone() ?? new FaceData();
@@ -565,7 +507,6 @@ public sealed class PetSim
     }
 
 
-    /// <summary>Precio de la Poción de fantasía (cara a propósito: cambiar de aspecto es algo especial).</summary>
     public const int FantasiaPrice = 1950;
 
     public ActionResult BuyFantasia()
@@ -579,7 +520,6 @@ public sealed class PetSim
         return ActionResult.Ok;
     }
 
-    /// <summary>Bebe una Poción de fantasía: nuevo nombre y aspecto, sin tocar edad, estadísticas ni personalidad.</summary>
     public bool ApplyFantasia(string name, BodyType body, EarType ears, PomShape pomShape, string fur, string pom, string wings, float wingSize, FaceData face)
     {
         if (Profile.FantasiaPotions <= 0 || !Pet.Created)
@@ -600,7 +540,6 @@ public sealed class PetSim
         Changed?.Invoke();
         return true;
     }
-    /// <summary>Cambia al moogle de otro personaje.</summary>
     public void Load(SaveData data)
     {
         Data = data;
@@ -614,7 +553,6 @@ public sealed class PetSim
         Changed?.Invoke();
     }
 
-    /// <summary>Lo borra todo: moogle, nueces, objetos, logros y álbum.</summary>
     public void FullReset()
     {
         Data = new SaveData { LastUpdateUtc = Clock(), ResetOnPurpose = true };
@@ -627,19 +565,14 @@ public sealed class PetSim
         Changed?.Invoke();
     }
 
-    // ---------------- Cuidados ----------------
-
-    /// <summary>Lo que falta para poder tomar otra bebida de energía (cero si ya se puede).</summary>
     public TimeSpan BoostCooldownLeft => Pet.BoostReadyUtc > Clock() ? Pet.BoostReadyUtc - Clock() : TimeSpan.Zero;
 
-    /// <summary>Lo que alimenta una cosecha: más cuanto más nivel tiene el cultivo y mejor es la calidad.</summary>
     public static (float Hunger, float Happy, float Health) CropFood(CropDef crop, CropQuality quality)
     {
         var q = quality switch { CropQuality.Gold => 1.6f, CropQuality.Silver => 1.25f, _ => 1f };
         return (MathF.Round((12 + (crop.Level * 2)) * q), MathF.Round((2 + crop.Level) * q), MathF.Round((2 + (crop.Level / 2f)) * q));
     }
 
-    /// <summary>El moogle se come algo de la cesta del huerto en vez de venderlo.</summary>
     public ActionResult EatCrop(string key)
     {
         if (Away)
@@ -820,21 +753,17 @@ public sealed class PetSim
         return ActionResult.Ok;
     }
 
-    /// <summary>Lo que falta para poder acariciarlo otra vez, de 1 (recién acariciado) a 0.</summary>
     public float CaressWait
     {
         get
         {
-            // Si el reloj del sistema se ha atrasado, no se queda esperando para siempre.
             var past = Clock() - Pet.LastPetUtc;
             return past < TimeSpan.Zero ? 0 : (float)Math.Clamp(1 - (past / PetCooldown), 0, 1);
         }
     }
 
-    /// <summary>Los segundos que quedan para poder acariciarlo otra vez.</summary>
     public int CaressSeconds => (int)Math.Ceiling(CaressWait * PetCooldown.TotalSeconds);
 
-    /// <summary>Caricia, una cada 20 segundos. Al pompón (huevo) le da calor y lo hace eclosionar antes.</summary>
     public ActionResult Caress()
     {
         if (Away)
@@ -852,7 +781,6 @@ public sealed class PetSim
         }
         else if (!Pet.Sleeping)
         {
-            // Al tímido le da vergüenza, pero le encanta.
             Pet.Happiness = Clamp(Pet.Happiness + (Pet.Personality == Personality.Shy ? 5 : 3));
             Love(2);
         }
@@ -862,7 +790,6 @@ public sealed class PetSim
         return ActionResult.Ok;
     }
 
-    /// <summary>Apaga o enciende la luz. Si lo despiertas cansado se enfada un poco.</summary>
     public ActionResult ToggleSleep()
     {
         if (Away)
@@ -895,9 +822,6 @@ public sealed class PetSim
         return ActionResult.Ok;
     }
 
-    // ---------------- Juego ----------------
-
-    /// <summary>Suma sellos kupo (y los cuenta como ganados para los logros).</summary>
     public void AddStamps(int amount)
     {
         Profile.Stamps += amount;
@@ -915,7 +839,6 @@ public sealed class PetSim
         Changed?.Invoke();
     }
 
-    /// <summary>Contenido terminado: nueces según el tipo (el primero de cada tipo al día, el doble). Devuelve lo ganado.</summary>
     public (int Nuts, bool FirstToday) OnDutyCompleted(DutyKind kind = DutyKind.Other)
     {
         Pet.Duties++;
@@ -942,7 +865,6 @@ public sealed class PetSim
     }
 
 
-    /// <summary>Has terminado una partida de Frontline.</summary>
     public void OnFrontlineCompleted()
     {
         Profile.TotalFrontlines++;
@@ -968,19 +890,12 @@ public sealed class PetSim
         Changed?.Invoke();
     }
 
-    /// <summary>Fin de un minijuego: premio, alegría y algo de cansancio.</summary>
-
-    /// <summary>Apunta que has pasado por un mapa (para la colección de hallazgos).</summary>
     public void Visit(uint map)
     {
         if (map != 0 && Profile.VisitedMaps.Add(map))
             Changed?.Invoke();
     }
 
-    /// <summary>
-    /// Intenta encontrar un objeto: casi siempre del mapa en el que estás, a veces de otro que ya visitaste.
-    /// Devuelve el id encontrado o null si ya no queda nada por encontrar ahí.
-    /// </summary>
     public string? Find(uint currentMap, Random rng)
     {
         if (IsEgg || Pet.Sleeping)
@@ -1009,7 +924,6 @@ public sealed class PetSim
         return found;
     }
 
-    /// <summary>Cuántos objetos quedan por encontrar en un mapa.</summary>
     public int Missing(uint map)
     {
         var n = 0;
@@ -1022,15 +936,11 @@ public sealed class PetSim
         return n;
     }
 
-    /// <summary>Mapas con los cinco objetos encontrados.</summary>
     public int CompletedMaps => Profile.VisitedMaps.Count(m => Missing(m) == 0);
-    /// <summary>Partidas al día que pagan entero; de ahí hasta el doble pagan la mitad, y después la cuarta parte.</summary>
     public const int FullPayGames = 10;
 
-    /// <summary>Partidas jugadas hoy (día de juego, cambia a las 15:00 UTC).</summary>
     public int GamesToday => Profile.Daily.GamesDay == DailyCatalog.GameDay(Clock()) ? Profile.Daily.GamesToday : 0;
 
-    /// <summary>Lo que paga la próxima partida: entero las 10 primeras del día, la mitad hasta la 20.ª y después la cuarta parte.</summary>
     public float MinigamePayRate => GamesToday < FullPayGames ? 1f : GamesToday < FullPayGames * 2 ? 0.5f : 0.25f;
 
     public void OnMinigame(int reward, float happy, bool hard = false)
@@ -1055,12 +965,9 @@ public sealed class PetSim
         AddNuts(reward);
     }
 
-    /// <summary>Lo que gasta cada partida y la energía que hace falta para empezar.</summary>
     public const int GameEnergy = 6, GameHunger = 4, GameMinEnergy = 15;
 
     public bool CanPlayMinigame => !IsEgg && !Away && !Pet.Sleeping && Pet.Energy >= GameMinEnergy;
-
-    // ---------------- Tienda y casa ----------------
 
     public ActionResult Buy(string id, int units = 1)
     {
@@ -1089,7 +996,6 @@ public sealed class PetSim
         return ActionResult.Ok;
     }
 
-    /// <summary>Compra en el Bazar Kupo, pagando con sellos kupo.</summary>
     public ActionResult BuySpecial(string id, int units = 1)
     {
         if (Catalog.Get(id) is not { Special: true } item)
@@ -1114,10 +1020,6 @@ public sealed class PetSim
         return ActionResult.Ok;
     }
 
-    /// <summary>
-    /// Pone un mueble en su sitio (o en uno de los de más, o al lado, si está ocupado), o lo quita si ya estaba puesto.
-    /// Devuelve false si no se puede poner porque ya hay demasiados con bono.
-    /// </summary>
     public bool TogglePlace(string id)
     {
         if (Catalog.Get(id) is not { Kind: ItemKind.Furniture } f || !Has(id))
@@ -1148,7 +1050,6 @@ public sealed class PetSim
         }
     }
 
-    /// <summary>Avisa de que algo del moogle ha cambiado desde fuera (cara, alas) para que se guarde.</summary>
     public void Touch() => Changed?.Invoke();
 
     public void Wear(string id)
@@ -1167,7 +1068,6 @@ public sealed class PetSim
 
     public string TitleId => Has(Profile.Title) ? Profile.Title : "title_none";
 
-    /// <summary>Da los premios de un logro recién conseguido.</summary>
     public void GrantRewards(string achievementId)
     {
         foreach (var item in Catalog.RewardsOf(achievementId))

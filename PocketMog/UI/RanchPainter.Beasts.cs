@@ -5,13 +5,10 @@ using static PocketMog.UI.Craft;
 
 namespace PocketMog.UI;
 
-/// <summary>Postura de un animal de la granja.</summary>
 public readonly record struct BeastPose(float Step, bool Walking, bool Eating, bool Sleeping, bool Ready, float Joy, bool Happy = false);
 
-/// <summary>Los animales de la granja. Miran a la derecha, con el origen entre las patas.</summary>
 public static partial class RanchPainter
 {
-    /// <summary>Alto de cada animal, para los globos y el cartel del nombre.</summary>
     public static float BeastHeight(string kind) => kind switch { "dodo" => 44, "karakul" => 50, "aurochs" => 60, "boar" => 36, "chocobo" => 76, "alpaca" => 72, _ => 50 };
 
     public static float BeastHalf(string kind) => kind switch { "dodo" => 20, "karakul" => 29, "aurochs" => 36, "boar" => 26, "chocobo" => 27, "alpaca" => 26, _ => 17 };
@@ -79,7 +76,6 @@ public static partial class RanchPainter
             k.Line((-w * 0.28f) + (i * w * 0.28f), -top - (w * 0.98f), (-w * 0.34f) + (i * w * 0.32f), -top - (w * 0.6f), Vg.Darken(col, 0.3f), 1);
     }
 
-    /// <summary>Mechoncitos que rompen el borde de un cuerpo redondo, entre dos ángulos.</summary>
     private static void Shag(Vg v, float x, float y, float rx, float ry, float a0, float a1, int n, float len, uint col)
     {
         for (var i = 0; i < n; i++)
@@ -93,14 +89,12 @@ public static partial class RanchPainter
         }
     }
 
-    /// <summary>Pinceladas de pelo o de pluma por dentro del cuerpo.</summary>
     private static void Hairs(Vg v, uint col, float w, ReadOnlySpan<Vector4> at)
     {
         foreach (var q in at)
             v.Curve(q.X, q.Y, q.X + (q.Z * 0.5f) - (q.W * 0.12f), q.Y + (q.W * 0.5f) + (q.Z * 0.12f), q.X + q.Z, q.Y + q.W, col, w);
     }
 
-    /// <summary>Un rizo de lana: la vuelta oscura y, por dentro, el brillo.</summary>
     private static void Curl(Vg v, float x, float y, float r, uint wool)
     {
         v.Arc(x, y, r, r * 0.86f, 0.3f, 4.7f, Vg.Darken(wool, 0.2f), 1.4f);
@@ -108,7 +102,6 @@ public static partial class RanchPainter
         v.Arc(x, y, r * 1.26f, r * 1.1f, 3.5f, 4.8f, Vg.Col(255, 255, 255, 170), 1.3f);
     }
 
-    /// <summary>Cascabel dorado.</summary>
     private static void Jingle(Vg v, float x, float y, float r)
     {
         v.Circle(x, y, r, Gold, L, 1.3f);
@@ -164,7 +157,6 @@ public static partial class RanchPainter
             b = b.At(new Vector2(0, 8));
         if (p.Ready)
         {
-            // El huevo que asoma.
             var e = v.At(new Vector2(-15, -7), -0.2f);
             e.Ellipse(0, 0, 6, 7.6f, Vg.Col(255, 246, 226), L, 1.5f);
             e.Circle(-1.6f, -2, 1.2f, Vg.Col(214, 176, 140));
@@ -176,7 +168,6 @@ public static partial class RanchPainter
         b.Ellipse(0, -18, 18, 14, plume, L, 1.8f);
         b.Ellipse(3, -13, 12, 8, Vg.Col(226, 232, 248));
 
-        // Pechera de plumón y lomo de plumas en escamas.
         for (var row = 0; row < 3; row++)
         {
             for (var i = 0; i < 4 - row; i++)
@@ -236,12 +227,10 @@ public static partial class RanchPainter
             e.Ellipse(0, -5, 1.4f, 4, Vg.Col(222, 150, 160));
         }
 
-        // Collar con cascabel.
         h.Curve(-6, 9, 0, 13.4f, 8, 10, L, 4.6f);
         h.Curve(-6, 9, 0, 13.4f, 8, 10, Vg.Col(222, 84, 92), 2.6f);
         Jingle(h, 1, 15, 3.2f);
 
-        // Cuernos enroscados.
         h.Ellipse(1, 1, 8.6f, 10.4f, skin, L, 1.7f);
         h.Curve(-4.6f, -4, -5.6f, 2, -3.4f, 7, Vg.Lighten(skin, 0.2f), 1.3f);
         foreach (var s in new[] { -1f, 1f })
@@ -296,7 +285,6 @@ public static partial class RanchPainter
         Hairs(b, Vg.Darken(hide, 0.24f), 1.2f, stackalloc Vector4[] { new(-28, -30, -1, 5), new(-1, -40, -1, 5), new(3, -36, -1, 5), new(-26, -38, -2, 4), new(-13, -21, -1, 4), new(-9, -19, -1, 4), new(9, -34, -0.6f, 5) });
         Hairs(b, Vg.Lighten(hide, 0.2f), 1.2f, stackalloc Vector4[] { new(1, -44, -1, 4), new(6, -46, -1, 4), new(-22, -43, -1.4f, 3) });
 
-        // Melena espesa en el cuello.
         Shag(b, 19, -31, 11, 17, 0.7f, 1.95f, 5, 5, Vg.Darken(hide, 0.14f));
         Hairs(b, Vg.Darken(hide, 0.3f), 1.3f, stackalloc Vector4[] { new(14, -44, -1, 7), new(19, -36, -1, 8), new(13, -32, 0, 7), new(23, -28, -1, 8), new(18, -24, -1, 6) });
         b.Curve(-24, -42, -6, -44, 8, -49, Vg.Col(255, 255, 255, 90), 2.2f);
@@ -315,7 +303,6 @@ public static partial class RanchPainter
             h.At(new Vector2(s * 9, -3), s * (1.2f + (MathF.Sin((t * 2) + s) * 0.1f))).Ellipse(0, -6, 1.8f, 4.4f, Vg.Col(240, 170, 168));
         }
 
-        // Flequillo.
         h.Fan(Vector2.Zero, Soft(new(-10, -6), new(0, -12), new(10, -6), new(9, 8), new(0, 13), new(-9, 8)), hide, L, 1.8f);
         h.Fan(new Vector2(0, -8), new Vector2[] { new(-9, -8), new(0, -13), new(9, -8), new(6, -2), new(3, -5), new(0, 0), new(-3, -5), new(-6, -2) }, Vg.Darken(hide, 0.24f), L, 1.3f);
         Hairs(h, Vg.Darken(hide, 0.46f), 1, stackalloc Vector4[] { new(-5, -9, 0.6f, 4), new(0, -11, 0, 8), new(5, -9, -0.6f, 4), new(-2.4f, -10, 0.4f, 5), new(2.4f, -10, -0.4f, 5) });
@@ -329,7 +316,6 @@ public static partial class RanchPainter
         BeastEye(h, -4.8f, 0.6f, 2.2f, p, t);
         BeastEye(h, 4.8f, 0.6f, 2.2f, p, t);
 
-        // Cencerro.
         h.Curve(-8, 11, 0, 18.4f, 8, 11, L, 4.4f);
         h.Curve(-8, 11, 0, 18.4f, 8, 11, Vg.Col(92, 140, 200), 2.4f);
         Block(h, -4, 15, 4, 22, 2, Gold, 1.4f);
@@ -380,7 +366,6 @@ public static partial class RanchPainter
         BeastEye(h, 0.6f, -2, 2.3f, p, t);
         if (p.Ready)
         {
-            // Ha encontrado trufa.
             var f = v.At(new Vector2(27, -4));
             f.Ellipse(0, 3, 9, 2.6f, Vg.Col(126, 82, 58), L, 1.1f);
             Product(f.At(Vector2.Zero, 0, 0.42f), "truffle", t);
@@ -418,7 +403,6 @@ public static partial class RanchPainter
         b.Curve(9, -34, 18, -46, neck.X, neck.Y, y0, 11.4f);
         b.Ellipse(8, -34, 9, 10, y0);
 
-        // Plumón del pecho en capas y gola en el cuello.
         for (var row = 0; row < 3; row++)
         {
             for (var i = 0; i < 4 - row; i++)
@@ -478,13 +462,11 @@ public static partial class RanchPainter
         foreach (var (u, s) in new[] { (0.2f, -1f), (0.4f, 1f), (0.58f, -1f), (0.76f, 1f) })
             Curl(b, (11 * (1 - u) * (1 - u)) + (38 * u * (1 - u)) + (top.X * u * u) + (s * 2.6f), (-34 * (1 - u) * (1 - u)) - (88 * u * (1 - u)) + (top.Y * u * u), 2.5f, wool);
 
-        // Mantita del pueblo.
         b.Poly(new Vector2[] { new(-13, -42), new(3, -44), new(5, -26), new(-13, -25) }, Vg.Col(214, 92, 98), L, 1.5f);
         b.Line(-12.6f, -36, 3.8f, -37.4f, Gold, 2);
         b.Line(-12.8f, -31, 4.4f, -32, Vg.Col(96, 178, 170), 2);
         for (var i = 0; i < 5; i++)
         {
-            // Rombos, puntadas y borlas.
             var x = -10.6f + (i * 3.5f);
             b.Poly(new Vector2[] { new(x - 1.4f, -33.8f), new(x, -35.4f), new(x + 1.4f, -33.8f), new(x, -32.4f) }, i % 2 == 0 ? Vg.Col(255, 240, 200) : Vg.Col(120, 200, 190));
             b.Line(x - 0.8f, -40.4f, x + 0.8f, -41, Vg.Col(255, 230, 190), 1.1f);
@@ -492,7 +474,6 @@ public static partial class RanchPainter
             b.Line(x, -25.6f, x + (MathF.Sin((t * 2) + i) * 0.4f), -22, i % 2 == 0 ? Gold : Vg.Col(96, 178, 170), 1.3f);
         }
 
-        // Pompones de colores al cuello.
         for (var i = 0; i < 4; i++)
             b.Circle(9.4f + (i * 3.8f), -44.6f + (MathF.Abs(i - 1.5f) * -1.2f) + (n * 0.2f), 2.5f, Vg.Hsv(0.02f + (i * 0.24f), 0.5f, 0.98f), L, 1.1f);
         var h = b.At(top, n * 0.012f);
@@ -534,7 +515,6 @@ public static partial class RanchPainter
         foreach (var (x, y) in new[] { (-9f, -10f), (-6.4f, -8.2f), (8.6f, -9f), (-1f, -26.6f), (3f, -26f) })
             b.Circle(x, y, 0.8f, Vg.Darken(skin, 0.24f));
 
-        // Faldita de hojas con una flor.
         for (var i = 0; i < 6; i++)
             MogPainter.Leaf(b.At(new Vector2(-9.4f + (i * 3.8f), -10.4f + (MathF.Abs(i - 2.5f) * -0.5f)), 0.36f - (i * 0.14f) + (MathF.Sin((t * 2.2f) + i) * 0.04f)), new Vector2(0, 8.4f), 4.6f, i % 2 == 0 ? leaf : Vg.Lighten(leaf, 0.18f), L);
         MogPainter.Blossom(b, -8, -10.6f, 3.4f, Vg.Col(255, 170, 200), Gold, L);
@@ -549,7 +529,6 @@ public static partial class RanchPainter
         if (p.Eating)
             b.Circle(1.6f, -11.6f, 2 + (MathF.Sin(t * 8) * 0.6f), L);
 
-        // La hoja de sombrero.
         var hat = b.At(new Vector2(0, -27), MathF.Sin(t * 1.8f) * 0.06f);
         hat.Curve(0, 0, 1, -6, 0, -11, L, 3);
         hat.Fan(new Vector2(0, -7), Soft(new(-21, -2), new(-15, -12), new(0, -17), new(15, -12), new(21, -2), new(9, -4), new(0, -1), new(-9, -4)), leaf, L, 1.7f);
@@ -565,9 +544,6 @@ public static partial class RanchPainter
             Product(b.At(new Vector2(17, -17), 0.2f + (wave * 0.3f), 0.44f), "clover", t);
     }
 
-    // ---------------- Lo que dan ----------------
-
-    /// <summary>Lo que da cada animal, centrado y de unos 40 de ancho.</summary>
     public static void Product(Vg v, string id, float t)
     {
         if (!Goods(v, id, t))

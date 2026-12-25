@@ -6,12 +6,10 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>La granja: suelo, campo, edificios y lo que hay por el prado.</summary>
 public static partial class ScenePainter
 {
     private static readonly uint BarnRed = Vg.Col(206, 84, 76);
 
-    /// <summary>Todo lo que nunca tapa a nadie. Empieza la cuenta de luces.</summary>
     public static void Farm(ImDrawListPtr dl, TownCam cam, FarmSim farm, float time, bool raining)
     {
         Lights.Clear();
@@ -27,7 +25,6 @@ public static partial class ScenePainter
         Field(c, cam, farm, look);
     }
 
-    /// <summary>Caminos de tierra, con las rodadas del tractor.</summary>
     private static void FarmTracks(Ctx c, TownCam cam, Look look)
     {
         var v = c.Vg;
@@ -75,7 +72,6 @@ public static partial class ScenePainter
 
         MogPainter.Blossom(v, -56, 8, 5.4f, Vg.Col(255, 190, 214), Craft.Gold, Craft.L);
 
-        // Juncos.
         foreach (var x in new[] { 78f, 84f, 91f })
         {
             var sway = MathF.Sin((c.T * 1.2f) + x) * 2;
@@ -87,8 +83,6 @@ public static partial class ScenePainter
         foreach (var (x, y) in new[] { (-92f, 14f), (-80f, 26f), (88f, 20f) })
             v.Ellipse(x, y, 11, 6, Vg.Col(186, 180, 186), Ink(Vg.Col(186, 180, 186)), 1.3f);
     }
-
-    // ---------------- El campo ----------------
 
     private static void Field(Ctx c, TownCam cam, FarmSim farm, Look look)
     {
@@ -110,7 +104,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Franja por estrenar: hierba alta, piedras y estacas con cuerda.
         if (rows >= FarmCatalog.MaxRows)
             return;
         var y2 = y1 + 20;
@@ -150,7 +143,6 @@ public static partial class ScenePainter
         v.Rect(x, y, x + w, y + h, seed % 2 == 0 ? dirt : Vg.Darken(dirt, 0.035f));
         if (t.Ground == FarmGround.Rest)
         {
-            // Rastrojo.
             for (var i = 0; i < 7; i++)
             {
                 var (px, py) = (x + 8 + (Rnd(seed, i) * (w - 16)), y + 12 + (Rnd(seed, i + 20) * (h - 18)));
@@ -165,7 +157,6 @@ public static partial class ScenePainter
 
         for (var i = 0; i < 3; i++)
         {
-            // Surcos: lomo claro y hondo oscuro.
             var fy = y + 12 + (i * 21);
             v.Rect(x, fy + 4, x + w, fy + 10, Vg.WithAlpha(Vg.Darken(dirt, 0.4f), 0.62f));
             v.Rect(x, fy - 6, x + w, fy - 1.6f, Vg.WithAlpha(Vg.Lighten(dirt, 0.24f), 0.5f));
@@ -176,7 +167,6 @@ public static partial class ScenePainter
             v.Ellipse(x + 22 + (Rnd(seed, 50) * 40), y + 20 + (Rnd(seed, 51) * 24), 9, 2.6f, Vg.Col(190, 224, 246, 60));
     }
 
-    /// <summary>Señala una casilla: verde si hay faena, gris si no.</summary>
     public static void FieldMark(ImDrawListPtr dl, TownCam cam, int col, int row, bool good, float t)
     {
         var a = cam.ToScreen(new Vector2(FarmMap.FieldX + (col * FarmMap.TileW) + 3, FarmMap.FieldY + (row * FarmMap.TileH) + 3));
@@ -186,8 +176,6 @@ public static partial class ScenePainter
         dl.AddRectFilled(a, b, good ? Vg.Col(255, 244, 160, 46) : Vg.Col(255, 255, 255, 18), 5 * cam.Scale);
         dl.AddRect(a, b, line, 5 * cam.Scale, ImDrawFlags.None, 2 * cam.Scale);
     }
-
-    // ---------------- Edificios ----------------
 
     public static void FarmBuilding(ImDrawListPtr dl, TownCam cam, FarmPlace p, FarmSim farm, float t)
     {
@@ -225,7 +213,6 @@ public static partial class ScenePainter
         var trim = Vg.Col(255, 246, 230);
         Wall(v, half, 104, red, trim, 1);
 
-        // Tejado de granero, con dos caídas a cada lado.
         var roof = Vg.Col(112, 92, 112);
         v.Poly(new Vector2[] { new(-half - 2, -104), new(-half * 0.66f, -150), new(0, -176), new(half * 0.66f, -150), new(half + 2, -104) }, red, Ink(red), 1.8f);
         for (var i = -5; i <= 5; i++)
@@ -239,14 +226,12 @@ public static partial class ScenePainter
                 v.Line(s * half * 0.6f, -160, 0, -187, Craft.White, 6);
         }
 
-        // Pajar abierto, con la paja asomando.
         v.Ellipse(0, -134, 19, 19, trim, Ink(trim), 1.6f);
         v.Ellipse(0, -134, 15, 15, Vg.Col(92, 58, 56));
         for (var i = 0; i < 8; i++)
             v.Line(-12 + (i * 3.4f), -121, -15 + (i * 4.4f), -131 + (i % 2 * 4), Vg.Col(248, 212, 118), 2.6f);
         Shine(v, 0, -134, 10, Warm);
 
-        // Portón de dos hojas, con aspas blancas.
         Craft.Round(v, -50, -82, 50, 2, 4, trim, Ink(trim), 1.7f);
         v.Rect(-44, -76, 44, 1, Vg.Col(84, 54, 56));
         foreach (var s in new[] { -1, 1 })
@@ -263,7 +248,6 @@ public static partial class ScenePainter
             v.Line(-20 + (i * 6), 1, -23 + (i * 7), -9 - (i % 3 * 3), Vg.Col(244, 208, 120), 2.6f);
         Shine(v, 0, -34, 18, Warm);
 
-        // Veleta con un pompón.
         v.Line(0, -186, 0, -214, Craft.L, 3);
         var turn = MathF.Sin(c.T * 0.6f) * 0.5f;
         var arrow = v.At(new Vector2(0, -205));
@@ -296,7 +280,6 @@ public static partial class ScenePainter
         v.Fan(new Vector2(0, -140), new Vector2[] { new(-32, -133), new(-24, -152), new(0, -166), new(24, -152), new(32, -133), new(0, -126) }, snow ? Craft.White : BarnRed, Ink(BarnRed), 1.8f);
         Craft.Knob(v, 0, -168, 4.4f, Craft.Gold);
 
-        // Ventanita que enseña lo lleno que está.
         var total = 0;
         foreach (var n in stored)
             total += n;
@@ -311,7 +294,6 @@ public static partial class ScenePainter
             v.Line(20, y, 27, y, Vg.Darken(tin, 0.4f), 1.5f);
     }
 
-    /// <summary>El taller del tractor: cobertizo con herramientas y un cartel con una tuerca.</summary>
     private static void Garage(Ctx c, Vg v, float half, FarmSim farm, bool snow)
     {
         var wall = Vg.Col(214, 178, 132);
@@ -321,7 +303,6 @@ public static partial class ScenePainter
         v.Rect(-half + 20, -70, half - 46, 1, Vg.Col(74, 56, 66));
         v.Rect(-half + 20, -14, half - 46, 1, Vg.Col(104, 82, 84));
 
-        // Pared del fondo con las herramientas colgadas y un banco con piezas.
         var steel = Vg.Col(196, 204, 222);
         v.Line(-60, -64, -60, -46, steel, 3.4f);
         v.Arc(-60, -66, 4, 4, 0.8f, 5.5f, steel, 3);
@@ -343,7 +324,6 @@ public static partial class ScenePainter
         RanchPainter.Piece(sign.At(new Vector2(-20, 0), 0, 0.5f), "gear", c.T);
         RanchPainter.Tractor(sign.At(new Vector2(12, 11), 0, 0.27f), TractorLook.Of(farm, "old"), FarmTool.None, 0, 0, false);
 
-        // Neumáticos apilados y una lata de aceite.
         for (var i = 0; i < 3; i++)
         {
             v.Ellipse(half + 20, -4 - (i * 10), 15, 6.4f, Vg.Col(84, 74, 86), Craft.L, 1.5f);
@@ -374,7 +354,6 @@ public static partial class ScenePainter
         BigDoor(c, v, 0, Vg.Col(126, 160, 96), Craft.Walnut, 36, 58);
         Pane(c, v, 0, -78, 18, 20, Craft.Walnut, true);
 
-        // Aspas: siempre van girando, con viento o sin él.
         var hub = v.At(new Vector2(0, -122), c.T * 0.7f);
         for (var i = 0; i < 4; i++)
         {
@@ -389,7 +368,6 @@ public static partial class ScenePainter
 
         RanchPainter.Pom(v.At(new Vector2(0, -122)), 8, Vg.Col(240, 76, 82), c.T);
 
-        // Sacos de pienso en la puerta.
         RanchPainter.FeedSack(v.At(new Vector2(37, -8), 0.05f, 0.72f), c.T);
         RanchPainter.FeedSack(v.At(new Vector2(-38, -6), -0.06f, 0.6f), c.T);
     }
@@ -417,7 +395,6 @@ public static partial class ScenePainter
         RanchPainter.Product(v.At(new Vector2(0, -13), 0, 0.5f), "egg", c.T);
         RanchPainter.Product(v.At(new Vector2(34, -13), 0, 0.5f), "wool", c.T);
 
-        // Cartel con una nuez.
         v.Line(-18, -101, -18, -114, Craft.L, 2);
         v.Line(18, -101, 18, -114, Craft.L, 2);
         Craft.Wood(v, -30, -132, 30, -108, Craft.Oak, 4, false, 1.6f);
@@ -425,7 +402,6 @@ public static partial class ScenePainter
         Shine(v, 0, -58, 16, Warm);
     }
 
-    /// <summary>La salida al pueblo: un arco de tablas con herraduras y un cartel.</summary>
     private static void FarmGate(Ctx c, Vg v)
     {
         Craft.Shadow(v, 2, 2, 52, 6);
@@ -440,15 +416,12 @@ public static partial class ScenePainter
         v.Line(20, -84, 20, -76, Craft.L, 1.8f);
         Craft.Wood(v, -29, -77, 29, -52, Vg.Lighten(Craft.Oak, 0.2f), 4, false, 1.6f);
 
-        // Flecha y casita: por aquí se vuelve al pueblo.
         v.Tri(-21, -64.6f, -12, -71, -12, -58, Vg.Col(214, 92, 84), Craft.L, 1.2f);
         v.Rect(-12, -67, -4, -62, Vg.Col(214, 92, 84));
         v.Rect(4, -66, 20, -56, Vg.Col(255, 244, 222), Craft.L, 1.2f);
         v.Tri(1, -65, 23, -65, 12, -74, Vg.Col(232, 112, 92), Craft.L, 1.3f);
         PomTop(c, v, 0, -98, Vg.Col(240, 76, 82), 8);
     }
-
-    // ---------------- Cosas del prado ----------------
 
     public static void FarmProp(ImDrawListPtr dl, TownCam cam, TownProp p, float t, float squash = 0)
     {
@@ -480,7 +453,6 @@ public static partial class ScenePainter
             v.Line(-20 + (i * 9), 2, -24 + (i * 10), 5, straw, 1.8f);
     }
 
-    /// <summary>Un tramo de valla de lado a lado (abajo del prado).</summary>
     public static void FarmFence(ImDrawListPtr dl, TownCam cam, float x0, float x1, float y, float t)
     {
         var v = Stand(Ground(dl, cam, t), 0, y);
@@ -498,7 +470,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Un poste de la valla que va hacia el fondo, con sus dos travesaños hasta el siguiente.</summary>
     public static void FarmPost(ImDrawListPtr dl, TownCam cam, float x, float y, float next, float t)
     {
         var v = Stand(Ground(dl, cam, t), x, y);
@@ -541,7 +512,6 @@ public static partial class ScenePainter
         v.Heart(0, -13, 5, Vg.Col(232, 96, 104));
     }
 
-    /// <summary>Espantapájaros con cara de moogle (a los cuervos les hace gracia).</summary>
     public static void Scarecrow(ImDrawListPtr dl, TownCam cam, int hat, float spin, float t)
     {
         var v = Stand(Ground(dl, cam, t), FarmMap.Scarecrow.X, FarmMap.Scarecrow.Y);
@@ -570,7 +540,6 @@ public static partial class ScenePainter
         ScareHat(b, hat, t);
     }
 
-    /// <summary>Un cuervo pícaro: picotea hasta que lo espantan.</summary>
     public static void Crow(Vg v, float t, bool flying, float dir)
     {
         v.Stretch *= new Vector2(dir, 1);
@@ -597,7 +566,6 @@ public static partial class ScenePainter
         h.Tri(-5, -5, -1, -7, -6, -11, col, Craft.L, 1.1f);
     }
 
-    /// <summary>Cartel para ampliar el campo.</summary>
     public static void RowSign(ImDrawListPtr dl, TownCam cam, Vector2 p, float t)
     {
         var v = Stand(Ground(dl, cam, t), p.X, p.Y);
@@ -610,7 +578,6 @@ public static partial class ScenePainter
         v.Line(11, -41, 11, -29, Vg.Col(108, 200, 110), 4);
     }
 
-    /// <summary>Entrada de la granja desde el pueblo: un arco de madera con el tractor en el cartel, su vallita y unas balas de paja.</summary>
     private static void FarmFront(Ctx c, TownBuilding b, bool snow)
     {
         var v = Stand(c, b.X, b.Y);
@@ -620,7 +587,6 @@ public static partial class ScenePainter
         Craft.Shadow(v, 2, 2, 90, 7);
         foreach (var s in new[] { -1, 1 })
         {
-            // Vallita a cada lado del arco.
             var (from, to) = s < 0 ? (-90f, -50f) : (50f, 90f);
             Craft.Round(v, from, -25, to, -19, 1.5f, Craft.White, Craft.L, 1.3f);
             Craft.Round(v, from, -13, to, -7, 1.5f, Craft.White, Craft.L, 1.3f);
@@ -642,7 +608,6 @@ public static partial class ScenePainter
         if (snow)
             Craft.Round(v, -62, -121, 62, -114, 3.4f, Vg.Col(255, 255, 255), Vg.Col(196, 212, 232), 1.1f);
 
-        // El cartel, colgado del arco.
         v.Line(-22, -100, -22, -92, Craft.L, 1.8f);
         v.Line(22, -100, 22, -92, Craft.L, 1.8f);
         Craft.Wood(v, -32, -93, 32, -56, Vg.Lighten(Craft.Oak, 0.2f), 5, false, 1.7f);

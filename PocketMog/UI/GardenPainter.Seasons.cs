@@ -4,7 +4,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Los cultivos de temporada (dibujos y colores) y el ambiente de cada estación en el huerto.</summary>
 public static partial class GardenPainter
 {
     private static (uint Fruit, uint Leaf) SeasonColors(string id) => id switch
@@ -20,10 +19,6 @@ public static partial class GardenPainter
         _ => (Vg.Col(200, 200, 200), Vg.Col(90, 160, 80)),
     };
 
-    /// <summary>
-    /// Ambiente de la estación sobre la escena del huerto: pétalos en primavera, mariposas de día en verano,
-    /// hojas en otoño y nieve en invierno. Se dibuja encima de todo, con poca opacidad para no tapar nada.
-    /// </summary>
     public static void SeasonAmbience(Vg v, float width, float height, float t, Season season, float daylight)
     {
         switch (season)

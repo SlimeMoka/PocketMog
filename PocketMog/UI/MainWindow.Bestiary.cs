@@ -10,15 +10,10 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Aventura > Bestiario: una ficha por criatura (dibujada si ya la ha visto) con sus victorias, dónde vive y
-/// los premios de bronce, plata y oro (10, 50 y 200 victorias).
-/// </summary>
 public sealed partial class MainWindow
 {
     private void AdventureBestiary()
     {
-        // Las que tienen premio van delante, para no tener que buscarlas.
         var creatures = BestiaryCatalog.Creatures.OrderBy(c => Adv.CanClaimBestiary(c) ? 0 : 1).ToArray();
         var seen = creatures.Count(Adv.Seen);
         Section(Loc.T("best.title"), FontAwesomeIcon.Paw, Loc.T("best.note", seen, creatures.Length));
@@ -33,7 +28,6 @@ public sealed partial class MainWindow
 
         ImGui.Spacing();
 
-        // Fichas en rejilla: tantas columnas como quepan (al menos una).
         var style = ImGui.GetStyle();
         var cardW = 168 * S;
         var cardH = 218 * S;
@@ -67,7 +61,6 @@ public sealed partial class MainWindow
             return;
         }
 
-        // Con premio sin recoger, el borde brilla en dorado.
         if (claimed < tier)
         {
             var pulse = 0.5f + (0.5f * MathF.Sin(t * 5));
@@ -80,7 +73,6 @@ public sealed partial class MainWindow
             dl.AddRect(pos, pos + size, Vg.Col(255, 214, 96), 8 * S, ImDrawFlags.None, 2.4f * S);
         }
 
-        // Dibujo: la criatura en el sitio donde vive; si aún no la ha visto, solo su sombra.
         var art = new Vector2(size.X, 104 * S);
         var (a, b) = (pos + new Vector2(6 * S), pos + new Vector2(size.X - (6 * S), art.Y - (3 * S)));
         var home = BestiaryCatalog.PlacesOf(id).First().Id;
@@ -98,7 +90,6 @@ public sealed partial class MainWindow
         dl.PopClipRect();
         PictureFrame(dl, a - new Vector2(S), b + new Vector2(S));
 
-        // Las tres medallas: las que le faltan, en gris.
         for (var i = 0; i < BestiaryCatalog.Tiers.Length; i++)
         {
             var c = new Vector2(b.X - ((57 - (i * 21)) * S), a.Y + (13 * S));
@@ -116,7 +107,6 @@ public sealed partial class MainWindow
             ImGui.TextColored(seen ? Gold : Dim, seen ? SkillText.Foe(id) : "???");
             ImGui.TextUnformatted(Loc.T("adv.best_wins", wins));
 
-            // Barra hasta el siguiente nivel.
             var next = tier < BestiaryCatalog.Tiers.Length ? BestiaryCatalog.Tiers[tier] : BestiaryCatalog.Tiers[^1];
             var prev = tier == 0 ? 0 : BestiaryCatalog.Tiers[tier - 1];
             var frac = tier >= BestiaryCatalog.Tiers.Length ? 1f : Math.Clamp((wins - prev) / (float)(next - prev), 0, 1);
@@ -143,7 +133,6 @@ public sealed partial class MainWindow
 
         ImGui.EndGroup();
 
-        // Al pasar el ratón: dónde vive.
         ImGui.SetCursorScreenPos(pos);
         ImGui.Dummy(size);
         if (ImGui.IsItemHovered() && !ImGui.IsAnyItemActive())
@@ -153,7 +142,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Tiñe lo que se ha dibujado desde <paramref name="from"/>, sin tocar su transparencia.</summary>
     private static unsafe void Shade(ImDrawListPtr dl, int from, uint col, float strength = 1)
     {
         var p = (ImDrawVert*)dl.VtxBuffer.Data;

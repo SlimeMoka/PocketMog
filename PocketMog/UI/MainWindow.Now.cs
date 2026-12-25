@@ -9,29 +9,22 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>El cuadro «Ahora mismo» (lo pendiente, con un botón para ir) y las explicaciones del botón Ayuda.</summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Cuántas cosas se ven en «Ahora mismo» sin pulsar «Ver más».</summary>
     private const int NowShown = 4;
 
     private bool nowAll;
 
-    /// <summary>Pantalla que se está viendo, para saber si es la primera vez que se abre.</summary>
     private string helpPage = string.Empty;
 
     private bool helpOpen;
 
-    /// <summary>Se ha abierto sola (la primera vez): enseña lo más importante y el resto se pide con un botón.</summary>
     private bool helpShort;
 
-    /// <summary>«Ahora mismo» ya se ve entero en la columna del moogle: en Cuidar no se repite.</summary>
     private bool nowAtLeft;
 
-    /// <summary>Algo pendiente: qué es, el botón y a dónde lleva. <paramref name="Gold"/>: lo más importante.</summary>
     private readonly record struct NowItem(FontAwesomeIcon Icon, uint Color, string Text, string Button, Action Go, bool Gold = false);
 
-    /// <summary>Lo pendiente, de más a menos importante.</summary>
     private List<NowItem> NowItems()
     {
         var list = new List<NowItem>();
@@ -41,7 +34,6 @@ public sealed partial class MainWindow
             advSub = 0;
         }
 
-        // Aventura.
         var adventure = TabColor(AdventureTab);
         if (Adv.HasNews && Adv.Data.Last is { } last)
             list.Add(new(FontAwesomeIcon.Compass, adventure, Loc.T("now.back", Sim.Pet.Name, Loc.T("adv.place." + last.Place)), Loc.T("now.back_go"), Trip, true));
@@ -53,7 +45,6 @@ public sealed partial class MainWindow
             list.Add(new(FontAwesomeIcon.Compass, adventure, Loc.T("adv.away_at", Sim.Pet.Name, Loc.T("adv.place." + a.Place), Loc.T("adv.role." + a.Role)) + "\n" + Loc.T("adv.banner", GardenView.GardenTime(left)), Loc.T("adv.banner_go"), Trip));
         }
 
-        // Huerto.
         var garden = TabColor(GardenTab);
         var plots = Enumerable.Range(0, Garden.OpenPlots).Select(i => Garden.Data.Plots[i]).ToList();
         var ripe = Enumerable.Range(0, Garden.OpenPlots).Count(Garden.IsRipe);
@@ -66,7 +57,6 @@ public sealed partial class MainWindow
         if (honey > 0)
             list.Add(new(FontAwesomeIcon.Archway, garden, Loc.T(honey == 1 ? "now.honey_1" : "now.honey", honey), Loc.T("now.honey_go"), () => OpenGarden(GrowSub, "hives"), true));
 
-        // Premios sin recoger y encargos que ya se pueden entregar.
         var orders = Garden.OrdersReady;
         if (orders > 0)
         {
@@ -97,7 +87,6 @@ public sealed partial class MainWindow
             }, true));
         }
 
-        // Un sitio recién abierto: su explicación acaba de aparecer en la guía.
         var learn = plugin.GuideWindow.News;
         if (learn.Count > 0)
         {
@@ -123,7 +112,6 @@ public sealed partial class MainWindow
             }, true));
         }
 
-        // Plantas que necesitan algo.
         var care = new List<string>();
         void Need(int n, string key)
         {
@@ -138,7 +126,6 @@ public sealed partial class MainWindow
         if (care.Count > 0)
             list.Add(new(FontAwesomeIcon.Leaf, garden, Loc.T("now.plants", string.Join(", ", care)), Loc.T("now.garden_go"), () => OpenGarden(GrowSub)));
 
-        // Lo que no corre prisa.
         var points = GardenSkills.PointsFree(Garden.Data);
         if (points > 0)
             list.Add(new(FontAwesomeIcon.ProjectDiagram, Vg.Col(115, 160, 240), Loc.T(points == 1 ? "now.points_1" : "now.points", points), Loc.T(points == 1 ? "now.points_go_1" : "now.points_go"), () => OpenGarden(UpgradesSub, "skills")));
@@ -157,7 +144,6 @@ public sealed partial class MainWindow
         return list;
     }
 
-    /// <summary>Arriba del todo en Cuidar: lo que hay pendiente en todo el plugin y un botón para ir a cada cosa.</summary>
     private void NowBox()
     {
         var items = NowItems();
@@ -187,10 +173,6 @@ public sealed partial class MainWindow
         ImGui.Spacing();
     }
 
-    /// <summary>
-    /// El mismo cuadro en el hueco que queda debajo de las barras, desde cualquier pantalla. Si no cabe entero, enseña lo primero y un botón
-    /// lleva a Cuidar, donde está completo.
-    /// </summary>
     private void NowLeft(float width)
     {
         if (games.Active != MinigameKind.None || towerFight != null)
@@ -246,12 +228,6 @@ public sealed partial class MainWindow
             (tab, nowAll) = (CareTab, true);
     }
 
-    // ---------------- Ayuda ----------------
-
-    /// <summary>
-    /// Las explicaciones de la pantalla abierta, enteras. Salen solas la primera vez que se entra en cada una; después se
-    /// guardan en el botón Ayuda.
-    /// </summary>
     private List<string> HelpTexts()
     {
         var (sub, _) = SubPage();
@@ -396,7 +372,6 @@ public sealed partial class MainWindow
         return list;
     }
 
-    /// <summary>Cambia de pantalla de ayuda: la primera vez sale abierta; al irse de ella ya no vuelve a salir sola.</summary>
     private void TrackHelp()
     {
         var page = TabName(tab) + "." + SubPage().Index;
@@ -408,7 +383,6 @@ public sealed partial class MainWindow
         helpOpen = helpShort = !Config.HelpSeen.Contains(page);
     }
 
-    /// <summary>Abre o guarda las explicaciones de esta pantalla (y ya no salen solas).</summary>
     private void ToggleHelp()
     {
         helpOpen = !helpOpen;

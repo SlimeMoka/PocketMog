@@ -11,26 +11,17 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// El huerto a lo ancho: un prado a cada lado de las parcelas, la vista que sigue al moogle, el paseo con el ratón
-/// o las flechas (como en el pueblo) y las colmenas.
-/// </summary>
 public sealed partial class GardenView
 {
-    /// <summary>Lo que mide el prado de cada lado (unidades de la escena).</summary>
     public const float Side = GardenSim.MeadowWidth;
 
-    /// <summary>Lo que se ha corrido la vista desde las parcelas: negativo a la izquierda, positivo a la derecha.</summary>
     private float cam;
 
-    /// <summary>Altura a la que pisa el moogle.</summary>
     private float my = FeetY;
 
-    /// <summary>Hacia dónde está puesta la vista a mano (nulo: sigue al moogle).</summary>
     private float? look;
     private float lookUntil;
 
-    /// <summary>Adónde va porque se lo ha dicho el jugador.</summary>
     private Vector2? walkTo;
     private readonly List<Vector2> way = new();
     private Vector2 wayTo;
@@ -43,31 +34,24 @@ public sealed partial class GardenView
     private Vector2? marker;
     private float markerAt;
 
-    /// <summary>Colmena pulsada en el último dibujo (-1 ninguna).</summary>
     public int HiveClicked { get; private set; } = -1;
 
     private int HiveHovered { get; set; } = -1;
 
-    /// <summary>Han pulsado la cesta del pícnic.</summary>
     public bool PicnicClicked { get; private set; }
 
     private bool PicnicHovered { get; set; }
 
-    /// <summary>Con qué nombre se guarda el sitio del rincón del pícnic.</summary>
     private const string PicnicKey = "picnic";
 
-    /// <summary>En medio del prado de la derecha, entre los dos árboles.</summary>
     private static readonly Vector2 PicnicSpot = new(1.5f, 288);
 
-    /// <summary>Lo que da el pícnic y si se puede hacer ahora.</summary>
     internal static string PicnicTip(TownSim town) => Loc.T("rest.name_picnic") + "\n" + (town.PicnicDone ? Loc.T("rest.picnic_done") : Loc.T("rest.picnic_about", RestCatalog.PicnicEnergy));
 
-    /// <summary>De la fracción guardada a la escena: de 0 a 1 el centro, por debajo y por encima los prados.</summary>
     private static float ToX(float f, float width) => f < 0 ? f * Side : f > 1 ? width + ((f - 1) * Side) : f * width;
 
     private static float FromX(float x, float width) => x < 0 ? x / Side : x > width ? 1 + ((x - width) / Side) : x / Math.Max(1, width);
 
-    /// <summary>Se puede pisar: todo el prado menos las dos filas de parcelas.</summary>
     private static bool Free(Vector2 p, float width)
     {
         if (p.X < 28 - Side || p.X > width + Side - 28 || p.Y < 178 || p.Y > 322)
@@ -92,21 +76,16 @@ public sealed partial class GardenView
         return best;
     }
 
-    /// <summary>La vista enseña ese sitio un rato (fracción guardada de un adorno).</summary>
     public void ShowSpot(float fraction)
     {
         look = fraction < 0 ? -Side : fraction > 1 ? Side : 0;
         lookUntil = last + 5;
     }
 
-    /// <summary>
-    /// Corre la vista: centrada en las parcelas mientras el moogle anda por ellas y hacia el prado en cuanto se acerca a un lado.
-    /// </summary>
     private void MoveView(float dt, float width, bool here)
     {
         if (Arranging)
         {
-            // Al terminar de colocar, la vista vuelve sola con el moogle.
             look ??= cam;
             lookUntil = last + 1;
         }
@@ -120,7 +99,6 @@ public sealed partial class GardenView
             cam = want;
     }
 
-    /// <summary>El prado en el que está la vista: -1 izquierda, 0 parcelas, 1 derecha.</summary>
     private int Zone => cam < -Side * 0.45f ? -1 : cam > Side * 0.45f ? 1 : 0;
 
     private static (Vector2 Min, Vector2 Max) ArrowRect(Vector2 min, Vector2 size, int side)
@@ -131,7 +109,6 @@ public sealed partial class GardenView
         return (c - half, c + half);
     }
 
-    /// <summary>Flecha del borde que lleva al prado de ese lado (o de vuelta a las parcelas).</summary>
     private void DrawArrow(ImDrawListPtr dl, Vector2 min, Vector2 size, int side, bool over)
     {
         var s = ImGuiHelpers.GlobalScale;
@@ -146,7 +123,6 @@ public sealed partial class GardenView
         UiKit.WrapTip(Loc.T(Zone != 0 ? "garden.walk_back" : side < 0 ? "garden.walk_left" : "garden.walk_right") + "\n\n" + Loc.T("garden.walk_tip"));
     }
 
-    /// <summary>Pulsar la flecha: el moogle va andando; si no puede (o se están moviendo adornos), va solo la vista.</summary>
     private void TakeArrow(int side, float width, bool canWalk)
     {
         var zone = Math.Clamp(Zone + side, -1, 1);
@@ -160,7 +136,6 @@ public sealed partial class GardenView
         Walk(new Vector2(zone < 0 ? -Side * 0.5f : zone > 0 ? width + (Side * 0.5f) : width * 0.5f, FeetY), width);
     }
 
-    /// <summary>Manda al moogle a ese sitio (o al más cercano que se pueda pisar).</summary>
     private void Walk(Vector2 p, float width)
     {
         walkTo = Nearest(p, width);
@@ -168,12 +143,8 @@ public sealed partial class GardenView
         (marker, markerAt) = (walkTo, last);
     }
 
-    /// <summary>Lo que hay que esperar, tras pasearlo a mano, para que vuelva a andar a su aire.</summary>
     private const float RestAfterWalk = 40;
 
-    /// <summary>
-    /// Anda hacia <paramref name="goal"/> rodeando las parcelas. Devuelve si ya ha llegado.
-    /// </summary>
     private bool StepTo(Vector2 goal, float pace, float dt, float width, bool rush = false)
     {
         var me = new Vector2(mx, my);
@@ -216,7 +187,6 @@ public sealed partial class GardenView
         return false;
     }
 
-    /// <summary>Un paso con las flechas: si se topa con las parcelas, resbala por el borde.</summary>
     private void StepKeys(Vector2 keys, float dt, float width)
     {
         walkTo = null;
@@ -251,9 +221,6 @@ public sealed partial class GardenView
             marker = null;
     }
 
-    // ---------------- Los árboles y las colmenas ----------------
-
-    /// <summary>Sitio de siempre de cada hueco de árbol: dos detrás de las parcelas y dos en cada prado (fracción guardada y altura).</summary>
     private static readonly Vector2[] TreeSpots = { new(0.3f, 178), new(0.7f, 178), new(-0.27f, 186), new(1.27f, 186), new(-0.73f, 184), new(1.73f, 184) };
 
     private static readonly Vector2[] HiveSpots = { new(-0.3f, 286), new(-0.52f, 296), new(-0.74f, 284) };
@@ -264,7 +231,6 @@ public sealed partial class GardenView
         return own ? new Vector2(ToX(m!.X, width), m.Y * 330f) : new Vector2(ToX(usual.X, width), usual.Y);
     }
 
-    /// <summary>Más al fondo, un poco más pequeño.</summary>
     private static float DepthOf(float y) => 0.78f + (0.22f * Math.Clamp((y - 196) / 130f, 0, 1));
 
     private void AddLiving(List<Placed> objects, GardenSim garden, float width)
@@ -290,7 +256,6 @@ public sealed partial class GardenView
         objects.Add(new Placed(GardenSlot.Picnic, PicnicKey, corner, DepthOf(corner.Y)));
     }
 
-    /// <summary>Sobre cada colmena con miel: una burbuja con el tarro y cuántos hay.</summary>
     private void DrawHiveBadges(Vg v, List<Placed> objects, GardenSim garden, Vector2 mouse, bool canHover, float t)
     {
         HiveHovered = -1;
@@ -334,7 +299,6 @@ public sealed partial class GardenView
         ImGui.EndTooltip();
     }
 
-    /// <summary>Al coger la miel: tarritos que saltan de la colmena y chispas doradas.</summary>
     private void PopHoney(Vector2 at, int amount)
     {
         for (var i = 0; i < Math.Min(3, amount); i++)

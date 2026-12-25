@@ -5,7 +5,6 @@ using static PocketMog.UI.Craft;
 
 namespace PocketMog.UI;
 
-/// <summary>Los cultivos del campo grande, las piezas del tractor y el pienso.</summary>
 public static partial class RanchPainter
 {
     private static readonly uint Leafy = Vg.Col(112, 182, 92);
@@ -26,14 +25,10 @@ public static partial class RanchPainter
 
     public static uint CropColor(string id) => Bloom(id);
 
-    /// <summary>
-    /// Una casilla sembrada: tres matas de lado a lado (la casilla mide 88 de ancho). <paramref name="grown"/> va de 0 a 1.
-    /// </summary>
     public static void FieldCrop(Vg v, string id, float grown, float t, int seed)
     {
         if (grown < 0.12f)
         {
-            // Recién sembrado: semillas y algún brote.
             for (var i = 0; i < 5; i++)
                 v.Circle(-34 + (i * 17), -9 + ((i * 7 % 5) * 1.4f), 1.6f, Vg.Col(240, 214, 160), L, 0.8f);
             if (grown <= 0.05f)
@@ -204,7 +199,6 @@ public static partial class RanchPainter
 
                 break;
             default:
-                // Zanahoria lunar: asoma azulada y brilla.
                 if (ripe)
                     p.Circle(0, -6, 17, Vg.WithAlpha(bloom, 0.2f + (0.1f * MathF.Sin((t * 2.4f) + seed))));
                 for (var i = -1; i <= 1; i++)
@@ -232,16 +226,12 @@ public static partial class RanchPainter
         p.Arc(8 * k, -7 * k, 4 * k, 4 * k, 3.6f, 5.2f, Vg.Lighten(leaf, 0.3f), 1.3f);
     }
 
-    /// <summary>Lo cosechado, centrado y de unos 40 de ancho.</summary>
     public static void CropIcon(Vg v, string id, float t)
     {
         if (!Goods(v, id, t))
             Goods(v, "mooncarrot", t);
     }
 
-    // ---------------- Piezas del tractor ----------------
-
-    /// <summary>Una pieza del tractor, centrada y de unos 40 de ancho.</summary>
     public static void Piece(Vg v, string id, float t)
     {
         var steel = Vg.Col(178, 184, 204);
@@ -323,8 +313,6 @@ public static partial class RanchPainter
         }
     }
 
-    /// <summary>Saco de pienso.</summary>
-    /// <summary>Una manzana de unas 34 unidades de alto.</summary>
     public static void Apple(Vg v, bool green)
     {
         var skin = green ? Vg.Col(170, 212, 92) : Vg.Col(232, 74, 74);

@@ -4,14 +4,12 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Lo que vive en alta mar. No es del lago: no va al museo ni cuenta en su álbum; el marinero tiene el suyo.</summary>
 public static partial class SeaCatalog
 {
     public const string Coast = "sea_coast";
     public const string Reef = "sea_reef";
     public const string Abyss = "sea_abyss";
 
-    /// <summary>Las tres aguas, de la más tranquila a la más honda, y las velas que hacen falta para llegar.</summary>
     public static readonly SeaZoneDef[] Zones =
     {
         new(Coast, 0, 0x62C8D8, 0x2A6FA8),
@@ -21,7 +19,6 @@ public static partial class SeaCatalog
 
     public static readonly FishDef[] Fish =
     {
-        // Bahía Pompón, con caña.
         new("foam_herring", Coast, FishRarity.Common, FishShape.Slim, FishMood.Nervous, 12f, 28f, 0.25f, 0x8FB8DC, 0xF6FBFF, 0x5C86B4) { Pattern = FishPattern.Half, Cook = true, Asked = true },
         new("deck_mackerel", Coast, FishRarity.Common, FishShape.Classic, FishMood.Calm, 20f, 45f, 1.1f, 0x4FA6A0, 0xF2F8EE, 0x2E7470) { Pattern = FishPattern.Zigzag, Cook = true, Asked = true },
         new("sun_sole", Coast, FishRarity.Common, FishShape.Flat, FishMood.Calm, 18f, 42f, 1.2f, 0xE0B468, 0xFBEFD2, 0xB98234) { Pattern = FishPattern.Spots, Time = FishTime.Day, Cook = true, Asked = true },
@@ -31,7 +28,6 @@ public static partial class SeaCatalog
         new("squall_flyer", Coast, FishRarity.Rare, FishShape.Slim, FishMood.Jumper, 22f, 48f, 0.9f, 0x5A6EC8, 0xE4ECFF, 0xF2D25A) { Pattern = FishPattern.Zigzag, Sky = FishSky.Storm },
         new("pearl_seahorse", Coast, FishRarity.Rare, FishShape.Seahorse, FishMood.Nervous, 9f, 22f, 0.12f, 0xF4DCE8, 0xFFFFFF, 0xD8A0C4) { Pattern = FishPattern.Rings, Extra = FishExtra.Crown, Time = FishTime.Twilight },
 
-        // Arrecife Coral, con caña.
         new("clown_pom", Reef, FishRarity.Common, FishShape.Round, FishMood.Nervous, 8f, 18f, 0.2f, 0xF58A3C, 0xFFF4E4, 0xE05C28) { Pattern = FishPattern.Band, Extra = FishExtra.Pom, Time = FishTime.Day },
         new("coral_snapper", Reef, FishRarity.Common, FishShape.Tall, FishMood.Calm, 25f, 60f, 3.4f, 0xEE6E78, 0xFFE2DE, 0xC0404E) { Pattern = FishPattern.Scales, Cook = true, Asked = true },
         new("bubble_puffer", Reef, FishRarity.Common, FishShape.Puffer, FishMood.Diver, 14f, 36f, 2f, 0x74CDE0, 0xF4FDFF, 0x3E9AB8) { Pattern = FishPattern.Spots, Asked = true },
@@ -41,7 +37,6 @@ public static partial class SeaCatalog
         new("thunder_sole", Reef, FishRarity.Rare, FishShape.Flat, FishMood.Strong, 30f, 75f, 4.6f, 0x6A62B8, 0xE8E4FF, 0xF6DC4E) { Pattern = FishPattern.Zigzag, Sky = FishSky.Storm },
         new("queen_angelfish", Reef, FishRarity.Rare, FishShape.Tall, FishMood.Nervous, 18f, 42f, 1.5f, 0x4C8CE4, 0xFFE88A, 0xF4C23E) { Pattern = FishPattern.Scales, Extra = FishExtra.Crown, Time = FishTime.Day, Sky = FishSky.Clear },
 
-        // Fosa Estrellada, con caña.
         new("glass_fish", Abyss, FishRarity.Common, FishShape.Slim, FishMood.Nervous, 10f, 26f, 0.2f, 0xBFE6F2, 0xFFFFFF, 0x86C2DA) { Extra = FishExtra.Crystal },
         new("ink_squid", Abyss, FishRarity.Common, FishShape.Squid, FishMood.Diver, 25f, 80f, 4f, 0x5C4C92, 0xD6CCF4, 0x3A2E66) { Pattern = FishPattern.Spots, Cook = true, Asked = true },
         new("ghost_eel", Abyss, FishRarity.Common, FishShape.Eel, FishMood.Calm, 40f, 110f, 2.6f, 0xD4DCE8, 0xFFFFFF, 0x9CAAC4) { Pattern = FishPattern.Rings, Time = FishTime.Night },
@@ -51,7 +46,6 @@ public static partial class SeaCatalog
         new("storm_marlin", Abyss, FishRarity.Rare, FishShape.Sword, FishMood.Jumper, 150f, 320f, 210f, 0x35508C, 0xDCE6FA, 0x7FA4F0) { Pattern = FishPattern.Stripes, Sky = FishSky.Storm },
         new("abyss_king", Abyss, FishRarity.Legend, FishShape.Angler, FishMood.Diver, 80f, 190f, 70f, 0x3E2A5C, 0xCBB2F0, 0x8A5CD8) { Pattern = FishPattern.Stars, Extra = FishExtra.Crown, Time = FishTime.Night },
 
-        // Con arpón, de un solo tiro.
         new("silver_barracuda", Coast, FishRarity.Uncommon, FishShape.Slim, FishMood.Nervous, 60f, 150f, 14f, 0xA8B8C8, 0xF8FCFF, 0x6C7E94) { Pattern = FishPattern.Stripes, Hp = 1, Cook = true, Asked = true },
         new("sand_octopus", Coast, FishRarity.Uncommon, FishShape.Octopus, FishMood.Calm, 30f, 90f, 6f, 0xDE8E5E, 0xFFE2C8, 0xB0603A) { Pattern = FishPattern.Spots, Hp = 1, Cook = true, Asked = true },
         new("beach_ray", Coast, FishRarity.Common, FishShape.Manta, FishMood.Calm, 40f, 110f, 12f, 0xCDB088, 0xFBF2E0, 0x9C7E54) { Pattern = FishPattern.Spots, Hp = 1, Asked = true },
@@ -63,7 +57,6 @@ public static partial class SeaCatalog
         new("frilled_eel", Abyss, FishRarity.Common, FishShape.Eel, FishMood.Strong, 90f, 200f, 20f, 0x7A5A6C, 0xE6CCD6, 0xC8485C) { Pattern = FishPattern.Stripes, Hp = 1, Asked = true },
         new("vampire_squid", Abyss, FishRarity.Rare, FishShape.Squid, FishMood.Diver, 40f, 110f, 8f, 0x8C2438, 0xF2B4B8, 0x54101F) { Pattern = FishPattern.Spots, Extra = FishExtra.Flame, Time = FishTime.Night, Hp = 1 },
 
-        // Las grandes: aguantan varios arponazos y embisten.
         new("bandit_shark", Coast, FishRarity.Rare, FishShape.Shark, FishMood.Strong, 180f, 340f, 320f, 0x6E88A8, 0xF4F8FC, 0x4C6484) { Pattern = FishPattern.Half, Hp = 4, Worth = 50 },
         new("titan_crab", Coast, FishRarity.Rare, FishShape.Crab, FishMood.Strong, 120f, 240f, 180f, 0xD05A3C, 0xFFE0C4, 0x8E3222) { Pattern = FishPattern.Spots, Hp = 5, Worth = 58 },
         new("great_sword", Reef, FishRarity.Rare, FishShape.Sword, FishMood.Jumper, 240f, 460f, 540f, 0x3E6EA8, 0xEAF4FF, 0x24487A) { Pattern = FishPattern.Half, Time = FishTime.Day, Hp = 6, Worth = 75 },
@@ -82,18 +75,15 @@ public static partial class SeaCatalog
 
     public static SeaZoneDef Zone(string? id) => Zones.FirstOrDefault(z => z.Id == id) ?? Zones[0];
 
-    /// <summary>Lo que sale con caña, lo que se arponea de un tiro y lo grande.</summary>
     public static IEnumerable<FishDef> Rod(string zone) => Fish.Where(f => f.Zone == zone && f.Hp == 0);
 
     public static IEnumerable<FishDef> Small(string zone) => Fish.Where(f => f.Zone == zone && f.Hp == 1);
 
     public static IEnumerable<FishDef> Big(string zone) => Fish.Where(f => f.Zone == zone && f.Hp > 1);
 
-    /// <summary>Todo lo que vale para cocinar «con pescado».</summary>
     public static readonly FishDef[] Cooked = Fish.Where(f => f.Cook).ToArray();
 }
 
-/// <summary>Unas aguas: nivel de velas que piden y sus colores, arriba y en lo hondo.</summary>
 public sealed record SeaZoneDef(string Id, int Sails, uint Top, uint Deep)
 {
     public string NameKey => "sea.zone." + Id[4..];

@@ -6,10 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Parejas a la hora del té: se enseñan un momento las cartas y luego hay que encontrarlas de dos en dos. Entre los dulces hay
-/// parejas con truco: la lupa enseña todas un instante, el reloj da tiempo y el tomberi cambia dos cartas de sitio.
-/// </summary>
 internal sealed class MemoryGame : SoloGame
 {
     private const float PeekTime = 2.6f;
@@ -72,7 +68,6 @@ internal sealed class MemoryGame : SoloGame
     {
         public required string Face;
 
-        /// <summary>De 0 (boca abajo) a 1 (boca arriba).</summary>
         public float Flip;
         public bool Up;
         public bool Found;
@@ -81,7 +76,6 @@ internal sealed class MemoryGame : SoloGame
         public float Deal;
     }
 
-    /// <summary>Parejas encontradas y fallos, para las pruebas.</summary>
     public (int Found, int Misses) State => (found, misses);
 
     public override string Hint => peek > 0 ? T("memory2.peek") : lens > 0 ? T("memory2.lens") : swapTime >= 0 ? T("memory2.swap") : T("memory2.hint");
@@ -107,8 +101,6 @@ internal sealed class MemoryGame : SoloGame
 
         return all.GetRange(0, n);
     }
-
-    // ---------------- Reglas ----------------
 
     private float CardH => 246f / rows;
 
@@ -207,7 +199,6 @@ internal sealed class MemoryGame : SoloGame
         return -1;
     }
 
-    /// <summary>La primera vez que sale, el tomberi cambia de sitio dos cartas tapadas, a la vista de todos.</summary>
     private void Tomberi()
     {
         if (swapped || cards[first].Face != "@tomberi")
@@ -311,13 +302,10 @@ internal sealed class MemoryGame : SoloGame
             parts.Add(new HudPart(v => Cross(v, 7), misses.ToString()));
     }
 
-    // ---------------- Dibujo ----------------
-
     public override void Draw(Vg v, float t)
     {
         Room(v, t);
 
-        // Los dos anfitriones, a los lados de la mesa.
         var side = Math.Max(30, ((W / 2) - ((cols * (CardSize.X + 8)) / 2)) / 2);
         var chef = pleased > 0 ? GameArt.Cheer(t, 1) : upset > 0 ? GameArt.Glum(t) : GameArt.Idle(t, 3);
         chef.LookX = 0.8f;
@@ -335,7 +323,6 @@ internal sealed class MemoryGame : SoloGame
 
         if (swapTime >= 0)
         {
-            // Las dos que cambian pasan por encima de las demás, una por arriba y otra por abajo.
             var k = swapTime * swapTime * (3 - (2 * swapTime));
             var (a, b) = (Spot(swap.A), Spot(swap.B));
             var side2 = new Vector2(-(b - a).Y, (b - a).X);
@@ -362,7 +349,6 @@ internal sealed class MemoryGame : SoloGame
         var c = cards[i];
         var size = CardSize;
 
-        // Se reparten desde arriba al empezar.
         var deal = Math.Clamp(c.Deal * 3, 0, 1);
         at.Y -= deal * 210;
         var tilt = (c.Shake > 0 ? MathF.Sin(c.Shake * 24) * 0.09f * c.Shake : 0) + (deal * 0.5f);
@@ -380,7 +366,6 @@ internal sealed class MemoryGame : SoloGame
             Front(m, size, c, t);
     }
 
-    /// <summary>El dorso: rojo cereza con cenefa dorada y un pompón.</summary>
     internal static void Back(Vg v, Vector2 size, bool lit = false)
     {
         var (w, h) = (size.X / 2, size.Y / 2);
@@ -394,7 +379,6 @@ internal sealed class MemoryGame : SoloGame
             return;
         }
 
-        // Rombos y esquinas.
         foreach (var sy in stackalloc[] { -1, 1 })
         {
             foreach (var sx in stackalloc[] { -1, 1 })
@@ -449,7 +433,6 @@ internal sealed class MemoryGame : SoloGame
         }
     }
 
-    /// <summary>Salón de té: papel de flores, ventana con jardín, estante con teteras y guirnalda.</summary>
     private void Room(Vg v, float t)
     {
         var sp = GameArt.Spare;
@@ -462,7 +445,6 @@ internal sealed class MemoryGame : SoloGame
                 MogPainter.Blossom(v, (i * 26) + 12, 22 + (j * 34) + (i % 2 * 17), 2.6f, Vg.Col(244, 160, 176, 190), Vg.Col(255, 230, 150), Vg.Col(214, 128, 146, 150));
         }
 
-        // Ventanas a los lados con el cielo y las colinas.
         foreach (var s in stackalloc[] { -1, 1 })
         {
             var x = (w / 2) + (s * ((w / 2) - 40));
@@ -491,7 +473,6 @@ internal sealed class MemoryGame : SoloGame
         GameArt.Planks(v, w, 172, 344, 6, Vg.Col(214, 158, 112));
     }
 
-    /// <summary>La mesa donde están las cartas, con mantel de encaje, tetera y dulces en las esquinas.</summary>
     private void TeaTable(Vg v, float t)
     {
         var half = Math.Min((W / 2) - 14, ((cols * (CardSize.X + 8)) / 2) + 16);

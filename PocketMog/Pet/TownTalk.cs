@@ -8,35 +8,25 @@ using PocketMog.Localization;
 
 namespace PocketMog.Pet;
 
-/// <summary>Una línea de una conversación: quién habla (N: el vecino, M: tu moogle) y qué dice. <paramref name="By"/>: otro vecino que mete baza.</summary>
 public readonly record struct TalkLine(char Who, string Text, string? By = null);
 
-/// <summary>Una opción que se puede elegir y lo que sigue.</summary>
 public sealed record TalkChoice(string Text, TalkLine[] Reply);
 
-/// <summary>Una charla entera.</summary>
 public sealed record TalkScene(string Id, int Hearts, string? When, TalkLine[] Lines, TalkChoice[] Choices);
 
-/// <summary>Todo lo que sabe decir un vecino en un idioma.</summary>
 public sealed class TalkBook
 {
     public Dictionary<string, List<string>> Lines { get; } = new();
 
     public List<TalkScene> Scenes { get; } = new();
 
-    /// <summary>Los capítulos de su historia: «1 inicio», «1 fin»...</summary>
     public Dictionary<string, TalkLine[]> Story { get; } = new();
 
-    /// <summary>Lo que se puede contestar en esas escenas: las decisiones del final y los acertijos (el primero es el bueno).</summary>
     public Dictionary<string, TalkChoice[]> Picks { get; } = new();
 
     public IReadOnlyList<string> Of(string section) => Lines.TryGetValue(section, out var l) ? l : Array.Empty<string>();
 }
 
-/// <summary>
-/// Lee las charlas de los vecinos (Localization/talk/{idioma}/{vecino}.txt, incrustadas en la DLL). «@ sección» abre una sección;
-/// «- » es una frase suelta; «N: » y «M: », lo que dicen el vecino y tu moogle; «? », una opción, seguida de su respuesta.
-/// </summary>
 public static class TownTalk
 {
     private static readonly Dictionary<string, TalkBook> Books = new();
@@ -56,7 +46,6 @@ public static class TownTalk
         }
         catch (Exception)
         {
-            // Un archivo roto no debe dejar sin pueblo.
             book = new TalkBook();
         }
 
@@ -86,13 +75,11 @@ public static class TownTalk
                         when = x[7..];
                 }
 
-                // En los textos la amistad va de 1 a 5; en el juego se reparte entre los diez corazones.
                 hearts = hearts switch { 0 => 0, >= 5 => TownCatalog.MaxHearts, _ => (hearts * 2) - 1 };
                 book.Scenes.Add(new TalkScene(p[1], hearts, when, lines.ToArray(), choices.Select(c => new TalkChoice(c.Text, c.Reply.ToArray())).ToArray()));
             }
             else if (head.StartsWith("historia ", StringComparison.Ordinal) || head.StartsWith("caso ", StringComparison.Ordinal))
             {
-                // Los casos guardan su nombre entero: «caso 0 inicio».
                 var key = head.StartsWith("caso ", StringComparison.Ordinal) ? head : head[9..].Trim();
                 if (choices.Count > 0)
                     book.Picks[key] = choices.Select(c => new TalkChoice(c.Text, c.Reply.ToArray())).ToArray();
@@ -143,7 +130,6 @@ public static class TownTalk
         return book;
     }
 
-    /// <summary>Dónde acaba el nombre de quien habla: «N:», «M:» o el de un vecino («pukla:»).</summary>
     private static int? Speaker(string s)
     {
         var cut = s.IndexOf(':');
@@ -153,7 +139,6 @@ public static class TownTalk
     private static readonly Random Rng = new();
     private static readonly Dictionary<string, List<int>> Recent = new();
 
-    /// <summary>Una frase de esa sección, sin repetir las últimas.</summary>
     public static string Pick(string neighbor, params string[] sections)
     {
         var book = Book(neighbor);
@@ -172,7 +157,6 @@ public static class TownTalk
         return list[k];
     }
 
-    /// <summary>Lo que se puede contar ahora: por corazones, hora, tiempo, estación y sitios abiertos.</summary>
     public static bool Fits(TalkScene s, int hearts, bool night, bool rain, Season season, ICollection<string>? works = null)
         => hearts >= s.Hearts && s.When switch
         {
@@ -185,14 +169,12 @@ public static class TownTalk
             "otono" => season == Season.Autumn,
             "invierno" => season == Season.Winter,
 
-            // Sitios que hay que abrir antes: nadie habla de lo que aún no existe.
             "termas" => works != null && works.Contains(RestCatalog.Spring),
             "playa" => works != null && works.Contains("bridge"),
             "colina" => works != null && works.Contains("stairs"),
             _ => true,
         };
 
-    /// <summary>Una charla que toque ahora; mejor si aún no la ha oído.</summary>
     public static TalkScene? Scene(string neighbor, ICollection<string> heard, int hearts, bool night, bool rain, Season season, ICollection<string>? works = null)
     {
         var fit = Book(neighbor).Scenes.Where(s => Fits(s, hearts, night, rain, season, works)).ToList();
@@ -201,7 +183,6 @@ public static class TownTalk
         var fresh = fit.Where(s => !heard.Contains(neighbor + ":" + s.Id)).ToList();
         if (fresh.Count > 0)
         {
-            // Primero las que solo salen a ratos, y entre las demás, las de más confianza tienen algo más de papeletas.
             var rare = fresh.Where(s => s.When != null).ToList();
             if (rare.Count > 0 && Rng.NextDouble() < 0.5)
                 return rare[Rng.Next(rare.Count)];

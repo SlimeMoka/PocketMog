@@ -7,22 +7,18 @@ using Dalamud.Interface.Utility.Raii;
 
 namespace PocketMog.UI;
 
-/// <summary>Una ficha de <see cref="UiKit.TileTabs"/>: icono, nombre, color de su grupo, globo con número (0 = sin globo) y texto al pasar el ratón. <see cref="Old"/>: nombre en el estilo clásico, si es otro. <see cref="Split"/>: empieza grupo (una rayita la separa de la anterior).</summary>
 public readonly record struct TileTab(FontAwesomeIcon Icon, string Label, uint Accent, int Badge = 0, string? Tip = null, bool Glow = false, string? Old = null, bool Split = false);
 
 public static partial class UiKit
 {
-    /// <summary>Colores de las fichas cuando la barra no los elige: uno por pestaña, en este orden.</summary>
     private static readonly uint[] TilePalette =
     {
         Vg.Col(110, 190, 90), Vg.Col(115, 160, 240), Vg.Col(230, 130, 175), Vg.Col(90, 200, 190),
         Vg.Col(240, 145, 60), Vg.Col(225, 185, 80), Vg.Col(170, 130, 235), Vg.Col(235, 110, 100),
     };
 
-    /// <summary>Color de siempre de la ficha número <paramref name="i"/>.</summary>
     public static uint TileColor(int i) => TilePalette[i % TilePalette.Length];
 
-    /// <summary>Con menos filas no se puede, pero sí repartirlas: así no queda una fila llena y otra con una sola pestaña.</summary>
     public static List<(int From, int To)> BalancedRows(IReadOnlyList<float> widths, float gap, float inner, IReadOnlyList<TileTab>? groups = null)
     {
         List<(int From, int To)> Fill(float limit)
@@ -53,7 +49,6 @@ public static partial class UiKit
         if (best.Count == 1)
             return best;
 
-        // Si saliendo las mismas filas se puede cortar entre grupos, mejor: cada grupo queda junto.
         if (groups != null)
         {
             var byGroup = new List<(int From, int To)>();
@@ -85,7 +80,6 @@ public static partial class UiKit
                 return byGroup;
         }
 
-        // El ancho más pequeño con el que siguen saliendo las mismas filas es el reparto más igualado.
         float low = 0, high = inner;
         for (var k = 0; k < 14; k++)
         {
@@ -108,12 +102,6 @@ public static partial class UiKit
         return best;
     }
 
-    /// <summary>
-    /// Barra de pestañas del plugin: fichas sobre panel de madera, cada pestaña con su color.
-    /// </summary>
-    /// <param name="glow">Pestaña que brilla para llamar la atención (por ejemplo, premios sin recoger); -1 ninguna.</param>
-    /// <param name="tips">Explicación de cada pestaña al pasar el ratón.</param>
-    /// <param name="sub">Pestañas de dentro de un menú: más bajas, con el nombre al lado del icono.</param>
     public static int PillTabs(string id, IReadOnlyList<(FontAwesomeIcon Icon, string Label)> tabs, int selected, int glow = -1, IReadOnlyList<string>? tips = null, bool sub = true)
     {
         var tiles = new TileTab[tabs.Count];
@@ -122,11 +110,6 @@ public static partial class UiKit
         return TileTabs(id, tiles, selected, sub);
     }
 
-    /// <summary>
-    /// Pestañas en fichas sobre un panel de madera: el icono en un círculo del color de su grupo y el nombre debajo.
-    /// Las fichas se reparten a lo ancho. Si no caben en una fila, se igualan las filas y, si así ocupan menos, el nombre pasa
-    /// al lado del icono (nunca se quita). Devuelve el índice elegido.
-    /// </summary>
     public static int TileTabs(string id, IReadOnlyList<TileTab> tabs, int selected, bool sub = true)
     {
         if (Classic)
@@ -142,13 +125,11 @@ public static partial class UiKit
         var avail = Math.Max(120 * S, ImGui.GetContentRegionAvail().X);
         var inner = avail - (pad * 2);
 
-        // Anchos mínimos y filas.
         var widths = new float[tabs.Count];
         for (var i = 0; i < tabs.Count; i++)
             widths[i] = Math.Max(ImGui.CalcTextSize(tabs[i].Label).X, circle * 2) + (16 * S);
         var rows = BalancedRows(widths, gap, inner, tabs);
 
-        // Dentro de un menú, o en una ventana estrecha si así la barra ocupa menos alto: fichas bajas con el nombre al lado del icono.
         var beside = false;
         if (sub || rows.Count > 1)
         {
@@ -168,7 +149,6 @@ public static partial class UiKit
             }
         }
 
-        // Panel de madera con tablones.
         var arrow = 6 * S;
         var size = new Vector2(avail, (pad * 2) + (rows.Count * h) + ((rows.Count - 1) * gap));
         var veilFrom = dl.VtxBuffer.Size;
@@ -187,7 +167,6 @@ public static partial class UiKit
             var sum = 0f;
             for (var i = a; i < b; i++)
                 sum += widths[i];
-            // Se estiran para llenar la fila, sin pasarse: en ventanas muy anchas quedan centradas.
             var spare = Math.Max(0, inner - sum - ((b - a - 1) * gap));
             var extra = Math.Min(spare / (b - a), 110 * S);
             var x = start.X + pad + ((spare - (extra * (b - a))) / 2);
@@ -207,7 +186,6 @@ public static partial class UiKit
                 var p0 = pos + new Vector2(0, lift);
                 var p1 = p0 + new Vector2(w, h);
 
-                // Brillo dorado que late (premios sin recoger), con la ficha elegida o no.
                 if (tab.Glow)
                 {
                     var pulse = 0.5f + (0.5f * MathF.Sin(t * 5));
@@ -229,7 +207,6 @@ public static partial class UiKit
                     Plate(dl, p0, p1, hovered ? Vg.Col(140, 97, 60) : BeamColor, (uint)i + 5, hovered ? tab.Accent : 0, hovered ? 1.6f : 1.2f, 8, 0.8f);
                 }
 
-                // Círculo del icono, del color de su grupo.
                 var ls = ImGui.CalcTextSize(tab.Label);
                 var c = beside
                     ? new Vector2(p0.X + ((w - ls.X - (circle * 2) - (5 * S)) / 2) + circle, p0.Y + (h / 2))
@@ -239,7 +216,6 @@ public static partial class UiKit
                 var labelAt = beside ? new Vector2(c.X + circle + (5 * S), c.Y - (ls.Y / 2)) : new Vector2(p0.X + ((w - ls.X) / 2), c.Y + circle + (5 * S));
                 dl.AddText(labelAt, on ? ChosenText : Vg.Col(244, 232, 212), tab.Label);
 
-                // Globo rojo con el número (late un poco para que se vea).
                 if (tab.Glow && tab.Badge == 0)
                 {
                     var dot = new Vector2(c.X + circle - (1 * S), c.Y - circle + (3 * S));
@@ -252,7 +228,6 @@ public static partial class UiKit
                     var txt = tab.Badge > 99 ? "99+" : tab.Badge.ToString();
                     var ts = ImGui.CalcTextSize(txt) * 0.85f;
                     var br = Math.Max(8 * S, (ts.X / 2) + (4 * S)) + (MathF.Sin(t * 4) * 0.6f * S);
-                    // Con el nombre al lado, el globo va en la esquina de la ficha: no tapa ni el icono ni el nombre.
                     var bc = beside ? new Vector2(p1.X - (br * 0.6f), p0.Y + (4 * S)) : new Vector2(c.X + circle - (1 * S), c.Y - circle + (3 * S));
                     Bubble(dl, bc, br);
                     dl.AddText(ImGui.GetFont(), ImGui.GetFontSize() * 0.85f, bc - (ts / 2), Vg.Col(255, 255, 255), txt);
@@ -271,12 +246,6 @@ public static partial class UiKit
         return selected;
     }
 
-    /// <summary>
-    /// Título de la pantalla con una línea que dice para qué sirve. Si acaba de pasar algo (<paramref name="message"/>), la línea lo cuenta
-    /// en el mismo sitio, sin mover lo de debajo. En ventanas estrechas la línea baja debajo del título.
-    /// </summary>
-    /// <param name="help">Botón de la derecha que enseña o guarda las explicaciones de esta pantalla (nulo = sin botón).</param>
-    /// <returns>Si se ha pulsado el botón de ayuda.</returns>
     public static bool PageTitle(FontAwesomeIcon icon, uint accent, string title, string hint, string? message, string? help = null, bool helpOpen = false)
     {
         var dl = ImGui.GetWindowDrawList();
@@ -311,7 +280,6 @@ public static partial class UiKit
         var y = top;
         if (avail - x < ImGui.CalcTextSize(hint).X)
         {
-            // Debajo del título y del botón de ayuda: así tiene todo el ancho.
             x = titleX;
             y = help != null ? Math.Max(top + line + (3 * S), ImGui.GetFrameHeight() + (2 * S)) : top + line + (3 * S);
             avail = full;

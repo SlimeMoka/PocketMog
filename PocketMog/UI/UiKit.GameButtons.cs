@@ -5,26 +5,18 @@ using Dalamud.Interface;
 
 namespace PocketMog.UI;
 
-/// <summary>Los botones grandes de debajo de los minijuegos y el velo que protege el resto de la ventana mientras se juega.</summary>
 public static partial class UiKit
 {
-    /// <summary>Alto de los botones de debajo de la escena.</summary>
     public static float GameButtonHeight => Math.Max(36 * S, ImGui.GetFrameHeight() * 1.4f);
 
     public static uint ExitColor => Classic ? Vg.Col(132, 62, 66) : Vg.Col(146, 58, 44);
 
     public static uint AgainColor => Classic ? Vg.Col(70, 124, 96) : Vg.Col(88, 134, 62);
 
-    /// <summary>Botón que no es ni de salir ni de seguir.</summary>
     public static uint PlainColor => Classic ? Vg.Col(78, 88, 112) : Vg.Col(112, 82, 58);
 
-    /// <summary>Botones en fila: con lo que diga aquí el más largo se mide la letra de todos, para que sea igual.</summary>
     public static string[] GameRow { get; set; } = Array.Empty<string>();
 
-    /// <summary>
-    /// Botón grande: tabla (o losa) con doble marco, clavos en las esquinas y el icono en un medallón. <paramref name="calls"/> lo hace latir
-    /// para llamar la atención y con <paramref name="enabled"/> a false se queda gris y no responde.
-    /// </summary>
     public static bool GameButton(string id, FontAwesomeIcon icon, string label, uint color, Vector2 size, bool calls = false, bool enabled = true, string? tip = null)
     {
         var pos = ImGui.GetCursorScreenPos();
@@ -47,7 +39,6 @@ public static partial class UiKit
 
         if (calls && enabled)
         {
-            // Halo que late despacio.
             var k = 0.5f + (0.5f * MathF.Sin((float)ImGui.GetTime() * 3.4f));
             for (var i = 3; i > 0; i--)
                 dl.AddRect(a - new Vector2(i * S), b + new Vector2(i * S), Vg.WithAlpha(gold, (0.1f + (0.16f * k)) * (1.3f - (i * 0.3f))), (round + i) * S, ImDrawFlags.None, 1.6f * S);
@@ -63,7 +54,6 @@ public static partial class UiKit
         if (Classic && !bare)
             MossCorner(dl, new Vector2(a.X, b.Y - (2 * S)), 1, 5, 0.6f);
 
-        // El medallón asoma un poco por el lado, como un broche.
         var r = size.Y * (bare ? 0.36f : 0.4f);
         var c = new Vector2(bare ? (a.X + b.X) / 2 : a.X + (size.Y * 0.56f), (a.Y + b.Y) / 2);
         Enamel(dl, c, r, hovered ? Vg.Lighten(fill, 0.12f) : fill, 2.4f * S, enabled ? 1 : 0.3f);
@@ -73,7 +63,6 @@ public static partial class UiKit
         if (bare)
             return clicked;
 
-        // El texto, centrado en lo que queda; si no cabe, encoge.
         var x0 = c.X + r + (5 * S);
         var room = b.X - (18 * S) - x0;
         var px = ImGui.GetFontSize() * 1.15f;
@@ -93,10 +82,6 @@ public static partial class UiKit
         return clicked;
     }
 
-    /// <summary>
-    /// Velo sobre un trozo de la ventana que no deja pasar ni los clics ni la rueda. Devuelve true si se ha pulsado encima.
-    /// Hay que llamarlo después de dibujar lo que tapa.
-    /// </summary>
     public static bool Shield(string id, Vector2 a, Vector2 b, string? title = null, string? text = null, float shake = 0)
     {
         var size = b - a;

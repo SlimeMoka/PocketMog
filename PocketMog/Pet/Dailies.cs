@@ -4,7 +4,6 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Tipo de contenido terminado (para dar más o menos nueces).</summary>
 public enum DutyKind
 {
     Other,
@@ -18,78 +17,56 @@ public enum DutyKind
     DeepDungeon,
 }
 
-/// <summary>Una tarea diaria sencilla del moogle: hacer algo N veces hoy.</summary>
-/// <remarks>Las tareas <c>Rare</c> solo entran en el sorteo algunos días (ver <see cref="DailyCatalog.RareChance"/>).</remarks>
-/// <remarks>Las tareas <c>Retired</c> ya no salen en el sorteo; siguen aquí para que las de hoy de quien actualiza se puedan terminar.</remarks>
 public sealed record DailyTaskDef(string Id, Func<SaveData, double> Counter, int Goal, int Nuts, int Stamps = 1, bool Rare = false, bool Retired = false)
 {
-    /// <summary>Solo sale en el sorteo si se cumple (por ejemplo, las de aventura cuando ya puede irse de aventura).</summary>
     public Func<SaveData, bool>? Needs { get; init; }
 }
 
-/// <summary>Las tareas de hoy y su progreso (se reinician con el reinicio diario del juego).</summary>
 public sealed class DailyData
 {
-    /// <summary>Día de juego de estas tareas (cambia a las 15:00 UTC, como las diarias del juego).</summary>
     public string? Day { get; set; }
 
     public List<string> Tasks { get; set; } = new();
 
-    /// <summary>Cuánto llevaba cada contador al empezar el día (el progreso es lo de hoy).</summary>
     public Dictionary<string, double> Baseline { get; set; } = new();
 
     public HashSet<string> Claimed { get; set; } = new();
 
     public bool BonusClaimed { get; set; }
 
-    /// <summary>Tipos de contenido ya hechos hoy (el primero de cada tipo paga doble).</summary>
     public HashSet<DutyKind> DutiesToday { get; set; } = new();
 
-    /// <summary>Misiones diarias del juego (tribus, sociedades aliadas...) ya pagadas hoy.</summary>
     public HashSet<uint> QuestsToday { get; set; } = new();
 
-    /// <summary>Día de juego de <see cref="QuestsToday"/>.</summary>
     public string? QuestDay { get; set; }
 
-    /// <summary>Ruletas diarias ya completadas hoy (según el buscador de grupos del juego).</summary>
     public HashSet<byte> RoulettesToday { get; set; } = new();
 
-    /// <summary>Día de juego de <see cref="RoulettesToday"/>.</summary>
     public string? RouletteDay { get; set; }
 
-    /// <summary>Partidas a minijuegos (solo) jugadas hoy: a partir de la 11.ª pagan menos.</summary>
     public int GamesToday { get; set; }
 
-    /// <summary>Día de juego de <see cref="GamesToday"/>.</summary>
     public string? GamesDay { get; set; }
 }
 
 public static class DailyCatalog
 {
-    /// <summary>Tareas que se sortean cada día.</summary>
     public const int PerDay = 4;
 
-    /// <summary>Probabilidad de que una tarea poco frecuente (como la Frontline) entre en el sorteo de un día.</summary>
     public const double RareChance = 0.3;
 
-    /// <summary>Diarias de contenido: solo sale una de ellas cada día.</summary>
     public static readonly HashSet<string> ContentTasks = new() { "dungeon", "trial", "raid" };
 
-    /// <summary>Diarias de aventura: como mucho una al día.</summary>
     public static readonly HashSet<string> AdventureTasks = new() { "adv_trip", "adv_wins", "adv_answer" };
 
-    /// <summary>Ya puede irse de aventura (desde niño).</summary>
     private static bool CanAdventure(SaveData d) => d.Pet.Created && d.Pet.Stage is not (Stage.Egg or Stage.Baby);
 
-    /// <summary>Premio extra por terminar todas las de hoy.</summary>
     public const int BonusNuts = 60;
 
     public const int BonusStamps = 2;
 
-    /// <summary>Nueces por cada misión diaria del juego.</summary>
     public const int QuestNuts = 3;
 
-    /// <summary>Nueces extra por cada ruleta diaria completada (además de las del contenido).</summary>
     public const int RouletteNuts = 25;
 
     public static readonly DailyTaskDef[] Tasks =
@@ -118,7 +95,6 @@ public static class DailyCatalog
 
     public static DailyTaskDef? Get(string id) => Tasks.FirstOrDefault(t => t.Id == id);
 
-    /// <summary>Nueces por terminar un contenido de ese tipo.</summary>
     public static int DutyNuts(DutyKind kind) => kind switch
     {
         DutyKind.Guildhest => 5,
@@ -132,10 +108,8 @@ public static class DailyCatalog
         _ => 6,
     };
 
-    /// <summary>Día de juego: cambia con el reinicio diario de FFXIV (15:00 UTC).</summary>
     public static string GameDay(DateTime utc) => utc.AddHours(-15).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
 
-    /// <summary>Lo que falta para el próximo reinicio diario.</summary>
     public static TimeSpan UntilReset(DateTime utc)
     {
         var next = utc.Date.AddHours(15);
@@ -145,7 +119,6 @@ public static class DailyCatalog
     }
 }
 
-/// <summary>Las tareas diarias, la moneda especial (sellos kupo) y los premios por contenido.</summary>
 public sealed class DailySim
 {
     private readonly PetSim sim;
@@ -154,7 +127,6 @@ public sealed class DailySim
 
     public DailyData Data => sim.Profile.Daily;
 
-    /// <summary>Si ha cambiado el día de juego, sortea tareas nuevas y apunta desde dónde se cuenta.</summary>
     public void EnsureToday(DateTime utc)
     {
         var day = DailyCatalog.GameDay(utc);
@@ -166,7 +138,6 @@ public sealed class DailySim
         Data.DutiesToday.Clear();
         var rng = new Random(day.GetHashCode() ^ sim.Pet.Name.Length);
         var pool = DailyCatalog.Tasks.Where(t => !t.Retired && (t.Needs?.Invoke(sim.Data) ?? true) && (!t.Rare || rng.NextDouble() < DailyCatalog.RareChance)).ToList();
-        // Como mucho una de contenido (mazmorra, trial o raid) al día, para que no se lleven el día entero.
         var picked = new List<string>();
         foreach (var t in pool.OrderBy(_ => rng.Next()))
         {
@@ -191,12 +162,10 @@ public sealed class DailySim
 
     public bool CanClaim(DailyTaskDef task) => Done(task) && !Data.Claimed.Contains(task.Id);
 
-    /// <summary>Hay alguna tarea hecha con el premio sin recoger (la pestaña Diarias brilla).</summary>
     public bool AnyToClaim => Data.Tasks.Select(DailyCatalog.Get).OfType<DailyTaskDef>().Any(CanClaim);
 
     public bool AllClaimed => Data.Tasks.Count > 0 && Data.Tasks.All(Data.Claimed.Contains);
 
-    /// <summary>Recoge el premio de una tarea. Al recoger la última, llega también el premio extra.</summary>
     public bool Claim(string id)
     {
         if (DailyCatalog.Get(id) is not { } task || !Data.Tasks.Contains(id) || !CanClaim(task))
@@ -225,7 +194,6 @@ public sealed class DailySim
         return true;
     }
 
-    /// <summary>Contenido terminado: nueces según el tipo, el doble si es el primero de ese tipo hoy.</summary>
     public (int Nuts, bool FirstToday) DutyCompleted(DutyKind kind, DateTime utc)
     {
         EnsureToday(utc);
@@ -241,11 +209,6 @@ public sealed class DailySim
         return (nuts, first);
     }
 
-    /// <summary>
-    /// Misiones diarias del juego terminadas (las que lista el juego como completadas hoy).
-    /// La primera vez de cada día solo se apuntan, sin pagar, para no cobrar las de antes de instalar o de ayer.
-    /// Devuelve cuántas nuevas se han pagado.
-    /// </summary>
     public int DailyQuestsDone(IEnumerable<uint> completed, DateTime utc)
     {
         var day = DailyCatalog.GameDay(utc);
@@ -272,10 +235,6 @@ public sealed class DailySim
 
         return count;
     }
-    /// <summary>
-    /// Ruletas diarias completadas (las que el juego marca como hechas hoy). La primera vez de cada día solo se apuntan.
-    /// Devuelve las nuevas.
-    /// </summary>
     public List<byte> RoulettesDone(IEnumerable<byte> completed, DateTime utc)
     {
         var day = DailyCatalog.GameDay(utc);

@@ -32,15 +32,9 @@ public enum Anim
     Laugh,
     Surprised,
 
-    /// <summary>Imita un emote del juego (ver <see cref="EmoteMoves"/>).</summary>
     Emote,
 }
 
-/// <summary>
-/// Decide qué hace el moogle en cada momento: acciones (comer, jugar...), estados (dormido,
-/// enfermo, triste) y, si no hace nada, pequeñas rutinas según su personalidad. También
-/// lleva las partículas (corazones, zetas, notas, burbujas...).
-/// </summary>
 public sealed class MogAnimator
 {
     private readonly Random rng = new();
@@ -54,37 +48,29 @@ public sealed class MogAnimator
 
     public Anim Current { get; private set; } = Anim.Idle;
 
-    /// <summary>Comida o juguete que se dibuja durante la acción.</summary>
     public string? Item { get; private set; }
 
-    /// <summary>Por dónde anda en la casa.</summary>
     public RoomWalker Walker { get; } = new();
 
-    /// <summary>Cuántas cosas ha empezado a hacer (para saber si le han interrumpido).</summary>
     public int Plays { get; private set; }
 
     public bool Walking { get; private set; }
 
     public bool AllowWander { get; set; } = true;
 
-    /// <summary>Otro (el huerto) lo mueve: anda y mira hacia este lado (-1 o 1). 0 = quieto.</summary>
     public float ExternalWalk { get; set; }
 
     private readonly Gait outside = new();
 
-    /// <summary>Está ocupado con otra cosa (trabajando en el huerto): no hace sus rutinas.</summary>
     public bool Hold { get; set; }
 
     public MogPose Pose;
 
-    /// <summary>El gesto que está haciendo, si es uno de los escritos.</summary>
     private EmoteScript? script;
 
-    /// <summary>La postura desde la que pasa, sin saltos, a la nueva.</summary>
     private MogPose from;
     private float fromAt = -9;
 
-    /// <summary>Repite el emote mientras tu personaje lo siga haciendo.</summary>
     public bool Looping => Current == Anim.Emote && script is { Loops: true };
 
     private float T => Time - actionStart;
@@ -103,7 +89,6 @@ public sealed class MogAnimator
         Blend();
     }
 
-    /// <summary>Hace un emote del juego. Los que se repiten siguen hasta <see cref="StopEmote"/>.</summary>
     public bool PlayEmote(string name)
     {
         if (EmoteMoves.Find(name) is not { } move)
@@ -113,7 +98,6 @@ public sealed class MogAnimator
         return true;
     }
 
-    /// <summary>Tu personaje ha parado: el moogle también.</summary>
     public void StopEmote()
     {
         if (Current != Anim.Emote)
@@ -155,7 +139,6 @@ public sealed class MogAnimator
         _ => null,
     };
 
-    /// <summary>Traduce lo que pasa en la simulación a una animación.</summary>
     public void OnEvent(PetEvent e)
     {
         switch (e.Kind)
@@ -217,7 +200,6 @@ public sealed class MogAnimator
         }
     }
 
-    /// <summary>Avanza la animación. <paramref name="afk"/>: el jugador está ausente.</summary>
     public void Update(float dt, PetData pet, bool afk)
     {
         Time += dt;
@@ -244,7 +226,6 @@ public sealed class MogAnimator
         if (ease < 1)
             Pose = MogPose.Mix(from, Pose, ease * ease * (3 - (2 * ease)));
 
-        // Partículas continuas.
         spawnTimer -= dt;
         if (spawnTimer <= 0)
         {
@@ -264,7 +245,6 @@ public sealed class MogAnimator
 
     private void ChooseIdle(float dt, PetData pet, bool afk)
     {
-        // Pasear por la habitación.
         if (AllowWander && !pet.Sick)
         {
             Walker.Gait.Size = MogPainter.SizeOf(pet.Stage);
@@ -283,7 +263,6 @@ public sealed class MogAnimator
             return;
         nextIdle = 4 + (float)(rng.NextDouble() * 5);
 
-        // Se ha parado delante de un mueble: lo mira con calma.
         if (AllowWander && Walker.TakeCurious() && !afk && !pet.Sick && pet.Happiness >= 25 && pet.Energy >= 25)
         {
             PlayEmote(new[] { "think", "examineself", "lookout", "@hop" }[rng.Next(4)]);
@@ -299,7 +278,6 @@ public sealed class MogAnimator
         if (pet.Sick || pet.Happiness < 25)
             return;
 
-        // La mitad de las veces, un gesto propio de su personalidad.
         if (rng.Next(2) == 0)
         {
             var habits = pet.Personality switch
@@ -315,7 +293,6 @@ public sealed class MogAnimator
                 return;
         }
 
-        // Rutinas según su personalidad: cada una tiene sus favoritas.
         var options = pet.Personality switch
         {
             Personality.Sleepy => new[] { Anim.Yawn, Anim.Yawn, Anim.LookAround, Anim.Hop },
@@ -356,7 +333,6 @@ public sealed class MogAnimator
             if (p.Eyes == Eyes.Open && Blinking(t))
                 p.Eyes = Eyes.Closed;
 
-            // Con otro moogle, se vuelve hacia él.
             if (AllowWander && Walker.Guided)
                 p.LookX = Walker.Face;
             return p;
@@ -370,14 +346,12 @@ public sealed class MogAnimator
         return outside.Pose(still, pet);
     }
 
-    /// <summary>Un parpadeo cada pocos segundos, y a veces dos seguidos.</summary>
     internal static bool Blinking(float t)
     {
         var k = t % 3.7f;
         return k < 0.12f || ((int)(t / 3.7f) % 3 == 1 && k is > 0.26f and < 0.37f);
     }
 
-    /// <summary>De pie y sin hacer nada: respira, cambia el peso de pie, ladea la cabeza y mira alrededor. Se le nota lo que le pasa.</summary>
     internal static MogPose Standing(float t, PetData pet, bool afk)
     {
         var p = MogPose.Neutral;
@@ -393,7 +367,6 @@ public sealed class MogAnimator
         p.Wing = (MathF.Sin(t * 3) * 0.13f) + (t % 7 < 0.9f ? MathF.Sin(t * 26) * 0.35f : 0);
         p.Sway = MathF.Sin(t * 1.6f) * 0.25f;
 
-        // De vez en cuando echa una mirada a un lado.
         var look = t % 9;
         if (look is > 5 and < 7)
         {
@@ -426,13 +399,11 @@ public sealed class MogAnimator
             p.Sway = 0.7f + (MathF.Sin(t) * 0.1f);
             p.Wing = -0.3f;
 
-            // Da pataditas al suelo.
             if (t % 6 < 1.6f)
                 p.FootR = new Vector2(MathF.Sin(t * 8) * 2, -1);
         }
         else if (pet.Hunger < 30)
         {
-            // Se agarra la tripa, que ruge cada pocos segundos.
             p.Eyes = Eyes.Sad;
             p.Mouth = Mouth.Open;
             p.HandL = new Vector2(-7, -19);
@@ -449,7 +420,6 @@ public sealed class MogAnimator
         }
         else if (afk || pet.Energy < 20)
         {
-            // Cabezadas: se le cae la cabeza y se despierta de golpe.
             var nod = t % 4f;
             var k = nod < 2.6f ? nod / 2.6f : Math.Max(0, 1 - ((nod - 2.6f) / 0.16f));
             p.Eyes = nod is > 2.6f and < 3.1f ? Eyes.Wide : k > 0.6f ? Eyes.Closed : Eyes.Half;
@@ -463,7 +433,6 @@ public sealed class MogAnimator
         }
         else if (pet.Hygiene < 35)
         {
-            // Le pica: se rasca.
             p.Mouth = Mouth.Wavy;
             p.Sway = MathF.Sin(t * 5) * 0.15f;
             if (t % 5 < 2)
@@ -487,7 +456,6 @@ public sealed class MogAnimator
         outside.Stop();
     }
 
-    /// <summary>De pie mirando hacia un lado: mueve los ojos y ladea un poco la cabeza.</summary>
     internal static MogPose Gaze(MogPose p, float face)
     {
         if (MathF.Abs(face) < 0.02f)
@@ -497,7 +465,6 @@ public sealed class MogAnimator
         return p;
     }
 
-    /// <summary>Dormido: sentadito, con la cabeza ladeada, respirando hondo.</summary>
     internal static MogPose Asleep(float t)
     {
         var p = MogPose.Neutral;
@@ -519,7 +486,6 @@ public sealed class MogAnimator
         return p;
     }
 
-    /// <summary>Come en tres bocados: se la acerca, muerde y mastica con gusto. <see cref="Eaten"/> dice cuánto queda.</summary>
     private MogPose Eating(PetData pet)
     {
         var p = MogPose.Neutral;
@@ -531,7 +497,6 @@ public sealed class MogAnimator
         p.Wing = MathF.Sin(T * 5) * 0.2f;
         if (bite >= 3)
         {
-            // Se acabó: se relame.
             p.Eyes = Eyes.Happy;
             p.Mouth = Mouth.Tongue;
             p.Blush = 1.5f;
@@ -565,7 +530,6 @@ public sealed class MogAnimator
         return p;
     }
 
-    /// <summary>Lo que queda de la comida (de 1 a 0), bocado a bocado.</summary>
     private float Eaten
     {
         get
@@ -575,12 +539,8 @@ public sealed class MogAnimator
         }
     }
 
-    // ---------------- Efectos ----------------
-
-    /// <summary>Tiene algo en las manos (comida o un juguete): los accesorios de mano se guardan mientras tanto.</summary>
     public bool HandsFull => Current is Anim.Eat or Anim.Play && Item != null;
 
-    /// <summary>Lo que lleva en las manos y las partículas. <paramref name="vg"/> con origen en los pies del moogle.</summary>
     public void DrawEffects(Vg vg, PetData pet, MogLook? look = null)
     {
         var height = MogPainter.HeightOf(pet.Stage);
@@ -595,7 +555,6 @@ public sealed class MogAnimator
 
         if (Current == Anim.Eat && Item != null)
         {
-            // La comida, en la mano: con cada bocado queda menos.
             var hand = look is { } l ? MogPainter.HandsAt(l, Pose) : (Left: Vector2.Zero, Right: new Vector2(24 * size, -(height * 0.42f) + lift), R: 6 * size);
             var left = Eaten;
             if (left > 0)
@@ -668,17 +627,12 @@ public sealed class MogAnimator
     }
 
 
-    /// <summary>
-    /// Lo que necesita se ve sin que lo diga: moscas y olor si está sucio, tripa que ruge si tiene hambre,
-    /// gotas de sudor y mareo si está malito, y cabezadas con «z» si se cae de sueño.
-    /// </summary>
     private void DrawNeeds(Vg vg, PetData pet, float height, float size, float lift)
     {
         var t = Time;
         var headY = (-height * 0.72f) + lift;
         var bellyY = (-height * 0.28f) + lift;
 
-        // Sucio: moscas que dan vueltas, rayitas de olor y manchitas.
         if (pet.Hygiene < 35)
         {
             var dirt = Math.Clamp((35 - pet.Hygiene) / 35f, 0.3f, 1f);
@@ -708,7 +662,6 @@ public sealed class MogAnimator
             vg.Ellipse(-14 * size, headY + (8 * size), 2.4f, 1.6f, spot);
         }
 
-        // Hambre: la tripa ruge cada pocos segundos.
         if (pet.Hunger < 30)
         {
             var phase = t % 3.2f;
@@ -725,7 +678,6 @@ public sealed class MogAnimator
             }
         }
 
-        // Malito: gotitas de sudor y un remolino de mareo sobre la cabeza.
         if (pet.Sick)
         {
             var drop = (t * 0.8f) % 1f;
@@ -738,7 +690,6 @@ public sealed class MogAnimator
             }
         }
 
-        // Muerto de sueño (despierto): da cabezadas y se le escapa alguna «z».
         if (pet.Energy < 20 && Current == Anim.Idle && (t % 5f) < 0.05f)
             particles.Add(new Particle(ParticleKind.Z, new Vector2(16, -height * 0.85f), new Vector2(8, -14), 1.8f));
     }

@@ -11,10 +11,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Modo reducido: una ventanita sin bordes con el moogle en pequeño para ver qué hace sin que
-/// moleste. Clic = caricia, doble clic = ventana grande, clic derecho = menú rápido.
-/// </summary>
 public sealed class MiniWindow : Window
 {
     private readonly Plugin plugin;
@@ -49,7 +45,6 @@ public sealed class MiniWindow : Window
 
     public override void PreDraw()
     {
-        // Dalamud ya multiplica Size por la escala global: aquí solo va el tamaño elegido en Ajustes.
         var height = (Config.MiniShowRoom ? 180 : 158) + (Config.MiniShowBars ? 18 : 0);
         Size = new Vector2((Config.MiniShowRoom ? 185 : 165) * Config.MiniScale, height * Config.MiniScale);
         SizeCondition = ImGuiCond.Always;
@@ -69,27 +64,22 @@ public sealed class MiniWindow : Window
 
     public override void PostDraw() => ImGui.PopStyleVar(2);
 
-    /// <summary>Zoom con la rueda del ratón sobre la ventana pequeña.</summary>
     private readonly SceneZoom zoom = new() { ShowControls = false };
 
-    /// <summary>Alto de la franja de abajo por la que se arrastra la ventana (sin el margen).</summary>
     private float GrabStrip(float scale) => (Config.MiniShowBars ? 16 : 8) * scale;
 
-    /// <summary>Alto que tuvo el cartel la última vez (para saber si cabe debajo de la ventana).</summary>
     private float hintHeight;
 
     public override void Draw()
     {
         var scale = ImGuiHelpers.GlobalScale * Config.MiniScale;
         var avail = ImGui.GetContentRegionAvail();
-        // Debajo del moogle queda siempre una franja libre (las barritas o un hueco) por donde se coge la ventana para moverla.
         var sceneHeight = avail.Y - GrabStrip(scale);
         var service = plugin.Service;
 
         if (RoomView.Draw(plugin, new Vector2(avail.X, sceneHeight), Config.MiniShowRoom, (Config.MiniShowRoom ? 0.9f : 1.1f) * scale, "##minimog", zoom))
             service.Sim.Caress();
 
-        // La escena es un botón: mientras se pulsa, la ventana no cuenta como «señalada» sin este permiso.
         var hoveredWin = ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem | ImGuiHoveredFlags.ChildWindows);
         if (hoveredWin && ImGui.IsMouseDoubleClicked(ImGuiMouseButton.Left))
             plugin.ShowMain();
@@ -103,7 +93,6 @@ public sealed class MiniWindow : Window
             ImGui.TextUnformatted(service.DisplayName);
             if (Config.MiniShowBars && service.Sim.Pet is { } p && p.Stage != Stage.Egg)
             {
-                // Qué es cada barrita y cómo va.
                 var values = new[] { p.Hunger, p.Happiness, p.Energy, p.Hygiene, p.Health };
                 for (var i = 0; i < values.Length; i++)
                     ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(Vg.Lighten(Bars.ColorFor(i, values[i]), 0.25f)), $"{Loc.T(Bars.NeedKeys[i])} {Math.Round(values[i])}");
@@ -122,10 +111,6 @@ public sealed class MiniWindow : Window
             MoveHint(scale);
     }
 
-    /// <summary>
-    /// La primera vez que se ve la ventana pequeña: un cartel pegado a ella que explica que se mueve
-    /// arrastrándola por la parte de abajo (al pulsar sobre el moogle se le acaricia), con la franja marcada.
-    /// </summary>
     private void MoveHint(float scale)
     {
         var pos = ImGui.GetWindowPos();
@@ -133,7 +118,6 @@ public sealed class MiniWindow : Window
         var gs = ImGuiHelpers.GlobalScale;
         var gold = new Vector4(1f, 0.85f, 0.4f, 1f);
 
-        // Marca la franja de abajo, por donde se coge la ventana.
         var strip = GrabStrip(scale) + (4 * gs);
         var pulse = 0.55f + (0.45f * MathF.Sin((float)ImGui.GetTime() * 4));
         var dl = ImGui.GetWindowDrawList();
@@ -144,8 +128,6 @@ public sealed class MiniWindow : Window
             ImGui.GetColorU32(gold with { W = pulse }), 6 * gs, ImDrawFlags.None, 2 * gs);
         dl.PopClipRect();
 
-        // El cartel va debajo de la ventana; si no cabe, encima.
-        // Sin salirse de la pantalla: de lado se corre hacia dentro, y va debajo solo si cabe entero (con su alto real).
         var display = ImGui.GetIO().DisplaySize;
         var width = Math.Min(Math.Max(size.X, 230 * gs), display.X);
         var x = Math.Clamp(pos.X, 0, Math.Max(0, display.X - width));
@@ -199,7 +181,6 @@ public sealed class MiniWindow : Window
         var w = (width - (gap * 4)) / 5;
         for (var i = 0; i < values.Length; i++)
         {
-            // Con el dibujito de la necesidad delante, que si no solo son colores.
             var r = height * 0.52f;
             var a = pos + new Vector2((i * (w + gap)) + r, height * 0.2f);
             var b = new Vector2(a.X + w - r, a.Y + (height * 0.55f));

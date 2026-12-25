@@ -6,10 +6,6 @@ using PocketMog.Game;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Melodía kupo: un coro de moogles canta una melodía cada vez más larga y hay que repetirla. En normal y difícil algunas rondas
-/// son al revés o a oscuras. Se puede fallar alguna vez (según la dificultad) y volver a escucharla; ir ligero llena los aplausos.
-/// </summary>
 internal sealed class SimonGame : SoloGame
 {
     private static readonly string[] Poms = { "pom_red", "pom_yellow", "pom_green", "pom_blue", "pom_purple", "pom_orange" };
@@ -64,7 +60,6 @@ internal sealed class SimonGame : SoloGame
 
     private int Goal => Minigames.SimonGoal(H.Level);
 
-    /// <summary>Una nota centrada en su sitio, con su borde.</summary>
     private static void Note(Vg v, float x, float y, uint col, float size)
     {
         var k = size / 16;
@@ -102,7 +97,6 @@ internal sealed class SimonGame : SoloGame
 
     private void Grow()
     {
-        // Nunca tres veces seguidas la misma nota.
         int next;
         do
             next = H.Rng.Next(Singers);
@@ -299,8 +293,6 @@ internal sealed class SimonGame : SoloGame
         v.Line(0, -9, 0, -13.6f, Vg.Col(255, 220, 120), 1.8f);
     }
 
-    // ---------------- Dibujo ----------------
-
     public override void Draw(Vg v, float t)
     {
         Concert(v, t);
@@ -357,7 +349,6 @@ internal sealed class SimonGame : SoloGame
         var on = lit[i] > 0;
         var tint = Tints[i];
 
-        // Podio de su color, con una estrella que se enciende al cantar.
         var line = Vg.Darken(tint, 0.55f);
         var half = 31 * k;
         if (hover == i)
@@ -408,7 +399,6 @@ internal sealed class SimonGame : SoloGame
         GameArt.Mog(v, at.X, at.Y + 2, k, singers[i], p, t);
     }
 
-    /// <summary>Tu moogle dirige con la batuta.</summary>
     private void Conductor(Vg v, float t)
     {
         var c = new Vector2(W / 2, 306);
@@ -441,7 +431,6 @@ internal sealed class SimonGame : SoloGame
         m.Star(tip.X, tip.Y, 4 + (wave * 10), Vg.Col(255, 240, 170), t * 4);
     }
 
-    /// <summary>Concierto al aire libre: noche estrellada, concha del escenario, bombillas, tarima y el público.</summary>
     private void Concert(Vg v, float t)
     {
         var w = W;
@@ -456,7 +445,6 @@ internal sealed class SimonGame : SoloGame
             v.Circle(x, y, 0.8f + ScenePainter.Rnd(i, 1), Vg.Col(255, 250, 226, (int)(210 * tw)));
         }
 
-        // Luna y árboles a los lados.
         var moon = new Vector2(w * 0.12f, 72);
         v.Circle(moon.X, moon.Y, 38, Vg.Col(255, 244, 200, 26));
         v.Circle(moon.X, moon.Y, 24, Vg.Col(252, 238, 196), Vg.Col(190, 170, 160), 1.4f);
@@ -468,7 +456,6 @@ internal sealed class SimonGame : SoloGame
                 ScenePainter.Foliage(v, c + (s * ((w / 2) + 6 - (i * 24))), 226 - ((i % 2) * 22) - (i == 0 ? 40 : 0), 32, Vg.Col(54, 82, 104), (i * 3) + s, t);
         }
 
-        // La concha: arcos dorados, cada vez más pequeños.
         var rx = Math.Min((w / 2) - 34, 210);
         for (var i = 0; i < 5; i++)
         {
@@ -494,7 +481,6 @@ internal sealed class SimonGame : SoloGame
             }
         }
 
-        // Escudo: una lira con alitas.
         var crest = v.At(new Vector2(c, 54), 0, 0.9f);
         foreach (var s in stackalloc[] { -1, 1 })
         {
@@ -505,7 +491,6 @@ internal sealed class SimonGame : SoloGame
         crest.Circle(0, 0, 12, Craft.Gold, Vg.Col(120, 66, 60), 1.8f);
         Note(crest, 0, 0, Vg.Col(180, 60, 80), 19);
 
-        // Escenario de madera, con el borde iluminado.
         GameArt.Planks(v, w, 226, 268, 3, Vg.Col(172, 108, 78));
         v.Rect(-20, 266, w + 20, 288, Vg.Col(116, 62, 66), Vg.Col(66, 34, 44), 1.8f);
         for (var x = 8f; x < w; x += 22)
@@ -517,7 +502,6 @@ internal sealed class SimonGame : SoloGame
 
         GameArt.Grad(v, -20, 288, w + 20, 350, Vg.Col(54, 40, 84), Vg.Col(30, 22, 56));
 
-        // Público: siluetas de moogles con su pompón, que se mecen; más animadas con los aplausos.
         var joy = applause / 100;
         for (var row = 0; row < 2; row++)
         {

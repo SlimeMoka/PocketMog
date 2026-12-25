@@ -3,10 +3,8 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>Lo que solo sale en la pelea con los piratas: garfios, bombas, el barril del duelo y el cañón de nueces.</summary>
 public static partial class BoatPainter
 {
-    /// <summary>El tricornio del capitán, con su pluma y su raspa.</summary>
     public static void CaptainHat(Vg v, float t)
     {
         var hat = Vg.Col(52, 44, 62);
@@ -17,7 +15,6 @@ public static partial class BoatPainter
         Skull(v.At(new Vector2(-1, -41.4f), 0, 0.28f), Vg.Col(252, 252, 255), hat);
     }
 
-    /// <summary>El fogonazo y el humo de un cañón (<paramref name="k"/>, de 1 a 0), hacia la izquierda.</summary>
     public static void Muzzle(Vg v, float k, int seed)
     {
         if (k <= 0)
@@ -37,7 +34,6 @@ public static partial class BoatPainter
         v.Star(-8, 0, 7 * f, Vg.Col(255, 250, 220), seed + 0.5f);
     }
 
-    /// <summary>El cañoncito de nueces de la popa. <paramref name="charge"/>, de 0 a 1.</summary>
     public static void NutCannon(Vg v, float charge, bool ready, float kick, float t)
     {
         var brass = Vg.Col(240, 190, 88);
@@ -51,7 +47,6 @@ public static partial class BoatPainter
             }
         }
 
-        // La cureña con sus ruedas.
         Craft.Wood(v, -12, -8, 11, -2, Craft.Oak, 1.6f, false, 1.4f);
         foreach (var x in new[] { -8f, 7f })
         {
@@ -60,7 +55,6 @@ public static partial class BoatPainter
             v.Circle(x, -1.4f, 1, brass, Craft.L, 0.6f);
         }
 
-        // El tubo, que apunta al barco y recula al disparar.
         var e = v.At(new Vector2(-1 - (kick * 5), -12), -0.42f);
         e.Fan(new Vector2(2, 0), Craft.Soft(new(-13, -5.6f), new(-4, -7), new(12, -5.4f), new(17, -6.8f), new(19.6f, -7), new(19.6f, 7), new(17, 6.8f), new(12, 5.4f), new(-4, 7), new(-13, 5.6f), new(-15.6f, 0)), brass, Craft.L, 1.7f);
         e.Soft(2, 3.4f, 14, 2.6f, Vg.Darken(brass, 0.4f), 0.7f);
@@ -73,7 +67,6 @@ public static partial class BoatPainter
 
         e.Ellipse(19, 0, 2.6f, 6.4f, Vg.Col(60, 42, 48), Craft.L, 1.2f);
 
-        // El pompón del culatín se va encendiendo según se carga.
         var pom = Vg.Mix(Vg.Col(150, 120, 130), Vg.Col(232, 70, 84), charge);
         e.Line(-15, 0, -18, 0, Craft.L, 2.4f);
         e.Circle(-21, 0, 4.6f, pom, Craft.L, 1.3f);
@@ -81,13 +74,11 @@ public static partial class BoatPainter
         if (charge > 0.35f)
             ItemPainter.Icon(e.At(new Vector2(22 + (ready ? MathF.Sin(t * 9) : 0), -1), 0.4f, 0.27f), "nut", t);
 
-        // Lo cargado que está, en un arco.
         v.Arc(0, -13, 24, 24, -MathF.PI / 2, MathF.PI * 1.5f, Vg.Col(20, 26, 48, 150), 4.4f);
         if (charge > 0.01f)
             v.Arc(0, -13, 24, 24, -MathF.PI / 2, (-MathF.PI / 2) + (MathF.Tau * charge), ready ? Vg.Col(255, 236, 130) : Vg.Col(255, 178, 84), 2.8f);
     }
 
-    /// <summary>Un garfio de tres puntas; el origen, donde se clava, y la cuerda sale hacia arriba.</summary>
     public static void Hook(Vg v)
     {
         var steel = Vg.Col(176, 186, 206);
@@ -106,7 +97,6 @@ public static partial class BoatPainter
         v.Circle(0, -17, 3.2f, 0, steel, 1.7f);
     }
 
-    /// <summary>Una cuerda trenzada por esos puntos.</summary>
     public static void Rope(Vg v, ReadOnlySpan<Vector2> p)
     {
         for (var i = 1; i < p.Length; i++)
@@ -124,12 +114,10 @@ public static partial class BoatPainter
         }
     }
 
-    /// <summary>Un grumete pirata que baja colgado de la cuerda con una pinza; el origen, su barriga.</summary>
     public static void Mate(Vg v, float t, bool falling)
     {
         if (!falling)
         {
-            // La polea de la que cuelga.
             v.Line(0, -19, 0, -8, Craft.L, 3.6f);
             v.Line(0, -19, 0, -8, Craft.Oak, 2);
             v.Circle(0, -20, 4, Craft.Walnut, Craft.L, 1.3f);
@@ -140,7 +128,6 @@ public static partial class BoatPainter
         e.Stretch = new Vector2(-1, 1);
         Gull(e, t, falling, true);
 
-        // Un cuchillo de pescado en el pico, faltaría más.
         var k = v.At(new Vector2(-20, -5), -0.2f);
         k.Poly(new Vector2[] { new(-11, -2.2f), new(2, -2.4f), new(2, 1.6f), new(-8, 1.8f) }, Vg.Col(222, 230, 244), Craft.L, 1.1f);
         k.Line(-9, -1, 1, -1.2f, Craft.White, 0.8f);
@@ -148,7 +135,6 @@ public static partial class BoatPainter
         k.Line(2, -0.4f, 7, -0.2f, Vg.Col(214, 58, 66), 2);
     }
 
-    /// <summary>Una bomba de las que no se tocan: roja, con púas y calavera.</summary>
     public static void Bomb(Vg v, float t, float spin)
     {
         var red = Vg.Col(214, 52, 60);
@@ -166,14 +152,12 @@ public static partial class BoatPainter
         v.Soft(-4, -5, 5, 4, Vg.Lighten(red, 0.7f), 0.9f);
         Skull(v.At(new Vector2(0, 0.6f), 0, 0.42f), Vg.Col(255, 248, 236), red);
 
-        // La mecha.
         v.Curve(5, -9, 9, -15, 14, -14, Craft.L, 3);
         v.Curve(5, -9, 9, -15, 14, -14, Vg.Col(232, 206, 150), 1.6f);
         v.Star(15, -14, 5.4f + MathF.Sin(t * 31), Vg.Col(255, 176, 60), t * 9);
         v.Circle(15, -14, 1.9f, Vg.Col(255, 252, 220));
     }
 
-    /// <summary>La tabla con dos clavos que arregla el casco.</summary>
     public static void Plank(Vg v, float t)
     {
         Craft.Wood(v, -15, -5, 15, 4, Vg.Lighten(Craft.Oak, 0.12f), 1.6f, false, 1.7f);
@@ -183,14 +167,12 @@ public static partial class BoatPainter
             v.Circle(x - 0.4f, -0.9f, 0.5f, Craft.White);
         }
 
-        // Una cruz verde, para que se vea que es de las buenas.
         v.Circle(0, -0.4f, 5, Vg.Col(96, 186, 112), Craft.L, 1.1f);
         v.Line(-2.6f, -0.4f, 2.6f, -0.4f, Craft.White, 1.8f);
         v.Line(0, -3, 0, 2.2f, Craft.White, 1.8f);
         v.Star(12, -8, 3 + MathF.Sin(t * 6), Vg.Col(255, 250, 200), t);
     }
 
-    /// <summary>El barril que flota, con el capitán encima. El origen, a ras de agua.</summary>
     public static void Barrel(Vg v, float t)
     {
         v.Soft(0, 6, 28, 8, Vg.Col(10, 32, 66), 0.45f);
@@ -213,7 +195,6 @@ public static partial class BoatPainter
         v.Ellipse(0, -18.4f, 15.4f, 3.8f, Vg.Lighten(wood, 0.26f), Craft.L, 1.6f);
         v.Ellipse(0, -18.4f, 10, 2, 0, Vg.Darken(wood, 0.16f), 0.9f);
 
-        // El agua que lo rodea.
         for (var i = 0; i < 2; i++)
         {
             var k = ((t * 0.7f) + (i * 0.5f)) % 1;

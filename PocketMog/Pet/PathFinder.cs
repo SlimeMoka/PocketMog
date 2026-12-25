@@ -4,10 +4,8 @@ using System.Numerics;
 
 namespace PocketMog.Pet;
 
-/// <summary>Busca por dónde ir de un punto a otro rodeando lo que estorbe. Lo usan la granja (a pie y en tractor) y el granero.</summary>
 public static class PathFinder
 {
-    /// <summary>Se puede ir en línea recta.</summary>
     public static bool Straight(Vector2 a, Vector2 b, Func<Vector2, bool> free)
     {
         var n = (int)(Vector2.Distance(a, b) / 4) + 1;
@@ -20,13 +18,11 @@ public static class PathFinder
         return true;
     }
 
-    /// <summary>Los puntos por los que hay que pasar, sin contar el de salida. Si no se puede llegar, hasta lo más cerca.</summary>
     public static List<Vector2> Find(Vector2 from, Vector2 to, Func<Vector2, bool> free, float cell = 18)
     {
         if (Straight(from, to, free))
             return new List<Vector2> { to };
 
-        // La cuadrícula nace en el punto de salida, así que ese siempre está en el centro de una casilla.
         Vector2 Mid((int X, int Y) k) => from + (new Vector2(k.X, k.Y) * cell);
         var goal = ((int)MathF.Round((to.X - from.X) / cell), (int)MathF.Round((to.Y - from.Y) / cell));
         var known = new Dictionary<(int, int), bool>();
@@ -80,7 +76,6 @@ public static class PathFinder
         if (Straight(points.Count > 0 ? points[^1] : from, to, free))
             points.Add(to);
 
-        // Del camino a cuadros se quedan solo las esquinas que hacen falta.
         var path = new List<Vector2>();
         var at = from;
         for (var i = 0; i < points.Count;)

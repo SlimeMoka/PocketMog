@@ -10,7 +10,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Piezas de interfaz compartidas por las ventanas: colores, botones con icono, fichas y rejillas.</summary>
 public static partial class UiKit
 {
     public static readonly Vector4 Gold = new(1f, 0.82f, 0.3f, 1f);
@@ -21,11 +20,6 @@ public static partial class UiKit
 
     public static float S => ImGuiHelpers.GlobalScale;
 
-    /// <summary>
-    /// Fila de pestañas tipo «píldora» con icono y texto, separadas y que saltan de línea si no caben.
-    /// Devuelve el índice elegido.
-    /// </summary>
-    /// <param name="glow">Pestaña que brilla y parpadea para llamar la atención (por ejemplo, premios sin recoger); -1 ninguna.</param>
     public static int SmallPills(string id, IReadOnlyList<(FontAwesomeIcon Icon, string Label)> tabs, int selected, int glow = -1)
     {
         var tiles = new TileTab[tabs.Count];
@@ -34,7 +28,6 @@ public static partial class UiKit
         return SmallPills(id, tiles, selected);
     }
 
-    /// <summary>Las mismas píldoras a partir de fichas: el icono del color de su grupo, brillo de aviso y explicación al pasar el ratón.</summary>
     public static int SmallPills(string id, IReadOnlyList<TileTab> tabs, int selected, bool fill = false)
     {
         var dl = ImGui.GetWindowDrawList();
@@ -43,7 +36,6 @@ public static partial class UiKit
         var gap = 7 * S;
         var h = ImGui.GetTextLineHeight() + (padY * 2);
         var avail = ImGui.GetContentRegionAvail().X;
-        // Filas igualadas, como en el estilo rústico.
         var widths = new float[tabs.Count];
         for (var i = 0; i < tabs.Count; i++)
         {
@@ -52,12 +44,10 @@ public static partial class UiKit
             widths[i] += ImGui.CalcTextSize(tabs[i].Old ?? tabs[i].Label).X + (padX * 2) + (6 * S);
         }
 
-        // Cada fila se estira para llenar el ancho, como en el estilo rústico; en ventanas muy anchas queda centrada.
         var starts = new Dictionary<int, float>();
         var rows = BalancedRows(widths, gap, avail, tabs);
         if (rows.Count > 1)
         {
-            // Un poco más apretadas, si así se ahorra una fila.
             var tight = Array.ConvertAll(widths, w => w - (10 * S));
             var fewer = BalancedRows(tight, 5 * S, avail, tabs);
             if (fewer.Count < rows.Count)
@@ -106,7 +96,6 @@ public static partial class UiKit
             var shining = glows && !on;
             if (shining)
             {
-                // Brillo dorado que late: halo por fuera, relleno que parpadea y un borde fuerte.
                 var pulse = 0.5f + (0.5f * MathF.Sin((float)ImGui.GetTime() * 5));
                 for (var g = 3; g >= 1; g--)
                 {
@@ -123,7 +112,6 @@ public static partial class UiKit
             dl.AddText(pos + new Vector2(inset + iconW + (6 * S), padY), col, label);
             if (glows)
             {
-                // Puntito de aviso en la esquina, también con la pestaña abierta.
                 var dot = pos + new Vector2(w - (5 * S), 4 * S);
                 var r = (4 + MathF.Sin((float)ImGui.GetTime() * 5)) * S;
                 Bubble(dl, dot, r);
@@ -139,11 +127,6 @@ public static partial class UiKit
         return selected;
     }
 
-    /// <summary>
-    /// Parte un texto en líneas que caben en <paramref name="width"/> (con la fuente actual a escala <paramref name="scale"/>),
-    /// para dibujarlo con la lista de dibujo dentro de tarjetas. Respeta los saltos de línea del texto
-    /// y corta las palabras que no caben solas.
-    /// </summary>
     public static List<string> WrapToWidth(string text, float width, float scale = 1f)
     {
         var lines = new List<string>();
@@ -164,7 +147,6 @@ public static partial class UiKit
                 if (line.Length > 0)
                     lines.Add(line);
                 line = word;
-                // Palabra que no cabe ni sola: se corta por letras.
                 while (line.Length > 1 && Measure(line) > width)
                 {
                     var cut = line.Length - 1;
@@ -181,10 +163,6 @@ public static partial class UiKit
         return lines;
     }
 
-    /// <summary>
-    /// Si lo siguiente va en la misma línea (tras un SameLine) y no cabe en lo que queda de ancho, baja a la línea de abajo.
-    /// Así las filas de botones se reparten solas cuando la ventana es estrecha.
-    /// </summary>
     public static void WrapIfNeeded(float width)
     {
         var cursor = ImGui.GetCursorScreenPos();
@@ -193,10 +171,6 @@ public static partial class UiKit
             ImGui.NewLine();
     }
 
-    /// <summary>
-    /// Texto a continuación de lo anterior (en la misma línea). Si queda poco sitio, baja a la línea de abajo
-    /// en vez de apretarse en una columna estrecha.
-    /// </summary>
     public static void InlineText(Vector4 color, string text)
     {
         ImGui.SameLine();
@@ -204,13 +178,11 @@ public static partial class UiKit
         ImGui.TextColored(color, text);
     }
 
-    /// <summary>Botón pequeño que baja de línea si no cabe.</summary>
     public static bool SmallButton(string label)
     {
         var hash = label.IndexOf("##", StringComparison.Ordinal);
         var shown = hash >= 0 ? label[..hash] : label;
         WrapIfNeeded(ImGui.CalcTextSize(shown).X + (ImGui.GetStyle().FramePadding.X * 2));
-        // Bajito: del alto de una línea de texto.
         return Button(label, new Vector2(ImGui.CalcTextSize(shown).X + (ImGui.GetStyle().FramePadding.X * 2), ImGui.GetTextLineHeight() + (2 * S)));
     }
 
@@ -225,7 +197,6 @@ public static partial class UiKit
             iconW = ImGui.CalcTextSize(glyph).X;
         }
 
-        // Lo que va detrás de «##» es solo el id del botón: no se pinta.
         var hash = label.IndexOf("##", StringComparison.Ordinal);
         var shown = hash >= 0 ? label[..hash] : label;
         var style = ImGui.GetStyle();
@@ -249,7 +220,6 @@ public static partial class UiKit
         return clicked;
     }
 
-    /// <summary>Botón solo con icono (con texto de ayuda al pasar el ratón).</summary>
     public static bool IconOnly(FontAwesomeIcon icon, string id, string? tooltip = null)
     {
         bool clicked;
@@ -263,8 +233,6 @@ public static partial class UiKit
     public static bool DiceButton(string id, string? tooltip = null) => IconOnly(FontAwesomeIcon.Dice, id, tooltip);
 
 
-    /// <summary>Los bonos pequeños de un mueble o adorno, uno por línea (vacío si no tiene).</summary>
-    /// <summary>Ventanita de ayuda con el texto partido en varias líneas (no una sola línea larguísima).</summary>
     public static void WrapTip(string text, float width = 340)
     {
         ImGui.BeginTooltip();
@@ -300,7 +268,6 @@ public static partial class UiKit
         return string.Join("\n", parts);
     }
 
-    /// <summary>Color de las líneas de bonos.</summary>
     public static readonly Vector4 BonusColor = new(0.55f, 0.85f, 1f, 1f);
     public static void NutIcon()
     {
@@ -318,23 +285,17 @@ public static partial class UiKit
         return true;
     }
 
-    /// <summary>
-    /// Datos cortos (icono y texto) en etiquetas, uno al lado del otro; bajan de línea si no caben.
-    /// Si ni solo cabe en una línea, el texto se parte: nunca se corta.
-    /// </summary>
     public struct ChipRow
     {
         private readonly float width;
         private float x;
 
-        /// <summary>Crear al principio de una línea vacía.</summary>
         public ChipRow()
         {
             width = ImGui.GetContentRegionAvail().X;
             x = 0;
         }
 
-        /// <summary>Dibuja la etiqueta. Devuelve si el ratón está encima.</summary>
         public bool Add(FontAwesomeIcon icon, uint accent, string text, Vector4? color = null)
         {
             var gap = 6 * S;
@@ -372,14 +333,12 @@ public static partial class UiKit
         }
     }
 
-    /// <summary>Ayuda para colocar cuadros en filas que saltan de línea solas.</summary>
     public struct Flow
     {
         private readonly float item;
         private readonly float width;
         private float x;
 
-        /// <summary>Crear al principio de una línea vacía.</summary>
         public Flow(float itemWidth)
         {
             item = itemWidth;
@@ -387,7 +346,6 @@ public static partial class UiKit
             x = 0;
         }
 
-        /// <summary>Llamar antes de cada cuadro.</summary>
         public void Next()
         {
             if (x > 0 && x + item <= width)
@@ -398,10 +356,6 @@ public static partial class UiKit
         }
     }
 
-    /// <summary>
-    /// Ficha con el moogle dibujado dentro (recortado al cuadro). Con <paramref name="head"/> se acerca a la cara.
-    /// Devuelve si se ha pulsado.
-    /// </summary>
     public static bool MogTile(string id, MogLook look, float size, bool selected, float time, MogZoom zoom = MogZoom.Body, string? tooltip = null, MogPose? poseOverride = null)
     {
         var pos = ImGui.GetCursorScreenPos();
@@ -431,13 +385,12 @@ public static partial class UiKit
         }
         else
         {
-            // La cabeza ocupa el cuadro: se escala por su radio y se centra en ella (no en el pompón).
             var (hy, rx, _) = MogPainter.HeadOf(child);
             var (fill, focus) = zoom switch
             {
-                MogZoom.Head => (0.62f, -0.30f), // cabeza entera con orejas
-                MogZoom.Top => (0.95f, -0.38f), // parte de arriba: mechón y cejas
-                _ => (1.05f, 0.05f),             // cara: ojos, boca, marcas
+                MogZoom.Head => (0.62f, -0.30f),
+                MogZoom.Top => (0.95f, -0.38f),
+                _ => (1.05f, 0.05f),
             };
             var k = (size / 2) * fill / rx;
             vg = new Vg(dl, center - new Vector2(0, (hy + (focus * rx)) * k), k);
@@ -453,7 +406,6 @@ public static partial class UiKit
         return clicked;
     }
 
-    /// <summary>Muestra de color redonda. Devuelve si se ha pulsado.</summary>
     public static bool Swatch(string id, uint color, float size, bool selected, string? tooltip = null, bool none = false)
     {
         var pos = ImGui.GetCursorScreenPos();
@@ -472,18 +424,13 @@ public static partial class UiKit
     }
 }
 
-/// <summary>Encuadre de <see cref="UiKit.MogTile"/>.</summary>
 public enum MogZoom
 {
-    /// <summary>Moogle entero.</summary>
     Body,
 
-    /// <summary>Cabeza con orejas.</summary>
     Head,
 
-    /// <summary>Cara de cerca (ojos, boca, marcas).</summary>
     Face,
 
-    /// <summary>Parte de arriba de la cabeza (mechón, cejas).</summary>
     Top,
 }

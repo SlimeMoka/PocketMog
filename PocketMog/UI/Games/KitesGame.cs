@@ -7,10 +7,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Cometas en la colina: la cometa va detrás del ratón, pero pesa y el viento también tira. Hay que meterla por los aros sin saltarse
-/// ninguno, coger estrellas, aguantar las rachas y espantar los cuervos con un tirón del hilo.
-/// </summary>
 internal sealed class KitesGame : SoloGame
 {
     private const float Total = 60, Step = 80, Tug = 2.2f, Warn = 1.2f, GustTime = 1.3f;
@@ -75,15 +71,12 @@ internal sealed class KitesGame : SoloGame
 
     private float Floor => H.Low - 62;
 
-    /// <summary>Lo que ve un jugador, para las pruebas: la cometa, el próximo aro o estrella y si hay un cuervo encima.</summary>
     public (Vector2 Kite, Vector2? Next, bool CrowNear, bool Tug, Vector2 Wind) Look => (
         kite,
         hoops.Where(h => !h.Done && h.At.X > kite.X - 12).OrderBy(h => h.At.X).Select(h => (Vector2?)h.At).FirstOrDefault(),
         crows.Any(c => c.Scared < 0 && Vector2.Distance(c.At, kite) < 70),
         tug <= 0,
         gustLeft > 0 ? gust : Vector2.Zero);
-
-    // ---------------- Reglas ----------------
 
     public override void Update(float dt, in GameInput input)
     {
@@ -101,7 +94,6 @@ internal sealed class KitesGame : SoloGame
             End();
     }
 
-    /// <summary>Filas de aros que suben y bajan, con un hueco para respirar entre una y otra.</summary>
     private void Spawn()
     {
         while (scroll + W + 60 > next)
@@ -167,7 +159,6 @@ internal sealed class KitesGame : SoloGame
             }
         }
 
-        // Muelle con peso: llega, se pasa un poquito y vuelve.
         var pull = stun > 0 ? new Vector2(0, 150) : (want - kite) * 26;
         if (gustLeft > 0)
             pull += gust * (2.2f * MathF.Sin(Math.Clamp(gustLeft / GustTime, 0, 1) * MathF.PI));
@@ -257,7 +248,6 @@ internal sealed class KitesGame : SoloGame
                 c.At = new Vector2(c.At.X - ((Speed + 46) * dt), c.Base + (MathF.Sin(c.Phase * 2.2f) * 24));
                 if (Vector2.Distance(c.At, kite) < 25 && stun <= 0)
                 {
-                    // Se enreda en la cola: un momento sin mandar y adiós a la racha.
                     stun = 1;
                     chain = 0;
                     c.Scared = 0;
@@ -306,11 +296,8 @@ internal sealed class KitesGame : SoloGame
             3.4f));
     }
 
-    // ---------------- Dibujo ----------------
-
     private static uint Tint(int row) => Vg.Hsv(((row * 0.17f) + 0.04f) % 1, 0.55f, 0.98f);
 
-    /// <summary>Aro con cinta. Se dibuja en dos mitades para que la cometa pase por dentro.</summary>
     private static void Ring(Vg v, float r, uint col, bool back, bool front)
     {
         var w = r * 0.42f;
@@ -354,7 +341,6 @@ internal sealed class KitesGame : SoloGame
         v.Fan(new Vector2(0, -1), Craft.Soft(new(-5, -2), new(0, -10 - (flap * 13)), new(13, -15 - (flap * 17)), new(12, -4), new(5, 3)), Vg.Lighten(col, 0.12f), Craft.L, 1.6f);
     }
 
-    /// <summary>El cielo de la colina: nubes, pinos lejanos, el pueblo abajo y la hierba de delante.</summary>
     private static void Hill(Vg v, float w, float grass, float t, float scroll, int look)
     {
         GameArt.Grad(v, -12, -20, w + 12, grass, Vg.Col(116, 188, 240), Vg.Col(246, 240, 214));
@@ -369,7 +355,6 @@ internal sealed class KitesGame : SoloGame
         GameArt.Ground(v, w, x => grass - 24 + (MathF.Sin(((x + (scroll * 0.12f)) * 0.018f) + 2) * 11), 350, Vg.Col(140, 196, 142), Vg.Col(104, 160, 118), 1.4f);
         for (var i = 0; i < 7; i++)
         {
-            // Las casitas del pueblo, chiquitinas.
             var x = ((((i * 97) + 30 - (scroll * 0.12f)) % (w + 90)) + w + 90) % (w + 90) - 45;
             var y = grass - 20 + (MathF.Sin(((x + (scroll * 0.12f)) * 0.018f) + 2) * 11);
             if (i % 3 == 2)
@@ -415,7 +400,6 @@ internal sealed class KitesGame : SoloGame
             Ring(v.At(h.At, 0, k), Radius, h.Done ? Vg.WithAlpha(Tint(h.Row), 1 - (h.Pop * 2)) : Tint(h.Row), true, false);
         }
 
-        // La cometa, inclinada hacia donde va.
         var m = v.At(kite, Math.Clamp(vel.X * 0.0022f, -0.7f, 0.7f) + 0.18f + (stun > 0 ? MathF.Sin(t * 20) * 0.6f : 0), 0.72f);
         ScenePainter.Kite(m, 0, t);
         foreach (var h in hoops)
@@ -441,7 +425,6 @@ internal sealed class KitesGame : SoloGame
             Raven(r, t + c.Phase, c.Scared >= 0);
         }
 
-        // El moogle con su carrete, mirando para arriba.
         var p = Outcome != null ? GameArt.Cheer(t) : GameArt.Idle(t);
         if (Outcome == null)
         {
@@ -460,7 +443,6 @@ internal sealed class KitesGame : SoloGame
         Reel(v.At(hand + new Vector2(-1, 2), 0.5f, 0.62f), t);
     }
 
-    /// <summary>El aviso de la racha: por dónde viene, un poco antes de que llegue.</summary>
     public override void DrawFront(Vg v, float t)
     {
         if (Outcome != null || (gustLeft <= 0 && gustIn >= Warn))
@@ -489,8 +471,6 @@ internal sealed class KitesGame : SoloGame
             v.Curve(b.X, b.Y, ((b.X + mid.X) / 2) + (side.X * 6), ((b.Y + mid.Y) / 2) + (side.Y * 6), mid.X, mid.Y, Vg.Col(255, 255, 255, (int)(170 * MathF.Sin(q * MathF.PI))), 2.2f);
         }
     }
-
-    // ---------------- La portada ----------------
 
     public static void Banner(Vg v, float w, MogLook look, bool lit, float t)
     {

@@ -4,31 +4,20 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>
-/// Una caña. Nombre, descripción y habilidad: "rod.{Id}", "rod.{Id}.d" y "rod.{Id}.p". <paramref name="Zone"/>: lo ancha que es la zona
-/// verde; <paramref name="Line"/>: lo que aguanta el hilo; <paramref name="Reel"/>: lo rápido que recoge (0,1 = un 10 % más).
-/// </summary>
 public sealed record RodDef(string Id, float Zone, float Line, float Reel)
 {
-    /// <summary>Precio en nueces, si se compra en la tienda del lago.</summary>
     public int Price { get; init; }
 
-    /// <summary>Precio en sellos kupo.</summary>
     public int StampPrice { get; init; }
 
-    /// <summary>Se consigue con un logro.</summary>
     public string? Achievement { get; init; }
 
-    /// <summary>Solo sale en las aventuras.</summary>
     public bool Found { get; init; }
 
-    /// <summary>Habilidad: una vez por pez, el pompón salva el hilo cuando se iba a partir o a soltar.</summary>
     public bool Saves { get; init; }
 
-    /// <summary>Habilidad: las sombras de los peces raros brillan.</summary>
     public bool Senses { get; init; }
 
-    /// <summary>Parte de la zona verde que es dorada (0,4 = la de siempre).</summary>
     public float Gold { get; init; } = 0.4f;
 
     public bool Special => Saves || Senses || Gold > 0.4f;
@@ -40,15 +29,10 @@ public sealed record RodDef(string Id, float Zone, float Line, float Reel)
     public string PerkKey => "rod." + Id + ".p";
 }
 
-/// <summary>
-/// Un cebo. Se gasta uno por lanzamiento. Textos: "bait.{Id}" y "bait.{Id}.d". <paramref name="Wait"/>: lo que tarda en picar
-/// (0,6 = un 40 % menos); <paramref name="Size"/>: empujón al tamaño de la pieza; <paramref name="Rare"/>: cuánto más atrae a los raros.
-/// </summary>
 public sealed record BaitDef(string Id, float Wait, float Size, float Rare)
 {
     public int Price { get; init; }
 
-    /// <summary>Nivel del sitio de aventura desde el que aparece (0 = no sale en aventuras).</summary>
     public int FromLevel { get; init; }
 
     public bool Found => FromLevel > 0;
@@ -60,7 +44,6 @@ public sealed record BaitDef(string Id, float Wait, float Size, float Rare)
 
 public static class TackleCatalog
 {
-    /// <summary>Nivel del sitio desde el que puede aparecer la mejor caña, y viajes sin verla tras los que sale seguro.</summary>
     public const int RodPlaceLevel = 30, RodSureTrips = 30;
 
     public static readonly RodDef[] Rods =
@@ -91,19 +74,15 @@ public static class TackleCatalog
 
     public static BaitDef? Bait(string? id) => Baits.FirstOrDefault(b => b.Id == id);
 
-    /// <summary>Caña que da un logro, si da alguna.</summary>
     public static RodDef? RodOf(string achievement) => Rods.FirstOrDefault(r => r.Achievement == achievement);
 }
 
-/// <summary>Lo que se lleva al lanzar: la caña y cómo usa los cebos. Los minijuegos usan <see cref="Plain"/>.</summary>
 public sealed record FishingGear(RodDef Rod)
 {
     public static readonly FishingGear Plain = new(TackleCatalog.Reed);
 
-    /// <summary>Gasta un cebo al lanzar y dice cuál era (nulo si no hay).</summary>
     public Func<BaitDef?>? UseBait { get; init; }
 
-    /// <summary>Pez que atrae ese cebo, o nulo si no atrae a ninguno mejor.</summary>
     public Func<BaitDef, FishDef?>? Lure { get; init; }
 }
 
@@ -113,7 +92,6 @@ public sealed partial class LakeSim
         || (r.Achievement != null && sim.Profile.Achievements.ContainsKey(r.Achievement))
         || Data.Rods?.Contains(r.Id) == true;
 
-    /// <summary>La caña que usa.</summary>
     public RodDef Rod => TackleCatalog.Rod(Data.Rod) is { } r && HasRod(r) ? r : TackleCatalog.Reed;
 
     public int RodCount => TackleCatalog.Rods.Count(HasRod);
@@ -145,10 +123,8 @@ public sealed partial class LakeSim
 
     public int BaitCount(BaitDef b) => Data.Baits?.GetValueOrDefault(b.Id) ?? 0;
 
-    /// <summary>El cebo puesto, si queda alguno.</summary>
     public BaitDef? Bait => TackleCatalog.Bait(Data.Bait) is { } b && BaitCount(b) > 0 ? b : null;
 
-    /// <summary>Pone un cebo (nulo: pescar sin cebo).</summary>
     public void UseBait(BaitDef? b)
     {
         if (b != null && BaitCount(b) <= 0)
@@ -172,14 +148,12 @@ public sealed partial class LakeSim
         sim.Profile.Nuts -= b.Price * units;
         AddBait(b.Id, units);
 
-        // Si no llevaba ninguno, se pone solo.
         if (Bait == null)
             Data.Bait = b.Id;
         sim.Touch();
         return ActionResult.Ok;
     }
 
-    /// <summary>Gasta un cebo del que lleva puesto.</summary>
     public BaitDef? SpendBait()
     {
         if (Bait is not { } b)
@@ -189,20 +163,12 @@ public sealed partial class LakeSim
         return b;
     }
 
-    /// <summary>Lo que lleva para pescar en esa zona.</summary>
     public FishingGear Gear(string zone) => new(Rod) { UseBait = SpendBait, Lure = b => Lure(zone, b) };
 
-    /// <summary>Tamaño de la pieza con el empujón del cebo.</summary>
     public float RollSize(float skill, BaitDef? bait) => Math.Clamp(RollSize(skill + ((bait?.Size ?? 0) * 0.6f)) + ((bait?.Size ?? 0) * 0.35f), 0, 1);
 
     private FishDef? Lure(string zone, BaitDef bait) => bait.Rare <= 1 ? null : Pick(zone, bait.Rare);
 
-    // ---------------- Lo que aparece en las aventuras ----------------
-
-    /// <summary>
-    /// Cebos que trae de una aventura, y quizá la caña de las Estrellas. Los mejores cebos salen en los sitios de más nivel;
-    /// la caña, en los de nivel 30 o más, y cada viaje sin verla la acerca.
-    /// </summary>
     public (Dictionary<string, int> Baits, string? Rod) FindTackle(int placeLevel, double hours, bool won, Random dice)
     {
         var found = new Dictionary<string, int>();
@@ -213,7 +179,6 @@ public sealed partial class LakeSim
                 continue;
             var pool = TackleCatalog.Baits.Where(b => b.Found && b.FromLevel <= placeLevel).ToArray();
 
-            // El mejor de los que hay allí sale menos que los otros.
             var at = pool.Length - 1;
             while (at > 0 && dice.NextDouble() < 0.75)
                 at--;
@@ -239,10 +204,6 @@ public sealed partial class LakeSim
     }
 }
 
-/// <summary>
-/// Una red para los Bosques Moguris. Textos: "net.{Id}", "net.{Id}.d" y "net.{Id}.p". <paramref name="Size"/>: lo grande que es el aro;
-/// <paramref name="Speed"/>: lo ligera que es; <paramref name="Quiet"/>: lo que tarda más el bicho en asustarse (0,1 = un 10 %).
-/// </summary>
 public sealed record NetDef(string Id, float Size, float Speed, float Quiet)
 {
     public int Price { get; init; }
@@ -253,13 +214,10 @@ public sealed record NetDef(string Id, float Size, float Speed, float Quiet)
 
     public bool Found { get; init; }
 
-    /// <summary>Habilidad: los bichos cansados descansan más rato.</summary>
     public float Rest { get; init; }
 
-    /// <summary>Habilidad: una vez por bicho, el pompón atrae al que se iba a librar por poco.</summary>
     public bool Pulls { get; init; }
 
-    /// <summary>Habilidad: los raros y los legendarios se escurren una vez menos.</summary>
     public bool Holds { get; init; }
 
     public bool Special => Pulls || Holds || Rest > 0;
@@ -297,7 +255,6 @@ public sealed partial class WoodsSim
         || (n.Achievement != null && sim.Profile.Achievements.ContainsKey(n.Achievement))
         || Data.Nets?.Contains(n.Id) == true;
 
-    /// <summary>La red que usa.</summary>
     public NetDef Net => NetCatalog.Get(Data.Net) is { } n && HasNet(n) ? n : NetCatalog.Basic;
 
     public int NetCount => NetCatalog.All.Count(HasNet);
@@ -327,7 +284,6 @@ public sealed partial class WoodsSim
         return ActionResult.Ok;
     }
 
-    /// <summary>La red de la Luna aparece en los mismos sitios que la caña de las Estrellas y con las mismas reglas.</summary>
     public string? FindNet(int placeLevel, double hours, bool won, Random dice)
     {
         var moon = NetCatalog.All.First(n => n.Found);

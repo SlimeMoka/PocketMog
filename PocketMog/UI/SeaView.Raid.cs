@@ -6,10 +6,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>La pelea con los piratas: garfios y cuerdas, el duelo en el barril y las marcas que dicen dónde y cuándo golpear.</summary>
 public sealed partial class SeaView
 {
-    /// <summary>Lo que gira el sable del capitán para apuntar arriba, en medio y abajo.</summary>
     private static readonly float[] SwordTurn = { 0.12f, -0.72f, -1.3f };
 
     private static void Stars(Vg v, Vector2 at, float wide, float t)
@@ -35,7 +33,6 @@ public sealed partial class SeaView
 
             BoatPainter.Rope(v, line);
 
-            // Los tajos que lleva se ven en la cuerda.
             var cut = trip.RopeAt(g.Side, 0.9f);
             for (var i = 0; i < SeaTrip.RopeCuts - g.Cuts; i++)
             {
@@ -64,7 +61,6 @@ public sealed partial class SeaView
         }
         else if (trip.Act == RaidAct.Rout)
         {
-            // El capitán vuela por los aires; el barril y el sombrero se quedan flotando.
             BoatPainter.Barrel(v.At(trip.Barrel, MathF.Sin(t * 2.4f) * 0.1f), t);
             var k = trip.RoutK;
             if (k < 1)
@@ -81,7 +77,6 @@ public sealed partial class SeaView
         }
     }
 
-    /// <summary>Lo que hay que leer de un vistazo: el aro que se cierra, el sitio que hay que defender, la cuerda que se corta.</summary>
     private static void RaidMarks(Vg v, SeaTrip trip, Vector2 mouse, float t)
     {
         foreach (var g in trip.Hooks)
@@ -105,7 +100,6 @@ public sealed partial class SeaView
 
         if (trip.Volley > 0)
         {
-            // Dónde va a caer la andanada: toda la barca en rojo, con el tiempo que falta.
             var k = Math.Clamp(1 - (trip.Volley / SeaTrip.VolleyWarn), 0, 1);
             var c = trip.Boat - new Vector2(0, 20);
             v.Ellipse(c.X, c.Y, 84, 56, Vg.Col(255, 70, 60, (int)(26 + (22 * MathF.Sin(t * 14)))), Vg.Col(255, 96, 80, 220), 2);
@@ -125,7 +119,6 @@ public sealed partial class SeaView
                     continue;
                 }
 
-                // El aro se cierra: se golpea cuando toca el círculo, y se pone verde al valer.
                 var go = trip.WindLeft <= SeaTrip.ParryFrom;
                 var best = trip.WindLeft <= SeaTrip.ParryBest;
                 var col = best ? Vg.Col(255, 236, 130) : go ? Vg.Col(140, 240, 150) : Vg.Col(255, 104, 88);
@@ -136,7 +129,6 @@ public sealed partial class SeaView
                 v.Circle(p.X, p.Y, ring, 0, col, 2.8f);
                 foreach (var s in new[] { -1f, 1f })
                 {
-                    // Dos espadas cruzadas.
                     v.Line(p.X - (s * 6), p.Y + 6, p.X + (s * 6), p.Y - 6, Craft.L, 4);
                     v.Line(p.X - (s * 6), p.Y + 6, p.X + (s * 6), p.Y - 6, Craft.White, 2);
                     v.Line(p.X - (s * 5.6f), p.Y + 1.4f, p.X - (s * 1.4f), p.Y + 5.6f, Craft.Gold, 1.8f);
@@ -153,7 +145,6 @@ public sealed partial class SeaView
         }
     }
 
-    /// <summary>El aro de la bala: se cierra sobre ella y brilla en oro en el momento justo.</summary>
     private static void BallRing(Vg v, Raider r, float t)
     {
         var best = r.K >= SeaTrip.PerfectAt;
@@ -163,7 +154,6 @@ public sealed partial class SeaView
         v.Circle(r.At.X, r.At.Y, ring, 0, best ? Vg.Col(255, 232, 120) : Vg.Col(255, 206, 110, (int)(60 + (170 * Math.Clamp(r.K / SeaTrip.PerfectAt, 0, 1)))), best ? 3.4f : 1.7f);
     }
 
-    /// <summary>Lo nuevo que vuela: garfios, bombas, tablas, metralla, nueces y piratas al agua. Falso si no es nada de eso.</summary>
     private static bool RaidExtra(Vg v, Raider r, Vector2 mouse, float t)
     {
         var near = !r.Back && Vector2.Distance(r.At, mouse) < 28;
@@ -189,7 +179,6 @@ public sealed partial class SeaView
             }
 
             case "bomb":
-                // Aspas rojas: esta se deja caer.
                 BoatPainter.Bomb(v.At(r.At, MathF.Sin(r.Spin * 0.4f) * 0.2f), t, r.Spin);
                 v.Circle(r.At.X, r.At.Y, 22, 0, Vg.Col(255, 80, 70, near ? 255 : 190), near ? 3 : 2);
                 foreach (var s in new[] { -1f, 1f })

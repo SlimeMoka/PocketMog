@@ -6,19 +6,16 @@ using PocketMog.UI.Games;
 
 namespace PocketMog.UI;
 
-/// <summary>Las salas de la torre: un paisaje para cada tramo de diez pisos, y la torre vista desde fuera. Medidas de escena (alto = 330).</summary>
 internal static partial class TowerScenes
 {
     public const float H = 330;
 
-    /// <summary>Altura a la que la pared se junta con el suelo.</summary>
     public const float F = 206;
 
     private const float Out = GameArt.Spare;
 
     private static uint C(int r, int g, int b, int a = 255) => Vg.Col(r, g, b, a);
 
-    /// <summary>Número «al azar» de 0 a 1, siempre el mismo para el mismo sitio.</summary>
     private static float Rnd(int i, int salt)
     {
         var x = MathF.Sin((i * 127.1f) + (salt * 311.7f)) * 43758.547f;
@@ -41,7 +38,6 @@ internal static partial class TowerScenes
             default: Stars(v, w, t); break;
         }
 
-        // La sala del jefe es más oscura, con el suelo iluminado.
         if (boss)
         {
             GameArt.Grad(v, -Out, -Out, w + Out, 120, C(14, 8, 24, 150), C(14, 8, 24, 0));
@@ -52,9 +48,6 @@ internal static partial class TowerScenes
         GameArt.Grad(v, -Out, H - 40, w + Out, H + Out, C(16, 10, 24, 0), C(16, 10, 24, 96));
     }
 
-    // ---------------- Piezas ----------------
-
-    /// <summary>Resplandor redondo que se deshace hacia fuera.</summary>
     public static void Glow(Vg v, float x, float y, float r, uint col, float k = 1)
     {
         const int n = 28;
@@ -79,7 +72,6 @@ internal static partial class TowerScenes
         }
     }
 
-    /// <summary>Cinta de luz ondulada, transparente por arriba y por abajo.</summary>
     private static void Ribbon(Vg v, float x0, float x1, int n, Func<float, float> top, Func<float, float> height, uint col)
     {
         var dl = v.Dl;
@@ -103,7 +95,6 @@ internal static partial class TowerScenes
         }
     }
 
-    /// <summary>Puntos de un arco de medio punto con la base en <paramref name="y"/>.</summary>
     private static int ArchPts(Span<Vector2> p, float x, float y, float half, float h, float rise = 1)
     {
         p[0] = new Vector2(x - half, y);
@@ -125,7 +116,6 @@ internal static partial class TowerScenes
         v.Poly(p[..n], fill, line, thick);
     }
 
-    /// <summary>Arco con su marco de dovelas.</summary>
     private static void StoneArch(Vg v, float x, float y, float half, float h, float rim, uint stone, uint line, float rise = 1)
     {
         Arch(v, x, y, half + rim, h + rim, Vg.Darken(stone, 0.12f), line, 1.8f, rise);
@@ -147,7 +137,6 @@ internal static partial class TowerScenes
         v.Outline(p[1..(n - 6)], Vg.WithAlpha(Vg.Lighten(stone, 0.5f), 0.6f), 1.4f, false);
     }
 
-    /// <summary>Hiladas de piedra o ladrillo: solo se pintan algunas piezas sueltas y las juntas.</summary>
     private static void Bricks(Vg v, float w, float y0, float y1, float bw, float bh, uint col, int seed, float joint = 0.35f)
     {
         var row = 0;
@@ -170,7 +159,6 @@ internal static partial class TowerScenes
 
     private static readonly float[] Rows = { 0, 9, 21, 37, 59, 88, 124, 140 };
 
-    /// <summary>Suelo de losas en perspectiva; <paramref name="b"/> es el color de las losas alternas.</summary>
     private static void Tiles(Vg v, float w, uint far, uint near, uint b, uint line, bool checker = true, float size = 74)
     {
         GameArt.Grad(v, -Out, F, w + Out, H + Out, far, near);
@@ -232,7 +220,6 @@ internal static partial class TowerScenes
         GameArt.Grad(v, -Out, F, w + Out, F + 16, C(20, 12, 26, 70), C(20, 12, 26, 0));
     }
 
-    /// <summary>Zócalo de piedra al pie de la pared.</summary>
     private static void Skirting(Vg v, float w, uint col, uint line, float h = 14)
     {
         GameArt.Grad(v, -Out, F - h, w + Out, F, Vg.Lighten(col, 0.08f), Vg.Darken(col, 0.18f));
@@ -269,7 +256,6 @@ internal static partial class TowerScenes
         Craft.Flame(v, x, y - 4, 10, 20, t, seed);
     }
 
-    /// <summary>Hiedra que cuelga de un punto, con sus hojas.</summary>
     private static void Vine(Vg v, float x, float y, float len, uint leaf, float t, float seed)
     {
         var n = Math.Max(3, (int)(len / 9));
@@ -288,7 +274,6 @@ internal static partial class TowerScenes
         }
     }
 
-    /// <summary>Estandarte con el pompón de la torre.</summary>
     private static void Banner(Vg v, float x, float y, float k, uint col, uint trim, float t)
     {
         var b = v.At(new Vector2(x, y), MathF.Sin((t * 0.9f) + x) * 0.012f, k);
@@ -310,8 +295,6 @@ internal static partial class TowerScenes
         }
     }
 
-    // ---------------- 1: el zaguán de hiedra ----------------
-
     private static void Ivy(Vg v, float w, float t)
     {
         var stone = C(142, 150, 146);
@@ -320,7 +303,6 @@ internal static partial class TowerScenes
         GameArt.Grad(v, -Out, -Out, w + Out, F, C(120, 130, 136), C(160, 168, 154));
         Bricks(v, w, -Out, F - 14, 46, 23, stone, 1);
 
-        // Arcos abiertos al jardín.
         var gap = Math.Clamp(w * 0.31f, 130, 220);
         for (var i = -1; i <= 1; i++)
         {
@@ -342,7 +324,6 @@ internal static partial class TowerScenes
             GameArt.Beam(v, new Vector2(x, 90), new Vector2(x - 60, 300), 40, C(255, 252, 214), 0.12f);
         }
 
-        // Mata de hiedra por arriba.
         for (var i = 0; i < (int)(w / 26) + 2; i++)
         {
             var x = (i * 26) - 6;
@@ -359,7 +340,6 @@ internal static partial class TowerScenes
         Skirting(v, w, stone, line);
         Tiles(v, w, C(150, 156, 146), C(112, 122, 114), C(176, 180, 162, 150), C(70, 78, 74, 110), false);
 
-        // Musgo y brotes entre las losas.
         for (var i = 0; i < 16; i++)
         {
             var (x, y) = (Rnd(i, 21) * w, F + 8 + (Rnd(i, 22) * 112));
@@ -378,8 +358,6 @@ internal static partial class TowerScenes
         Motes(v, w, t, 14, C(255, 250, 200, 190), 40, 300);
     }
 
-    // ---------------- 2: la biblioteca torcida ----------------
-
     private static void Library(Vg v, float w, float t)
     {
         var wood = C(134, 86, 60);
@@ -392,7 +370,6 @@ internal static partial class TowerScenes
                 v.Heart(x + 12, 40 + (Rnd((int)x, 2) * 90), 3.4f, C(150, 100, 96, 70));
         }
 
-        // Ventana redonda con la luna.
         var wx = w / 2;
         Glow(v, wx, 70, 92, C(160, 176, 250), 1.2f);
         v.Circle(wx, 70, 47, Vg.Darken(wood, 0.1f), line, 2.2f);
@@ -410,7 +387,6 @@ internal static partial class TowerScenes
         v.Circle(wx, 70, 39, 0, line, 1.6f);
         GameArt.Beam(v, new Vector2(wx, 76), new Vector2(wx - 40, 300), 34, C(190, 204, 255), 0.16f);
 
-        // Estanterías inclinadas, a cada lado.
         var side = Math.Max(96, (w - 118) / 2);
         for (var s = 0; s < 2; s++)
         {
@@ -423,7 +399,6 @@ internal static partial class TowerScenes
             }
         }
 
-        // Libros que vuelan.
         for (var i = 0; i < 4; i++)
         {
             var a = (t * (0.24f + (i * 0.05f))) + (i * 1.9f);
@@ -443,14 +418,12 @@ internal static partial class TowerScenes
                 v.Line(x, y0, x, y1, C(70, 40, 36, 150), 1.2f);
         }
 
-        // Alfombra larga.
         var (rw, rn) = (w * 0.36f, w * 0.5f);
         v.Poly(new Vector2[] { new(wx - rw, F + 14), new(wx + rw, F + 14), new(wx + rn, H - 26), new(wx - rn, H - 26) }, C(126, 48, 70), line, 1.8f);
         v.Poly(new Vector2[] { new(wx - rw + 9, F + 19), new(wx + rw - 9, F + 19), new(wx + rn - 13, H - 33), new(wx - rn + 13, H - 33) }, C(158, 62, 82), C(236, 192, 110), 1.8f);
         for (var i = -3; i <= 3; i++)
             v.Fan(new Vector2(wx + (i * rn * 0.25f), F + 60), new Vector2[] { new(wx + (i * rn * 0.25f) - 15, F + 60), new(wx + (i * rn * 0.25f), F + 53), new(wx + (i * rn * 0.25f) + 15, F + 60), new(wx + (i * rn * 0.25f), F + 67) }, i % 2 == 0 ? C(236, 192, 110, 200) : C(110, 38, 62, 220));
 
-        // Velas que flotan y montones de libros.
         for (var i = 0; i < 5; i++)
         {
             var x = w * (0.1f + (i * 0.2f));
@@ -493,7 +466,6 @@ internal static partial class TowerScenes
                 var bh = rh * (0.58f + (Rnd(i, seed + r) * 0.26f));
                 if (k > 0.9f)
                 {
-                    // Hueco con un adorno.
                     v.Circle(x + 6, y - 7, 5, C(120, 190, 200), line, 1);
                     v.Circle(x + 4.4f, y - 8.6f, 1.5f, C(255, 255, 255, 170));
                     x += 14;
@@ -526,13 +498,10 @@ internal static partial class TowerScenes
         }
     }
 
-    // ---------------- 3: el taller de relojería ----------------
-
     private static void Clockwork(Vg v, float w, float t)
     {
         var line = C(54, 38, 42);
         GameArt.Grad(v, -Out, -Out, w + Out, F, C(76, 58, 62), C(132, 96, 78));
-        // Planchas con remaches.
         for (var x = -Out; x < w + Out; x += 78)
         {
             for (var y = -Out; y < F; y += 62)
@@ -543,7 +512,6 @@ internal static partial class TowerScenes
             }
         }
 
-        // Engranajes del fondo, encajados unos con otros.
         var cx = w / 2;
         var turn = t * 0.35f;
         Gear(v, cx - 126, 66, 47, 14, turn, C(150, 102, 72), line);
@@ -553,7 +521,6 @@ internal static partial class TowerScenes
         Gear(v, 12, 40, 34, 10, turn * 1.4f, C(168, 122, 82), line);
         Gear(v, w - 14, 34, 36, 10, -turn * 1.4f, C(168, 122, 82), line);
 
-        // Tuberías con vapor.
         foreach (var (x, s) in new[] { (Math.Max(22, cx - 262), 1f), (Math.Min(w - 22, cx + 262), -1f) })
         {
             v.Line(x, F, x, 96, line, 15);
@@ -568,7 +535,6 @@ internal static partial class TowerScenes
             }
         }
 
-        // El gran reloj, con su péndulo.
         Craft.Block(v, cx - 40, 96, cx + 40, F, 4, C(140, 88, 62), 2);
         v.Rect(cx - 30, 112, cx + 30, F - 12, C(62, 38, 42), line, 1.6f);
         var swing = MathF.Sin(t * 2.1f) * 0.32f;
@@ -638,8 +604,6 @@ internal static partial class TowerScenes
         v.Arc(x, y, r * 0.8f, r * 0.8f, 3.5f, 5, Vg.WithAlpha(C(255, 240, 210), 0.4f), 2);
     }
 
-    // ---------------- 4: el invernadero de cristal ----------------
-
     private static void Greenhouse(Vg v, float w, float t)
     {
         var iron = C(238, 246, 240);
@@ -650,7 +614,6 @@ internal static partial class TowerScenes
         for (var i = 0; i < (int)(w / 40) + 2; i++)
             ScenePainter.DistantTree(v, (i * 40) - 10, F, 44 + (Rnd(i, 4) * 34), 25, i % 2 == 0 ? C(142, 202, 142) : C(166, 216, 156), i);
 
-        // Cristales con su armazón blanco y bóveda.
         var n = Math.Max(4, (int)(w / 92));
         var pw = w / n;
         for (var i = 0; i < n; i++)
@@ -671,7 +634,6 @@ internal static partial class TowerScenes
 
             v.Line(x, 30, x, F - 12, ironLine, 3.6f);
             v.Line(x, 30, x, F - 12, iron, 2);
-            // Volutas.
             v.Arc(x - 7, 40, 7, 7, 0, 5, iron, 2);
             v.Arc(x + 7, 40, 7, 7, -1.9f, MathF.PI, iron, 2);
         }
@@ -679,7 +641,6 @@ internal static partial class TowerScenes
         GameArt.Beam(v, new Vector2(w * 0.72f, -10), new Vector2(w * 0.4f, 320), 60, C(255, 255, 224), 0.2f);
         GameArt.Beam(v, new Vector2(w * 0.4f, -10), new Vector2(w * 0.12f, 320), 40, C(255, 255, 224), 0.15f);
 
-        // Macetas colgantes.
         for (var i = 0; i < 3; i++)
         {
             var x = w * (0.2f + (i * 0.3f));
@@ -698,7 +659,6 @@ internal static partial class TowerScenes
         Skirting(v, w, C(206, 160, 128), C(110, 76, 70), 12);
         Tiles(v, w, C(214, 158, 122), C(176, 116, 94), C(232, 180, 142, 190), C(120, 74, 66, 120));
 
-        // Hojas gigantes a los lados y capullos.
         foreach (var s in new[] { -1, 1 })
         {
             var x = s < 0 ? -4f : w + 4;
@@ -714,7 +674,6 @@ internal static partial class TowerScenes
                 b.Fan(new Vector2(0, -58), new Vector2[] { new(-12 + (i * 3), -44), new(-15 + (i * 6), -60), new(-6 + (i * 3), -78), new(-2 + (i * 4), -60) }, i % 2 == 0 ? C(240, 122, 158) : C(255, 160, 184), C(130, 58, 88), 1.2f);
         }
 
-        // Mariposas.
         for (var i = 0; i < 3; i++)
         {
             var p = new Vector2((w * (0.3f + (i * 0.2f))) + (MathF.Sin((t * 0.6f) + (i * 2)) * 50), 120 + (MathF.Cos((t * 0.9f) + i) * 26));
@@ -741,8 +700,6 @@ internal static partial class TowerScenes
         }
     }
 
-    // ---------------- 5: la cisterna de la luna ----------------
-
     private static void Cistern(Vg v, float w, float t)
     {
         var stone = C(74, 104, 140);
@@ -751,7 +708,6 @@ internal static partial class TowerScenes
         GameArt.Grad(v, -Out, -Out, w + Out, F, C(26, 38, 78), C(52, 98, 138));
         Bricks(v, w, -Out, 170, 52, 26, C(58, 84, 124), 6, 0.3f);
 
-        // Claraboya con la luna y su chorro de luz.
         Glow(v, cx, 26, 130, C(180, 224, 255), 1.6f);
         v.Ellipse(cx, 22, 58, 24, Vg.Darken(stone, 0.2f), line, 2);
         v.Ellipse(cx, 21, 49, 18.4f, C(28, 38, 84), line, 1.4f);
@@ -759,7 +715,6 @@ internal static partial class TowerScenes
         v.Circle(cx - 4, 18, 2.6f, C(230, 224, 200));
         v.Circle(cx + 5, 24, 1.9f, C(230, 224, 200));
 
-        // Bóvedas y columnas en dos planos.
         var gap = Math.Clamp(w / 5f, 96, 140);
         for (var i = -4; i <= 4; i++)
         {
@@ -775,13 +730,11 @@ internal static partial class TowerScenes
         {
             var x = cx + (i * gap);
             Column(v, x, 88, 160, 9, stone, line);
-            // Reflejo en el agua.
             GameArt.Grad(v, x - 9, 172, x + 9, F + 8, C(96, 136, 172, 110), C(96, 136, 172, 0));
         }
 
         GameArt.Beam(v, new Vector2(cx, 16), new Vector2(cx, 190), 44, C(206, 236, 255), 0.26f);
 
-        // El agua, con la luna reflejada y ondas.
         GameArt.Grad(v, -Out, 168, w + Out, F + 2, C(40, 98, 140), C(66, 146, 176));
         v.Line(-Out, 168, w + Out, 168, C(150, 214, 230, 150), 1.6f);
         v.Ellipse(cx + (MathF.Sin(t * 1.4f) * 2), 186, 34, 6, C(240, 252, 236, 150));
@@ -798,7 +751,6 @@ internal static partial class TowerScenes
             v.Ellipse(cx - (w * 0.27f) + (i * w * 0.27f), 190, 5 + (k * 24), 1.2f + (k * 4), 0, C(214, 246, 250, (int)(150 * (1 - k))), 1.3f);
         }
 
-        // Nenúfares farol.
         foreach (var (x, y, k) in new[] { (w * 0.13f, 191f, 1f), (w * 0.37f, 182f, 0.7f), (w * 0.64f, 183f, 0.75f), (w * 0.88f, 192f, 1.05f) })
         {
             var l = v.At(new Vector2(x, y + (MathF.Sin((t * 1.2f) + x) * 1.2f)), 0, k);
@@ -809,7 +761,6 @@ internal static partial class TowerScenes
             l.Circle(0, -7, 2.8f, C(255, 236, 150));
         }
 
-        // Gotas que caen del techo.
         for (var i = 0; i < 6; i++)
         {
             var k = ((t * 0.6f) + Rnd(i, 7)) % 1;
@@ -824,8 +775,6 @@ internal static partial class TowerScenes
         Motes(v, w, t, 14, C(190, 240, 255, 200), 40, 300, 7);
     }
 
-    // ---------------- 6: la fragua de brasas ----------------
-
     private static void Forge(Vg v, float w, float t)
     {
         var rock = C(86, 58, 64);
@@ -835,7 +784,6 @@ internal static partial class TowerScenes
         GameArt.Grad(v, -Out, -Out, w + Out, F, C(48, 28, 42), C(122, 62, 56));
         Bricks(v, w, -Out, F - 12, 50, 27, rock, 11, 0.45f);
 
-        // Cascadas de lava.
         foreach (var x in new[] { w * 0.11f, w * 0.89f })
         {
             Glow(v, x, 120, 84, C(255, 130, 50), 1.7f * pulse);
@@ -852,7 +800,6 @@ internal static partial class TowerScenes
             v.Ellipse(x, F - 4, 20, 4, C(255, 232, 130));
         }
 
-        // El horno, con su boca de fuego.
         Glow(v, cx, 146, 150, C(255, 130, 50), 1.7f * pulse);
         v.Poly(new Vector2[] { new(cx - 38, 40), new(cx + 38, 40), new(cx + 30, -Out), new(cx - 30, -Out) }, C(108, 74, 76), line, 2);
         StoneArch(v, cx, F - 8, 52, 132, 17, C(134, 92, 86), line, 0.86f);
@@ -870,7 +817,6 @@ internal static partial class TowerScenes
         v.Line(cx - 50, F - 38, cx + 50, F - 38, line, 5);
         v.Line(cx - 50, F - 39, cx + 50, F - 39, C(170, 124, 112), 2);
 
-        // Cadenas con ganchos.
         for (var i = 0; i < 4; i++)
         {
             var x = i switch { 0 => w * 0.22f, 1 => w * 0.31f, 2 => w * 0.7f, _ => w * 0.79f };
@@ -894,7 +840,6 @@ internal static partial class TowerScenes
         Skirting(v, w, C(100, 70, 72), line, 12);
         Tiles(v, w, C(94, 62, 66), C(58, 38, 48), C(110, 76, 76, 140), 0, false);
 
-        // Grietas encendidas.
         for (var i = 0; i < 9; i++)
         {
             var x = Rnd(i, 41) * w;
@@ -908,7 +853,6 @@ internal static partial class TowerScenes
             v.Outline(p, C(255, 226, 130, (int)(220 * k)), 1.2f, false);
         }
 
-        // Yunque con su espada a medias.
         var a = v.At(new Vector2(Math.Max(34, w * 0.1f), F + 34));
         a.Ellipse(0, 1, 32, 5, C(20, 10, 18, 110));
         Craft.Block(a, -14, -14, 14, 0, 2, C(126, 82, 62), 1.6f);
@@ -919,8 +863,6 @@ internal static partial class TowerScenes
         Motes(v, w, t, 26, C(255, 184, 84, 240), 20, 310, 34, 1.7f);
     }
 
-    // ---------------- 7: la galería de hielo ----------------
-
     private static void Frost(Vg v, float w, float t)
     {
         var ice = C(180, 222, 246);
@@ -928,7 +870,6 @@ internal static partial class TowerScenes
         var cx = w / 2;
         GameArt.Grad(v, -Out, -Out, w + Out, F, C(96, 138, 200), C(204, 234, 250));
 
-        // Ventanales con la aurora.
         var n = Math.Max(3, (int)(w / 150));
         var pw = w / n;
         for (var i = 0; i < n; i++)
@@ -962,7 +903,6 @@ internal static partial class TowerScenes
             v.Line((i * pw) + 3, 90, (i * pw) + 5, 180, C(255, 255, 255, 90), 1.6f);
         }
 
-        // Carámbanos del techo.
         GameArt.Grad(v, -Out, -Out, w + Out, 16, C(232, 248, 255), C(196, 230, 250));
         for (var i = 0; i < (int)(w / 15) + 2; i++)
         {
@@ -972,7 +912,6 @@ internal static partial class TowerScenes
             v.Tri(x - 5, 14, x - 0.6f, 14, x - 0.4f, 10 + l, C(255, 255, 255, 190));
         }
 
-        // Estatua de hielo de un moogle.
         Skirting(v, w, C(170, 210, 238), line, 12);
         Tiles(v, w, C(190, 226, 246), C(128, 172, 216), C(224, 244, 254, 150), C(94, 134, 186, 90));
         for (var i = 0; i <= n; i++)
@@ -998,8 +937,6 @@ internal static partial class TowerScenes
         Glow(v, cx, 250, 150, C(255, 255, 255), 0.5f);
     }
 
-    // ---------------- 8: el salón de baile encantado ----------------
-
     private static void Ballroom(Vg v, float w, float t)
     {
         var line = C(34, 22, 48);
@@ -1012,7 +949,6 @@ internal static partial class TowerScenes
             v.Fan(new Vector2(x + 15, 62 + ((int)(x / 30) % 2 * 30)), new Vector2[] { new(x + 15, 52 + ((int)(x / 30) % 2 * 30)), new(x + 20, 62 + ((int)(x / 30) % 2 * 30)), new(x + 15, 72 + ((int)(x / 30) % 2 * 30)), new(x + 10, 62 + ((int)(x / 30) % 2 * 30)) }, C(150, 104, 156, 80));
         }
 
-        // Ventanales con luna y relámpagos, y cortinones.
         var gap = Math.Clamp(w * 0.33f, 150, 230);
         for (var i = -1; i <= 1; i++)
         {
@@ -1043,7 +979,6 @@ internal static partial class TowerScenes
             Craft.Round(v, x - 70, 2, x + 70, 12, 4, C(214, 168, 92), line, 1.6f);
         }
 
-        // Retratos: los ojos te siguen.
         foreach (var s in new[] { -1, 1 })
         {
             var x = cx + (s * gap / 2);
@@ -1060,7 +995,6 @@ internal static partial class TowerScenes
             p.Circle(0, 6, 1.8f, C(200, 100, 120));
         }
 
-        // Lámpara de araña torcida.
         var ch = v.At(new Vector2(cx, -8), MathF.Sin(t * 0.7f) * 0.06f);
         ch.Line(0, 0, 0, 34, C(196, 156, 96), 2.6f);
         Glow(ch, 0, 52, 90, C(150, 255, 220), 1.5f);
@@ -1078,7 +1012,6 @@ internal static partial class TowerScenes
         Skirting(v, w, C(120, 74, 92), line, 13);
         Tiles(v, w, C(96, 70, 112), C(58, 40, 78), C(196, 176, 206, 170), 0);
 
-        // Fantasmitas que bailan al fondo.
         for (var i = 0; i < 3; i++)
         {
             var a = (t * 0.5f) + (i * MathF.Tau / 3);
@@ -1089,13 +1022,10 @@ internal static partial class TowerScenes
             g.Circle(4, -18, 1.8f, C(50, 40, 90, 150));
         }
 
-        // Niebla por el suelo.
         for (var i = 0; i < 6; i++)
             v.Ellipse(((i * w / 5) + (t * (5 + i))) % (w + 160) - 80, F + 34 + (Rnd(i, 3) * 80), 74, 9, C(196, 180, 236, 34));
         Motes(v, w, t, 12, C(150, 255, 214, 200), 50, 300, 8);
     }
-
-    // ---------------- 9: el jardín de las nubes ----------------
 
     private static void Clouds(Vg v, float w, float t)
     {
@@ -1104,7 +1034,6 @@ internal static partial class TowerScenes
         var cx = w / 2;
         GameArt.Grad(v, -Out, -Out, w + Out, F + 10, C(112, 178, 246), C(255, 232, 220));
 
-        // Sol, arcoíris e islas flotantes.
         ScenePainter.SunDisc(v, w * 0.8f, 54, 20, C(255, 232, 160), 1, t);
         var hues = new[] { C(255, 150, 150, 110), C(255, 204, 130, 110), C(255, 246, 150, 110), C(160, 232, 170, 110), C(140, 200, 255, 110), C(200, 170, 255, 110) };
         for (var i = 0; i < 6; i++)
@@ -1114,7 +1043,6 @@ internal static partial class TowerScenes
         for (var i = 0; i < 5; i++)
             GameArt.Cloud(v, (((i * w * 0.27f) + (t * (3 + (i % 2 * 3)))) % (w + 180)) - 90, 34 + (i * 31 % 118), 0.8f + (i % 3 * 0.24f), C(255, 255, 255), C(222, 230, 250), 0);
 
-        // Columnata de mármol, con alguna columna rota.
         var n = Math.Max(4, (int)(w / 104));
         for (var i = 0; i <= n; i++)
         {
@@ -1138,9 +1066,7 @@ internal static partial class TowerScenes
                 v.Rect(x, 40, x + 6, 46, C(214, 210, 226));
         }
 
-        // Suelo: nubes y un camino de mármol.
         Tiles(v, w, C(240, 238, 246), C(204, 206, 232), C(255, 252, 244, 190), C(160, 160, 200, 110));
-        // Los bordes de nube son bolas pegadas: primero todas las sombras y luego todas las luces.
         foreach (var (y, step, r, soft) in new[] { (F + 1, 21f, 13f, 11f), (H + 4, 34f, 22f, 16f) })
         {
             for (var pass = 0; pass < 2; pass++)
@@ -1153,7 +1079,6 @@ internal static partial class TowerScenes
             }
         }
 
-        // Pájaros lejanos y plumas.
         for (var i = 0; i < 4; i++)
         {
             var (x, y) = ((((i * 90) + (t * 16)) % (w + 60)) - 30, 60 + (i * 14) + (MathF.Sin(t + i) * 5));
@@ -1178,7 +1103,6 @@ internal static partial class TowerScenes
         ScenePainter.Foliage(v, 15, -30, 15, C(255, 190, 210), seed * 7, t);
         if (seed == 1)
         {
-            // Una casita con su chimenea.
             v.Rect(-23, -17, -5, -1, C(255, 246, 226), C(120, 96, 120), 1.3f);
             v.Tri(-27, -16, -1, -16, -14, -28, C(226, 112, 106), C(120, 60, 80), 1.3f);
             v.Rect(-17, -10, -11, -1, C(150, 104, 90));
@@ -1190,12 +1114,9 @@ internal static partial class TowerScenes
                 GameArt.Flower(v, -24 + (i * 9), 0, 9 + (i % 2 * 4), i % 2 == 0 ? C(255, 230, 140) : C(190, 180, 255), t);
         }
 
-        // Cascadita.
         for (var i = 0; i < 3; i++)
             v.Line(-29 + (i * 2.2f), 4, -30 + (i * 2.2f), 28 + (MathF.Sin((t * 6) + i) * 4), C(214, 242, 255, 170), 1.8f);
     }
-
-    // ---------------- 10: el observatorio ----------------
 
     private static void Stars(Vg v, float w, float t)
     {
@@ -1204,7 +1125,6 @@ internal static partial class TowerScenes
         var cx = w / 2;
         GameArt.Grad(v, -Out, -Out, w + Out, F, C(20, 16, 58), C(74, 52, 128));
 
-        // Nebulosas y estrellas.
         foreach (var (x, y, r, c) in new[] { (w * 0.22f, 70f, 90f, C(214, 110, 220)), (w * 0.7f, 50f, 110f, C(90, 140, 255)), (w * 0.5f, 130f, 100f, C(150, 100, 240)) })
             Glow(v, x, y, r, c, 0.85f);
         for (var i = 0; i < 70; i++)
@@ -1217,7 +1137,6 @@ internal static partial class TowerScenes
                 v.Circle(x, y, 0.8f + (Rnd(i, 4) * 0.7f), C(255, 255, 255, (int)(230 * a)));
         }
 
-        // La constelación del moogle.
         var m = v.At(new Vector2(cx, 86), MathF.Sin(t * 0.2f) * 0.05f);
         Span<Vector2> p = stackalloc Vector2[] { new(0, -16), new(-13, -14), new(-19, -26), new(-24, -8), new(-22, 6), new(-10, 14), new(0, 16), new(10, 14), new(22, 6), new(24, -8), new(19, -26), new(13, -14) };
         m.Outline(p, C(186, 200, 255, 130), 1.4f);
@@ -1227,7 +1146,6 @@ internal static partial class TowerScenes
         m.Circle(0, -40, 5.4f, C(255, 150, 170, 210));
         Glow(m, 0, -40, 17, C(255, 160, 180), 2);
 
-        // Estrella fugaz.
         var k = (t % 5.6f) / 0.9f;
         if (k < 1)
         {
@@ -1236,7 +1154,6 @@ internal static partial class TowerScenes
                 v.Circle(s.X + (i * 5), s.Y - (i * 1.9f), 2.6f - (i * 0.25f), C(255, 246, 206, (int)(230 * (1 - k) * (1 - (i / 9f)))));
         }
 
-        // Costillas de la cúpula.
         for (var i = 0; i < 7; i++)
         {
             var x = i * w / 6;
@@ -1245,7 +1162,6 @@ internal static partial class TowerScenes
             v.Curve(x - 1, F - 10, x - 1 + ((cx - x) * 0.2f), 70, cx - 1 + ((x - cx) * 0.3f), -Out, C(220, 184, 220, 130), 1.6f);
         }
 
-        // Esfera armilar que gira, a un lado, y el gran telescopio, al otro.
         var o = v.At(new Vector2(w * 0.16f, 132));
         Craft.Pot(o, 0, 46, 9, 17, 28, C(140, 102, 150));
         o.Line(0, 46, 0, 32, line, 6);
@@ -1280,7 +1196,6 @@ internal static partial class TowerScenes
         Skirting(v, w, C(100, 74, 136), line, 12);
         Tiles(v, w, C(74, 58, 128), C(40, 32, 84), C(98, 78, 156, 160), C(226, 188, 112, 60));
 
-        // Estrella de oro incrustada en el suelo.
         var f = v.At(new Vector2(cx, F + 62));
         f.Ellipse(0, 0, 118, 30, 0, C(232, 190, 104, 170), 2);
         f.Ellipse(0, 0, 104, 26, 0, C(232, 190, 104, 110), 1.2f);

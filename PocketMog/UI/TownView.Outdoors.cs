@@ -7,17 +7,14 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>La playa y la colina en la calle: qué hay, cómo se dibuja y lo que se hace en el sitio, sin abrir ningún cuadro.</summary>
 public sealed partial class TownView
 {
-    /// <summary>Cuándo se ha escarbado cada montoncito y soplado cada diente de león.</summary>
     private readonly Dictionary<int, float> dug = new();
     private readonly Dictionary<int, float> blown = new();
     private string? outDay;
     private float grew = -9;
     private float called2 = -9;
 
-    /// <summary>El castillo acaba de ganar un piso.</summary>
     public void CastleGrew()
     {
         grew = t;
@@ -26,10 +23,8 @@ public sealed partial class TownView
         plugin.Service.Sounds.Play(Game.SoundCue.Celebrate);
     }
 
-    /// <summary>Se ha gritado por la caracola.</summary>
     public void BlowHorn() => called2 = t;
 
-    /// <summary>Va hasta algo de la playa o de la colina; si hay varios iguales, al que esté en ese punto.</summary>
     public void WalkToSpot(string kind, Vector2 where)
     {
         if (Busy)
@@ -99,7 +94,6 @@ public sealed partial class TownView
             {
                 var (p, k) = (d.Digs[i], i);
 
-                // Los que se acaban de escarbar se ven un rato; los hoyos quedan en el suelo.
                 add(p.X, p.Y - (p.Done ? 30 : 0), 30, 50, () => ScenePainter.DigSpot(dl, cam, p.At, p.Done, t - dug.GetValueOrDefault(k, -99), t));
             }
         }
@@ -116,7 +110,6 @@ public sealed partial class TownView
         add(TownMap.Kites.X, TownMap.Kites.Y, 110, 230, () => ScenePainter.KiteRack(dl, cam, TownMap.Kites, t));
     }
 
-    /// <summary>Escarbar y soplar se hace en el sitio, sin que se pare el paseo.</summary>
     private void UseOutdoors(Thing g)
     {
         if (g.Kind == "dig" && Town.Dig(g.Index) is { } what)
@@ -137,7 +130,6 @@ public sealed partial class TownView
         }
     }
 
-    /// <summary>Lo que salta al encontrar algo que no es de la mochila. Devuelve si era de aquí.</summary>
     private static bool OutdoorPop(Vg v, string kind, float t)
     {
         switch (kind)

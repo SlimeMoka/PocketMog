@@ -9,18 +9,12 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Las tarjetas de las habilidades de combate: las mismas en la ficha, en el árbol y como botones en los combates.</summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Una habilidad para enseñar. <c>Note</c>: lo que falta para tenerla o para poder usarla.</summary>
     private readonly record struct AbilityTile(CombatSkill Skill, float Boost, bool Known, string? Note = null, bool Usable = true, float Charge = -1);
 
     private const float AbilityIcon = 46;
 
-    /// <summary>
-    /// Rejilla de habilidades: dibujo, nombre, coste y lo que hace. Todas las de una fila miden lo mismo.
-    /// Con <paramref name="buttons"/> se pueden pulsar; devuelve la pulsada (o -1).
-    /// </summary>
     private int AbilityGrid(string id, IReadOnlyList<AbilityTile> tiles, float minWidth, int max, bool buttons)
     {
         var clicked = -1;
@@ -82,7 +76,6 @@ public sealed partial class MainWindow
                 var back = Vg.Mix(PanelColor, tint, live ? (hot ? 0.26f : 0.12f) : 0.02f);
                 Plate(dl, a, b, live ? back : Vg.Darken(back, 0.22f), (uint)((i * 7919) + 13), live ? Vg.WithAlpha(s.Limit ? Vg.Col(255, 212, 110) : Vg.Mix(tint, Vg.Col(240, 214, 160), 0.4f), hot ? 1 : 0.7f) : Vg.Col(120, 112, 108, 120), hot ? 2 : 1.3f, 8, 0.8f);
 
-                // El medidor del Límite llena la tarjeta por debajo.
                 if (tile.Charge is >= 0 and < 1)
                     dl.AddRectFilled(new Vector2(a.X + (6 * S), b.Y - (6 * S)), new Vector2(a.X + (6 * S) + ((w - (12 * S)) * tile.Charge), b.Y - (3 * S)), Vg.Col(255, 206, 96), 2 * S);
 
@@ -112,7 +105,6 @@ public sealed partial class MainWindow
         return clicked;
     }
 
-    /// <summary>Todas las de una clase: las que tiene y, con candado, qué hay que aprender en el árbol para tener las demás.</summary>
     private List<AbilityTile> ClassAbilities(Role role)
     {
         var spec = Adv.Spec(role);

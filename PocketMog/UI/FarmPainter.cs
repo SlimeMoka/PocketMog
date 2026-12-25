@@ -5,7 +5,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Iconos de las habilidades del huerto, en la misma placa de metal y cristal que las de los combates.</summary>
 internal static class FarmPainter
 {
     private static readonly uint L = MogPainter.Line;
@@ -22,7 +21,6 @@ internal static class FarmPainter
         if (open)
             return;
 
-        // Sin aprender: apagado y con un candado pequeño, para que se siga viendo lo que es.
         dl.AddRectFilled(min, min + new Vector2(size), C(52, 46, 60, 128), size * 0.2f);
         AbilityPainter.Lock(new Vg(dl, min + new Vector2(size * 0.8f, size * 0.79f), size / 72));
     }
@@ -72,7 +70,6 @@ internal static class FarmPainter
         switch (id)
         {
             case "g_roots":
-                // Brote con las raíces a la vista.
                 foreach (var (x, y, d) in new[] { (-9f, 15f, -5f), (0f, 17f, 1f), (9f, 15f, 5f) })
                 {
                     v.Curve(0, 3, d, 9, x, y, L, 3.8f);
@@ -118,7 +115,6 @@ internal static class FarmPainter
                 AbilityPainter.Coin(v.At(new Vector2(6, -4), 0, 0.72f), t + 1);
                 break;
             case "m_seeds":
-                // Sobre de semillas con la etiqueta del descuento.
                 var pack = v.At(new Vector2(-3, 0), -0.12f);
                 Craft.Round(pack, -10, -14, 10, 14, 2, C(250, 240, 214), L, 1.7f);
                 Craft.Round(pack, -10, -14, 10, -8, 2, C(118, 190, 100), L, 1.3f);

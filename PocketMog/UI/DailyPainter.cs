@@ -6,7 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Los dibujos de la pestaña Diarias: uno por tarea y uno por tipo de contenido. Caben en un cuadro de -16 a 16.</summary>
 public static class DailyPainter
 {
     private static readonly Dictionary<string, (float K, Vector2 Mid)> Fits = new();
@@ -17,7 +16,6 @@ public static class DailyPainter
 
     public static void Duty(Vg v, DutyKind kind, float t) => Fitted(v, "duty." + kind, t);
 
-    /// <summary>Dibuja y encaja en el cuadro, mida lo que mida (la primera vez se mide y se recuerda).</summary>
     private static unsafe void Fitted(Vg v, string id, float t)
     {
         const float box = 30;
@@ -142,7 +140,6 @@ public static class DailyPainter
         }
     }
 
-    /// <summary>El premio de terminarlas todas: un cofre que se abre cuando ya están hechas.</summary>
     public static void Chest(Vg v, bool open, float t)
     {
         var wood = Vg.Col(196, 116, 66);
@@ -174,7 +171,6 @@ public static class DailyPainter
             v.Star(9, -13, 3 + MathF.Sin(t * 3), Craft.White, 0.3f);
     }
 
-    /// <summary>Marca verde de «hecho».</summary>
     public static void Check(Vg v)
     {
         v.Circle(0, 0, 6.6f, Vg.Col(76, 168, 84), L, 1.5f);
@@ -192,7 +188,6 @@ public static class DailyPainter
         h.Heart(-0.6f, -0.8f, 10.4f, Vg.Col(248, 110, 148));
         h.At(new Vector2(-5.4f, -4.6f), -0.6f).Ellipse(0, 0, 2.7f, 1.6f, Craft.White);
 
-        // La manita que acaricia.
         var fur = Vg.Col(255, 246, 232);
         v.Ellipse(6, 9, 7.4f, 5.6f, fur, L, 1.5f);
         foreach (var (x, y) in stackalloc[] { (0.6f, 5.6f), (4.4f, 3.4f), (8.6f, 3.6f) })
@@ -222,7 +217,6 @@ public static class DailyPainter
         v.Circle(-0.8f, -9.4f, 0.9f, Craft.White);
     }
 
-    /// <summary>Puerta de mazmorra entre dos torres; profunda, con escaleras que bajan.</summary>
     private static void Gate(Vg v, uint stone, uint light, bool deep, float t)
     {
         foreach (var s in stackalloc[] { -1f, 1f })
@@ -255,7 +249,6 @@ public static class DailyPainter
         MogPainter.Solid(v, new Vector2(0, -8), new Vector2[] { new(-3, -11), new(3, -11), new(3, -7), new(0, -4.4f), new(-3, -7) }, light, Vg.Darken(light, 0.24f), L, 1.1f);
     }
 
-    /// <summary>Un primal: cara de fuego con ojos que brillan; el extremo, con cuernos y colmillos.</summary>
     private static void Primal(Vg v, uint col, bool extreme, float t)
     {
         Craft.Flame(v, 0, 8, 13, 25, t);
@@ -313,7 +306,6 @@ public static class DailyPainter
         v.Tri(-1.4f, 4.4f, 1.4f, 4.4f, 0, 2, L);
     }
 
-    /// <summary>Pergamino de misión con su lacre y una exclamación.</summary>
     private static void Quest(Vg v, float t)
     {
         Craft.Round(v, -10, -13, 10, 13, 2, Vg.Col(255, 240, 206), L, 1.5f);
@@ -335,7 +327,6 @@ public static class DailyPainter
         }
     }
 
-    /// <summary>Tres estandartes, uno por bando.</summary>
     private static void Flags(Vg v, float t)
     {
         foreach (var (x, y, col, turn) in stackalloc[] { (-6f, 1f, Vg.Col(222, 76, 82), -0.26f), (6f, 1f, Vg.Col(88, 140, 226), 0.26f), (0f, -2f, Vg.Col(250, 200, 80), 0f) })

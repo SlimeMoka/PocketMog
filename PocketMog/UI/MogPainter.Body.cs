@@ -4,16 +4,12 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El cuerpo del moogle: pelo con volumen, brazos, orejas, pompón, alas y el pompón del que nace.</summary>
 public static partial class MogPainter
 {
     private static readonly uint White = Vg.Col(255, 255, 255);
 
-    // ---------------- Formas suaves ----------------
-
     internal static Vector2 Quad(Vector2 a, Vector2 c, Vector2 b, float t) => ((1 - t) * (1 - t) * a) + (2 * (1 - t) * t * c) + (t * t * b);
 
-    /// <summary>Pico curvo (oreja, mechón, pluma, pétalo): de <paramref name="a"/> a la punta y de la punta a <paramref name="b"/>.</summary>
     internal static void Horn(Vg v, Vector2 a, Vector2 c0, Vector2 tip, Vector2 c1, Vector2 b, uint fill, uint line = 0, float thick = 1.4f, bool open = false)
     {
         const int n = 7;
@@ -28,7 +24,6 @@ public static partial class MogPainter
             v.Outline(pts, line, thick, false);
     }
 
-    /// <summary>Pluma o pétalo alargado, con su nervio.</summary>
     internal static void Feather(Vg v, Vector2 root, Vector2 tip, float width, uint fill, uint line, float thick = 1.1f, uint vein = 0)
     {
         var d = tip - root;
@@ -65,7 +60,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Figura con volumen: sombra por el borde de abajo a la derecha y el color por dentro.</summary>
     internal static void Solid(Vg v, Vector2 mid, ReadOnlySpan<Vector2> pts, uint col, uint shade, uint line, float thick = 1.8f, float inset = 0.91f, float dx = -0.8f, float dy = -1.1f)
     {
         if (Vg.Fine)
@@ -81,7 +75,6 @@ public static partial class MogPainter
         v.Fan(mid, inner, col);
     }
 
-    /// <summary>Corona de mechones alrededor de una elipse (pompones y moogles peludos).</summary>
     internal static void Fuzz(Vg v, float cx, float cy, float rx, float ry, int n, float len, float turn, uint fill, uint line = 0, float thick = 1.3f)
     {
         const int per = 4;
@@ -90,7 +83,6 @@ public static partial class MogPainter
         {
             var k = (i % per) / (float)per;
 
-            // Cada mechón sube redondo y cae de golpe, todos hacia el mismo lado.
             var h = k <= 0.7f ? MathF.Sin(k / 0.7f * MathF.PI / 2) : (1 - k) / 0.3f;
             var alt = (i / per) % 2 == 0 ? 1 : 0.7f;
             var a = turn + (i * MathF.Tau / (n * per));
@@ -100,7 +92,6 @@ public static partial class MogPainter
         v.Fan(new Vector2(cx, cy), pts, fill, line, thick);
     }
 
-    /// <summary>Contorno de la cabeza: un poco más ancha por los mofletes.</summary>
     private static void HeadShape(Span<Vector2> pts, Geo g)
     {
         for (var i = 0; i < pts.Length; i++)
@@ -110,7 +101,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Contorno de la cabeza con los mechones de los mofletes de una pieza.</summary>
     private static void FurHead(Span<Vector2> pts, Geo g)
     {
         ReadOnlySpan<Vector3> tufts = [new(0.02f, 0.15f, 3), new(0.29f, 0.18f, 6.8f), new(0.6f, 0.19f, 7.4f), new(0.9f, 0.15f, 3.2f), new(-0.26f, 0.12f, 1.5f)];
@@ -121,7 +111,6 @@ public static partial class MogPainter
             var h = 0f;
             foreach (var t in tufts)
             {
-                // Cada mechón sube despacio y cae de golpe, siempre hacia abajo.
                 var x = (a - t.X) / t.Y;
                 if (x is > -1 and < 1)
                     h = MathF.Max(h, t.Z * (x < 0.35f ? MathF.Pow((x + 1) / 1.35f, 1.35f) : MathF.Pow((1 - x) / 0.65f, 1.1f)));
@@ -132,28 +121,18 @@ public static partial class MogPainter
         }
     }
 
-    // ---------------- Tronco ----------------
-
-    /// <summary>
-    /// El tronco del moogle: con esto se hacen la barriga y toda la ropa, para que siempre siga su contorno en cualquier etapa y cuerpo.
-    /// La altura va de -1 (arriba) a 1 (abajo).
-    /// </summary>
     internal readonly record struct Torso(float Y, float Rx, float Ry)
     {
-        /// <summary>Lo que se curva hacia abajo una costura al rodear la barriga.</summary>
         public float Bulge => Ry * 0.17f;
 
         public float Half(float v) => Rx * MathF.Sqrt(Math.Max(0, 1 - (v * v))) * (1 + (0.06f * v));
 
         public float Row(float v) => Y + (v * Ry);
 
-        /// <summary>Punto sobre la tela: <paramref name="u"/> de -1 (izquierda) a 1.</summary>
         public Vector2 At(float u, float v) => new(u * Half(v), Row(v) + (Bulge * (1 - (u * u)) * Math.Min(1, (1 - MathF.Abs(v)) * 2.2f)));
 
-        /// <summary>Altura (de -1 a 1) de una y del dibujo.</summary>
         public float V(float y) => Math.Clamp((y - Y) / Ry, -1, 1);
 
-        /// <summary>Trozo de tela que rodea el cuerpo entre dos alturas. <paramref name="grow"/>: lo que abulta por fuera.</summary>
         public void Wrap(Vg vg, float v0, float v1, uint col, uint line, float grow = 0.7f, float thick = 1.6f, float u0 = -1, float u1 = 1)
         {
             const int n = 9;
@@ -178,7 +157,6 @@ public static partial class MogPainter
             return p + new Vector2(u * grow * MathF.Sqrt(Math.Max(0, 1 - (v * v))), Math.Max(0, v) * grow * 0.8f);
         }
 
-        /// <summary>Costura o cinta que rodea el cuerpo a una altura.</summary>
         public void Seam(Vg vg, float v, uint col, float thick = 1.2f, float u0 = -0.96f, float u1 = 0.96f)
         {
             Span<Vector2> pts = stackalloc Vector2[11];
@@ -187,7 +165,6 @@ public static partial class MogPainter
             vg.Outline(pts, col, thick, false);
         }
 
-        /// <summary>Costura de arriba abajo.</summary>
         public void Drop(Vg vg, float u, float v0, float v1, uint col, float thick = 1.2f)
         {
             Span<Vector2> pts = stackalloc Vector2[9];
@@ -197,14 +174,12 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Tono claro de la barriga y el hocico (en los pelajes oscuros, sin pasarse).</summary>
     private static uint Pale(uint fur)
     {
         var light = ((fur & 0xFF) + ((fur >> 8) & 0xFF) + ((fur >> 16) & 0xFF)) / 765f;
         return Vg.Lighten(fur, 0.18f + (0.4f * light));
     }
 
-    /// <summary>Estrellitas que titilan en el pelaje de galaxia.</summary>
     private static void FurStars(Vg vg, Geo g, bool head, float time)
     {
         var (y, rx, ry) = head ? (g.HeadY, g.HeadRx, g.HeadRy) : (g.BodyY, g.BodyRx, g.BodyRy);
@@ -220,7 +195,6 @@ public static partial class MogPainter
 
     private static Torso TorsoOf(Geo g) => new(g.BodyY, g.BodyRx, g.BodyRy);
 
-    /// <summary>Los pies se quedan plantados aunque el cuerpo se incline; al tumbarse, saltar o dar volteretas van con él.</summary>
     private static Vg FeetFrame(Vg baseVg, Vg body, Geo g, MogPose pose)
     {
         if (pose.Flip != 0 || MathF.Abs(pose.Tilt) > 0.9f)
@@ -229,17 +203,14 @@ public static partial class MogPainter
         return baseVg.At(new Vector2(pose.X, Math.Min(0, pose.Bob - pose.Jump)) * g.Size, pose.Tilt * (0.2f + (0.8f * k)), g.Size);
     }
 
-    /// <summary>Pies. Si se separan mucho del cuerpo se ve la pierna, y sentado se ven las plantas.</summary>
     private static void DrawFeet(Vg vg, Vg body, Geo g, MogPose pose, uint fur, uint shade, uint line, bool fine)
     {
-        // Si anda hacia un lado, el pie de lejos va primero.
         var first = pose.Spin > 0 ? 1 : -1;
         foreach (var side in new[] { first, -first })
         {
             var off = side < 0 ? pose.FootL : pose.FootR;
             if (pose.Sit >= 0.5f)
             {
-                // Sentado: las patitas hacia delante, con sus almohadillas.
                 var s = vg.At(new Vector2(side * 13.4f, -5.4f) + off, side * 0.22f);
                 s.Ellipse(0, 0, 8, 8.4f, shade, line, 1.8f);
                 s.Ellipse(-0.4f, -0.5f, 6.8f, 7.1f, fur);
@@ -253,14 +224,12 @@ public static partial class MogPainter
             var at = new Vector2(side * 9.4f, 0) + off;
             if (off.LengthSquared() > 30 || pose.Dip < -0.8f)
             {
-                // Pierna.
                 var hip = new Vector2(side * 8.4f, Math.Min(-8, g.BodyY + (g.BodyRy * 0.5f)));
                 var from = Unmap(vg, body.P(hip));
                 var bend = ((from + at) / 2) + new Vector2(side * 2, -2.6f);
                 new Foe(vg, 0, 1, false, line).Limb(from.X, from.Y, bend.X, bend.Y, at.X, at.Y - 4.4f, 8.4f, fur);
             }
 
-            // Levantado, el pie apunta hacia donde da la patada.
             var f = vg.At(at, Math.Clamp(-off.Y / 30, 0, 1) * Math.Clamp(-(at.X) / 20, -1, 1) * -0.8f);
             if (Vg.Fine)
             {
@@ -279,7 +248,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>De la pantalla a las medidas de un lienzo.</summary>
     private static Vector2 Unmap(Vg v, Vector2 screen)
     {
         var o = v.P(0, 0);
@@ -304,13 +272,11 @@ public static partial class MogPainter
 
         Solid(vg, new Vector2(0, g.BodyY), pts, fur, shade, fluffy ? 0 : line, 2, 0.93f, -0.9f, -0.9f);
 
-        // Barriga clara, con el borde de pelo.
         var belly = Pale(fur);
         Fuzz(vg, -0.4f, g.BodyY + (g.BodyRy * 0.33f), g.BodyRx * 0.58f, g.BodyRy * 0.47f, 13, 1.5f, 0.2f, Vg.WithAlpha(belly, 0.95f));
         if (!bare)
             return;
 
-        // Pechera de pelo bajo la barbilla.
         var chin = g.HeadY + g.HeadRy - 3;
         for (var i = -1; i <= 1; i++)
         {
@@ -320,7 +286,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Patita: una elipse con tres deditos que asoman por abajo.</summary>
     private static void Paw(Vg v, float x, float y, float rx, float ry, uint fur, uint line, float thick)
     {
         Span<Vector2> pts = stackalloc Vector2[v.Scale * rx < 7 ? 20 : 36];
@@ -338,14 +303,8 @@ public static partial class MogPainter
         v.Fan(new Vector2(x, y), pts, fur, line, thick);
     }
 
-    // ---------------- Brazos ----------------
-
-    /// <summary>
-    /// Un brazo en una postura: hombro, mano, dónde se dibuja la manita, el codo y si pasa por delante de la cabeza.
-    /// </summary>
     internal readonly record struct ArmShape(Vector2 Shoulder, Vector2 Hand, Vector2 End, Vector2 Bend, bool High);
 
-    /// <summary>El brazo de un lado. Al levantarse, la mano se separa del cuerpo para no quedar detrás de la cabeza.</summary>
     private static ArmShape ArmOf(Geo g, int side, MogPose pose)
     {
         var (arm, reach, goal) = side < 0 ? (pose.ArmL, pose.ReachL, pose.HandL) : (pose.ArmR, pose.ReachR, pose.HandR);
@@ -361,11 +320,9 @@ public static partial class MogPainter
             end = Vector2.Lerp(end, to, reach);
             high = end.Y < g.HeadY + g.HeadRy + 1;
 
-            // El codo sale hacia fuera, más cuanto más cerca del cuerpo tiene la mano.
             var near = Math.Clamp(1 - ((side * (end.X - from.X)) / 14), 0, 1.6f);
             var face = high ? Math.Clamp((g.HeadRx * 0.8f) - (side * end.X), 0, 16) * 0.75f : 0;
 
-            // Con las manos sobre la cabeza, los brazos la rodean en vez de taparle la cara.
             face += Math.Clamp((g.HeadY - (g.HeadRy * 0.3f) - end.Y) / 20, 0, 1) * Math.Max(0, g.HeadRx - (side * end.X)) * 0.9f;
             bend = Vector2.Lerp(bend, new Vector2(side * (1.6f + (near * 5) + face), 1 + (near * 2.4f) + (face * 0.35f)), reach);
         }
@@ -373,7 +330,6 @@ public static partial class MogPainter
         return new(from, hand, end, ((from + end) / 2) + bend, high);
     }
 
-    /// <summary>Un brazo con su manga (si la ropa tiene) y su manita.</summary>
     private static void DrawArm(Vg vg, ArmShape a, int side, Sleeve sleeve, uint fur, uint shade, uint line, bool fine)
     {
         var (from, end, bend) = (a.Shoulder, a.End, a.Bend);
@@ -393,7 +349,6 @@ public static partial class MogPainter
             vg.Line(c.X - (n.X * 0.9f), c.Y - (n.Y * 0.9f), c.X + (n.X * 0.9f), c.Y + (n.Y * 0.9f), sleeve.Cuff == 0 ? Vg.Darken(sleeve.Color, 0.15f) : sleeve.Cuff, sleeve.Long ? 2.8f : 2f);
         }
 
-        // Manita redonda, con los deditos marcados hacia donde apunta el brazo.
         var dir = end - bend;
         var h = vg.At(end + new Vector2(0, 1), a.High ? MathF.Atan2(dir.Y, dir.X) - (MathF.PI / 2) : 0);
         if (Vg.Fine)
@@ -421,10 +376,7 @@ public static partial class MogPainter
             h.Curve(i * 1.9f, 5.4f, i * 2.2f, 3.6f, i * 1.7f, 2.4f, line, 1);
     }
 
-    /// <summary>Manga de una prenda (color 0: sin manga) y su puño.</summary>
     internal readonly record struct Sleeve(uint Color, uint Cuff = 0, bool Long = true);
-
-    // ---------------- Cabeza ----------------
 
     private static void DrawHead(Vg vg, Geo g, bool fluffy, uint fur, uint shade, uint line, bool fine)
     {
@@ -440,7 +392,6 @@ public static partial class MogPainter
             HeadShape(pts, g);
         Solid(vg, new Vector2(0, hy), pts, fur, shade, fluffy ? 0 : line, 2, 0.935f, -0.9f, -1.2f);
 
-        // Mechones de los mofletes: rompen el borde para que se note el pelo.
         if (!fluffy && !Vg.Fine)
         {
             foreach (var side in new[] { -1, 1 })
@@ -451,7 +402,6 @@ public static partial class MogPainter
             }
         }
 
-        // Brillo de la frente y pelitos.
         vg.Soft(-g.HeadRx * 0.32f, hy - (g.HeadRy * 0.52f), g.HeadRx * 0.44f, g.HeadRy * 0.28f, White, 0.55f);
         if (!fine)
             return;
@@ -487,7 +437,6 @@ public static partial class MogPainter
         var deep = back ? fur : Vg.Mix(Vg.Darken(EarIn, 0.16f), fur, 0.1f);
         Vector2 S(float x, float y) => new(side * x, y);
 
-        // Pelitos que tapan la base de la oreja por dentro.
         void Hair(float x, float y, float lean)
         {
             if (Vg.Fine && ears is EarType.Long or EarType.Pointy)
@@ -530,7 +479,6 @@ public static partial class MogPainter
                 break;
             case EarType.Floppy:
             {
-                // Caídas a los lados: se dibujan delante de la cabeza.
                 if (!front)
                     return;
                 var e = vg;
@@ -562,7 +510,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Mechón de pelo en lo alto de la cabeza.</summary>
     private static void DrawTuft(Vg vg, Tuft tuft, Geo g, uint fur, uint shade, uint line)
     {
         var top = g.HeadY - g.HeadRy;
@@ -654,7 +601,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Lazo con sus dos vueltas, las puntas y el nudo.</summary>
     internal static void Ribbon(Vg vg, float x, float y, float k, uint col, uint line, bool tails = true)
     {
         var dark = Vg.Darken(col, 0.2f);
@@ -675,8 +621,6 @@ public static partial class MogPainter
         vg.Circle(x - (0.8f * k), y - (1 * k), 0.9f * k, Vg.Lighten(col, 0.6f));
     }
 
-    // ---------------- Pompón ----------------
-
     private static void DrawAntenna(Vg vg, MogLook look, Geo g, MogPose pose, uint line, float time)
     {
         var baseY = g.HeadY - g.HeadRy + 2;
@@ -695,7 +639,6 @@ public static partial class MogPainter
         DrawPom(vg, look.PomShape, PomColor(look.Pom, time), new Vector2(tip.X, tip.Y - r + 2), r, line, time);
     }
 
-    /// <summary>El pompón en sí (también lo usa la pantalla de creación).</summary>
     public static void DrawPom(Vg vg, PomShape shape, uint pom, Vector2 c, float r, uint line, float time)
     {
         var shine = Vg.WithAlpha(White, 0.7f);
@@ -742,7 +685,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Bola de pelo: el borde de mechones y, si se ve de cerca, capas de pelitos peinados en remolino.</summary>
     internal static void Fur(Vg vg, Vector2 c, float s, uint col, uint line, float time)
     {
         var turn = (0.05f * MathF.Sin((time * 1.3f) + c.X)) + (c.X * 0.03f);
@@ -769,8 +711,6 @@ public static partial class MogPainter
         vg.Soft(c.X - (s * 0.34f), c.Y - (s * 0.42f), s * 0.46f, s * 0.34f, White, 0.55f);
     }
 
-    // ---------------- Alas ----------------
-
     private static void DrawWing(Vg vg, string style, int side, Vector2 at, float size, float flap, uint line, float time)
     {
         var w = vg;
@@ -789,7 +729,6 @@ public static partial class MogPainter
         switch (style)
         {
             case "wing_eorzea":
-                // Alas de murciélago moradas, grandes y con cuatro puntas, como las de Eorzea.
                 Bat(w, Vg.Col(124, 68, 160), line, new(6, -19), new(36, -30), new(39, -13), new(33, 3), new(18, 9));
                 break;
             case "wing_bat":
@@ -803,7 +742,6 @@ public static partial class MogPainter
                     Horn(w, new Vector2(x, y) + new Vector2(-d.Y * 1.8f, d.X * 1.8f), new Vector2(x, y) + (d * 3), new Vector2(x, y) + (d * 6) + new Vector2(0, 1.6f), new Vector2(x, y) + (d * 2), new Vector2(x, y) - new Vector2(-d.Y * 1.8f, d.X * 1.8f), Vg.Col(240, 230, 200), line, 0.9f);
                 }
 
-                // Escamas en el hueso de arriba.
                 for (var i = 0; i < 4; i++)
                     w.Arc(13 + (i * 5), -21.5f - (i * 1.4f), 2, 1.8f, 0.2f, 2.9f, Vg.Col(34, 104, 80), 1);
                 break;
@@ -865,7 +803,6 @@ public static partial class MogPainter
                 w.Circle(16, -9, 17, Vg.WithAlpha(fill, 0.16f));
                 foreach (var (tx, ty, fat) in new[] { (22f, 9f, 3.4f), (33f, -4f, 4.2f), (29f, -21f, 4.8f), (13f, -28f, 4f) })
                 {
-                    // Esquirla con una cara clara y otra oscura.
                     var tip = new Vector2(tx, ty);
                     var n = Vector2.Normalize(new Vector2(-ty, tx)) * fat;
                     var knee = tip * 0.66f;
@@ -927,7 +864,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Hoja con nervios.</summary>
     internal static void Leaf(Vg w, Vector2 tip, float fat, uint fill, uint line)
     {
         Feather(w, Vector2.Zero, tip, fat, Vg.Darken(fill, 0.14f), line, 1.3f);
@@ -944,7 +880,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Ala de plumas en tres filas.</summary>
     internal static void Feathers(Vg w, uint light, uint mid, uint deep, uint line)
     {
         var edge = Vg.Mix(deep, line, 0.45f);
@@ -970,7 +905,6 @@ public static partial class MogPainter
         w.Ellipse(3, -4, 5, 5, Vg.Lighten(light, 0.4f));
     }
 
-    /// <summary>Ala de piel tensada: cada paño abomba entre dos huesos, con sus pliegues, nudillos y uña.</summary>
     private static void SkinWing(Vg w, uint fill, uint line, Vector2 wrist, ReadOnlySpan<Vector2> tips)
     {
         var (root, last) = (new Vector2(0, 2), new Vector2(1, 5));
@@ -1017,7 +951,6 @@ public static partial class MogPainter
         Horn(w, wrist + new Vector2(-1.8f, -1.2f), wrist + new Vector2(-3, -5), wrist + new Vector2(1, -8.4f), wrist + new Vector2(0.4f, -4), wrist + new Vector2(1.6f, -1.8f), Vg.Col(248, 236, 212), ink, 0.9f);
     }
 
-    /// <summary>Ala de murciélago: membrana entre los dedos, huesos y una uña en la muñeca.</summary>
     internal static void Bat(Vg w, uint fill, uint line, Vector2 wrist, params ReadOnlySpan<Vector2> tips)
     {
         if (Vg.Fine)
@@ -1046,7 +979,6 @@ public static partial class MogPainter
         var mid = (wrist * 0.55f) + (tips[1] * 0.28f);
         w.Fan(mid, pts, Vg.Darken(fill, 0.17f), line, 1.7f);
 
-        // Paños claros entre hueso y hueso.
         Span<Vector2> cloth = stackalloc Vector2[per + 2];
         for (var j = 0; j < tips.Length; j++)
         {
@@ -1073,8 +1005,6 @@ public static partial class MogPainter
         Horn(w, wrist + new Vector2(-2.2f, 0.6f), wrist + new Vector2(-2.6f, -4), wrist + new Vector2(0.8f, -6.4f), wrist + new Vector2(0.6f, -3), wrist + new Vector2(2.2f, -0.6f), Vg.Col(248, 238, 214), line, 1);
     }
 
-    // ---------------- El pompón del que nace ----------------
-
     private static void DrawEgg(Vg vg, MogLook look, MogPose pose, float time)
     {
         var (fur, dark) = FurColors(look.Fur, time);
@@ -1083,7 +1013,6 @@ public static partial class MogPainter
         vg.Origin += new Vector2(0, (pose.Bob - pose.Jump) * vg.Scale);
         vg.Rotation = pose.Tilt;
 
-        // Un pompón grande y peludo con alitas y su antena.
         foreach (var side in new[] { -1, 1 })
             DrawWing(vg, look.Wings, side, new Vector2(side * 16, -26), 0.6f * Math.Clamp(look.WingSize, 0.5f, 1.8f), pose.Wing, Line, time);
         Fuzz(vg, 0, -26, 21.5f, 24, 20, 4.2f, MathF.Sin(time) * 0.05f, shade, Line, 1.9f);
@@ -1115,7 +1044,6 @@ public static partial class MogPainter
         vg.Curve(-0.3f, -50, -0.3f, -58, tip.X - 0.3f, tip.Y, Vg.Lighten(Line, 0.32f), 0.9f);
         DrawPom(vg, look.PomShape, PomColor(look.Pom, time), new Vector2(tip.X, tip.Y - 5), 6.5f, Line, time);
 
-        // Ojitos cerrados: está durmiendo dentro.
         foreach (var side in new[] { -1, 1 })
         {
             vg.Arc(side * 7, -27.6f, 3.8f, 3, 0.15f, MathF.PI - 0.15f, Line, 2);

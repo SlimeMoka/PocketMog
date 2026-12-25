@@ -5,7 +5,6 @@ using V2 = System.Numerics.Vector2;
 
 namespace PocketMog.UI;
 
-/// <summary>Las piezas con las que se montan los iconos de habilidad y los efectos. Caben en -18..18 y se desvanecen con el color que se les da.</summary>
 internal static partial class AbilityPainter
 {
     private static V2[] P(params ReadOnlySpan<float> xy)
@@ -20,14 +19,12 @@ internal static partial class AbilityPainter
 
     private static float A(uint col) => (col >> 24) / 255f;
 
-    /// <summary>Tinta del contorno, tan transparente como el color.</summary>
     private static uint InkOf(uint col) => Vg.WithAlpha(Ink, A(col));
 
     private static uint Glint(uint col, float k = 0.7f) => Vg.WithAlpha(White, A(col) * k);
 
     private static uint Dim(uint col, float k = 0.4f) => Vg.WithAlpha(C(40, 20, 50), A(col) * k);
 
-    /// <summary>Tramo de aro que afina en las puntas, con su contorno: remolinos, flechas curvas, estelas. <paramref name="tail"/>: donde más ancho es (0..1).</summary>
     private static void Sweep(Vg v, float x, float y, float rx, float ry, float a0, float a1, float w, uint col, bool ink = true, float tail = 0.5f)
     {
         const int n = 26;
@@ -56,7 +53,6 @@ internal static partial class AbilityPainter
         }
     }
 
-    /// <summary>Estrella con las puntas talladas: media cara a la luz y media en sombra.</summary>
     public static void Star(Vg v, float r, uint col)
     {
         const float dip = 0.5f;
@@ -103,7 +99,6 @@ internal static partial class AbilityPainter
         v.Circle(x - (r * 0.74f), y + (r * 0.02f), r * 0.06f, Glint(col, 0.9f));
     }
 
-    /// <summary>Rayo o esquirla que sale del centro hacia arriba, con media cara más clara.</summary>
     private static void Ray(Vg v, float half, float from, float to, uint col)
     {
         v.Fan(new V2(0, (from * 0.7f) + (to * 0.3f)), P(-half, from, -half * 0.5f, (from * 0.6f) + (to * 0.4f), 0, to, half * 0.5f, (from * 0.6f) + (to * 0.4f), half, from), col, InkOf(col), 1.1f);
@@ -208,7 +203,6 @@ internal static partial class AbilityPainter
         v.Arc(0, 3, 2.9f, 2.9f, 0.4f, 2.2f, C(255, 236, 170), 0.7f);
     }
 
-    /// <summary>Espada con la punta hacia arriba: hoja con su vaceo, guarda con gema, puño encordado y pomo.</summary>
     public static void Sword(Vg v, uint blade)
     {
         var ink = InkOf(blade);
@@ -219,7 +213,6 @@ internal static partial class AbilityPainter
         v.Stroke(-0.4f, 4, -0.4f, -4, -0.4f, -11.4f, Vg.WithAlpha(Vg.Lighten(blade, 0.4f), 0.9f), 0.7f, 0.2f);
         v.Line(-2.4f, -12, -2.2f, -3, Glint(blade, 0.95f), 0.9f);
 
-        // Puño de cuero encordado.
         Craft.Round(v, -2.2f, 8, 2.2f, 16, 1, C(146, 86, 64), ink, 1.5f);
         for (var i = 0; i < 3; i++)
             v.Line(-1.9f, 11.4f + (i * 2), 1.9f, 10 + (i * 2), C(214, 158, 112), 0.8f);
@@ -239,7 +232,6 @@ internal static partial class AbilityPainter
         v.Fan(new V2(0, -1), ShieldShape(1), Vg.WithAlpha(Gold, A(col)), ink, 1.9f);
         v.Fan(new V2(0, -1), ShieldShape(0.78f), col, Vg.WithAlpha(C(150, 96, 40), A(col)), 1.3f);
 
-        // Media cara a la luz y media en sombra, y los clavos del cerco.
         v.Poly(P(0, -13, -5, -11, -9.8f, -9.8f, -10.2f, -2, -8.6f, 4.4f, -5, 9, 0, 13), Glint(col, 0.2f));
         v.Soft(5, 5, 7, 8, Vg.Darken(col, 0.4f), 0.5f * A(col));
         v.Stroke(-12, 1, -13.4f, -7, -12, -12, C(255, 248, 214), 1.1f);
@@ -247,7 +239,6 @@ internal static partial class AbilityPainter
         foreach (var (x, y) in stackalloc[] { (-11.7f, -11.4f), (11.7f, -11.4f), (0f, -15.4f), (-10.6f, 3.4f), (10.6f, 3.4f), (0f, 15f) })
             v.Circle(x, y, 1, C(255, 244, 200), C(160, 104, 44), 0.6f);
 
-        // Escudo de armas: la carita de un moogle.
         foreach (var s in stackalloc[] { -1f, 1f })
             v.Fan(new V2(s * 3.6f, -3.6f), S(s * 1.4f, -3.4f, s * 4.8f, -7, s * 5.4f, -1.4f), C(255, 246, 226), ink, 0.9f);
         v.Stroke(0, -4, 0.6f, -6.6f, 0, -8.4f, ink, 1, 0.8f);
@@ -282,7 +273,6 @@ internal static partial class AbilityPainter
         v.Soft(r * 0.24f, r * 0.36f, r * 0.36f, r * 0.22f, Vg.Lighten(col, 0.7f), alpha * 0.55f);
     }
 
-    /// <summary>Alita de plumas: tres filas que se montan unas sobre otras.</summary>
     private static void Wing(Vg v, uint col)
     {
         var root = new V2(-10, 11);
@@ -318,7 +308,6 @@ internal static partial class AbilityPainter
         }
     }
 
-    /// <summary>Flecha que apunta a la derecha.</summary>
     public static void Arrow(Vg v, uint fletch)
     {
         var ink = InkOf(fletch);
@@ -333,7 +322,6 @@ internal static partial class AbilityPainter
                 v.Line(-9.4f - (i * 2.6f), s * 0.8f, -12.6f - (i * 2.4f), s * 4.6f, Vg.WithAlpha(Vg.Darken(c, 0.3f), 0.75f), 0.7f);
         }
 
-        // Ataduras de hilo y punta tallada.
         foreach (var x in stackalloc[] { -7f, 8.4f })
         {
             Craft.Round(v, x - 1.5f, -2, x + 1.5f, 2, 0.8f, C(236, 220, 180), ink, 0.9f);
@@ -362,7 +350,6 @@ internal static partial class AbilityPainter
         }
     }
 
-    /// <summary>Cristal tallado con sus caras, su veta y su brillo.</summary>
     public static void Crystal(Vg v, float w, float h, uint col)
     {
         var ink = InkOf(col);
@@ -377,7 +364,6 @@ internal static partial class AbilityPainter
         v.Line(w * 0.1f, -h * 0.16f, w * 0.02f, h * 0.2f, Glint(col, 0.55f), 0.7f);
     }
 
-    /// <summary>Remolino de aire: anillos que se cierran hacia abajo, con las hojas que arrastra.</summary>
     public static void Swirl(Vg v, uint col, float t, float r = 15)
     {
         v.Soft(0, 0, r * 1.1f, r * 1.2f, col, 0.2f * A(col));
@@ -411,7 +397,6 @@ internal static partial class AbilityPainter
         for (var i = 0; i < 9; i++)
             v.Circle(((i * 7.3f) % 19) - 9, ((i * 5.1f) % 17) - 8, 0.5f + (i % 3 * 0.2f), Dim(col, 0.3f));
 
-        // Grietas encendidas por dentro.
         foreach (var (w, c) in stackalloc[] { (3.4f, Vg.WithAlpha(crack, 0.35f)), (1.7f, crack), (0.7f, Vg.WithAlpha(Vg.Lighten(crack, 0.7f), 0.9f)) })
         {
             v.Outline(P(-7, 8.6f, -3.6f, 5.6f, 0, 3, -1.4f, -2.6f, 2.6f, -4.4f, 5.6f, -8), c, w, false);
@@ -422,7 +407,6 @@ internal static partial class AbilityPainter
         v.Stroke(-10.6f, -4, -8.4f, -9, -3, -11.6f, Glint(col, 0.7f), 1.1f);
     }
 
-    /// <summary>Meteorito con su cola hacia arriba a la derecha.</summary>
     public static void Comet(Vg v, uint col, float t)
     {
         v.Soft(1, -1, 20, 20, col, 0.3f * A(col));
@@ -446,19 +430,16 @@ internal static partial class AbilityPainter
         Rock(v.At(new V2(-5, 5), t * 2, 0.72f), Vg.WithAlpha(C(134, 104, 122), A(col)), Vg.WithAlpha(C(255, 180, 80), A(col)));
     }
 
-    /// <summary>Puño enguantado: cuatro nudillos, el pulgar cruzado y la vuelta del guante.</summary>
     public static void Fist(Vg v, uint glove)
     {
         var ink = InkOf(glove);
         var dark = Vg.Darken(glove, 0.2f);
 
-        // La muñeca, con su ribete y sus puntadas.
         v.Fan(new V2(-1, 11), S(-8.6f, 5, 6.6f, 5, 8, 11, 7, 17, -9.6f, 17, -10, 11), dark, ink, 1.8f);
         v.Stroke(-9.4f, 13, -1, 15, 7.6f, 13, Gold, 2.2f, 0.8f);
         v.Stroke(-9.2f, 12.4f, -1, 14.4f, 7.4f, 12.4f, C(255, 246, 206), 0.7f, 0.8f);
         v.Fan(new V2(0, -2), S(-12.6f, 3, -13.6f, -4, -11, -9.6f, 0, -11, 11, -9.6f, 13, -3, 11, 4, 6, 8, -7, 8), glove, ink, 1.9f);
 
-        // Nudillos, de atrás adelante.
         for (var i = 0; i < 4; i++)
         {
             var x = -9.2f + (i * 6);
@@ -541,7 +522,6 @@ internal static partial class AbilityPainter
         }
     }
 
-    /// <summary>Moneda de moogle, con su canto estriado, que gira.</summary>
     public static void Coin(Vg v, float t)
     {
         var f = MathF.Max(0.25f, MathF.Abs(MathF.Cos(t * 2)));
@@ -558,7 +538,6 @@ internal static partial class AbilityPainter
         v.Arc(0, 0, 11.4f * f, 11.8f, 3.2f, 4.9f, C(255, 250, 214), 1.3f);
         v.Arc(0, 0, 9 * f, 9.6f, 0.2f, 1.8f, C(255, 236, 160), 0.9f);
 
-        // La carita en relieve.
         var face = C(255, 236, 170);
         var low = C(186, 124, 50);
         foreach (var s in stackalloc[] { -1f, 1f })
@@ -572,7 +551,6 @@ internal static partial class AbilityPainter
         v.Stroke(-6 * f, 9, 0, -2, 5 * f, -10, Vg.WithAlpha(White, 0.4f), 2);
     }
 
-    /// <summary>Bala con su estela, hacia la derecha.</summary>
     public static void Bullet(Vg v, uint col)
     {
         v.Poly(P(-23, 0, -4, -4.8f, -4, 4.8f), Vg.WithAlpha(col, 0.5f));
@@ -599,7 +577,6 @@ internal static partial class AbilityPainter
         v.Poly(P(-5, -9, 17, 0, -5, -2.6f), Vg.Lighten(Steel, 0.6f));
         v.Poly(P(-5, 9, 17, 0, -5, 3.4f), Vg.Darken(Steel, 0.2f));
 
-        // La espiral, que avanza al girar.
         for (var i = 0; i < 5; i++)
         {
             var x = -6 + (((i * 5) + (t * 24)) % 24);
@@ -643,7 +620,6 @@ internal static partial class AbilityPainter
         v.Circle(-8.8f, -19.2f, 0.8f, C(255, 220, 214));
     }
 
-    /// <summary>Cabeza de carbunclo (la criatura del invocador) o de fiera, según el color.</summary>
     public static void Beast(Vg v, uint fur, float t)
     {
         var ink = InkOf(fur);
@@ -655,7 +631,6 @@ internal static partial class AbilityPainter
             e.Stroke(-1.4f, 0, -1.4f, -6, -0.2f, -11, C(255, 232, 238), 0.9f);
         }
 
-        // Los mechones de las mejillas asoman por detrás de la cara.
         foreach (var s in stackalloc[] { -1f, 1f })
         {
             for (var i = 0; i < 3; i++)
@@ -678,7 +653,6 @@ internal static partial class AbilityPainter
         v.Stroke(0, 7.6f, -0.6f, 10, -3, 9.8f, Ink, 0.9f);
         v.Stroke(0, 7.6f, 0.6f, 10, 3, 9.8f, Ink, 0.9f);
 
-        // El rubí de la frente.
         v.Soft(0, -5.4f, 7, 8, C(255, 90, 110), 0.5f);
         v.Poly(P(0, -11, 3.6f, -5.8f, 0, -0.8f, -3.6f, -5.8f), C(240, 70, 96), ink, 1.3f);
         v.Tri(0, -10, -2.8f, -5.8f, 0, -5.8f, C(255, 190, 196));
@@ -686,7 +660,6 @@ internal static partial class AbilityPainter
         v.Circle(-0.9f, -7.4f, 0.6f, White);
     }
 
-    /// <summary>Fénix visto de frente, con las alas abiertas.</summary>
     public static void Phoenix(Vg v, float t)
     {
         var f = MathF.Sin(t * 5) * 0.12f;
@@ -739,13 +712,11 @@ internal static partial class AbilityPainter
         v.Fan(new V2(0, -6.8f), S(-1.9f, -7.8f, 0, -8.4f, 1.9f, -7.8f, 0, -4), C(255, 236, 150), Ink, 1);
     }
 
-    /// <summary>Cabeza de dragón de perfil, mirando a la derecha.</summary>
     public static void Dragon(Vg v, uint col, float t, float open = 0.5f)
     {
         var ink = InkOf(col);
         var low = Vg.Darken(col, 0.2f);
 
-        // Cuernos con sus anillos.
         foreach (var (x, y, l, a) in stackalloc[] { (-9f, -3f, 13f, -1.5f), (-5.4f, -9f, 16f, -1.1f) })
         {
             var h = v.At(new V2(x, y), a);
@@ -754,21 +725,18 @@ internal static partial class AbilityPainter
                 h.Stroke(-2.7f + (i * 0.5f), -l * 0.17f * i, 0, (-l * 0.17f * i) + 1.2f, 2.6f - (i * 0.2f), -l * 0.17f * i, C(190, 146, 96), 0.8f, 0.5f);
         }
 
-        // Cuello con púas y placas.
         for (var i = 0; i < 3; i++)
             MogPainter.Horn(v, new V2(-15.4f - (i * 1), 1 + (i * 5)), new V2(-19, i * 5), new V2(-21, -3 + (i * 5.4f)), new V2(-18, 4 + (i * 5)), new V2(-16.4f, 5 + (i * 5)), C(250, 196, 110), ink, 1.1f);
         v.Fan(new V2(-9, 9), S(-17.4f, 18, -17.4f, 8, -14, 0, -7, -3.4f, 0, 5, -2, 12, -2.6f, 18), col, ink, 1.7f);
         for (var i = 0; i < 4; i++)
             v.Stroke(-7 + (i * 0.6f), 6 + (i * 3.2f), -4, 7.4f + (i * 3.2f), -1.4f, 5.6f + (i * 3.2f), C(255, 226, 160), 2.4f, 0.6f);
 
-        // Mandíbula, boca y lengua.
         v.Fan(new V2(3, 7), S(-6, 4, 4, 6 + (open * 3), 15, 5.4f + (open * 6), 13.6f, 9.4f + (open * 6), 5, 12 + (open * 4), -4, 11), low, ink, 1.6f);
         v.Fan(new V2(5, 5), P(-3, 3, 15.4f, 2, 13.6f, 6 + (open * 6), 0, 7.4f + (open * 2)), C(136, 34, 62));
         v.Stroke(1, 6 + open, 7, 4.6f + (open * 3), 12.4f, 5 + (open * 5), C(246, 120, 130), 2.2f, 0.6f);
         foreach (var x in stackalloc[] { 6f, 10f })
             v.Tri(x - 1.1f, 6.6f + (open * 4.4f), x + 1.1f, 6.8f + (open * 4.6f), x, 3.8f + (open * 3.6f), White, ink, 0.7f);
 
-        // El hocico.
         v.Fan(new V2(0, -3), S(-13, 2, -11, -7, -4, -12, 2, -10.4f, 7, -7, 13, -6.8f, 18.4f, -4.4f, 19, 1, 14, 4.2f, 4, 4, -5, 5.6f), col, ink, 1.8f);
         v.Fan(new V2(2, -7), S(-7, -7, -3, -10.6f, 2, -9, 7, -5.8f, 14, -5.4f, 6, -4, -1, -6), Vg.WithAlpha(Vg.Lighten(col, 0.42f), 0.85f));
         v.Soft(3, 1.4f, 10, 3, Vg.Darken(col, 0.45f), 0.5f);
@@ -779,7 +747,6 @@ internal static partial class AbilityPainter
         v.Ellipse(15.8f, -2.6f, 1.3f, 0.9f, Ink);
         v.Arc(15.6f, -2.8f, 2.2f, 1.7f, 3.4f, 5.8f, Vg.Lighten(col, 0.4f), 0.8f);
 
-        // El ojo, encendido bajo la ceja.
         v.Soft(1, -4, 6, 5, C(255, 220, 90), 0.5f);
         v.Fan(new V2(1, -4), S(-2.6f, -4.6f, 1, -6.2f, 4.4f, -3.8f, 1, -1.8f), C(255, 226, 90), ink, 1.2f);
         v.Ellipse(1.4f, -4, 0.8f, 1.9f, Ink);
@@ -789,7 +756,6 @@ internal static partial class AbilityPainter
             v.Soft(17, 6, 7, 6, C(255, 200, 110), 0.5f + (0.2f * MathF.Sin(t * 14)));
     }
 
-    /// <summary>Tajo: media luna de luz. <paramref name="k"/>: cuánto se ha abierto.</summary>
     public static void Cut(Vg v, uint col, float r, float k = 1)
     {
         const int n = 20;

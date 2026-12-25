@@ -4,32 +4,25 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Una pista de un caso: algo que se ve en un sitio o que cuenta un vecino.</summary>
 public sealed class CaseClue
 {
-    /// <summary>«paw» (tamaño de las huellas), «trace» (migas o papel), «hour» (madruga o trasnocha) o «rumor» (puede ser falso).</summary>
     public string Kind { get; set; } = string.Empty;
 
-    /// <summary>Lo que dice la pista: «big», «small», «crumbs», «paper», «early», «late» o, en un rumor, el nombre de un vecino.</summary>
     public string Says { get; set; } = string.Empty;
 
-    /// <summary>Edificio junto al que está, si hay que ir a mirarla.</summary>
     public string? Place { get; set; }
 
     public TownPoint? Spot { get; set; }
 
     public bool Night { get; set; }
 
-    /// <summary>Vecino que la cuenta, si hay que preguntar.</summary>
     public string? Witness { get; set; }
 
     public bool Found { get; set; }
 }
 
-/// <summary>El misterio que hay ahora en el pueblo.</summary>
 public sealed class TownCase
 {
-    /// <summary>Cuál de los casos es (0 a 5).</summary>
     public int Theme { get; set; }
 
     public string Culprit { get; set; } = string.Empty;
@@ -38,16 +31,13 @@ public sealed class TownCase
 
     public List<CaseClue> Clues { get; set; } = new();
 
-    /// <summary>Vecinos a los que ha acusado sin acertar y los que ha tachado en el cuaderno.</summary>
     public List<string> Accused { get; set; } = new();
 
     public List<string> Crossed { get; set; } = new();
 }
 
-/// <summary>De quién es cada caso y dónde se busca.</summary>
 public sealed record CaseTheme(string Victim, string PlaceA, string PlaceB);
 
-/// <summary>Lo que se sabe de cada vecino: con las tres cosas juntas no hay dos iguales.</summary>
 public readonly record struct CaseTraits(bool Big, bool Early, bool Crumbs)
 {
     public string Say(string kind) => kind switch
@@ -60,10 +50,8 @@ public readonly record struct CaseTraits(bool Big, bool Early, bool Crumbs)
 
 public static class CaseCatalog
 {
-    /// <summary>Corazones en total, entre todos los vecinos, para que alguien confíe en ti para un caso.</summary>
     public const int HeartsNeeded = 3;
 
-    /// <summary>Días que pasan entre un caso resuelto y el siguiente.</summary>
     public const int Rest = 2;
 
     public static readonly string[] Kinds = { "paw", "trace", "hour" };
@@ -92,16 +80,13 @@ public static class CaseCatalog
 
     public static CaseTraits Traits(string neighbor) => Known[neighbor];
 
-    /// <summary>Lo que se cobra según las veces que se haya acusado a quien no era.</summary>
     public static (int Nuts, int Stamps) Pay(int wrong) => wrong switch { 0 => (100, 3), 1 => (70, 2), _ => (40, 1) };
 }
 
-/// <summary>Los misterios del pueblo.</summary>
 public sealed partial class TownSim
 {
     private static int DayNumber(string day) => (int)(DateTime.ParseExact(day, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) - new DateTime(2026, 1, 1)).TotalDays;
 
-    /// <summary>Prepara un caso si toca: al empezar el día, con algo de confianza en el pueblo y unos días después del anterior.</summary>
     private void EnsureCase()
     {
         var d = Data;
@@ -119,7 +104,6 @@ public sealed partial class TownSim
         var culprit = others[0];
         var traits = CaseCatalog.Traits(culprit);
 
-        // Dos pistas se ven, una de ellas de noche, y la otra la cuenta alguien que no ha sido. Y un rumor, que a veces es cierto.
         var kinds = CaseCatalog.Kinds.OrderBy(k => k == "hour" ? 1 : 0).ThenBy(_ => r.Next()).ToArray();
         var rumor = r.Next(3) == 0 ? culprit : others[3 + r.Next(3)];
         return new TownCase
@@ -150,7 +134,6 @@ public sealed partial class TownSim
         sim.Touch();
     }
 
-    /// <summary>La pista que puede contar ese vecino (nulo: ninguna, o ya la ha contado).</summary>
     public CaseClue? WitnessOf(string neighbor) => Data.Case is { Active: true } c ? c.Clues.FirstOrDefault(x => x.Witness == neighbor && !x.Found) : null;
 
     public void FindClue(CaseClue clue)
@@ -170,7 +153,6 @@ public sealed partial class TownSim
         sim.Touch();
     }
 
-    /// <summary>Acusa a alguien. Si acierta, cobra y se cierra el caso.</summary>
     public bool Accuse(string neighbor)
     {
         if (Data.Case is not { Active: true } c)

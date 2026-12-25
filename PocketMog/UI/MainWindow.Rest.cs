@@ -11,15 +11,12 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Los descansos del pueblo en la ventana: sus carteles, el rato que duran (en el sitio de la escena) y lo que se dice al volver.</summary>
 public sealed partial class MainWindow
 {
     private RestView? rest;
 
-    /// <summary>Lo que se está viendo en el sitio del pueblo ocupa toda la escena: el viaje por mar o un rato de descanso.</summary>
     private bool TownAway => voyage != null || rest != null;
 
-    /// <summary>El pícnic se ve en el huerto; los demás descansos, en el pueblo.</summary>
     private bool RestOnScreen => rest is { Kind: RestKind.Picnic } ? tab == GardenTab && Town.CanWalk : TownOnScreen;
 
     private bool AwayOnScreen => (voyage != null && TownOnScreen) || (rest != null && RestOnScreen);
@@ -61,7 +58,6 @@ public sealed partial class MainWindow
             (message, messageUntil) = (text, DateTime.UtcNow.AddSeconds(4));
     }
 
-    /// <summary>Por qué no se puede descansar ahora, dicho para que se entienda.</summary>
     private string RestWhy(RestKind kind, RestResult why) => why switch
     {
         RestResult.Wait when kind == RestKind.Picnic => Loc.T("rest.picnic_done"),
@@ -75,8 +71,6 @@ public sealed partial class MainWindow
         RestResult.NoNuts => Loc.T("rest.poor", RestCatalog.MassageNuts),
         _ => Loc.T("rest.closed", Sim.Pet.Name),
     };
-
-    // ---------------- Los carteles ----------------
 
     private void SpringSign()
     {
@@ -124,7 +118,6 @@ public sealed partial class MainWindow
         });
     }
 
-    /// <summary>A extender el mantel; si no se puede, dice por qué debajo de la escena.</summary>
     private void GoPicnic()
     {
         if (GardenScene.GameActive)
@@ -136,7 +129,6 @@ public sealed partial class MainWindow
             (message, messageUntil) = (RestWhy(RestKind.Picnic, can), DateTime.UtcNow.AddSeconds(5));
     }
 
-    /// <summary>El masaje: se paga, se descansa y se ve. Si no se puede, Nacarina lo explica.</summary>
     private void Massage(string nb)
     {
         var can = Town.Massage();
@@ -156,7 +148,6 @@ public sealed partial class MainWindow
         Village.Talk.Then(() => TalkMenu(nb));
     }
 
-    /// <summary>La tarjeta del masaje en la caracola.</summary>
     private void MassageCard()
     {
         var can = Town.CanMassage();
@@ -178,7 +169,6 @@ public sealed partial class MainWindow
         });
     }
 
-    /// <summary>El dibujo de cada descanso en las tarjetas y en el tutorial. Unas 52 unidades de lado.</summary>
     internal static void RestArt(Vg v, string id, float t)
     {
         switch (id)
@@ -232,15 +222,12 @@ public sealed partial class MainWindow
                 Craft.Quilt(v, -4, 20, -5, 9, Vg.Col(108, 148, 206), Vg.Col(255, 250, 240), 1);
                 break;
             default:
-                // La luna: dormir.
                 v.Fan(new Vector2(-7, 2), Craft.Soft(new(7, -19), new(-9, -17), new(-18, -2), new(-11, 14), new(5, 19), new(14, 12), new(1, 9), new(-5, -2), new(-1, -12)), Vg.Col(255, 222, 120), Craft.L, 1.7f);
                 v.Star(13, -8, 5, Vg.Col(255, 240, 180), t * 0.3f);
                 v.Star(18, 6, 3, Vg.Col(255, 240, 180), 1);
                 break;
         }
     }
-
-    // ---------------- El rato que dura ----------------
 
     private void DrawRest(Vector2 size, float dt)
     {
@@ -325,7 +312,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Lo que ha descansado en la siesta.</summary>
     private void NapCard(ImDrawListPtr dl, Vector2 min, Vector2 size, RestView view)
     {
         var title = Loc.T(view.Score >= 0.85f ? "rest.nap_best" : view.Score >= 0.5f ? "rest.nap_fine" : "rest.nap_poor");
@@ -357,7 +343,6 @@ public sealed partial class MainWindow
 
     private int picnicPage;
 
-    /// <summary>La despensa, encima del prado: se elige qué se pone en el mantel.</summary>
     private void PicnicCard(ImDrawListPtr dl, Vector2 min, Vector2 size, RestView view, bool click)
     {
         var foods = Town.PicnicFoods.OrderByDescending(f => f.Id == Sim.Pet.FavoriteFood).ThenByDescending(f => f.Hunger).ToList();
@@ -399,7 +384,6 @@ public sealed partial class MainWindow
         var from = new Vector2(at.X + ((wide - grid) / 2), at.Y + pad + (titleLines.Count * line) + (7 * S));
         for (var i = 0; i < shown.Count + (paged ? 2 : 0); i++)
         {
-            // En la última fila, las dos últimas casillas son las flechas.
             var arrow = i - shown.Count;
             var slot = arrow < 0 ? i : (cols * rows) - 2 + arrow;
             var p = from + new Vector2((slot % across) * (cell + gap), (slot / across) * (cell + gap));

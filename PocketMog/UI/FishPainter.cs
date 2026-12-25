@@ -6,27 +6,20 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Los peces del Lago Moguri. Cada uno se monta con su silueta, sus tres colores, un dibujo en la piel y un adorno.
-/// Miran a la derecha y caben en un cuadro de unas 48 unidades centrado en el origen.
-/// </summary>
 public static partial class FishPainter
 {
-    /// <summary>Todo en sombra: los que aún no se han pescado.</summary>
     private static bool dark;
 
     private static readonly uint Shade = Vg.Col(62, 70, 96);
 
     private static uint L => dark ? Vg.Col(46, 52, 74) : MogPainter.Line;
 
-    /// <summary>Contorno de los peces con cuerpo de pez: medio largo, medio alto, dónde está lo más ancho (0 cola, 1 morro) y lo afilado que es.</summary>
     private readonly record struct Body(float Len, float High, float Peak, float Sharp, float Wave);
 
     private static uint C(uint rgb) => dark ? Shade : Vg.Col((int)(rgb >> 16) & 255, (int)(rgb >> 8) & 255, (int)rgb & 255);
 
     private static uint K(uint col) => dark ? Shade : col;
 
-    /// <summary>Dibuja el pez. <paramref name="swim"/>: lo que mueve la cola (1 normal, más si pelea).</summary>
     public static void Draw(Vg v, FishDef f, float t, float swim = 1, bool silhouette = false)
     {
         dark = silhouette;
@@ -85,14 +78,12 @@ public static partial class FishPainter
         }
     }
 
-    /// <summary>Un ingrediente de pescado (recetas y platos): el pez o, si vale cualquiera, un pescadito.</summary>
     public static void Item(Vg v, string item, float t)
     {
         var f = LakeCatalog.OfItem(item) ?? LakeCatalog.Fish[0];
         Draw(v, f, t, 0.5f);
     }
 
-    /// <summary>Color de cada calidad.</summary>
     public static uint QualityColor(FishQuality q) => q switch
     {
         FishQuality.Platinum => Vg.Col(190, 236, 255),
@@ -101,7 +92,6 @@ public static partial class FishPainter
         _ => Vg.Col(214, 142, 86),
     };
 
-    /// <summary>Medalla de la calidad, con su cinta. Cabe en un círculo de radio 8 más la cinta.</summary>
     public static void Medal(Vg v, FishQuality q, float t)
     {
         var col = QualityColor(q);
@@ -119,8 +109,6 @@ public static partial class FishPainter
             v.Star(5.6f, -5.4f, 2 + (2 * k), Vg.Col(255, 255, 255, (int)(140 + (115 * k))), t);
         }
     }
-
-    // ---------------- Con cuerpo de pez ----------------
 
     private static Body BodyOf(FishShape s) => s switch
     {
@@ -140,7 +128,6 @@ public static partial class FishPainter
         var (body, belly, fin) = (C(f.Body), C(f.Belly), C(f.Fin));
         var shape = f.Shape;
 
-        // u: 0 en la cola, 1 en el morro. La cola se mueve más que la cabeza.
         float Sway(float u) => MathF.Sin((t * 6) - (u * 2.4f)) * b.Wave * swim * MathF.Pow(1 - u, 1.4f);
         float Half(float u)
         {
@@ -158,14 +145,12 @@ public static partial class FishPainter
         Tail(v, shape, root, Sway(0) - Sway(0.25f), fin, t, swim);
         Fins(v, shape, At, fin, t, swim);
 
-        // Mitad de atrás de otro color, si toca.
         var half = f.Pattern == FishPattern.Half;
         uint Base(float u) => half ? Vg.Mix(fin, body, Math.Clamp((u - 0.4f) / 0.12f, 0, 1)) : body;
         Model(v, 26, Rows, At, (u, s) =>
         {
             var c = Coat(Base(u), belly, s);
 
-            // La cola en sombra, la cabeza con más luz.
             c = Vg.Mix(c, Vg.Mix(Vg.Darken(Base(u), 0.3f), Deep, 0.12f), 0.42f * MathF.Pow(1 - u, 3));
             return u > 0.66f && s < 0.3f ? Vg.Lighten(c, 0.1f) : c;
         }, Edge(body), 0);
@@ -174,7 +159,6 @@ public static partial class FishPainter
             Scaled(v, At, Half, b.Len, f.Pattern == FishPattern.Scales ? fin : 0, body);
             Marks(v, f, At, Half, t);
 
-            // Línea del costado y luz del lomo.
             var (l0, l1, l2) = (At(0.05f, -0.02f), At(0.36f, -0.24f), At(0.62f, -0.16f));
             v.Stroke(l0.X, l0.Y, l1.X, l1.Y, l2.X, l2.Y, Vg.WithAlpha(Vg.Darken(body, 0.4f), 0.4f), 0.5f, 0.2f);
             Gleam(v, At, 0.3f, 0.66f, -0.66f, b.High * 0.13f);
@@ -182,13 +166,11 @@ public static partial class FishPainter
 
         Model(v, 26, [-1, 1], At, (_, _) => 0, Edge(body));
 
-        // Cara.
         var eyeU = shape is FishShape.Round or FishShape.Tall or FishShape.Angler ? 0.76f : 0.82f;
         var eye = At(eyeU, -0.24f);
         var r = shape is FishShape.Slim or FishShape.Sword ? 2.1f : shape == FishShape.Angler ? 3f : 2.8f;
         if (!dark)
         {
-            // Opérculo: la tapa de la agalla, con su sombra detrás.
             var g = eyeU - (shape == FishShape.Angler ? 0.2f : 0.16f);
             var (g0, g1, g2) = (At(g + 0.05f, -0.6f), At(g - 0.09f, 0.05f), At(g + 0.07f, 0.72f));
             v.Stroke(g0.X - 0.6f, g0.Y, g1.X - 0.9f, g1.Y, g2.X - 0.6f, g2.Y, Vg.WithAlpha(Vg.Mix(Vg.Darken(body, 0.5f), Deep, 0.3f), 0.3f), 2, 0.2f);
@@ -227,7 +209,6 @@ public static partial class FishPainter
                 break;
         }
 
-        // Aleta del costado, que rema.
         var side = At(0.55f, 0.3f);
         if (!dark)
             v.Soft(side.X - 2, side.Y + 1.3f, 3.6f, 1.9f, Deep, 0.26f);
@@ -248,7 +229,6 @@ public static partial class FishPainter
         }
     }
 
-    /// <summary>Pieza lisa de contorno suave.</summary>
     private static void Skin2(Vg v, uint col, Vector2[] pts, float thick = 0.9f)
     {
         var mid = Vector2.Zero;
@@ -268,7 +248,6 @@ public static partial class FishPainter
             v.Stroke(x0, y0, cx, cy, x1, y1, Vg.Lighten(body, 0.3f), 0.7f, 0.1f);
     }
 
-    /// <summary>Bocaza con sus dientes.</summary>
     private static void Jaws(Vg v, Vector2 nose, uint belly)
     {
         if (dark)
@@ -283,7 +262,6 @@ public static partial class FishPainter
         v.Stroke(x - 9.6f, y + 4.4f, x - 5, y + 7.4f, x - 1, y + 3.6f, Vg.WithAlpha(Vg.Lighten(belly, 0.5f), 0.8f), 0.8f, 0.2f);
     }
 
-    /// <summary>Aletas del lomo y de la tripa.</summary>
     private static void Fins(Vg v, FishShape shape, Func<float, float, Vector2> at, uint fin, float t, float swim)
     {
         void Ridge(float u0, float u1, float side, int m, Func<float, float> rise, float lean, float wave = 0.4f)
@@ -332,7 +310,6 @@ public static partial class FishPainter
                 break;
         }
 
-        // Ventrales, un par más adelante.
         if (shape is not (FishShape.Tall or FishShape.Angler))
         {
             var p = at(0.6f, 0.82f);
@@ -347,7 +324,6 @@ public static partial class FishPainter
         {
             case FishShape.Koi:
             {
-                // Cola larga de velo: dos lóbulos que ondulan.
                 const int m = 13;
                 Span<Vector2> from = stackalloc Vector2[m];
                 Span<Vector2> to = stackalloc Vector2[m];
@@ -380,7 +356,6 @@ public static partial class FishPainter
         }
     }
 
-    /// <summary>Escamas por todo el costado: menudas en cualquiera (solo de cerca) y grandes en los que las lucen.</summary>
     private static void Scaled(Vg v, Func<float, float, Vector2> at, Func<float, float> half, float len, uint bold, uint body)
     {
         if (bold == 0 && !Near(v))

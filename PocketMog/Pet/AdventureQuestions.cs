@@ -2,32 +2,23 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Qué tipo de decisión es cada respuesta (el jugador no lo ve: solo lee la opción).</summary>
 public enum ChoiceKind
 {
-    /// <summary>Lo prudente: un poco de experiencia segura.</summary>
     Safe,
 
-    /// <summary>Arriesgado: tesoro mejor de lo normal o se hace daño.</summary>
     Risky,
 
-    /// <summary>Explorar: equipo, tesoro o nada.</summary>
     Explore,
 
-    /// <summary>Descansar: vuelve menos cansado.</summary>
     Rest,
 }
 
-/// <summary>Una pregunta que el moogle te hace en la aventura. Textos: adv.q.{Id} y adv.q.{Id}.{opción}. Place: solo en ese sitio (null = en cualquiera).</summary>
 public sealed record QuestionDef(string Id, ChoiceKind[] Options, string? Place = null);
 
-/// <summary>Una pregunta pendiente de la aventura en curso (horas desde la salida).</summary>
 public sealed class AdvQuestion
 {
-    /// <summary>Cuándo te lo pregunta.</summary>
     public double At { get; set; }
 
-    /// <summary>Hasta cuándo espera tu respuesta; después decide él.</summary>
     public double Deadline { get; set; }
 
     public string Id { get; set; } = string.Empty;
@@ -35,7 +26,6 @@ public sealed class AdvQuestion
 
 public static class QuestionCatalog
 {
-    /// <summary>Tiempo máximo que espera tu respuesta (horas): 15 minutos.</summary>
     public const double Window = 0.25;
 
     public static readonly QuestionDef[] All =
@@ -75,7 +65,6 @@ public static class QuestionCatalog
         new("riddle", new[] { ChoiceKind.Risky, ChoiceKind.Safe }),
         new("star", new[] { ChoiceKind.Rest, ChoiceKind.Safe }),
 
-        // Solo en un sitio (salen más a menudo allí).
         new("flowers", new[] { ChoiceKind.Rest, ChoiceKind.Safe }, "meadow"),
         new("bunny", new[] { ChoiceKind.Explore, ChoiceKind.Safe }, "meadow"),
         new("hive", new[] { ChoiceKind.Risky, ChoiceKind.Safe }, "meadow"),

@@ -8,7 +8,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Las historias de los vecinos, paso a paso: lo que se cuenta, lo que se decide, los rompecabezas y las pistas de los casos.</summary>
 public sealed partial class MainWindow
 {
     private static readonly uint StoryColor = Vg.Col(190, 160, 255);
@@ -27,7 +26,6 @@ public sealed partial class MainWindow
         return Loc.T("town.opt.story_on", TaleName(tale), Town.StoryOf(tale).Step + 1, steps);
     }
 
-    /// <summary>Lo que pide el paso en marcha.</summary>
     private string StoryGoalText(string tale)
     {
         var owner = TownText.Name(TaleCatalog.Owner(tale));
@@ -57,7 +55,6 @@ public sealed partial class MainWindow
         var nb = TaleCatalog.Owner(tale);
         var s = Town.StoryOf(tale);
 
-        // Primero se acuerda de lo que decidisteis la última vez.
         if (s.Picks.TryGetValue(s.Chapter - 1, out var pick) && Echo(tale, s.Chapter - 1, pick) is { } echo)
             Speak(nb, Fill(echo));
         Speak(nb, TaleLines(tale, $"{s.Chapter} inicio"));
@@ -85,7 +82,6 @@ public sealed partial class MainWindow
         Village.Talk.Then(() => TalkMenu(nb));
     }
 
-    /// <summary>El paso está hecho: sigue la historia, o empieza el rompecabezas o la pregunta que toque.</summary>
     private void StoryTurn(string tale)
     {
         switch (Town.StepOf(tale).Goal)
@@ -121,7 +117,6 @@ public sealed partial class MainWindow
             Village.Talk.Then(() => TalkMenu(nb));
     }
 
-    /// <summary>El final del capítulo, con lo que hay que decidir.</summary>
     private void EndChapter(string tale)
     {
         var nb = TaleCatalog.Owner(tale);
@@ -142,7 +137,6 @@ public sealed partial class MainWindow
         })));
     }
 
-    /// <summary>Una pregunta de la historia: la primera respuesta es la buena y salen barajadas. Fallar no cuesta nada.</summary>
     private void AskRiddle(string tale, bool first)
     {
         var nb = TaleCatalog.Owner(tale);
@@ -163,8 +157,6 @@ public sealed partial class MainWindow
         }));
         Village.Talk.Choices(options.Append(new TalkOption(FontAwesomeIcon.Clock, Loc.T("town.think"), () => TalkMenu(nb))));
     }
-
-    // ---------------- Rompecabezas ----------------
 
     private void OpenPuzzle(string tale)
     {
@@ -193,9 +185,6 @@ public sealed partial class MainWindow
         Village.Talk.Then(() => StoryForward(tale));
     }
 
-    // ---------------- Lo que se encuentra fuera ----------------
-
-    /// <summary>Un vecino que sabe algo de una historia ajena: lo cuenta al hablar con él.</summary>
     private void TellTale(string tale, string nb)
     {
         var s = Town.StoryOf(tale);
@@ -205,10 +194,8 @@ public sealed partial class MainWindow
         Village.Talk.Then(() => TalkMenu(nb));
     }
 
-    /// <summary>Es de noche en los fondos. Con la luz fija de día o de atardecer no hay noche que esperar: se puede siempre.</summary>
     private bool Dark => Config.DayCycle is DayCycle.AlwaysDay or DayCycle.AlwaysDusk || ScenePainter.Hour is < 6 or >= 20;
 
-    /// <summary>Mira un sitio de una historia.</summary>
     private void LookAtPlace(string tale)
     {
         var s = Town.StoryOf(tale);
@@ -248,8 +235,6 @@ public sealed partial class MainWindow
         }));
     }
 
-    // ---------------- Casos ----------------
-
     private static string CaseName(TownCase c) => Loc.T("case.title." + c.Theme);
 
     private static string ClueText(CaseClue c) => c.Kind == "rumor" ? Loc.T("case.rumor", TownText.Name(c.Witness!), TownText.Name(c.Says)) : Loc.T($"case.clue.{c.Kind}.{c.Says}");
@@ -271,7 +256,6 @@ public sealed partial class MainWindow
         });
     }
 
-    /// <summary>Se le cuenta al dueño del caso cómo va, y se acusa a alguien si ya se sabe.</summary>
     private void TalkCase(string nb)
     {
         var c = Town.Data.Case!;
@@ -312,7 +296,6 @@ public sealed partial class MainWindow
         Village.Talk.Then(() => TalkMenu(nb));
     }
 
-    /// <summary>Un testigo cuenta lo que vio.</summary>
     private void AskWitness(string nb, CaseClue clue)
     {
         Speak(nb, Loc.T("case.ask"), true);

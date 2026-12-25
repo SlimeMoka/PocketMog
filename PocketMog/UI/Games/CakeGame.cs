@@ -6,10 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// La tarta gigante: el moogle lleva cada piso colgado de dos cintas y hay que soltarlo justo encima del anterior. Lo que
-/// sobresale se corta; clavarlo da el doble y, si se encadena, la tarta vuelve a ensancharse. Cuanto más alta, más se balancea.
-/// </summary>
 internal sealed class CakeGame : SoloGame
 {
     private const float High = 24, TableY = 292, Start = 118, Perfect = 5;
@@ -25,7 +21,6 @@ internal sealed class CakeGame : SoloGame
     private float swingSpeed;
     private float carryX;
     private float reload;
-    /// <summary>Lo que baja la escena para que el gorro del pastelero no se meta detrás del marcador.</summary>
     private const float Down = 20;
 
     private float view = Down;
@@ -55,13 +50,10 @@ internal sealed class CakeGame : SoloGame
     {
         Sponge,
 
-        /// <summary>Gelatina: tiembla y hace que se balancee más el siguiente.</summary>
         Jelly,
 
-        /// <summary>Helado: al caer resbala un poco.</summary>
         Ice,
 
-        /// <summary>Dorado: puntos de regalo.</summary>
         Gold,
     }
 
@@ -75,7 +67,6 @@ internal sealed class CakeGame : SoloGame
         public bool Star;
     }
 
-    /// <summary>Un trozo que se cae.</summary>
     private sealed class Scrap
     {
         public Vector2 At;
@@ -102,7 +93,6 @@ internal sealed class CakeGame : SoloGame
 
     private float Middle => W / 2;
 
-    /// <summary>Altura de la escena a la que queda la parte de arriba de la tarta.</summary>
     private float TopY => TableY - (cake.Count * High);
 
     public override string Hint => now.Kind switch
@@ -117,7 +107,6 @@ internal sealed class CakeGame : SoloGame
 
     private float Rope => 62;
 
-    /// <summary>Lo que se inclina la tarta a esa altura (en unidades hacia el lado).</summary>
     private float Lean(int floor)
     {
         var up = Math.Max(0, floor - 5);
@@ -137,7 +126,6 @@ internal sealed class CakeGame : SoloGame
         Common(dt);
         reload = Math.Max(0, reload - dt);
 
-        // Pasea de lado a lado y el piso se mece por debajo.
         var reach = Math.Min(W * 0.36f, 104 + (Floors * 2.2f));
         var speed = H.By(1.02f, 1.22f, 1.42f) * (1 + (Math.Min(Floors, 20) * 0.013f));
         var before = carryX;
@@ -187,7 +175,6 @@ internal sealed class CakeGame : SoloGame
         scraps.RemoveAll(s => s.At.Y > TableY + 90);
     }
 
-    /// <summary>Dónde está ahora el piso que cuelga (medidas de la tarta: X desde el centro).</summary>
     private Vector2 Held()
     {
         var hand = TopY - 104;
@@ -195,7 +182,6 @@ internal sealed class CakeGame : SoloGame
         return new Vector2(carryX - (s * Rope), hand + (c * Rope));
     }
 
-    /// <summary>Un pájaro despistado empuja un poco el piso si se cruza al caer.</summary>
     private void Pigeon()
     {
         foreach (var b in birds)
@@ -240,7 +226,6 @@ internal sealed class CakeGame : SoloGame
         var under = last.X + Lean(cake.Count - 1);
         var x = drop.X;
 
-        // El helado resbala hacia el lado por el que se ha ido.
         if (now.Kind == Kind.Ice)
         {
             var slip = Math.Clamp((x - under) * 0.22f, -7, 7);
@@ -263,7 +248,6 @@ internal sealed class CakeGame : SoloGame
         last.Wob = 0.7f;
         if (MathF.Abs(off) <= Perfect)
         {
-            // ¡Clavado! Con tres seguidos la tarta recupera un poco de anchura.
             streak++;
             perfects++;
             bestStreak = Math.Max(bestStreak, streak);
@@ -338,7 +322,6 @@ internal sealed class CakeGame : SoloGame
         ended += dt;
         Common(dt);
 
-        // Al acabarla, la vista baja despacio para enseñarla entera.
         carryX += (0 - carryX) * Math.Min(1, dt * 2);
         sway *= 1 - Math.Min(1, dt * 3);
     }
@@ -355,21 +338,16 @@ internal sealed class CakeGame : SoloGame
         }
     }
 
-    // ---------------- Dibujo ----------------
-
-    /// <summary>De las medidas de la tarta (X desde el centro, Y sin contar lo que ha subido la vista) a la escena.</summary>
     private Vector2 Screen(Vector2 p) => new(Middle + p.X, p.Y + view);
 
     public override void Draw(Vg v, float t)
     {
         Backdrop(v, t);
 
-        // Mesa con mantel y la bandeja.
         var y = TableY + view;
         if (y < 360)
             Table(v, y, t);
 
-        // Pisos, de abajo arriba; los que ya no se ven no se dibujan.
         for (var i = 0; i < cake.Count; i++)
         {
             var at = Screen(new Vector2(cake[i].X + Lean(i), TableY - (i * High)));
@@ -404,7 +382,6 @@ internal sealed class CakeGame : SoloGame
         if (falling && Outcome == null)
             Slice(v.At(Screen(drop)), now, t, 0);
 
-        // Las cintas y el piso que lleva colgando.
         if (Outcome == null && !falling)
         {
             var held = Screen(Held());
@@ -452,7 +429,6 @@ internal sealed class CakeGame : SoloGame
         (Vg.Col(250, 206, 106), Vg.Col(255, 248, 214)),
     };
 
-    /// <summary>Un piso de tarta con la base en (0, 0): bizcocho, crema que chorrea, relleno y adornos.</summary>
     private static void Slice(Vg v, Layer l, float t, float press)
     {
         var line = MogPainter.Line;
@@ -480,7 +456,6 @@ internal sealed class CakeGame : SoloGame
         var dark = Vg.Darken(body, 0.2f);
         if (l.Kind == Kind.Ice)
         {
-            // Corte de helado: galleta, tres sabores y galleta.
             v.Fan(new Vector2(0, -h / 2), new Vector2[] { new(-w, 0), new(-w, -h), new(w, -h), new(w, 0) }, Vg.Col(226, 168, 104), line, 1.7f);
             var tones = new[] { Vg.Col(255, 246, 226), Vg.Col(250, 178, 194), Vg.Col(150, 104, 84) };
             for (var i = 0; i < 3; i++)
@@ -508,7 +483,6 @@ internal sealed class CakeGame : SoloGame
         for (var x = -w + 6; x < w - 4; x += 9)
             v.Circle(x + (MathF.Abs(x * 3) % 4), -3.6f - (MathF.Abs(x) % 3), 0.8f, Vg.Darken(body, 0.32f));
 
-        // Cobertura que chorrea.
         v.Rect(-w, -h, w, -h + 5, cream);
         for (var (x, i) = (-w + 4.5f, 0); x < w - 2; x += 9, i++)
         {
@@ -529,7 +503,6 @@ internal sealed class CakeGame : SoloGame
         }
         else if (l.Flavor % 2 == 1)
         {
-            // Fresas de adorno.
             for (var x = -w + 12; x < w - 8; x += 24)
             {
                 v.Circle(x, -h * 0.26f, 3.2f, Vg.Col(222, 66, 82), line, 0.9f);
@@ -549,7 +522,6 @@ internal sealed class CakeGame : SoloGame
         }
     }
 
-    /// <summary>La guinda y las velas, al terminarla.</summary>
     private void Topping(Vg v, float t)
     {
         var at = Screen(new Vector2(cake[^1].X + Lean(cake.Count - 1), TableY - (cake.Count * High)));
@@ -603,7 +575,6 @@ internal sealed class CakeGame : SoloGame
         v.Ellipse(Middle, y + 1.6f, 82, 6, Vg.Col(196, 206, 224), MogPainter.Line, 1.7f);
         v.Ellipse(Middle, y - 0.4f, 74, 4, Vg.Col(236, 242, 250));
 
-        // Ayudantes a los lados, animando.
         for (var i = 0; i < 2; i++)
         {
             var side = i == 0 ? -1 : 1;
@@ -614,7 +585,6 @@ internal sealed class CakeGame : SoloGame
         }
     }
 
-    /// <summary>Lo que hay detrás según se sube: cocina, tejados, nubes, atardecer y las estrellas con la luna.</summary>
     private void Backdrop(Vg v, float t)
     {
         var up = view;
@@ -640,7 +610,6 @@ internal sealed class CakeGame : SoloGame
             GameArt.Grad(v, -sp, y0, W + sp, y1, At(up + 330 - y0), At(up + 330 - y1));
         }
 
-        // Estrellas y luna.
         var night = Math.Clamp((up - 230) / 160, 0, 1);
         for (var i = 0; i < 44 && night > 0; i++)
         {
@@ -657,7 +626,6 @@ internal sealed class CakeGame : SoloGame
             v.Circle(W - 66, my + 20, 5.4f, Vg.Col(228, 210, 170, (int)(230 * night)));
         }
 
-        // Nubes a varias alturas.
         for (var i = 0; i < 12; i++)
         {
             var h = 330 + (i * 62);
@@ -669,7 +637,6 @@ internal sealed class CakeGame : SoloGame
             GameArt.Cloud(v, x, y, 0.8f + (i % 3 * 0.3f), tint, Vg.Mix(tint, At(up + 200), 0.45f), 0);
         }
 
-        // Tejados del pueblo por la ventana de arriba.
         var roof = 96 + (up * 0.82f);
         if (roof < 420)
         {
@@ -689,7 +656,6 @@ internal sealed class CakeGame : SoloGame
         Kitchen(v, up, t);
     }
 
-    /// <summary>La cocina de abajo: azulejos, estantes con tarros, cazos colgados y el horno.</summary>
     private void Kitchen(Vg v, float up, float t)
     {
         var top = 40 + up;
@@ -707,7 +673,6 @@ internal sealed class CakeGame : SoloGame
         v.Rect(-sp, top + 224, W + sp, 350, Vg.Col(214, 150, 98));
         GameArt.Planks(v, W, top + 226, Math.Max(top + 228, 352), 4, Vg.Col(196, 132, 88));
 
-        // Viga con cazos.
         Craft.Wood(v, -sp, top - 6, W + sp, top + 10, wood, 2, false, 1.8f);
         for (var i = 0; i < 5; i++)
         {
@@ -730,7 +695,6 @@ internal sealed class CakeGame : SoloGame
             }
         }
 
-        // Estantes con tarros de colores.
         foreach (var side in stackalloc[] { -1, 1 })
         {
             var cx = side < 0 ? Math.Min(74, W * 0.17f) : W - Math.Min(74, W * 0.17f);
@@ -746,7 +710,6 @@ internal sealed class CakeGame : SoloGame
             }
         }
 
-        // El horno, con el fuego encendido.
         var ox = W - Math.Min(66, W * 0.15f);
         v.Rect(ox - 40, top + 154, ox + 40, top + 238, Vg.Col(122, 132, 156), MogPainter.Line, 1.9f);
         v.Rect(ox - 44, top + 148, ox + 44, top + 158, Vg.Col(94, 100, 124), MogPainter.Line, 1.7f);

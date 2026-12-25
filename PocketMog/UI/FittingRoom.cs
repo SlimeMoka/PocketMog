@@ -3,7 +3,6 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>El probador de la vista previa: cortinas, papel pintado, tarimas y focos. El origen está abajo, en el centro; mide 330 de alto.</summary>
 public static class FittingRoom
 {
     private const float Floor = -92;
@@ -11,7 +10,6 @@ public static class FittingRoom
 
     public static void Draw(Vg v, float half, float t)
     {
-        // Papel pintado a rayas con pompones.
         v.Rect(-half, -330, half, Floor, Vg.Col(250, 226, 214));
         for (var x = -MathF.Ceiling(half / 44) * 44; x < half; x += 44)
         {
@@ -24,7 +22,6 @@ public static class FittingRoom
             }
         }
 
-        // Zócalo de madera.
         v.Rect(-half, Floor - 46, half, Floor, Vg.Col(206, 148, 104), L, 1.6f);
         for (var x = -MathF.Ceiling(half / 58) * 58; x < half; x += 58)
         {
@@ -34,7 +31,6 @@ public static class FittingRoom
 
         v.Rect(-half, Floor - 51, half, Floor - 45, Vg.Col(232, 178, 126), L, 1.4f);
 
-        // Suelo de tablas.
         v.Rect(-half, Floor, half, 0, Vg.Col(176, 116, 78), L, 1.6f);
         for (var i = 0; i < 4; i++)
         {
@@ -45,14 +41,12 @@ public static class FittingRoom
                 v.Line(x, y, x + (x * 0.04f), y + 12 + (i * 8), Vg.Col(142, 90, 60), 1.4f);
         }
 
-        // Focos que caen de arriba.
         foreach (var x in stackalloc[] { -half * 0.5f, half * 0.36f })
         {
             var sway = MathF.Sin((t * 0.7f) + x) * 4;
             v.Poly(new Vector2[] { new(x - 14, -330), new(x + 14, -330), new(x + 88 + sway, -50), new(x - 88 + sway, -50) }, Vg.Col(255, 250, 214, 46));
         }
 
-        // Cortinas a los lados y volante arriba.
         var red = Vg.Col(196, 62, 84);
         foreach (var s in stackalloc[] { -1f, 1f })
         {
@@ -78,7 +72,6 @@ public static class FittingRoom
         }
     }
 
-    /// <summary>Tarima redonda donde se sube el moogle; la dorada es la de lo que se prueba.</summary>
     public static void Podium(Vg v, float x, float r, bool gold)
     {
         var top = gold ? Vg.Col(255, 224, 140) : Vg.Col(246, 236, 226);
@@ -101,7 +94,6 @@ public static class FittingRoom
         }
     }
 
-    /// <summary>Flecha de «así pasa a estar».</summary>
     public static void Arrow(Vg v, float x, float y, float t)
     {
         x += MathF.Sin(t * 3) * 3;

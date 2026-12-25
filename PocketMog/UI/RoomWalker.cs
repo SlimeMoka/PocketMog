@@ -6,37 +6,27 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Lo que hay en el suelo de la casa, en unidades de la escena: X desde el centro e Y desde el rodapié hacia delante.</summary>
 public static class RoomFloor
 {
-    /// <summary>Un mueble apoyado en el suelo: de qué X a qué X ocupa y hasta dónde llega hacia delante.</summary>
     public readonly record struct Piece(string Id, float Left, float Right, float Base)
     {
         public float Middle => (Left + Right) / 2;
     }
 
-    /// <summary>Más allá de esta altura los muebles se dibujan después de los moogles, por orden de cercanía.</summary>
     public const float FrontFrom = 28;
 
     public static List<Piece> Pieces { get; } = new();
 
-    /// <summary>Todos los que andan ahora por la casa.</summary>
     public static List<RoomWalker> Walkers { get; } = new();
 }
 
-/// <summary>
-/// Pasea por toda la casa sin prisa y sin rutina: tramos cortos y largos, a ratos deprisa, se para a mirar o a curiosear un
-/// mueble y cambia de idea. Rodea los muebles por delante o por detrás y no se mete dentro de otros moogles.
-/// </summary>
 public sealed class RoomWalker
 {
-    /// <summary>Hasta dónde llega a cada lado del centro.</summary>
     public const float Reach = 250;
 
     private const float Near = 64;
     private const float Far = 30;
 
-    /// <summary>Lo que ocupa el cuerpo de un moogle, hacia cada lado.</summary>
     private const float Body = 24;
 
     private readonly Random rng = new();
@@ -54,21 +44,16 @@ public sealed class RoomWalker
 
     public float Y { get; private set; } = 40;
 
-    /// <summary>Hacia dónde mira, de -1 (izquierda) a 1 (derecha), pasando suavemente de un lado a otro.</summary>
     public float Face { get; private set; }
 
-    /// <summary>Lleva el paso.</summary>
     public Gait Gait { get; } = new();
 
     public bool Walking { get; private set; }
 
-    /// <summary>De 0 a 1: lo deprisa que va.</summary>
     public float Rush => Math.Clamp((speed - 20) / 55, 0, 1);
 
-    /// <summary>Está parado y le queda rato: buen momento para hacer algo.</summary>
     public bool Resting => !Walking && pause > 0.4f && pausedFor > 0.5f;
 
-    /// <summary>Acaba de pararse a mirar un mueble (se apaga al preguntarlo).</summary>
     public bool TakeCurious()
     {
         var c = curious;
@@ -78,15 +63,12 @@ public sealed class RoomWalker
 
     private bool curious;
 
-    /// <summary>Otro (una charla o un juego) le dice adónde ir.</summary>
     public bool Guided { get; set; }
 
-    /// <summary>Con quién está jugando: a ese sí se le puede acercar.</summary>
     public RoomWalker? Partner { get; set; }
 
     public bool Arrived => !Walking && MathF.Abs(goalX - X) < 3;
 
-    /// <summary>No encuentra por dónde pasar.</summary>
     public bool Stuck => stuck > 1.2f;
 
     public void Place(float x, float y = 40) => (X, Y, goalX, goalY, Walking) = (x, y, x, y, false);
@@ -100,7 +82,6 @@ public sealed class RoomWalker
         gazeAt = null;
     }
 
-    /// <summary>Se queda donde está mirando hacia ese punto.</summary>
     public void LookAt(float x)
     {
         goalX = X;
@@ -118,7 +99,6 @@ public sealed class RoomWalker
         pausedFor = 0;
     }
 
-    /// <summary><paramref name="zeal"/>: lo animado que está (1 = normal).</summary>
     public void Update(float dt, float zeal)
     {
         dt = Math.Min(dt, 0.1f);
@@ -138,7 +118,6 @@ public sealed class RoomWalker
         var lane = Lane(moving ? dir : 0, goalY);
         if (moving)
         {
-            // Sin sitio por ese lado: se lo piensa y se va por otro.
             if (lane is null)
             {
                 stuck += dt;
@@ -156,7 +135,6 @@ public sealed class RoomWalker
                 var aside = MathF.Abs(y - Y);
                 var want = pace * Math.Clamp(far / 16, 0.3f, 1);
 
-                // Primero se aparta y luego pasa.
                 if (aside > 4 && Blocked(X + (dir * 14), Y))
                     want *= 0.12f;
                 speed += Math.Clamp(want - speed, -170 * dt, 95 * dt);
@@ -168,7 +146,6 @@ public sealed class RoomWalker
 
             if (!float.IsNaN(doubtAt) && (doubtAt - X) * dir <= 0)
             {
-                // Se para a medio camino; a veces sigue y a veces se le olvida adónde iba.
                 doubtAt = float.NaN;
                 goalX = X;
                 Rest(0.7f, 2.4f);
@@ -186,7 +163,6 @@ public sealed class RoomWalker
         var face = Walking ? dir : gazeAt is { } g && MathF.Abs(g - X) > 6 ? MathF.Sign(g - X) : 0;
         Face += Math.Clamp(face - Face, -5.5f * dt, 5.5f * dt);
 
-        // En casa los moogles se ven a una vez y media las medidas de la habitación.
         if (dt > 0)
             Gait.Update(dt, (new Vector2(X, Y) - from) / (dt * 1.5f));
     }
@@ -213,12 +189,10 @@ public sealed class RoomWalker
             var run = 22 + (8 * (float)rng.NextDouble());
             if (dice < 0.42)
             {
-                // Unos pasitos.
                 x = X + ((rng.Next(2) == 0 ? -1 : 1) * (22 + (62 * (float)rng.NextDouble())));
             }
             else if (dice < 0.68 && RoomFloor.Pieces.Count > 0)
             {
-                // A ver qué es eso.
                 var piece = RoomFloor.Pieces[rng.Next(RoomFloor.Pieces.Count)];
                 var side = piece.Middle > X ? -1 : 1;
                 x = piece.Middle + (side * (((piece.Right - piece.Left) / 2) + 26));
@@ -226,7 +200,6 @@ public sealed class RoomWalker
             }
             else
             {
-                // A otra parte de la casa, a veces con prisas.
                 x = (Reach * 2 * (float)rng.NextDouble()) - Reach;
                 if (dice > 0.88)
                     run = 44 + (14 * (float)rng.NextDouble());
@@ -235,7 +208,6 @@ public sealed class RoomWalker
             if (MathF.Abs(x) > Reach || MathF.Abs(x - X) < 14 || !GoodSpot(x, y))
                 continue;
 
-            // Para no andar tapándose, pocas veces pasa por delante de otro moogle.
             if (Crosses(x) && rng.Next(5) != 0)
                 continue;
             GoTo(x, y, run * zeal);
@@ -249,7 +221,6 @@ public sealed class RoomWalker
         Rest(1.5f, 4);
     }
 
-    /// <summary>Un sitio donde quedarse: libre, sin nadie encima y sin que lo tape un mueble de delante.</summary>
     public bool GoodSpot(float x, float y)
     {
         if (Blocked(x, y))
@@ -269,7 +240,6 @@ public sealed class RoomWalker
         return true;
     }
 
-    /// <summary>Si para llegar hay que pasar por delante o por detrás de alguien.</summary>
     private bool Crosses(float x)
     {
         foreach (var w in RoomFloor.Walkers)
@@ -292,7 +262,6 @@ public sealed class RoomWalker
         return false;
     }
 
-    /// <summary>Lo que no se puede pisar: cada mueble y cada moogle, con sitio para el cuerpo.</summary>
     private IEnumerable<(float Left, float Right, float Low, float High)> Around()
     {
         foreach (var p in RoomFloor.Pieces)
@@ -304,13 +273,11 @@ public sealed class RoomWalker
         }
     }
 
-    /// <summary>A qué altura del suelo puede seguir hacia ese lado sin chocar, lo más cerca posible de donde quiere ir.</summary>
     private float? Lane(int dir, float want)
     {
         var bans = new List<(float Low, float High)>();
         foreach (var (l, r, lo, hi) in Around())
         {
-            // Si ya está encima (le han puesto el mueble ahí), que pueda salir.
             var inside = X > l && X < r && Y > lo + 1 && Y < hi - 1;
             var (a, b) = dir < 0 ? (X - 34, X) : (X, X + 34);
             if (!inside && b > l && a < r)
@@ -338,7 +305,6 @@ public sealed class RoomWalker
         return best;
     }
 
-    /// <summary>Lo animado que anda según su carácter y cómo esté.</summary>
     public static float Zeal(PetData pet)
     {
         var k = pet.Personality switch

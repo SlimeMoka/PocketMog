@@ -6,20 +6,15 @@ namespace PocketMog.Pet;
 
 public enum FishingPhase
 {
-    /// <summary>Caña preparada: se ven las sombras y se espera a que mantenga pulsado.</summary>
     Ready,
 
-    /// <summary>La fuerza sube y baja mientras se mantiene pulsado; al soltar, se lanza.</summary>
     Power,
     Flying,
 
-    /// <summary>El corcho flota. Puede haber picotazos de mentira.</summary>
     Waiting,
 
-    /// <summary>Ha picado de verdad: hay que pulsar ya.</summary>
     Bite,
 
-    /// <summary>Tira y afloja: mantener recoge y tensa; soltar afloja.</summary>
     Fight,
     Landed,
     Lost,
@@ -33,7 +28,6 @@ public enum FishingLoss
     Slack,
 }
 
-/// <summary>Cosas que pasan, para los sonidos y las salpicaduras.</summary>
 public enum FishingCue
 {
     Cast,
@@ -47,14 +41,9 @@ public enum FishingCue
     Snap,
     Escape,
 
-    /// <summary>El pompón de la caña salva el hilo.</summary>
     Save,
 }
 
-/// <summary>
-/// La pesca, sin dibujo: lanzar midiendo la fuerza, esperar al picotazo de verdad y cansar al pez con el hilo en la zona verde
-/// (la dorada recoge más y hace que la pieza salga más grande). Cada pez pelea según su carácter.
-/// </summary>
 public sealed class Fishing
 {
     public const int ShadowCount = 4;
@@ -86,75 +75,58 @@ public sealed class Fishing
 
     public GameDifficulty Difficulty { get; }
 
-    /// <summary>Lo que lleva; se puede cambiar entre un lanzamiento y otro.</summary>
     public FishingGear Gear { get; set; }
 
-    /// <summary>El cebo de este lanzamiento.</summary>
     public BaitDef? Bait { get; private set; }
 
-    /// <summary>El pompón ya ha salvado el hilo con este pez.</summary>
     public bool Saved { get; private set; }
 
-    /// <summary>Segundos desde que lo salvó (para el aviso).</summary>
     public float SavedFor { get; private set; } = 99;
 
     public FishingPhase Phase { get; private set; }
 
-    /// <summary>Segundos que lleva en la fase.</summary>
     public float Clock { get; private set; }
 
     public List<FishShadow> Shadows { get; } = new();
 
-    /// <summary>Lo que ha pasado desde la última vez que se miró.</summary>
     public Queue<FishingCue> Cues { get; } = new();
 
-    /// <summary>Fuerza del lanzamiento (0-1): lo lejos que cae.</summary>
     public float Power { get; private set; }
 
-    /// <summary>El pez que se ha acercado al corcho.</summary>
     public FishShadow? Target { get; private set; }
 
     public FishDef? Fish => Target?.Fish;
 
-    /// <summary>Le ha caído cerca: viene enseguida.</summary>
     public bool GoodCast { get; private set; }
 
     public bool Perfect { get; private set; }
 
-    /// <summary>Picotazo de mentira en marcha (0-1, para mover el corcho).</summary>
     public float Nibble { get; private set; }
 
-    /// <summary>Tensión del hilo (0 flojo - 1 a punto de partirse).</summary>
     public float Tension { get; private set; }
 
-    /// <summary>Centro y medio ancho de la zona verde; la dorada es la parte del medio (más o menos ancha según la caña).</summary>
     public float Zone { get; private set; }
 
     public float Half { get; private set; }
 
-    /// <summary>Lo que lleva recogido (1 = en la orilla).</summary>
     public float Progress { get; private set; }
 
     public bool InZone => MathF.Abs(Tension - Zone) <= Half;
 
     public bool InGold => MathF.Abs(Tension - Zone) <= Half * Gear.Rod.Gold;
 
-    /// <summary>Peligro: el hilo a punto de partirse (0-1) y el pez a punto de soltarse (0-1).</summary>
     public float Danger => Math.Clamp(strain / StrainLimit, 0, 1);
 
     public float Loose => Math.Clamp(slack / SlackLimit, 0, 1);
 
-    /// <summary>Salto fuera del agua en marcha (0-1; 0 = no salta).</summary>
     public float Leap { get; private set; }
 
     public bool Reeling { get; private set; }
 
     public FishingLoss Loss { get; private set; }
 
-    /// <summary>Lo bien que se ha pescado (0-1): enganche a tiempo y rato en la zona dorada.</summary>
     public float Skill => Math.Clamp((Perfect ? 0.25f : 0) + (fightTime <= 0 ? 0 : goldTime / fightTime * 1.05f), 0, 1);
 
-    /// <summary>Segundos que se tiene para enganchar.</summary>
     public float BiteWindow => (Difficulty switch { GameDifficulty.Easy => 1.7f, GameDifficulty.Hard => 0.85f, _ => 1.2f }) * (Fish?.Mood == FishMood.Nervous ? 0.85f : 1);
 
     private float Ease => Difficulty switch { GameDifficulty.Easy => 1.35f, GameDifficulty.Hard => 0.84f, _ => 1f };
@@ -163,7 +135,6 @@ public sealed class Fishing
 
     private float SlackLimit => 1.8f * Ease * (1 + Gear.Rod.Line);
 
-    /// <summary>Un fotograma. <paramref name="held"/>: el botón está pulsado; <paramref name="pressed"/>: se acaba de pulsar.</summary>
     public void Update(float dt, bool held, bool pressed)
     {
         Clock += dt;
@@ -219,7 +190,6 @@ public sealed class Fishing
         }
     }
 
-    /// <summary>Después de una captura o de que se escape: a preparar otro lanzamiento.</summary>
     public void Again()
     {
         if (Target != null)
@@ -238,7 +208,6 @@ public sealed class Fishing
         Go(FishingPhase.Ready);
     }
 
-    /// <summary>Un tirón que no es del pez: el vaivén de la barca con tormenta.</summary>
     public void Jolt(float force)
     {
         if (Phase == FishingPhase.Fight)
@@ -255,7 +224,6 @@ public sealed class Fishing
     {
         var fish = pick();
 
-        // Los raros nadan más lejos, donde cuesta más acertar.
         var home = Math.Clamp(0.16f + (lane * 0.17f) + ((int)fish.Rarity * 0.07f) + ((float)rng.NextDouble() * 0.12f), 0.12f, 0.92f);
         return new FishShadow(fish)
         {
@@ -294,7 +262,6 @@ public sealed class Fishing
                 Target = s;
         }
 
-        // El cebo puede atraer a uno más raro que el que andaba por allí.
         if (Bait is { } bait && Gear.Lure?.Invoke(bait) is { } better && better.Rarity > Target!.Fish.Rarity)
         {
             var i = Shadows.IndexOf(Target);
@@ -310,7 +277,6 @@ public sealed class Fishing
 
     private void Wait(float dt, bool pressed)
     {
-        // Se acerca nadando hasta el corcho.
         var t = Target!;
         t.Right = Power >= t.At;
         t.At += (Power - t.At) * Math.Min(1, dt * 2.6f);
@@ -360,12 +326,10 @@ public sealed class Fishing
         var mood = Fish!.Mood;
         var wild = 0.9f + ((int)Fish.Rarity * 0.27f);
 
-        // El hilo: al recoger se tensa y al soltar se afloja. El tirón del pez se va apagando solo.
         var pull = mood == FishMood.Strong ? 0.1f : 0;
         Tension += ((held ? 0.62f + pull : -0.58f) + kick) * dt;
         kick *= MathF.Exp(-dt * 3.2f);
 
-        // La zona se mueve según el carácter del pez.
         var sway = mood switch
         {
             FishMood.Calm => MathF.Sin(drift * 0.8f) * 0.12f,
@@ -377,7 +341,6 @@ public sealed class Fishing
         var goal = Math.Clamp(0.5f + (sway * wild), 0.2f, 0.8f);
         Zone += (goal - Zone) * Math.Min(1, dt * 3);
 
-        // Tirones, saltos y zambullidas de vez en cuando.
         kickIn -= dt;
         if (kickIn <= 0)
         {
@@ -404,7 +367,6 @@ public sealed class Fishing
                 Leap = 0;
         }
 
-        // Se va cansando: la zona se ensancha poco a poco.
         Half = Math.Min(BaseHalf * 1.5f, BaseHalf * (1 + (fightTime * 0.02f)));
         Tension = Math.Clamp(Tension, 0, 1);
 
@@ -418,7 +380,6 @@ public sealed class Fishing
         var lost = strain >= StrainLimit || slack >= SlackLimit || Progress <= 0;
         if (lost && Gear.Rod.Saves && !Saved)
         {
-            // ¡Kupó! El pompón vuelve a poner el hilo en su sitio.
             Saved = true;
             SavedFor = 0;
             Tension = Zone;
@@ -451,7 +412,6 @@ public sealed class Fishing
     }
 }
 
-/// <summary>Un pez que nada bajo el agua. Las distancias van de 0 (la orilla) a 1 (lo más lejos que se llega).</summary>
 public sealed class FishShadow
 {
     public FishShadow(FishDef fish) => Fish = fish;
@@ -462,7 +422,6 @@ public sealed class FishShadow
 
     public float At { get; set; }
 
-    /// <summary>Un poco más arriba o abajo que los demás (-1 a 1).</summary>
     public float Lane { get; set; }
 
     public float Beat { get; set; }
@@ -471,6 +430,5 @@ public sealed class FishShadow
 
     public bool Right { get; set; }
 
-    /// <summary>Aparece poco a poco.</summary>
     public float Seen { get; set; }
 }

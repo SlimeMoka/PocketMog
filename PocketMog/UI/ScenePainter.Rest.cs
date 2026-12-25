@@ -6,29 +6,20 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Los sitios para descansar, vistos de cerca: las termas de la colina y la hamaca de la playa. Miden 330 de alto. Se pintan por capas: primero el
-/// fondo, luego quien está dentro y al final lo de delante, con el vapor, el tiempo que hace y la luz de la hora.
-/// </summary>
 public static partial class ScenePainter
 {
-    // ---------------- Las termas ----------------
-
-    /// <summary>Donde empieza la hierba y el borde de atrás del agua.</summary>
     private const float SpaLawn = 146;
     internal const float SpaBack = 194;
     private const float SpaMiddle = 306;
 
     private static readonly uint SpaStone = Vg.Col(162, 156, 160);
 
-    /// <summary>Hasta dónde llega el agua hacia cada lado a esa altura.</summary>
     internal static float SpaHalf(float w, float y)
     {
         var k = Math.Clamp((y - SpaMiddle) / (SpaMiddle - SpaBack), -1, 1);
         return w * 0.55f * MathF.Sqrt(MathF.Max(0, 1 - (y > SpaMiddle ? 0 : k * k)));
     }
 
-    /// <summary>Color del agua: lechosa al fondo y más honda hacia delante.</summary>
     private static uint SpaWater(float y) => Vg.Mix(Vg.Col(190, 240, 228), Vg.Col(84, 184, 190), Math.Clamp((y - SpaBack) / (H - SpaBack), 0, 1));
 
     public static void SpaScene(ImDrawListPtr dl, Vector2 min, Vector2 max, float t, bool raining)
@@ -46,12 +37,10 @@ public static partial class ScenePainter
         Hills(c, 134, look.Snow ? Vg.Col(196, 212, 224) : Vg.Col(126, 178, 142), look.Snow ? Vg.Col(222, 234, 240) : Vg.Col(140, 192, 128), 52);
         SpaVillage(c, look.Snow);
 
-        // La hierba de la colina.
         var grass = look.Grass;
         Strip(c, x => 137 + (MathF.Sin((x * 0.018f) + 1) * 3), H, grass, Vg.Lighten(grass, 0.35f), 2.2f);
         c.Grad(150, 262, Vg.WithAlpha(grass, 0), Vg.WithAlpha(Vg.Darken(grass, 0.24f), 0.8f));
 
-        // Los árboles, por detrás de la valla.
         var trunk = Vg.Col(132, 92, 72);
         FirTree(c, c.W * 0.045f, 172, 118, look.Pine, true, look.Snow);
         if (Seasons.Now == Season.Spring)
@@ -65,7 +54,6 @@ public static partial class ScenePainter
         SpaFence(c, c.W * 0.69f, c.W + 6, 178, look.Snow, 40);
         SpaGate(c, c.W * 0.5f, 186, look.Snow);
 
-        // Los faroles, las toallas y el cubo.
         StoneLantern(c, c.W * 0.335f, 190, 0.9f);
         StoneLantern(c, c.W * 0.665f, 190, 0.9f);
         SpaBench(c, c.W * 0.86f, 208);
@@ -89,7 +77,6 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    /// <summary>El pueblo, allá abajo: tejados y ventanitas encendidas.</summary>
     private static void SpaVillage(Ctx c, bool snow)
     {
         var v = c.Vg;
@@ -107,7 +94,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>La valla de cañas, atada con cuerda.</summary>
     private static void SpaFence(Ctx c, float x0, float x1, float y, bool snow, int seed)
     {
         var v = c.Vg;
@@ -138,7 +124,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>La entrada: dos postes, su tejadillo y la cortina con el dibujo del agua caliente.</summary>
     private static void SpaGate(Ctx c, float x, float y, bool snow)
     {
         var v = Stand(c, x, y);
@@ -159,7 +144,6 @@ public static partial class ScenePainter
         Craft.Knob(v, 0, -86, 4.6f, Vg.Col(236, 84, 100));
         Craft.Wood(v, -40, -62, 40, -56, Vg.Col(170, 112, 78), 1.4f, false, 1.4f);
 
-        // La cortina: cuatro paños que se mueven con el aire.
         var red = Vg.Col(206, 72, 84);
         for (var i = 0; i < 4; i++)
         {
@@ -175,7 +159,6 @@ public static partial class ScenePainter
             Lantern(c, x + (s * 44), y - 46, Vg.Col(255, 196, 120));
     }
 
-    /// <summary>El dibujo de las termas: la pila y tres hilos de vapor.</summary>
     internal static void SteamMark(Vg v, uint col)
     {
         v.Arc(0, 2, 12, 8, -0.35f, MathF.PI + 0.35f, col, 2.8f);
@@ -187,7 +170,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>El banco de madera con las toallas dobladas, el cubo y el cazo.</summary>
     private static void SpaBench(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -220,7 +202,6 @@ public static partial class ScenePainter
         v.Line(4, -13, 15, -21, Vg.Lighten(wood, 0.1f), 1.6f);
     }
 
-    /// <summary>El agua, por franjas para que se vaya haciendo honda, con sus reflejos.</summary>
     private static void SpaPool(Ctx c)
     {
         var mid = c.W / 2;
@@ -232,7 +213,6 @@ public static partial class ScenePainter
             v.Dl.AddQuadFilled(v.P(mid - h0, y), v.P(mid + h0, y), v.P(mid + h1, y + step + 0.4f), v.P(mid - h1, y + step + 0.4f), SpaWater(y));
         }
 
-        // Los reflejos del fondo y los brillos, que bailan despacio.
         for (var i = 0; i < 26; i++)
         {
             var y = SpaBack + 8 + (Rnd(i, 321) * 120);
@@ -245,7 +225,6 @@ public static partial class ScenePainter
             v.Curve(x - wide, y, x, y + 2.4f + (MathF.Sin((c.T * 1.3f) + i) * 1.2f), x + wide, y, Vg.Col(255, 255, 255, (int)(220 * a)), 1.3f);
         }
 
-        // La luz de los faroles, o la luna, en el agua.
         if (c.Night > 0.1f)
         {
             foreach (var x in new[] { 0.335f, 0.665f })
@@ -256,7 +235,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Las piedras de la orilla de atrás, con musgo o nieve.</summary>
     private static void SpaRim(Ctx c, bool snow)
     {
         var v = c.Vg;
@@ -284,13 +262,11 @@ public static partial class ScenePainter
                     v.Ellipse(x + (r * 0.1f), y - (r * 0.6f), r * 0.24f, r * 0.12f, Vg.Col(158, 200, 118));
                 }
 
-                // La espumilla donde el agua toca la piedra.
                 v.Arc(x, y + (r * 0.34f), r * 0.98f, r * 0.24f, 0.2f, MathF.PI - 0.2f, Vg.Col(255, 255, 255, 150), 1.3f);
             }
         }
     }
 
-    /// <summary>La caña por la que cae el agua caliente.</summary>
     private static void SpaSpout(Ctx c, float x, bool snow)
     {
         var y = SpaMiddle - ((SpaMiddle - SpaBack) * MathF.Sqrt(1 - MathF.Pow((x - (c.W / 2)) / (c.W * 0.55f), 2)));
@@ -312,7 +288,6 @@ public static partial class ScenePainter
         g.Ellipse(42, 0, 2, 4.4f, Vg.Darken(cane, 0.6f));
         Craft.Wood(v, -13, -42, -8, -8, Vg.Col(150, 100, 74), 1, true, 1.4f);
 
-        // El chorro y la espuma.
         var from = new Vector2(20, -26);
         for (var i = 0; i < 4; i++)
         {
@@ -339,7 +314,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>El agua por delante de quien se baña, desde <paramref name="line"/> hacia abajo: lo de dentro se ve, pero menos.</summary>
     public static void SpaCover(ImDrawListPtr dl, Vector2 min, Vector2 max, float t, float line)
     {
         var c = new Ctx(dl, min, max, t, Hour);
@@ -354,7 +328,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Las ondas alrededor de algo que está en el agua.</summary>
     public static void SpaRipples(Vg v, float x, float y, float half, float t, float seed)
     {
         for (var i = 0; i < 3; i++)
@@ -372,7 +345,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Lo de delante: las piedras de este lado, el vapor, lo que cae del cielo y la luz.</summary>
     public static void SpaFront(ImDrawListPtr dl, Vector2 min, Vector2 max, float t, bool raining)
     {
         var c = new Ctx(dl, min, max, t, Hour);
@@ -391,7 +363,6 @@ public static partial class ScenePainter
             Fern(c, c.W - 16, 307);
         }
 
-        // El vapor: borlas grandes y blandas que suben y se deshacen.
         for (var i = 0; i < 20; i++)
         {
             var k = ((t * (0.07f + (Rnd(i, 341) * 0.05f))) + (i * 0.171f)) % 1;
@@ -441,9 +412,6 @@ public static partial class ScenePainter
         Lighting(dl, min, max, "spa", t);
     }
 
-    // ---------------- Lo que flota y quien viene a bañarse ----------------
-
-    /// <summary>El patito de goma, con su pompón. <paramref name="quack"/>: de 1 a 0, lo que queda del cuac.</summary>
     internal static void RubberDuck(Vg v, float t, float quack)
     {
         var yellow = Vg.Col(255, 212, 74);
@@ -476,7 +444,6 @@ public static partial class ScenePainter
         v.Arc(0, 2.4f + (bob * 0.4f), 16, 3.6f, 0.15f, MathF.PI - 0.15f, Vg.Col(255, 255, 255, 230), 1.7f);
     }
 
-    /// <summary>La bandeja que flota, con la tetera, dos vasitos y un pinchito de bolas.</summary>
     internal static void SpaTray(Vg v, float t)
     {
         var d = v.At(new Vector2(0, MathF.Sin((t * 1.2f) + 2) * 1.1f), MathF.Sin((t * 0.9f) + 1) * 0.025f);
@@ -506,7 +473,6 @@ public static partial class ScenePainter
             d.Circle(x, -2.4f, 3.2f, col, Craft.L, 1);
     }
 
-    /// <summary>Lo que trae cada estación al agua: flores, nenúfares, hojas o mandarinas.</summary>
     internal static void SpaDrift(Vg v, Season season, int i, float t)
     {
         var d = v.At(new Vector2(0, MathF.Sin((t * 1.5f) + i) * 0.8f), (t * 0.08f) + i);
@@ -530,7 +496,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>La toallita doblada en la cabeza; el origen, en la coronilla.</summary>
     internal static void SpaTowel(Vg v, uint stripe)
     {
         v.Fan(new Vector2(0, -3), Craft.Soft(new(-16, 3), new(-14, -4), new(0, -8), new(14, -4), new(16, 3), new(0, 1)), Craft.White, Craft.L, 1.6f);
@@ -539,7 +504,6 @@ public static partial class ScenePainter
         v.Curve(-11, 2, 0, -1.8f, 11, 2, stripe, 1.1f);
     }
 
-    /// <summary>La capibara, que viene, se mete y no dice nada. El origen, donde le llega el agua.</summary>
     internal static void Capybara(Vg v, float t, float nod)
     {
         var fur = Vg.Col(180, 128, 86);
@@ -564,7 +528,6 @@ public static partial class ScenePainter
         for (var i = 0; i < 3; i++)
             h.Line(-12 + (i * 3), 1 + (i % 2 * 3), -11 + (i * 3), 1.6f + (i % 2 * 3), Vg.Darken(fur, 0.36f), 1.5f);
 
-        // Los ojos cerrados de puro gusto; de vez en cuando abre uno.
         var peek = (t % 9) is > 6 and < 7.4f;
         h.Curve(-1, -8, 3, -5.6f, 7, -8, line, 2);
         if (peek)
@@ -575,16 +538,12 @@ public static partial class ScenePainter
 
         h.Ellipse(8, 0, 4, 2.4f, Vg.Col(255, 150, 130, 120));
 
-        // La mandarina, en perfecto equilibrio.
         var o = h.At(new Vector2(3, -21), breath * 0.03f);
         o.Circle(0, -6, 7, Vg.Col(250, 160, 54), Craft.L, 1.6f);
         o.Ellipse(-2.4f, -8.6f, 2.2f, 1.6f, Vg.Col(255, 226, 166));
         MogPainter.Leaf(o.At(new Vector2(0.6f, -12.6f), 0.9f), new Vector2(0, -7), 2.6f, Vg.Col(98, 164, 84), Craft.L);
     }
 
-    // ---------------- Las termas y la hamaca, en la calle ----------------
-
-    /// <summary>La poza, vista desde el camino: piedras, agua humeante, su farol y el cartel.</summary>
     private static void StreetSpring(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -607,7 +566,6 @@ public static partial class ScenePainter
             v.Curve(px - 9, py, px, py + 2.4f + MathF.Sin((c.T * 1.6f) + i), px + 9, py, Vg.Col(255, 255, 255, 170), 1.5f);
         }
 
-        // Las piedras, de atrás hacia delante.
         for (var i = 0; i < 20; i++)
         {
             var a = -MathF.PI / 2 + ((i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * MathF.Tau / 20);
@@ -624,7 +582,6 @@ public static partial class ScenePainter
 
         RubberDuck(v.At(new Vector2(26 + (MathF.Sin(c.T * 0.3f) * 9), 4 + (MathF.Cos(c.T * 0.37f) * 4)), 0, 0.72f), c.T, 0);
 
-        // El farol, los cubos y el cartel con el dibujo del vapor.
         StoneLantern(c, x + 98, y - 20, 0.92f);
         SpaBucket(v.At(new Vector2(-99, 22), 0, 0.9f));
         var g = v.At(new Vector2(-94, -14), -0.03f);
@@ -642,7 +599,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>La hamaca de la playa, colgada de dos palmeras que se inclinan una hacia la otra.</summary>
     public static void StreetHammock(ImDrawListPtr dl, TownCam cam, Vector2 at, float t)
     {
         var c = Ground(dl, cam, t);
@@ -658,7 +614,6 @@ public static partial class ScenePainter
 
     private static readonly uint[] HammockStripes = { Vg.Col(244, 108, 110), Vg.Col(255, 244, 222), Vg.Col(92, 186, 196), Vg.Col(255, 244, 222), Vg.Col(252, 200, 96), Vg.Col(255, 244, 222) };
 
-    /// <summary>La tela a rayas con sus cuerdas y sus flecos. Mide <paramref name="half"/> hacia cada lado; <paramref name="sag"/>, lo que cuelga.</summary>
     internal static void HammockNet(Vg v, float half, float sag, float t, bool empty)
     {
         var rope = Vg.Col(226, 200, 150);
@@ -680,7 +635,6 @@ public static partial class ScenePainter
         if (empty)
             v.Fan(new Vector2(0, Top(0) - 1), Arch(cloth, x => Top(x) - (sag * 0.42f * MathF.Sqrt(MathF.Max(0, 1 - (x * x / (cloth * cloth))))), Top), Vg.Col(196, 78, 92), Craft.L, 1.4f);
 
-        // La tela, raya a raya.
         const int n = 18;
         for (var i = 0; i < n; i++)
         {
@@ -706,7 +660,6 @@ public static partial class ScenePainter
 
     internal static void ShellIcon(Vg v, float size, uint col) => Trinket(v, size, 0, col);
 
-    /// <summary>El hueco entre dos curvas, de lado a lado.</summary>
     private static Vector2[] Arch(float half, Func<float, float> up, Func<float, float> down)
     {
         var pts = new Vector2[34];
@@ -720,17 +673,13 @@ public static partial class ScenePainter
         return pts;
     }
 
-    // ---------------- La playa, desde la hamaca ----------------
-
     private const float NapSea = 126;
     internal const float NapShore = 196;
 
-    /// <summary>La raya de conchas hasta la que llega la espuma.</summary>
     internal const float NapMark = 284;
 
     private static float NapFoam(float reach, float x, float t) => NapShore + ((NapMark - NapShore) * reach) + (MathF.Sin((x * 0.03f) + (t * 0.7f)) * 5) + (MathF.Sin((x * 0.071f) - (t * 0.4f)) * 2.6f);
 
-    /// <summary>El mar, la arena y la ola que sube. <paramref name="reach"/>: de 0, en la orilla, a 1, en las conchas; <paramref name="wet"/>: lo que se ha quedado mojado.</summary>
     public static void NapScene(ImDrawListPtr dl, Vector2 min, Vector2 max, float t, bool raining, float reach, float wet, float glow)
     {
         Lights.Clear();
@@ -744,7 +693,6 @@ public static partial class ScenePainter
         Isles(c, NapSea + 1, Vg.Col(108, 172, 140));
         Sea(c, NapSea, NapShore + 6, Vg.Col(64, 170, 200));
 
-        // Olitas de lejos, que se hacen grandes al acercarse.
         for (var row = 0; row < 6; row++)
         {
             var k = row / 5f;
@@ -754,13 +702,11 @@ public static partial class ScenePainter
                 v.Curve(x, y, x + (gap * 0.25f), y - 2 - (k * 3), x + (gap * 0.52f), y, Vg.Col(255, 255, 255, (int)(90 + (110 * k))), 1 + (k * 1.4f));
         }
 
-        // Un velero que cruza muy despacio.
         var sail = v.At(new Vector2((((t * 3.2f) + (c.W * 0.7f)) % (c.W + 80)) - 40, NapSea + 7 + (MathF.Sin(t) * 0.8f)), MathF.Sin(t * 0.9f) * 0.04f);
         sail.Fan(new Vector2(0, -1), Craft.Soft(new(-12, -4), new(12, -4), new(7, 2), new(-7, 2)), Vg.Col(176, 106, 76), Craft.L, 1.1f);
         sail.Tri(0, -5, 0, -26, 12, -6, Craft.White, Craft.L, 1.1f);
         sail.Tri(-1.4f, -5, -1.4f, -22, -10, -6, Vg.Col(250, 130, 120), Craft.L, 1.1f);
 
-        // La arena, con su franja mojada.
         Strip(c, x => NapShore + (MathF.Sin((x * 0.02f) + 1) * 4), H, Sand, Vg.Lighten(Sand, 0.4f), 1.2f);
         c.Grad(250, H, Vg.WithAlpha(Sand, 0), Vg.WithAlpha(Vg.Darken(Sand, 0.18f), 0.9f));
         if (wet > 0.02f)
@@ -773,7 +719,6 @@ public static partial class ScenePainter
             v.Curve(x - 16, y, x, y - 3.4f, x + 16, y, Vg.WithAlpha(Vg.Darken(Sand, 0.24f), 0.6f), 1.4f);
         }
 
-        // Las conchas que marcan hasta dónde llega el agua; brillan cuando toca mecer.
         var n = (int)(c.W / 34);
         for (var i = 0; i <= n; i++)
         {
@@ -785,7 +730,6 @@ public static partial class ScenePainter
             Trinket(v.At(new Vector2(x, y), ((Rnd(i, 376) - 0.5f) * 1.2f), 1 + (glow * 0.2f)), 5.6f + (Rnd(i, 377) * 1.6f), i % 3 == 1 ? 1 : 0, (i % 4) switch { 0 => Vg.Col(255, 204, 196), 1 => Vg.Col(255, 158, 104), 2 => Vg.Col(214, 196, 240), _ => Vg.Col(255, 236, 210) });
         }
 
-        // La lengua de agua, transparente, con su encaje de espuma.
         if (reach > 0.01f)
         {
             Strip2(c, x => NapShore - 3, x => NapFoam(reach, x, t), Vg.Col(122, 214, 222, 175));
@@ -802,7 +746,6 @@ public static partial class ScenePainter
                 v.Curve(x, NapFoam(reach * 0.55f, x, t), x + 12, NapFoam(reach * 0.55f, x + 12, t) + 4, x + 26, NapFoam(reach * 0.55f, x + 26, t), Vg.Col(255, 255, 255, 190), 1.7f);
         }
 
-        // Las dos palmeras y sus cocos.
         var side = NapSide(c.W);
         v.Ellipse(c.W / 2, 292, side * 0.66f, 9, Vg.Col(110, 78, 44, 80));
         GreatPalm(c, (c.W / 2) - side, 296, 216, -1);
@@ -810,10 +753,8 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    /// <summary>Distancia del centro a cada palmera.</summary>
     internal static float NapSide(float w) => MathF.Min(172, (w / 2) - 34);
 
-    /// <summary>Franja entre dos curvas, de lado a lado.</summary>
     private static void Strip2(Ctx c, Func<float, float> top, Func<float, float> bottom, uint col)
     {
         const float step = 8;
@@ -824,7 +765,6 @@ public static partial class ScenePainter
         c.Dl.Flags = flags;
     }
 
-    /// <summary>Lo de delante de la playa: hierbas de la duna, lluvia y luz.</summary>
     public static void NapFront(ImDrawListPtr dl, Vector2 min, Vector2 max, float t, bool raining)
     {
         var c = new Ctx(dl, min, max, t, Hour);
@@ -851,7 +791,6 @@ public static partial class ScenePainter
         Lighting(dl, min, max, "nap", t);
     }
 
-    /// <summary>El cangrejo que viene a pellizcar. <paramref name="scared"/>: sale corriendo.</summary>
     internal static void NapCrab(Vg v, float t, bool scared)
     {
         var red = Vg.Col(238, 100, 82);
@@ -866,7 +805,6 @@ public static partial class ScenePainter
                 v.Curve(s * 9, -4, s * (16 + (i * 2)), -9 - lift + (i * 2), s * (16 + (i * 3.4f)), 2 - lift, red, 1.8f);
             }
 
-            // Las pinzas, arriba si se asusta.
             var hand = new Vector2(s * (17 + MathF.Sin(t * 4)), scared ? -24 - (MathF.Sin(t * 20) * 2) : -15 + (MathF.Sin((t * 3) + s) * 2));
             v.Line(s * 9, -8, hand.X, hand.Y, Craft.L, 4.6f);
             v.Line(s * 9, -8, hand.X, hand.Y, red, 2.8f);

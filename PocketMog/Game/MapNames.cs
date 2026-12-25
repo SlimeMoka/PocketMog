@@ -4,10 +4,6 @@ using Lumina.Excel.Sheets;
 
 namespace PocketMog.Game;
 
-/// <summary>
-/// Pasa del territorio en el que estás al «mapa» de los hallazgos (su PlaceName) y da su nombre
-/// en el idioma del juego. Los mapas de PvP no cuentan.
-/// </summary>
 public sealed class MapNames
 {
     private readonly IDataManager data;
@@ -16,7 +12,6 @@ public sealed class MapNames
 
     public MapNames(IDataManager data) => this.data = data;
 
-    /// <summary>Mapa del territorio (0 si no vale).</summary>
     public uint MapOf(uint territory)
     {
         if (territory == 0)

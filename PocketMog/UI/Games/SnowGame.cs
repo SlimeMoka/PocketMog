@@ -8,10 +8,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Batalla de nieve por turnos: se apunta con el ratón (cuanto más lejos, más fuerte), el viento empuja, los muros se rompen y la nieve se
-/// hunde. Las reglas están en <see cref="SnowMatch"/>.
-/// </summary>
 internal sealed class SnowGame : VersusGame
 {
     private const float K = 0.62f;
@@ -50,11 +46,9 @@ internal sealed class SnowGame : VersusGame
         Aim,
         Fly,
 
-        /// <summary>Se ve lo que ha pasado antes de cambiar de turno.</summary>
         Rest,
     }
 
-    /// <summary>Lo que hay en juego, para las pruebas.</summary>
     public (bool MyTurn, SnowMatch Match) Look => (phase == Phase.Aim && match.Turn == Me && wait <= 0, match);
 
     public override string Hint => phase != Phase.Aim || wait > 0 ? string.Empty
@@ -62,10 +56,7 @@ internal sealed class SnowGame : VersusGame
         : ammo is SnowAmmo.Cocoa or SnowAmmo.Wall ? T("snow.hint_use")
         : T("snow.hint");
 
-    /// <summary>El campo mide siempre 480; en escenas más anchas queda centrado.</summary>
     private float Left0 => (W - SnowMatch.Wide) / 2;
-
-    // ---------------- Partida ----------------
 
     public override void Update(float dt, in GameInput input)
     {
@@ -109,7 +100,6 @@ internal sealed class SnowGame : VersusGame
 
     private void MyTurn(float dt, in GameInput input)
     {
-        // Andar: mientras se mantenga pulsado.
         for (var d = -1; d <= 1; d += 2)
         {
             if (!input.Held || !In(Mouse, WalkAt(d), new Vector2(13, 13)))
@@ -142,7 +132,6 @@ internal sealed class SnowGame : VersusGame
         Fire(new SnowMove(ammo, match.Sides[Me].X, angle, power));
     }
 
-    /// <summary>Ángulo y fuerza según dónde esté el ratón respecto a la mano.</summary>
     private (float Angle, float Power) Aim()
     {
         var d = Mouse - new Vector2(Left0, 0) - match.HandOf(Me);
@@ -266,7 +255,6 @@ internal sealed class SnowGame : VersusGame
         H.Sound(big ? SoundCue.Coin : SoundCue.Click);
     }
 
-    /// <summary>Cuenta en la escena lo que ha pasado.</summary>
     private void Tell(List<SnowEvent> list)
     {
         foreach (var e in list)
@@ -361,7 +349,6 @@ internal sealed class SnowGame : VersusGame
         parts.Add(new HudPart(v => Breeze(v, wind), T("snow.wind", (int)MathF.Round(MathF.Abs(wind) * 10)), Wide: 2));
     }
 
-    /// <summary>Manga de viento: más estirada cuanto más sopla, hacia donde sopla.</summary>
     private static void Breeze(Vg v, float wind)
     {
         var d = wind < 0 ? -1 : 1;
@@ -377,13 +364,9 @@ internal sealed class SnowGame : VersusGame
         }
     }
 
-    // ---------------- Medidas ----------------
-
     private Vector2 AmmoAt(int i) => new((W / 2) + ((i - 2.5f) * 33), H.Top + 18);
 
     private Vector2 WalkAt(int dir) => new(Left0 + match.Sides[Me].X + (dir * 17), Math.Min(H.Low - 13, match.Ground(match.Sides[Me].X) + 22));
-
-    // ---------------- Dibujo ----------------
 
     public override void Draw(Vg v, float t)
     {
@@ -420,7 +403,6 @@ internal sealed class SnowGame : VersusGame
 
     private void Aiming(Vg v, Vg f, float t)
     {
-        // El tiro anterior, muy tenue, para corregir.
         for (var i = 0; i < last.Count; i += 5)
             f.Circle(last[i].X, last[i].Y, 1.3f, Vg.Col(255, 255, 255, 70));
         foreach (var d in stackalloc[] { -1, 1 })
@@ -455,7 +437,6 @@ internal sealed class SnowGame : VersusGame
             f.Circle(ball.Pos.X, ball.Pos.Y, 1.6f + (1.8f * k), Vg.WithAlpha(hue, 0.35f + (0.65f * k)), Vg.Col(40, 40, 80, (int)(170 * k)), 1);
         }
 
-        // Fuerza, al lado del moogle.
         var x = match.Sides[Me].X - 31;
         var y = match.Ground(match.Sides[Me].X);
         Craft.Round(f, x - 4, y - 58, x + 4, y - 6, 3, Vg.Col(34, 32, 60, 220), MogPainter.Line, 1.4f);
@@ -489,7 +470,6 @@ internal sealed class SnowGame : VersusGame
         }
     }
 
-    /// <summary>Lo que se tira (o se usa), con el centro en el origen. <paramref name="icon"/>: en el cuadradito de elegir.</summary>
     internal static void Missile(Vg v, SnowAmmo kind, float turn, float t, bool icon = false)
     {
         var (white, shade, ink) = (Vg.Col(252, 254, 255), Vg.Col(186, 210, 240), Vg.Col(84, 104, 156));
@@ -534,7 +514,6 @@ internal sealed class SnowGame : VersusGame
         }
     }
 
-    /// <summary>Montoncito de bolas; con <paramref name="crown"/>, con un copo encima.</summary>
     internal static void Pile(Vg v, bool crown)
     {
         foreach (var (x, y) in stackalloc[] { (-7f, 7f), (7f, 7f), (0f, -4f) })
@@ -549,7 +528,6 @@ internal sealed class SnowGame : VersusGame
         }
     }
 
-    /// <summary>Cara de muñeco de nieve.</summary>
     internal static void Face(Vg v)
     {
         v.Circle(0, 1, 13, Vg.Col(196, 214, 240), MogPainter.Line, 1.6f);
@@ -560,7 +538,6 @@ internal sealed class SnowGame : VersusGame
         v.Curve(-5, 5.4f, 0, 9, 5, 5.8f, MogPainter.Line, 1.6f);
     }
 
-    /// <summary>Taza de chocolate con nubes de azúcar.</summary>
     private static void Mug(Vg v)
     {
         var red = Vg.Col(226, 92, 88);
@@ -594,7 +571,6 @@ internal sealed class SnowGame : VersusGame
             if (n == 0 || i != 0)
                 continue;
 
-            // Banderín del color de cada bando.
             var y = c.Y - (n * SnowMatch.BlockH);
             var wave = MathF.Sin(Clock * 5) * 1.6f;
             var d = match.Wind < 0 ? -1 : 1;
@@ -621,7 +597,6 @@ internal sealed class SnowGame : VersusGame
             p.FootR = new Vector2(-MathF.Sin(a) * 6 * walk, -Math.Max(0, -MathF.Cos(a)) * 5 * walk);
         }
 
-        // La bola va en la mano de delante; al tirar, el brazo da la vuelta por arriba.
         var held = turn && !throwing;
         if (throwing)
         {
@@ -665,13 +640,11 @@ internal sealed class SnowGame : VersusGame
 
         if (splat[side] > 0)
         {
-            // Nieve por toda la cara.
             var a = Math.Min(1, splat[side] * 2);
             foreach (var (x, yy, r) in stackalloc[] { (0f, -72f, 15f), (-12f, -66f, 9f), (12f, -64f, 10f), (4f, -82f, 9f), (-6f, -58f, 7f) })
                 m.Circle(x, yy, r, Vg.Col(244, 250, 255, (int)(245 * a)), Vg.Col(170, 196, 232, (int)(200 * a)), 1.4f);
         }
 
-        // Vida encima de la cabeza.
         var top = Math.Max(H.Top + 42, y - 88);
         var hp = shown[side] / 100;
         Craft.Round(v, s.X - 25, top, s.X + 25, top + 8, 3.4f, Vg.Col(36, 28, 52, 225), MogPainter.Line, 1.4f);
@@ -690,7 +663,6 @@ internal sealed class SnowGame : VersusGame
         ItemPainter.GiftBox(v.At(at + new Vector2(0, 2), MathF.Sin(t * 1.6f) * 0.06f, 0.78f), Vg.Col(108, 164, 232), Vg.Col(255, 220, 110));
     }
 
-    /// <summary>La nieve del campo, que se hunde donde caen las bolas, con sus capas de hielo y de tierra.</summary>
     private void Snow(Vg v, float t)
     {
         var n = (int)((W + (GameArt.Spare * 2)) / SnowMatch.Step) + 2;
@@ -719,7 +691,6 @@ internal sealed class SnowGame : VersusGame
             v.Line(xa, match.Ground(xa), xb + 0.3f, match.Ground(xb), Vg.Col(104, 130, 186), 1.8f);
         }
 
-        // Destellos y grietas de hielo.
         for (var i = 0; i < 26; i++)
         {
             var x = x0 + ((i * 73.7f) % (W + 24));
@@ -746,7 +717,6 @@ internal sealed class SnowGame : VersusGame
             v.Rect(-GameArt.Spare, -GameArt.Spare, W + GameArt.Spare, 344, Vg.Col(190, 214, 246, 34));
     }
 
-    /// <summary>Valle nevado al atardecer: aurora, luna, montañas, el pueblo con las luces encendidas, guirnaldas y abetos.</summary>
     private void Valley(Vg v, float t)
     {
         var w = W;
@@ -756,7 +726,6 @@ internal sealed class SnowGame : VersusGame
         for (var i = 0; i < 30; i++)
             v.Star((i * 83.3f) % w, 8 + (i * 47 % 110), 1 + (0.8f * MathF.Sin((t * 1.7f) + i)), Vg.Col(255, 250, 224, 210));
 
-        // Aurora: cortinas de luz que ondean.
         for (var k = 0; k < 2; k++)
         {
             for (var i = 0; i < 84; i++)
@@ -776,7 +745,6 @@ internal sealed class SnowGame : VersusGame
         v.Circle((w * 0.84f) - 6, 70, 3.6f, Vg.Col(236, 222, 200));
         v.Circle((w * 0.84f) + 5, 79, 2.6f, Vg.Col(236, 222, 200));
 
-        // Montañas con las cumbres blancas.
         for (var i = 0; i < 6; i++)
         {
             var (x, h, half) = (w * ((i * 0.2f) - 0.02f), 74f + (i * 29 % 46), 84f);
@@ -788,7 +756,6 @@ internal sealed class SnowGame : VersusGame
 
         GameArt.Ground(v, w, x => 224 + (MathF.Sin((x * 0.017f) + 1) * 9), 344, Vg.Col(206, 214, 244), Vg.Col(164, 176, 222), 1.4f);
 
-        // Casitas con chimenea y ventanas encendidas.
         for (var i = 0; i < 5; i++)
         {
             var x = (w * (0.12f + (i * 0.19f))) + (i % 2 * 14);

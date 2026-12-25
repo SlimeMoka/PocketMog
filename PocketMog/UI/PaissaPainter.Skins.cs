@@ -4,27 +4,20 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Los aspectos del Paissa: cada uno cambia el plumaje y le añade su ropa. Unos se ganan con logros y otros se compran en el
-/// Bazar Kupo del pueblo (<see cref="Pet.Catalog.PaissaSkins"/>).
-/// </summary>
 public static partial class PaissaPainter
 {
-    /// <summary>Los colores del plumaje y de la ropa de mayordomo.</summary>
     private sealed record Coat(uint Back, uint Deep, uint Light, uint Belly, uint BellyShade)
     {
         public uint Mask { get; init; } = Vg.Col(255, 253, 248);
 
         public uint MaskShade { get; init; } = Vg.Col(224, 206, 194);
 
-        /// <summary>El plumón de alrededor de la cara.</summary>
         public uint Rim { get; init; } = Vg.Col(238, 206, 166);
 
         public uint Arm { get; init; } = Vg.Col(104, 102, 118);
 
         public uint ArmLight { get; init; } = Vg.Col(148, 146, 164);
 
-        /// <summary>La pajarita (0: no lleva, porque se pone otra cosa al cuello).</summary>
         public uint Bow { get; init; } = Vg.Col(112, 78, 176);
 
         public uint Dots { get; init; } = Vg.Col(206, 180, 244);
@@ -37,7 +30,6 @@ public static partial class PaissaPainter
 
         public uint IrisLight { get; init; } = Vg.Col(255, 212, 118);
 
-        /// <summary>Se le ve el penacho (con sombrero, no).</summary>
         public bool Crest { get; init; } = true;
     }
 
@@ -63,10 +55,8 @@ public static partial class PaissaPainter
 
     private const string NurseCoat = "nurse";
 
-    /// <summary>Nacarina, la enfermera de la caracola. <paramref name="talk"/>: está hablando.</summary>
     public static void Nurse(Vg v, bool talk, float t, bool flip) => Draw(v, talk ? Pose.Sing : Pose.Idle, t, flip, skin: NurseCoat);
 
-    /// <summary>El que se está dibujando.</summary>
     private static Coat coat = Plain;
     private static string? worn;
 
@@ -94,9 +84,6 @@ public static partial class PaissaPainter
         coat = worn == null ? Plain : Coats[worn];
     }
 
-    // ---------------- Por detrás ----------------
-
-    /// <summary>Alas y capas, detrás del cuerpo. <paramref name="move"/>: lo que se agita (de 0 a 1).</summary>
     private static void SkinBehind(Vg w, float t, float f, float move)
     {
         var flap = MathF.Sin(t * (5 + (move * 9))) * (0.1f + (move * 0.16f));
@@ -146,16 +133,12 @@ public static partial class PaissaPainter
         }
     }
 
-    // ---------------- En el cuerpo ----------------
-
-    /// <summary>Lo que va sobre el plumón del cuerpo, debajo de la cabeza y de los brazos.</summary>
     private static void SkinBody(Vg w, float t, float f)
     {
         switch (worn)
         {
             case NurseCoat:
             {
-                // Delantal con volante, bolsillo con corazón y un collar de perlas.
                 var cloth = Vg.Col(255, 255, 255);
                 for (var i = -4; i <= 4; i++)
                     w.Ellipse(i * 3, -3.4f - (MathF.Abs(i) * 0.7f), 2.6f, 2.3f, Vg.Col(226, 240, 244), Ink, 1);
@@ -170,7 +153,6 @@ public static partial class PaissaPainter
             }
 
             case "paissa_gala":
-                // Frac con solapas, pañuelo y botones.
                 for (var s = -1; s <= 1; s += 2)
                 {
                     MogPainter.Solid(w, new Vector2(s * 12, -14), Craft.Soft(new Vector2(s * 6, -29), new(s * 15, -28), new(s * 19, -16), new(s * 15.4f, -4), new(s * 8, -1.6f), new(s * 7.4f, -11), new(s * 10, -18)), Vg.Col(50, 48, 72), Vg.Col(34, 32, 52), Ink, 1.2f, 0.92f);
@@ -182,7 +164,6 @@ public static partial class PaissaPainter
                 break;
             case "paissa_fisher":
             {
-                // Chaleco de bolsillos con anzuelos de colores.
                 var vest = Vg.Col(214, 176, 108);
                 for (var s = -1; s <= 1; s += 2)
                 {
@@ -198,7 +179,6 @@ public static partial class PaissaPainter
 
             case "paissa_explorer":
             {
-                // Correa cruzada, zurrón y pañuelo.
                 w.Line(-13, -28, 12, -5.4f, Ink, 4.6f);
                 w.Line(-13, -28, 12, -5.4f, Vg.Col(170, 112, 66), 3);
                 Craft.Stitch(w, new Vector2(-12, -27), new Vector2(11, -6.4f), Vg.Col(240, 206, 150));
@@ -211,7 +191,6 @@ public static partial class PaissaPainter
 
             case "paissa_knight":
             {
-                // Peto con el escudo de un pompón.
                 var steel = Vg.Col(196, 206, 224);
                 MogPainter.Solid(w, new Vector2(0, -15), Craft.Soft(new Vector2(-13, -26), new(0, -28), new(13, -26), new(17, -17), new(14, -7), new(0, -2.6f), new(-14, -7), new(-17, -17)), steel, Vg.Darken(steel, 0.2f), Ink, 1.4f, 0.92f);
                 w.Curve(-12, -23, -13.4f, -15, -9.6f, -8.6f, Craft.White, 1.8f);
@@ -224,7 +203,6 @@ public static partial class PaissaPainter
             }
 
             case "paissa_gold":
-                // Cuello de armiño con broche.
                 for (var i = 0; i <= 10; i++)
                 {
                     var (sn, cs) = MathF.SinCos(MathF.PI * i / 10);
@@ -243,7 +221,6 @@ public static partial class PaissaPainter
                 Scarf(w, t, f, Vg.Col(226, 82, 92), Vg.Col(255, 246, 240));
                 break;
             case "paissa_berry":
-                // Pepitas por la espalda y hojas al cuello.
                 foreach (var (x, y) in new[] { (-16.4f, -13f), (16.4f, -13f), (-15.4f, -22f), (15.4f, -22f), (-12.4f, -5f), (12.4f, -5f) })
                     w.Ellipse(x, y, 0.9f, 1.5f, Vg.Col(255, 226, 124), Vg.Col(150, 40, 58), 0.6f);
                 for (var i = -3; i <= 3; i++)
@@ -251,7 +228,6 @@ public static partial class PaissaPainter
                 break;
             case "paissa_bee":
             {
-                // Rayas a los lados.
                 var dark = Vg.Col(76, 56, 54);
                 for (var s = -1; s <= 1; s += 2)
                 {
@@ -273,7 +249,6 @@ public static partial class PaissaPainter
                 break;
             case "paissa_pirate":
             {
-                // Camiseta de rayas, fajín y hebilla.
                 for (var i = 0; i < 4; i++)
                 {
                     var y = -24.6f + (i * 4.4f);
@@ -300,7 +275,6 @@ public static partial class PaissaPainter
                 break;
             case "paissa_tonberry":
             {
-                // El sayal, cerrado con una cuerda, y el farol colgado.
                 var robe = Vg.Col(160, 112, 74);
                 for (var s = -1; s <= 1; s += 2)
                     MogPainter.Solid(w, new Vector2(s * 13, -14), Craft.Soft(new Vector2(s * 5, -28), new(s * 16, -28), new(s * 21, -15), new(s * 18, -2.6f), new(s * 8.4f, 0), new(s * 6.4f, -12)), robe, Vg.Darken(robe, 0.22f), Ink, 1.3f, 0.92f);
@@ -312,16 +286,12 @@ public static partial class PaissaPainter
         }
     }
 
-    // ---------------- En la cabeza ----------------
-
-    /// <summary>Sombreros y demás, con el origen en el centro de la cara. <paramref name="sway"/>: lo que se mueven las puntas.</summary>
     private static void SkinHead(Vg h, float t, float sway, bool shut)
     {
         switch (worn)
         {
             case NurseCoat:
             {
-                // Cofia con forma de concha, con su corazón.
                 var cap = Vg.Col(255, 255, 255);
                 MogPainter.Solid(h, new Vector2(0, -17), Craft.Soft(new Vector2(-12, -11), new(-14, -18), new(-8, -24), new(0, -26), new(8, -24), new(14, -18), new(12, -11), new(0, -9.4f)), cap, Vg.Col(214, 226, 238), Ink, 1.4f, 0.92f);
                 for (var i = -2; i <= 2; i++)
@@ -331,7 +301,6 @@ public static partial class PaissaPainter
                 h.Rect(-0.7f, -19, 0.7f, -14.6f, Craft.White);
                 h.Rect(-2.3f, -17.6f, 2.3f, -16.2f, Craft.White);
 
-                // Una estrella de mar en el lazo.
                 h.Star(-12.6f, -9, 4.6f, Ink, 0.2f + (sway * 0.05f));
                 h.Star(-12.6f, -9, 3.4f, Vg.Col(255, 168, 110), 0.2f + (sway * 0.05f));
                 break;
@@ -347,7 +316,6 @@ public static partial class PaissaPainter
                 g.Ellipse(0, 0.6f, 13, 2.8f, hat, Ink, 1.4f);
                 g.Line(-5.4f, -12, -5.4f, -6, Vg.Col(120, 118, 150), 1.5f);
 
-                // Monóculo con cadenita.
                 h.Arc(6.1f, -0.8f, 6.3f, 6.3f, 0, MathF.Tau, Ink, 2.4f);
                 h.Arc(6.1f, -0.8f, 6.3f, 6.3f, 0, MathF.Tau, Gold, 1.4f);
                 h.Curve(11.6f, 2, 15 + (sway * 0.4f), 8, 12, 13, Gold, 0.9f);
@@ -374,7 +342,6 @@ public static partial class PaissaPainter
                 h.Curve(0, -23.4f, 0.8f, -17, 0, -11.4f, Vg.Darken(hat, 0.2f), 1);
                 h.Circle(0, -24, 1.4f, Vg.Darken(hat, 0.2f), Ink, 0.9f);
 
-                // La mariposa que se le ha posado.
                 var g = h.At(new Vector2(9, -20.6f), 0.4f);
                 var open = 0.55f + (MathF.Abs(MathF.Sin(t * 1.7f)) * 0.45f);
                 for (var s = -1; s <= 1; s += 2)
@@ -470,7 +437,6 @@ public static partial class PaissaPainter
                 foreach (var (x, y, wide) in new[] { (-9f, -25f, 3.2f), (8f, -26f, 3.2f), (-3.4f, -30f, 3.8f), (4.4f, -32f, 4f) })
                     MogPainter.Feather(h, new Vector2(x * 0.3f, -14.6f), new Vector2(x + sway, y), wide, x > 0 ? BrownLight : Brown, Ink, 1.2f, BrownDark);
 
-                // Un pico más grande, de chocobo.
                 h.Curve(-3.4f, 3.4f, 0, 0.6f, 3.4f, 3.4f, Vg.Col(255, 176, 92), 1.6f);
                 break;
             case "paissa_pirate":
@@ -487,7 +453,6 @@ public static partial class PaissaPainter
 
                 h.Circle(0, -24.4f, 1.3f, Vg.Col(228, 62, 80), Ink, 0.7f);
 
-                // Parche.
                 h.Curve(-17, -7, -4, -7, 4, 8, Ink, 1.6f);
                 h.Ellipse(-6.1f, -0.6f, 6, 5.6f, Vg.Col(54, 48, 66), Ink, 1.2f);
                 h.Curve(-9.6f, -2.4f, -7.4f, -4.8f, -4.4f, -4.2f, Vg.Col(118, 110, 140), 1.2f);
@@ -520,9 +485,6 @@ public static partial class PaissaPainter
         }
     }
 
-    // ---------------- Piezas ----------------
-
-    /// <summary>Un anzuelo con plumas de color.</summary>
     private static void Fly(Vg v, Vector2 p, uint col)
     {
         v.Curve(p.X, p.Y - 1.4f, p.X + 1.8f, p.Y + 2.8f, p.X - 1.2f, p.Y + 2.2f, Vg.Col(150, 158, 176), 1);
@@ -531,7 +493,6 @@ public static partial class PaissaPainter
         v.Circle(p.X, p.Y, 0.8f, Gold);
     }
 
-    /// <summary>Pañuelo de pico anudado al cuello.</summary>
     private static void Kerchief(Vg w, uint col, uint dots)
     {
         MogPainter.Solid(w, new Vector2(0, -20), Craft.Soft(new Vector2(-14.6f, -26), new(0, -23), new(14.6f, -26), new(11, -20.6f), new(0, -12.4f), new(-11, -20.6f)), col, Vg.Darken(col, 0.22f), Ink, 1.3f, 0.92f);
@@ -556,7 +517,6 @@ public static partial class PaissaPainter
             w.Line(i * 8, -23.8f + (MathF.Abs(i) * -1f), i * 7.6f, -19 + (MathF.Abs(i) * -1.2f), b, 2.4f);
     }
 
-    /// <summary>Motitas de copo en el plumaje.</summary>
     private static void Flakes(Vg w, float t)
     {
         foreach (var (x, y) in new[] { (-15.4f, -11f), (15.4f, -11f), (-14.6f, -20f), (14.6f, -20f), (-11f, -5f), (11.6f, -5f) })
@@ -571,7 +531,6 @@ public static partial class PaissaPainter
         w.Star(-7, -9 + (MathF.Sin(t) * 0.3f), 1.2f + (MathF.Sin(t * 2.4f) * 0.5f), Vg.Col(150, 196, 240), t * 0.4f);
     }
 
-    /// <summary>El farolito del tomberi.</summary>
     private static void Lantern(Vg v, float t)
     {
         var glow = 0.75f + (MathF.Sin(t * 7) * 0.12f) + (MathF.Sin(t * 11.3f) * 0.08f);

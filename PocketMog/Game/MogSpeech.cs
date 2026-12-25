@@ -6,41 +6,28 @@ using PocketMog.Pet;
 
 namespace PocketMog.Game;
 
-/// <summary>Lo que está pasando en el juego, para elegir qué dice el moogle.</summary>
 public readonly record struct GameContext(bool LoggedIn, bool InDuty, bool InCombat, bool Afk, Activity Activity = Activity.None);
 
-/// <summary>
-/// El moogle habla con bocadillos: de vez en cuando por su cuenta (según su humor, su
-/// personalidad, la hora, su etapa, su forma, el fondo, la época del año y lo que haces en el
-/// juego) y cuando reacciona a algo. Las frases están en los archivos de idioma.
-/// </summary>
 public sealed class MogSpeech
 {
     private readonly Random rng = new();
     private readonly Queue<string> recent = new();
     private double nextAuto = 20;
 
-    /// <summary>Lo que está diciendo ahora (null = nada).</summary>
     public string? Text { get; private set; }
 
     public double ShownUntil { get; private set; }
 
-    /// <summary>Acaba de decir algo (para el chat y el sonido).</summary>
     public event Action<string>? Spoke;
 
     public bool Speaking(double now) => Text != null && now < ShownUntil;
 
-    /// <summary>Cuándo dijo algo por última vez (para no hablar seguido).</summary>
     public double LastSaid { get; private set; } = -999;
 
-    /// <summary>Dice una frase de la categoría. Devuelve falso si no hay frases.</summary>
-    /// <summary>Mensajes desactivados en los ajustes: no dice nada (ni bocadillos ni chat).</summary>
     public bool Muted { get; set; }
 
-    /// <summary>Nombre de pila del jugador para las frases que lo mencionan (null si no hay o si está desactivado en los ajustes).</summary>
     public string? PlayerName { get; set; }
 
-    /// <summary>Está de aventura: solo habla de la aventura (no ve lo que haces en el juego ni la casa).</summary>
     public bool AwayOnly { get; set; }
 
     public bool Say(string category, PetData pet, double now)
@@ -50,12 +37,10 @@ public sealed class MogSpeech
         if (AwayOnly && !category.StartsWith("adv_", StringComparison.Ordinal))
             return false;
 
-        // Los bebés solo balbucean.
         if (pet.Stage == Stage.Baby && !category.StartsWith("sleeptalk", StringComparison.Ordinal) && !category.StartsWith("warn_", StringComparison.Ordinal))
             category = "baby";
 
         var list = Loc.Phrases(category);
-        // Sin nombre del jugador no se usan las frases que lo dicen.
         if (PlayerName == null)
             list = list.Where(p => !p.Contains("{player}", StringComparison.Ordinal)).ToList();
         if (list.Count == 0)
@@ -76,7 +61,6 @@ public sealed class MogSpeech
         return true;
     }
 
-    /// <summary>Dice un texto concreto (por ejemplo, una pregunta de la aventura) durante unos segundos.</summary>
     public void SayText(string text, PetData pet, double now, double seconds)
     {
         if (Muted || pet.Stage == Stage.Egg || !pet.Created)
@@ -88,7 +72,6 @@ public sealed class MogSpeech
         Spoke?.Invoke(Text);
     }
 
-    /// <summary>Reacción a algo que acaba de pasar (no siempre dice algo, para no cansar).</summary>
     public void React(PetEvent e, PetData pet, double now)
     {
         var (category, chance) = e.Kind switch
@@ -114,7 +97,6 @@ public sealed class MogSpeech
             PetEventKind.Found => ("r_found", 1.0),
             _ => (string.Empty, 0.0),
         };
-        // Reacciona a lo que haces, pero no siempre ni seguido: así no se hace pesado.
         var important = e.Kind is PetEventKind.Hatched or PetEventKind.Grew or PetEventKind.Evolved or PetEventKind.Found;
         if (!important && now - LastSaid < 45)
             return;
@@ -122,7 +104,6 @@ public sealed class MogSpeech
             Say(category, pet, now);
     }
 
-    /// <summary>Habla por su cuenta de vez en cuando.</summary>
     public void Update(double now, PetSim sim, GameContext game, int intervalSeconds)
     {
         if (Text != null && now >= ShownUntil)
@@ -136,10 +117,8 @@ public sealed class MogSpeech
         if (!pet.Created || pet.Stage == Stage.Egg)
             return;
 
-        // De aventura: habla del camino y del sitio.
         if (sim.Adventure.Data.Active is { } adv)
         {
-            // Sobre todo del sitio; a veces del camino, de su rol o de su especialización.
             var spec = sim.Adventure.Spec(adv.Role);
             var roll = rng.Next(spec != null ? 10 : 8);
             var category = roll switch
@@ -168,7 +147,6 @@ public sealed class MogSpeech
                 options.Add((category, weight));
         }
 
-        // Necesidades.
         Add("starving", 7, pet.Hunger < 15);
         Add("hungry", 4, pet.Hunger is >= 15 and < 35);
         Add("sleepy", 4, pet.Energy < 25);
@@ -182,7 +160,6 @@ public sealed class MogSpeech
         Add("player", 2.5, PlayerName != null);
         Add("player_love", 2, PlayerName != null && pet.Affection >= 60);
 
-        // Siempre posibles.
         Add("idle", 3);
         Add(TimeOfDay(), 2);
         Add("p_" + pet.Personality.ToString().ToLowerInvariant(), 3);
@@ -194,7 +171,6 @@ public sealed class MogSpeech
         Add(season ?? string.Empty, 2, season != null);
         Add("weekend", 0.8, DateTime.Now.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday);
 
-        // Lo que haces en el juego.
         Add("g_duty", 3, game.InDuty && !game.InCombat);
         Add("g_combat", 4, game.InCombat);
         Add("g_afk", 4, game.Afk);
@@ -219,7 +195,6 @@ public sealed class MogSpeech
 
     public void Clear() => Text = null;
 
-    /// <summary>Quita el bocadillo cuando ha pasado su tiempo (sin hablar por su cuenta).</summary>
     public void Expire(double now)
     {
         if (Text != null && now >= ShownUntil)

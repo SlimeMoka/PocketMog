@@ -5,10 +5,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El Club del Gran Árbol por dentro: el hueco del tronco, con sus baldas de tesoros, la ardilla Avellana y la escala que sube a la copa.</summary>
 public static partial class ScenePainter
 {
-    /// <summary>Dónde va cada tesoro (el centro), en el orden de <see cref="TownSim.Treasures"/>.</summary>
     public static readonly Vector2[] ClubSpots =
     {
         new(78, 92), new(154, 92), new(230, 92), new(78, 186), new(154, 186), new(230, 186), new(500, 92), new(576, 92), new(500, 186), new(576, 186),
@@ -22,7 +20,6 @@ public static partial class ScenePainter
         var dark = Vg.Darken(wood, 0.3f);
         Shell(c, w, wood, Wallpaper.Plain, 0, Vg.Col(176, 124, 82), 0, Vg.Col(120, 82, 58));
 
-        // Las vetas del tronco, de arriba abajo, y los nudos.
         for (var i = 0; i < 26; i++)
         {
             var x = (i * w / 25) + (Rnd(i, 71) * 14) - 7;
@@ -39,7 +36,6 @@ public static partial class ScenePainter
                 n.Ellipse(0, 0, i * 5, i * 6.4f, i % 2 == 1 ? Vg.Darken(wood, 0.2f) : Vg.Darken(wood, 0.08f), Vg.WithAlpha(dark, 0.7f), 1.2f);
         }
 
-        // Los bordes del hueco, redondeados, con musgo y setas.
         foreach (var s in new[] { 0, 1 })
         {
             var e = v.At(new Vector2(s == 0 ? 0 : w, 0));
@@ -62,10 +58,8 @@ public static partial class ScenePainter
             }
         }
 
-        // La ventana redonda: la copa por fuera, con su cielo.
         RoundWindow(c, 364, 92, 50);
 
-        // Las baldas, cada una con su letrerito.
         foreach (var (x0, x1) in new[] { (34f, 272f), (456f, 620f) })
         {
             foreach (var y in new[] { 116f, 210f })
@@ -92,7 +86,6 @@ public static partial class ScenePainter
                 ClubPainter.Missing(at, c.T, i);
         }
 
-        // La escala de cuerda que sube por el agujero del techo.
         var hole = Stand(c, 686, 8);
         hole.Ellipse(0, -14, 48, 17, Vg.Col(76, 48, 40), Craft.L, 2.4f);
         hole.Ellipse(0, -17, 41, 12, Vg.Mix(Vg.Col(60, 74, 128), Vg.Col(176, 224, 244), c.Day));
@@ -120,7 +113,6 @@ public static partial class ScenePainter
         sign.Rect(35.4f, -49, 40.6f, -42, Vg.Col(255, 226, 120), Craft.L, 1.2f);
         sign.Rect(36.2f, -50, 39.8f, -44, Vg.Col(255, 226, 120));
 
-        // Alfombra de hojas, cojines y la guirnalda.
         Carpet(c, 330, 344, 176, 27, Vg.Col(120, 164, 92), Vg.Col(238, 214, 140));
         for (var i = 0; i < 6; i++)
             MogPainter.Leaf(Stand(c, 210 + (i * 48), 344 + (i % 2 * 8)).At(Vector2.Zero, i * 1.1f), new Vector2(0, -13), 5, Vg.Col(154, 196, 116), Vg.Col(92, 140, 76));
@@ -144,7 +136,6 @@ public static partial class ScenePainter
             last = next;
         }
 
-        // El tocón de Avellana, con sus bellotas.
         var st = Stand(c, r.Host.X, r.Host.Y + 22);
         Craft.Shadow(st, 0, 2, 50, 7);
         var bark = Vg.Col(140, 96, 66);
@@ -159,10 +150,8 @@ public static partial class ScenePainter
             Acorn(c, r.Host.X + x, r.Host.Y + 22 + y, 1.3f);
     }
 
-    /// <summary>Avellana está hablando: mueve la boca.</summary>
     public static bool TreehouseTalk { get; set; }
 
-    /// <summary>Ventana de ojo de buey con la copa del árbol, los pájaros y el cielo de la hora que es.</summary>
     private static void RoundWindow(Ctx c, float x, float y, float r)
     {
         var v = Stand(c, x, y);
@@ -186,7 +175,6 @@ public static partial class ScenePainter
             v.Ellipse(20, -6, 11, 4, Vg.Col(255, 255, 255, 220));
         }
 
-        // Las ramas de fuera, dentro del cristal.
         var leaf = Vg.Mix(Vg.Col(44, 84, 74), Vg.Col(122, 184, 98), 0.25f + (c.Day * 0.75f));
         for (var i = 0; i < 9; i++)
         {
@@ -203,7 +191,6 @@ public static partial class ScenePainter
             v.Curve((k * r * 0.62f) - 5, (s * r * 0.6f) - 2, k * r * 0.62f, (s * r * 0.6f) - 7, (k * r * 0.62f) + 5, (s * r * 0.6f) - 2, Vg.Lighten(leaf, 0.28f), 1.7f);
         }
 
-        // Un pajarito que se asoma.
         var hop = MathF.Abs(MathF.Sin(c.T * 1.3f)) * 2;
         var b = v.At(new Vector2(-14, 12 - hop));
         b.Ellipse(0, 0, 9, 8, Vg.Col(104, 168, 224), Craft.L, 1.6f);

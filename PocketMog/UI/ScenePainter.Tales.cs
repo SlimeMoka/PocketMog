@@ -6,10 +6,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Los dibujos de las historias, los casos y los recados nuevos: huellas, pistas, cosas rotas, escondites y rompecabezas.</summary>
 public static partial class ScenePainter
 {
-    /// <summary>Una huella vista desde arriba, mirando hacia arriba: almohadilla y tres dedos.</summary>
     public static void Paw(Vg v, float r, uint col)
     {
         v.Fan(new Vector2(0, r * 0.3f), Craft.Soft(new(-r * 0.72f, r * 0.5f), new(-r * 0.4f, -r * 0.12f), new(0, -r * 0.26f), new(r * 0.4f, -r * 0.12f), new(r * 0.72f, r * 0.5f), new(0, r * 0.86f)), col);
@@ -17,7 +15,6 @@ public static partial class ScenePainter
             v.Ellipse(x * r, y * r, r * 0.27f, r * 0.36f, col);
     }
 
-    /// <summary>El rastro que va de un punto a otro, pisada a pisada.</summary>
     public static void Track(ImDrawListPtr dl, TownCam cam, Vector2 from, Vector2 to, float t)
     {
         var d = to - from;
@@ -33,7 +30,6 @@ public static partial class ScenePainter
             if (!cam.Sees(at.X, at.Y, 12, 12))
                 continue;
 
-            // Una luz las recorre, para que se vea hacia dónde van.
             var wave = MathF.Max(0, MathF.Sin((t * 3) - (i * 0.5f)));
             var v = new Vg(dl, cam.ToScreen(at), cam.Scale).At(Vector2.Zero, turn);
             Paw(v.At(new Vector2(0.6f, 1), 0), 6.4f, Vg.Col(255, 255, 255, 70));
@@ -41,7 +37,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Una lupa con su brillo.</summary>
     public static void Lens(Vg v, float t)
     {
         var turn = MathF.Sin(t * 1.8f) * 0.1f;
@@ -55,7 +50,6 @@ public static partial class ScenePainter
         g.Circle(2, 1, 1.3f, Vg.Col(255, 255, 255, 200));
     }
 
-    /// <summary>Algo que mirar: una lupa que flota sobre un corro de destellos (apagada si no es la hora).</summary>
     public static void LookMark(Vg v, float t, bool open)
     {
         var k = 0.5f + (0.5f * MathF.Sin(t * 2.6f));
@@ -73,12 +67,10 @@ public static partial class ScenePainter
         if (open)
             return;
 
-        // De noche: una lunita al lado.
         up.Circle(15, -13, 6.4f, Vg.Col(255, 232, 160), Craft.L, 1.2f);
         up.Circle(18, -15, 5.2f, Vg.Col(86, 92, 150));
     }
 
-    /// <summary>Lo que hay en el suelo en una pista: huellas grandes o pequeñas, migas o papeles.</summary>
     public static void ClueOnGround(Vg v, string says, float t, bool open)
     {
         switch (says)
@@ -113,7 +105,6 @@ public static partial class ScenePainter
         v.Line(-4 * k, 0.4f * k, 2 * k, 0, Vg.Col(110, 120, 176), 1);
     }
 
-    /// <summary>El dibujo de una costumbre, para el cuaderno: tamaño de huella, hora y rastro. Mide unos 34 de lado.</summary>
     public static void Trait(Vg v, string kind, string says)
     {
         if (kind == "rumor")
@@ -165,7 +156,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Algo roto del pueblo («branch»: una valla; «stone»: un farolillo de piedra), o ya arreglado.</summary>
     public static void Broken(Vg v, string item, bool fixedNow, float t)
     {
         Craft.Shadow(v, 0, 1, 34, 6);
@@ -236,7 +226,6 @@ public static partial class ScenePainter
         if (fixedNow)
             return;
 
-        // Un martillo flotando: aquí hay faena.
         var k = MathF.Sin(t * 5);
         var tool = v.At(new Vector2(2, -60), -0.3f + (MathF.Max(0, k) * 0.7f), 0.9f);
         tool.Line(0, 9, 0, -9, Craft.L, 5);
@@ -246,7 +235,6 @@ public static partial class ScenePainter
 
     private static readonly (string Fur, string Pom, string Wings)[] KidLooks = { ("fur_cream", "pom_red", "wing_orange"), ("fur_cocoa", "pom_green", "wing_teal"), ("fur_gray", "pom_orange", "wing_bat") };
 
-    /// <summary>Un pequeño que juega al escondite: se asoma, se ríe por lo bajo y se vuelve a meter.</summary>
     public static void Kid(Vg v, int index, float t, float side, bool near)
     {
         var (fur, pom, wings) = KidLooks[index % KidLooks.Length];
@@ -267,7 +255,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Lo que se lleva caliente, con su vapor y, alrededor, el calor que le queda.</summary>
     public static void HotPot(Vg v, float heat, float t)
     {
         var col = Vg.Mix(Vg.Col(120, 190, 240), Vg.Col(255, 122, 76), heat);
@@ -294,7 +281,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Lo que se busca en las historias entre vecinos: banderines de la carrera y versos del himno.</summary>
     private static bool TalePickup(Vg v, string kind, float t)
     {
         switch (kind)
@@ -332,9 +318,6 @@ public static partial class ScenePainter
         }
     }
 
-    // ---------------- Rompecabezas ----------------
-
-    /// <summary>El dibujo entero de un rompecabezas, de 240 por 150, con el origen en su esquina.</summary>
     public static void PuzzleArt(Vg v, string kind, float t)
     {
         if (kind == "fossil")
@@ -343,7 +326,6 @@ public static partial class ScenePainter
             MapArt(v);
     }
 
-    /// <summary>El mapa de Mogallanes: el mar, la roca con nariz, el árbol que saluda, la cuesta, las bestias y la cruz.</summary>
     private static void MapArt(Vg v)
     {
         var paper = Vg.Col(246, 226, 176);
@@ -358,21 +340,18 @@ public static partial class ScenePainter
         v.Line(46, 13, 46, 2, ink, 1.6f);
         v.Tri(47, 3, 47, 11, 55, 10, Craft.White, ink, 1.1f);
 
-        // Montes y la Cuesta Mala.
         foreach (var (x, y, k) in new[] { (104f, 44f, 1f), (124f, 46f, 1.3f), (146f, 44f, 0.9f) })
         {
             v.Poly(new Vector2[] { new(x - (15 * k), y), new(x, y - (26 * k)), new(x + (15 * k), y) }, Vg.Col(190, 168, 140), ink, 1.6f);
             v.Poly(new Vector2[] { new(x - (6 * k), y - (15 * k)), new(x, y - (26 * k)), new(x + (6 * k), y - (15 * k)), new(x + (1 * k), y - (12 * k)), new(x - (2 * k), y - (16 * k)) }, Craft.White, ink, 1);
         }
 
-        // La Roca Narizota.
         v.Fan(new Vector2(196, 34), Craft.Soft(new(174, 50), new(176, 28), new(194, 16), new(214, 26), new(220, 50), new(196, 54)), Vg.Col(178, 172, 180), ink, 1.7f);
         v.Fan(new Vector2(199, 38), Craft.Soft(new(196, 30), new(208, 38), new(202, 46), new(192, 43)), Vg.Col(206, 198, 204), ink, 1.4f);
         v.Circle(188, 32, 1.8f, ink);
         v.Circle(205, 30, 1.8f, ink);
         v.Curve(188, 48, 197, 52, 206, 48, ink, 1.4f);
 
-        // El Árbol que Saluda.
         v.Line(52, 118, 52, 92, ink, 7);
         v.Line(52, 118, 52, 92, Craft.Walnut, 4.4f);
         v.Curve(54, 104, 70, 102, 76, 88, ink, 5);
@@ -385,7 +364,6 @@ public static partial class ScenePainter
         v.Circle(57, 80, 1.7f, ink);
         v.Curve(48, 86, 52.5f, 90, 57, 86, ink, 1.4f);
 
-        // Las bestias: una con cuernos y una muy tachada, que tiene cresta.
         v.Ellipse(118, 84, 14, 11, Vg.Col(206, 130, 110), ink, 1.6f);
         v.Tri(107, 77, 105, 66, 113, 74, Craft.Linen, ink, 1.2f);
         v.Tri(129, 77, 131, 66, 123, 74, Craft.Linen, ink, 1.2f);
@@ -400,7 +378,6 @@ public static partial class ScenePainter
         for (var i = 0; i < 4; i++)
             v.Line(150 + (i * 7), 76 + (i % 2 * 4), 170 + (i * 6), 104 - (i % 2 * 5), Vg.Col(92, 56, 60), 2);
 
-        // El camino a pasitos, hasta la cruz.
         var way = new Vector2[] { new(20, 138), new(40, 130), new(70, 130), new(92, 118), new(100, 102), new(134, 104), new(146, 122), new(176, 126), new(204, 116) };
         for (var i = 0; i + 1 < way.Length; i++)
         {
@@ -418,7 +395,6 @@ public static partial class ScenePainter
             v.Line(a.X, a.Y, b.X, b.Y, Vg.Col(226, 60, 60), 3.8f);
         }
 
-        // La M enorme, con su rosa de los vientos.
         foreach (var w in new[] { 5.4f, 3f })
         {
             var col = w > 4 ? ink : Vg.Col(178, 92, 160);
@@ -433,7 +409,6 @@ public static partial class ScenePainter
         v.Rect(3, 3, 237, 147, 0, Vg.WithAlpha(ink, 0.6f), 1.6f);
     }
 
-    /// <summary>El fósil: una patita cerrada con un guijarro dentro, entre capas de roca, helechos y una caracola.</summary>
     private static void FossilArt(Vg v)
     {
         var rock = Vg.Col(196, 170, 138);
@@ -448,7 +423,6 @@ public static partial class ScenePainter
         for (var i = 0; i < 34; i++)
             v.Circle((i * 71) % 238, (i * 43) % 148, 1 + (i % 3), Vg.Darken(rock, 0.18f));
 
-        // El hueco de la pieza y la pata.
         var bone = Vg.Col(246, 232, 204);
         var ink = Vg.Col(112, 82, 66);
         v.Ellipse(122, 78, 72, 52, Vg.Darken(rock, 0.2f));
@@ -458,7 +432,6 @@ public static partial class ScenePainter
             v.Curve(x, y, x + 5, y + 7, x + 4, y + 14, Vg.Darken(bone, 0.24f), 1.5f);
         v.Fan(new Vector2(132, 78), Craft.Soft(new(96, 84), new(104, 54), new(134, 42), new(164, 56), new(170, 84), new(150, 108), new(114, 108)), bone, ink, 2.2f);
 
-        // Lo que agarra: un guijarro.
         v.Ellipse(140, 74, 18, 15, Vg.Col(140, 138, 150), ink, 1.8f);
         v.Ellipse(134, 68, 7, 4.4f, Vg.Col(186, 184, 194));
         foreach (var (x, y, a) in new[] { (116f, 60f, 0.5f), (134f, 52f, 0.1f), (153f, 58f, -0.4f), (163f, 72f, -0.9f) })
@@ -469,7 +442,6 @@ public static partial class ScenePainter
             toe.Line(-3, -4, -3, 6, Vg.Lighten(bone, 0.6f), 1.8f);
         }
 
-        // Un helecho y una caracola de aquel tiempo.
         v.Curve(22, 142, 26, 108, 42, 84, ink, 2);
         for (var i = 0; i < 6; i++)
         {

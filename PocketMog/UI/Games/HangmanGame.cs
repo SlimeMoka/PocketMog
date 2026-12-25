@@ -10,30 +10,22 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Ahorcado por turnos contra un bot, a tres palabras. Acertar deja seguir; fallar cose otro trozo del muñeco y pasa el turno. Cada
-/// letra descubierta es un punto, la dorada vale tres y resolver la palabra entera da mucho más, pero equivocarse cuesta dos fallos.
-/// </summary>
 internal sealed class HangmanGame : SoloGame
 {
     private const int MaxMistakes = 7, Words = 3;
 
-    /// <summary>Temas de las palabras. Cada uno tiene su lista en los textos (hang2.words.*).</summary>
     public static readonly string[] Themes = { "beasts", "food", "places", "gear", "jobs", "nature", "home", "magic" };
 
     private const string Latin = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", Spanish = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
 
-    /// <summary>De la letra más corriente a la más rara: por ahí empieza el rival.</summary>
     private const string Common = "EAOSRNIDLCTUMPBGVYQHFZJXÑKW";
 
     private readonly HashSet<char> used = new();
     private readonly List<string> played = new();
     private string word = "KUPO";
 
-    /// <summary>La misma palabra con sus tildes, para enseñarla al terminar.</summary>
     private string spelled = "KUPO";
 
-    /// <summary>Las teclas: con la Ñ solo si las palabras son en castellano.</summary>
     private string keys = Latin;
     private string theme = "beasts";
     private bool[] open = Array.Empty<bool>();
@@ -74,7 +66,6 @@ internal sealed class HangmanGame : SoloGame
 
     public Buddy Rival { get; }
 
-    /// <summary>Lo que hay en juego, para las pruebas.</summary>
     public (string Word, bool MyTurn, int Mistakes, bool Waiting, string Used) Look => (word, myTurn, mistakes, wait > 0, string.Concat(used));
 
     public override bool OwnHint => true;
@@ -83,8 +74,6 @@ internal sealed class HangmanGame : SoloGame
         : !myTurn ? T("hang2.rival_turn", Rival.MogName)
         : solving ? T("hang2.solving")
         : shieldOn ? T("hang2.shield_on") : twiceOn ? T("hang2.twice_on") : T("hang2.hint");
-
-    // ---------------- Reglas ----------------
 
     private void NewWord()
     {
@@ -106,10 +95,8 @@ internal sealed class HangmanGame : SoloGame
         think = H.Dice(1.2f, 2);
     }
 
-    /// <summary>Solo las letras, en mayúsculas y con sus tildes.</summary>
     private static string Letters(string s) => string.Concat(s.Normalize(NormalizationForm.FormC).ToUpperInvariant().Where(char.IsLetter));
 
-    /// <summary>Mayúsculas sin tildes ni espacios. La Ñ se queda: es otra letra, no una N con tilde.</summary>
     public static string Clean(string s) => string.Concat(Letters(s).Select(ch => ch == 'Ñ' ? ch : ch.ToString().Normalize(NormalizationForm.FormD)[0]));
 
     private int Hidden => open.Count(x => !x);
@@ -232,7 +219,6 @@ internal sealed class HangmanGame : SoloGame
     {
         if (me && shieldOn)
         {
-            // El escudo para el fallo y se sigue jugando.
             shieldOn = false;
             Fx.Say(new Vector2(W / 2, 170), T("hang2.blocked"), Vg.Col(170, 214, 255));
             H.Sound(SoundCue.Pet);
@@ -276,7 +262,6 @@ internal sealed class HangmanGame : SoloGame
         H.Sound(me ? SoundCue.Celebrate : SoundCue.Coin);
     }
 
-    /// <summary>Resolver: se van escribiendo las letras que faltan, por orden.</summary>
     private void Type(char c)
     {
         typed.Add(c);
@@ -334,7 +319,6 @@ internal sealed class HangmanGame : SoloGame
                 break;
             case 1 when lens && Hidden > 1:
             {
-                // La lupa destapa una letra (y todas las iguales), sin puntos.
                 lens = false;
                 var free = Enumerable.Range(0, word.Length).Where(x => !open[x]).ToList();
                 var c = word[free[H.Rng.Next(free.Count)]];
@@ -372,7 +356,6 @@ internal sealed class HangmanGame : SoloGame
 
     private void BotTurn()
     {
-        // Con pocas huecos se atreve a resolver.
         if (Hidden <= H.By(1, 2, 3) && H.Chance(H.By(0.25, 0.35, 0.5)))
         {
             Solve(false);
@@ -418,9 +401,6 @@ internal sealed class HangmanGame : SoloGame
         v.Text(-4.6f, -8, "A", Vg.Col(200, 84, 100), 15);
     }
 
-    // ---------------- Medidas ----------------
-
-    /// <summary>Cuántas teclas tiene la fila de arriba; la de abajo lleva el resto (una más, si hay Ñ).</summary>
     private const int TopKeys = 13;
 
     private float KeyW => Math.Min(31, (W - 20) / (keys.Length - TopKeys));
@@ -453,8 +433,6 @@ internal sealed class HangmanGame : SoloGame
         return i == 0 ? MathF.Abs(d.X) < 41 && MathF.Abs(d.Y) < 13 : d.Length() < 14;
     }
 
-    // ---------------- Dibujo ----------------
-
     public override void Draw(Vg v, float t)
     {
         Classroom(v, t);
@@ -466,7 +444,6 @@ internal sealed class HangmanGame : SoloGame
             v.Curve(l + 20 + (i * 44), 182 - (i * 9), l + 50 + (i * 44), 170 - (i * 14), l + 84 + (i * 40), 180 - (i * 20), Vg.Col(255, 255, 255, 14), 10);
         GameProps.Doll(v.At(new Vector2(l + 34, 64), 0, 0.8f), mistakes, t);
 
-        // Tizas en la repisa.
         Craft.Wood(v, l - 10, 200, r + 10, 206, Vg.Col(150, 94, 64), 1.6f, false, 1.4f);
         for (var i = 0; i < 4; i++)
             Craft.Round(v, r - 70 + (i * 15), 196, r - 58 + (i * 15), 200.4f, 1.6f, Vg.Hsv(i * 0.22f, 0.25f, 1), Vg.Col(110, 90, 90), 0.9f);
@@ -478,7 +455,6 @@ internal sealed class HangmanGame : SoloGame
         Board2(v);
     }
 
-    /// <summary>El tema y los fallos, escritos con tiza en el hueco del centro.</summary>
     private void Board2(Vg v)
     {
         var (l, r) = Board;
@@ -493,12 +469,10 @@ internal sealed class HangmanGame : SoloGame
         if (wrong.Length > 0)
             Center(v, wrong, (x0 + x1) / 2, 139, 13, x1 - x0, Vg.Col(255, 196, 186));
 
-        // Lo que toca hacer ahora, debajo de todo y a lo ancho: abajo están las teclas.
         if (Hint is { Length: > 0 } hint)
             Center(v, hint, (l + 96 + r) / 2, hint.Length > 44 ? 164 : 172, 11.5f, r - l - 112, Vg.Col(200, 232, 255));
     }
 
-    /// <summary>Texto centrado que se parte en líneas si no cabe (medidas de la escena).</summary>
     private static void Center(Vg v, string text, float x, float y, float size, float wide, uint col)
     {
         var px = size * v.Scale;
@@ -645,7 +619,6 @@ internal sealed class HangmanGame : SoloGame
                 : GameArt.Idle(t, me ? 0 : 2);
             if (mood <= 0 && turn && Outcome == null)
             {
-                // Al que le toca se rasca la barbilla.
                 p.ReachR = 1;
                 p.HandR = new Vector2(11, -42 + MathF.Sin(t * 5));
                 p.HeadTilt = 0.08f;
@@ -663,7 +636,6 @@ internal sealed class HangmanGame : SoloGame
         }
     }
 
-    /// <summary>Aula acogedora: pared de papel, banderines, estantes con libros, planta y suelo de madera.</summary>
     private void Classroom(Vg v, float t)
     {
         var w = W;

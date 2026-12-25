@@ -9,13 +9,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Dibuja un viaje a alta mar (<see cref="SeaTrip"/>): el mar por encima y por debajo, la barca con el moogle, la caña o el arpón, lo que nada,
-/// las olas, los piratas, los marcadores y el resumen de la vuelta.
-/// </summary>
 public sealed partial class SeaView
 {
-    /// <summary>Tamaño de la barca y del moogle que va dentro.</summary>
     private const float BoatScale = 0.96f;
     private const float MogScale = 0.52f;
 
@@ -39,9 +34,6 @@ public sealed partial class SeaView
 
     private static Vector2 Spot(SeaTrip trip, float at) => new(trip.Boat.X + 96 + (at * (trip.Width - trip.Boat.X - 172)), SeaTrip.Water + 3 + ScenePainter.Swell(trip.Boat.X + 96, trip.Time, trip.Storm));
 
-    // ---------------- Todo ----------------
-
-    /// <summary>La escena entera. <paramref name="mouse"/>: dónde está el ratón, en unidades de la escena.</summary>
     public void Draw(ImDrawListPtr dl, Vector2 min, Vector2 size, SeaTrip trip, BoatLook boat, MogLook look, string rod, int harpoon, float hour, Vector2 mouse, Sounds sounds, float dt)
     {
         var max = min + size;
@@ -55,7 +47,6 @@ public sealed partial class SeaView
         kick = Math.Max(0, kick - (dt * 4));
         cheer = Math.Max(0, cheer - dt);
 
-        // Lo que nada: primero lo pequeño.
         foreach (var b in trip.Beasts.OrderBy(b => b.Big))
             Beast(v, trip, b, t);
         if (trip.Rod is { } game)
@@ -63,7 +54,6 @@ public sealed partial class SeaView
         if (trip.ShipNear > 0)
             Pirates(v, trip, t);
 
-        // La barca con su marinero.
         var x = trip.Boat.X;
         if (trip.Phase == TripPhase.Leaving)
             x = -120 + ((trip.Boat.X + 120) * (1 - MathF.Pow(1 - leave, 2.2f)));
@@ -102,13 +92,10 @@ public sealed partial class SeaView
         if (trip.Phase == TripPhase.Battle)
             RaidMarks(v, trip, mouse, t);
 
-        // Marcadores.
         if (trip.Rod?.Phase == FishingPhase.Fight)
             FishingView.Gauge(v, trip.Rod, trip.Width, t, Math.Min(trip.Boat.X + 70, trip.Width - 240));
         Notes(v, dt);
     }
-
-    // ---------------- Lo que pasa ----------------
 
     private void Listen(SeaTrip trip, Sounds sounds)
     {
@@ -363,8 +350,6 @@ public sealed partial class SeaView
         }
     }
 
-    // ---------------- Lo que nada ----------------
-
     private static void Beast(Vg v, SeaTrip trip, SeaBeast b, float t)
     {
         var e = v.At(b.At, b.Mood switch
@@ -376,7 +361,6 @@ public sealed partial class SeaView
         }, b.Long / 25);
         if (b.Mood == BeastMood.Aim)
         {
-            // Tiembla de rabia y se rodea de rojo.
             var k = 0.5f + (0.5f * MathF.Sin(t * 16));
             v.Soft(b.At.X, b.At.Y, b.Long * 1.5f, b.Tall * 1.8f, Vg.Col(255, 70, 60), 0.3f + (0.25f * k));
             e.Origin += new Vector2(MathF.Sin(t * 43), MathF.Cos(t * 37)) * v.Scale * 1.6f;
@@ -401,7 +385,6 @@ public sealed partial class SeaView
         }
     }
 
-    /// <summary>Lo que se lee por encima del agua oscura: puntos débiles, avisos, estrellitas y vida.</summary>
     private static void Marks(Vg v, SeaTrip trip, float t)
     {
         foreach (var b in trip.Beasts)
@@ -410,7 +393,6 @@ public sealed partial class SeaView
                 continue;
             if (trip.Spear && b.Mood != BeastMood.Leave)
             {
-                // El punto débil: una diana dorada que late.
                 var (p, k) = (b.Weak, 0.5f + (0.5f * MathF.Sin(t * 6)));
                 v.Soft(p.X, p.Y, 17, 17, Vg.Col(255, 220, 90), 0.35f + (0.3f * k));
                 v.Circle(p.X, p.Y, 9 + (k * 2.4f), 0, Vg.Col(120, 60, 20, 200), 3.2f);
@@ -461,11 +443,8 @@ public sealed partial class SeaView
         }
     }
 
-    // ---------------- La barca y su tripulación ----------------
-
     private static void Wake(Vg v, float x, SeaTrip trip, float t, bool moving)
     {
-        // El reflejo del casco y la estela.
         v.Soft(x, SeaTrip.Water + 26, 82, 15, Vg.Col(10, 32, 66), 0.34f);
         if (!moving)
             return;
@@ -482,7 +461,6 @@ public sealed partial class SeaView
         }
     }
 
-    /// <summary>El moogle en su sitio con lo que lleve en la mano. Devuelve la mano y la punta de la caña, en medidas de la barca.</summary>
     private Vector2 Crew(Vg bv, SeaTrip trip, MogLook look, string rod, int harpoon, float t, out Vector2 tip)
     {
         look = look with { Busy = true };
@@ -566,7 +544,6 @@ public sealed partial class SeaView
         }
         else if (trip.Spear && trip.Phase == TripPhase.Sea && trip.Brace <= 0)
         {
-            // Echa el brazo atrás para apuntar y lo suelta al lanzar.
             pose.ArmR = trip.Bolt == null ? 30 - (trip.Reload * 8) : 12;
             pose.Tilt = trip.Bolt == null ? -0.06f : 0.1f * kick;
             pose.LookX = Math.Clamp(aim.X * 1.2f, -1, 1);
@@ -579,7 +556,6 @@ public sealed partial class SeaView
         tip = hand + (new Vector2(cos, sin) * 58) + new Vector2(bend * 9, bend * 21);
         if (trip.Phase == TripPhase.Battle)
         {
-            // Contra los piratas, el remo.
             Oar(bv.At(hand, MathF.Atan2(aim.Y, aim.X) - trip.Tilt + (MathF.Sin(t * 3) * 0.06f) + (trip.Swing > 0 ? (MathF.Sin(trip.Swing * MathF.PI * 1.5f) * -0.95f) : 0)));
             TacklePainter.Fist(bv, look, hand, hands.R * MogScale * 0.95f, t);
         }
@@ -617,7 +593,6 @@ public sealed partial class SeaView
             v.Line(x, -2.8f, x, 2.8f, Vg.Col(222, 78, 78), 1.8f);
     }
 
-    /// <summary>El arpón, con la punta hacia la derecha; el origen, por donde se agarra. Cada mejora le cambia la punta.</summary>
     internal static void Harpoon(Vg v, int level, float t)
     {
         var line = Vg.Col(66, 46, 48);
@@ -631,7 +606,6 @@ public sealed partial class SeaView
         v.Circle(-25, 0, 3, 0, line, 2.8f);
         v.Circle(-25, 0, 3, 0, Vg.Darken(steel, 0.15f), 1.4f);
 
-        // Punta con dos lengüetas.
         if (level >= 3)
             v.Soft(32, 0, 15, 12, steel, 0.45f + (0.15f * MathF.Sin(t * 5)));
         v.Poly(new Vector2[] { new(22, -2.6f), new(28, -2.2f), new(24.6f, -7.6f), new(33, -4), new(43, 0), new(33, 4), new(24.6f, 7.6f), new(28, 2.2f), new(22, 2.6f) }, steel, line, 1.5f);
@@ -641,7 +615,6 @@ public sealed partial class SeaView
 
     private static void Cracks(Vg v, SeaTrip trip, float t)
     {
-        // Parches y grietas según lo tocada que esté.
         var hurt = 1 - (trip.Hull / (float)trip.MaxHull);
         var spots = new[] { new Vector2(-34, 2), new(30, 3), new(-4, 5), new(54, -4) };
         for (var i = 0; i < Math.Min(spots.Length, trip.MaxHull - trip.Hull); i++)
@@ -690,13 +663,10 @@ public sealed partial class SeaView
         }
     }
 
-    // ---------------- El arpón ----------------
-
     private void Spear(Vg v, SeaTrip trip, Vector2 hand, int level, float t)
     {
         if (trip.Bolt is { } p)
         {
-            // La cuerda, floja al ir y tirante al volver.
             var mid = ((hand + p) / 2) + new Vector2(0, trip.BoltBack ? 3 : 15);
             v.Curve(hand.X, hand.Y, mid.X, mid.Y, p.X, p.Y, Vg.Col(84, 58, 46), 2.6f);
             v.Curve(hand.X, hand.Y, mid.X, mid.Y, p.X, p.Y, Vg.Col(246, 224, 176), 1.4f);
@@ -714,7 +684,6 @@ public sealed partial class SeaView
         if (trip.Brace > 0 || trip.Full || trip.Weary)
             return;
 
-        // Por dónde va a ir, a puntitos (cae un poco).
         var ready = trip.Reload <= 0;
         var at = trip.Muzzle;
         var pace = aim * 390;
@@ -737,8 +706,6 @@ public sealed partial class SeaView
         if (!ready)
             v.Arc(at.X, at.Y, 14, 14, -MathF.PI / 2, (-MathF.PI / 2) + (MathF.Tau * (1 - (trip.Reload / trip.ReloadTime))), Vg.Col(255, 210, 110), 2.4f);
     }
-
-    // ---------------- El hilo de la caña ----------------
 
     private static void Line(Vg v, SeaTrip trip, Fishing game, Vector2 tip, float t)
     {
@@ -807,7 +774,6 @@ public sealed partial class SeaView
                     break;
                 }
 
-                // Aquí abajo sí se le ve bien.
                 var e = v.At(deep, (MathF.Sin(t * 3.1f) * 0.3f) - 0.3f, fish.Size * 0.8f);
                 e.Stretch = new Vector2(MathF.Cos(t * 2.6f) > 0 ? 1 : -1, 1);
                 FishPainter.Draw(e, fish.Fish, t, 2.4f);
@@ -845,8 +811,6 @@ public sealed partial class SeaView
         }
     }
 
-    // ---------------- Los piratas ----------------
-
     private static void Pirates(Vg v, SeaTrip trip, float t)
     {
         var p = trip.Ship;
@@ -872,7 +836,6 @@ public sealed partial class SeaView
         switch (r.Kind)
         {
             case "ball":
-                // La estela, la bala y la mecha.
                 for (var i = 1; i < 6; i++)
                 {
                     var k = Math.Max(0, r.K - (i * 0.035f));

@@ -4,26 +4,19 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Las cuatro ramas del árbol de habilidades del huerto.</summary>
 public enum SkillBranch
 {
-    /// <summary>Mano verde: que las plantas crezcan mejor.</summary>
     Green,
 
-    /// <summary>Comercio: sacar más nueces.</summary>
     Trade,
 
-    /// <summary>Incansable: gastar menos energía.</summary>
     Stamina,
 
-    /// <summary>Guardián: plagas, minijuegos del huerto y abonera.</summary>
     Guard,
 }
 
-/// <summary>Una habilidad: su rama, su piso (1-6, hay que tener el de abajo) y lo que cuesta en puntos.</summary>
 public sealed record SkillDef(string Id, SkillBranch Branch, int Tier, int Cost)
 {
-    /// <summary>La última de cada rama. Solo se puede tener una de las tres.</summary>
     public bool Capstone => Tier == GardenSkills.Tiers;
 
     public string NameKey => "skill." + Id;
@@ -42,19 +35,13 @@ public enum SkillResult
     Nothing,
 }
 
-/// <summary>
-/// El nivel de granjero del moogle (sube trabajando en el huerto, aparte del nivel del huerto) y su árbol de habilidades.
-/// Cada nivel da un punto. No llegan para todo: hay que elegir una forma de jugar, y solo una habilidad final.
-/// </summary>
 public static class GardenSkills
 {
     public const int MaxLevel = 30;
     public const int Tiers = 6;
 
-    /// <summary>Nueces que cuesta olvidar todas las habilidades y recuperar los puntos.</summary>
     public const int ResetPrice = 390;
 
-    // Experiencia de granjero por trabajo.
     public const double XpPlant = 3;
     public const double XpWater = 1;
     public const double XpHarvest = 4;
@@ -84,7 +71,6 @@ public static class GardenSkills
 
     public static IEnumerable<SkillDef> Branch(SkillBranch branch) => All.Where(s => s.Branch == branch).OrderBy(s => s.Tier);
 
-    /// <summary>Experiencia total que hace falta para llegar a <paramref name="level"/>.</summary>
     public static double XpFor(int level)
     {
         var n = Math.Clamp(level, 1, MaxLevel) - 1;
@@ -99,14 +85,12 @@ public static class GardenSkills
         return level;
     }
 
-    /// <summary>Puntos ganados: uno por nivel a partir del 2.</summary>
     public static int PointsEarned(GardenData d) => LevelFor(d.FarmXp) - 1;
 
     public static int PointsSpent(GardenData d) => d.Skills.Select(Get).OfType<SkillDef>().Sum(s => s.Cost);
 
     public static int PointsFree(GardenData d) => Math.Max(0, PointsEarned(d) - PointsSpent(d));
 
-    /// <summary>Puntos que harían falta para tenerlo todo (más de los que se pueden ganar).</summary>
     public static int TotalCost => All.Sum(s => s.Cost);
 
     public static SkillResult Check(GardenData d, string id)

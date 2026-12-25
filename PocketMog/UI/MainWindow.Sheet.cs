@@ -11,7 +11,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Aventura → Ficha: las cinco clases, sus estadísticas, el equipo puesto y las habilidades de combate.</summary>
 public sealed partial class MainWindow
 {
     private static readonly Vector4 SpecColor = new(0.78f, 0.67f, 1f, 1);
@@ -32,7 +31,6 @@ public sealed partial class MainWindow
         Section(Loc.T("adv.stats"), FontAwesomeIcon.ChartBar);
         StatTiles();
 
-        // Especialización del rol actual y lo que le da.
         if (SkillCatalog.Spec(Adv.Spec(role)) is { } sp)
         {
             ImGui.TextColored(SpecColor, Loc.T("adv.spec_line", Loc.T("adv.spec." + sp.Id)));
@@ -43,7 +41,6 @@ public sealed partial class MainWindow
             ImGui.TextColored(Good, Loc.T("adv.spec_none"));
         }
 
-        // Comida de aventura que sigue haciendo efecto.
         foreach (var b in Adv.ActiveBuffs)
             ImGui.TextColored(new Vector4(1f, 0.75f, 0.45f, 1), Loc.T("adv.buff_line", BuffSource(b.Source), EffectText(b.Effect, b.Value), GardenView.GardenTime(Math.Max(0, (b.UntilUtc - Sim.Now).TotalHours))));
 
@@ -56,7 +53,6 @@ public sealed partial class MainWindow
         ImGui.TextColored(Dim, Loc.T("adv.record", Adv.Data.Count, Adv.Data.Successes));
     }
 
-    /// <summary>Las cinco clases: emblema, nombre, nivel, especialización y experiencia. Pulsar una la elige.</summary>
     private void RoleCards()
     {
         var roles = Enum.GetValues<Role>();
@@ -73,7 +69,6 @@ public sealed partial class MainWindow
         {
             var role = roles[i];
 
-            // La última fila, centrada si no se llena.
             if (i % perRow != 0)
                 ImGui.SameLine(0, gap);
             else if (roles.Length - i < perRow)
@@ -133,7 +128,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Ataque, magia, defensa, vida, suerte y la fuerza total, cada una con su dibujo.</summary>
     private void StatTiles()
     {
         var s = Adv.Stats();
@@ -181,7 +175,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>El moogle con lo que lleva puesto y, al lado (o debajo si no cabe), una tarjeta por pieza.</summary>
     private void WornGear()
     {
         var avail = ImGui.GetContentRegionAvail().X;

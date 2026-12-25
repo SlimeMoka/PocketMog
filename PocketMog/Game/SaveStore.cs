@@ -9,17 +9,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.Game;
 
-/// <summary>
-/// Guarda el moogle y el progreso de cada personaje en su propio archivo (pocketmog_XXXXXXXXXXXXXXXX.json,
-/// con el identificador interno del personaje, nunca su nombre) en la carpeta de configuración del plugin.
-/// Escribe primero a un archivo temporal para no dejarlo a medias.
-/// <para>
-/// Para no perder nunca un moogle:
-/// lo que la versión no conoce (por ejemplo, un hueco del huerto de una versión más nueva) se ignora en vez de fallar;
-/// cada vez que se carga bien se guarda una copia (.backup); y si aun así no se puede leer,
-/// el archivo se aparta con un nombre único (nunca se sobrescribe) y se puede restaurar desde Ajustes.
-/// </para>
-/// </summary>
 public sealed class SaveStore
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -37,16 +26,10 @@ public sealed class SaveStore
         this.log = log;
     }
 
-    /// <summary>La última carga no pudo leer el archivo: el moogle está apartado como copia.</summary>
     public bool LastLoadFailed { get; private set; }
 
-    /// <summary>
-    /// Personaje cuya partida no se pudo leer: mientras no tenga un moogle nuevo, su archivo no se toca
-    /// (así una versión que sí sepa leerlo lo encuentra intacto).
-    /// </summary>
     private ulong unreadableCharacter;
 
-    /// <summary>El archivo de antes (un solo moogle para todos los personajes).</summary>
     private string LegacyPath => Path.Combine(directory, "pocketmog.json");
 
     private static string Prefix(ulong character) => $"pocketmog_{character:X16}";
@@ -55,10 +38,6 @@ public sealed class SaveStore
 
     private static string Stamp() => DateTime.Now.ToString("yyyyMMdd-HHmmss");
 
-    /// <summary>
-    /// El moogle de un personaje. Si aún no tiene y existe el archivo antiguo (de antes de separar por personaje),
-    /// ese moogle pasa a este personaje; el archivo antiguo se queda como copia con otro nombre.
-    /// </summary>
     public SaveData Load(ulong character)
     {
         LastLoadFailed = false;
@@ -91,7 +70,6 @@ public sealed class SaveStore
 
         if (TryRead(path, out var data))
         {
-            // Copia de la última partida que se cargó bien (por si algo sale mal después).
             try
             {
                 if (data.Pet.Created)
@@ -105,8 +83,6 @@ public sealed class SaveStore
             return data;
         }
 
-        // No se puede leer: se aparta con un nombre único (nunca se pisa) y se empieza de cero.
-        // El moogle se puede recuperar en Ajustes > Copias de seguridad.
         LastLoadFailed = true;
         unreadableCharacter = character;
         try
@@ -142,10 +118,8 @@ public sealed class SaveStore
         }
     }
 
-    /// <summary>Una copia de seguridad de un personaje.</summary>
     public sealed record Backup(string Path, DateTime When, string Kind, string? Name, bool Readable, bool Created);
 
-    /// <summary>Las copias de un personaje (la más nueva primero).</summary>
     public List<Backup> Backups(ulong character)
     {
         var list = new List<Backup>();
@@ -169,17 +143,6 @@ public sealed class SaveStore
         return list.OrderByDescending(b => b.When).ToList();
     }
 
-    /// <summary>
-    /// Recuperación automática, sin que el jugador pulse nada. Devuelve la partida recuperada, o null si no hacía falta.
-    /// <list type="bullet">
-    /// <item>La partida no se pudo leer, o el personaje está sin moogle sin haberlo dejado así a propósito
-    /// («Nuevo huevo» o «Borrar todo»): vuelve la copia más reciente que tenga moogle.</item>
-    /// <item>Hay una copia de un fallo de lectura de una versión antigua (.bak) y el moogle de ahora nació después
-    /// (el jugador tuvo que crear otro): vuelve el moogle perdido.</item>
-    /// </list>
-    /// Lo que hubiera en ese momento se guarda antes como otra copia, y las copias de fallos ya revisadas
-    /// cambian de nombre para no volver a revisarse.
-    /// </summary>
     public SaveData? AutoRescue(ulong character, SaveData current, out Backup? from)
     {
         from = null;
@@ -199,7 +162,6 @@ public sealed class SaveStore
         if (copies.Count == 0)
             return null;
 
-        // Copias que dejó un fallo de lectura (de esta versión o de una antigua) y que ahora sí se leen.
         var lost = copies.Where(b => b.Kind is "old" or "unreadable").ToList();
         Backup? pick = null;
         if (LastLoadFailed || (!current.Pet.Created && !current.ResetOnPurpose))
@@ -215,7 +177,6 @@ public sealed class SaveStore
             result = data;
         }
 
-        // Las copias de fallos ya revisadas pasan a ser copias normales (siguen en Ajustes, pero no se revisan más).
         var n = 0;
         foreach (var b in lost)
         {
@@ -232,9 +193,6 @@ public sealed class SaveStore
         return result;
     }
 
-    /// <summary>
-    /// Pone una copia como partida del personaje. La partida de ahora no se pierde: se guarda antes como copia.
-    /// </summary>
     public bool Restore(ulong character, string backupPath, out SaveData data)
     {
         data = new SaveData();
@@ -284,11 +242,6 @@ public sealed class SaveStore
     }
 }
 
-/// <summary>
-/// Enumerados guardados por su nombre, como antes, pero sin fallar con nombres que esta versión no conoce
-/// (de una versión más nueva): un valor desconocido pasa a ser el de por defecto, y una clave de diccionario
-/// desconocida se guarda aparte con un número propio para que no pise a ninguna otra.
-/// </summary>
 public sealed class SafeEnumConverterFactory : JsonConverterFactory
 {
     public override bool CanConvert(Type typeToConvert) => typeToConvert.IsEnum;
@@ -326,7 +279,6 @@ public sealed class SafeEnumConverter<T> : JsonConverter<T>
         var text = reader.GetString();
         if (Enum.TryParse<T>(text, ignoreCase: true, out var v))
             return v;
-        // Desconocida: un número negativo propio (el código no la usa, pero no se mezcla con las demás).
         try
         {
             var hash = 0;

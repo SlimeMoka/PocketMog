@@ -8,15 +8,11 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El puerto: el muelle, la grada, el faro, la caracola de la enfermera y la cabaña del marinero, por fuera y por dentro.</summary>
 public static partial class ScenePainter
 {
     private static readonly uint Cord = Vg.Col(232, 208, 160);
     private static readonly uint Steel = Vg.Col(120, 128, 150);
 
-    // ---------------- La caracola gigante ----------------
-
-    /// <summary>Las vueltas de la caracola: centro, radios y cuánto gira cada una, de abajo arriba.</summary>
     private static readonly (float X, float Y, float Rx, float Ry)[] Whorls =
     {
         (-4, -58, 97, 66), (6, -112, 78, 48), (15, -151, 60, 37), (23, -181, 45, 28), (30, -204, 32, 20.5f), (36, -221, 21, 14), (41, -234, 12.4f, 9),
@@ -30,7 +26,6 @@ public static partial class ScenePainter
         var line = Vg.Col(150, 84, 82);
         v.Ellipse(6, 3, 116, 15, Vg.Col(96, 66, 44, 74));
 
-        // Arena amontonada por detrás.
         for (var i = 0; i < 9; i++)
             v.Ellipse(-104 + (i * 26), 1, 24, 7 + (Rnd(i, 71) * 4), Vg.Mix(Sand, Craft.White, 0.2f + (Rnd(i, 72) * 0.2f)));
 
@@ -40,7 +35,6 @@ public static partial class ScenePainter
         {
             var (x, y, rx, ry) = Whorls[k];
 
-            // Los pinchos romos del hombro, los de atrás.
             var n = 9 - k;
             for (var i = 0; i < n; i++)
             {
@@ -52,7 +46,6 @@ public static partial class ScenePainter
                 v.Stroke(root.X, root.Y, (root.X + tip.X) / 2, (root.Y + tip.Y) / 2 - 1, tip.X, tip.Y, Vg.Lighten(cream, 0.2f), 11.4f - (k * 1.5f), 0.25f);
             }
 
-            // La vuelta, con el volumen pintado: luz arriba a la izquierda y coral hacia la costura.
             for (var j = 0; j < 9; j++)
             {
                 for (var i = 0; i < 15; i++)
@@ -70,7 +63,6 @@ public static partial class ScenePainter
             v.Sheet(15, 9, pts, tone);
             v.Ellipse(x, y, rx, ry, 0, line, 2.1f);
 
-            // Estrías de crecimiento: finas, siguiendo la curva.
             for (var i = -5; i <= 5; i++)
             {
                 var u = i / 5.6f;
@@ -79,12 +71,10 @@ public static partial class ScenePainter
                 v.Curve(x + (u * rx * 0.5f) + 1.6f, y - (ry * 0.84f), bx + (u * rx * 0.1f) + 1.6f, y, x + (u * rx * 0.66f) + 1.6f, y + (ry * 0.74f), Vg.Col(255, 255, 255, 90), 0.8f);
             }
 
-            // Brillo de nácar.
             v.Soft(x - (rx * 0.42f), y - (ry * 0.4f), rx * 0.34f, ry * 0.26f, Craft.White, 0.75f, 0.2f);
             v.Soft(x + (rx * 0.5f), y + (ry * 0.34f), rx * 0.3f, ry * 0.3f, Vg.Col(196, 170, 255), 0.3f);
         }
 
-        // La punta, con su bandera.
         v.Stroke(41, -239, 43, -246, 46, -254, line, 7, 0.2f);
         v.Stroke(41, -239, 43, -246, 46, -254, cream, 4.4f, 0.2f);
         var wave = MathF.Sin(c.T * 3) * 2;
@@ -93,7 +83,6 @@ public static partial class ScenePainter
         v.Poly(new Vector2[] { new(46, -284), new(60, -282 + wave), new(74, -284 - wave), new(74, -266 - wave), new(60, -264 + wave), new(46, -266) }, Craft.White, line, 1.4f);
         v.Heart(60, -274 + (wave * 0.5f), 5.6f, Vg.Col(232, 74, 92));
 
-        // Ventanas redondas, con marco de cuerda.
         foreach (var (x, y, r) in new[] { (-58f, -84f, 14f), (-16f, -128f, 11f), (46f, -128f, 10f), (20f, -166f, 8f) })
         {
             v.Circle(x, y, r + 3.6f, Vg.Col(250, 244, 236), line, 1.6f);
@@ -110,7 +99,6 @@ public static partial class ScenePainter
             Shine(v, x, y, r * 1.1f, Warm);
         }
 
-        // La boca: un labio rosa que se abre, y la puerta dentro.
         ReadOnlySpan<Vector2> lip = Craft.Soft(new(-46, 5), new(-54, -30), new(-44, -72), new(-14, -101), new(28, -106), new(62, -84), new(76, -44), new(66, 5));
         v.Fan(new Vector2(6, -40), lip, Vg.Col(255, 206, 196), line, 2.2f);
         v.Fan(new Vector2(6, -38), Craft.Soft(new(-39, 4), new(-45, -30), new(-37, -66), new(-11, -91), new(25, -95), new(53, -76), new(65, -42), new(57, 4)), Vg.Col(246, 144, 150), Vg.Col(206, 100, 112), 1.3f);
@@ -119,7 +107,6 @@ public static partial class ScenePainter
         v.Curve(-6, -100, 24, -106, 52, -86, Vg.Col(255, 246, 240, 200), 2.4f);
         for (var i = 0; i < 8; i++)
         {
-            // Pliegues del labio.
             var a = -2.9f + (i * 0.36f);
             var (sn, cs) = MathF.SinCos(a);
             v.Curve(8 + (cs * 44), -42 + (sn * 48), 9 + (cs * 51), -42 + (sn * 54), 10 + (cs * 58), -42 + (sn * 58), Vg.Col(232, 130, 134, 150), 1.4f);
@@ -128,13 +115,11 @@ public static partial class ScenePainter
         BigDoor(c, v, 4, Vg.Col(112, 190, 196), Vg.Col(252, 244, 232), 48, 74);
         v.Star(4, -30, 7, Vg.Col(255, 214, 130), 0.3f);
 
-        // El letrero: un corazón con su cruz.
         var sign = HangingSign(c, v, 66, -96, 1, Vg.Col(250, 238, 222));
         sign.Heart(0, 0, 10.6f, Vg.Col(232, 74, 92));
         Craft.Round(sign, -1.8f, -6.4f, 1.8f, 4.6f, 0.6f, Craft.White);
         Craft.Round(sign, -5.4f, -2.8f, 5.4f, 0.8f, 0.6f, Craft.White);
 
-        // Corales, estrellas y conchas al pie.
         Coral(v.At(new Vector2(-82, 6)), Vg.Col(240, 104, 116), 1, c.T);
         Coral(v.At(new Vector2(92, 7), 0, 0.8f), Vg.Col(250, 176, 86), 2, c.T);
         Coral(v.At(new Vector2(-62, 9), 0, 0.62f), Vg.Col(160, 130, 226), 3, c.T);
@@ -148,7 +133,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Un coral ramificado.</summary>
     internal static void Coral(Vg v, uint col, int seed, float t)
     {
         v.Ellipse(1, 1, 16, 3.4f, Vg.Col(96, 66, 44, 70));
@@ -176,8 +160,6 @@ public static partial class ScenePainter
         Branch(new Vector2(4, 0), -1.2f, 12, 5, 3);
     }
 
-    // ---------------- La cabaña ----------------
-
     private static void CabinFront(Ctx c, TownBuilding b, bool snow)
     {
         var v = Stand(c, b.X, b.Y);
@@ -185,7 +167,6 @@ public static partial class ScenePainter
         var wall = Vg.Col(120, 164, 190);
         var trim = Vg.Col(252, 246, 234);
 
-        // La chimenea de hojalata, torcida.
         Smoke(v, 66, -212, c.T, 1.3f);
         v.Line(58, -150, 62, -192, Craft.L, 15);
         v.Line(58, -150, 62, -192, Steel, 11);
@@ -196,7 +177,6 @@ public static partial class ScenePainter
 
         Wall(v, half, 104, wall, trim, 1);
 
-        // El tejado es una barca vieja puesta boca abajo.
         const int cols = 21, rows = 8;
         Span<Vector2> pts = stackalloc Vector2[cols * rows];
         Span<uint> tone = stackalloc uint[cols * rows];
@@ -239,7 +219,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Lapas y algas que se quedaron pegadas, y un parche.
         for (var i = 0; i < 13; i++)
         {
             var p = On(0.08f + (((i * 0.618f) % 1) * 0.84f), 0.12f + (Rnd(i, 93) * 0.5f));
@@ -260,7 +239,6 @@ public static partial class ScenePainter
 
         v.Outline(edge, Craft.L, 2.3f);
 
-        // La quilla, arriba del todo.
         for (var i = 1; i < 21; i++)
         {
             var (p, q) = (On(i / 22f, 0), On((i + 1) / 22f, 0));
@@ -278,7 +256,6 @@ public static partial class ScenePainter
             }
         }
 
-        // La veleta: un pez de cobre.
         var vane = v.At(new Vector2(-8, -190));
         vane.Line(0, 4, 0, -34, Craft.L, 3.4f);
         vane.Line(0, 4, 0, -34, Steel, 1.8f);
@@ -291,7 +268,6 @@ public static partial class ScenePainter
         fish.Circle(9, -1.4f, 1.6f, Craft.L);
         fish.Curve(-7, -4, 1, -6.4f, 9, -4, Vg.Lighten(copper, 0.6f), 1.4f);
 
-        // Puerta y ojos de buey.
         BigDoor(c, v, 0, Vg.Col(196, 118, 74), trim, 50, 78);
         foreach (var x in new[] { -62f, 62f })
         {
@@ -307,10 +283,8 @@ public static partial class ScenePainter
             Shine(v, x, -58, 15, Warm);
         }
 
-        // Una red colgada de la pared, con sus corchos.
         Net(v, -90, -40, -34, -4, c.T);
 
-        // El salvavidas y dos remos cruzados.
         var o = v.At(new Vector2(62, -22), 0.1f);
         foreach (var s in new[] { -1, 1 })
         {
@@ -322,7 +296,6 @@ public static partial class ScenePainter
 
         Lifebuoy(o, 14);
 
-        // El farol de la puerta y el letrero con un ancla.
         var sign = HangingSign(c, v, half - 4, -92, 1, Vg.Col(196, 140, 92));
         BoatPainter.Anchor(sign.At(new Vector2(0, 1.6f), 0, 0.86f));
         Barrel(new Ctx(c, c.P(b.X - half - 14, b.Y + 6), 1.25f), 0, 0);
@@ -344,7 +317,6 @@ public static partial class ScenePainter
         v.Arc(0, 0, r * 0.84f, r * 0.84f, 3.4f, 4.5f, Craft.White, r * 0.1f);
     }
 
-    /// <summary>Una red colgando entre dos puntos, con corchos arriba.</summary>
     private static void Net(Vg v, float x0, float x1, float top, float bottom, float t)
     {
         var rope = Vg.Col(206, 178, 126);
@@ -375,8 +347,6 @@ public static partial class ScenePainter
         }
     }
 
-    // ---------------- El faro ----------------
-
     public static void HarborLight(ImDrawListPtr dl, TownCam cam, Vector2 at, float t)
     {
         var c = Ground(dl, cam, t);
@@ -385,7 +355,6 @@ public static partial class ScenePainter
         var red = Vg.Col(222, 78, 80);
         v.Ellipse(8, 4, 78, 15, Vg.Col(96, 66, 44, 74));
 
-        // El haz, solo cuando oscurece.
         if (c.Night > 0.15f)
         {
             var a = t * 0.55f;
@@ -399,7 +368,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Rocas de la base.
         for (var i = 0; i < 8; i++)
         {
             var x = -62 + (i * 17.6f);
@@ -409,7 +377,6 @@ public static partial class ScenePainter
             v.Curve(x - (r * 0.6f), -7, x - (r * 0.2f), -12, x + (r * 0.3f), -11, Vg.Lighten(stone, 0.5f), 1.6f);
         }
 
-        // La torre: franjas en espiral sobre un cilindro que se estrecha.
         const int cols = 13, rows = 27;
         Span<Vector2> pts = stackalloc Vector2[cols * rows];
         Span<uint> tone = stackalloc uint[cols * rows];
@@ -451,7 +418,6 @@ public static partial class ScenePainter
 
         for (var j = 1; j < 17; j++)
         {
-            // Hiladas de piedra, apenas marcadas.
             for (var i = 0; i < 10; i++)
             {
                 var (p, q) = (On(-1 + (i * 0.2f), j / 17f), On(-0.8f + (i * 0.2f), j / 17f));
@@ -468,7 +434,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Puerta y ventanitas.
         Doorway(c, v, 0, 2, 30, 48, Vg.Col(78, 138, 178), white);
         foreach (var (x, y) in new[] { (9f, -94f), (-8f, -142f), (6f, -184f) })
         {
@@ -478,7 +443,6 @@ public static partial class ScenePainter
             Shine(v, x, y, 7, Warm);
         }
 
-        // La galería, la linterna y la cúpula.
         Craft.Round(v, -37, -224, 37, -212, 3, Vg.Col(108, 112, 134), Craft.L, 1.9f);
         v.Line(-34, -221.6f, 34, -221.6f, Vg.Col(180, 186, 206), 1.6f);
         for (var i = 0; i <= 8; i++)
@@ -498,14 +462,11 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    // ---------------- El muelle ----------------
-
     private static void HarborDock(Ctx c)
     {
         var v = c.Vg;
         var (x0, x1) = (TownMap.Dock.X, TownMap.Dock.Y);
 
-        // El paseo de tablas al borde de la playa.
         for (var i = 0; i < 22; i++)
         {
             var x = 4820 + (i * 14f);
@@ -531,7 +492,6 @@ public static partial class ScenePainter
                 v.Circle(x, y + 6, 1.1f, Vg.Col(96, 74, 70));
         }
 
-        // Pilotes con cabo, un farol y la escalerilla.
         foreach (var (x, y) in new[] { (x0 + 3, 790f), (x0 + 3, TownMap.PierEnd - 4), (x1 - 3, TownMap.PierEnd - 4) })
         {
             Craft.Wood(v, x - 6, y - 34, x + 6, y + 8, Craft.Walnut, 2, true, 1.5f);
@@ -550,7 +510,6 @@ public static partial class ScenePainter
         Shine(lamp, 0, -53, 18, Warm);
     }
 
-    /// <summary>Una boya que cabecea junto al muelle del pueblo.</summary>
     private static void Buoy(Ctx c, float x, float y)
     {
         var bob = MathF.Sin(c.T * 1.4f) * 2.6f;
@@ -566,7 +525,6 @@ public static partial class ScenePainter
         Shine(v, 0, -50, 14, Vg.Col(255, 220, 120));
     }
 
-    /// <summary>La barca en el agua, amarrada al muelle.</summary>
     public static void Moored(ImDrawListPtr dl, TownCam cam, Vector2 at, BoatLook look, float t)
     {
         var c = Ground(dl, cam, t);
@@ -577,7 +535,6 @@ public static partial class ScenePainter
         c.Vg.Curve(TownMap.Dock.Y - 3, TownMap.PierEnd - 22, at.X - 84, at.Y + 6, at.X - 62, at.Y - 32 + bob, Cord, 1.8f);
         BoatPainter.Whole(v, look, 4, t, 0.35f);
 
-        // El agua que tapa la quilla.
         var sea = Vg.Mix(Vg.Col(40, 66, 130), Vg.Col(78, 190, 214), 0.3f + (0.7f * c.Day));
         for (var i = 0; i < 7; i++)
             v.Ellipse(-54 + (i * 18), 12 + (MathF.Sin((t * 1.6f) + i) * 1.4f), 14, 4.4f, Vg.WithAlpha(sea, 0.86f));
@@ -588,21 +545,18 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    /// <summary>La grada: donde se construye la barca, con el barco por las partes que lleve hechas.</summary>
     public static void Slipway(ImDrawListPtr dl, TownCam cam, Vector2 at, int built, BoatLook look, float t)
     {
         var c = Ground(dl, cam, t);
         var v = Stand(c, at.X, at.Y);
         v.Ellipse(2, 4, 88, 14, Vg.Col(96, 66, 44, 74));
 
-        // Virutas y serrín.
         for (var i = 0; i < 16; i++)
         {
             var (x, y) = (-78 + (((i * 0.618f) % 1) * 156), -2 + (Rnd(i, 141) * 13));
             v.Arc(x, y, 3, 2, i, i + 4, i % 2 == 0 ? Vg.Col(236, 196, 140) : Vg.Col(214, 162, 104), 1.4f);
         }
 
-        // Los raíles y los caballetes.
         foreach (var y in new[] { -2f, 8f })
             Craft.Wood(v, -80, y, 80, y + 5, Craft.Walnut, 1.4f, false, 1.4f);
         foreach (var x in new[] { -42f, 0f, 42f })
@@ -616,7 +570,6 @@ public static partial class ScenePainter
 
         if (built == 0)
         {
-            // Solo está la quilla presentada, con las primeras cuadernas.
             v.Stroke(-52, -22, 0, -13, 58, -34, Craft.L, 8.4f, 0.6f);
             v.Stroke(-52, -22, 0, -13, 58, -34, Craft.Walnut, 5.6f, 0.6f);
             for (var i = 0; i < 6; i++)
@@ -633,7 +586,6 @@ public static partial class ScenePainter
         }
         else
         {
-            // Ya navega: en la grada quedan los cabos y las latas de pintura.
             foreach (var (x, col) in new[] { (-24f, look.Paint == "paint_coral" ? Vg.Col(240, 122, 112) : Vg.Col(76, 150, 206)), (-2f, Vg.Col(255, 214, 110)) })
             {
                 Craft.Round(v, x - 8, -32, x + 8, -17, 1.6f, Steel, Craft.L, 1.5f);
@@ -645,7 +597,6 @@ public static partial class ScenePainter
                 v.Ellipse(38, -20 - (i * 3.4f), 16 - i, 5, i % 2 == 0 ? Cord : Vg.Darken(Cord, 0.12f), Vg.Darken(Cord, 0.5f), 1.2f);
         }
 
-        // El banco con las herramientas.
         var w = v.At(new Vector2(-88, 10));
         Craft.Wood(w, -14, -20, 14, -14, Craft.Oak, 1.2f, false, 1.4f);
         Craft.Leg(w, -10, -14, 2, 4, Craft.Walnut);
@@ -654,9 +605,6 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    // ---------------- Alrededor ----------------
-
-    /// <summary>El secadero: pescados al sol y un pulpo de trapo.</summary>
     public static void FishRack(ImDrawListPtr dl, TownCam cam, Vector2 at, float t)
     {
         var c = Ground(dl, cam, t);
@@ -705,7 +653,6 @@ public static partial class ScenePainter
         Crate(-22, 2, 21, 32, Craft.Oak);
         Crate(-16, -30, 17, 25, Vg.Col(206, 156, 104));
 
-        // Una nasa con una langosta curiosa.
         v.Fan(new Vector2(25, -14), Craft.Soft(new(3, 4), new(3, -18), new(25, -36), new(47, -18), new(47, 4)), Vg.Col(120, 84, 62, 120), Craft.L, 2);
         var lob = v.At(new Vector2(25, -9 + (MathF.Sin(t * 1.4f) * 1)));
         var shell = Vg.Col(226, 88, 72);
@@ -723,7 +670,6 @@ public static partial class ScenePainter
         for (var i = 0; i < 3; i++)
             v.Curve(3, -2 - (i * 9), 25, -5 - (i * 11), 47, -2 - (i * 9), Cord, 1.6f);
 
-        // Una gaviota que vigila desde arriba.
         BoatPainter.Gull(v.At(new Vector2(-16, -55), 0, 0.8f), t, false, false);
         SealLights(dl);
     }
@@ -733,7 +679,6 @@ public static partial class ScenePainter
         var c = Ground(dl, cam, t);
         var v = Stand(c, at.X, at.Y);
 
-        // Troncos para sentarse, a los lados.
         foreach (var s in new[] { -1, 1 })
         {
             var g = v.At(new Vector2(s * 62, -4), s * 0.08f);
@@ -769,7 +714,6 @@ public static partial class ScenePainter
             v.Circle((MathF.Sin((f * 8) + (i * 2)) * 14), -30 - (f * 52), 1.8f * (1 - f), Vg.Col(255, 206, 96, (int)(255 * (1 - f))));
         }
 
-        // Dos pescaditos y una nuez, asándose.
         foreach (var (s, k) in new[] { (-1, 0), (1, 1) })
         {
             v.Line(s * 33, 3, s * 17, -36, Craft.L, 3.4f);
@@ -800,7 +744,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>El tablón donde el marinero cuelga lo que necesita.</summary>
     public static void HarborBoard(ImDrawListPtr dl, TownCam cam, Vector2 at, IReadOnlyList<SeaRequest>? asks, float t)
     {
         var c = Ground(dl, cam, t);
@@ -811,7 +754,6 @@ public static partial class ScenePainter
         Craft.Wood(v, -38, -78, 38, -24, Craft.Oak, 2, false, 1.9f);
         Craft.Round(v, -34, -74, 34, -28, 1.4f, Vg.Col(222, 178, 124), Vg.Darken(Craft.Oak, 0.4f), 1.2f);
 
-        // Un tejadillo con cuerda y una concha.
         v.Poly(new Vector2[] { new(-46, -78), new(46, -78), new(38, -94), new(-38, -94) }, Vg.Col(76, 140, 180), Craft.L, 1.9f);
         for (var i = 0; i < 9; i++)
             v.Line(-41 + (i * 10.2f), -78.6f, -34 + (i * 8.5f), -93, Vg.Col(48, 98, 136), 1.2f);
@@ -839,7 +781,6 @@ public static partial class ScenePainter
         SealLights(dl);
     }
 
-    /// <summary>El cesto de materiales del día: lleno si aún se puede comprar.</summary>
     public static void HarborBasket(ImDrawListPtr dl, TownCam cam, Vector2 at, bool full, float t)
     {
         var c = Ground(dl, cam, t);
@@ -855,7 +796,6 @@ public static partial class ScenePainter
         v.Ellipse(0, -25, 28, 8, Vg.Darken(wicker, 0.45f), Craft.L, 1.8f);
         if (full)
         {
-            // Ramas, plumas, piedras y conchas asomando.
             foreach (var (x, a) in new[] { (-14f, -0.4f), (-6f, -0.1f), (10f, 0.36f) })
             {
                 var g = v.At(new Vector2(x, -22), a);
@@ -876,7 +816,6 @@ public static partial class ScenePainter
             v.Star(20, -42, 4 * a2, Vg.Col(255, 246, 190), t);
         }
 
-        // El trenzado.
         for (var j = 0; j < 5; j++)
         {
             var y = -21 + (j * 5f);
@@ -910,14 +849,11 @@ public static partial class ScenePainter
         MogPainter.Ribbon(v, 0, -9, 0.9f, Vg.Col(76, 150, 206), Craft.L, false);
     }
 
-    // ---------------- La cabaña por dentro ----------------
-
     private static void CabinInside(Ctx c, TownRoom r)
     {
         Shell(c, r.Width, Vg.Col(176, 132, 96), Wallpaper.Planks, 0, Vg.Col(168, 116, 78), 0, Vg.Col(122, 80, 58));
         var v = c.Vg;
 
-        // Ojos de buey por los que se ve el mar.
         foreach (var x in new[] { 500f })
         {
             var g = Stand(c, x, 100);
@@ -946,7 +882,6 @@ public static partial class ScenePainter
             g.Arc(0, 0, 21, 21, 3.4f, 4.6f, Vg.Col(255, 255, 255, 170), 3);
         }
 
-        // Los aparejos: cañas, arpón y carrete sobre un panel.
         var gear = Stand(c, 112, 0);
         foreach (var (y, k) in new[] { (96f, 0), (176f, 1) })
             Craft.Wood(gear, -78, y, 78, y + 9, k == 0 ? Craft.Walnut : Vg.Lighten(Craft.Walnut, 0.08f), 2, false, 1.7f);
@@ -957,7 +892,6 @@ public static partial class ScenePainter
                 gear.Arc(x, y, 5, 5, 0, MathF.PI, Craft.Gold, 2.6f);
             if (i == 2)
             {
-                // El arpón.
                 gear.Line(x, 226, x, 66, Craft.L, 6);
                 gear.Line(x, 226, x, 66, Craft.Oak, 3.8f);
                 gear.Poly(new Vector2[] { new(x, 34), new(x + 8, 60), new(x + 2.4f, 57), new(x + 2.4f, 70), new(x - 2.4f, 70), new(x - 2.4f, 57), new(x - 8, 60) }, Vg.Col(200, 210, 226), Craft.L, 1.6f);
@@ -978,20 +912,16 @@ public static partial class ScenePainter
             gear.Curve(x + 4, 30, x + 15, 90, x + 8, 160, Vg.Col(255, 255, 255, 160), 0.9f);
         }
 
-        // El banner: tela grande entre dos anclas, con cuerda y conchas.
         Banner(c, 340, 40, Loc.T("sea.banner"));
 
-        // La balda con el barco en su botella y la caracola.
         var s = Shelf(c, 600, 86, 68, Craft.Walnut);
         ShipInBottle(s.At(new Vector2(-24, -17)), c.T);
         Trinket(s.At(new Vector2(26, -12)), 11, 0, Vg.Col(255, 206, 190));
         Lamp(s.At(new Vector2(50, 0)), c.T);
         Shine(s, 50, -14, 26, Warm);
 
-        // Una red en la esquina del techo.
         Net(v, 520, 706, 6, 60, c.T);
 
-        // La mesa del marinero con su carta náutica, el sextante y un tazón.
         var d = Stand(c, 470, 262);
         d.Ellipse(0, 3, 84, 8, Vg.Col(30, 20, 40, 80));
         foreach (var x in new[] { -62f, 62f })
@@ -1003,7 +933,6 @@ public static partial class ScenePainter
         d.Line(14, -46, 8, -42, Vg.Col(222, 72, 72), 1.8f);
         Craft.Cup(d, 46, -46, 1.1f, Vg.Col(76, 140, 190));
 
-        // La litera, con su manta de punto y un arcón debajo.
         var bed = Stand(c, 616, 292);
         bed.Ellipse(0, 4, 92, 9, Vg.Col(30, 20, 40, 84));
         foreach (var x in new[] { -78f, 78f })
@@ -1018,7 +947,6 @@ public static partial class ScenePainter
         Craft.Wood(bed, -34, -14, 30, 4, Vg.Col(150, 100, 66), 2, false, 1.6f);
         Craft.Block(bed, -7, -9, 3, 0, 1.4f, Craft.Gold, 1.2f);
 
-        // La estufa de hierro, con su puchero.
         var stove = Stand(c, 214, 262);
         stove.Ellipse(0, 3, 32, 6, Vg.Col(30, 20, 40, 84));
         var iron = Vg.Col(84, 82, 102);
@@ -1041,7 +969,6 @@ public static partial class ScenePainter
         Lifebuoy(Stand(c, 36, 60), 24);
     }
 
-    /// <summary>Una tela colgada de una barra, con un corazón de cuerda a cada lado y su letrero.</summary>
     private static void Banner(Ctx c, float x, float y, string text)
     {
         var v = Stand(c, x, y);
@@ -1068,7 +995,6 @@ public static partial class ScenePainter
             }
         }
 
-        // El remate de picos va detrás.
         for (var i = 0; i < 9; i++)
         {
             var (p, q) = (On(i / 9f, 1), On((i + 1) / 9f, 1));
@@ -1094,7 +1020,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Las letras, bordadas en hilo claro.
         var px = v.Scale;
         var size = 21f;
         var wide = ImGui.CalcTextSize(text).X / ImGui.GetFontSize() * size;
@@ -1109,7 +1034,6 @@ public static partial class ScenePainter
             v.Text((-wide / 2) + dx, ty + dy, text, Vg.Col(22, 46, 84), size);
         v.Text(-wide / 2, ty, text, Vg.Col(255, 246, 222), size);
 
-        // Olas bordadas por debajo y un corazón a cada lado, arriba.
         for (var i = 0; i < 10; i++)
             v.Curve(-50 + (i * 10), 51, -45 + (i * 10), 46.4f, -40 + (i * 10), 51, Vg.Col(130, 200, 230), 1.7f);
         foreach (var s in new[] { -1, 1 })
@@ -1142,14 +1066,11 @@ public static partial class ScenePainter
         v.Arc(0, -27, 5, 6, MathF.PI, MathF.Tau, Steel, 1.8f);
     }
 
-    // ---------------- La caracola por dentro ----------------
-
     private static void ConchInside(Ctx c, TownRoom r)
     {
         Shell(c, r.Width, Vg.Col(255, 214, 200), Wallpaper.Plain, 0, Vg.Col(250, 226, 200), 1, Vg.Col(244, 170, 156));
         var v = c.Vg;
 
-        // Las vueltas de nácar de la pared, que se cierran hacia un lado.
         for (var k = 0; k < 7; k++)
         {
             var rad = 330 - (k * 44f);
@@ -1171,7 +1092,6 @@ public static partial class ScenePainter
             v.Star(((i * 0.618f) % 1) * r.Width, 20 + (Rnd(i, 161) * 170), 3 * a, Vg.Col(255, 255, 255, (int)(200 * a)), i);
         }
 
-        // La cama de los pacientes: una almeja abierta.
         var bed = Stand(c, 112, 286);
         bed.Ellipse(0, 5, 92, 11, Vg.Col(120, 60, 70, 80));
         var pearl = Vg.Col(196, 178, 232);
@@ -1188,7 +1108,6 @@ public static partial class ScenePainter
         for (var i = -4; i <= 4; i++)
             bed.Line(i * 17, -13 + (MathF.Abs(i) * -1.4f), i * 13, 5, Vg.Darken(pearl, 0.16f), 1.8f);
 
-        // Los estantes de tarros y vendas.
         foreach (var (y, k) in new[] { (74f, 0), (124f, 1), (174f, 2) })
         {
             var s = Shelf(c, 560, y, 64, Vg.Col(246, 190, 170));
@@ -1204,7 +1123,6 @@ public static partial class ScenePainter
                 case 1:
                     for (var i = 0; i < 3; i++)
                     {
-                        // Rollos de venda.
                         s.Ellipse(-46 + (i * 20), -8, 8.6f, 8, Craft.White, Vg.Col(170, 150, 166), 1.4f);
                         s.Ellipse(-46 + (i * 20), -8, 4.6f, 4.2f, 0, Vg.Col(200, 184, 196), 1.1f);
                         s.Circle(-46 + (i * 20), -8, 1.4f, Vg.Col(170, 150, 166));
@@ -1217,7 +1135,6 @@ public static partial class ScenePainter
                 default:
                     foreach (var (x, col) in new[] { (-46f, Vg.Col(240, 110, 120)), (-26f, Vg.Col(120, 190, 230)), (-6f, Vg.Col(180, 150, 236)) })
                     {
-                        // Frascos de poción.
                         s.Fan(new Vector2(x, -9), Craft.Soft(new(x - 8, -3), new(x - 7, -13), new(x - 2.6f, -17), new(x + 2.6f, -17), new(x + 7, -13), new(x + 8, -3), new(x, -0.6f)), col, Craft.L, 1.4f);
                         Craft.Round(s, x - 3, -23, x + 3, -16, 1, Vg.Col(226, 240, 246), Craft.L, 1.1f);
                         Craft.Round(s, x - 3.6f, -26, x + 3.6f, -22, 1, Craft.Oak, Craft.L, 1);
@@ -1229,7 +1146,6 @@ public static partial class ScenePainter
             }
         }
 
-        // El cartel de los ojos y el biombo.
         Picture(c, 330, 88, 84, 74, Vg.Col(250, 236, 222), Craft.White, g =>
         {
             g.Heart(0, -18, 11, Vg.Col(232, 74, 92));
@@ -1245,7 +1161,6 @@ public static partial class ScenePainter
         Carpet(c, 330, 362, 150, 24, Vg.Col(130, 206, 204), Craft.White);
     }
 
-    /// <summary>Una perla luminosa dentro de su concha, colgada del techo.</summary>
     private static void PearlLamp(Ctx c, float x, float drop)
     {
         var v = Stand(c, x, 0).At(Vector2.Zero, MathF.Sin((c.T * 0.7f) + x) * 0.03f);
@@ -1260,7 +1175,6 @@ public static partial class ScenePainter
         Shine(v, 0, drop + 21, 26, Vg.Col(255, 236, 206));
     }
 
-    /// <summary>El mostrador de la enfermera, por delante de ella.</summary>
     private static void ConchCounter(Ctx c, float x, float y)
     {
         var v = Counter(c, x, y, 78, Vg.Col(246, 176, 164), Vg.Col(255, 246, 236));

@@ -6,16 +6,13 @@ namespace PocketMog.Pet;
 
 public enum HuntPhase
 {
-    /// <summary>Se mueven las hojas: algo va a salir.</summary>
     Rustle,
 
-    /// <summary>A por él.</summary>
     Chase,
     Caught,
     Lost,
 }
 
-/// <summary>Cosas que pasan, para los sonidos y las chispas.</summary>
 public enum HuntCue
 {
     Rustle,
@@ -25,28 +22,18 @@ public enum HuntCue
     Scare,
     Tired,
 
-    /// <summary>Estaba dentro, pero se ha escurrido (los legendarios, la primera vez).</summary>
     Slip,
     Catch,
     Perfect,
     Escape,
 
-    /// <summary>El pompón de la red atrae al que se iba a librar por poco.</summary>
     Pull,
 }
 
-/// <summary>
-/// La caza con red, sin dibujo. La red sigue al ratón y el moogle corre detrás; al pulsar, da un redazo donde está el aro.
-/// Si uno se acerca corriendo el bicho se asusta y huye, y huir lo cansa: cansado se para un momento, que es la ocasión.
-/// Cada bicho se mueve según su carácter. Cazarlo pronto, en el centro del aro y sin fallar hace que salga más grande.
-/// Medidas en unidades de la escena (alto = 330).
-/// </summary>
 public sealed class BugHunt
 {
-    /// <summary>Radio del aro de la red de siempre.</summary>
     public const float NetRadius = 25;
 
-    /// <summary>Por dónde pueden andar la red y los bichos.</summary>
     public const float Top = 84, Floor = 252, Bottom = 300, Side = 34;
 
     private const float RustleTime = 1.3f;
@@ -78,101 +65,78 @@ public sealed class BugHunt
         Begin();
     }
 
-    /// <summary>La red que lleva; se puede cambiar entre un bicho y otro.</summary>
     public NetDef Tool { get; set; }
 
-    /// <summary>Radio del aro de esta red.</summary>
     public float Radius => NetRadius * (1 + Tool.Size);
 
-    /// <summary>El pompón de la red ya ha atraído a este bicho.</summary>
     public bool Pulled { get; private set; }
 
     public HuntPhase Phase { get; private set; }
 
-    /// <summary>Segundos en la fase actual.</summary>
     public float Clock { get; private set; }
 
     public float Width { get; private set; }
 
     public BugDef Bug { get; private set; } = null!;
 
-    /// <summary>Centro del bicho. <see cref="Lift"/> es lo que está por encima de su sombra.</summary>
     public Vector2 Pos { get; private set; }
 
     public float Lift { get; private set; }
 
-    /// <summary>Donde se le ve, con el salto incluido.</summary>
     public Vector2 At => Pos - new Vector2(0, Lift);
 
     public Vector2 Vel { get; private set; }
 
     public bool Right { get; private set; } = true;
 
-    /// <summary>Centro del aro de la red.</summary>
     public Vector2 Net { get; private set; }
 
     public Vector2 NetVel { get; private set; }
 
-    /// <summary>El moogle mira a la derecha (la red queda siempre delante de él).</summary>
     public bool Facing { get; private set; } = true;
 
-    /// <summary>Segundos desde que empezó el redazo; negativo si no hay ninguno.</summary>
     public float Swing { get; private set; } = -1;
 
-    /// <summary>Recorrido del redazo (0-1) para dibujarlo; 0 en reposo.</summary>
     public float SwingArc => Swing < 0 ? 0 : Swing < WindUp ? -0.4f * (Swing / WindUp) : Swing < WindUp + Strike ? -0.4f + (1.4f * ((Swing - WindUp) / Strike)) : 1 - ((Swing - WindUp - Strike) / (Recover - WindUp - Strike));
 
-    /// <summary>Lo asustado que está (0-1): en 1, huye.</summary>
     public float Fear { get; private set; }
 
-    /// <summary>Lo que le queda de fuelle (1-0). En 0 se para a descansar.</summary>
     public float Breath { get; private set; } = 1;
 
     public bool Tired => pause > 0;
 
     public bool Fleeing => fleeing > 0;
 
-    /// <summary>A punto de salir disparado: tiembla.</summary>
     public bool Trembling { get; private set; }
 
-    /// <summary>Lo que se ve (1 del todo, 0 invisible): los que se esfuman.</summary>
     public float Seen { get; private set; } = 1;
 
-    /// <summary>Segundos que quedan antes de que se vaya, y los que había.</summary>
     public float Left { get; private set; }
 
     public float Total { get; private set; }
 
     public int Misses { get; private set; }
 
-    /// <summary>Veces que se ha escurrido ya de la red.</summary>
     public int Slips { get; private set; }
 
-    /// <summary>Redazos buenos que hacen falta: los raros se escurren una vez y los legendarios, dos.</summary>
     public int Needed => Math.Max(1, (Bug.Rarity switch { FishRarity.Legend => 3, FishRarity.Rare => 2, _ => 1 }) - (Tool.Holds ? 1 : 0));
 
-    /// <summary>Cazado justo en el centro del aro.</summary>
     public bool Perfect { get; private set; }
 
-    /// <summary>Lo bien que se ha cazado (0-1).</summary>
     public float Skill { get; private set; }
 
     public Queue<HuntCue> Cues { get; } = new();
 
-    /// <summary>Velocidad según lo raro que es.</summary>
     private float Pace => Bug.Rarity switch { FishRarity.Common => 1.12f, FishRarity.Uncommon => 1.28f, FishRarity.Rare => 1.45f, _ => 1.6f };
 
-    /// <summary>Lo atento que está a la red.</summary>
     private float Wary => (1 - Tool.Quiet) * Bug.Rarity switch { FishRarity.Common => 0.58f, FishRarity.Uncommon => 0.76f, FishRarity.Rare => 0.95f, _ => 1.1f };
 
-    /// <summary>Lo que ocupa en la escena: los grandes, más (y son más fáciles de acertar).</summary>
     public float Scale => 0.78f + (0.42f * Math.Clamp(MathF.Log10(Bug.MaxCm) / 1.5f, 0, 1));
 
     private float High => Bug.Ground ? Floor : Top + 12;
 
     private float Low => Bug.Ground ? Bottom - 6 : Floor + 18;
 
-    /// <summary>Busca otro bicho.</summary>
     public void Again() => Begin();
 
     private void Begin()
@@ -196,7 +160,6 @@ public sealed class BugHunt
         Vel = Vector2.Zero;
         spin = R(0, MathF.Tau);
 
-        // Sale lejos de la red.
         for (var i = 0; i < 12; i++)
         {
             Pos = goal = Place();
@@ -215,9 +178,6 @@ public sealed class BugHunt
 
     private Vector2 Keep(Vector2 p) => new(Math.Clamp(p.X, Side, Math.Max(Side + 10, Width - Side)), Math.Clamp(p.Y, High, Low));
 
-    /// <summary>
-    /// Avanza. <paramref name="aim"/>: dónde está el ratón, en unidades de la escena; null si está fuera (la red se queda quieta).
-    /// </summary>
     public void Update(float dt, Vector2? aim, bool pressed, float width)
     {
         Width = Math.Max(220, width);
@@ -233,7 +193,6 @@ public sealed class BugHunt
                     Clock = 0;
                     Cues.Enqueue(HuntCue.Appear);
 
-                    // Si le esperan con la red encima, sale disparado.
                     if (Vector2.Distance(Net, Pos) < 150)
                     {
                         Flee(1);
@@ -256,7 +215,6 @@ public sealed class BugHunt
 
                 break;
             case HuntPhase.Lost:
-                // Se va volando o corriendo por el lado que tiene más cerca.
                 Right = Pos.X > Width / 2;
                 Pos += new Vector2(Right ? 170 : -170, Bug.Ground ? 0 : -70) * dt;
                 break;
@@ -270,8 +228,6 @@ public sealed class BugHunt
         }
     }
 
-    // ---------------- La red ----------------
-
     private void MoveNet(float dt, Vector2? aim)
     {
         var to = aim is { } a ? new Vector2(Math.Clamp(a.X, Side - 8, Width - Side + 8), Math.Clamp(a.Y, Top - 10, Bottom)) : Net;
@@ -284,7 +240,6 @@ public sealed class BugHunt
         NetVel = dt > 0 ? (Net - lastNet) / dt : Vector2.Zero;
         lastNet = Net;
 
-        // Se gira hacia donde va; cerca de los bordes, hacia dentro para que quepa el moogle.
         if (Net.X < 74)
             Facing = false;
         else if (Net.X > Width - 74)
@@ -303,7 +258,6 @@ public sealed class BugHunt
             resolved = false;
             Cues.Enqueue(HuntCue.Swing);
 
-            // Si lo ve venir, lo esquiva: cuanto más asustado y más raro, más fácil. Cansado o distraído, no.
             if (pause <= 0 && fleeing <= 0 && Seen > 0.4f && Vector2.Distance(Net, At) < 105 && rng.NextDouble() < Wary * (0.55f + Fear))
                 Flee(0.75f);
             return;
@@ -316,7 +270,6 @@ public sealed class BugHunt
             var reach = Radius - 2 + (4 * Scale);
             if (Tool.Pulls && !Pulled && Seen > 0.25f && off > reach && off <= reach + 11)
             {
-                // ¡Kupó! El pompón tira de él hacia dentro.
                 Pulled = true;
                 (Pos, off) = (Net + new Vector2(0, Lift), reach);
                 Cues.Enqueue(HuntCue.Pull);
@@ -327,7 +280,6 @@ public sealed class BugHunt
                 resolved = true;
                 if (Slips + 1 < Needed)
                 {
-                    // Se escurre, pero pierde fuelle y regala unos segundos.
                     Slips++;
                     pause = 0;
                     Left = Math.Min(Total, Left + 4);
@@ -366,11 +318,8 @@ public sealed class BugHunt
             Swing = -1;
     }
 
-    // ---------------- El bicho ----------------
-
     private void Think(float dt)
     {
-        // Miedo: sube con la red cerca y deprisa; despacito casi no se entera.
         var gap = Vector2.Distance(Net, At);
         var rush = Math.Clamp((NetVel.Length() - 60) / 130, 0, 1);
         if (gap < 128 && pause <= 0 && fleeing <= 0 && Seen > 0.4f)
@@ -381,7 +330,6 @@ public sealed class BugHunt
 
         if (pause > 0)
         {
-            // Sin aliento.
             pause -= dt;
             Fear = 0;
             Vel *= MathF.Max(0, 1 - (6 * dt));
@@ -395,7 +343,6 @@ public sealed class BugHunt
 
         if (fleeing > 0)
         {
-            // Si le pisan los talones, cambia de rumbo.
             fleeing -= dt;
             if (fleeing < 0.45f && gap < 62 && Bug.Mood != BugMood.Hop && Breath > 0.1f)
                 Flee(0.8f);
@@ -444,7 +391,6 @@ public sealed class BugHunt
         Finish(dt);
     }
 
-    /// <summary>Mueve al bicho con su velocidad y lo hace rebotar en los bordes.</summary>
     private void Finish(float dt)
     {
         var next = Pos + (Vel * dt);
@@ -458,7 +404,6 @@ public sealed class BugHunt
             Right = Vel.X > 0;
     }
 
-    /// <summary>Huye de la red, pero hacia donde haya sitio.</summary>
     private void Flee(float force)
     {
         fleeing = R(0.8f, 1.1f) * force;
@@ -523,7 +468,6 @@ public sealed class BugHunt
             }
             else
             {
-                // Se clava en el aire: el momento bueno.
                 goal = Pos;
                 beat = R(1, 1.7f) / Pace;
             }
@@ -551,7 +495,6 @@ public sealed class BugHunt
     {
         if (hidden > 0)
         {
-            // Mientras no se ve, se cambia de sitio.
             hidden -= dt;
             Seen = Math.Max(0, Seen - (6 * dt));
             Steer(dt, goal, 260 * Pace, 9);
@@ -584,15 +527,12 @@ public sealed class BugHunt
 
         if (beat <= 0)
         {
-            // Anda un poco, se para, mira y sigue.
             goal = rng.NextDouble() < 0.36 ? Pos : Place();
             beat = goal == Pos ? R(0.6f, 1.2f) : R(1.3f, 2.6f);
         }
 
         Steer(dt, goal, 42 * Pace, 4);
     }
-
-    // ---------------- Saltos ----------------
 
     private void Leap(Vector2 to, float force)
     {

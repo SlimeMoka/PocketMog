@@ -4,19 +4,15 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Las siluetas que solo se ven en alta mar: tiburones, mantas, pulpos, celacantos acorazados y dragones.</summary>
 public static partial class FishPainter
 {
     private static float Bell(float k, float at, float wide) => MathF.Exp(-MathF.Pow((k - at) / wide, 2));
 
-    /// <summary>Halo de los legendarios.</summary>
     private static void Aura(Vg v, FishDef f, float t)
     {
         if (!dark && f.Rarity == FishRarity.Legend)
             v.Soft(0, 0, 27, 21, Vg.Lighten(C(f.Fin), 0.4f), 0.3f + (0.08f * MathF.Sin(t * 2)));
     }
-
-    // ---------------- Tiburón ----------------
 
     private static void Shark(Vg v, FishDef f, float t, float swim)
     {
@@ -27,11 +23,9 @@ public static partial class FishPainter
             : 7.3f * MathF.Pow(MathF.Cos((u - 0.6f) / 0.4f * MathF.PI / 2), 0.56f);
         Vector2 At(float u, float s) => new(-19 + (u * 41), (s * Half(u) * (s > 0 ? 0.92f : 1)) + Sway(u) - (u > 0.72f ? (u - 0.72f) * 6 : 0));
 
-        // La cola, con el lóbulo de arriba más largo.
         var tail = v.At(At(0.02f, 0), (Sway(0) - Sway(0.25f)) * 0.14f);
         Fin(tail, [new(1.4f, -1.2f), new(0.8f, -1), new(0.2f, -0.4f), new(0.4f, 0.4f), new(1.2f, 1.1f)], [new(-3, -12.4f), new(-6.4f, -10.6f), new(-3.4f, -2.4f), new(-4.6f, 5), new(-1.8f, 7)], fin, 0.05f);
 
-        // Lomo, segunda aleta y anal.
         void Sail(float u0, float u1, float side, float rise, float lean)
         {
             Span<Vector2> root = stackalloc Vector2[7];
@@ -54,7 +48,6 @@ public static partial class FishPainter
 
         uint Tone(float u, float s)
         {
-            // La tripa blanca con el borde ondulado, sin mezclarse con el lomo.
             var line = 0.2f + (0.09f * MathF.Sin(u * 19)) - (u > 0.8f ? 0.06f : 0);
             var c = Vg.Mix(body, belly, Math.Clamp((s - line) * 9, 0, 1));
             return Vg.Mix(Lit(c, s), Vg.Mix(Vg.Darken(body, 0.35f), Deep, 0.12f), 0.35f * MathF.Pow(1 - u, 3));
@@ -70,7 +63,6 @@ public static partial class FishPainter
                 v.Stroke(a.X + 0.6f, a.Y, m.X + 0.6f, m.Y, b.X + 0.6f, b.Y, Vg.Col(255, 255, 255, 90), 0.4f, 0.1f);
             }
 
-            // Cicatrices de viejo lobo de mar y pecas del morro.
             var c = At(0.36f, -0.42f);
             v.Stroke(c.X - 3, c.Y - 1.4f, c.X, c.Y, c.X + 3.6f, c.Y - 0.4f, Vg.WithAlpha(Vg.Lighten(body, 0.6f), 0.85f), 0.7f, 0.1f);
             for (var i = 0; i < 3; i++)
@@ -86,7 +78,6 @@ public static partial class FishPainter
 
         Model(v, 30, [-1, 1], At, (_, _) => 0, Edge(body));
 
-        // Sonrisa llena de dientes.
         var jaw = At(0.86f, 0.5f);
         if (!dark)
         {
@@ -108,14 +99,11 @@ public static partial class FishPainter
         Extra(v, f, At(0.8f, -1), At(0.5f, -1), At(1, 0), t);
     }
 
-    // ---------------- Manta ----------------
-
     private static void Manta(Vg v, FishDef f, float t, float swim)
     {
         var (body, belly, fin) = (C(f.Body), C(f.Belly), C(f.Fin));
         Aura(v, f, t);
 
-        // Vista tres cuartos: el ala de atrás asoma, la de delante bate.
         var beat = MathF.Sin(t * 2.4f * MathF.Max(0.7f, swim));
         for (var i = 0; i < 2; i++)
         {
@@ -123,7 +111,6 @@ public static partial class FishPainter
             v.Stroke(-9, 1, -17, 2 + (MathF.Sin(t * 3) * 2), -25, -1 + (MathF.Sin((t * 3) - 1) * 4), col, w, 0.12f);
         }
 
-        // Un rombo de puntas echadas hacia atrás; las alas suben y bajan, y la de atrás se ve más corta.
         float Span(float u) => u < 0.56f ? 1.2f + (18.4f * MathF.Pow(u / 0.56f, 1.5f)) : 3.4f + (16.2f * MathF.Pow(MathF.Cos((u - 0.56f) / 0.44f * MathF.PI / 2), 0.9f));
         Vector2 At(float u, float s)
         {
@@ -138,7 +125,6 @@ public static partial class FishPainter
             var c = Vg.Mix(body, fin, Math.Clamp((k - 0.2f) * 0.9f, 0, 0.7f));
             c = s < 0 ? Vg.Darken(c, 0.1f * k) : c;
 
-            // El lomo abultado, con luz por arriba y sombra por abajo.
             c = s is > -0.3f and < 0 ? Vg.Lighten(c, 0.3f) : s is >= 0 and < 0.1f ? Vg.Lighten(c, 0.12f) : s is > 0.15f and < 0.4f ? Vg.Mix(Vg.Darken(c, 0.16f), Deep, 0.08f) : c;
             c = k > 0.86f ? Vg.Mix(c, belly, 0.45f) : c;
             return u > 0.86f ? Vg.Lighten(c, 0.14f) : Vg.Mix(c, Vg.Mix(Vg.Darken(body, 0.4f), Deep, 0.2f), 0.4f * MathF.Pow(1 - u, 2));
@@ -176,7 +162,6 @@ public static partial class FishPainter
             v.Stroke(g0.X, g0.Y, g1.X, g1.Y, g2.X, g2.Y, Vg.Col(255, 255, 255, 170), 1.1f, 0.05f);
         }
 
-        // Los cuernos del morro, que se enrollan.
         foreach (var s in new[] { -1, 1 })
         {
             var a = new Vector2(11.4f, s * 2.8f);
@@ -193,15 +178,12 @@ public static partial class FishPainter
             Sparkle(v, t);
     }
 
-    // ---------------- Pulpo y kraken ----------------
-
     private static void Octopus(Vg v, FishDef f, float t)
     {
         var (body, belly, fin) = (C(f.Body), C(f.Belly), C(f.Fin));
         var legend = f.Rarity == FishRarity.Legend;
         Aura(v, f, t);
 
-        // Los tentáculos de detrás, y luego los de delante, cada uno a su aire.
         for (var pass = 0; pass < 2; pass++)
         {
             for (var i = 0; i < 4; i++)
@@ -217,14 +199,12 @@ public static partial class FishPainter
                 var col = pass == 0 ? Vg.Darken(body, 0.2f) : body;
                 Arm(v, root, bend, tip, 3.1f, 0.9f, col, belly, 7, side < 0 ? 1 : -1);
 
-                // La punta se enrosca.
                 var curl = new Vector2(tip.X + (side * 1.8f), tip.Y - 1.6f);
                 v.Arc(curl.X, curl.Y, 1.9f, 1.9f, side > 0 ? 2.6f : -2.2f, side > 0 ? 6 : 1.2f, Edge(body), 2);
                 v.Arc(curl.X, curl.Y, 1.9f, 1.9f, side > 0 ? 2.6f : -2.2f, side > 0 ? 6 : 1.2f, K(col), 1);
             }
         }
 
-        // La cabezota.
         var puff = 1 + (0.03f * MathF.Sin(t * 1.9f));
         Vector2 At(float u, float s) => new(s * puff * (u < 0.52f ? 11.8f * MathF.Sqrt(MathF.Max(0, 1 - MathF.Pow((0.52f - u) / 0.52f, 2.2f))) : 11.8f - (4.4f * MathF.Pow(MathF.Sin((u - 0.52f) / 0.48f * MathF.PI / 2), 2))), -19.4f + (u * 28));
         Model(v, 24, [-1, -0.84f, -0.56f, -0.24f, 0.1f, 0.46f, 0.78f, 1], At, (u, s) =>
@@ -266,7 +246,6 @@ public static partial class FishPainter
         Cheek(v, 7.2f, 4.6f, 1.7f);
         if (!dark)
         {
-            // El sifón, que sopla burbujitas.
             v.Circle(0.1f, 5, 1.7f, Vg.Darken(body, 0.2f), Edge(body), 0.9f);
             v.Circle(0.1f, 5, 0.8f, Vg.Col(90, 34, 60));
             var k = (t * 0.6f) % 1;
@@ -278,8 +257,6 @@ public static partial class FishPainter
             Sparkle(v, t);
     }
 
-    // ---------------- Celacanto acorazado ----------------
-
     private static void Armored(Vg v, FishDef f, float t, float swim)
     {
         var (body, belly, fin) = (C(f.Body), C(f.Belly), C(f.Fin));
@@ -287,7 +264,6 @@ public static partial class FishPainter
         float Half(float u) => u < 0.6f ? 2.6f + (6.8f * MathF.Pow(MathF.Sin(u / 0.6f * MathF.PI / 2), 0.8f)) : 9.4f * MathF.Pow(MathF.Cos((u - 0.6f) / 0.4f * MathF.PI / 2), 0.42f);
         Vector2 At(float u, float s) => new(-15 + (u * 34), (s * Half(u)) + Sway(u));
 
-        // Cola redonda de tres lóbulos y aletas carnosas, como los de antes.
         var root = At(0, 0);
         Fan(v, root.X + 1.6f, root.Y, 3.14f, 0.95f, 10, fin, 9, 1.1f, 0, 0, 0, 0.9f);
         Fan(v, root.X - 3, root.Y, 3.14f, 0.3f, 10, Vg.Lighten(fin, 0.12f), 4, 1, 0, 0, 0, 0.8f);
@@ -304,7 +280,6 @@ public static partial class FishPainter
         Model(v, 28, Rows, At, (u, s) => Vg.Mix(Coat(body, belly, s), Vg.Mix(Vg.Darken(body, 0.4f), Deep, 0.2f), 0.3f * MathF.Pow(1 - u, 2)), Edge(body), 0);
         if (!dark)
         {
-            // Placas de hierro remachadas, una fila encima de otra.
             for (var j = 0; j < 4; j++)
             {
                 for (var i = 0; i < 8; i++)
@@ -319,7 +294,6 @@ public static partial class FishPainter
                 }
             }
 
-            // Runas que laten.
             var glow = 0.55f + (0.45f * MathF.Sin(t * 2.2f));
             for (var i = 0; i < 4; i++)
             {
@@ -329,7 +303,6 @@ public static partial class FishPainter
             }
         }
 
-        // El yelmo.
         Model(v, 12, Rows, (u, s) => At(0.68f + (u * 0.32f), s * 1.02f), (u, s) => Lit(Vg.Lighten(Vg.Mix(body, Vg.Col(180, 196, 206), 0.4f), 0.05f), s), Edge(body), 1.1f);
         if (!dark)
         {
@@ -356,14 +329,11 @@ public static partial class FishPainter
             Extra(v, f, At(0.8f, -1), At(0.5f, -1), At(1, 0), t);
     }
 
-    // ---------------- Dragón marino ----------------
-
     private static void Dragon(Vg v, FishDef f, float t, float swim)
     {
         var (body, belly, fin) = (C(f.Body), C(f.Belly), C(f.Fin));
         Aura(v, f, t);
 
-        // Cuerpo de serpiente en ese: de la cola (0) al cuello (1).
         Vector2 Mid(float u)
         {
             var x = -22 + (u * 31);
@@ -379,7 +349,6 @@ public static partial class FishPainter
             return Mid(u) + (n * s * Half(u));
         }
 
-        // Crin de llamas por el lomo y abanico de la cola.
         const int m = 19;
         Span<Vector2> root = stackalloc Vector2[m];
         Span<Vector2> tip = stackalloc Vector2[m];
@@ -405,7 +374,6 @@ public static partial class FishPainter
         {
             for (var i = 0; i < 24; i++)
             {
-                // Escamas en media luna y anillas de la tripa.
                 var u = 0.06f + (i * 0.039f);
                 foreach (var s in new[] { -0.55f, -0.12f })
                 {
@@ -421,11 +389,9 @@ public static partial class FishPainter
             Gleam(v, At, 0.4f, 0.92f, -0.6f, 0.8f);
         }
 
-        // Una aleta a modo de ala.
         var wing = At(0.68f, 0.1f);
         Fan(v, wing.X, wing.Y, 2.2f + (MathF.Sin(t * 3) * 0.3f), 0.6f, 9.5f, fin, 6, 1.1f, 0.2f, 0, 0, 0.9f);
 
-        // Cabeza: hocico largo, bigotes, barba y cuernos dorados.
         var h0 = Mid(1);
         var e = v.At(h0 + new Vector2(1.6f, -0.6f), (MathF.Sin(t * 2.2f) * 0.06f) + 0.1f);
         var gold = Vg.Col(250, 206, 104);

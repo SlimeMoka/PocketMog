@@ -5,15 +5,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Lo que se toca en la granja: el perrito y su caseta, el tablón de encargos, la campana, lo que crece suelto y los sombreros del espantapájaros.</summary>
 public static partial class ScenePainter
 {
-    // ---------------- El perrito ----------------
-
-    /// <summary>
-    /// El perro pastor de la granja, mirando a la derecha y con el origen entre las patas. <paramref name="step"/>: por dónde va el paso;
-    /// <paramref name="run"/>: de 0 (parado) a 1 (a la carrera); <paramref name="joy"/>: lo contento que está.
-    /// </summary>
     public static void Dog(Vg v, float step, float run, bool asleep, float joy, bool stick, float t)
     {
         var l = Craft.L;
@@ -23,7 +16,6 @@ public static partial class ScenePainter
         v.Ellipse(0, 1, 24, 4.4f, Vg.Col(30, 24, 40, 70));
         if (asleep)
         {
-            // Hecho un ovillo, con la cola por delante del hocico.
             var breath = MathF.Sin(t * 1.6f) * 0.7f;
             v.Fan(new Vector2(-1, -9), Craft.Soft(new(-23, -4), new(-19, -17 - breath), new(-4, -22 - breath), new(12, -18), new(21, -7), new(14, 1), new(-15, 1)), white, l, 1.8f);
             v.Fan(new Vector2(-8, -14), Craft.Soft(new(-19, -10), new(-14, -19 - breath), new(-3, -21 - breath), new(2, -14), new(-7, -8)), brown);
@@ -42,7 +34,6 @@ public static partial class ScenePainter
         var bob = (-MathF.Abs(MathF.Sin(step)) * 5 * run) - (MathF.Abs(MathF.Sin(t * 9)) * 5 * joy);
         var b = v.At(new Vector2(0, bob), run * MathF.Sin(step * 2) * 0.05f);
 
-        // Patas de atrás y de delante.
         foreach (var (x, ph, back) in new[] { (-13f, 0.4f, true), (9f, 3.5f, true), (-9f, 0f, false), (13f, MathF.PI, false) })
         {
             var k = v.At(new Vector2(x, -12 + bob), MathF.Sin(step + ph) * 0.85f * run);
@@ -52,7 +43,6 @@ public static partial class ScenePainter
             k.Ellipse(1.6f, 10 - (bob * (1 - run)), 4.4f, 2.8f, col, l, 1.3f);
         }
 
-        // Cola que no para.
         var wag = MathF.Sin(t * (6 + (joy * 12))) * (0.24f + (0.3f * joy));
         var tail = b.At(new Vector2(-18, -20), -0.3f + wag);
         tail.Curve(0, 0, -11, -3, -11, -17, l, 9.4f);
@@ -60,18 +50,15 @@ public static partial class ScenePainter
         tail.Circle(-11, -17, 4.4f, white, l, 1.4f);
         tail.Curve(-3, -1, -10, -4, -11, -13, brown, 5);
 
-        // Cuerpo con su manta de color.
         b.Fan(new Vector2(-2, -18), Craft.Soft(new(-21, -20), new(-15, -28), new(4, -27), new(17, -28), new(19, -14), new(8, -8), new(-14, -9)), white, l, 1.8f);
         b.Fan(new Vector2(-5, -22), Craft.Soft(new(-19, -20), new(-14, -26.6f), new(6, -26), new(7, -19), new(-6, -14), new(-16, -15)), brown);
         b.Curve(-14, -25, -4, -27, 5, -25.4f, Vg.Col(255, 255, 255, 110), 1.8f);
 
-        // Pañuelo rojo con pompón.
         b.Poly(new Vector2[] { new(8, -29), new(21, -27), new(19, -20), new(14, -11), new(9, -20) }, Vg.Col(226, 78, 84), l, 1.6f);
         b.Circle(14, -20, 1.4f, white);
         b.Circle(17, -23, 1.1f, white);
         RanchPainter.Pom(b.At(new Vector2(14.4f, -10)), 3.8f, Vg.Col(255, 220, 110), t);
 
-        // Cabeza, con una mancha en un ojo y orejas que botan.
         var h = b.At(new Vector2(17, -36), (MathF.Sin((t * 1.3f) + 1) * 0.06f) - (joy * 0.1f));
         var flap = (MathF.Sin(step * 2) * 0.35f * run) + (MathF.Sin(t * 9) * 0.25f * joy);
         h.At(new Vector2(-8, -7), 0.75f + flap).Ellipse(-1, 6, 5, 9.6f, dark, l, 1.7f);
@@ -119,7 +106,6 @@ public static partial class ScenePainter
         h.At(new Vector2(-2, -10), 0.35f + (flap * 1.2f)).Ellipse(-1, 6, 5.2f, 10, brown, l, 1.7f);
     }
 
-    /// <summary>Un palo que vuela.</summary>
     public static void Stick(Vg v)
     {
         v.Line(-13, 0, 13, 0, Craft.L, 5.4f);
@@ -142,7 +128,6 @@ public static partial class ScenePainter
         v.Ellipse(0, -1.4f, 15, 4, Vg.Col(232, 96, 104), Craft.L, 1.4f);
         v.Ellipse(0, -3, 11, 2.6f, Vg.Col(250, 150, 150));
 
-        // Tejado azul de tablillas.
         var roof = Vg.Col(90, 144, 206);
         foreach (var s in new[] { -1, 1 })
         {
@@ -153,7 +138,6 @@ public static partial class ScenePainter
                 v.Poly(new Vector2[] { new(0, -70), new(s * 40, -37), new(s * 38, -31), new(s * 20, -47), new(0, -62) }, Vg.Col(248, 252, 255), Vg.Col(176, 196, 220), 1.1f);
         }
 
-        // Hueso en el frontón, cartel y cuenco.
         foreach (var s in new[] { -1, 1 })
         {
             v.Circle(s * 6, -43.4f, 2.8f, Craft.White, Craft.L, 1.1f);
@@ -170,9 +154,6 @@ public static partial class ScenePainter
         bowl.Heart(0, -2.4f, 2.4f, Craft.White);
     }
 
-    // ---------------- Tablón y campana ----------------
-
-    /// <summary>El tablón de encargos: una hoja por encargo, con su marca cuando está hecho.</summary>
     public static void FarmBoard(ImDrawListPtr dl, TownCam cam, FarmSim farm, float t)
     {
         var c = Ground(dl, cam, t);
@@ -203,7 +184,6 @@ public static partial class ScenePainter
             note.Line(-5, 21, 5, 21, Vg.Col(170, 140, 130), 1.3f);
         }
 
-        // Tejadillo con pompón.
         var roof = Vg.Col(214, 92, 84);
         v.Poly(new Vector2[] { new(-46, -68), new(-34, -86), new(34, -86), new(46, -68) }, roof, Craft.L, 1.9f);
         for (var i = 0; i < 7; i++)
@@ -224,7 +204,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Dibujito de cada encargo (unas 46 unidades).</summary>
     public static void TaskIcon(Vg v, string id, float t)
     {
         switch (id)
@@ -239,7 +218,6 @@ public static partial class ScenePainter
                 RanchPainter.Apple(v.At(new Vector2(0, 2)), true);
                 break;
             case "apples" or "trees":
-                // Un manzano cargado.
                 v.Ellipse(0, 20, 17, 3, Vg.Col(30, 24, 40, 70));
                 v.Fan(new Vector2(0, 12), Craft.Soft(new(-4, 0), new(4, 0), new(4, 14), new(9, 20), new(-9, 20), new(-4, 14)), Vg.Col(150, 102, 76), Craft.L, 1.7f);
                 v.Curve(-1, 6, -2, 12, -1, 17, Vg.Col(104, 68, 56), 1.3f);
@@ -276,7 +254,6 @@ public static partial class ScenePainter
                 v.Curve(4, 11, 11, 5, 14, -2, Vg.Col(196, 58, 88), 2);
                 if (id == "pet")
                 {
-                    // La patita del moogle.
                     v.Ellipse(0, 4, 5.4f, 4.4f, Vg.Col(255, 240, 228), Craft.L, 1.3f);
                     for (var i = 0; i < 3; i++)
                         v.Ellipse(-5 + (i * 5), -3.4f - (i == 1 ? 2 : 0), 2.3f, 2.8f, Vg.Col(255, 240, 228), Craft.L, 1.2f);
@@ -292,7 +269,6 @@ public static partial class ScenePainter
                 Dog(v.At(new Vector2(0, 19), 0, 0.7f), 0, 0, false, 0, true, t);
                 break;
             case "skip":
-                // La piedra bota y deja ondas.
                 v.Ellipse(0, 11, 22, 8, Vg.Col(104, 178, 226), Craft.L, 1.7f);
                 v.Ellipse(-1, 10, 18, 5.6f, Vg.Col(140, 206, 240));
                 var hop = MathF.Abs(MathF.Sin(t * 2.6f));
@@ -315,7 +291,6 @@ public static partial class ScenePainter
                 RanchPainter.Product(v.At(new Vector2(0, 0), 0, 1.15f), "truffle", t);
                 break;
             case "race":
-                // La bandera a cuadros, al viento.
                 v.Ellipse(-12, 21, 7, 2, Vg.Col(30, 24, 40, 70));
                 v.Line(-12, -20, -12, 21, Craft.L, 5);
                 v.Line(-12, -20, -12, 21, Craft.Oak, 2.8f);
@@ -335,7 +310,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Campana de la comida. <paramref name="since"/>: segundos desde que se tocó.</summary>
     public static void DinnerBell(ImDrawListPtr dl, TownCam cam, Vector2 at, float since, float t)
     {
         var v = Stand(Ground(dl, cam, t), at.X, at.Y);
@@ -366,9 +340,6 @@ public static partial class ScenePainter
         }
     }
 
-    // ---------------- Lo que crece suelto ----------------
-
-    /// <summary>Lo que se recoge paseando: flor silvestre, seta, fresas, una pluma o una caracola.</summary>
     public static void Forage(Vg v, string kind, float t)
     {
         v.Ellipse(0, 0, 11, 2.8f, Vg.Col(30, 24, 40, 60));
@@ -429,15 +400,11 @@ public static partial class ScenePainter
             }
         }
 
-        // Un brillo para que se vea de lejos.
         var g = (t * 0.6f) % 1;
         if (g < 0.5f)
             v.Star(9, -22, 5 * MathF.Sin(g * MathF.Tau), Vg.Col(255, 250, 210), t);
     }
 
-    // ---------------- Sombreros del espantapájaros ----------------
-
-    /// <summary>Lo que lleva en la cabeza el espantapájaros: paja, copa, corona de flores, calabaza, cubo o gorro de mago.</summary>
     private static void ScareHat(Vg b, int hat, float t)
     {
         var l = Craft.L;
@@ -494,7 +461,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Manzanas que asoman en la copa de un árbol que aún no se ha sacudido hoy.</summary>
     public static void TreeApples(ImDrawListPtr dl, TownCam cam, TownProp tree, float t)
     {
         var v = Stand(Ground(dl, cam, t), tree.X, tree.Y, tree.Size / 130);

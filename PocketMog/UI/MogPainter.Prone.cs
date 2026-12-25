@@ -4,10 +4,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El moogle tumbado boca abajo, con la barbilla sobre las manos: para que le den un masaje.</summary>
 public static partial class MogPainter
 {
-    /// <summary>De dónde a dónde llega el cuerpo tumbado y lo que levanta del suelo, en las medidas de su etapa.</summary>
     private static (float From, float To, float Tall) ProneOf(Geo g) => (-26, 26 + (g.BodyRy * 2), g.BodyRx * 1.56f);
 
     private static Vector2 ProneTop(Geo g, float k, float swell)
@@ -18,17 +16,12 @@ public static partial class MogPainter
         return new Vector2(x0 + ((x1 - x0) * k), -tall * round * hips * (1 + swell));
     }
 
-    /// <summary>Un punto de la espalda a escala 1: <paramref name="k"/> va de 0, bajo la cabeza, a 1, en los pies.</summary>
     public static Vector2 ProneBack(MogLook look, float k)
     {
         var g = ShapeFor(GeoFor(look.Stage == Stage.Egg ? Stage.Child : look.Stage), look.Body);
         return ProneTop(g, k, 0) * g.Size;
     }
 
-    /// <summary>
-    /// Tumbado boca abajo con la cabeza a la izquierda. <paramref name="push"/> es lo que le hunden la espalda (0 a 1) y <paramref name="at"/>, por dónde.
-    /// El origen es el suelo, debajo del pecho.
-    /// </summary>
     public static void DrawProne(Vg vg, MogLook look, MogPose pose, float time, float push, float at, uint stripe)
     {
         vg.Rich = false;
@@ -50,12 +43,10 @@ public static partial class MogPainter
 
         vg.Soft((x0 + x1) / 2, 1, (x1 - x0) * 0.62f, 6.4f, Vg.Col(52, 30, 56), 0.5f, 0.15f);
 
-        // Las alas, abiertas y relajadas.
         var wing = g.WingScale * Math.Clamp(look.WingSize, 0.5f, 1.3f) * 0.72f;
         var root = Top(0.34f) + new Vector2(0, 5);
         DrawWing(vg, look.Wings, -1, root - new Vector2(9, 0), wing, pose.Wing, line, time);
 
-        // Los pies, estirados, con las almohadillas hacia fuera.
         var pad = Vg.Mix(EarIn, fur, 0.25f);
         for (var i = 0; i < 2; i++)
         {
@@ -68,7 +59,6 @@ public static partial class MogPainter
                 f.Ellipse(j * 2.9f, -3 - (j == 0 ? 1.2f : 0), 1.4f, 1.6f, pad);
         }
 
-        // La espalda.
         const int n = 26;
         Span<Vector2> pts = stackalloc Vector2[n + 9];
         for (var i = 0; i <= n; i++)
@@ -86,7 +76,6 @@ public static partial class MogPainter
                 vg.Star(x0 + 30 + (i * 13 % 34), -5 - (i * 7 % 17), 1 + MathF.Abs(MathF.Sin((time * 2) + i)), Vg.Col(255, 255, 255, 210), i);
         }
 
-        // El lomo, más claro, y unos mechones.
         var pale = Pale(fur);
         for (var i = 0; i < 9; i++)
         {
@@ -105,10 +94,8 @@ public static partial class MogPainter
             }
         }
 
-        // El ala de este lado, caída sobre el costado.
         DrawWing(vg, look.Wings, 1, Top(0.3f) + new Vector2(0, 9), wing * 0.62f, 0.92f + (pose.Wing * 0.4f), line, time);
 
-        // La toalla sobre las caderas, con su cenefa.
         const int m = 10;
         Span<Vector2> cloth = stackalloc Vector2[(m * 2) + 2];
         for (var i = 0; i <= m; i++)
@@ -135,7 +122,6 @@ public static partial class MogPainter
             vg.Curve(a.X, a.Y + 4, a.X + 1.8f, (a.Y + b.Y) / 2, b.X, b.Y, Vg.Col(176, 190, 214, 190), 1.2f);
         }
 
-        // La cabeza, de cara, con la barbilla en las manos.
         var rest = new Vector2(-36 + pose.HeadX, 3.4f - g.HeadRy - 4 + pose.HeadY + (push * 1.6f));
         var hv = vg.At(rest, pose.HeadTilt);
         hv.Stretch = new Vector2(1 + (push * 0.03f), 1 - (push * 0.04f));
@@ -157,7 +143,6 @@ public static partial class MogPainter
         if (look.Injury > 0)
             DrawBandages(hv, look.Injury, g, g.HeadY, line);
 
-        // Los brazos, cruzados debajo.
         foreach (var side in new[] { -1, 1 })
         {
             var hand = new Vector2(-36 + (side * 6.4f), -1.6f);

@@ -4,7 +4,6 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Un vecino de la ciudad: cómo es (para dibujarlo) y qué suele pedir.</summary>
 public sealed record NeighborDef(string Id, string Name, Form Form, string Fur, string Pom, string Wings, bool LikesDishes)
 {
     public string Hat { get; init; } = "hat_none";
@@ -13,25 +12,19 @@ public sealed record NeighborDef(string Id, string Name, Form Form, string Fur, 
 
     public string Outfit { get; init; } = "outfit_none";
 
-    /// <summary>Come por dos: pide raciones dobles de plato, o más cantidad si pide cosechas.</summary>
     public bool Hungry { get; init; }
 
-    /// <summary>Solo quiere piezas perfectas: cosechas de plata o de oro.</summary>
     public bool Picky { get; init; }
 
-    /// <summary>Texto que dice lo que suele pedir.</summary>
     public string AsksKey => Hungry ? "town.asks_big" : Picky ? "town.asks_silver" : LikesDishes ? "town.asks_dishes" : "town.asks_crops";
 }
 
-/// <summary>Lo que pide un encargo: <paramref name="Count"/> de un cultivo (con calidad mínima) o de un plato.</summary>
 public sealed class OrderWant
 {
-    /// <summary>Cultivo (id de cultivo), plato (id de plato, dish_...) o pez del lago (fish_...).</summary>
     public string Item { get; set; } = string.Empty;
 
     public int Count { get; set; }
 
-    /// <summary>Calidad mínima (cultivos y peces).</summary>
     public CropQuality MinQuality { get; set; }
 
     public bool IsDish => Item.StartsWith("dish_", StringComparison.Ordinal);
@@ -39,7 +32,6 @@ public sealed class OrderWant
     public bool IsFish => LakeCatalog.IsFishItem(Item);
 }
 
-/// <summary>Un encargo del día.</summary>
 public sealed class OrderData
 {
     public string Neighbor { get; set; } = string.Empty;
@@ -50,7 +42,6 @@ public sealed class OrderData
 
     public int Stamps { get; set; }
 
-    /// <summary>Receta secreta que te enseña al entregarlo (si la hay).</summary>
     public string? Recipe { get; set; }
 
     public bool Done { get; set; }
@@ -58,27 +49,21 @@ public sealed class OrderData
 
 public sealed partial class GardenData
 {
-    /// <summary>Día de juego de los encargos (cambian a las 15:00 UTC, como las diarias).</summary>
     public string? OrdersDay { get; set; }
 
     public List<OrderData> Orders { get; set; } = new();
 
-    /// <summary>Encargos entregados en total.</summary>
     public int OrdersDone { get; set; }
 
-    /// <summary>Encargos entregados a cada vecino (amistad).</summary>
     public Dictionary<string, int> Friendship { get; set; } = new();
 }
 
 public static class OrderCatalog
 {
-    /// <summary>Encargos por día.</summary>
     public const int PerDay = 3;
 
-    /// <summary>Probabilidad de que uno de los encargos del día sea de pescado (si ya ha pescado alguna vez).</summary>
     public const double FishChance = 0.75;
 
-    /// <summary>Encargos a un mismo vecino para ser su gran amigo (logro con título).</summary>
     public const int BestFriend = 5;
 
     public static readonly NeighborDef[] Neighbors =
@@ -89,15 +74,12 @@ public static class OrderCatalog
         new("momimo", "Momimo", Form.Bard, "fur_pink", "pom_purple", "wing_pink", LikesDishes: true),
         new("pomkin", "Pomkin", Form.Courier, "fur_mint", "pom_orange", "wing_teal", LikesDishes: false),
         new("moppo", "Moppo", Form.Royal, "fur_lavender", "pom_gold", "wing_angel", LikesDishes: true),
-        // El herrero del pueblo y el coleccionista, dueño del museo.
         new("mogferro", "Mogferro", Form.Classic, "fur_gray", "pom_orange", "wing_bat", LikesDishes: true) { Hat = "hat_headband", Outfit = "npc_apron", Hungry = true },
         new("relikupo", "Relikupo", Form.Classic, "fur_cream", "pom_gold", "wing_purple", LikesDishes: false) { Hat = "hat_tophat", Accessory = "acc_monocle", Outfit = "outfit_tuxedo", Picky = true },
     };
 
-    /// <summary>Quien vende en el puesto del Bazar Kupo: no pide encargos ni cuenta como vecino.</summary>
     public static readonly NeighborDef Vendor = new(TownMap.Stallkeeper, "Bazamog", Form.Classic, "fur_sand", "pom_gold", "wing_purple", LikesDishes: false) { Hat = "npc_turban", Outfit = "npc_vest" };
 
-    /// <summary>El marinero del puerto y la enfermera de la caracola (que es una Paissa: su aspecto de aquí no se usa). Tampoco cuentan como vecinos.</summary>
     public static readonly NeighborDef Sailor = new(SeaCatalog.Sailor, "Barbamog", Form.Classic, "fur_cream", "pom_blue", "wing_teal", LikesDishes: true) { Hat = "npc_captain", Outfit = "npc_sailor" };
 
     public static readonly NeighborDef Nurse = new(SeaCatalog.Nurse, "Nacarina", Form.Classic, "fur_cream", "pom_red", "wing_pink", LikesDishes: false);
@@ -107,7 +89,6 @@ public static class OrderCatalog
 
 public sealed partial class GardenSim
 {
-    /// <summary>Los encargos de hoy (los crea si ha cambiado el día).</summary>
     public IReadOnlyList<OrderData> TodayOrders
     {
         get
@@ -117,13 +98,8 @@ public sealed partial class GardenSim
         }
     }
 
-    /// <summary>Encargos de hoy que ya se pueden entregar.</summary>
     public int OrdersReady => TodayOrders.Count(o => !o.Done && CanDeliver(o));
 
-    /// <summary>
-    /// Crea los encargos del día si toca. Salen siempre los mismos para el mismo día (por si cierras y abres),
-    /// y piden cosas que se pueden plantar con tu nivel de huerto.
-    /// </summary>
     public void EnsureOrders(DateTime utc)
     {
         var day = DailyCatalog.GameDay(utc);
@@ -140,18 +116,15 @@ public sealed partial class GardenSim
         var known = CookingCatalog.Recipes.Where(r => KnowsRecipe(r) && r.Needs.All(n => n.Crop == HiveCatalog.Honey ? Hives.Count > 0 : LakeCatalog.IsFishItem(n.Crop) ? (LakeCatalog.OfItem(n.Crop) is { Sea: true } s ? sim.Sea.RecordOf(s.Id) != null : sim.Lake.Data.Caught > 0) : GardenCatalog.Get(n.Crop) is { } c && Seasons.InSeason(c))).ToList();
         var neighbors = OrderCatalog.Neighbors.OrderBy(_ => r.Next()).Take(OrderCatalog.PerDay).ToList();
 
-        // Una receta secreta como mucho al día, si hay alguna que se pueda cultivar entera con tu nivel.
         var secret = CookingCatalog.Secrets
             .Where(s => !KnowsRecipe(s) && s.Needs.All(n => GardenCatalog.Get(n.Crop) is { } c && c.Level <= Level && Seasons.InSeason(c)))
             .OrderBy(_ => r.Next()).FirstOrDefault();
 
-        // Pescado: solo si ya ha pescado, y de las zonas abiertas hoy que no piden un tiempo ni una estación concretos (así siempre se puede).
         var open = LakeCatalog.OpenZones(day);
         var fishes = sim.Lake.Data.Caught > 0 && r.NextDouble() < OrderCatalog.FishChance
             ? LakeCatalog.Fish.Where(f => f.Asked && open.Contains(f.Zone) && f.Sky == FishSky.Any && f.Season == null).ToList()
             : new List<FishDef>();
 
-        // Y de alta mar, lo que ya se ha pescado alguna vez.
         if (sim.Sea.Data.Caught > 0 && (fishes.Count > 0 || r.NextDouble() < OrderCatalog.FishChance))
             fishes.AddRange(SeaCatalog.Fish.Where(f => f.Asked && f.Sky == FishSky.Any && sim.Sea.RecordOf(f.Id) != null));
         var fishAt = fishes.Count == 0 ? -1 : secret != null ? 1 + r.Next(neighbors.Count - 1) : r.Next(neighbors.Count);
@@ -163,7 +136,6 @@ public sealed partial class GardenSim
             double value;
             if (i == 0 && secret != null)
             {
-                // Te enseña su receta si le traes sus ingredientes (de plata).
                 foreach (var (crop, count) in secret.Needs)
                     order.Wants.Add(new OrderWant { Item = crop, Count = count, MinQuality = CropQuality.Silver });
                 order.Recipe = secret.Id;
@@ -200,14 +172,12 @@ public sealed partial class GardenSim
                 }
             }
 
-            // Pagan algo más que venderlo, y unos sellos.
             order.Nuts = (int)Math.Round(value * 1.5) + 20;
             order.Stamps = order.Recipe != null ? 2 : 1;
             Data.Orders.Add(order);
         }
     }
 
-    /// <summary>Cuántas tiene de lo que pide (en la cesta o en la nevera del lago con esa calidad o mejor, o en la despensa si es un plato).</summary>
     public int HaveFor(OrderWant w) => w.IsDish
         ? sim.PantryCount(w.Item)
         : w.IsFish ? sim.Lake.Have(w.Item, (FishQuality)w.MinQuality)
@@ -215,7 +185,6 @@ public sealed partial class GardenSim
 
     public bool CanDeliver(OrderData o) => !o.Done && o.Wants.Count > 0 && o.Wants.All(w => HaveFor(w) >= w.Count);
 
-    /// <summary>Entrega un encargo: gasta lo que pide (primero la calidad más baja que valga), paga y suma amistad.</summary>
     public GardenResult Deliver(int index)
     {
         var orders = TodayOrders;

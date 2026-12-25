@@ -4,33 +4,28 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Las cosechas con más miga: piel con poros, pliegues con relieve, hojas rizadas y gajos.</summary>
 public static partial class GardenPainter
 {
     private static readonly uint Dusk = Vg.Col(56, 26, 56);
 
-    /// <summary>Pliegue con relieve: el surco y, justo debajo, el canto que coge la luz.</summary>
     internal static void Crease(Vg v, float x0, float y0, float cx, float cy, float x1, float y1, uint col, float w = 0.9f)
     {
         v.Stroke(x0 + 0.1f, y0 + (w * 0.75f), cx + 0.1f, cy + (w * 0.8f), x1 + 0.1f, y1 + (w * 0.75f), Vg.Col(255, 255, 255, 84), w * 0.8f, 0);
         v.Stroke(x0, y0, cx, cy, x1, y1, col, w * 1.15f, 0);
     }
 
-    /// <summary>Reflejo alargado: halo y trazo nítido.</summary>
     internal static void Shine(Vg v, float x0, float y0, float cx, float cy, float x1, float y1, float w, float k = 0.85f)
     {
         v.Stroke(x0, y0, cx, cy, x1, y1, Vg.Col(255, 255, 255, (int)(80 * k)), w * 2.5f, 0);
         v.Stroke(x0, y0, cx, cy, x1, y1, Vg.Col(255, 255, 255, (int)(255 * k)), w, 0);
     }
 
-    /// <summary>Sombra en lo que tiene debajo.</summary>
     private static void Rest(Vg v, float x, float y, float rx)
     {
         v.Soft(x, y, rx * 1.15f, 2.6f, Vg.Col(44, 24, 44), 0.34f, 0.2f);
         v.Soft(x, y - 0.3f, rx * 0.8f, 1.5f, Vg.Col(44, 24, 44), 0.34f, 0.4f);
     }
 
-    /// <summary>Poros repartidos por una elipse, con su puntito de luz si se ven de cerca.</summary>
     internal static void Pores(Vg v, float x, float y, float rx, float ry, int n, uint col, float r)
     {
         var near = r * v.Scale > 1.4f;
@@ -45,14 +40,12 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Luz que atraviesa la pulpa por abajo y brillo ancho por arriba.</summary>
     internal static void Juicy(Vg v, float x, float y, float rx, float ry, uint col)
     {
         v.Soft(x + (rx * 0.3f), y + (ry * 0.42f), rx * 0.56f, ry * 0.42f, Vg.Lighten(col, 0.42f), 0.5f);
         v.Soft(x - (rx * 0.34f), y - (ry * 0.4f), rx * 0.5f, ry * 0.42f, Vg.Lighten(col, 0.7f), 0.5f);
     }
 
-    /// <summary>Hoja rizada en abanico (lechugas y coles): nervio claro que se ramifica y borde ondulado.</summary>
     internal static void Curl(Vg v, Vector2 root, Vector2 tip, float w, uint col, uint rib, float frill, int seed)
     {
         var d = tip - root;
@@ -86,7 +79,6 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>Gota de rocío.</summary>
     internal static void Dew(Vg v, float x, float y, float r)
     {
         v.Soft(x + (r * 0.3f), y + (r * 0.5f), r * 1.4f, r * 1.2f, Dusk, 0.3f);
@@ -95,7 +87,6 @@ public static partial class GardenPainter
         v.Circle(x - (r * 0.34f), y - (r * 0.36f), r * 0.26f, Vg.Col(255, 255, 255));
     }
 
-    /// <summary>Las que se dibujan aquí; falso: sigue <see cref="Produce"/>.</summary>
     private static bool Harvest(Vg v, string id, uint fruit, uint leaf, float t)
     {
         var deep = Vg.Mix(Vg.Darken(fruit, 0.42f), Dusk, 0.16f);
@@ -132,7 +123,6 @@ public static partial class GardenPainter
                     Juicy(b, 0, 0, 11, 7.4f, col);
                     foreach (var (x, y, r) in new[] { (-6.6f, -1f, 1f), (0.4f, 3.2f, 1.1f), (5.8f, -1.6f, 0.9f), (-4.6f, 4.8f, 0.7f), (7.4f, 3.4f, 0.7f), (0.6f, -4.4f, 0.7f) })
                     {
-                        // Los ojos de la patata: hoyuelo, ceja y brote.
                         b.Soft(x, y, 2.2f * r, 1.4f * r, deep, 0.5f);
                         Crease(b, x - (1.8f * r), y - 0.3f, x, y - (1.5f * r), x + (1.8f * r), y - 0.3f, deep, 0.8f * r);
                         b.Circle(x, y + 0.2f, 0.5f * r, Vg.Lighten(col, 0.5f), deep, 0.3f);
@@ -154,7 +144,6 @@ public static partial class GardenPainter
                     var r = 14.4f - (ring * 3.2f);
                     for (var i = 0; i < n; i++)
                     {
-                        // De atrás hacia delante, para que las de delante tapen.
                         var o = i % 2 == 0 ? i / 2 : -(i / 2) - 1;
                         var a = (-MathF.PI / 2) + ((o + (ring % 2 * 0.5f)) * MathF.Tau / n);
                         var (s, cs) = MathF.SinCos(a);
@@ -180,7 +169,6 @@ public static partial class GardenPainter
                 v.Soft(0, 3, 13, 12, Dusk, 0.32f, 0.5f);
                 v.Circle(0, 0.8f, 11.4f, fruit, Vg.Mix(L, Vg.Darken(outer, 0.6f), 0.5f), 1.2f);
 
-                // Hojas que envuelven el cogollo, una sobre otra.
                 Curl(v, new Vector2(3, 12), new Vector2(3.6f, -10.4f), 8.4f, Vg.Lighten(fruit, 0.16f), rib, 0.02f, 1);
                 Curl(v, new Vector2(6.4f, 11.4f), new Vector2(9, -7), 5.6f, Vg.Lighten(fruit, 0.06f), rib, 0.025f, 3);
                 Curl(v, new Vector2(-3.4f, 12.4f), new Vector2(-5.6f, -8.8f), 7.6f, Vg.Lighten(fruit, 0.3f), rib, 0.022f, 8);
@@ -250,7 +238,6 @@ public static partial class GardenPainter
                     Skin(b, col, 1.3f, new(-1, -8.4f), new(3.4f, -7.4f), new(5.8f, -2), new(5.6f, 3), new(3.4f, 7.4f), new(-1, 8.4f), new(-5, 5.6f), new(-4, 0), new(-5, -5.6f));
                     Juicy(b, 1, 0, 5, 7.6f, col);
 
-                    // La hendidura del cacao, honda y con su canto.
                     b.Stroke(-2.6f, -5.4f, -0.6f, 0, -2.6f, 5.4f, deep, 1.9f, 0);
                     b.Stroke(-1.7f, -5, 0.4f, 0, -1.7f, 5, Vg.WithAlpha(Vg.Lighten(col, 0.6f), 0.7f), 0.6f, 0);
                     foreach (var (px, py) in new[] { (1.4f, -5.6f), (3.8f, 1.4f), (1.6f, 5f), (4f, -2.6f) })
@@ -284,7 +271,6 @@ public static partial class GardenPainter
                 Skin(v, fruit, 1.3f, new(0, -5), new(2.6f, -7.4f), new(7, -7.8f), new(11, -4), new(11.6f, 2), new(8.8f, 9), new(4.4f, 12.4f), new(0, 11), new(-4.4f, 12.4f), new(-8.8f, 9), new(-11.6f, 2), new(-11, -4), new(-7, -7.8f), new(-2.6f, -7.4f));
                 Juicy(v, 0, 2, 11, 10, fruit);
 
-                // Vetas doradas que bajan desde el rabo.
                 for (var i = 0; i < 9; i++)
                 {
                     var k = (i - 4) / 4f;
@@ -294,7 +280,6 @@ public static partial class GardenPainter
                 Pores(v, 1, 3, 9, 7, 22, Vg.Col(255, 226, 170, 130), 0.3f);
                 v.Soft(0, -5, 4.6f, 1.8f, deep, 0.75f, 0.2f);
 
-                // El reflejo de espejo: una ventana de dos hojas.
                 v.Poly(new Vector2[] { new(-9, -3.4f), new(-6.4f, -5.4f), new(-5.6f, 1.6f), new(-8.6f, 2.4f) }, Vg.Col(255, 255, 255, 205));
                 v.Poly(new Vector2[] { new(-5.6f, -5.6f), new(-3.8f, -6), new(-3.4f, 1), new(-4.9f, 1.4f) }, Vg.Col(255, 255, 255, 160));
                 v.Stroke(9.8f, 3, 8.4f, 8.4f, 4.4f, 10.8f, Vg.Col(255, 196, 190, 190), 0.9f, 0);
@@ -308,7 +293,6 @@ public static partial class GardenPainter
                 Rootlets(v, 0, 12, Vg.Col(206, 178, 136));
                 Skin(v, fruit, 1.3f, new(-1.6f, -9), new(-0.4f, -13.4f), new(1.8f, -15.4f), new(2, -12), new(2.6f, -8), new(5.6f, -4), new(10, 0.4f), new(11.4f, 5.8f), new(8, 11), new(3, 12.8f), new(-3, 12.8f), new(-8, 11), new(-11.4f, 5.8f), new(-10, 0.4f), new(-5, -4));
 
-                // Los dientes, cada uno con su volumen.
                 foreach (var (x, w, k) in new[] { (-7.4f, 3.4f, 0.1f), (7.4f, 3.4f, 0.14f), (-3.8f, 3.8f, 0.03f), (3.9f, 3.8f, 0.07f), (0f, 3.8f, 0f) })
                 {
                     v.Fan(new Vector2(x, 5), Craft.Soft(new Vector2(x * 0.24f, -6.4f), new((x * 0.7f) + (w * 0.8f), -0.6f), new(x + w, 5), new((x * 0.86f) + (w * 0.6f), 11), new((x * 0.7f), 12.4f), new((x * 0.86f) - (w * 0.6f), 11), new(x - w, 5), new((x * 0.7f) - (w * 0.8f), -0.6f)), Vg.Darken(fruit, k), Vg.WithAlpha(Vg.Col(150, 118, 130), 0.75f), 0.7f);
@@ -336,7 +320,6 @@ public static partial class GardenPainter
 
                 for (var i = 0; i < 5; i++)
                 {
-                    // Pétalos dorados cerrados.
                     var x = i switch { 0 => -3.4f, 1 => 3.4f, 2 => -1.8f, 3 => 1.9f, _ => 0f };
                     var c = Vg.Mix(Vg.Darken(fruit, 0.12f), Vg.Lighten(fruit, 0.3f), i / 4f);
                     Skin(v, c, 1, new(x * 0.4f, -10.6f + (MathF.Abs(x) * 0.5f)), new((x * 1.1f) + 2.8f, -3), new((x * 1.2f) + 2.6f, 3.4f), new(x * 0.5f, 9), new((x * 1.2f) - 2.6f, 3.4f), new((x * 1.1f) - 2.8f, -3));
@@ -381,7 +364,6 @@ public static partial class GardenPainter
 
                 Skin(v, fruit, 1.3f, new(-6, -3.6f), new(0, -5), new(6, -3.6f), new(8.8f, 2), new(8.6f, 8), new(6, 13.4f), new(0, 15.6f), new(-6, 13.4f), new(-8.6f, 8), new(-8.8f, 2));
 
-                // Rombos en relieve, cada uno con su espina.
                 for (var row = 0; row < 7; row++)
                     for (var i = -2; i <= 2; i++)
                     {

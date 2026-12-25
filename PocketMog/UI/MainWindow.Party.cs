@@ -12,7 +12,6 @@ namespace PocketMog.UI;
 
 public sealed partial class MainWindow
 {
-    /// <summary>Botón de la cabecera: lleva a los juegos contra rivales, donde se sincroniza con la party. Brilla si alguien te pide algo.</summary>
     private void PartyButton()
     {
         var pending = plugin.Link.Requests.Count;
@@ -28,7 +27,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Sincronizar con la party, para que los moogles se visiten.</summary>
     private void DrawPartySection()
     {
         Section(Loc.T("duo.party"), FontAwesomeIcon.UserFriends);
@@ -55,7 +53,6 @@ public sealed partial class MainWindow
         UiKit.Line();
     }
 
-    /// <summary>Alguien de la party: si su moogle está sincronizado, y los botones para pedirlo, aceptarlo o quitarlo.</summary>
     private void PartyCard(CardGrid grid, string name, string world)
     {
         using var id = ImRaii.PushId("pm" + name + world);

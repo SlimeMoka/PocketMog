@@ -7,10 +7,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Escondite en el claro del bosque: los moogles asoman por los arbustos y hay que tocarlos con el pompón. Hay dorados, tímidos que
-/// se esconden si te acercas, uno con una olla en la cabeza (dos toques) y bombas. Si se llena la barra empieza la fiesta.
-/// </summary>
 internal sealed class WhackGame : SoloGame
 {
     private const float Seconds = 35, PartyTime = 5, Full = 12;
@@ -54,7 +50,6 @@ internal sealed class WhackGame : SoloGame
         public Who Who;
         public bool Busy;
 
-        /// <summary>Lo que lleva asomado, en segundos.</summary>
         public float Age;
         public float Stay;
         public float Out;
@@ -72,7 +67,6 @@ internal sealed class WhackGame : SoloGame
 
     public override float Left => 1 - (clock / Seconds);
 
-    /// <summary>Dónde está cada escondite (la base del arbusto) y su tamaño, que crece hacia delante.</summary>
     private (Vector2 At, float K) Place(int i)
     {
         var (row, col, n) = holes.Length switch
@@ -88,14 +82,12 @@ internal sealed class WhackGame : SoloGame
         return (new Vector2((W / 2) + ((col - ((n - 1) / 2f)) * gap), y), k);
     }
 
-    /// <summary>Lo que se toca del que asoma: el centro de su cabeza.</summary>
     public Vector2 HeadOf(int i)
     {
         var (at, k) = Place(i);
         return at + new Vector2(0, (-42 * k * holes[i].Out) + (8 * k));
     }
 
-    /// <summary>Quién hay en cada escondite, para las pruebas: 0 nadie, 1 se puede tocar, 2 bomba.</summary>
     public int Seen(int i) => !holes[i].Busy || holes[i].Hit >= 0 || holes[i].Out < 0.45f ? 0 : holes[i].Who == Who.Bomb ? 2 : 1;
 
     public int Holes => holes.Length;
@@ -174,7 +166,6 @@ internal sealed class WhackGame : SoloGame
                 continue;
             }
 
-            // El tímido se agacha si el pompón anda cerca sin tocarlo.
             var scared = h.Who == Who.Shy && stun <= 0 && Vector2.Distance(mouse, HeadOf(i)) is > 34 and < 80;
             var goal = h.Age < h.Stay ? (scared ? 0.35f : 1) : 0;
             h.Out += Math.Clamp(goal - h.Out, -dt * 6, dt * 7);
@@ -234,7 +225,6 @@ internal sealed class WhackGame : SoloGame
 
         if (h.Who == Who.Pot && !h.Bare)
         {
-            // El primer toque le tira la olla.
             h.Bare = true;
             h.Stay = Math.Max(h.Stay, h.Age + 0.8f);
             Fx.Burst(BitShape.Star, at, 5, 90, Vg.Col(220, 226, 240), 3, 140, 0.5f);
@@ -285,7 +275,6 @@ internal sealed class WhackGame : SoloGame
             Outcome.Facts.Add(T("whack2.parties", parties));
         foreach (var h in holes)
         {
-            // Al acabar salen todos a saludar.
             (h.Busy, h.Who, h.Hit, h.Age, h.Out) = (true, h.Who == Who.Bomb ? Who.Mog : h.Who, -1, 0, h.Who == Who.Bomb ? 0 : h.Out);
             h.Seed = h.Seed == 0 ? H.Rng.Next(1, 40) : h.Seed;
         }
@@ -316,8 +305,6 @@ internal sealed class WhackGame : SoloGame
         }, T(party > 0 ? "whack2.party_hud" : "bar.party"), Vg.Col(255, 214, 120)));
     }
 
-    // ---------------- Dibujo ----------------
-
     public override void Draw(Vg v, float t)
     {
         Clearing(v, t);
@@ -336,7 +323,6 @@ internal sealed class WhackGame : SoloGame
             Wand(v.At(mouse, 0, 0.9f), t);
     }
 
-    /// <summary>La vara con pompón con la que se toca. El centro del pompón está en el ratón.</summary>
     private void Wand(Vg v, float t)
     {
         var k = 1 - swing;
@@ -359,7 +345,6 @@ internal sealed class WhackGame : SoloGame
         Bush(b, i, t, h.Rustle, back: true);
         if (h.Busy && h.Out > 0.01f)
         {
-            // Solo se ve lo que asoma por encima del arbusto.
             var min = v.P(at.X - (76 * k), -GameArt.Spare);
             var max = v.P(at.X + (76 * k), at.Y - (4 * k));
             v.Dl.PushClipRect(min, max, true);
@@ -389,7 +374,6 @@ internal sealed class WhackGame : SoloGame
         }
         else if (h.Hit >= 0)
         {
-            // ¡Te pillé!
             p = MogPose.Neutral;
             p.Eyes = Eyes.Happy;
             p.Mouth = Mouth.Open;
@@ -428,7 +412,6 @@ internal sealed class WhackGame : SoloGame
         }
     }
 
-    /// <summary>Olla puesta de sombrero.</summary>
     private static void Pot(Vg v)
     {
         var col = Vg.Col(150, 160, 186);
@@ -456,7 +439,6 @@ internal sealed class WhackGame : SoloGame
         v.Star(14, -45, 9 * f, Vg.Col(255, 150, 60), t * 5);
         v.Star(14, -45, 5 * f, Vg.Col(255, 240, 160), -t * 5);
 
-        // Cara de pocos amigos.
         foreach (var s in stackalloc[] { -1, 1 })
         {
             v.Ellipse(s * 8, -1, 4.6f, 5.4f, Vg.Col(255, 236, 180));
@@ -467,7 +449,6 @@ internal sealed class WhackGame : SoloGame
         v.Curve(-6, 12, 0, 7, 6, 12, Vg.Col(255, 236, 180), 2);
     }
 
-    /// <summary>Arbusto en dos capas: la de atrás hace de hueco oscuro y la de delante tapa al que se esconde.</summary>
     internal static void Bush(Vg v, int seed, float t, float rustle, bool back)
     {
         var shake = MathF.Sin(rustle * 46) * rustle * 5;
@@ -510,7 +491,6 @@ internal sealed class WhackGame : SoloGame
         }
     }
 
-    /// <summary>El claro: cielo entre las copas, árboles gordos, setas, luciérnagas y rayos de sol.</summary>
     private void Clearing(Vg v, float t)
     {
         var w = W;
@@ -519,7 +499,6 @@ internal sealed class WhackGame : SoloGame
         for (var i = 0; i < 4; i++)
             GameArt.Cloud(v, ((i * 170f) + (t * 5)) % (w + 120) - 60, 46 + (i % 2 * 16), 0.6f, Vg.Col(255, 255, 255, 220), Vg.Col(214, 236, 232, 220), 0);
 
-        // Bosque lejano en dos tonos.
         for (var layer = 0; layer < 2; layer++)
         {
             var col = layer == 0 ? Vg.Col(146, 200, 164) : Vg.Col(104, 170, 126);
@@ -534,11 +513,9 @@ internal sealed class WhackGame : SoloGame
         GameArt.Ground(v, w, x => 112 + (MathF.Sin(x * 0.016f) * 5), 344, Vg.Col(150, 206, 112), Vg.Col(94, 150, 84), 2);
         GameArt.Grad(v, -sp, 118, w + sp, 342, Vg.Col(170, 218, 122, 90), Vg.Col(70, 146, 84, 150));
 
-        // Senderos entre los arbustos y claros de luz.
         for (var i = 0; i < 9; i++)
             v.Ellipse(ScenePainter.Rnd(i, 4) * w, 150 + (ScenePainter.Rnd(i, 8) * 160), 34 + (ScenePainter.Rnd(i) * 30), 9, Vg.Col(206, 236, 150, 90));
 
-        // Árboles a los lados.
         foreach (var s in stackalloc[] { -1, 1 })
         {
             var x = s < 0 ? 10 : w - 10;
@@ -552,7 +529,6 @@ internal sealed class WhackGame : SoloGame
                 ScenePainter.Foliage(v, x + dx + sway, dy, r, Vg.Col(94, 164, 98), (int)(r + dx), t);
         }
 
-        // Setas y flores en primer término.
         for (var i = 0; i < 6; i++)
         {
             var x = 20 + (ScenePainter.Rnd(i, 12) * (w - 40));

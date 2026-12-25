@@ -5,7 +5,6 @@ using M = PocketMog.UI.MogPainter;
 
 namespace PocketMog.UI;
 
-/// <summary>Armaduras, togas y túnicas de aventura, hechas sobre el contorno del cuerpo.</summary>
 public static partial class AdventureGear
 {
     private static uint ArmorColor(string id, Rarity r) => id switch
@@ -45,7 +44,6 @@ public static partial class AdventureGear
         };
     }
 
-    /// <summary>Hombrera, por encima del brazo (que la taparía si fuera con el resto de la armadura).</summary>
     internal static void Shoulder(Vg vg, string id, Rarity rarity, int side, Vector2 at, float k, uint line)
     {
         var metal = ArmorColor(id, rarity);
@@ -75,7 +73,6 @@ public static partial class AdventureGear
         o.Circle(side * 0.8f, 1, 1.4f, edge, line, 0.8f);
     }
 
-    /// <summary>Pieza de cuerpo: (y, rx, ry) es el tronco y <paramref name="chin"/> la altura de la barbilla.</summary>
     public static void Body(Vg vg, string id, Rarity rarity, float y, float rx, float ry, uint line, float time, float chin = float.MinValue)
     {
         var t = new MogPainter.Torso(y, rx, ry);
@@ -85,7 +82,6 @@ public static partial class AdventureGear
         var trim = Trim(rarity, Gold);
         var hide = Vg.Col(120, 80, 52);
 
-        // Peto de placas con su brillo, las láminas de la barriga y remaches.
         void Plates(uint metal, uint edge)
         {
             c.Body(Vg.Darken(metal, 0.4f));
@@ -119,7 +115,6 @@ public static partial class AdventureGear
                 Plates(col, Vg.Lighten(col, 0.5f));
                 foreach (var s in new[] { -1, 1 })
                 {
-                    // Filigranas grabadas a los lados del cristal.
                     var p = c.P(s * 0.46f, 0.36f);
                     vg.Arc(p.X, p.Y, 3 * k, 2.8f * k, s > 0 ? 2.4f : 3.6f, s > 0 ? 7.4f : 8.6f, Vg.Darken(col, 0.34f), 1.1f * k);
                     vg.Arc(p.X + (s * 3.4f * k), p.Y - (1.6f * k), 1.6f * k, 1.6f * k, 0, 4.6f, Vg.Darken(col, 0.34f), 1 * k);
@@ -137,7 +132,6 @@ public static partial class AdventureGear
 
             case "plate_chain":
             {
-                // Cota de malla con sobrevesta y una estrella bordada.
                 c.Body(Vg.Darken(col, 0.3f), 0.96f);
                 for (var r = 0; r < 9; r++)
                 {
@@ -163,7 +157,6 @@ public static partial class AdventureGear
             }
 
             case "leather":
-                // Chaleco de cuero abierto sobre la camisa.
                 c.Body(Snow);
                 c.Drop(0, 0.04f, 0.56f, Vg.Col(206, 204, 214), 1);
                 foreach (var s in new[] { -1, 1 })
@@ -230,7 +223,6 @@ public static partial class AdventureGear
                 vg.Curve(a.X, a.Y, m.X, m.Y, b.X, b.Y, Vg.Col(150, 102, 62), 3.4f * k);
                 foreach (var q in new[] { 0.24f, 0.4f, 0.56f })
                 {
-                    // Flechas sujetas en la bandolera.
                     var p = M.Quad(a, m, b, q);
                     vg.Line(p.X - (1.4f * k), p.Y + (3 * k), p.X + (1.4f * k), p.Y - (3 * k), Vg.Col(226, 190, 130), 1.6f * k);
                     vg.Tri(p.X + (0.6f * k), p.Y - (2.4f * k), p.X + (3 * k), p.Y - (3 * k), p.X + (2 * k), p.Y - (6 * k), Vg.Col(206, 212, 224), line, 0.7f);
@@ -299,7 +291,6 @@ public static partial class AdventureGear
                 c.Hem(hem, trim, 1.1f, 6.4f);
                 for (var i = 1; i < hem.Length - 1; i += 2)
                 {
-                    // Lunas y estrellas en el bajo.
                     var p = new Vector2(hem[i].X * 0.94f, hem[i].Y - (3.6f * k));
                     if (i % 4 == 1)
                     {
@@ -330,7 +321,6 @@ public static partial class AdventureGear
                     c.Button(0, s, 1.6f, trim);
                 c.Belt(0.45f, Vg.Darken(col, 0.4f), trim, 0.1f);
 
-                // Esclavina corta con flecos y hombreras.
                 var cape = Vg.Lighten(col, 0.18f);
                 foreach (var s in new[] { -1, 1 })
                 {
@@ -385,7 +375,6 @@ public static partial class AdventureGear
                 {
                     foreach (var d in new[] { -1, 1 })
                     {
-                        // Costuras en rombos, recortadas al cuerpo.
                         for (var j = 0; j < 8; j++)
                         {
                             var (u0, u1) = ((i * 0.26f) + (d * (j - 4) * 0.13f), (i * 0.26f) + (d * (j - 3) * 0.13f));
@@ -415,7 +404,6 @@ public static partial class AdventureGear
 
             default:
             {
-                // Túnica sencilla de viaje con cordones en el cuello.
                 c.Body(col, 0.8f);
                 var hem = c.Skirt(0.56f, 1.06f, 6.6f, col, 4);
                 c.Hem(hem, trim, 1.4f, 2.4f);

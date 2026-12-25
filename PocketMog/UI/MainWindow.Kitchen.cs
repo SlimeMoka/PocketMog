@@ -10,10 +10,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Huerto > Cocina: las recetas que sabes, lo que piden de la cesta y el botón para cocinar.
-/// Los platos van a la despensa y se le dan de comer como cualquier comida.
-/// </summary>
 public sealed partial class MainWindow
 {
     private void DrawKitchen()
@@ -29,7 +25,6 @@ public sealed partial class MainWindow
         var go = Loc.T("cook.go");
         var can = Garden.CanWork(CookingCatalog.CookEnergy);
 
-        // Primero lo que se puede cocinar ya, luego el resto y al final las secretas.
         foreach (var r in book.OrderBy(r => !Garden.KnowsRecipe(r)).ThenBy(r => Garden.KnowsRecipe(r) && Garden.Portions(r) < 1))
         {
             using var pid = ImRaii.PushId(r.Id);
@@ -74,10 +69,8 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Nombre de un ingrediente: una cosecha, un pez del lago o «pescado para cocinar».</summary>
     private static string IngredientName(string item) => item == LakeCatalog.AnyCook ? Loc.T("fish.any") : LakeCatalog.OfItem(item) is { } f ? Loc.T(f.NameKey) : Loc.T("crop." + item);
 
-    /// <summary>Nombre del plato, lo que da, su estación y los ingredientes (verde si hay bastantes en la cesta, rojo si faltan).</summary>
     private void RecipeInfo(RecipeDef r)
     {
         var cooked = Garden.Data.RecipesCooked?.Contains(r.Id) ?? false;

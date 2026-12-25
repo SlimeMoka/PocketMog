@@ -13,16 +13,13 @@ namespace PocketMog.UI;
 
 public sealed partial class MainWindow
 {
-    /// <summary>Color de las piezas del Bazar Kupo (en la bolsa y en el Bazar).</summary>
     private static readonly Vector4 KupoColor = new(1f, 0.78f, 0.35f, 1f);
 
-    /// <summary>El Bazar Kupo, sección de aventura: piezas con habilidad especial que crecen contigo.</summary>
     private void DrawKupoGearShop()
     {
         var buy = Loc.T("shop.buy");
         foreach (var (slot, key, icon) in GearGroups)
         {
-            // Un apartado plegable por tipo de pieza, con las que ya tienes de cada uno.
             var all = BazaarGearCatalog.All.Where(d => d.Base.Slot == slot).ToList();
             if (Fold("kgear." + slot, Loc.T(key), icon, Loc.T("group.have", all.Count(d => Adv.HasKupoGear(d.Id)), all.Count)))
                 KupoGearCards("##kgear" + slot, all, buy);
@@ -47,7 +44,6 @@ public sealed partial class MainWindow
                 SideWidth(buy),
                 () =>
                 {
-                    // La pieza de cerca y, debajo, cómo le queda puesta.
                     GearIcon(sample, b.Slot, 70 * S);
                     KupoPortrait(sample, new Vector2(70 * S, 82 * S));
                 },
@@ -90,7 +86,6 @@ public sealed partial class MainWindow
         messageUntil = DateTime.UtcNow.AddSeconds(4);
     }
 
-    /// <summary>El moogle con la pieza puesta (las armas, en manos del rol que las usa).</summary>
     private void KupoPortrait(GearItem g, Vector2 size)
     {
         var pos = ImGui.GetCursorScreenPos();

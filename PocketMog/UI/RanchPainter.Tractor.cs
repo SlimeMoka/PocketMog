@@ -6,7 +6,6 @@ using static PocketMog.UI.Craft;
 
 namespace PocketMog.UI;
 
-/// <summary>Cómo está el tractor: aspecto, nivel de cada parte y lo que está haciendo.</summary>
 public readonly record struct TractorLook(string Skin, int Engine, int Wheels, int Plow, int Tank, int Trailer, int Body)
 {
     public static TractorLook Of(FarmSim farm, string? skin = null)
@@ -15,7 +14,6 @@ public readonly record struct TractorLook(string Skin, int Engine, int Wheels, i
     public static TractorLook New(string skin) => new(skin, 3, 3, 3, 3, 3, 3);
 }
 
-/// <summary>El tractor: el viejo de moogle, que mejora con cada arreglo, y sus otros aspectos. Mira a la derecha, con el origen entre las ruedas.</summary>
 public static partial class RanchPainter
 {
     private readonly record struct Paint(uint Main, uint Trim, uint Hub, uint Seat, uint Tyre);
@@ -38,10 +36,6 @@ public static partial class RanchPainter
         },
     };
 
-    /// <summary>
-    /// Dibuja el tractor. <paramref name="roll"/>: giro de las ruedas; <paramref name="tool"/>: lo que lleva enganchado;
-    /// <paramref name="load"/>: lo lleno que va el remolque; <paramref name="driver"/>: quien va sentado, con el origen en el asiento.
-    /// </summary>
     public static void Tractor(Vg v, TractorLook k, FarmTool tool, float roll, float t, bool moving, float load = 0, string? crop = null, Action<Vg>? driver = null, bool lights = false)
     {
         var p = PaintOf(k.Skin, k.Body);
@@ -56,12 +50,10 @@ public static partial class RanchPainter
         var b = v.At(new Vector2(0, shake - hop), worn && k.Wheels == 0 ? 0.04f : 0);
         Behind(b, k, p, t);
 
-        // Chasis y morro.
         Round(b, -34, -28, 50, -17, 3, Vg.Darken(p.Main, 0.34f), L, 1.8f);
         Exhaust(b, k, p, t, moving);
         Hood(b, k, p, t, worn);
 
-        // Asiento, quien conduce y volante.
         Round(b, -38, -66, -29, -36, 4, p.Seat, L, 1.6f);
         Round(b, -36, -41, -8, -33, 3, Vg.Lighten(p.Seat, 0.16f), L, 1.6f);
         driver?.Invoke(b.At(new Vector2(-19, -37)));
@@ -71,7 +63,6 @@ public static partial class RanchPainter
         wheel.Ellipse(0, 0, 9, 3.4f, 0, L, 4.4f);
         wheel.Ellipse(0, 0, 9, 3.4f, 0, worn ? Vg.Col(150, 120, 96) : p.Trim, 2.2f);
 
-        // Guardabarros sobre la rueda de atrás.
         Span<Vector2> fender = stackalloc Vector2[14];
         for (var i = 0; i < 7; i++)
         {
@@ -97,7 +88,6 @@ public static partial class RanchPainter
         Wheel(v.At(new Vector2(38, -14)), 14, k, p, roll * 1.64f, false);
         Front(b, k, p, t);
 
-        // Farol: en los que tienen cara va más abajo, para no taparla.
         var lamp = b.At(k.Skin is "loporrit" or "moogle" or "chocobo" or "cactuar" or "namazu" or "pumpkin" ? new Vector2(60, -24) : new Vector2(57, -39), worn ? 0.5f : 0);
         lamp.Circle(0, 0, 5.4f, p.Trim, L, 1.6f);
         lamp.Circle(0.8f, 0, 3.4f, lights || k.Engine > 0 ? Vg.Col(255, 240, 160) : Vg.Col(170, 164, 160), L, 1);
@@ -110,7 +100,6 @@ public static partial class RanchPainter
         }
     }
 
-    /// <summary>Parche cosido (o soldado como se pudo).</summary>
     private static void Patch(Vg v, float x, float y, float w, float h, float turn)
     {
         var q = v.At(new Vector2(x, y), turn);
@@ -119,14 +108,12 @@ public static partial class RanchPainter
         Stitch(q, new Vector2(-w / 2, h / 2), new Vector2(w / 2, h / 2), L, 2.4f);
     }
 
-    /// <summary>Lo que asoma por detrás del cuerpo: alas, cola, antena.</summary>
     private static void Behind(Vg b, TractorLook k, Paint p, float t)
     {
         var flap = MathF.Sin(t * 3.4f);
         switch (k.Skin)
         {
             case "old" when k.Body >= 3:
-                // Banderines de fiesta, porque se los ha ganado: por detrás de quien conduce.
                 b.Line(-40, -40, -46, -94, L, 3);
                 b.Line(-40, -40, -46, -94, Vg.Col(214, 180, 130), 1.4f);
                 b.Curve(-46, -94, -14, -76, 21, -80, L, 1);
@@ -150,7 +137,6 @@ public static partial class RanchPainter
 
                 break;
             case "loporrit":
-                // El respaldo es un conejo de peluche: orejas larguísimas (una se dobla) y una cola de algodón.
                 b.Circle(-50, -31, 9, L);
                 for (var i = 0; i < 6; i++)
                     b.Circle(-50 + (MathF.Cos(i * MathF.PI / 3) * 5), -31 + (MathF.Sin(i * MathF.PI / 3) * 5), 5, Craft.White);
@@ -200,7 +186,6 @@ public static partial class RanchPainter
             var metal = k.Engine switch { 0 => Vg.Col(146, 112, 92), 1 => Vg.Col(148, 144, 156), 2 => Vg.Col(186, 188, 204), _ => Vg.Col(222, 226, 242) };
             if (k.Skin == "loporrit")
             {
-                // El tubo es una zanahoria.
                 b.Tri(x - 6, top + 6, x + 6, top + 6, x, -44, Vg.Col(255, 156, 72), L, 1.6f);
                 b.Line(x - 3, top + 15, x + 2, top + 15, Vg.Col(214, 112, 48), 1.2f);
                 b.Line(x - 1, top + 22, x + 3, top + 22, Vg.Col(214, 112, 48), 1.2f);
@@ -254,7 +239,6 @@ public static partial class RanchPainter
                 Block(b, 27, -67, 34, -58, 2, p.Trim, 1.4f);
                 break;
             case "loporrit":
-                // Cápsula lunar: planchas remachadas, faldón dorado, ojo de buey y estrellas.
                 b.Fan(new Vector2(28, -38), Soft(new(0, -21), new(-1, -48), new(8, -60), new(28, -62), new(48, -54), new(62, -38), new(60, -24), new(30, -19)), p.Main, L, 1.9f);
                 b.Curve(6, -54, 20, -60, 40, -56, Vg.Col(255, 255, 255, 170), 2.6f);
                 b.Curve(37, -60, 43, -42, 38, -21, Vg.Darken(p.Main, 0.34f), 1.5f);
@@ -285,7 +269,6 @@ public static partial class RanchPainter
                 b.Poly(new Vector2[] { new(12, -30), new(26, -30), new(22, -24), new(8, -24) }, p.Trim, L, 1.1f);
                 break;
             default:
-                // El de siempre: morro con rejilla y tapa. Cuanto más arreglado, más recto y más brillante.
                 Round(b, 2, -54, 56, -22, 6, p.Main, L, 1.9f);
                 Round(b, 2, -57, 54, -47, 4, k.Engine == 0 ? Vg.Darken(p.Main, 0.1f) : Vg.Lighten(p.Main, 0.12f), L, 1.7f);
                 for (var i = 0; i < 4; i++)
@@ -306,7 +289,6 @@ public static partial class RanchPainter
 
                 if (k.Body >= 2)
                 {
-                    // Estampado de pompón en la chapa.
                     b.Circle(46, -36, 5.6f, p.Trim, L, 1.1f);
                     b.Circle(46, -36, 3.4f, Vg.Col(244, 190, 80));
                 }
@@ -331,7 +313,6 @@ public static partial class RanchPainter
             return;
         }
 
-        // Tacos.
         var n = rear ? 14 : 10;
         var lug = k.Wheels switch { 0 => 0, 1 => r * 0.05f, 2 => r * 0.1f, _ => r * 0.13f };
         if (lug > 0)
@@ -375,7 +356,6 @@ public static partial class RanchPainter
         }
     }
 
-    /// <summary>Rueda del tractor loporrit: una luna entera, con sus cráteres, que va dando vueltas.</summary>
     private static void Moon(Vg w, float r, Paint p, float roll)
     {
         w.Circle(0, 0, r + 1.4f, p.Tyre, L, 2);
@@ -389,14 +369,12 @@ public static partial class RanchPainter
             h.Circle(x + (r * 0.02f), y + (r * 0.03f), r * s * 0.62f, Vg.Darken(p.Tyre, 0.1f));
         }
 
-        // Buje: huella de conejo.
         w.Circle(0, 0, r * 0.42f, p.Hub, L, 1.5f);
         h.Ellipse(0, r * 0.1f, r * 0.15f, r * 0.12f, Vg.Col(244, 140, 170));
         foreach (var x in new[] { -0.17f, 0, 0.17f })
             h.Circle(x * r, r * (x == 0 ? -0.16f : -0.09f), r * 0.07f, Vg.Col(244, 140, 170));
     }
 
-    /// <summary>La luna del morro: una media luna dorada que va dormida.</summary>
     private static void Crescent(Vg v, float r, uint col, float t)
     {
         const int n = 12;
@@ -420,7 +398,6 @@ public static partial class RanchPainter
         v.Arc(r * 0.8f, r * 0.2f, r * 0.12f, r * 0.1f, 0.4f, 2.4f, L, 1.3f);
     }
 
-    /// <summary>La cara y los adornos de delante.</summary>
     private static void Front(Vg b, TractorLook k, Paint p, float t)
     {
         var blink = (t % 4.2f) < 0.14f;
@@ -441,7 +418,6 @@ public static partial class RanchPainter
         {
             case "loporrit":
             {
-                // Media luna dorada de mascarón y una estrella que se mece colgada de ella.
                 var moon = b.At(new Vector2(60, -52), 0.12f + (wag * 0.2f));
                 Crescent(moon, 17, Vg.Col(255, 216, 104), t);
                 var star = moon.At(new Vector2(-4, -15), wag * 3);
@@ -528,7 +504,6 @@ public static partial class RanchPainter
 
             default:
             {
-                // La antena del pompón: caída de viejo, tiesa cuando ya está como nuevo.
                 var lift = k.Body switch { 0 => 0.2f, 1 => 0.55f, 2 => 0.85f, _ => 1 };
                 var tip = new Vector2(60 - (lift * 12) + (wag * 18), -56 - (lift * 27));
                 b.Curve(47, -56, 48, -58 - (lift * 24), tip.X, tip.Y, L, 3.2f);
@@ -553,7 +528,6 @@ public static partial class RanchPainter
         v.Ellipse(-r * 0.3f, -r * 0.34f, r * 0.36f, r * 0.28f, Vg.Lighten(col, 0.42f));
     }
 
-    /// <summary>Lo que lleva detrás: el arado, la cuba de riego o el remolque.</summary>
     private static void Hitch(Vg v, TractorLook k, Paint p, FarmTool tool, float roll, float t, bool moving, float load, string? crop)
     {
         var level = tool switch { FarmTool.Plow or FarmTool.Sow => k.Plow, FarmTool.Water => k.Tank, FarmTool.Harvest => k.Trailer, _ => 0 };
@@ -597,7 +571,6 @@ public static partial class RanchPainter
 
                 if (tool == FarmTool.Sow)
                 {
-                    // Tolvas con la semilla.
                     foreach (var x in new[] { -16f, 1f, 18f })
                     {
                         h.Poly(new Vector2[] { new(x - 8, -40), new(x + 8, -40), new(x + 4, -22), new(x - 4, -22) }, Vg.Lighten(metal, 0.1f), L, 1.5f);
@@ -636,7 +609,6 @@ public static partial class RanchPainter
 
             default:
             {
-                // Remolque de tablas con la cosecha.
                 var wood = level == 1 ? Vg.Col(176, 132, 92) : level == 2 ? Oak : Vg.Lighten(Oak, 0.18f);
                 if (load > 0)
                 {

@@ -4,10 +4,8 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Algo que ha pasado en la granja y hay que contar.</summary>
 public readonly record struct FarmNews(string Key, string? What = null, int Amount = 0);
 
-/// <summary>La granja: animales, campo grande, silo y tractor.</summary>
 public sealed partial class FarmSim
 {
     private readonly PetSim sim;
@@ -23,9 +21,6 @@ public sealed partial class FarmSim
 
     public Queue<FarmNews> News { get; } = new();
 
-    // ---------------- Abrirla y su nivel ----------------
-
-    /// <summary>Nivel del huerto que hace falta para abrirla.</summary>
     public static int GardenLevel => GardenCatalog.MaxLevel;
 
     public bool Open => Data.Open;
@@ -40,9 +35,6 @@ public sealed partial class FarmSim
             News.Enqueue(new FarmNews("level", null, Level));
     }
 
-    // ---------------- El tiempo ----------------
-
-    /// <summary>Avanza hasta ahora, también lo que ha pasado con el juego cerrado.</summary>
     public void Update(DateTime now, bool raining)
     {
         var d = Data;
@@ -93,7 +85,6 @@ public sealed partial class FarmSim
         CheckSkins();
     }
 
-    /// <summary>Los animales comen del comedero; mientras hay comida van haciendo lo suyo. Si se acaba, esperan: nunca enferman.</summary>
     private void Feeding(float hours)
     {
         var d = Data;
@@ -125,8 +116,6 @@ public sealed partial class FarmSim
             d.Field.Add(new FarmTile());
     }
 
-    // ---------------- El campo ----------------
-
     public int Rows => FarmCatalog.StartRows + Data.RowsBought;
 
     public FarmTile? Tile(int col, int row)
@@ -141,7 +130,6 @@ public sealed partial class FarmSim
 
     public int RipeTiles => Data.Open ? Data.Field.Count(Ripe) : 0;
 
-    /// <summary>¿Hay algo que hacer ahí con esa herramienta? Nunca estropea lo que ya está hecho.</summary>
     public bool Needs(FarmTile t, FarmTool tool) => tool switch
     {
         FarmTool.Plow => t.Ground == FarmGround.Rest,
@@ -151,15 +139,12 @@ public sealed partial class FarmSim
         _ => false,
     };
 
-    /// <summary>Casillas que esperan esa faena.</summary>
     public int Left(FarmTool tool) => Data.Field.Count(t => Needs(t, tool));
 
-    /// <summary>Energía que cuesta cada casilla, a pie o con el tractor.</summary>
     public float EnergyPerTile(bool driving) => driving ? FarmCatalog.EnergyFor(Part("engine")) : FarmCatalog.FootEnergy;
 
     public bool Rested => sim.Pet.Energy >= FarmCatalog.MinEnergy;
 
-    /// <summary>Trabaja una casilla. Devuelve lo que sale: unidades cosechadas (o 1 si es otra faena); 0 si no se puede.</summary>
     public int Work(int col, int row, FarmTool tool, string? seed, bool driving)
     {
         if (Tile(col, row) is not { } t || !Needs(t, tool) || !Rested || sim.Away || sim.Pet.Sleeping)
@@ -188,7 +173,6 @@ public sealed partial class FarmSim
                 Data.TilesHarvested++;
                 (t.Ground, t.Crop, t.Grown, t.Wet) = (FarmGround.Rest, null, 0, false);
 
-                // Los cultivos de más nivel enseñan algo más, y la buena carrocería también; así, llegar al máximo lleva unas semanas.
                 Learn(1 + (rng.NextDouble() < crop.Level * 0.06 ? 1 : 0) + (driving && rng.NextDouble() < Part("body") * 0.1f * (1 + (crop.Level * 0.06f)) ? 1 : 0));
                 break;
         }
@@ -200,7 +184,6 @@ public sealed partial class FarmSim
         return made;
     }
 
-    /// <summary>Espanta un cuervo de lo que está maduro. Paga una nuez los diez primeros del día.</summary>
     public bool Shoo()
     {
         if (Data.CrowsToday >= FarmCatalog.CrowsPaid)
@@ -223,13 +206,10 @@ public sealed partial class FarmSim
         return true;
     }
 
-    // ---------------- Los animales ----------------
-
     public int BeastRoom => FarmCatalog.Barns[Data.Barn].Beasts;
 
     public int TroughRoom => FarmCatalog.Barns[Data.Barn].Trough;
 
-    /// <summary>Horas que aguanta el comedero (nulo si no hay animales).</summary>
     public float? TroughHours => Data.Animals.Count == 0 ? null : Data.Trough * 24 / (Data.Animals.Count * FarmCatalog.FeedPerDay);
 
     public (int Nuts, int Level, int Beasts, int Trough)? NextBarn => Data.Barn + 1 < FarmCatalog.Barns.Length ? FarmCatalog.Barns[Data.Barn + 1] : null;
@@ -257,7 +237,6 @@ public sealed partial class FarmSim
 
     public bool BrushedToday(FarmAnimal a) => a.Brushed == Data.Day;
 
-    /// <summary>Lo acaricia. Solo suma cariño una vez al día.</summary>
     public bool Pet(FarmAnimal a)
     {
         if (PettedToday(a))
@@ -282,7 +261,6 @@ public sealed partial class FarmSim
         return true;
     }
 
-    /// <summary>Recoge lo que tiene listo. Con más cariño, sale de plata u oro más a menudo.</summary>
     public (string Product, CropQuality Quality)? Collect(FarmAnimal a)
     {
         if (!a.Ready || FarmCatalog.Beast(a.Kind) is not { } b)
@@ -301,12 +279,10 @@ public sealed partial class FarmSim
 
     public int ReadyBeasts => Data.Open ? Data.Animals.Count(a => a.Ready) : 0;
 
-    /// <summary>Lo que espera en la granja: cosecha madura (cuenta una vez), animales con algo listo y comedero vacío.</summary>
     public int Waiting => !Data.Open ? 0 : ReadyBeasts + (RipeTiles > 0 ? 1 : 0) + (Hungry ? 1 : 0);
 
     public bool Hungry => Data.Open && Data.Animals.Count > 0 && Data.Trough <= 0;
 
-    /// <summary>Echa al comedero todo lo que cabe.</summary>
     public int FillTrough()
     {
         var n = Math.Min(Data.Feed, (int)MathF.Ceiling(TroughRoom - Data.Trough));
@@ -327,7 +303,6 @@ public sealed partial class FarmSim
         return true;
     }
 
-    /// <summary>El molino hace pienso con lo que haya en el silo.</summary>
     public int Grind(string crop, int n)
     {
         if (FarmCatalog.Crop(crop) is not { } c || !Take(Data.Silo, crop, n))
@@ -336,8 +311,6 @@ public sealed partial class FarmSim
         sim.Touch();
         return c.Feed * n;
     }
-
-    // ---------------- Vender ----------------
 
     public static int GoodPrice(string key)
     {
@@ -386,28 +359,20 @@ public sealed partial class FarmSim
         return true;
     }
 
-    // ---------------- El tractor ----------------
-
     public int Part(string id) => Data.Tractor.GetValueOrDefault(id);
 
-    /// <summary>Arranca cuando se le han arreglado el motor y las ruedas.</summary>
     public bool Drives => Part("engine") > 0 && Part("wheels") > 0;
 
-    /// <summary>Partes arregladas del todo, de 0 a 1.</summary>
     public float Shape => Data.Tractor.Values.Sum() / (float)(FarmCatalog.Parts.Length * FarmCatalog.MaxPart);
 
-    /// <summary>La parte del tractor con la que se hace cada faena.</summary>
     public static string PartFor(FarmTool tool) => tool switch { FarmTool.Water => "tank", FarmTool.Harvest => "trailer", _ => "plow" };
 
-    /// <summary>Surcos que trabaja de una pasada (0: le falta esa parte).</summary>
     public int Width(FarmTool tool) => tool == FarmTool.None ? 0 : Part(PartFor(tool));
 
     public float DriveSpeed => 150 + (45 * Part("engine")) + (15 * Part("wheels"));
 
-    /// <summary>Con malas ruedas, en el campo va más despacio.</summary>
     public float FieldGrip => Part("wheels") switch { >= 3 => 1, 2 => 0.86f, 1 => 0.7f, _ => 0.5f };
 
-    /// <summary>Probabilidad de que una casilla cosechada con el remolque dé dos.</summary>
     public float TrailerLuck => Part("trailer") switch { >= 3 => 0.2f, 2 => 0.1f, _ => 0 };
 
     public ForgeCost PieceCost(TractorPiece p)
@@ -416,7 +381,6 @@ public sealed partial class FarmSim
         return new ForgeCost((int)MathF.Ceiling(p.Nuts * k), p.Shards);
     }
 
-    /// <summary>Mogferro forja una pieza.</summary>
     public bool ForgePiece(string id)
     {
         if (FarmCatalog.Piece(id) is not { } p)
@@ -432,7 +396,6 @@ public sealed partial class FarmSim
         return true;
     }
 
-    /// <summary>Una pieza que aparece en la torre (nulo si la granja no está abierta o no hay suerte).</summary>
     public string? TowerPiece(bool boss, bool first)
     {
         if (!Data.Open)
@@ -451,7 +414,6 @@ public sealed partial class FarmSim
 
     public bool CanFix(string part) => FarmCatalog.Job(part, Part(part)) is { } j && sim.Profile.Nuts >= j.Nuts && j.Needs.All(n => Data.Pieces.GetValueOrDefault(n.Piece) >= n.Count);
 
-    /// <summary>Repara una parte del tractor o la mejora.</summary>
     public bool Fix(string part)
     {
         if (!CanFix(part))
@@ -470,7 +432,6 @@ public sealed partial class FarmSim
         return true;
     }
 
-    /// <summary>Los aspectos que se ganan llegan solos.</summary>
     private void CheckSkins()
     {
         foreach (var s in FarmCatalog.Skins)

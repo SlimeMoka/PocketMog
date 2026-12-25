@@ -9,7 +9,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>La estantería de Mogferro: el género, que cambia cada tres días.</summary>
 public sealed partial class MainWindow
 {
     private const int StockMode = 5;

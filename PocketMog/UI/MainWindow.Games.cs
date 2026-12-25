@@ -13,7 +13,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Pestaña Juegos: los de uno, cada uno en su tarjeta con dibujo, y aparte los que se juegan contra un rival.</summary>
 public sealed partial class MainWindow
 {
     private const int SoloSub = 0;
@@ -29,7 +28,6 @@ public sealed partial class MainWindow
 
     private static string LevelName(GameDifficulty d) => Loc.T("diff." + d.ToString().ToLowerInvariant());
 
-    /// <summary>Tamaño de la escena mientras se juega: ancha, pero dejando sitio a la pantalla de la derecha.</summary>
     private static Vector2 GameSceneSize(float all, float rest, float wide)
     {
         var w = Math.Max(wide, Math.Min(Math.Clamp(all * 0.5f, 300 * S, 660 * S), Math.Max(200 * S, rest - (230 * S))));
@@ -37,7 +35,6 @@ public sealed partial class MainWindow
         return new Vector2(w, Math.Clamp(w / 1.45f, w / 1.82f, Math.Max(w / 1.82f, room)));
     }
 
-    /// <summary>El juego en grande: todo el ancho libre, con la misma proporción de siempre y sin que los botones de debajo se salgan.</summary>
     private static Vector2 BigGameSize(float rest)
     {
         var room = Math.Max(210 * S, ImGui.GetContentRegionAvail().Y - UiKit.GameButtonHeight - (18 * S));
@@ -45,16 +42,12 @@ public sealed partial class MainWindow
         return new Vector2(w, Math.Min(room, w / 1.45f));
     }
 
-    /// <summary>A la izquierda se ve la casa en una pantalla donde manda ella: ahí se puede agrandar. En la tienda y las listas, no, que necesitan el sitio.</summary>
     private bool HomeOnScreen => tab is CareTab or WardrobeTab or HomeTab;
 
-    /// <summary>Con el ancho que hay, la torre puede verse más grande.</summary>
     private bool towerCanGrow;
 
-    /// <summary>Se ha pulsado agrandar y todavía no se ha soltado el ratón: ese clic no es para la escena.</summary>
     private bool bigHeld;
 
-    /// <summary>El botón de agrandar, arriba a la derecha de una escena. Devuelve si el ratón está encima. <paramref name="why"/>: por qué no se puede ahora.</summary>
     private bool BigToggle(Vector2 min, Vector2 size, bool hovered, bool big, string what, string? why, Action flip)
     {
         var r = WorldHud.BigRect(min, size, big);
@@ -70,21 +63,14 @@ public sealed partial class MainWindow
         return over;
     }
 
-    /// <summary>El mismo botón en la fila de debajo de la escena, donde no se pulsa sin querer mientras se juega.</summary>
     private bool BigGameButton(string id, bool big, string what, Vector2 size, bool named) =>
         UiKit.GameButton(id, big ? FontAwesomeIcon.CompressArrowsAlt : FontAwesomeIcon.ExpandArrowsAlt, named ? Loc.T(big ? "garden.small" : "garden.big") : string.Empty, UiKit.PlainColor, size, tip: Loc.T(big ? "big.small_tip" : "big." + what));
 
-    /// <summary>Hasta cuándo espera el segundo clic que confirma la salida, y cuándo se pulsó por última vez fuera del juego.</summary>
     private double exitAsk;
     private double strayClick = -9;
 
-    /// <summary>Hay una partida en marcha en la escena, del tipo que sea.</summary>
     private bool InGame => (games.Active != MinigameKind.None && games.Result == null) || fishing != null || hunting != null || gardenView is { GameActive: true } || towerFight != null || ((concert != null || puzzle != null) && TownOnScreen) || AwayOnScreen;
 
-    /// <summary>
-    /// Mientras se juega, la cabecera, el menú y la pantalla de la derecha quedan tapados: un clic perdido no toca nada.
-    /// Solo responden la escena y los botones que tiene debajo.
-    /// </summary>
     private void LockRest(Vector2 head, Vector2 body, float navWidth, Vector2 min, Vector2 max, bool page = true)
     {
         var shake = Math.Max(0, 0.45f - (float)(Service.Now - strayClick));
@@ -97,7 +83,6 @@ public sealed partial class MainWindow
             strayClick = Service.Now;
     }
 
-    /// <summary>Debajo de la escena: salir (con un segundo clic si la partida sigue) y, al terminar, jugar de nuevo.</summary>
     private void GameButtons(float width)
     {
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + (4 * S));
@@ -179,7 +164,6 @@ public sealed partial class MainWindow
         DrawPartySection();
     }
 
-    /// <summary>Cuántas partidas de hoy pagan el premio entero y lo que cansa cada una.</summary>
     private void GamesToday()
     {
         var played = Sim.GamesToday;
@@ -193,7 +177,6 @@ public sealed partial class MainWindow
         Bars.Progress(1 - (full / (float)PetSim.FullPayGames), new Vector2(ImGui.GetContentRegionAvail().X, 8 * S), Vg.Col(240, 200, 90), Loc.T("bar.pay", PetSim.FullPayGames - full, PetSim.FullPayGames));
     }
 
-    /// <summary>Rejilla de juegos: todas las tarjetas de una fila igual de altas y con los botones a la misma altura.</summary>
     private void GameCards(MinigameKind[] kinds, float minWidth, int max)
     {
         using var grid = Cards("##games" + kinds[0], minWidth, max);
@@ -221,7 +204,6 @@ public sealed partial class MainWindow
         if (ImGui.IsItemVisible())
             GameBanner.Draw(ImGui.GetWindowDrawList(), pos, banner, kind, Service.Look() is { Stage: Stage.Egg } egg ? egg with { Stage = Stage.Baby } : Service.Look(), lit, Time);
 
-        // Nombre y explicación, enteros. Lo que le falte a esta frente a la más larga de su fila se deja en blanco.
         var left = ImGui.GetCursorPosX();
         float TextHeight(MinigameKind k) => ImGui.CalcTextSize(Loc.T(GameKey(k)), false, inner).Y + ImGui.CalcTextSize(Loc.T(GameKey(k) + ".desc"), false, inner).Y;
         using (ImRaii.TextWrapPos(left + inner))
@@ -240,7 +222,6 @@ public sealed partial class MainWindow
             PlayersOff(inner);
     }
 
-    /// <summary>Un botón por dificultad con sus estrellas y su récord debajo (o las victorias, si es contra un rival).</summary>
     private void LevelButtons(MinigameKind kind, float inner)
     {
         var levels = Enum.GetValues<GameDifficulty>();
@@ -306,7 +287,6 @@ public sealed partial class MainWindow
         ImGui.Dummy(new Vector2(inner, h + (3 * S) + line + (versus ? 0 : line + (2 * S))));
     }
 
-    /// <summary>Retar a otro jugador, apagado en esta versión: al pasar el ratón se explica.</summary>
     private static void PlayersOff(float inner)
     {
         using (ImRaii.Disabled())

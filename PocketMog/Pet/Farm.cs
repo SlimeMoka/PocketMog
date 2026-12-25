@@ -4,7 +4,6 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Lo que se está haciendo en el campo.</summary>
 public enum FarmTool
 {
     None,
@@ -16,21 +15,17 @@ public enum FarmTool
 
 public enum FarmGround
 {
-    /// <summary>Rastrojo: hay que ararlo.</summary>
     Rest,
 
-    /// <summary>Arado: listo para sembrar.</summary>
     Plowed,
     Sown,
 }
 
-/// <summary>Un cultivo del campo grande. Va por casillas: cada una da una unidad (dos con suerte y un buen remolque).</summary>
 public sealed record FarmCrop(string Id, int Level, float Hours, int Seed, int Price, int Feed)
 {
     public string NameKey => "farm.c." + Id;
 }
 
-/// <summary>Un animal: lo que cuesta, lo que da y cada cuántas horas.</summary>
 public sealed record FarmBeast(string Id, int Level, int Price, string Product, float Hours, int Value)
 {
     public string NameKey => "farm.a." + Id;
@@ -38,16 +33,13 @@ public sealed record FarmBeast(string Id, int Level, int Price, string Product, 
     public string ProductKey => "farm.p." + Product;
 }
 
-/// <summary>Una pieza para el tractor: se forja con esquirlas o sale en la torre.</summary>
 public sealed record TractorPiece(string Id, int Shards, int Nuts)
 {
     public string NameKey => "farm.piece." + Id;
 }
 
-/// <summary>Lo que pide un arreglo: nueces y piezas.</summary>
 public sealed record TractorJob(int Nuts, (string Piece, int Count)[] Needs);
 
-/// <summary>Un aspecto del tractor. Sin precio ni meta: el de siempre.</summary>
 public sealed record TractorSkin(string Id, int Nuts, int Stamps, Func<PetSim, (long Current, long Goal)>? Win)
 {
     public string NameKey => "farm.skin." + Id;
@@ -63,18 +55,14 @@ public static class FarmCatalog
     public const int MaxRows = 6;
     public const int StartRows = 3;
 
-    /// <summary>Energía por casilla trabajando a pie y con cada motor.</summary>
     public const float FootEnergy = 0.4f;
     private static readonly float[] EngineEnergy = { 0.3f, 0.2f, 0.14f, 0.09f };
 
-    /// <summary>Con menos energía que esto no trabaja.</summary>
     public const float MinEnergy = 5;
 
-    /// <summary>Lo que come cada animal al día, en raciones.</summary>
     public const float FeedPerDay = 2;
     public const int FeedPrice = 3;
 
-    /// <summary>Un cultivo sin regar crece a la mitad.</summary>
     public const float DryGrowth = 0.5f;
     public const int CrowsPaid = 10;
     public const int MaxLevel = 10;
@@ -106,10 +94,8 @@ public static class FarmCatalog
         new("korpokkur", 8, 1500, "clover", 16, 78),
     };
 
-    /// <summary>Animales que caben y raciones que caben en el comedero, según el granero.</summary>
     public static readonly (int Nuts, int Level, int Beasts, int Trough)[] Barns = { (0, 1, 4, 16), (600, 3, 6, 24), (1500, 5, 8, 32), (3000, 8, 10, 40) };
 
-    /// <summary>Franjas de más del campo: precio y nivel.</summary>
     public static readonly (int Nuts, int Level)[] Rows = { (500, 3), (1100, 5), (2000, 7) };
 
     public static readonly TractorPiece[] Pieces =
@@ -158,14 +144,12 @@ public static class FarmCatalog
 
     public static TractorSkin Skin(string? id) => Skins.FirstOrDefault(s => s.Id == id) ?? Skins[0];
 
-    /// <summary>Lo que pide pasar esa parte del nivel <paramref name="level"/> al siguiente (nulo: ya está al máximo).</summary>
     public static TractorJob? Job(string part, int level) => level < MaxPart ? Jobs[part][level] : null;
 
     public static float EnergyFor(int engine) => EngineEnergy[Math.Clamp(engine, 0, MaxPart)];
 
     public static int LevelFor(int xp) => LevelXp.Count(x => xp >= x);
 
-    /// <summary>Experiencia del nivel y del siguiente (iguales al máximo).</summary>
     public static (int From, int To) LevelRange(int level) => level >= MaxLevel ? (LevelXp[^1], LevelXp[^1]) : (LevelXp[level - 1], LevelXp[level]);
 
     public static string ProductKey(string product, CropQuality q) => product + "|" + (int)q;
@@ -177,14 +161,12 @@ public static class FarmCatalog
     }
 }
 
-/// <summary>Una casilla del campo.</summary>
 public sealed class FarmTile
 {
     public FarmGround Ground { get; set; }
 
     public string? Crop { get; set; }
 
-    /// <summary>Horas crecidas.</summary>
     public float Grown { get; set; }
 
     public bool Wet { get; set; }
@@ -198,27 +180,21 @@ public sealed class FarmAnimal
 
     public string Name { get; set; } = string.Empty;
 
-    /// <summary>Cariño, de 0 a 100: con más, su producto sale mejor.</summary>
     public float Love { get; set; } = 10;
 
-    /// <summary>Horas que lleva preparando lo suyo.</summary>
     public float Made { get; set; }
 
     public bool Ready { get; set; }
 
-    /// <summary>Días en que se le acarició y se le cepilló por última vez.</summary>
     public string? Petted { get; set; }
 
     public string? Brushed { get; set; }
 
-    /// <summary>Último día en que se comió una manzana de premio.</summary>
     public string? Treated { get; set; }
 }
 
-/// <summary>Todo lo de la granja que se guarda.</summary>
 public sealed class FarmData
 {
-    /// <summary>Ya se ha abierto (al llegar el huerto al máximo).</summary>
     public bool Open { get; set; }
 
     public int Xp { get; set; }
@@ -235,17 +211,14 @@ public sealed class FarmData
 
     public int Barn { get; set; }
 
-    /// <summary>Raciones que quedan en el comedero y las guardadas.</summary>
     public float Trough { get; set; } = 6;
 
     public int Feed { get; set; }
 
-    /// <summary>Cosecha guardada en el silo y lo que dan los animales («egg|1»: con su calidad).</summary>
     public Dictionary<string, int> Silo { get; set; } = new();
 
     public Dictionary<string, int> Goods { get; set; } = new();
 
-    /// <summary>Piezas para el tractor, nivel de cada parte y aspectos que tiene.</summary>
     public Dictionary<string, int> Pieces { get; set; } = new();
 
     public Dictionary<string, int> Tractor { get; set; } = new();
@@ -254,7 +227,6 @@ public sealed class FarmData
 
     public string Skin { get; set; } = "old";
 
-    /// <summary>Dónde se quedaron el moogle y el tractor.</summary>
     public float X { get; set; } = 130;
 
     public float Y { get; set; } = 352;
@@ -263,29 +235,24 @@ public sealed class FarmData
 
     public float TractorY { get; set; } = 348;
 
-    /// <summary>Lo último que se sembró.</summary>
     public string Seed { get; set; } = "wheat";
 
     public string? Day { get; set; }
 
     public int CrowsToday { get; set; }
 
-    /// <summary>Tirones a la manivela antes de que el tractor arrancara.</summary>
     public int Cranks { get; set; }
 
-    /// <summary>Manzanas guardadas para los animales, y árboles sacudidos hoy.</summary>
     public int Apples { get; set; } = 2;
 
     public HashSet<int> Shaken { get; set; } = new();
 
-    /// <summary>Lo hecho hoy, encargos cumplidos hoy y animales que había al empezar el día.</summary>
     public Dictionary<string, int> Did { get; set; } = new();
 
     public HashSet<string> TasksToday { get; set; } = new();
 
     public int TaskBeasts { get; set; } = 1;
 
-    /// <summary>El encargo que hoy sustituye al del campo, si no quedaba nada que trabajar.</summary>
     public string? TaskSwap { get; set; }
 
     public bool MillDone { get; set; }
@@ -296,10 +263,8 @@ public sealed class FarmData
 
     public bool SkipDone { get; set; }
 
-    /// <summary>Sombrero del espantapájaros.</summary>
     public int ScareHat { get; set; }
 
-    // Totales.
     public int TilesHarvested { get; set; }
 
     public Dictionary<string, int> Harvested { get; set; } = new();
@@ -316,7 +281,6 @@ public sealed class FarmData
 
     public int TasksDone { get; set; }
 
-    /// <summary>Lo recogido hoy paseando y en total.</summary>
     public HashSet<int> Foraged { get; set; } = new();
 
     public int ForageTotal { get; set; }

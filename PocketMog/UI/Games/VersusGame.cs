@@ -7,13 +7,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Lo común de los juegos por turnos contra un rival. Las reglas de cada uno viven en su propia clase (la «partida»), que solo entiende
-/// de bandos y jugadas: así da igual que las del otro lado las decida un bot u otra persona.
-/// </summary>
 internal abstract class VersusGame : SoloGame
 {
-    /// <summary>Los dos bandos de una partida.</summary>
     public const int Me = 0, Foe = 1;
 
     private readonly float[] mood = new float[2];
@@ -28,7 +23,6 @@ internal abstract class VersusGame : SoloGame
 
     protected float Clock { get; private set; }
 
-    /// <summary>Letrero grande del centro y lo que le queda.</summary>
     private (string Text, uint Col, float Left, float Y) banner = (string.Empty, 0, 0, 150);
 
     protected static uint SideColor(int side) => side == Me ? Vg.Col(232, 92, 92) : Vg.Col(86, 142, 226);
@@ -53,7 +47,6 @@ internal abstract class VersusGame : SoloGame
             GameFx.DrawBanner(v, new Vector2(W / 2, banner.Y), banner.Text, Vg.WithAlpha(banner.Col, Math.Min(1, banner.Left * 4)));
     }
 
-    /// <summary>El final: quién gana, los puntos y lo que da.</summary>
     protected void Finish(int mine, int his, float win, string score)
     {
         var won = mine > his;
@@ -70,7 +63,6 @@ internal abstract class VersusGame : SoloGame
             Flags.Add(id);
     }
 
-    /// <summary>Uno de los dos moogles: celebra, se chafa, piensa cuando le toca o espera.</summary>
     protected MogPose Pose(int side, bool turn, float t)
     {
         MogPose p;
@@ -82,7 +74,6 @@ internal abstract class VersusGame : SoloGame
             p = GameArt.Idle(t, side * 2);
         if (Outcome == null && mood[side] <= 0 && turn)
         {
-            // Al que le toca se rasca la barbilla.
             p.ReachR = 1;
             p.HandR = new Vector2(11, -42 + MathF.Sin(t * 5));
             p.HeadTilt = 0.08f;
@@ -94,7 +85,6 @@ internal abstract class VersusGame : SoloGame
 
     protected MogLook Looks(int side) => side == Me ? H.Look : Rival.Profile.Look;
 
-    /// <summary>Flechita que salta sobre quien juega ahora.</summary>
     protected static void TurnArrow(Vg v, float x, float y, float t)
     {
         y += MathF.Sin(t * 5) * 3;
@@ -103,7 +93,6 @@ internal abstract class VersusGame : SoloGame
 
     protected static bool In(Vector2 m, Vector2 at, Vector2 half) => MathF.Abs(m.X - at.X) <= half.X && MathF.Abs(m.Y - at.Y) <= half.Y;
 
-    /// <summary>Botón dentro de la escena.</summary>
     protected void Button(Vg v, Vector2 at, Vector2 half, string text, uint col, bool can, float size = 13)
     {
         var hot = can && In(Mouse, at, half);
@@ -117,10 +106,6 @@ internal abstract class VersusGame : SoloGame
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
     }
 
-    /// <summary>
-    /// Texto centrado que se parte en líneas si no cabe (medidas de la escena). Con <paramref name="one"/> se queda en una línea y se encoge.
-    /// Nunca baja de un tamaño que se pueda leer.
-    /// </summary>
     protected static void Center(Vg v, string text, float x, float y, float size, float wide, uint col, bool one = false, uint edge = 0)
     {
         var px = Math.Max(size * v.Scale, ImGui.GetFontSize() * 0.74f);
@@ -159,7 +144,6 @@ internal abstract class VersusGame : SoloGame
         }
     }
 
-    /// <summary>Interrogación en la esquina: al pasar el ratón recuerda las reglas.</summary>
     protected void Rules(Vg v, string key)
     {
         var at = new Vector2(W - 13, H.Low + 9);
@@ -171,7 +155,6 @@ internal abstract class VersusGame : SoloGame
             UiKit.WrapTip(T("versus.rules") + "\n" + T(key));
     }
 
-    /// <summary>Un número o una letra, centrado y con borde.</summary>
     protected static void Digit(Vg v, string text, float x, float y, float size, uint col, uint edge)
     {
         var px = Math.Max(size * v.Scale, ImGui.GetFontSize() * 0.6f);

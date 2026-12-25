@@ -7,10 +7,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Trufas a la vista: el cerdito cava donde le digas y cada hoyo vacío enseña cuántas trufas hay alrededor. Hay que encontrarlas todas
-/// antes de quedarse sin palas; con el clic derecho olfatea un sitio sin cavar. Son tres claros, cada uno más difícil.
-/// </summary>
 internal sealed class TruffleGame : SoloGame
 {
     private const int Clearings = 3;
@@ -56,7 +52,6 @@ internal sealed class TruffleGame : SoloGame
         public What What;
         public bool Open;
 
-        /// <summary>Trufas alrededor (contando la propia, si se ha olfateado).</summary>
         public int Near;
         public bool Smelt;
         public float Age;
@@ -75,7 +70,6 @@ internal sealed class TruffleGame : SoloGame
 
     private float Bottom => H.Low - 10;
 
-    /// <summary>Lo que ve un jugador, para las pruebas: casillas (abierta, número o -1), columnas, palas y olfateos.</summary>
     public (int Cols, int Rows, int Digs, int Sniffs, bool Ready) Look => (cols, rows, digs, sniffs, target < 0 && end <= 0 && dig <= 0);
 
     public (bool Open, bool Smelt, int Near, bool Truffle) Seen(int i) => (cells[i].Open, cells[i].Smelt, cells[i].Near, cells[i].Open && cells[i].What is What.Truffle or What.White);
@@ -110,7 +104,6 @@ internal sealed class TruffleGame : SoloGame
         for (var i = 0; i < cells.Length; i++)
             cells[i].Near = Count(i);
 
-        // Para empezar con algo, un hoyo ya abierto cerca del centro.
         var best = -1;
         for (var i = 0; i < cells.Length; i++)
         {
@@ -185,7 +178,6 @@ internal sealed class TruffleGame : SoloGame
             return;
         }
 
-        // Se puede cambiar de idea mientras el cerdito va de camino.
         if (hover >= 0 && !cells[hover].Open)
         {
             if (input.Click)
@@ -261,7 +253,6 @@ internal sealed class TruffleGame : SoloGame
                 Fx.Ring(at, 36, Vg.Col(255, 232, 150));
                 Fx.Say(at + new Vector2(0, -16), "+" + points, c.What == What.White ? Vg.Col(255, 236, 160) : Vg.Col(255, 246, 220), c.What == What.White ? 1.5f : 1.2f);
 
-                // Acertar devuelve la pala.
                 digs++;
                 H.Note(Math.Min(7, found % 8));
                 break;
@@ -304,7 +295,6 @@ internal sealed class TruffleGame : SoloGame
         }
     }
 
-    /// <summary>Un hoyo sin olor abre también los de alrededor: ahí no hay nada.</summary>
     private void Spread(int from)
     {
         var open = new Queue<int>();
@@ -348,8 +338,6 @@ internal sealed class TruffleGame : SoloGame
         parts.Add(new HudPart(null, T("truffle.board", board, Clearings)));
     }
 
-    // ---------------- Dibujo ----------------
-
     public override void Draw(Vg v, float t)
     {
         Woods(v, W, TopY - 4, t);
@@ -357,7 +345,6 @@ internal sealed class TruffleGame : SoloGame
         {
             Patch(v, i, t);
 
-            // El cerdito va entre las filas, por delante de la suya.
             if (i % cols == cols - 1 && (int)Math.Clamp((pig.Y - TopY) / Tall, 0, rows - 1) == i / cols)
                 Pig(v, t);
         }
@@ -376,7 +363,6 @@ internal sealed class TruffleGame : SoloGame
     {
         GameArt.Grad(v, -12, -12, w + 12, y + 6, Vg.Col(92, 156, 150), Vg.Col(206, 232, 178));
 
-        // Tres hileras de árboles que se pierden en la niebla.
         for (var row = 0; row < 3; row++)
         {
             var n = 11 - (row * 2);
@@ -389,7 +375,6 @@ internal sealed class TruffleGame : SoloGame
             GameArt.Grad(v, -12, y - 34 + (row * 8), w + 12, y + 4, Vg.Col(214, 238, 200, 0), Vg.Col(214, 238, 200, 84));
         }
 
-        // Rayos de sol entre las copas.
         for (var i = 0; i < 4; i++)
         {
             var x = w * (0.16f + (i * 0.23f));
@@ -410,11 +395,9 @@ internal sealed class TruffleGame : SoloGame
                 GameArt.Tuft(v, x, gy, 6 + (d * 6), i % 2 == 0 ? Vg.Col(72, 134, 80) : Vg.Col(104, 164, 84), t);
         }
 
-        // Dos robles a los lados, con sus raíces y un búho.
         Oak(v.At(new Vector2(4, y + 34)), t, 1);
         Oak(v.At(new Vector2(w - 2, y + 26)), t, -1);
 
-        // Motas de luz.
         for (var i = 0; i < 12; i++)
         {
             var (x, q) = ((FarmStage.Hash(i, 41) * w) + (MathF.Sin(t + i) * 9), ((t * 0.06f) + FarmStage.Hash(i, 42)) % 1);
@@ -470,7 +453,6 @@ internal sealed class TruffleGame : SoloGame
         var lit = hover == i && !c.Open && end <= 0;
         if (!c.Open)
         {
-            // Un rodal de tierra con hojarasca, distinto en cada sitio.
             var earth = Vg.Col(176, 128, 88);
             var k = lit ? 1.05f : 1;
             m.Ellipse(0, 2.4f, hw * k, hh * k, Vg.Col(40, 70, 40, 90));
@@ -501,7 +483,6 @@ internal sealed class TruffleGame : SoloGame
             return;
         }
 
-        // El hoyo, con su reborde de tierra removida.
         var soil = Vg.Col(150, 104, 72);
         var grow = Math.Min(1, 0.5f + (c.Age * 4));
         for (var q = 0; q < 11; q++)
@@ -537,7 +518,6 @@ internal sealed class TruffleGame : SoloGame
             return;
         }
 
-        // La blanca, la más buscada.
         var col = Vg.Col(250, 232, 196);
         bob.Fan(Vector2.Zero, Craft.Soft(new(-15, 1), new(-13, -10), new(-3, -15), new(9, -13), new(16, -3), new(13, 9), new(2, 14), new(-11, 11)), col, Craft.L, 1.8f);
         foreach (var (x, y, r) in new[] { (-6f, -4f, 3f), (5f, -6f, 2.6f), (8f, 4f, 3f), (-3f, 6f, 2.6f), (-10f, 4f, 2f) })
@@ -546,7 +526,6 @@ internal sealed class TruffleGame : SoloGame
         bob.Star(11, -12, 5 + MathF.Sin(t * 5), Vg.Col(255, 248, 200), t);
     }
 
-    /// <summary>La chapita con el número de trufas que huelen cerca.</summary>
     private static void Badge(Vg v, int n, bool smelt)
     {
         if (n == 0 && !smelt)
@@ -603,7 +582,6 @@ internal sealed class TruffleGame : SoloGame
         m.Stretch *= new Vector2(pigFace, 1);
         RanchPainter.Beast(m, "boar", new BeastPose(pigStep, walking, busy, false, false, 0, cheer > 0), t, 0);
 
-        // Un pañuelo de buscador y su lámpara.
         m.Curve(7, -26, 11, -12, 19, -13, Craft.L, 6.4f);
         m.Curve(7, -26, 11, -12, 19, -13, Vg.Col(92, 160, 220), 4);
         m.Tri(9, -17, 17, -13, 9, -7, Vg.Col(92, 160, 220), Craft.L, 1.4f);
@@ -627,7 +605,6 @@ internal sealed class TruffleGame : SoloGame
 
     private void Basket(Vg v, float t)
     {
-        // Tu moogle, con el cesto donde van cayendo.
         var x = W - 46;
         var y = Math.Min(292, H.Low - 14);
         GameArt.Mog(v, x, y, 0.86f, H.Look, glum > 0 ? GameArt.Glum(t) : cheer > 0 ? GameArt.Cheer(t) : GameArt.Idle(t), t, true);
@@ -650,7 +627,6 @@ internal sealed class TruffleGame : SoloGame
             m.Circle(dx, dy, 1.1f, Craft.White);
     }
 
-    /// <summary>La escena de su tarjeta.</summary>
     public static void Banner(Vg v, float w, MogLook look, bool lit, float t)
     {
         GameArt.Grad(v, 0, 0, w, 60, Vg.Col(98, 164, 152), Vg.Col(204, 232, 178));

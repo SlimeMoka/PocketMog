@@ -4,7 +4,6 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>A qué hora crece mejor una planta.</summary>
 public enum CropLight
 {
     Any,
@@ -12,7 +11,6 @@ public enum CropLight
     Night,
 }
 
-/// <summary>Cómo se dibuja la planta.</summary>
 public enum CropShape
 {
     Root,
@@ -24,10 +22,6 @@ public enum CropShape
     Bulb,
 }
 
-/// <summary>
-/// Un cultivo. Los tiempos son horas reales.
-/// <paramref name="Regrow"/>: cuántas cosechas da (1 = se acaba al cosechar); tras la primera vuelve a dar fruto en <paramref name="RegrowHours"/>.
-/// </summary>
 public sealed record CropDef(
     string Id,
     int Level,
@@ -44,20 +38,15 @@ public sealed record CropDef(
 {
     public string NameKey => "crop." + Id;
 
-    /// <summary>El arbusto de nueces kupo da nueces para la despensa en vez de algo que vender.</summary>
     public bool GivesNuts => Id == "kupo_bush";
 
-    /// <summary>Semilla rara: solo sale en las aventuras (no se vende en la tienda). La semilla se puede vender cara o plantar.</summary>
     public bool Rare { get; init; }
 
-    /// <summary>Efecto de aventura (48 h) que da comerse la cosecha de una semilla rara.</summary>
     public SkillEffect? Buff { get; init; }
 
-    /// <summary>Cultivo de temporada: sus semillas solo se venden en esa estación, y entonces crece más deprisa.</summary>
     public Season? Season { get; init; }
 }
 
-/// <summary>Calidad de una cosecha (se vende más cara).</summary>
 public enum CropQuality
 {
     Normal,
@@ -65,7 +54,6 @@ public enum CropQuality
     Gold,
 }
 
-/// <summary>Hueco del huerto donde va un adorno (uno por hueco).</summary>
 public enum GardenSlot
 {
     Fence,
@@ -75,57 +63,38 @@ public enum GardenSlot
     Scarecrow,
     Lights,
 
-    /// <summary>Rincón del fondo a la derecha: estatuas, gnomos, relojes de sol.</summary>
     Corner,
 
-    /// <summary>Macetas delante del huerto.</summary>
     Pots,
 
-    /// <summary>La abonera: va haciendo abono sola.</summary>
     Compost,
 
-    /// <summary>Los huecos de árbol frutal (no son adornos: se plantan en la pestaña Árboles).</summary>
     Orchard,
 
-    /// <summary>Las colmenas (tampoco son adornos: se compran en Cultivar).</summary>
     Hive,
 
-    /// <summary>El rincón del pícnic, que está siempre y se puede mover.</summary>
     Picnic,
 }
 
-/// <summary>
-/// Árbol frutal: tarda <paramref name="GrowHours"/> en crecer y luego da <paramref name="Fruits"/> frutas de <paramref name="Fruit"/>
-/// cada <paramref name="FruitHours"/>, para siempre (guarda hasta <paramref name="Cap"/> tandas). Cada tanda puede traer semillas.
-/// </summary>
 public sealed record TreeDef(string Id, string Fruit, float GrowHours, float FruitHours, int Fruits, int Cap, float SeedChance);
 
-/// <summary>Un hueco de árbol del huerto.</summary>
 public sealed class OrchardTree
 {
-    /// <summary>El árbol plantado (null: hueco libre).</summary>
     public string? Tree { get; set; }
 
-    /// <summary>Horas que lleva creciendo.</summary>
     public float Grown { get; set; }
 
-    /// <summary>Horas hacia la siguiente tanda de fruta (ya crecido).</summary>
     public float FruitHours { get; set; }
 
-    /// <summary>Tandas de fruta listas para recoger.</summary>
     public int Ready { get; set; }
 
-    /// <summary>Veces que se ha recogido fruta de este árbol.</summary>
     public int Harvests { get; set; }
 }
 
-/// <summary>Abonera: cada cuántas horas hace un saco de abono y cuántos guarda como mucho.</summary>
 public readonly record struct CompostDef(float Hours, int Cap);
 
-/// <summary>Los cultivos de Eorzea del huerto, los niveles y las parcelas.</summary>
 public static class GardenCatalog
 {
-    /// <summary>Las frutas que caen al sacudir el árbol (las que se ven en la escena son estas, y el premio sale de ellas).</summary>
     public static readonly string[] ShakeFruits = { "mirror_apple", "sun_lemon", "la_noscean_orange", "pixie_plum", "starlight_cherry", "ruby_tomato" };
 
     public const int MaxPlots = 12;
@@ -149,7 +118,6 @@ public static class GardenCatalog
         new("mandrake", 9, 60, 190, 18f, 10f, 1, 0, CropLight.Night, 1.5f, CropShape.Mandrake, 0.25f),
         new("thavnairian_onion", 10, 80, 250, 24f, 12f, 1, 0, CropLight.Any, 1.3f, CropShape.Bulb, 0.82f),
 
-        // Semillas nuevas: algunas para los primeros niveles y dos para los niveles 11 y 12.
         new("garlean_garlic", 2, 12, 30, 2.5f, 7f, 1, 0, CropLight.Any, 0.6f, CropShape.Bulb, 0.1f),
         new("honey_strawberry", 3, 22, 14, 4.5f, 5f, 3, 2.5f, CropLight.Day, 1.2f, CropShape.Bush, 0.98f),
         new("frost_turnip", 4, 26, 70, 6f, 8f, 1, 0, CropLight.Night, 0.8f, CropShape.Root, 0.6f),
@@ -160,7 +128,6 @@ public static class GardenCatalog
         new("allagan_melon", 11, 95, 320, 26f, 12f, 1, 0, CropLight.Night, 1.4f, CropShape.Vine, 0.5f),
         new("starlight_cherry", 12, 110, 52, 20f, 10f, 5, 7f, CropLight.Night, 1.2f, CropShape.Tree, 0.95f),
 
-        // De temporada: las semillas solo se venden en su estación (y en ella crecen un 20 % más deprisa).
         new("sakura_radish", 2, 14, 36, 2.5f, 6f, 1, 0, CropLight.Any, 0.8f, CropShape.Root, 0.93f) { Season = Pet.Season.Spring },
         new("spring_peas", 4, 24, 16, 5f, 6f, 3, 3f, CropLight.Day, 1f, CropShape.Vine, 0.3f) { Season = Pet.Season.Spring },
         new("sun_corn", 3, 20, 54, 4.5f, 5f, 1, 0, CropLight.Day, 1f, CropShape.Bush, 0.15f) { Season = Pet.Season.Summer },
@@ -170,7 +137,6 @@ public static class GardenCatalog
         new("snow_cabbage", 3, 18, 48, 4f, 8f, 1, 0, CropLight.Any, 0.7f, CropShape.Leafy, 0.55f) { Season = Pet.Season.Winter },
         new("winter_beet", 5, 30, 88, 7f, 9f, 1, 0, CropLight.Night, 0.8f, CropShape.Root, 0.97f) { Season = Pet.Season.Winter },
 
-        // Semillas raras de aventura: SeedPrice es lo que te dan por vender la semilla.
         new("moon_berry", 1, 260, 380, 16f, 8f, 1, 0, CropLight.Night, 1.2f, CropShape.Bush, 0.62f) { Rare = true, Buff = SkillEffect.Xp },
         new("star_shroom", 1, 280, 400, 18f, 8f, 1, 0, CropLight.Night, 1.3f, CropShape.Mandrake, 0.13f) { Rare = true, Buff = SkillEffect.Heal },
         new("cloud_melon", 1, 300, 430, 18f, 7f, 1, 0, CropLight.Day, 1.2f, CropShape.Vine, 0.45f) { Rare = true, Buff = SkillEffect.Stamina },
@@ -179,7 +145,6 @@ public static class GardenCatalog
         new("dragon_pepper", 1, 420, 600, 24f, 10f, 1, 0, CropLight.Day, 1.5f, CropShape.Vine, 0.0f) { Rare = true, Buff = SkillEffect.Win },
     };
 
-    /// <summary>Lo que va en la cesta sin ser un cultivo: la miel de las colmenas.</summary>
     private static readonly CropDef[] Gathered =
     {
         new(HiveCatalog.Honey, 6, 0, 22, 8, 0, 1, 0, CropLight.Any, 0, CropShape.Bush, 0.11f),
@@ -187,10 +152,8 @@ public static class GardenCatalog
 
     private static readonly Dictionary<string, CropDef> ById = Crops.Concat(Gathered).ToDictionary(c => c.Id);
 
-    /// <summary>Experiencia acumulada que hace falta para cada nivel (índice = nivel - 1).</summary>
     private static readonly int[] LevelXp = { 0, 40, 120, 250, 450, 720, 1080, 1550, 2150, 2900, 3800, 4900 };
 
-    /// <summary>Lo que hace cada abonera (las demás cosas del hueco no hacen abono).</summary>
     public static CompostDef? Compost(string? id) => id switch
     {
         "gdec_compost" => new CompostDef(6, 3),
@@ -199,7 +162,6 @@ public static class GardenCatalog
         _ => null,
     };
 
-    /// <summary>Plagas como mucho por parcela.</summary>
     public const int MaxPests = 4;
 
     public static int MaxLevel => LevelXp.Length;
@@ -218,14 +180,11 @@ public static class GardenCatalog
         return level;
     }
 
-    /// <summary>Experiencia del nivel actual y del siguiente (para la barra). Al máximo, los dos iguales.</summary>
     public static (int From, int To) LevelRange(int level)
         => level >= MaxLevel ? (LevelXp[^1], LevelXp[^1]) : (LevelXp[level - 1], LevelXp[level]);
 
-    /// <summary>Parcelas abiertas: 4 al principio y una más por nivel, hasta 12.</summary>
     public static int PlotsFor(int level) => Math.Min(MaxPlots, 3 + level);
 
-    /// <summary>Nivel que hace falta para abrir la parcela <paramref name="index"/> (desde 0).</summary>
     public static int LevelForPlot(int index) => Math.Max(1, index - 2);
 
     public static float SellMultiplier(CropQuality q) => q switch
@@ -237,19 +196,12 @@ public static class GardenCatalog
 
     public static string BasketKey(string crop, CropQuality q) => $"{crop}|{(int)q}";
 
-    /// <summary>Huecos para árboles frutales, con el huerto al máximo.</summary>
     public const int OrchardSlots = 6;
 
-    /// <summary>Huecos de árbol abiertos: dos al principio y uno más en los niveles 3, 6, 9 y 12.</summary>
     public static int TreesFor(int level) => Math.Min(OrchardSlots, 2 + (level / 3));
 
-    /// <summary>Nivel que hace falta para abrir el hueco de árbol <paramref name="index"/> (desde 0).</summary>
     public static int LevelForTree(int index) => index < 2 ? 1 : (index - 1) * 3;
 
-    /// <summary>
-    /// Los 10 árboles frutales. Tres se compran; los demás se ganan con logros o los trae el moogle de aventura
-    /// (ver los objetos «tree_*» de <see cref="Catalog.GardenTrees"/>). Los de fruta rara crecen más despacio y dan menos.
-    /// </summary>
     public static readonly TreeDef[] Trees =
     {
         new("tree_lemon", "sun_lemon", 30, 8, 1, 3, 0.5f),
@@ -273,16 +225,12 @@ public static class GardenCatalog
     }
 }
 
-/// <summary>Una parcela del huerto.</summary>
 public sealed class PlotData
 {
-    /// <summary>Lo plantado (null = tierra vacía).</summary>
     public string? Crop { get; set; }
 
-    /// <summary>Horas de crecimiento acumuladas desde que se plantó (o desde la última cosecha).</summary>
     public float Growth { get; set; }
 
-    /// <summary>Agua en la tierra (1 = recién regada, 0 = seca).</summary>
     public float Water { get; set; }
 
     public float Health { get; set; } = 100;
@@ -293,128 +241,91 @@ public sealed class PlotData
 
     public bool Fertilized { get; set; }
 
-    /// <summary>Qué abono lleva (nulo: el de siempre).</summary>
     public string? Feed { get; set; }
 
-    /// <summary>Cosechas ya dadas (para las que vuelven a dar fruto).</summary>
     public int Harvests { get; set; }
 
-    /// <summary>Horas que lleva madura sin cosechar.</summary>
     public float RipeHours { get; set; }
 
-    /// <summary>Horas pasadas sin agua y enferma en esta tanda (bajan la calidad).</summary>
     public float DryHours { get; set; }
 
     public float SickHours { get; set; }
 
-    /// <summary>Le ha llovido mientras crecía.</summary>
     public bool Rained { get; set; }
 
-    /// <summary>Bichos comiéndose la planta (0 = ninguno). Frenan el crecimiento, le quitan salud y bajan la calidad.</summary>
     public int Pests { get; set; }
 
-    /// <summary>Horas con plaga en esta tanda (bajan la calidad).</summary>
     public float PestHours { get; set; }
 
-    /// <summary>El Paissa la regó de urgencia en esta tanda: se ha salvado, pero su cosecha sale normal (ni plata ni oro).</summary>
     public bool ButlerSaved { get; set; }
 
     public bool Empty => Crop == null;
 }
 
-/// <summary>Todo lo del huerto que se guarda.</summary>
 public sealed partial class GardenData
 {
     public List<PlotData> Plots { get; set; } = new();
 
-    /// <summary>Los huecos de árbol frutal (abiertos y por abrir).</summary>
     public List<OrchardTree> Orchard { get; set; } = new();
 
-    /// <summary>Veces que se ha recogido fruta de los árboles, frutas en total y semillas que han dado.</summary>
     public int OrchardHarvests { get; set; }
 
     public int OrchardFruits { get; set; }
 
     public int OrchardSeeds { get; set; }
 
-    /// <summary>Tipos de árbol que se han plantado alguna vez.</summary>
     public HashSet<string> TreesPlanted { get; set; } = new();
 
-    /// <summary>Frutas cogidas en Sacude el árbol (en total y doradas).</summary>
     public int TreeCaught { get; set; }
 
     public int TreeGolden { get; set; }
 
-    /// <summary>
-    /// El mayordomo Paissa trabaja en el huerto: recoge solo lo que madura y riega de urgencia las plantas
-    /// que se están muriendo de sed (no planta ni abona).
-    /// </summary>
     public bool Butler { get; set; }
 
-    /// <summary>Plantas que el Paissa ha salvado de secarse, en total.</summary>
     public int ButlerWaterings { get; set; }
 
-    /// <summary>Plantas que salvó la última vez con el juego cerrado (para contarlo al volver).</summary>
     public int ButlerWaterAway { get; set; }
 
-    /// <summary>Mejoras del Paissa compradas (0 a 3): zapatillas, lupa y regadera grande, en ese orden.</summary>
     public int ButlerLevel { get; set; }
 
-    /// <summary>Aspecto que lleva el Paissa (nulo: el de siempre).</summary>
     public string? ButlerSkin { get; set; }
 
-    /// <summary>Parcelas que el Paissa ha limpiado de bichos (con la lupa), en total.</summary>
     public int ButlerCleanings { get; set; }
 
-    /// <summary>Cosechas que ha recogido el Paissa en total.</summary>
     public int ButlerHarvests { get; set; }
 
-    /// <summary>Cosechas que recogió la última vez con el juego cerrado (para contarlo al volver).</summary>
     public int ButlerAway { get; set; }
 
-    /// <summary>Semillas guardadas: cultivo → unidades.</summary>
     public Dictionary<string, int> Seeds { get; set; } = new() { ["coerthas_carrot"] = 3, ["popoto"] = 2 };
 
-    /// <summary>Cosecha en la cesta: "cultivo|calidad" → unidades.</summary>
     public Dictionary<string, int> Basket { get; set; } = new();
 
-    /// <summary>Adorno puesto en cada hueco del huerto.</summary>
     public Dictionary<GardenSlot, string> Decor { get; set; } = new() { [GardenSlot.Fence] = "gdec_fence_wood", [GardenSlot.Path] = "gdec_path_dirt" };
 
-    /// <summary>
-    /// Los adornos puestos que dan su bono: los elige el jugador, como mucho tres.
-    /// Null en partidas de antes: entonces cuentan los que ya estaban puestos con bono.
-    /// </summary>
     public List<string>? Boosted { get; set; }
 
     public int Fertilizer { get; set; } = 2;
 
-    /// <summary>Sacos de los demás abonos, por id.</summary>
     public System.Collections.Generic.Dictionary<string, int>? Feeds { get; set; }
 
     public int Remedy { get; set; } = 1;
 
     public int Xp { get; set; }
 
-    /// <summary>Experiencia de granjero del moogle (sube con cada trabajo; da puntos de habilidad).</summary>
     public double FarmXp { get; set; }
 
-    /// <summary>Habilidades del huerto aprendidas.</summary>
     public HashSet<string> Skills { get; set; } = new();
 
     public int SkillResets { get; set; }
 
     public DateTime LastUpdate { get; set; } = DateTime.UtcNow;
 
-    // Totales para los logros.
     public int Planted { get; set; }
 
     public int Harvested { get; set; }
 
-    /// <summary>Cosechas hechas a mano (sin contar las del mayordomo Paissa): son las que cuentan para la diaria de cosechar.</summary>
     public int HandHarvested { get; set; }
 
-    /// <summary>Cosechas que se ha comido el moogle.</summary>
     public int Eaten { get; set; }
 
     public int Watered { get; set; }
@@ -433,35 +344,27 @@ public sealed partial class GardenData
 
     public HashSet<string> CropsHarvested { get; set; } = new();
 
-    /// <summary>Dónde ha movido el jugador cada adorno (por id): X en fracción del ancho, Y en fracción del alto. Sin entrada: su sitio de siempre.</summary>
     public Dictionary<string, FurniturePos> Moved { get; set; } = new();
 
-    /// <summary>Horas que lleva la abonera haciendo el siguiente saco, y sacos listos para recoger.</summary>
     public float CompostHours { get; set; }
 
     public int CompostReady { get; set; }
 
-    /// <summary>Sacos de abono recogidos de la abonera.</summary>
     public int CompostCollected { get; set; }
 
-    /// <summary>Bichos aplastados con el martillo y parcelas limpiadas de plaga.</summary>
     public int Squashed { get; set; }
 
     public int PestsCleared { get; set; }
 
-    /// <summary>Partidas de los minijuegos del huerto.</summary>
     public int PestGames { get; set; }
 
     public int TreeGames { get; set; }
 
-    /// <summary>Cuándo se sacudió el árbol por última vez (hay que esperar para volver a hacerlo).</summary>
     public DateTime LastTreeGame { get; set; } = DateTime.MinValue;
 
-    /// <summary>Bichos aplastados que aún no han llegado a dar abono (con Cazabichos).</summary>
     public int HunterCount { get; set; }
 }
 
-/// <summary>Qué ha pasado en el huerto, para animar, sonar, hablar y contar logros.</summary>
 public enum GardenEventKind
 {
     Planted,
@@ -498,7 +401,6 @@ public enum GardenEventKind
 
 public readonly record struct GardenEvent(GardenEventKind Kind, int Plot, string? Crop = null, CropQuality Quality = CropQuality.Normal, int Amount = 0);
 
-/// <summary>Resultado de una acción en el huerto.</summary>
 public enum GardenResult
 {
     Ok,
@@ -518,11 +420,6 @@ public enum GardenResult
     Cooldown,
 }
 
-/// <summary>
-/// El huerto: las plantas crecen en tiempo real (también con el juego cerrado, aunque allí la tierra se seca más despacio),
-/// necesitan agua (la lluvia del juego riega todo), crecen mejor de día o de noche según la planta y,
-/// si se las descuida, enferman y se mueren. El moogle hace el trabajo: si duerme o está agotado, no puede.
-/// </summary>
 public sealed partial class GardenSim
 {
     private readonly PetSim sim;
@@ -537,18 +434,14 @@ public sealed partial class GardenSim
 
     public event Action<GardenEvent>? Event;
 
-    /// <summary>Suma de un bono pequeño de los adornos puestos en el huerto (con el mismo tope que los muebles).</summary>
     public float DecorBonus(Func<ItemDef, float> pick)
         => Math.Min(PetSim.BonusCap, BonusRules.Sum(PlacedDecor.Where(Boosted.Contains), pick));
 
-    /// <summary>Los adornos con el bono activo (como mucho tres, elegidos por el jugador).</summary>
     public List<string> Boosted
         => Data.Boosted ??= BonusRules.Active(PlacedDecor).Select(d => d.Id).ToList();
 
-    /// <summary>Si este adorno está puesto y da su bono.</summary>
     public bool IsBoosted(string id) => Boosted.Contains(id) && IsPlaced(id);
 
-    /// <summary>Activa o quita el bono de un adorno puesto. Devuelve false si ya hay tres activos.</summary>
     public bool ToggleBoost(string id)
     {
         if (Boosted.Remove(id))
@@ -575,19 +468,12 @@ public sealed partial class GardenSim
 
     public bool Raining { get; private set; }
 
-    /// <summary>Se asegura de que hay 12 parcelas (las cerradas no se usan).</summary>
     public void EnsurePlots()
     {
         while (Data.Plots.Count < GardenCatalog.MaxPlots)
             Data.Plots.Add(new PlotData());
     }
 
-    // ---------------- Tiempo ----------------
-
-    /// <summary>
-    /// Avanza el huerto hasta ahora. <paramref name="raining"/>: llueve en el juego.
-    /// <paramref name="hour"/>: hora del ciclo de día (para las plantas de día o de noche).
-    /// </summary>
     public void Update(DateTime nowUtc, bool raining, float hour)
     {
         EnsurePlots();
@@ -596,7 +482,6 @@ public sealed partial class GardenSim
         if (elapsed <= 0)
             return;
 
-        // Con el juego cerrado (un salto grande) la tierra se seca y enferma a la mitad de ritmo. Como mucho 3 días.
         var offline = elapsed > 0.2;
         elapsed = Math.Min(elapsed, 72);
         MakeCompost((float)elapsed);
@@ -617,8 +502,6 @@ public sealed partial class GardenSim
             for (var i = 0; i < OpenPlots; i++)
                 Grow(i, Data.Plots[i], step, offline, offline ? -1 : hour);
 
-            // Con el juego cerrado, el Paissa recoge cada parcela en cuanto madura (así no se estropea)
-            // y riega la que se esté muriendo de sed.
             if (offline && Data.Butler)
             {
                 butlerAway += ButlerHarvestRipe();
@@ -632,7 +515,6 @@ public sealed partial class GardenSim
             ButlerTarget = -1;
             ButlerWatering = ButlerCleaning = false;
 
-            // Lo que recogió esta última vez (también 0, para que no se quede un número viejo); solo avisa si recogió o salvó algo.
             if (Data.Butler)
             {
                 Data.ButlerAway = butlerAway;
@@ -683,11 +565,9 @@ public sealed partial class GardenSim
             return;
 
         var pace = offline ? 0.5f : 1f;
-        // Bendición de Nophica: las plantas pierden salud a la mitad.
         var harm = Has("g_nophica") ? 0.5f : 1f;
         var wasRipe = IsRipe(p, crop);
 
-        // Agua.
         var feed = FertilizerCatalog.On(p);
         p.Water = Math.Max(0, p.Water - (hours * pace / crop.WaterHours * (feed?.Thirst ?? 1) * (Has("g_soil") ? 0.75f : 1f) * (1 - DecorBonus(d => d.WaterSave))));
         var dry = p.Water <= 0;
@@ -697,7 +577,6 @@ public sealed partial class GardenSim
             p.Health -= 8 * hours * pace * harm;
         }
 
-        // Enfermedad: más probable si está seca, débil o se ha pasado de madura.
         var risk = (0.012f * crop.Fragile) + (dry ? 0.07f : 0) + (p.Health < 60 ? 0.04f : 0) + (p.RipeHours > 24 ? 0.03f : 0);
         if (Has("g_healthy"))
             risk *= 0.6f;
@@ -708,7 +587,6 @@ public sealed partial class GardenSim
             Event?.Invoke(new GardenEvent(GardenEventKind.GotSick, index, crop.Id));
         }
 
-        // Plagas: salen bichos de vez en cuando (más si ya hay) y cada uno frena y daña un poco.
         var pestRisk = p.Pests > 0 ? 0.06f : 0.018f * crop.Fragile;
         pestRisk *= (1 - DecorBonus(d => d.PestSave)) * (Has("p_ladybug") ? 0.7f : 1f) * (feed?.Risk ?? 1);
         if (!wasRipe && p.Pests < GardenCatalog.MaxPests && rng.NextDouble() < pestRisk * hours * pace)
@@ -759,29 +637,22 @@ public sealed partial class GardenSim
         }
     }
 
-    /// <summary>De día o de noche, según la planta. Sin hora (con el juego cerrado) cuenta como término medio.</summary>
     private float LightMultiplier(CropDef crop, float hour)
     {
         if (hour < 0 || crop.Light == CropLight.Any)
             return 1;
         var day = hour is >= 6 and < 18;
-        // Sol y luna: crecen bien a cualquier hora (sin perder el extra de su hora buena).
         return (crop.Light == CropLight.Day) == day ? 1.3f : Has("g_sunmoon") ? 1f : 0.7f;
     }
 
-    /// <summary>Más rápido con Raíces fuertes (+10 %) y Bendición de Nophica (+25 %).</summary>
     public float GrowthBonus => 1f + (Has("g_roots") ? 0.1f : 0) + (Has("g_nophica") ? 0.25f : 0);
 
-    // ---------------- Estado ----------------
-
-    /// <summary>Horas que necesita para madurar ahora (la primera vez o para volver a dar fruto).</summary>
     public static float NeedHours(PlotData p, CropDef crop) => p.Harvests > 0 && crop.RegrowHours > 0 ? crop.RegrowHours : crop.GrowHours;
 
     public static bool IsRipe(PlotData p, CropDef crop) => !p.Dead && p.Growth >= NeedHours(p, crop);
 
     public bool IsRipe(int index) => Plot(index) is { } p && GardenCatalog.Get(p.Crop) is { } c && IsRipe(p, c);
 
-    /// <summary>Etapa para dibujar: 0 semilla, 1 brote, 2 pequeña, 3 grande, 4 lista para cosechar.</summary>
     public static int Stage(PlotData p, CropDef crop)
     {
         if (IsRipe(p, crop))
@@ -796,10 +667,8 @@ public sealed partial class GardenSim
 
     public bool Thirsty(PlotData p) => !p.Empty && !p.Dead && p.Water < 0.15f;
 
-    /// <summary>Se puede regar: tiene planta viva y no está ya empapada (lo mismo para una parcela que para «Regar todo»).</summary>
     public static bool CanWater(PlotData p) => !p.Empty && !p.Dead && p.Water < 0.9f;
 
-    // Energía que gasta el moogle en cada parcela (la lluvia riega gratis).
     public const float PlantCost = 3;
     public const float WaterCost = 2;
     public const float HarvestCost = 3;
@@ -809,7 +678,6 @@ public sealed partial class GardenSim
 
     public bool Has(string skill) => Data.Skills.Contains(skill);
 
-    /// <summary>Lo que cuesta de verdad un trabajo, con las habilidades de la rama Incansable.</summary>
     private float Cost(float baseCost, string? cheaper)
     {
         var c = baseCost - (cheaper != null && Has(cheaper) ? 1 : 0);
@@ -825,12 +693,10 @@ public sealed partial class GardenSim
     public float FertilizeEnergy => Cost(FertilizeCost, null);
     public float ClearEnergy => Cost(ClearCost, "e_hands");
 
-    /// <summary>Energía por debajo de la cual no trabaja (con Segundo aliento aguanta hasta casi cero).</summary>
     public float MinEnergy => Has("e_breath") ? 1 : 5;
 
     public int FarmLevel => GardenSkills.LevelFor(Data.FarmXp);
 
-    /// <summary>Suma experiencia de granjero (más con Aprendiz rápido) y avisa si sube de nivel.</summary>
     private void FarmXp(double xp)
     {
         var before = FarmLevel;
@@ -839,7 +705,6 @@ public sealed partial class GardenSim
             Event?.Invoke(new GardenEvent(GardenEventKind.FarmLevelUp, -1, Amount: FarmLevel));
     }
 
-    /// <summary>Aprende una habilidad gastando puntos.</summary>
     public SkillResult Learn(string id)
     {
         var r = GardenSkills.Check(Data, id);
@@ -852,7 +717,6 @@ public sealed partial class GardenSim
         return SkillResult.Ok;
     }
 
-    /// <summary>Olvida todas las habilidades (cuesta nueces) y devuelve los puntos.</summary>
     public SkillResult ResetSkills()
     {
         if (Data.Skills.Count == 0)
@@ -866,7 +730,6 @@ public sealed partial class GardenSim
         return SkillResult.Ok;
     }
 
-    /// <summary>El moogle puede trabajar (existe, está despierto y le queda energía para el trabajo que cuesta <paramref name="cost"/>).</summary>
     public GardenResult CanWork(float cost = 0)
     {
         var pet = sim.Pet;
@@ -881,10 +744,8 @@ public sealed partial class GardenSim
         return GardenResult.Ok;
     }
 
-    /// <summary>Trabajar cansa un poquito y le gusta un poquito.</summary>
     private void Work(float energy, double xp)
     {
-        // Trabajo feliz: a veces no se cansa, y siempre le alegra más.
         var happy = Has("e_happy");
         if (happy && rng.NextDouble() < 0.2)
             energy = 0;
@@ -894,8 +755,6 @@ public sealed partial class GardenSim
         FarmXp(xp);
         sim.Touch();
     }
-
-    // ---------------- Acciones ----------------
 
     public GardenResult Plant(int index, string cropId)
     {
@@ -943,7 +802,6 @@ public sealed partial class GardenSim
         return GardenResult.Ok;
     }
 
-    /// <summary>Riega todo lo que lo necesita. Devuelve cuántas ha regado.</summary>
     public int WaterAll()
     {
         var count = 0;
@@ -958,7 +816,6 @@ public sealed partial class GardenSim
 
     public GardenResult Harvest(int index) => Harvest(index, false);
 
-    /// <summary>Cosecha una parcela. La del mayordomo Paissa no gasta energía ni necesita al moogle, pero da lo mismo.</summary>
     private GardenResult Harvest(int index, bool butler, bool quiet = false)
     {
         if (!butler && CanWork(HarvestEnergy) is var can && can != GardenResult.Ok)
@@ -968,16 +825,12 @@ public sealed partial class GardenSim
         if (!IsRipe(p, crop))
             return GardenResult.NotReady;
 
-        // Si el Paissa tuvo que salvarla de la sed, sale normal: regar a tiempo sigue siendo cosa tuya.
         var quality = QualityOf(p, crop, (Has("m_eye") ? 0.1f : 0) + DecorBonus(d => d.QualityBoost), Has("p_guardian"));
-        // La que salvó el Paissa sale normal; con la regadera grande, hasta de plata.
         if (p.ButlerSaved)
             quality = ButlerHas(3) && quality >= CropQuality.Silver ? CropQuality.Silver : CropQuality.Normal;
-        // Varias unidades solo las plantas que vuelven a dar fruto (si no, las de una sola cosecha con forma de mata valdrían el triple).
         var amount = crop.Regrow > 1 && crop.Shape is CropShape.Vine or CropShape.Bush or CropShape.Tree ? 2 + rng.Next(2) : 1;
         if (Has("m_abundant") && rng.NextDouble() < 0.3)
             amount++;
-        // Adornos de cosecha abundante: un tanto por ciento de una unidad más.
         if (rng.NextDouble() < DecorBonus(d => d.YieldBoost) * 4)
             amount++;
         if (FertilizerCatalog.On(p) is { Bounty: > 0 } rich && rng.NextDouble() < rich.Bounty)
@@ -1040,18 +893,12 @@ public sealed partial class GardenSim
         return GardenResult.Ok;
     }
 
-    // ---------------- Mayordomo Paissa ----------------
-
-    /// <summary>Lo que cuesta reclutar al Paissa (además de los cinco objetos de aventura).</summary>
     public const int ButlerPrice = 3000;
 
-    /// <summary>Segundos que tarda en ir hasta una parcela madura antes de recogerla.</summary>
     public const float ButlerWalkSeconds = 3.5f;
 
-    /// <summary>Lo que tarda en llegar a una parcela: con las zapatillas, bastante menos.</summary>
     public float ButlerWalkTime => ButlerHas(1) ? 2.2f : ButlerWalkSeconds;
 
-    /// <summary>Mejoras del Paissa, en orden: nueces y tesoros de aventura de esa rareza o mejor que gastan.</summary>
     public static readonly (string Id, int Nuts, Rarity Rarity, int Treasures)[] ButlerUpgrades =
     {
         ("shoes", 1200, Rarity.Common, 4),
@@ -1059,24 +906,17 @@ public sealed partial class GardenSim
         ("can", 3000, Rarity.Epic, 2),
     };
 
-    /// <summary>Tiene ya la mejora número <paramref name="level"/> (1 = zapatillas, 2 = lupa, 3 = regadera grande).</summary>
     public bool ButlerHas(int level) => Data.Butler && Data.ButlerLevel >= level;
 
-    /// <summary>La próxima mejora que se puede comprar (null si ya las tiene todas o no tiene Paissa).</summary>
     public (string Id, int Nuts, Rarity Rarity, int Treasures)? NextButlerUpgrade =>
         Data.Butler && Data.ButlerLevel < ButlerUpgrades.Length ? ButlerUpgrades[Data.ButlerLevel] : null;
 
-    /// <summary>Tesoros que tiene de esa rareza o mejor (los que se pueden gastar en una mejora).</summary>
     public int TreasuresFor(Rarity rarity) => sim.Adventure.Data.Treasures
         .Where(kv => AdventureCatalog.Treasure(kv.Key) is { } d && d.Rarity >= rarity)
         .Sum(kv => kv.Value);
 
     public bool CanUpgradeButler => NextButlerUpgrade is { } up && sim.Profile.Nuts >= up.Nuts && TreasuresFor(up.Rarity) >= up.Treasures;
 
-    /// <summary>
-    /// Compra la próxima mejora del Paissa: gasta las nueces y los tesoros (primero los de menos valor, para no
-    /// gastarle los buenos).
-    /// </summary>
     public GardenResult UpgradeButler()
     {
         if (NextButlerUpgrade is not { } up)
@@ -1108,13 +948,10 @@ public sealed partial class GardenSim
         return GardenResult.Ok;
     }
 
-    /// <summary>Horas con bichos a partir de las que el Paissa (con la lupa) va a quitarlos: los recién llegados te los deja a ti.</summary>
     public const float ButlerPestHours = 1f;
 
-    /// <summary>Parcela con bichos desde hace rato: el Paissa con la lupa irá a quitarlos.</summary>
     public bool ButlerMustClean(int index) => ButlerHas(2) && Plot(index) is { Pests: > 0 } p && !p.Empty && !p.Dead && p.PestHours >= ButlerPestHours;
 
-    /// <summary>Quita los bichos de una parcela (sin gastar energía ni contar como tuyo).</summary>
     private void ButlerClean(int index, bool quiet)
     {
         if (!ButlerMustClean(index) || Plot(index) is not { } p)
@@ -1127,47 +964,36 @@ public sealed partial class GardenSim
             Event?.Invoke(new GardenEvent(GardenEventKind.ButlerCleaned, index, p.Crop));
     }
 
-    /// <summary>Con el juego cerrado: limpia de golpe todas las que lleven rato con bichos.</summary>
     private void ButlerCleanAll()
     {
         for (var i = 0; i < OpenPlots; i++)
             ButlerClean(i, true);
     }
 
-    /// <summary>Parcela a la que va a recoger (-1 = ninguna: se pasea y canta).</summary>
     public int ButlerTarget { get; private set; } = -1;
 
-    /// <summary>Segundos que le quedan para llegar a la parcela.</summary>
     public float ButlerWalkLeft { get; private set; }
 
-    /// <summary>Va a la parcela a regarla de urgencia.</summary>
     public bool ButlerWatering { get; private set; }
 
-    /// <summary>Va a la parcela a quitarle los bichos (con la lupa).</summary>
     public bool ButlerCleaning { get; private set; }
 
-    /// <summary>Salud por debajo de la cual el Paissa riega una planta seca, para que no se muera.</summary>
     public const float ButlerRescueHealth = 50;
 
-    /// <summary>Agua que le echa al regarla de urgencia: media regadera.</summary>
     public const float ButlerRescueWater = 0.5f;
 
-    /// <summary>Con la regadera grande riega antes (con más salud) y la deja llena.</summary>
     public float ButlerRescueAt => ButlerHas(3) ? 70 : ButlerRescueHealth;
 
     public float ButlerRescueAmount => ButlerHas(3) ? 1f : ButlerRescueWater;
 
-    /// <summary>Planta seca a punto de morirse de sed: el Paissa la regará.</summary>
     public bool ButlerMustWater(int index) => Data.Butler && Plot(index) is { } p && !p.Empty && !p.Dead && p.Water <= 0 && p.Health < ButlerRescueAt;
 
     private float butlerRest;
 
-    /// <summary>Le faltan objetos o nueces para reclutarlo.</summary>
     public bool CanRecruitButler => !Data.Butler
         && AdventureCatalog.PaissaParts.All(p => sim.Adventure.Data.PaissaParts.Contains(p.Id))
         && sim.Profile.Nuts >= ButlerPrice;
 
-    /// <summary>Le pone un aspecto (tiene que ser tuyo).</summary>
     public bool DressButler(string id)
     {
         if (id != "paissa_none" && (Catalog.Get(id) is not { Kind: ItemKind.PaissaSkin } || !sim.Has(id)))
@@ -1177,7 +1003,6 @@ public sealed partial class GardenSim
         return true;
     }
 
-    /// <summary>Recluta al Paissa: gasta las nueces y los cinco objetos.</summary>
     public GardenResult RecruitButler()
     {
         if (Data.Butler)
@@ -1195,7 +1020,6 @@ public sealed partial class GardenSim
         return GardenResult.Ok;
     }
 
-    /// <summary>Para pruebas (código secreto): consigue los cinco objetos y recluta al Paissa sin pagar. Falso si ya lo tenía.</summary>
     public bool GiveButler()
     {
         if (Data.Butler)
@@ -1208,7 +1032,6 @@ public sealed partial class GardenSim
         return true;
     }
 
-    /// <summary>Al cargar otro moogle: el Paissa no sigue yendo a una parcela del huerto anterior.</summary>
     internal void ResetButlerWalk()
     {
         ButlerTarget = -1;
@@ -1217,11 +1040,6 @@ public sealed partial class GardenSim
         butlerRest = 0;
     }
 
-    /// <summary>
-    /// Para pruebas (código secreto): quita el Paissa y lo deja todo como antes de conseguirlo:
-    /// sin objetos, sin cosechas suyas, sin mejoras y con el reclutamiento por hacer. Los logros ya ganados se quedan.
-    /// Falso si no había nada que quitar.
-    /// </summary>
     public bool TakeButler()
     {
         var parts = sim.Adventure.Data.PaissaParts;
@@ -1240,10 +1058,6 @@ public sealed partial class GardenSim
         return true;
     }
 
-    /// <summary>
-    /// El Paissa trabaja: con el juego abierto va a cada parcela madura (tarda un poco en llegar) y la recoge;
-    /// con el juego cerrado lo recoge todo de golpe al volver.
-    /// </summary>
     private int ButlerHarvestRipe()
     {
         var n = 0;
@@ -1256,10 +1070,6 @@ public sealed partial class GardenSim
         return n;
     }
 
-    /// <summary>
-    /// Riego de urgencia: media regadera a una planta seca que se está muriendo. No gasta energía ni cuenta como
-    /// riego tuyo (ni experiencia ni diarias), y la planta queda marcada para que su cosecha salga normal.
-    /// </summary>
     private void ButlerRescue(int index, bool quiet)
     {
         if (!ButlerMustWater(index) || Plot(index) is not { } p)
@@ -1272,7 +1082,6 @@ public sealed partial class GardenSim
             Event?.Invoke(new GardenEvent(GardenEventKind.ButlerWatered, index, p.Crop));
     }
 
-    /// <summary>Con el juego cerrado: riega de golpe todas las que se estén muriendo de sed.</summary>
     private int ButlerRescueAll()
     {
         var n = 0;
@@ -1325,7 +1134,6 @@ public sealed partial class GardenSim
             return;
         }
 
-        // Lo urgente primero: una planta que se muere de sed; después, los bichos (con la lupa) y lo que esté maduro.
         for (var i = 0; i < OpenPlots; i++)
         {
             if (ButlerMustWater(i))
@@ -1374,13 +1182,11 @@ public sealed partial class GardenSim
         return count;
     }
 
-    /// <summary>Calidad: salud, días sin agua, enfermedad, abono y lluvia.</summary>
     private static CropQuality QualityOf(PlotData p, CropDef crop, float bonus, bool pestsHarmless)
     {
         var need = Math.Max(1, NeedHours(p, crop));
         var pests = pestsHarmless ? 0 : p.PestHours / need * 0.5f;
         var score = (p.Health / 100f) - (p.DryHours / need * 0.6f) - (p.SickHours / need * 0.8f) - pests + (FertilizerCatalog.On(p)?.Quality ?? 0) + (p.Rained ? 0.05f : 0) + bonus;
-        // La salud llena ya da 1: plata con algún bono pequeño (lluvia, adornos), oro hace falta abono o varios bonos.
         return score >= 1.15f ? CropQuality.Gold : score >= 0.95f ? CropQuality.Silver : CropQuality.Normal;
     }
 
@@ -1408,7 +1214,6 @@ public sealed partial class GardenSim
         with ??= FertilizerCatalog.Basic;
         if (CanWork(FertilizeEnergy) is var can && can != GardenResult.Ok)
             return can;
-        // Ya madura no se abona: el abono no tendría tiempo de hacer nada (y subiría la calidad de golpe).
         if (Plot(index) is not { } p || p.Empty || p.Dead || p.Fertilized || (GardenCatalog.Get(p.Crop) is { } c && IsRipe(p, c)))
             return GardenResult.Nothing;
         if (FertilizerCount(with) <= 0)
@@ -1421,7 +1226,6 @@ public sealed partial class GardenSim
         return GardenResult.Ok;
     }
 
-    /// <summary>Quita una planta muerta (o una viva, si se quiere replantar).</summary>
     public GardenResult Clear(int index)
     {
         if (CanWork(ClearEnergy) is var can && can != GardenResult.Ok)
@@ -1437,8 +1241,6 @@ public sealed partial class GardenSim
         Event?.Invoke(new GardenEvent(GardenEventKind.Cleared, index));
         return GardenResult.Ok;
     }
-
-    // ---------------- Tienda y cesta ----------------
 
     public GardenResult BuySeeds(string cropId, int units)
     {
@@ -1477,10 +1279,8 @@ public sealed partial class GardenSim
 
     public int BasketValue => Data.Basket.Sum(kv => Price(kv.Key) * kv.Value);
 
-    /// <summary>Cuántas unidades de esa cosecha hay en la cesta.</summary>
     public int BasketCount(string key) => Data.Basket.TryGetValue(key, out var n) ? n : 0;
 
-    /// <summary>Saca una unidad de la cesta para comérsela (no da nueces).</summary>
     internal bool TakeFromBasket(string key)
     {
         if (!Data.Basket.TryGetValue(key, out var have) || have <= 0)
@@ -1493,7 +1293,6 @@ public sealed partial class GardenSim
         return true;
     }
 
-    /// <summary>Precio de venta con las habilidades de Comercio (Regateo, Marca kupo y Rey del mercado).</summary>
     public int Price(string key)
     {
         var (crop, q) = GardenCatalog.ParseKey(key);
@@ -1504,10 +1303,8 @@ public sealed partial class GardenSim
         return (int)MathF.Round(c.SellPrice * quality * bonus);
     }
 
-    /// <summary>Semillas un 20 % más baratas con Semillas de oferta.</summary>
     public int SeedPrice(CropDef crop) => Has("m_seeds") ? Math.Max(1, (int)MathF.Round(crop.SeedPrice * 0.8f)) : crop.SeedPrice;
 
-    /// <summary>Vende la cosecha de la cesta por nueces kupo. Devuelve las nueces ganadas.</summary>
     public int Sell(string key, int units)
     {
         if (!Data.Basket.TryGetValue(key, out var have) || have <= 0)
@@ -1527,10 +1324,6 @@ public sealed partial class GardenSim
 
     public int SellAll() => Data.Basket.Keys.ToList().Sum(k => Sell(k, int.MaxValue));
 
-    /// <summary>
-    /// Pone o quita un adorno. La valla, el camino, las luces y la abonera, de uno en uno; de lo demás se pueden tener varios
-    /// a la vez, sueltos por el prado. Si tiene bono y aún no hay tres activos, su bono se activa solo. Falso si ya no cabe.
-    /// </summary>
     public bool ToggleDecor(string id)
     {
         if (Catalog.Get(id) is not { Kind: ItemKind.GardenDecor } item || !sim.Has(id))
@@ -1572,9 +1365,6 @@ public sealed partial class GardenSim
         return true;
     }
 
-    // ---------------- Abonera ----------------
-
-    /// <summary>La abonera puesta (si hay), con lo que hace: Lombrices felices la acelera un 30 % y le deja guardar 2 sacos más.</summary>
     public CompostDef? CompostBin
     {
         get
@@ -1585,7 +1375,6 @@ public sealed partial class GardenSim
         }
     }
 
-    /// <summary>La abonera hace abono con el tiempo (también con el juego cerrado). Llena, se para.</summary>
     private void MakeCompost(float hours)
     {
         if (CompostBin is not { } bin)
@@ -1611,10 +1400,8 @@ public sealed partial class GardenSim
         }
     }
 
-    /// <summary>Lo que falta para el siguiente saco (0 si está llena o no hay abonera).</summary>
     public float CompostLeft => CompostBin is { } bin && Data.CompostReady < bin.Cap ? Math.Max(0, bin.Hours - Data.CompostHours) : 0;
 
-    /// <summary>Recoge el abono de la abonera (no cansa). Devuelve los sacos recogidos.</summary>
     public int CollectCompost()
     {
         var n = Data.CompostReady;
@@ -1629,9 +1416,6 @@ public sealed partial class GardenSim
         return n;
     }
 
-    // ---------------- Árboles frutales ----------------
-
-    /// <summary>Los huecos de árbol, también los que aún no se han abierto (ver <see cref="OpenTrees"/>).</summary>
     public List<OrchardTree> Orchard
     {
         get
@@ -1642,13 +1426,10 @@ public sealed partial class GardenSim
         }
     }
 
-    /// <summary>Si el árbol de ese hueco ya ha crecido (da fruta).</summary>
     public bool TreeGrown(int slot) => Orchard[slot] is { Tree: { } id } o && GardenCatalog.Tree(id) is { } def && o.Grown >= def.GrowHours;
 
-    /// <summary>Cuánto ha crecido (de 0 a 1).</summary>
     public float TreeProgress(int slot) => Orchard[slot] is { Tree: { } id } o && GardenCatalog.Tree(id) is { } def ? Math.Clamp(o.Grown / def.GrowHours, 0, 1) : 0;
 
-    /// <summary>Horas que faltan para que crezca, o para la siguiente tanda de fruta (0 si está lleno).</summary>
     public float TreeLeft(int slot)
     {
         if (Orchard[slot] is not { Tree: { } id } o || GardenCatalog.Tree(id) is not { } def)
@@ -1658,13 +1439,10 @@ public sealed partial class GardenSim
         return o.Ready >= def.Cap ? 0 : Math.Max(0, def.FruitHours - o.FruitHours);
     }
 
-    /// <summary>Si tiene ese árbol para plantar (comprado, ganado con un logro o traído de aventura).</summary>
     public bool HasTree(string id) => sim.Has(id);
 
-    /// <summary>Si ese tipo de árbol ya está plantado en algún hueco.</summary>
     public bool TreeInUse(string id) => Orchard.Any(o => o.Tree == id);
 
-    /// <summary>Planta un árbol en un hueco libre. Cada árbol tuyo se puede tener plantado una vez.</summary>
     public bool PlantTree(int slot, string id)
     {
         if (slot < 0 || slot >= OpenTrees || GardenCatalog.Tree(id) == null || !HasTree(id) || TreeInUse(id))
@@ -1684,7 +1462,6 @@ public sealed partial class GardenSim
         return true;
     }
 
-    /// <summary>Arranca el árbol de un hueco (se puede volver a plantar, pero empieza a crecer de cero).</summary>
     public bool UprootTree(int slot)
     {
         if (slot < 0 || slot >= GardenCatalog.OrchardSlots || Orchard[slot].Tree == null)
@@ -1695,7 +1472,6 @@ public sealed partial class GardenSim
         return true;
     }
 
-    /// <summary>Los árboles crecen y, ya crecidos, van echando fruta (también con el juego cerrado).</summary>
     private void GrowOrchard(float hours)
     {
         for (var i = 0; i < Orchard.Count; i++)
@@ -1740,10 +1516,6 @@ public sealed partial class GardenSim
         }
     }
 
-    /// <summary>
-    /// Recoge la fruta de un árbol: cada tanda va a la cesta (a veces de plata u oro) y puede traer una semilla del fruto.
-    /// Devuelve lo recogido y las semillas (vacío si no había nada).
-    /// </summary>
     public (List<(string Crop, CropQuality Quality, int Amount)> Fruit, int Seeds) CollectTree(int slot)
     {
         var got = new List<(string, CropQuality, int)>();
@@ -1784,22 +1556,15 @@ public sealed partial class GardenSim
         return (got, seeds);
     }
 
-    // ---------------- Minijuegos ----------------
-
-    /// <summary>Energía que cuesta cada minijuego del huerto (se paga al empezar).</summary>
     public const float PestGameCost = 4;
     public const float TreeGameCost = 3;
 
-    /// <summary>Horas que hay que esperar para volver a sacudir el árbol.</summary>
     public const double TreeCooldownHours = 3;
 
-    /// <summary>Parcelas con bichos.</summary>
     public int PestPlots => Data.Plots.Take(OpenPlots).Count(p => p.Pests > 0 && !p.Dead && !p.Empty);
 
-    /// <summary>Segundos que dura «Aplasta bichos» (5 más con Martillo firme).</summary>
     public float PestGameSeconds => Has("p_hammer") ? 35 : 30;
 
-    /// <summary>Empieza «Aplasta bichos»: tiene que haber plaga y energía.</summary>
     public GardenResult StartPestGame()
     {
         if (CanWork(PestGameCost) is var can && can != GardenResult.Ok)
@@ -1811,10 +1576,6 @@ public sealed partial class GardenSim
         return GardenResult.Ok;
     }
 
-    /// <summary>
-    /// Fin de «Aplasta bichos». <paramref name="cleaned"/>: parcelas que se han quedado sin bichos;
-    /// con Guardián del huerto se limpian todas. Devuelve el abono ganado con Cazabichos.
-    /// </summary>
     public int FinishPestGame(IReadOnlyCollection<int> cleaned, int squashed, int friendsHit)
     {
         var plots = Has("p_guardian") ? Enumerable.Range(0, OpenPlots).ToList() : cleaned.ToList();
@@ -1843,7 +1604,6 @@ public sealed partial class GardenSim
             Data.Fertilizer += fert;
         }
 
-        // Darle a las mariquitas le da pena.
         if (friendsHit > 0)
             sim.Pet.Happiness = Math.Max(0, sim.Pet.Happiness - (friendsHit * 2));
         else
@@ -1854,11 +1614,9 @@ public sealed partial class GardenSim
         return fert;
     }
 
-    /// <summary>Cuánto falta para poder sacudir el árbol otra vez (cero: ya se puede).</summary>
     public TimeSpan TreeWait(DateTime nowUtc)
     {
         var left = Data.LastTreeGame.AddHours(TreeCooldownHours) - nowUtc;
-        // Si el reloj se ha atrasado, no se queda esperando de más.
         return left > TimeSpan.Zero && left.TotalHours <= TreeCooldownHours ? left : TimeSpan.Zero;
     }
 
@@ -1874,16 +1632,11 @@ public sealed partial class GardenSim
         return GardenResult.Ok;
     }
 
-    /// <summary>
-    /// Fin de «Sacude el árbol»: cada 4 frutas buenas, una cosecha a la cesta (como mucho 3, más 1 de oro si coge doradas), de las frutas que ha cogido;
-    /// las doradas salen de oro. Cazabichos da una más. Devuelve lo que ha ido a la cesta.
-    /// </summary>
     public List<(string Crop, CropQuality Quality)> FinishTreeGame(int fruits, int golden, IReadOnlyList<string>? picked = null)
     {
         Data.TreeCaught += fruits;
         Data.TreeGolden += golden;
         var got = new List<(string, CropQuality)>();
-        // El premio sale de lo que ha cogido, no de toda la tienda: como mucho 3 y 1 de oro.
         var pool = (picked is { Count: > 0 } ? picked : GardenCatalog.ShakeFruits).Select(GardenCatalog.Get).OfType<CropDef>().ToList();
         if (pool.Count == 0)
             return got;
@@ -1903,21 +1656,13 @@ public sealed partial class GardenSim
         return got;
     }
 
-    // ---------------- Colocar adornos ----------------
-
-    /// <summary>Adornos que se pueden mover por la escena (la valla, el camino y las luces van de lado a lado).</summary>
     public static bool Movable(GardenSlot slot) => slot is GardenSlot.Scarecrow or GardenSlot.Left or GardenSlot.Right or GardenSlot.Corner or GardenSlot.Pots or GardenSlot.Compost or GardenSlot.Orchard;
 
-    /// <summary>
-    /// Mueve un adorno. X: de 0 a 1, en el centro del huerto; de -1 a 0, en el prado de la izquierda, y de 1 a 2, en el de la derecha.
-    /// Y: fracción del alto.
-    /// </summary>
     public void Move(string id, float x, float y)
     {
         Data.Moved[id] = new FurniturePos { X = Math.Clamp(x, -0.97f, 1.97f), Y = Math.Clamp(y, 0.5f, 0.99f) };
     }
 
-    /// <summary>Devuelve un adorno a su sitio de siempre.</summary>
     public bool ResetPlace(string id)
     {
         if (!Data.Moved.Remove(id))

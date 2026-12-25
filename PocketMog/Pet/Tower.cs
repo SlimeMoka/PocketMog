@@ -5,39 +5,30 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Una subida a la torre en curso: el piso al que va, cómo está y lo que lleva ganado desde el último jefe.</summary>
 public sealed class TowerRun
 {
-    /// <summary>Piso que le toca pelear ahora.</summary>
     public int Floor { get; set; } = 1;
 
-    /// <summary>Piso por el que empezó.</summary>
     public int Start { get; set; } = 1;
 
-    /// <summary>De aquí salen las criaturas de cada piso: así se pueden enseñar antes de entrar y no cambian al volver.</summary>
     public int Seed { get; set; }
 
-    /// <summary>Vida que le queda, de 0 a 1.</summary>
     public float Hp { get; set; } = 1;
 
     public int Mana { get; set; } = CombatSkills.MaxMana;
 
-    /// <summary>Medidor del Límite, de 0 a 1.</summary>
     public float Gauge { get; set; }
 
     public int Potions { get; set; } = TowerCatalog.StartPotions;
 
     public int Ethers { get; set; } = TowerCatalog.StartEthers;
 
-    /// <summary>Golpes que ya ha aguantado de pie en esta subida.</summary>
     public int GritUsed { get; set; }
 
-    /// <summary>Lo ganado desde el último jefe: aún no está a salvo.</summary>
     public int Nuts { get; set; }
 
     public List<string> Treasures { get; set; } = new();
 
-    /// <summary>Lo que ya se ha guardado al vencer a un jefe (para el resumen).</summary>
     public int SafeNuts { get; set; }
 
     public List<string> SafeTreasures { get; set; } = new();
@@ -49,24 +40,18 @@ public sealed partial class AdventureData
 {
     public TowerRun? Tower { get; set; }
 
-    /// <summary>Día de juego de <see cref="TowerRunsToday"/>.</summary>
     public string? TowerDay { get; set; }
 
     public int TowerRunsToday { get; set; }
 
-    /// <summary>Semana (lunes del día de juego) del récord semanal.</summary>
     public string? TowerWeek { get; set; }
 
-    /// <summary>Piso más alto superado esta semana.</summary>
     public int TowerWeekBest { get; set; }
 
-    /// <summary>Premios semanales recogidos esta semana (por piso).</summary>
     public HashSet<int> TowerWeekClaimed { get; set; } = new();
 
-    /// <summary>Piso más alto superado nunca.</summary>
     public int TowerBest { get; set; }
 
-    /// <summary>Jefes vencidos alguna vez (por su piso): abren el tramo siguiente para empezar por él.</summary>
     public HashSet<int> TowerBosses { get; set; } = new();
 }
 
@@ -74,14 +59,11 @@ public enum FloorKind
 {
     Normal,
 
-    /// <summary>Un guardián y un cofre (los acabados en 5).</summary>
     Guard,
 
-    /// <summary>Un jefe y el gran cofre (los acabados en 0).</summary>
     Boss,
 }
 
-/// <summary>Lo que ha pasado al acabar un combate de la torre, para enseñarlo.</summary>
 public sealed record TowerFloorResult(int Floor, bool Won, FloorKind Kind)
 {
     public int Nuts { get; init; }
@@ -98,69 +80,54 @@ public sealed record TowerFloorResult(int Floor, bool Won, FloorKind Kind)
 
     public string? Seed { get; init; }
 
-    /// <summary>Pieza para el tractor de la granja.</summary>
     public string? Piece { get; init; }
 
-    /// <summary>Primera vez que vence a ese jefe.</summary>
     public bool First { get; init; }
 
-    /// <summary>Había una pieza de equipo, pero la bolsa estaba llena.</summary>
     public bool BagFull { get; init; }
 
-    /// <summary>Era el último piso.</summary>
     public bool Top { get; init; }
 }
 
-/// <summary>Resumen de una subida terminada.</summary>
 public sealed record TowerSummary(int From, int Floor, int Nuts, List<string> Treasures, int Xp, bool Fell, int LostNuts, int LostTreasures);
 
 public static class TowerCatalog
 {
     public const int Floors = 100;
 
-    /// <summary>Subidas al día.</summary>
     public const int RunsPerDay = 3;
 
-    /// <summary>Energía que gasta cada piso.</summary>
     public const float FloorEnergy = 2;
 
     public const int StartPotions = 2;
     public const int StartEthers = 1;
 
-    /// <summary>Vida y PM que recupera al pasar de piso; tras un cofre recupera más, y tras un jefe, todo.</summary>
     public const float RestHp = 0.12f;
     public const int RestMana = 20;
     public const float ChestRestHp = 0.35f;
     public const int ChestRestMana = 50;
 
-    /// <summary>Premios de la semana: piso superado, nueces y sellos.</summary>
     public static readonly (int Floor, int Nuts, int Stamps)[] Weekly =
     {
         (10, 60, 1), (20, 90, 2), (30, 120, 2), (40, 150, 3), (50, 200, 3), (60, 220, 3), (70, 250, 4), (80, 280, 4), (90, 320, 5), (100, 500, 8),
     };
 
-    /// <summary>Nivel de las criaturas de un piso: medio nivel por piso (el 100 es como el nivel 51).</summary>
     public static int LevelOf(int floor) => 1 + (floor / 2);
 
     public static FloorKind KindOf(int floor) => floor % 10 == 0 ? FloorKind.Boss : floor % 5 == 0 ? FloorKind.Guard : FloorKind.Normal;
 
-    /// <summary>Sitio del mundo cuyos tesoros y equipo salen en un piso: el más difícil que no pase de su nivel.</summary>
     public static PlaceDef PlaceOf(int floor)
     {
         var level = LevelOf(floor);
         return AdventureCatalog.Places.Where(p => p.Level <= level).OrderByDescending(p => p.Level).FirstOrDefault() ?? AdventureCatalog.Places[0];
     }
 
-    /// <summary>Nueces que da superar un piso.</summary>
     public static int NutsFor(int floor) => 6 + (int)(floor * 0.42f);
 
-    /// <summary>Experiencia de rol que da un piso.</summary>
     public static int XpFor(int floor) => (int)((4 + (LevelOf(floor) * 0.6f)) * KindOf(floor) switch { FloorKind.Boss => 4, FloorKind.Guard => 2, _ => 1 });
 
-    /// <summary>Lo que da un jefe la primera vez, además de su tesoro épico y su pieza épica.</summary>
     public static (int Nuts, int Stamps) FirstKill(int floor) => (50 + (floor * 4), floor >= 100 ? 10 : 2 + (floor / 20));
 
-    /// <summary>Las criaturas de un piso (siempre las mismas para la misma subida).</summary>
     public static List<string> FoesOf(int seed, int floor)
     {
         if (TowerFoes.BossAt(floor) is { } boss)
@@ -171,12 +138,10 @@ public static class TowerCatalog
             return new List<string> { pool[rng.Next(pool.Length)] };
         var roll = rng.NextDouble();
 
-        // El primer piso de todos, una sola: para aprender.
         var count = floor == 1 || roll < 0.3 ? 1 : roll < 0.72 ? 2 : 3;
         return Enumerable.Range(0, count).Select(_ => pool[rng.Next(pool.Length)]).ToList();
     }
 
-    /// <summary>La semana de un momento: el lunes de su día de juego (cambia a las 15:00 UTC del lunes).</summary>
     public static string WeekOf(DateTime utc)
     {
         var day = DateTime.ParseExact(DailyCatalog.GameDay(utc), "yyyy-MM-dd", CultureInfo.InvariantCulture);
@@ -185,13 +150,10 @@ public static class TowerCatalog
     }
 }
 
-/// <summary>De la ficha de aventura a los números del combate, y al revés: la fuerza de cada criatura según su piso.</summary>
 public static class TowerMath
 {
-    /// <summary>Daño de un ataque normal de alguien de ese nivel con equipo común.</summary>
     public static float Force(int level) => 9 + (2.1f * level);
 
-    /// <summary>Estadísticas de referencia de un rol: nivel, y tres piezas comunes de su tipo (al 80 %).</summary>
     public static (float Main, float Def, float Hp) Ref(Role role, int level)
     {
         var (a, m, d, h, _) = AdventureCatalog.RoleStats(role, level);
@@ -206,7 +168,6 @@ public static class TowerMath
         };
     }
 
-    /// <summary>Ajuste de cada especialización (o rol sin ella): lo que pega y lo que le quitan. Sale de las simulaciones de equilibrio.</summary>
     public static (float Force, float Taken) Tune(Role role, string? spec) => spec switch
     {
         "paladin" => (1.08f, 2.4f),
@@ -229,10 +190,6 @@ public static class TowerMath
         },
     };
 
-    /// <summary>
-    /// Las habilidades del árbol hacen al moogle bastante más fuerte que su nivel a secas: las criaturas también suben un poco más deprisa.
-    /// Devuelve por cuánto se multiplican su vida y sus golpes.
-    /// </summary>
     public static (float Hp, float Hit) Growth(int level)
     {
         var m = 1.25f + (0.72f * (1 - MathF.Exp(-level / 18f)));
@@ -313,7 +270,6 @@ public sealed partial class AdventureSim
         }
     }
 
-    /// <summary>Le devuelve las subidas de hoy. Siempre se puede.</summary>
     public bool TowerRefill()
     {
         EnsureTowerDay();
@@ -322,16 +278,12 @@ public sealed partial class AdventureSim
         return true;
     }
 
-    /// <summary>El combate de ahora (no se guarda: si se cierra el juego a medias, el piso empieza de nuevo).</summary>
     public TowerBattle? Battle { get; private set; }
 
-    /// <summary>Cómo acabó el último combate de esta subida.</summary>
     public TowerFloorResult? TowerFloor { get; private set; }
 
-    /// <summary>Resultado de la última subida, para enseñarlo.</summary>
     public TowerSummary? TowerLast { get; private set; }
 
-    /// <summary>Por qué no puede subir ahora (null si puede). Lo mismo que para salir de aventura, pero con menos energía.</summary>
     public string? TowerCantClimb()
     {
         var pet = sim.Pet;
@@ -350,21 +302,16 @@ public sealed partial class AdventureSim
         return null;
     }
 
-    /// <summary>Se puede empezar por ese tramo (0 a 9): el primero, siempre; los demás, tras vencer al jefe de abajo.</summary>
     public bool TowerOpen(int zone) => zone == 0 || (Data.TowerBosses?.Contains(zone * 10) ?? false);
 
     public bool TowerBeaten(int floor) => Data.TowerBosses?.Contains(floor) ?? false;
 
-    /// <summary>Pociones con las que empieza: dos, y una más por cada rango de «Mochila llena».</summary>
     public int TowerPotions => TowerCatalog.StartPotions + Rank(Data.Role, "trv_food");
 
-    /// <summary>Energía que le cuesta un piso (menos con las habilidades de cansancio).</summary>
     public float TowerEnergy => TowerCatalog.FloorEnergy * (1 - Math.Min(0.5f, Effect(Data.Role, SkillEffect.Stamina) / 100));
 
-    /// <summary>Vida que recupera al pasar un piso normal (más con las habilidades de heridas).</summary>
     public float TowerRest => TowerCatalog.RestHp + (Math.Min(80, Effect(Data.Role, SkillEffect.Mend)) / 100 * 0.12f);
 
-    /// <summary>Empieza una subida por un tramo abierto (gasta una de las del día).</summary>
     public bool TowerStart(int zone = 0)
     {
         zone = Math.Clamp(zone, 0, TowerFoes.Zones.Length - 1);
@@ -380,7 +327,6 @@ public sealed partial class AdventureSim
         return true;
     }
 
-    /// <summary>El moogle listo para pelear en un piso, con las estadísticas de su ficha.</summary>
     public Fighter TowerFighter(int floor)
     {
         var role = Data.Role;
@@ -391,11 +337,9 @@ public sealed partial class AdventureSim
         var tune = TowerMath.Tune(role, spec);
         var main = Math.Max(s.Atk, s.Mag);
 
-        // La forma adulta, las habilidades de «ganar» y las heridas cuentan igual que en las aventuras.
         var force = TowerMath.Force(level) * main / own.Main * tune.Force;
         force *= (1 + FormBonus(role)) * (1 + (Effect(role, SkillEffect.Win) * 0.011f)) * (1 - (0.05f * Data.Injury));
 
-        // Cuanta más defensa frente a la normal de un aventurero, menos le quitan.
         var plain = TowerMath.Ref(Role.Melee, level).Def;
         var armor = Math.Clamp(2 * plain / (plain + s.Def), 0.45f, 1.6f) * tune.Taken;
         var luck = s.Luck / Math.Max(1, 2 + (0.6f * level));
@@ -411,7 +355,6 @@ public sealed partial class AdventureSim
         };
     }
 
-    /// <summary>Entra a pelear en el piso que toca. Devuelve el combate (o null si no puede).</summary>
     public TowerBattle? TowerFight()
     {
         if (Data.Tower is not { } run || TowerCantClimb() != null)
@@ -450,10 +393,6 @@ public sealed partial class AdventureSim
         return Battle;
     }
 
-    /// <summary>
-    /// Cuando acaba el combate: si ha ganado, reparte el premio del piso y lo prepara para el siguiente; si ha caído, termina la subida.
-    /// Hay que llamarlo nada más acabar, antes de enseñar nada, para que no se pierda si se cierra el juego.
-    /// </summary>
     public TowerFloorResult? TowerSettle()
     {
         if (Data.Tower is not { } run || Battle is not { Over: true } b)
@@ -468,7 +407,6 @@ public sealed partial class AdventureSim
             return TowerFloor;
         }
 
-        // Lo que le queda pasa al piso siguiente.
         var chest = kind == FloorKind.Guard;
         run.GritUsed = Math.Max(run.GritUsed, (int)Effect(Data.Role, SkillEffect.Grit) - b.Grit);
         run.Hp = Math.Min(1, (b.Me.Hp / (float)b.Me.MaxHp) + (chest ? TowerCatalog.ChestRestHp : TowerRest));
@@ -501,7 +439,6 @@ public sealed partial class AdventureSim
                     seed = RollSeed(place);
                 break;
             case FloorKind.Boss when first:
-                // El gran cofre del jefe, solo la primera vez.
                 var prize = TowerCatalog.FirstKill(floor);
                 nuts += prize.Nuts;
                 stamps = prize.Stamps;
@@ -516,16 +453,13 @@ public sealed partial class AdventureSim
                 seed = RollSeed(place);
                 break;
             default:
-                // De vez en cuando, algo por el suelo (más con las habilidades de encontrar cosas).
                 if (rng.NextDouble() < 0.05 * (1 + (Effect(Data.Role, SkillEffect.Loot) / 100)))
                     treasure = RollTreasure(place, luck);
                 break;
         }
 
-        // Para el tractor de la granja, si ya está abierta.
         var piece = kind == FloorKind.Normal ? null : sim.Farm.TowerPiece(kind == FloorKind.Boss, first);
 
-        // El equipo, las semillas y los sellos se guardan al momento; las nueces y los tesoros, al vencer al jefe o al retirarse.
         var full = gear != null && Data.Bag.Count >= AdventureCatalog.BagSize;
         if (full)
             gear = null;
@@ -568,7 +502,6 @@ public sealed partial class AdventureSim
         return TowerFloor;
     }
 
-    /// <summary>La pieza épica del gran cofre: de su rol y su especialización, del nivel del piso (o del suyo, si es más alto).</summary>
     private GearItem TowerPrize(int floor)
     {
         var spec = Spec(Data.Role);
@@ -586,7 +519,6 @@ public sealed partial class AdventureSim
         return AdventureCatalog.MakeGear(rng, looks[rng.Next(looks.Length)], level, Rarity.Epic);
     }
 
-    /// <summary>Se retira entre piso y piso con todo lo ganado.</summary>
     public void TowerLeave()
     {
         if (Battle is { Over: false })
@@ -594,7 +526,6 @@ public sealed partial class AdventureSim
         FinishTower(true);
     }
 
-    /// <summary>Se rinde en mitad de un combate: cuenta como caer.</summary>
     public void TowerSurrender()
     {
         if (Data.Tower is not { } run || Battle == null)
@@ -603,7 +534,6 @@ public sealed partial class AdventureSim
         FinishTower(false);
     }
 
-    /// <summary>Lo ganado queda a salvo.</summary>
     private void BankTower(TowerRun run)
     {
         if (run.Nuts > 0)
@@ -621,7 +551,6 @@ public sealed partial class AdventureSim
         run.Treasures = new();
     }
 
-    /// <summary>Termina la subida. Si cae, pierde la mitad de las nueces y los tesoros que llevaba desde el último jefe.</summary>
     private void FinishTower(bool retreat)
     {
         if (Data.Tower is not { } run)
@@ -642,7 +571,6 @@ public sealed partial class AdventureSim
         sim.Touch();
     }
 
-    /// <summary>Premio semanal de un piso ya superado esta semana y sin recoger.</summary>
     public bool CanClaimTowerWeek(int floor) => TowerWeekBest >= floor && !(Data.TowerWeekClaimed?.Contains(floor) ?? false);
 
     public bool ClaimTowerWeek(int floor)

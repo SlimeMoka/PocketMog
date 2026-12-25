@@ -10,10 +10,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Mensaje de gracias con regalo. Sale solo al entrar, únicamente en la versión de <see cref="ThanksGift"/>,
-/// y se cierra con «Aceptar», que es cuando se cobra. En combate o en un contenido espera a que termine.
-/// </summary>
 public sealed class ThanksWindow : Window
 {
     private readonly Plugin plugin;
@@ -28,7 +24,6 @@ public sealed class ThanksWindow : Window
 
     private PetService Service => plugin.Service;
 
-    /// <summary>Está abierta exactamente mientras quede el regalo por aceptar.</summary>
     public override void PreOpenCheck() => IsOpen = Service.Character != 0 && ThanksGift.Due(Service.Sim, NewsWindow.Installed);
 
     public override bool DrawConditions() => Plugin.InGame && !Service.Game.InDuty && !Service.Game.InCombat && !plugin.RescueWindow.IsOpen;
@@ -82,13 +77,11 @@ public sealed class ThanksWindow : Window
         ImGui.SetCursorPosX(ImGui.GetCursorPosX() + ((w - size.X) / 2));
         if (ActionButtonText(Loc.T("thanks.accept"), size, true) && ThanksGift.Accept(Service.Sim, NewsWindow.Installed))
         {
-            // Se guarda en el momento: aunque el juego se cierre de golpe, no vuelve a salir.
             Service.Save();
             Service.Sounds.Play(SoundCue.Celebrate);
         }
     }
 
-    /// <summary>Las dos tarjetas de lo que se regala, repartidas a lo ancho.</summary>
     private static void Gifts(float w, float t)
     {
         var gap = 8 * S;

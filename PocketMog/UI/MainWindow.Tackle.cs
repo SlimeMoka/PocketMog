@@ -12,10 +12,8 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>Las cañas y los cebos del lago y las redes de los bosques: elegir, comprar y saber de dónde sale cada uno.</summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Lo que se enseña de una caña o una red en su tarjeta.</summary>
     private readonly record struct Tool(string Id, string NameKey, string DescKey, string? PerkKey, string Stats, int Price, int StampPrice, string? Achievement, bool Found, bool Has, bool Used, Action<Vg> Draw, Action Use, Func<ActionResult> Buy);
 
     private Tool RodTool(RodDef r) => new(
@@ -124,8 +122,6 @@ public sealed partial class MainWindow
             Service.Sounds.Play(SoundCue.Buy);
     }
 
-    // ---------------- El lago ----------------
-
     private void LakeTackle()
     {
         Section(Loc.T("tackle.rods"), FontAwesomeIcon.Fish, $"{Lake.RodCount}/{TackleCatalog.Rods.Length}");
@@ -179,7 +175,6 @@ public sealed partial class MainWindow
         return b.Rare > 1 ? text + " · " + Loc.T("bait.rare", Loc.N($"{b.Rare:0.#}")) : text;
     }
 
-    /// <summary>Debajo de la escena: la caña y el cebo que lleva, para cambiarlos sin salir de la pesca.</summary>
     private void TackleBar(float width)
     {
         using var off = ImRaii.Disabled(fishing is { Phase: not (FishingPhase.Ready or FishingPhase.Landed or FishingPhase.Lost) });
@@ -207,7 +202,6 @@ public sealed partial class MainWindow
         });
     }
 
-    /// <summary>Dibujito y desplegable, del ancho pedido.</summary>
     private static void ToolCombo(string id, float width, string shown, Action<Vg> draw, string tip, Action list)
     {
         var h = ImGui.GetFrameHeight();
@@ -233,8 +227,6 @@ public sealed partial class MainWindow
             WrapTip(shown + "\n" + tip);
     }
 
-    // ---------------- Los bosques ----------------
-
     private void WoodsNets()
     {
         Section(Loc.T("tackle.nets"), FontAwesomeIcon.Bug, $"{Woods.NetCount}/{NetCatalog.All.Length}");
@@ -255,9 +247,6 @@ public sealed partial class MainWindow
         });
     }
 
-    // ---------------- El Bazar Kupo ----------------
-
-    /// <summary>Lo que se compra con sellos para pescar y cazar.</summary>
     private void DrawKupoTackle()
     {
         ImGui.TextColored(Dim, Loc.T("bazaar.tackle_tip"));

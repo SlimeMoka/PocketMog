@@ -14,10 +14,8 @@ public enum Eyes
     Half,
     Wide,
 
-    /// <summary>Apretados: «> <».</summary>
     Tight,
 
-    /// <summary>Con estrellas dentro.</summary>
     Star,
     Heart,
 }
@@ -31,26 +29,20 @@ public enum Mouth
     Open,
     None,
 
-    /// <summary>Grito, con la boca muy abierta.</summary>
     Shout,
 
-    /// <summary>Sonrisa enseñando los dientes.</summary>
     Grin,
     Kiss,
 
-    /// <summary>Temblorosa.</summary>
     Wavy,
     Smirk,
 
-    /// <summary>Una «o» pequeña.</summary>
     Ooh,
     Tongue,
 }
 
-/// <summary>Cómo es el moogle: etapa, evolución y skins.</summary>
 public sealed record MogLook(Stage Stage, Form Form, string Fur, string Pom, string Wings, string Hat, string Accessory)
 {
-    /// <summary>Cuánto le falta al pompón para eclosionar (0-1), para dibujar las grietas.</summary>
     public float HatchProgress { get; init; }
 
     public bool Sick { get; init; }
@@ -63,36 +55,27 @@ public sealed record MogLook(Stage Stage, Form Form, string Fur, string Pom, str
 
     public string Outfit { get; init; } = "outfit_none";
 
-    /// <summary>Tamaño de las alas elegido (1 = normal).</summary>
     public float WingSize { get; init; } = 1f;
 
     public FaceData? Face { get; init; }
 
-    /// <summary>Tiene las manos ocupadas (caña, red, arma, regadera...): no se dibuja lo que lleva de accesorio en ellas.</summary>
     public bool Busy { get; init; }
 
-    /// <summary>Segunda evolución: un aura dorada y destellos alrededor.</summary>
     public bool Ascended { get; init; }
 
-    /// <summary>Sin la ropa de su evolución (gorro, bufanda, bolsa, capa...). La forma y sus bonus siguen igual.</summary>
     public bool PlainForm { get; init; }
 
-    /// <summary>La forma de la que se dibuja la ropa.</summary>
     public Form GearForm => PlainForm ? Form.Classic : Form;
 
-    /// <summary>Pieza de cabeza de aventura que lleva puesta (solo de aventura; tapa el sombrero).</summary>
     public (string Base, Rarity Rarity)? AdvHead { get; init; }
 
-    /// <summary>Pieza de cuerpo de aventura que lleva puesta (solo de aventura; tapa la ropa).</summary>
     public (string Base, Rarity Rarity)? AdvBody { get; init; }
 
-    /// <summary>Heridas de aventura (0-3): tiritas y vendas.</summary>
     public int Injury { get; init; }
 
     public static MogLook Default => new(Stage.Adult, Form.Classic, "fur_white", "pom_red", "wing_purple", "hat_none", "acc_none");
 }
 
-/// <summary>Dibuja el moogle con formas vectoriales. Origen = entre los pies, en el suelo; y crece hacia abajo.</summary>
 public static partial class MogPainter
 {
     public static readonly uint Line = Vg.Col(70, 46, 50);
@@ -111,24 +94,20 @@ public static partial class MogPainter
         _ => new(-23, 21, 19, -58, 31, 27, 22, 1.25f, 1f),
     };
 
-    /// <summary>Lo grande que es en cada etapa (adulto = 1).</summary>
     public static float SizeOf(Stage stage) => GeoFor(stage == Stage.Egg ? Stage.Baby : stage).Size;
 
-    /// <summary>Centro vertical y radios de la cabeza a escala 1 (ya multiplicados por el tamaño de la etapa).</summary>
     public static (float Y, float Rx, float Ry) HeadOf(MogLook look)
     {
         var g = ShapeFor(GeoFor(look.Stage == Stage.Egg ? Stage.Child : look.Stage), look.Body);
         return (g.HeadY * g.Size, g.HeadRx * g.Size, g.HeadRy * g.Size);
     }
 
-    /// <summary>Dónde quedan las manos (centro de cada brazo) a escala 1, sin contar cómo se mueve el cuerpo; radio de la mano.</summary>
     public static (Vector2 Left, Vector2 Right, float R) HandsOf(MogLook look, MogPose pose)
     {
         var g = Dipped(ShapeFor(GeoFor(look.Stage == Stage.Egg ? Stage.Child : look.Stage), look.Body), pose);
         return (ArmOf(g, -1, pose).End * g.Size, ArmOf(g, 1, pose).End * g.Size, 6 * g.Size);
     }
 
-    /// <summary>Las manos tal como se ven, con el salto, la inclinación y el aplastado de la postura (para ponerles algo encima).</summary>
     public static (Vector2 Left, Vector2 Right, float R) HandsAt(MogLook look, MogPose pose)
     {
         var (left, right, r) = HandsOf(look, pose);
@@ -137,7 +116,6 @@ public static partial class MogPainter
         return (v.P(left), v.P(right), r);
     }
 
-    /// <summary>Pone el lienzo como está el cuerpo: salto, inclinación, voltereta y aplastado. Las medidas siguen siendo a escala 1.</summary>
     internal static void Place(ref Vg v, MogLook look, MogPose pose)
     {
         var g = ShapeFor(GeoFor(look.Stage == Stage.Egg ? Stage.Child : look.Stage), look.Body);
@@ -158,10 +136,8 @@ public static partial class MogPainter
         return dip == 0 ? g : g with { BodyY = g.BodyY + dip, HeadY = g.HeadY + (dip * 1.15f) };
     }
 
-    /// <summary>Un punto dado en las medidas del adulto, llevado a este moogle (para que la mano llegue a la boca en todos).</summary>
     internal static Vector2 Fit(Geo g, Vector2 p)
     {
-        // Suelo, hombros, centro de la cabeza y coronilla.
         Span<float> from = stackalloc float[] { 0, -30.6f, -58, -85 };
         Span<float> to = stackalloc float[] { 0, g.BodyY - (g.BodyRy * 0.4f), g.HeadY, g.HeadY - g.HeadRy };
         float y;
@@ -176,13 +152,11 @@ public static partial class MogPainter
             y = to[i] + ((to[i + 1] - to[i]) * k);
         }
 
-        // De ancho manda la barriga abajo y la cabeza arriba.
         var body = g.BodyRx / 21f;
         var head = g.HeadRx / 31f;
         return new Vector2(p.X * (body + ((head - body) * Math.Clamp((-p.Y - 26) / 16, 0, 1))), y);
     }
 
-    /// <summary>Altura aproximada del moogle (sin pompón) a escala 1, para colocar bocadillos.</summary>
     public static float HeightOf(Stage stage)
     {
         if (stage == Stage.Egg)
@@ -272,18 +246,15 @@ public static partial class MogPainter
             (fur, shade) = (Vg.Mix(fur, Vg.Col(200, 230, 190), 0.35f), Vg.Mix(shade, Vg.Col(150, 190, 140), 0.35f));
         var line = look.Fur == "fur_shadow" ? Vg.Col(40, 32, 48) : Line;
 
-        // Pies en el suelo; el cuerpo salta, se balancea y se aplasta.
         var baseVg = vg;
         var stand = g;
         g = Dipped(g, pose);
         Place(ref vg, look, pose);
         vg.Scale *= g.Size;
 
-        // De espaldas (al girar) no se le ve la cara, y las alas quedan delante.
         var (turnX, facing) = MathF.SinCos(pose.Spin * MathF.Tau);
         var back = pose.Spin != 0 && facing < -0.15f;
 
-        // La cabeza va a su aire: gira sobre el cuello.
         var hv = vg;
         if (pose.HeadTilt != 0 || pose.HeadX != 0 || pose.HeadY != 0)
         {
@@ -295,18 +266,15 @@ public static partial class MogPainter
         if (pose.Fx != null)
             EmoteArt.Behind(baseVg.At(new Vector2(pose.X * g.Size, 0), 0, g.Size), pose, time);
 
-        // Segunda evolución: un halo dorado detrás que late despacio y destellos que suben (no salta con él).
         if (look.Ascended)
             AscendedAura(baseVg, g, time);
 
-        // Sombra (no salta).
         var shadow = baseVg;
         shadow.Scale *= g.Size;
         var shrink = 1 - Math.Clamp(pose.Jump / 50, 0, 0.6f);
         var flat = Math.Clamp((MathF.Abs(pose.Tilt) - 0.6f) / 0.8f, 0, 1);
         shadow.Soft(pose.X + (MathF.Sin(pose.Tilt) * 40 * flat), 1, (31 + (flat * 18)) * shrink, 6.6f * shrink, Vg.Col(52, 30, 56), 0.5f, 0.15f);
 
-        // Alas.
         var wingY = g.BodyY - (g.BodyRy * 0.55f);
         void Wings()
         {
@@ -314,14 +282,12 @@ public static partial class MogPainter
                 DrawWing(vg, look.Wings, side, new Vector2(side * g.BodyRx * (back ? 0.3f : 0.7f), wingY), g.WingScale * Math.Clamp(look.WingSize, 0.5f, 1.8f), pose.Wing, line, time);
         }
 
-        // Capas y mochilas, entre las alas y el cuerpo.
         if (!back)
         {
             Wings();
             DrawBack(vg, look, g, line, time);
         }
 
-        // Pies y cuerpo.
         var fluffy = look.Body == BodyType.Fluffy;
         var soft = Vg.Mix(fur, shade, 0.75f);
         var fine = vg.Scale > 0.62f;
@@ -338,14 +304,11 @@ public static partial class MogPainter
         else
             DrawOutfit(vg, look.Outfit, g, line, time);
 
-        // La cabeza da sombra en los hombros.
         if (Vg.Fine)
             vg.Soft(0, g.HeadY + g.HeadRy - 1, g.BodyRx * 0.8f, 9, Vg.Col(60, 30, 66), 0.5f, 0.2f);
 
-        // Correas y bolsas, y lo que lleva en las manos.
         DrawStraps(vg, look, g, line, time);
 
-        // Brazos: los que cuelgan van detrás de la cabeza; los levantados, delante de todo.
         var sleeve = SleeveOf(look);
         void Arm(int side)
         {
@@ -374,7 +337,6 @@ public static partial class MogPainter
         if (!highR || back)
             Arm(1);
 
-        // Orejas y cabeza.
         var hy = g.HeadY;
         foreach (var side in new[] { -1, 1 })
             DrawEar(hv, look.Ears, side, g, fur, soft, line, back: back);
@@ -387,10 +349,8 @@ public static partial class MogPainter
                 DrawEar(hv, look.Ears, side, g, fur, soft, line, front: true);
         }
 
-        // Antena y pompón: siempre por detrás del sombrero o del casco, y asomando por encima.
         DrawAntenna(hv, look, g, pose, line, time);
 
-        // La cara se corre hacia donde mira o gira, y desaparece al darse la vuelta.
         if (!back)
         {
             var face = hv.At(new Vector2(turnX * 13, pose.LookY * 4.4f));

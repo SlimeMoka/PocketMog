@@ -6,16 +6,10 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Las doce zonas del Lago Moguri. Se ven desde la orilla: cielo y paisaje arriba, agua abajo y, a la izquierda, el sitio
-/// desde el que pesca el moogle. Primero <see cref="Lake"/>, luego el moogle y los peces, y al final <see cref="LakeFront"/>.
-/// </summary>
 public static unsafe partial class ScenePainter
 {
-    /// <summary>Altura a la que empieza el agua, altura de las tablas donde pisa el moogle y hasta dónde llegan (unidades; alto = 330).</summary>
     public const float LakeShore = 128, LakePier = 262, LakePierEnd = 126;
 
-    /// <summary>Colores de cada zona: cielo arriba y abajo, agua clara y honda.</summary>
     private readonly record struct Waters(uint SkyTop, uint SkyLow, uint Shallow, uint Deep);
 
     private static Waters WatersOf(string zone) => zone switch
@@ -34,7 +28,6 @@ public static unsafe partial class ScenePainter
         _ => new(Vg.Col(120, 190, 240), Vg.Col(220, 240, 250), Vg.Col(130, 205, 225), Vg.Col(44, 116, 166)),
     };
 
-    /// <summary>El paisaje, el agua y el embarcadero.</summary>
     public static void Lake(ImDrawListPtr dl, Vector2 min, Vector2 max, string zone, float time, LakeNow now)
     {
         var before = Hour;
@@ -57,7 +50,6 @@ public static unsafe partial class ScenePainter
         Hour = before;
     }
 
-    /// <summary>Lo que va por delante: plantas de la orilla, el tiempo que hace y la luz de la hora.</summary>
     public static void LakeFront(ImDrawListPtr dl, Vector2 min, Vector2 max, string zone, float time, LakeNow now)
     {
         var before = Hour;
@@ -70,7 +62,6 @@ public static unsafe partial class ScenePainter
         Lighting(dl, min, max, zone == "crystal" ? "bg_house" : "lake", time);
         if (zone != "crystal" && now.Sky == FishSky.Storm)
         {
-            // Relámpago de vez en cuando, suave para que no moleste.
             var k = time % 7.3f;
             if (k < 0.35f)
                 c.Band(0, H, Vg.Col(235, 240, 255, (int)(70 * (1 - (k / 0.35f)))));
@@ -78,8 +69,6 @@ public static unsafe partial class ScenePainter
 
         Hour = before;
     }
-
-    // ---------------- Agua ----------------
 
     private static void LakeWater(Ctx c, string zone, Waters w, LakeNow now, float grey)
     {
@@ -89,7 +78,6 @@ public static unsafe partial class ScenePainter
         c.Grad(LakeShore, 210, Tone(w.Shallow), Tone(Vg.Mix(w.Shallow, w.Deep, 0.7f)));
         c.Grad(210, H, Tone(Vg.Mix(w.Shallow, w.Deep, 0.7f)), Tone(w.Deep));
 
-        // Brillo del cielo junto a la otra orilla.
         c.Grad(LakeShore, LakeShore + 16, Vg.Col(255, 255, 255, 90), Vg.Col(255, 255, 255, 0));
 
         if (Vg.Fine)
@@ -116,7 +104,6 @@ public static unsafe partial class ScenePainter
             }
         }
 
-        // Olas: más juntas y finas lejos, más largas cerca.
         var wind = now.Sky is FishSky.Wind or FishSky.Storm ? 2f : 1f;
         for (var row = 0; row < 11; row++)
         {
@@ -133,7 +120,6 @@ public static unsafe partial class ScenePainter
             }
         }
 
-        // Destellos.
         for (var i = 0; i < 9; i++)
         {
             var tw = MathF.Sin((c.T * 1.7f) + (i * 2.3f));
@@ -142,7 +128,6 @@ public static unsafe partial class ScenePainter
             v.Star(LakePierEnd + 24 + ((i * 67) % Math.Max(1, c.W - LakePierEnd - 40)), LakeShore + 16 + ((i * 43) % 150), 1.4f + (tw * 1.6f), Vg.Col(255, 255, 255, (int)(170 * tw)), i);
         }
 
-        // Anillos de las gotas.
         if (zone == "crystal" || now.Sky is FishSky.Rain or FishSky.Storm)
         {
             var n = zone == "crystal" ? 4 : now.Sky == FishSky.Storm ? 26 : 18;
@@ -158,8 +143,6 @@ public static unsafe partial class ScenePainter
             }
         }
     }
-
-    // ---------------- La otra orilla ----------------
 
     private static void LakeFar(Ctx c, string zone, LakeNow now)
     {
@@ -197,7 +180,6 @@ public static unsafe partial class ScenePainter
                 break;
             case "falls":
             {
-                // Farallón con la cascada y su arcoíris.
                 var x = c.W * 0.66f;
                 var rock = Vg.Col(112, 124, 128);
                 Crag(c, [new(x - 152, s), new(x - 124, 54), new(x - 92, 32), new(x - 60, 24), new(x - 26, 22), new(x + 28, 20), new(x + 66, 18), new(x + 98, 28), new(x + 130, 46), new(x + 196, s)], s, rock, 5);
@@ -233,7 +215,6 @@ public static unsafe partial class ScenePainter
                 c.Band(s - 4, s, Vg.Col(76, 106, 62));
                 for (var i = 0; i < 4; i++)
                 {
-                    // Rayos de sol entre las copas.
                     var x = c.W * (0.3f + (i * 0.18f));
                     v.Beam(x + 7, 0, 22, x - 30, s, 44, Vg.Col(255, 246, 190, (int)(80 * c.Day)));
                 }
@@ -306,7 +287,6 @@ public static unsafe partial class ScenePainter
                 break;
             case "stars":
             {
-                // Siempre se ven estrellas, hasta de día.
                 for (var i = 0; i < 40; i++)
                 {
                     var tw = 0.5f + (0.5f * MathF.Sin((c.T * 2) + (i * 1.9f)));
@@ -317,7 +297,6 @@ public static unsafe partial class ScenePainter
                 ShootingStar(c, 3.4f);
                 for (var i = 0; i < 4; i++)
                 {
-                    // Islitas flotantes.
                     var x = c.W * (0.42f + (i * 0.17f));
                     var y = 62 + (i * 29 % 38) + (MathF.Sin(c.T + i) * 3);
                     var r = 24 - (i % 2 * 7);
@@ -336,8 +315,6 @@ public static unsafe partial class ScenePainter
             }
         }
     }
-
-    // ---------------- Desde donde pesca ----------------
 
     private static void LakePlace(Ctx c, string zone)
     {
@@ -385,7 +362,6 @@ public static unsafe partial class ScenePainter
                 }
                 else if (zone == "springs")
                 {
-                    // Cubo y toalla.
                     v.Poly(new Vector2[] { new(8, y - 16), new(28, y - 16), new(25, y - 2), new(11, y - 2) }, Vg.Col(196, 146, 92), Vg.Col(120, 82, 50), 1.1f);
                     v.Rect(5, y - 20, 24, y - 14, Vg.Col(250, 250, 250), Vg.Col(170, 170, 180), 1);
                     v.Line(8, y - 17, 21, y - 17, Vg.Col(235, 110, 120), 1.6f);
@@ -410,7 +386,6 @@ public static unsafe partial class ScenePainter
                 break;
             default:
             {
-                // Embarcadero de tablas.
                 var wood = zone switch { "mist" => Vg.Col(122, 108, 98), "forest" => Vg.Col(140, 102, 70), "lilies" => Vg.Col(200, 92, 82), _ => Vg.Col(188, 142, 94) };
                 var line = Vg.Darken(wood, 0.42f);
                 for (var i = 0; i < 3; i++)
@@ -446,8 +421,6 @@ public static unsafe partial class ScenePainter
             }
         }
     }
-
-    // ---------------- Primer plano ----------------
 
     private static void LakeNear(Ctx c, string zone)
     {
@@ -573,8 +546,6 @@ public static unsafe partial class ScenePainter
                 break;
         }
     }
-
-    // ---------------- Piezas del lago ----------------
 
     private static void Reed(Ctx c, float x, float y, float h, int seed, bool tail)
     {

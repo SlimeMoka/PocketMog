@@ -4,7 +4,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Los dibujos de las mejoras de la barca, en un cuadro de 58 puntos; lucen más con cada nivel.</summary>
 public static partial class BoatPainter
 {
     private static uint Metal(int level) => level switch { <= 1 => Vg.Col(158, 170, 192), 2 => Vg.Col(240, 196, 96), _ => Vg.Col(140, 214, 244) };
@@ -101,7 +100,6 @@ public static partial class BoatPainter
             v.Curve(4, y + 6.8f, 10, y + 5.4f, x - 5, y + 7, Vg.Col(132, 84, 54, 170), 0.9f);
         }
 
-        // Un fleje de metal por nivel, con sus remaches.
         var metal = Metal(level);
         for (var i = 0; i < level; i++)
         {
@@ -115,7 +113,6 @@ public static partial class BoatPainter
 
     private static void HoldIcon(Vg v, int level, float t)
     {
-        // Los peces asoman, con la caja delante.
         for (var i = 0; i < level + 1; i++)
         {
             var x = (i - (level / 2f)) * (28f / (level + 1));
@@ -165,7 +162,6 @@ public static partial class BoatPainter
         v.Line(-10, 16, 6, 16, Vg.Lighten(metal, 0.55f), 1.2f);
     }
 
-    /// <summary>Un rollo de cabo.</summary>
     private static void Coil(Vg v, int level)
     {
         var rope = level >= 3 ? Vg.Col(196, 224, 244) : Vg.Col(226, 194, 138);

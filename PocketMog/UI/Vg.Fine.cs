@@ -4,20 +4,14 @@ using Dalamud.Bindings.ImGui;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// El acabado de los pinceles: cada forma lleva volumen (luz arriba a la izquierda, sombra violácea abajo a la derecha),
-/// las líneas gordas se redondean como un tubo y el contorno pesa más por abajo. Lo que ocupa pocos píxeles se pinta liso.
-/// </summary>
 public partial struct Vg
 {
-    /// <summary>Pintar con volumen (falso: colores lisos, para equipos modestos).</summary>
     public static bool Fine = true;
 
     private static nint cropList;
     private static Vector2 cropMin;
     private static Vector2 cropMax;
 
-    /// <summary>Mientras dure, lo que cae entero fuera del recorte de esta lista ni se calcula. Solo para lo que después no se mueve ni se amplía.</summary>
     public static unsafe Cropped Crop(ImDrawListPtr dl)
     {
         var back = new Cropped(cropList, cropMin, cropMax);
@@ -25,7 +19,6 @@ public partial struct Vg
         return back;
     }
 
-    /// <summary>Mientras dure se dibuja todo, se vea o no: para medir lo que ocupa un dibujo.</summary>
     public static Cropped Whole()
     {
         var back = new Cropped(cropList, cropMin, cropMax);
@@ -33,7 +26,6 @@ public partial struct Vg
         return back;
     }
 
-    /// <summary>Al acabar deja el recorte como estaba.</summary>
     public readonly struct Cropped(nint list, Vector2 min, Vector2 max) : IDisposable
     {
         public void Dispose() => (cropList, cropMin, cropMax) = (list, min, max);
@@ -41,10 +33,8 @@ public partial struct Vg
 
     private readonly unsafe bool Hidden(Vector2 lo, Vector2 hi) => cropList != 0 && cropList == (nint)Dl.Handle && (hi.X < cropMin.X || hi.Y < cropMin.Y || lo.X > cropMax.X || lo.Y > cropMax.Y);
 
-    /// <summary>¿Se ve algo de lo que cabe en ese círculo (en las unidades del dibujo)?</summary>
     public readonly bool Sees(float x, float y, float r) => !Hidden(P(x, y), r * Wide);
 
-    /// <summary>¿Queda fuera de la vista algo que cabe en un círculo de ese radio (en pantalla)?</summary>
     private readonly bool Hidden(Vector2 c, float r) => Hidden(c - new Vector2(r), c + new Vector2(r));
 
     private readonly unsafe bool Hidden(ReadOnlySpan<Vector2> on, float spare)
@@ -63,7 +53,6 @@ public partial struct Vg
 
     private readonly float Wide => Scale * MathF.Max(MathF.Abs(Stretch.X), MathF.Abs(Stretch.Y));
 
-    /// <summary>De un color salen los cinco tonos con los que se modela.</summary>
     private readonly struct Tone
     {
         private readonly Vector3 hi;
@@ -79,7 +68,6 @@ public partial struct Vg
             alpha = col & 0xFF000000;
             var light = ((mid.X * 0.3f) + (mid.Y * 0.59f) + (mid.Z * 0.11f)) / 255;
 
-            // En lo oscuro (tinta, pupilas) el brillo casi no se nota; en lo muy claro la sombra es más suave.
             var up = k * (0.06f + (0.32f * MathF.Min(1, light * 1.5f)));
             var down = k * (1 - (0.3f * Step(0.8f, 1, light)));
             hi = Vector3.Lerp(mid, new Vector3(255, 250, 230), up);
@@ -90,7 +78,6 @@ public partial struct Vg
 
         private uint Pack(Vector3 c) => alpha | (uint)c.X | ((uint)c.Y << 8) | ((uint)c.Z << 16);
 
-        /// <summary>El tono de un punto según hacia dónde mira (en pantalla).</summary>
         public uint At(float nx, float ny)
         {
             var flat = (nx * nx) + (ny * ny);
@@ -104,7 +91,6 @@ public partial struct Vg
             return Pack((lo * w.Lo) + (mid * w.Mid) + (hi * w.Hi) + (deep * w.Deep) + (glow * w.Glow));
         }
 
-        /// <summary>El tono de una cara plana: 0 la parte con más luz, 1 la que menos.</summary>
         public uint Slope(float t) => Pack(t < 0.5f ? Vector3.Lerp(hi, mid, Step(0, 0.5f, t)) : Vector3.Lerp(mid, lo, Step(0.5f, 1, t)));
 
         public uint Ink(uint line, float k) => Mix(line, Pack(Vector3.Lerp(deep, Vector3.Zero, 0.45f)), k);
@@ -114,7 +100,6 @@ public partial struct Vg
 
     private const int Side = (Facing * 2) + 1;
 
-    /// <summary>Cuánto lleva de cada tono un punto según hacia dónde mira: es siempre lo mismo, así que se calcula una sola vez.</summary>
     private static readonly (float Lo, float Mid, float Hi, float Deep, float Glow)[] Lit = Lights();
 
     private static (float Lo, float Mid, float Hi, float Deep, float Glow)[] Lights()
@@ -144,7 +129,6 @@ public partial struct Vg
 
     private static readonly Vector2[][] Rounds = new Vector2[65][];
 
-    /// <summary>Los puntos de una circunferencia de radio 1 (hasta 64).</summary>
     private static Vector2[] Round(int n)
     {
         if (Rounds[n] is { } got)
@@ -165,17 +149,14 @@ public partial struct Vg
         return k * k * (3 - (2 * k));
     }
 
-    /// <summary>Con cuánta fuerza se modela algo de este tamaño (en píxeles) y color; 0: liso.</summary>
     private readonly float Depth(uint fill, float px, float full = 1)
     {
         if (!Fine || Flat || px < 3.4f || (fill >> 24) < 232)
             return 0;
 
-        // Lo enorme (cielos, paredes, suelos) lo modela el propio escenario.
         return full * Step(2, 6, px) * (1 - Step(170, 420, px));
     }
 
-    /// <summary>El contorno toma algo del color de dentro, como en una ilustración coloreada a mano.</summary>
     private readonly uint Tint(uint stroke, uint fill)
     {
         if (!Fine || Flat || (fill >> 24) < 200 || (stroke >> 24) < 128)
@@ -190,7 +171,6 @@ public partial struct Vg
 
     private static ReadOnlySpan<float> RingsSmall => [0.68f, 1];
 
-    /// <summary>Rellena un contorno (en pantalla) visible entero desde <paramref name="c"/> como si fuera un bulto.</summary>
     private readonly unsafe void Mound(Vector2 c, ReadOnlySpan<Vector2> on, uint fill, float px, float k, float round = 1)
     {
         var n = on.Length;
@@ -232,7 +212,6 @@ public partial struct Vg
                 *vtx++ = new ImDrawVert { Pos = c + (d * r), Uv = uv, Col = col };
             }
 
-            // Borde suave de un píxel, hacia fuera.
             var along = on[i + 1 == n ? 0 : i + 1] - on[i == 0 ? n - 1 : i - 1];
             var l = along.Length();
             var o = l < 0.01f ? Vector2.Zero : new Vector2(along.Y, -along.X) * (turn * 0.9f / l);
@@ -262,7 +241,6 @@ public partial struct Vg
         Dl.Handle->VtxCurrentIdx = first + (uint)((n * rows) + 1);
     }
 
-    /// <summary>El canto: un filo de luz por donde le da y el reflejo frío del suelo por el lado contrario.</summary>
     private readonly unsafe void Rim(Vector2 c, ReadOnlySpan<Vector2> on, uint fill, float px, float k)
     {
         var n = on.Length;
@@ -295,7 +273,6 @@ public partial struct Vg
             var col = (up >= down ? hi : cool) | ((uint)(MathF.Max(up, down) * k * 255) << 24);
             var none = col & 0x00FFFFFF;
 
-            // Hacia dentro siempre queda dentro: se va hacia el centro, no por la normal.
             var into = c - on[i];
             var l = into.Length();
             into = l < 0.01f ? Vector2.Zero : into / l;
@@ -325,7 +302,6 @@ public partial struct Vg
         Dl.Handle->VtxCurrentIdx = first + (uint)(n * 3);
     }
 
-    /// <summary>Vuelve a dar color a los vértices que se acaban de pintar: una luz que cae en diagonal. No añade ninguno.</summary>
     private readonly unsafe void Slant(int from, uint fill, float k)
     {
         var to = Dl.VtxBuffer.Size;
@@ -348,7 +324,6 @@ public partial struct Vg
         }
     }
 
-    /// <summary>Contorno cerrado, en pantalla: esquinas en punta y más peso por abajo a la derecha.</summary>
     private readonly unsafe void Ink(ReadOnlySpan<Vector2> on, uint col, float w)
     {
         var n = on.Length;
@@ -413,7 +388,6 @@ public partial struct Vg
 
     private static ReadOnlySpan<float> Across => [-1, -0.8f, -0.36f, 0.12f, 0.6f, 0.88f, 1];
 
-    /// <summary>Línea gorda (en pantalla) con el volumen de un tubo.</summary>
     private readonly unsafe void Tube(Vector2 a, Vector2 c, Vector2 b, bool bent, float w, uint col, float k)
     {
         var len = Vector2.Distance(a, c) + Vector2.Distance(c, b);
@@ -462,9 +436,6 @@ public partial struct Vg
         Dl.Handle->VtxCurrentIdx = first + (uint)((n + 1) * m);
     }
 
-    // ---------------- Pinceles sueltos ----------------
-
-    /// <summary>Mancha que se deshace hacia fuera (sombras, coloretes, resplandores). <paramref name="core"/>: hasta dónde es maciza.</summary>
     public readonly unsafe void Soft(float x, float y, float rx, float ry, uint col, float k = 1, float core = 0)
     {
         var px = (rx + ry) * Scale * 0.5f;
@@ -517,7 +488,6 @@ public partial struct Vg
         Dl.Handle->VtxCurrentIdx = first + (uint)((n * rings.Length) + 1);
     }
 
-    /// <summary>Trazo de tinta que afina en las puntas; <paramref name="ends"/>: el grosor de las puntas (1: igual que en medio).</summary>
     public readonly void Stroke(float x0, float y0, float cx, float cy, float x1, float y1, uint col, float thick, float ends = 0.12f)
     {
         if (Fine)
@@ -532,7 +502,6 @@ public partial struct Vg
         if (len < 0.5f || Hidden([a, c, b], w))
             return;
 
-        // Por debajo de un píxel no se estrecha más: se aclara.
         if (w < 1)
         {
             col = WithAlpha(col, MathF.Max(0.35f, w));
@@ -579,7 +548,6 @@ public partial struct Vg
         Dl.Handle->VtxCurrentIdx = first + (uint)((n + 1) * 4);
     }
 
-    /// <summary>Paño tensado entre dos varillas curvas que salen del mismo punto (alas, paraguas, velas): claro donde abomba y oscuro junto a ellas.</summary>
     public readonly unsafe void Web(Vector2 root, Vector2 bend0, Vector2 tip0, Vector2 bend1, Vector2 tip1, Vector2 dip, uint near, uint far, uint rim)
     {
         const int nx = 9;
@@ -624,10 +592,6 @@ public partial struct Vg
         Dl.Handle->VtxCurrentIdx = first + (nx * ny);
     }
 
-    /// <summary>
-    /// Mata de hojas de borde ondulado. La luz es la de la copa entera (centro y radio en <paramref name="whole"/>), no la de cada mata:
-    /// así varias juntas parecen follaje y no bolas.
-    /// </summary>
     public readonly unsafe void Clump(float x, float y, float r, float squash, float turn, Vector3 whole, uint hi, uint mid, uint low)
     {
         var px = r * Scale;
@@ -683,7 +647,6 @@ public partial struct Vg
         Dl.Handle->VtxCurrentIdx = first + (uint)((n * 3) + 1);
     }
 
-    /// <summary>Cuadrilátero que pasa del color del lado a-b al del lado d-c.</summary>
     public readonly unsafe void Veil(Vector2 a, Vector2 b, Vector2 c, Vector2 d, uint ca, uint cb, uint cc, uint cd)
     {
         var uv = ImGui.GetFontTexUvWhitePixel();
@@ -706,7 +669,6 @@ public partial struct Vg
         Dl.Handle->VtxCurrentIdx = first + 4;
     }
 
-    /// <summary>Malla de <paramref name="w"/> por <paramref name="h"/> puntos, cada uno con su color: para modelar cuerpos con todos sus tonos.</summary>
     public readonly unsafe void Sheet(int w, int h, ReadOnlySpan<Vector2> pts, ReadOnlySpan<uint> cols)
     {
         var n = w * h;
@@ -741,7 +703,6 @@ public partial struct Vg
         Dl.Handle->VtxCurrentIdx = first + (uint)n;
     }
 
-    /// <summary>Rayo de luz: más vivo por el centro, se apaga hacia los lados y hacia abajo.</summary>
     public readonly void Beam(float x0, float y0, float w0, float x1, float y1, float w1, uint col)
     {
         var none = col & 0x00FFFFFF;

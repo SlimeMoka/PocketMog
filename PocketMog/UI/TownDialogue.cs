@@ -11,13 +11,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Una opción de la caja de diálogo.</summary>
 public sealed record TalkOption(FontAwesomeIcon Icon, string Text, Action Do);
 
-/// <summary>
-/// La caja de diálogo del pueblo: nombre, texto que se va escribiendo y, al acabar, opciones. Se pasa pulsando en la escena o con la
-/// barra espaciadora.
-/// </summary>
 public sealed class TownDialogue
 {
     private readonly record struct Page(string Name, uint Color, string Text, bool Mine, string? Voice);
@@ -35,16 +30,12 @@ public sealed class TownDialogue
 
     public bool Open => pages.Count > 0;
 
-    /// <summary>Quién está hablando ahora mismo (nulo: nadie, o ya lo ha dicho todo).</summary>
     public bool Speaking => Open && index < pages.Count && typed < pages[index].Text.Length;
 
-    /// <summary>La página de ahora la dice tu moogle.</summary>
     public bool Mine => Open && pages[Math.Min(index, pages.Count - 1)].Mine;
 
-    /// <summary>El vecino con el que se habla (nulo: es un cartel o una cosa).</summary>
     public string? With { get; private set; }
 
-    /// <summary>La caja está encima del ratón: el clic es para ella.</summary>
     public bool Hovered { get; private set; }
 
     public void Begin(string? neighbor)
@@ -63,7 +54,6 @@ public sealed class TownDialogue
         With = null;
     }
 
-    /// <summary><paramref name="voice"/>: con qué voz se oye (nulo: la del vecino con el que se habla; los carteles no suenan).</summary>
     public void Say(string name, uint color, string text, bool mine = false, string? voice = null)
     {
         if (!Open)
@@ -71,7 +61,6 @@ public sealed class TownDialogue
         pages.Add(new Page(name, color, text, mine, mine || name.Length == 0 ? null : voice ?? With));
     }
 
-    /// <summary>Lo que se puede elegir cuando acaben las páginas.</summary>
     public void Choices(IEnumerable<TalkOption> list)
     {
         options.Clear();
@@ -79,7 +68,6 @@ public sealed class TownDialogue
         slid = 0;
     }
 
-    /// <summary>Lo que pasa al cerrar la última página (si no hay opciones).</summary>
     public void Then(Action action) => after = action;
 
     private bool Last => index >= pages.Count - 1;
@@ -107,14 +95,12 @@ public sealed class TownDialogue
 
         if (Full)
         {
-            // Se ha pulsado para leerlo de golpe: no sigue hablando solo.
             if (waiting || skipped)
                 Quiet(sounds);
             waiting = skipped = false;
             return;
         }
 
-        // Empieza a hablar en cuanto acaba lo que estuviera sonando (una fanfarria, unas monedas).
         if (waiting && !sounds.Busy)
         {
             waiting = false;
@@ -136,7 +122,6 @@ public sealed class TownDialogue
         sounds.Hush();
     }
 
-    /// <summary>Pasa página, o acaba de escribir la que hay.</summary>
     public void Advance()
     {
         if (!Open || opened < 0.12f)
@@ -161,7 +146,6 @@ public sealed class TownDialogue
         after = null;
         if (next != null)
         {
-            // Lo siguiente puede abrir otra página: se vacía la caja, pero se sigue hablando con el mismo.
             var with = With;
             pages.Clear();
             index = 0;
@@ -175,7 +159,6 @@ public sealed class TownDialogue
         Close();
     }
 
-    /// <summary>Dibuja la caja al pie de la escena y atiende sus opciones. <paramref name="click"/>: se ha pulsado en la escena.</summary>
     public void Draw(ImDrawListPtr dl, Vector2 min, Vector2 size, float t, bool click, bool key)
     {
         Hovered = false;
@@ -190,8 +173,6 @@ public sealed class TownDialogue
         var portrait = 0f;
         var lines = UiKit.WrapToWidth(page.Text, wide - (pad * 2) - portrait);
 
-        // Las páginas largas crecen hacia arriba; mínimo tres líneas, para que la caja no baile.
-        // Si hay mucho que elegir y poco sitio, la caja se encoge hasta lo justo para lo que dice.
         var tight = Asking && options.Count * (line + (15 * s)) / 2 > size.Y - (3 * (line + (2 * s))) - (62 * s);
         var rows = Math.Max(tight ? 1 : 3, lines.Count);
         var height = (rows * (line + (2 * s))) + (pad * 1.6f) + (6 * s);
@@ -204,7 +185,6 @@ public sealed class TownDialogue
         dl.AddRect(a, b, Vg.Darken(page.Color, 0.3f), 16 * s, ImDrawFlags.None, 2.6f * s);
         dl.AddRect(a + new Vector2(4 * s), b - new Vector2(4 * s), Vg.WithAlpha(page.Color, 0.45f), 13 * s, ImDrawFlags.None, 1.2f * s);
 
-        // Placa del nombre.
         if (page.Name.Length > 0)
         {
             var ns = ImGui.CalcTextSize(page.Name);
@@ -219,7 +199,6 @@ public sealed class TownDialogue
             dl.AddText(na + new Vector2(11, 3) * s, Vg.Col(255, 255, 255), page.Name);
         }
 
-        // El texto, letra a letra.
         var left = (int)typed;
         for (var i = 0; i < lines.Count && left > 0; i++)
         {
@@ -247,7 +226,6 @@ public sealed class TownDialogue
 
     private void Options(ImDrawListPtr dl, Vector2 min, Vector2 size, Vector2 a, Vector2 b, bool click, bool key, Vector2 mouse, float s, float line, uint color)
     {
-        // Encima de la caja, a la derecha. Si no caben en una columna, en dos.
         var row = line + (11 * s);
         var room = a.Y - min.Y - (26 * s);
         var columns = options.Count * (row + (4 * s)) > room ? 2 : 1;
@@ -258,7 +236,6 @@ public sealed class TownDialogue
         var heights = options.Select(o => Math.Max(row, (UiKit.WrapToWidth(o.Text, w - icon - (28 * s)).Count * line) + (11 * s))).ToArray();
         TalkOption? chosen = null;
 
-        // Lo que no quepa, se desplaza con la rueda o con las flechas.
         var foot = a.Y - (20 * s);
         var tall = Enumerable.Range(0, columns).Max(c => heights.Skip(c * rows).Take(rows).Sum(h => h + (4 * s)));
         var roof = min.Y + (5 * s);

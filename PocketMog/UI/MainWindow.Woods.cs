@@ -12,13 +12,8 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Pueblo > Bosques Moguris. A la izquierda, el bosque elegido y la caza con red; a la derecha, cuatro pestañas: los bosques de hoy,
-/// las redes, la caja (vender los repetidos) y el álbum con los 120 bichos.
-/// </summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Sitio de los bosques dentro del Pueblo.</summary>
     private const int WoodsPlaceSub = 3;
 
     private static readonly Vector4 PlatinumText = new(0.75f, 0.9f, 1f, 1);
@@ -32,10 +27,8 @@ public sealed partial class MainWindow
 
     private bool InWoods => tab == TownTab && townSub == WoodsPlaceSub;
 
-    /// <summary>Se ve el bosque a la izquierda (si duerme, está de aventura o es un huevo, se ve la casa).</summary>
     private bool WoodsOnScreen => InWoods && !Sim.Away && !Sim.Pet.Sleeping && !Sim.IsEgg;
 
-    /// <summary>Bosque que se está mirando (si aún no ha elegido, el primero de los abiertos).</summary>
     private WoodZoneDef WoodSpot
     {
         get
@@ -70,15 +63,11 @@ public sealed partial class MainWindow
         huntView.Reset();
     }
 
-    // ---------------- La escena ----------------
-
-    /// <summary>Lado izquierdo: el bosque con el moogle y, si está cazando, el minijuego.</summary>
     private void DrawWoodsScene(Vector2 size, float dt)
     {
         var zone = WoodSpot;
         var open = Woods.IsOpen(zone.Id);
 
-        // Se acaba si se duerme, se cansa, cambia el día... (pero deja terminar con el bicho que ya ha salido).
         if (hunting is { Phase: HuntPhase.Rustle } && (!open || Woods.CanHunt() != ActionResult.Ok))
         {
             if (open)
@@ -127,7 +116,6 @@ public sealed partial class MainWindow
 
         dl.PopClipRect();
 
-        // Botones, debajo de la escena: del mismo alto se esté cazando o no, para que nada se mueva al empezar.
         ImGui.Spacing();
         var tall = ImGui.GetFrameHeight() * 1.25f;
         var button = new Vector2(size.X - tall - (6 * S), tall);
@@ -168,7 +156,6 @@ public sealed partial class MainWindow
         messageUntil = DateTime.UtcNow.AddSeconds(4);
     }
 
-    /// <summary>Avanza la caza y guarda lo que se coja. Tras cada bicho hay que pulsar: así no gasta energía si se deja sola.</summary>
     private void HuntStep(BugHunt game, float dt, Vector2? aim, bool pressed, float width)
     {
         var before = game.Phase;
@@ -193,8 +180,6 @@ public sealed partial class MainWindow
             Woods.Miss();
         }
     }
-
-    // ---------------- El lado derecho ----------------
 
     private void DrawWoods()
     {
@@ -234,7 +219,6 @@ public sealed partial class MainWindow
         Section(Loc.T("woods.open_today"), FontAwesomeIcon.DoorOpen, $"{today.Length}/{WoodsCatalog.Zones.Length}");
         WoodCards("##woodsopen", WoodsCatalog.Zones.Where(z => today.Contains(z.Id)).Select(z => z.Id), null);
 
-        // Los diez del bosque elegido, de un vistazo.
         var zone = WoodSpot;
         Section(Loc.T("woods.bugs_of", Loc.T(zone.NameKey)), FontAwesomeIcon.Bug, $"{Woods.SpeciesIn(zone.Id)}/{WoodsCatalog.InZone(zone.Id).Count()}");
         BugStrip(zone.Id);
@@ -265,7 +249,6 @@ public sealed partial class MainWindow
         },
         z => woodZone = z);
 
-    /// <summary>Fila con los bichos de un bosque: en sombra los que faltan y apagados los que ahora no salen.</summary>
     private void BugStrip(string zone)
     {
         IconStrip(WoodsCatalog.InZone(zone), 44 * S, (b, pos, size) =>
@@ -278,8 +261,6 @@ public sealed partial class MainWindow
         });
         ImGui.TextColored(Dim, Loc.T("woods.strip_tip"));
     }
-
-    // ---------------- La caja ----------------
 
     private void WoodsBox()
     {
@@ -356,8 +337,6 @@ public sealed partial class MainWindow
         if (ImGui.IsItemHovered())
             WrapTip(Loc.T(b.NameKey) + "\n" + Loc.T(b.NameKey + ".d"));
     }
-
-    // ---------------- El álbum ----------------
 
     private void WoodsAlbum()
     {

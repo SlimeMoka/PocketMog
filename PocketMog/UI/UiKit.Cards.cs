@@ -7,10 +7,8 @@ using Dalamud.Interface.Utility.Raii;
 
 namespace PocketMog.UI;
 
-/// <summary>Un trozo de <see cref="UiKit.DotLine"/>: texto, color y explicación al pasar el ratón.</summary>
 public readonly record struct DotPart(string Text, Vector4 Color, string? Tip = null);
 
-/// <summary>Tarjeta: fondo, margen y el alto de su fila (medido en el fotograma anterior). Se cierra con Dispose.</summary>
 public sealed class CardScope : IDisposable
 {
     private readonly uint key;
@@ -33,25 +31,18 @@ public sealed class CardScope : IDisposable
         ImGui.BeginGroup();
     }
 
-    /// <summary>Esquina de arriba a la izquierda.</summary>
     public Vector2 Pos { get; }
 
     public float Width { get; }
 
-    /// <summary>Ancho para el contenido (sin los márgenes).</summary>
     public float Inner => Width - (pad * 2);
 
     public float InnerHeight => Height - (pad * 2);
 
     public float Height { get; }
 
-    /// <summary>Se ve en la lista: si no, no hace falta dibujar lo de dentro.</summary>
     public bool Visible { get; }
 
-    /// <summary>
-    /// El contenido de siempre: dibujo a la izquierda, datos en el centro y botones a la derecha, siempre en el mismo sitio.
-    /// Si la tarjeta es muy estrecha, los botones bajan debajo de los datos.
-    /// </summary>
     public void Body(float iconWidth, float sideWidth, Action icon, Action center, Action? side = null, bool alone = true)
     {
         this.alone = alone;
@@ -93,16 +84,13 @@ public sealed class CardScope : IDisposable
         }
     }
 
-    /// <summary>Lo que medía una parte de la tarjeta (dibujo, datos o botones) en el fotograma anterior.</summary>
     private float Part(uint part) => UiKit.CardHeight(key ^ (part * 0x9E3779B1));
 
-    /// <summary>Dibuja algo centrado en el alto de la tarjeta (con lo que medía en el fotograma anterior).</summary>
     private void Middle(uint part, Action draw)
     {
         var k = key ^ (part * 0x9E3779B1);
         var known = Part(part);
 
-        // Si hay más cosas debajo en la tarjeta, se centra con lo que ocupa esta parte y no con la tarjeta entera.
         var room = alone ? InnerHeight : Math.Max(Part(1), Math.Max(Part(2), Part(3)));
         if (known > 0 && known < room - 1)
             ImGui.SetCursorPosY(ImGui.GetCursorPosY() + MathF.Floor((room - known) / 2));
@@ -127,7 +115,6 @@ public sealed class CardScope : IDisposable
     }
 }
 
-/// <summary>Rejilla de tarjetas iguales: las columnas que quepan y todas las de una fila con el mismo alto.</summary>
 public readonly ref struct CardGrid
 {
     private readonly uint seed;
@@ -149,7 +136,6 @@ public readonly ref struct CardGrid
 
     public bool Open { get; }
 
-    /// <summary>La tarjeta siguiente. <paramref name="gold"/>: con borde dorado, porque pide atención.</summary>
     public CardScope Next(bool gold = false)
     {
         ImGui.TableNextColumn();
@@ -161,7 +147,6 @@ public readonly ref struct CardGrid
 
 public static partial class UiKit
 {
-    /// <summary>Alto de cada tarjeta: el del fotograma anterior y el que se va midiendo en este (el mayor de su fila).</summary>
     private static readonly Dictionary<uint, (float Last, float Now, int Frame)> CardSizes = new();
 
     private static bool sideRow;
@@ -206,10 +191,8 @@ public static partial class UiKit
         Nail(dl, pos + size - new Vector2(n), 1.5f);
     }
 
-    /// <summary>Rejilla de tarjetas de al menos <paramref name="minWidth"/> puntos de ancho.</summary>
     public static CardGrid Cards(string id, float minWidth, int max = 3, float minHeight = 0) => new(id, minWidth * S, max, minHeight * S);
 
-    /// <summary>Una tarjeta suelta a todo lo ancho.</summary>
     public static CardScope Card(string id, bool gold = false) => new(ImGui.GetID(id), gold, 0);
 
     internal static void SideStart(bool row, float width)
@@ -219,7 +202,6 @@ public static partial class UiKit
         sideWidth = width;
     }
 
-    /// <summary>Sitio para lo siguiente del lado derecho de una tarjeta: debajo de lo anterior, o al lado si va en fila.</summary>
     private static void SideNext(float width)
     {
         if (sideRow)
@@ -236,7 +218,6 @@ public static partial class UiKit
         sideFirst = false;
     }
 
-    /// <summary>Ancho del lado derecho de una tarjeta para que quepan estos botones.</summary>
     public static float SideWidth(params string[] labels)
     {
         var w = 64 * S;
@@ -245,11 +226,9 @@ public static partial class UiKit
         return w;
     }
 
-    /// <summary>Lo que ocupan dos botones a medias en una línea (ver <see cref="SidePair"/>).</summary>
     public static float PairWidth(string first, string second)
         => ImGui.CalcTextSize(first).X + ImGui.CalcTextSize(second).X + (20 * S);
 
-    /// <summary>Botón del lado derecho de una tarjeta (todos del mismo ancho). Dorado si es lo que toca hacer.</summary>
     public static bool SideButton(string label, bool enabled = true, bool gold = false)
     {
         var hash = label.IndexOf("##", StringComparison.Ordinal);
@@ -261,7 +240,6 @@ public static partial class UiKit
         return UiKit.Button(label, new Vector2(w, ImGui.GetFrameHeight()));
     }
 
-    /// <summary>Dos botones a medias en la misma línea del lado derecho (0 = ninguno, 1 = el primero, 2 = el segundo).</summary>
     public static int SidePair(string first, string second)
     {
         if (sideRow)
@@ -278,7 +256,6 @@ public static partial class UiKit
         return UiKit.Button(second, new Vector2(right, size)) ? 2 : one ? 1 : 0;
     }
 
-    /// <summary>Marca de «hecho» en el lado derecho de una tarjeta.</summary>
     public static void SideDone()
     {
         var size = ImGui.GetFrameHeight() * 1.2f;
@@ -288,7 +265,6 @@ public static partial class UiKit
         CenteredIcon(ImGui.GetWindowDrawList(), FontAwesomeIcon.CheckCircle, pos + new Vector2(size / 2), size * 0.9f, ImGui.ColorConvertFloat4ToU32(Good), 1.5f);
     }
 
-    /// <summary>Precio en el lado derecho de una tarjeta: moneda y número.</summary>
     public static void SidePrice(Action coin, string price, Vector4 color)
     {
         var space = 5 * S;
@@ -304,21 +280,18 @@ public static partial class UiKit
         .Push(ImGuiCol.ButtonHovered, new Vector4(0.75f, 0.57f, 0.18f, 1), on)
         .Push(ImGuiCol.ButtonActive, new Vector4(0.85f, 0.66f, 0.25f, 1), on);
 
-    /// <summary>Botón con icono; dorado si es lo que más conviene hacer ahora.</summary>
     public static bool ActionButton(FontAwesomeIcon icon, string label, bool gold = false, bool list = false)
     {
         using var col = GoldColors(gold);
         return IconButton(icon, label, list: list);
     }
 
-    /// <summary>Botón de texto de un tamaño dado; dorado si es lo que toca hacer.</summary>
     public static bool ActionButtonText(string label, Vector2 size, bool gold)
     {
         using var col = GoldColors(gold);
         return UiKit.Button(label, size);
     }
 
-    /// <summary>Recuadro del dibujo de una tarjeta. Devuelve su esquina.</summary>
     public static Vector2 IconBox(Vector2 size, bool dim = false)
     {
         var pos = ImGui.GetCursorScreenPos();
@@ -327,7 +300,6 @@ public static partial class UiKit
         return pos;
     }
 
-    /// <summary>Datos cortos en una línea, separados por puntos. Si no caben, siguen en la línea de abajo sin partir ninguno por la mitad.</summary>
     public static void DotLine(float width, params DotPart[] parts)
     {
         var dl = ImGui.GetWindowDrawList();
@@ -376,8 +348,6 @@ public static partial class UiKit
         ImGui.Dummy(new Vector2(width, y + line));
     }
 
-    /// <summary>Fila «icono, texto y botón a la derecha». El texto se parte en líneas si no cabe. Devuelve si se ha pulsado el botón.</summary>
-    /// <summary>Lo que mide de alto una fila de <see cref="ActionRow"/>.</summary>
     public static float ActionRowHeight(string text, string button, float width)
     {
         var bw = ImGui.CalcTextSize(button).X + (ImGui.GetStyle().FramePadding.X * 2) + (6 * S);
@@ -406,7 +376,6 @@ public static partial class UiKit
         return clicked;
     }
 
-    /// <summary>Lo que se ha pulsado en el recuadro de ayuda.</summary>
     public enum HelpClick
     {
         None,
@@ -414,13 +383,8 @@ public static partial class UiKit
         More,
     }
 
-    /// <summary>Separa el título de una explicación de su texto: el título se ve en dorado.</summary>
     public const char HelpTitle = '\u0001';
 
-    /// <summary>
-    /// Explicaciones de la pantalla. Si son muy largas para la ventana, se desplazan dentro del recuadro. La primera vez que se entra
-    /// sale solo la primera, con el botón <paramref name="more"/> para leer las demás (nulo: ya están todas).
-    /// </summary>
     public static HelpClick HelpBox(string id, IReadOnlyList<string> texts, string close, string? more = null)
     {
         var avail = ImGui.GetContentRegionAvail();
@@ -440,7 +404,6 @@ public static partial class UiKit
         var size = new Vector2(avail.X, textH + frame);
         CardBack(corner, size, true);
 
-        // El texto se desplaza si no cabe; los botones se ven siempre.
         ImGui.SetCursorPos(start + new Vector2(pad));
         using (var child = ImRaii.Child("##help" + id, new Vector2(wrap + bar, textH), false))
         {
@@ -458,7 +421,6 @@ public static partial class UiKit
                         dl.AddText(at, ImGui.ColorConvertFloat4ToU32(Gold), title);
                 }
 
-                // Si queda texto por debajo, el último renglón se desvanece en vez de salir cortado.
                 if (ImGui.GetScrollY() < ImGui.GetScrollMaxY() - 1)
                 {
                     var (p, q) = (ImGui.GetWindowPos(), ImGui.GetWindowPos() + new Vector2(wrap + (4 * S), textH));
@@ -489,12 +451,8 @@ public static partial class UiKit
         return cut < 0 ? (null, line) : (line[..cut] + ":", line[..cut] + ": " + line[(cut + 1)..]);
     }
 
-    /// <summary>
-    /// Título de una parte de la pantalla que se puede plegar, con una nota a la derecha. Devuelve si está abierta.
-    /// </summary>
     private static readonly Dictionary<uint, bool> HeadersOpen = new();
 
-    /// <summary>Cabecera desplegable en su propia tablilla (guía y novedades). <paramref name="force"/>: la abre o la cierra desde fuera.</summary>
     public static bool PlateHeader(string id, string text, FontAwesomeIcon icon, bool open = false, bool? force = null)
     {
         var key = ImGui.GetID(id);

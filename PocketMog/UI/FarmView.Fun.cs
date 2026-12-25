@@ -10,11 +10,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Lo que se toca por la granja: el perrito, los árboles, la paja, el estanque, el molino, el espantapájaros, la campana y lo que crece suelto.</summary>
 public sealed partial class FarmView
 {
-    // ---------------- El perrito ----------------
-
     private enum DogMood
     {
         Follow,
@@ -37,7 +34,6 @@ public sealed partial class FarmView
 
     private static Vector2 DogBed => FarmMap.Kennel + new Vector2(-2, 24);
 
-    /// <summary>Lanza el palo. La granja es grande: vuela hacia donde mira el moogle, o hacia el otro lado si no hay sitio.</summary>
     private void Throw()
     {
         dogJoy = t;
@@ -81,7 +77,6 @@ public sealed partial class FarmView
                     Brought();
                 break;
             case DogMood.Follow when goal is { Kind: "dog" }:
-                // Lo espera sentado y le mira.
                 dogFace = at.X > dogAt.X ? 1 : -1;
                 break;
             default:
@@ -106,7 +101,6 @@ public sealed partial class FarmView
         {
             var p = dogAt + (d / len * go);
 
-            // Rodea el estanque.
             if (!FarmMap.Open(p) && FarmMap.Open(dogAt))
             {
                 var side = new Vector2(d.X, 0) + new Vector2(0, dogAt.Y < FarmMap.Pond.Y ? -60 : 60);
@@ -168,8 +162,6 @@ public sealed partial class FarmView
         ScenePainter.Stick(new Vg(dl, cam.ToScreen(p), cam.Scale).At(Vector2.Zero, k < 1 ? k * 14 : 0.2f));
     }
 
-    // ---------------- Árboles ----------------
-
     private readonly Dictionary<int, float> shaken = new();
 
     private readonly record struct Falling(Vector2 From, float Ground, float Start, bool Green);
@@ -198,7 +190,6 @@ public sealed partial class FarmView
         plugin.Service.Sounds.Play(SoundCue.Coin);
     }
 
-    /// <summary>La cámara de un árbol que se está sacudiendo: tiembla él solo.</summary>
     private TownCam Shaky(TownCam cam, int tree)
     {
         if (!shaken.TryGetValue(tree, out var since) || t - since > 0.9f)
@@ -219,8 +210,6 @@ public sealed partial class FarmView
             RanchPainter.Apple(new Vg(dl, cam.ToScreen(new Vector2(f.From.X, y)), cam.Scale * 0.42f).At(Vector2.Zero, k * 3), f.Green);
         }
     }
-
-    // ---------------- Saltar a la paja ----------------
 
     private float hopAt = -9;
     private string hopWhere = string.Empty;
@@ -243,14 +232,12 @@ public sealed partial class FarmView
         plugin.Service.Sounds.Play(SoundCue.Play);
     }
 
-    /// <summary>Lo hundida que está la paja con el moogle encima.</summary>
     private float HaySquash(string where)
     {
         var k = t - hopAt;
         return where != hopWhere || k is < 0.4f or > 1.75f ? 0 : MathF.Pow(1 - MathF.Abs(MathF.Sin((k - 0.4f) * MathF.PI / 0.45f)), 2);
     }
 
-    /// <summary>Cuánto se aparta el moogle de su sitio mientras salta, y la voltereta.</summary>
     private (Vector2 Off, float Turn) HopOffset()
     {
         var k = t - hopAt;
@@ -283,7 +270,6 @@ public sealed partial class FarmView
             for (var i = 0; i < 9; i++)
                 straws.Add((hopOver + new Vector2(0, 8), new Vector2((rng.NextSingle() - 0.5f) * 170, -60 - (rng.NextSingle() * 90)), t));
 
-            // Cruje la paja, más hondo la primera vez.
             plugin.Service.Sounds.PlayFarm(n == 0 ? "hay_in" : "hay", now: true);
             if (n == 1 && Farm.JumpHay() is > 0 and var nuts)
             {
@@ -310,8 +296,6 @@ public sealed partial class FarmView
         }
     }
 
-    // ---------------- Hacer botar piedras en el estanque ----------------
-
     private float? aimAt;
     private float skipAt = -9;
     private int hops;
@@ -319,7 +303,6 @@ public sealed partial class FarmView
 
     private static Vector2 Shore => FarmMap.Pond - new Vector2(FarmMap.PondRx + 16, -8);
 
-    /// <summary>Por dónde va la aguja, de -1 a 1 (0: el tiro perfecto).</summary>
     private float Needle => aimAt is { } a ? MathF.Sin((t - a) * 3.6f) : 0;
 
     private void Toss()
@@ -393,7 +376,6 @@ public sealed partial class FarmView
         if (aimAt == null)
             return;
 
-        // Medidor: cuanto más cerca del centro, más botes.
         var v = new Vg(dl, cam.ToScreen(at - new Vector2(0, 104)), Math.Clamp(cam.Scale, 0.8f, 1.6f));
         Craft.Round(v, -56, -10, 56, 10, 9, Vg.Col(60, 40, 64), Vg.Col(255, 214, 110), 2);
         foreach (var (w, col) in new[] { (50f, Vg.Col(226, 96, 90)), (39f, Vg.Col(240, 164, 84)), (25f, Vg.Col(250, 220, 110)), (11f, Vg.Col(120, 206, 120)) })
@@ -404,8 +386,6 @@ public sealed partial class FarmView
         v.Line(x1, -6, x1, 7, Craft.L, 3.4f);
         v.Line(x1, -6, x1, 6, Craft.White, 1.6f);
     }
-
-    // ---------------- Molino, espantapájaros, campana y hallazgos ----------------
 
     private float millSpin;
     private float millPush;
@@ -431,7 +411,6 @@ public sealed partial class FarmView
             Later(i * 0.17f, () => plugin.Service.Sounds.PlayNote(note));
         }
 
-        // Contestan un par de ellos.
         foreach (var (c, i) in critters.OrderBy(_ => rng.Next()).Take(2).Select((c, i) => (c, i)))
             Say(c.Data.Kind, 0.75f + (i * 1.1f));
         if (Housed)
@@ -446,7 +425,6 @@ public sealed partial class FarmView
             return;
         }
 
-        // Todos al comedero, en fila.
         var i1 = 0;
         foreach (var c in critters.Where(c => !c.In))
         {
@@ -492,7 +470,6 @@ public sealed partial class FarmView
         plugin.Service.Sounds.Play(SoundCue.Coin);
     }
 
-    /// <summary>Lo que se toca fuera, aparte de los edificios y los animales.</summary>
     private IEnumerable<Thing> FunThings()
     {
         yield return new Thing("dog", string.Empty, dogAt, 24, 46, FarmMap.Nearest(dogAt + new Vector2(at.X < dogAt.X ? -38 : 38, 4), FarmMap.Free));
@@ -514,7 +491,6 @@ public sealed partial class FarmView
         }
     }
 
-    /// <summary>Llega a algo de lo de aquí. Devuelve si lo era.</summary>
     private bool UseFun(Thing g)
     {
         switch (g.Kind)
@@ -598,11 +574,8 @@ public sealed partial class FarmView
         _ => null,
     };
 
-    // ---------------- Arrancar el tractor ----------------
-
     private float crankAt = -9;
 
-    /// <summary>Un tirón a la manivela del viejo tractor: tose, tose y arranca.</summary>
     private void CrankUp()
     {
         if (t - crankAt < 0.7f)

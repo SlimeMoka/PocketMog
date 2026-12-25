@@ -12,7 +12,6 @@ internal enum CardSign
     Earth,
 }
 
-/// <summary>Una carta: la criatura, sus estrellas, su signo y la fuerza de cada lado (arriba, derecha, abajo, izquierda; de 1 a 10).</summary>
 internal sealed record CardDef(string Id, int Stars, CardSign Sign, int N, int E, int S, int W)
 {
     public int Side(int d) => d switch { 0 => N, 1 => E, 2 => S, _ => W };
@@ -41,7 +40,6 @@ internal static class CardDeck
         new("drake", 5, CardSign.Fire, 9, 3, 7, 7),
     };
 
-    /// <summary>Las ocho cartas entre las que se elige: siempre las mismas estrellas para los dos, para que sea justo.</summary>
     public static CardDef[] Deal(Random rng)
     {
         var hand = new List<CardDef>();
@@ -54,7 +52,6 @@ internal static class CardDeck
         return hand.ToArray();
     }
 
-    /// <summary>Todas las manos de cinco que no se pasan de estrellas, de más a menos estrellas.</summary>
     public static List<CardDef[]> Hands(CardDef[] offer)
     {
         var list = new List<CardDef[]>();
@@ -71,7 +68,6 @@ internal static class CardDeck
     }
 }
 
-/// <summary>Una jugada: qué carta de la mano, a qué casilla y si se le pone el pompón. Es todo lo que habría que contarle al otro jugador.</summary>
 internal readonly record struct CardMove(int Slot, int Cell, bool Boost);
 
 internal enum FlipKind
@@ -82,29 +78,23 @@ internal enum FlipKind
     Combo,
 }
 
-/// <summary>Una carta que cambia de bando, por qué y en qué momento de la jugada.</summary>
 internal readonly record struct CardFlip(int Cell, FlipKind Kind, int Wave);
 
-/// <summary>Una carta en la mesa. <paramref name="Extra"/>: lo que le suma o resta su casilla y el pompón.</summary>
 internal readonly record struct Placed(CardDef Card, int Owner, int Extra)
 {
     public int Side(int d) => Math.Clamp(Card.Side(d) + Extra, 1, 10);
 }
 
-/// <summary>Una ronda de cartas: solo reglas, sin dibujo ni azar. Las dos manos están a la vista.</summary>
 internal sealed class CardMatch
 {
     public Placed?[] Board { get; private init; } = new Placed?[9];
 
-    /// <summary>Casillas con signo.</summary>
     public CardSign?[] Tiles { get; init; } = new CardSign?[9];
 
     public CardDef?[][] Hands { get; private init; } = { new CardDef?[CardDeck.Hand], new CardDef?[CardDeck.Hand] };
 
-    /// <summary>Quién conserva todavía su pompón.</summary>
     public bool[] Boost { get; private init; } = { true, true };
 
-    /// <summary>Reglas «Igual» y «Suma».</summary>
     public bool Same { get; init; }
 
     public bool Plus { get; init; }
@@ -126,7 +116,6 @@ internal sealed class CardMatch
         Turn = Turn,
     };
 
-    /// <summary>Casilla vecina por el lado <paramref name="d"/> (0 arriba, 1 derecha, 2 abajo, 3 izquierda), o -1.</summary>
     public static int Next(int cell, int d) => d switch
     {
         0 => cell >= 3 ? cell - 3 : -1,
@@ -156,7 +145,6 @@ internal sealed class CardMatch
         }
     }
 
-    /// <summary>Pone la carta, da la vuelta a las que toque y pasa el turno.</summary>
     public List<CardFlip> Play(CardMove m)
     {
         var side = Turn;
@@ -175,7 +163,6 @@ internal sealed class CardMatch
 
         if (Same || Plus)
         {
-            // Se mira todo antes de dar la vuelta a nada.
             var near = Enumerable.Range(0, 4).Select(d => (D: d, Cell: Next(m.Cell, d))).Where(n => n.Cell >= 0 && Board[n.Cell] != null)
                 .Select(n => (n.Cell, Mine: me.Side(n.D), His: Board[n.Cell]!.Value.Side((n.D + 2) % 4), Board[n.Cell]!.Value.Owner)).ToList();
             var same = Same ? near.Where(n => n.Mine == n.His).ToList() : new();
@@ -198,7 +185,6 @@ internal sealed class CardMatch
                 Turned(n, FlipKind.Beat, 0);
         }
 
-        // Las que cayeron por «Igual» o «Suma» siguen ganando a sus vecinas: en cadena.
         while (chain.Count > 0)
         {
             var (cell, wave) = chain.Dequeue();
@@ -217,11 +203,9 @@ internal sealed class CardMatch
         return flips;
     }
 
-    /// <summary>Cartas de un bando: las de la mesa y las que le queden en la mano.</summary>
     public int Score(int side) => Board.Count(b => b is { } p && p.Owner == side) + Hands[side].Count(c => c != null);
 }
 
-/// <summary>El bot de cartas. No hace trampas: ve lo mismo que tú (las manos están descubiertas).</summary>
 internal static class CardBrain
 {
     public static CardDef[] Choose(CardDef[] offer, GameDifficulty level, Random rng)
@@ -235,7 +219,6 @@ internal static class CardBrain
         };
     }
 
-    /// <summary>Los lados fuertes valen más que la media: son los que ganan cartas.</summary>
     private static float Worth(CardDef c) => (c.N * c.N) + (c.E * c.E) + (c.S * c.S) + (c.W * c.W);
 
     public static CardMove Pick(CardMatch m, GameDifficulty level, Random rng)
@@ -258,7 +241,6 @@ internal static class CardBrain
             else
                 value -= Exposed(next, move.Cell) * 0.35f;
 
-            // El pompón se guarda si no aporta nada.
             value += ((float)rng.NextDouble() * noise) - (move.Boost ? 0.45f : 0);
             if (value <= top)
                 continue;
@@ -268,7 +250,6 @@ internal static class CardBrain
         return best;
     }
 
-    /// <summary>Lo mejor que puede quedarle al que juega ahora, mirando una jugada.</summary>
     private static float Reply(CardMatch m)
     {
         var side = m.Turn;
@@ -280,12 +261,10 @@ internal static class CardBrain
             top = Math.Max(top, next.Score(side) - next.Score(1 - side));
         }
 
-        // Desde el punto de vista del que movió antes: cuánto empeora su ventaja.
         var before = m.Score(side) - m.Score(1 - side);
         return (top - before) * 0.8f;
     }
 
-    /// <summary>Lados flojos que dan a una casilla vacía.</summary>
     private static float Exposed(CardMatch m, int cell)
     {
         var p = m.Board[cell]!.Value;
@@ -300,7 +279,6 @@ internal static class CardBrain
         return weak;
     }
 
-    /// <summary>Hasta el final, cuando ya quedan pocas casillas.</summary>
     private static float Search(CardMatch m, float a, float b)
     {
         var side = m.Turn;

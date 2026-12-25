@@ -5,7 +5,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Dibujos de la ampliación del huerto: cultivos nuevos, adornos nuevos, abonera, bichos y los minijuegos.</summary>
 public static partial class GardenPainter
 {
     private static Vg At(Vg v, float x, float y, float k)
@@ -16,9 +15,6 @@ public static partial class GardenPainter
         return o;
     }
 
-    // ---------------- Plagas y minijuegos ----------------
-
-    /// <summary>Los bichos que se ven sobre una planta con plaga (uno por cada plaga, moviéndose).</summary>
     public static void Pests(Vg v, CropDef crop, int stage, int count, float t)
     {
         var high = Math.Max(8, HeightOf(crop, stage));
@@ -31,10 +27,8 @@ public static partial class GardenPainter
         }
     }
 
-    /// <summary>El martillo de aplastar bichos, con el centro de la cabeza en el origen.</summary>
     public static void Hammer(Vg v, float swing)
     {
-        // Mazo de goma: cabeza roja con aros y mango vendado.
         var line = MogPainter.Line;
         v.Rotation = swing;
         v.Line(0, 0, 0, 22, line, 5);

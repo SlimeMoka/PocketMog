@@ -9,23 +9,16 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Dibuja la habitación con el moogle dentro de un rectángulo. La usan la ventana grande y la pequeña.</summary>
 public static class RoomView
 {
-    /// <summary>Qué trozo de la casa enseña cada ventana (borde izquierdo, en unidades de la escena).</summary>
     private static readonly Dictionary<string, float> Views = new();
 
     private static readonly uint BubbleBg = Vg.Col(255, 253, 245, 245);
     private static readonly uint BubbleLine = Vg.Col(120, 95, 70);
     private static readonly uint BubbleText = Vg.Col(60, 45, 35);
 
-    /// <summary>
-    /// Dibuja la escena y devuelve si se ha hecho clic sobre el moogle.
-    /// <paramref name="room"/>: con fondo y muebles (si no, solo el moogle).
-    /// </summary>
     public static bool Draw(Plugin plugin, Vector2 size, bool room, float moogleScale, string id, SceneZoom? zoom = null)
     {
-        // De aventura: en vez de la casa sale el sitio donde está.
         if (plugin.Service.Sim.Away)
             return AdventureView.Draw(plugin, size, moogleScale, id, zoom);
 
@@ -39,11 +32,9 @@ public static class RoomView
         var released = ImGui.InvisibleButton(id, size);
         var hovered = ImGui.IsItemHovered();
         var clicked = ImGui.IsItemClicked(ImGuiMouseButton.Left);
-        // Con zoom, arrastrar mueve la vista; un clic sin arrastrar sigue siendo una caricia.
         if (zoom != null)
             clicked = zoom.Click(clicked, ImGui.IsItemActive(), released, zoom.OverControls(ImGui.GetMousePos()), false);
 
-        // La casa es la misma en las dos ventanas. Si no cabe entera (la pequeña), se ve el trozo donde está el moogle.
         var anim = service.Animator;
         var walker = anim.Walker;
         var (view, viewEnd) = (min, max);
@@ -55,7 +46,6 @@ public static class RoomView
             var spare = house.X - size.X;
             var at = Math.Clamp((spare / 2) + (walker.X * unit), 0, spare);
 
-            // La vista le sigue con un poco de retraso, para que no vaya a tirones.
             if (!Views.TryGetValue(id, out var seen) || MathF.Abs(seen - (at / unit)) > 330)
                 seen = at / unit;
             seen += ((at / unit) - seen) * Math.Clamp(ImGui.GetIO().DeltaTime * 3, 0, 1);
@@ -80,7 +70,6 @@ public static class RoomView
 
         var skirting = min.Y + ((max.Y - min.Y) * ScenePainter.FloorAt);
         var floorY = room ? skirting + (walker.Y * unit) : max.Y - (8 * moogleScale);
-        // Si el huerto se está viendo, él lleva al moogle.
         if (ImGui.GetFrameCount() - GardenView.LastFrame > 2)
         {
             anim.AllowWander = room;
@@ -88,17 +77,14 @@ public static class RoomView
             anim.Hold = false;
         }
         var x = ((min.X + max.X) / 2) + (room ? walker.X * unit : 0);
-        // Si duerme con el Paissa, se hacen sitio: en la ventana pequeña se corre un poco para que quepan los dos.
         var cuddle = sim.Pet.Sleeping && sim.Cuddles && sim.Garden.ButlerTarget < 0 && sim.Pet.Stage != Stage.Egg;
         if (cuddle && !room)
             x -= 24 * moogleScale;
         var feet = new Vector2(x, floorY);
 
-        // Caquitas en el suelo.
         if (room || sim.Pet.Poops > 0)
             DrawPoops(dl, coreMin, core, room ? skirting + (40 * unit) : floorY, sim.Pet.Poops, moogleScale, t, room);
 
-        // Moogles de los compañeros enlazados que están de visita.
         var duo = plugin.Duo;
         if (room)
         {
@@ -127,7 +113,6 @@ public static class RoomView
 
         if (room)
         {
-            // Cada uno delante o detrás de lo que le toca.
             var actors = new List<(float Y, Action Draw)> { (feet.Y, Me) };
             duo.AddActors(actors, dl, new Vector2((min.X + max.X) / 2, skirting), unit, moogleScale, t);
             ScenePainter.Actors(dl, min, max, sim.Profile.Background, t, actors);
@@ -138,11 +123,9 @@ public static class RoomView
             Me();
         }
 
-        // Luz apagada: la habitación se oscurece.
         if (sim.Pet.Sleeping && room)
         {
             dl.AddRectFilled(min, max, Vg.Col(10, 15, 45, 110));
-            // El farol del tomberi sigue encendido con la luz apagada.
             if (sim.Profile.Background == ScenePainter.TonberryBg)
                 ScenePainter.LanternsInTheDark(dl, t);
         }
@@ -151,16 +134,13 @@ public static class RoomView
         zoom?.End(dl, body, ImGui.GetIO().DeltaTime);
         var k = zoom?.Factor ?? 1;
 
-        // Los bocadillos y los botones van con la ventana, no con la casa.
         var (houseMin, houseMax) = (min, max);
         (min, max) = (view, viewEnd);
         if (room)
             duo.DrawLines(dl, new Vector2((houseMin.X + houseMax.X) / 2, skirting), unit, moogleScale, min, max, zoom);
 
-        // Bocadillos sin zoom, para que no se salgan de la escena.
         var headTop = feet.Y - ((MogPainter.HeightOf(sim.Pet.Stage) + 26) * moogleScale);
         var head = zoom?.ToScreen(new Vector2(x, headTop)) ?? new Vector2(x, headTop);
-        // El tomberi de la guarida (solo en la ventana grande; en la pequeña solo pasea).
         if (room && id == "##room" && sim.Profile.Background == ScenePainter.TonberryBg)
         {
             TonberryTalk.Update(plugin);
@@ -189,7 +169,6 @@ public static class RoomView
         var mouse = ImGui.GetMousePos();
         var overControls = zoom?.OverControls(mouse) ?? false;
 
-        // El tomberi de la guarida: al pulsarlo dice algo (con 10 s de espera), solo en la ventana grande.
         var onTonberry = false;
         if (room && id == "##room" && hovered && !overControls && sim.Profile.Background == ScenePainter.TonberryBg)
         {
@@ -204,11 +183,9 @@ public static class RoomView
         zoom?.DrawControls(dl, hovered);
         dl.PopClipRect();
 
-        // Mientras se arrastra la vista no se toca nada.
         if (zoom is { Dragging: true })
             return false;
 
-        // Clic sobre el cuerpo del moogle.
         var onMoogle = !overControls && Vector2.Distance(zoom?.ToScene(mouse) ?? mouse, body) < 45 * moogleScale;
         if (onTonberry && !onMoogle)
         {
@@ -244,7 +221,6 @@ public static class RoomView
         }
     }
 
-    /// <summary>Bocadillo con lo que dice el moogle, sin salirse de la escena.</summary>
     public static void SpeechBubble(ImDrawListPtr dl, Vector2 anchor, string text, Vector2 min, Vector2 max, float scale)
     {
         var font = ImGui.GetFont();
@@ -267,7 +243,6 @@ public static class RoomView
         dl.AddText(font, fontSize, pos + pad, BubbleText, text, wrap);
     }
 
-    /// <summary>Bocadillo redondo con el icono de lo que necesita.</summary>
     public static void NeedBubble(ImDrawListPtr dl, Vector2 c, string need, float scale, float t)
     {
         var r = 13 * Math.Max(0.8f, scale);

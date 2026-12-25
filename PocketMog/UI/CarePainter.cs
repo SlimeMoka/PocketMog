@@ -4,13 +4,11 @@ using Dalamud.Bindings.ImGui;
 
 namespace PocketMog.UI;
 
-/// <summary>Los dibujos de «Cuidados»: bañera con espuma, moogle mimado, luna dormilona, sol que despierta y jarabe.</summary>
 public static class CarePainter
 {
     private static readonly uint L = MogPainter.Line;
     private static readonly uint Blush = Vg.Col(245, 150, 165, 190);
 
-    /// <summary>Ojitos cerrados y contentos, sonrisa y coloretes, para cualquier cosa con cara.</summary>
     private static void Face(Vg v, float x, float y, float s, bool asleep = false)
     {
         var (a0, a1) = asleep ? (0.3f, MathF.PI - 0.3f) : (MathF.PI + 0.3f, MathF.Tau - 0.3f);
@@ -21,7 +19,6 @@ public static class CarePainter
         v.Ellipse(x + (6f * s), y + (2.2f * s), 1.6f * s, 1.1f * s, Blush);
     }
 
-    /// <summary>Bañera con patas, espuma, un patito y pompas que suben. Cabe en un cuadro de unas 36 unidades.</summary>
     public static void Bath(Vg v, float t)
     {
         for (var i = 0; i < 3; i++)
@@ -30,7 +27,6 @@ public static class CarePainter
             v.Circle(-7 + (i * 8) + (MathF.Sin((t * 2) + i) * 1.2f), -4 - (k * 11), 1.4f + (i % 2 * 0.7f), Vg.Col(190, 230, 250, (int)(190 * (1 - k))), Vg.Col(120, 185, 225, (int)(230 * (1 - k))), 0.7f);
         }
 
-        // Patito que se mece en el agua.
         var d = v;
         d.Origin = v.P(3, -3 + (MathF.Sin(t * 2.4f) * 0.7f));
         d.Rotation = MathF.Sin(t * 1.8f) * 0.1f;
@@ -48,7 +44,6 @@ public static class CarePainter
         Face(v, 0, 6, 0.75f);
     }
 
-    /// <summary>Carita de moogle con los ojos cerrados de gusto, su pompón y un corazón que late.</summary>
     public static void Pet(Vg v, float t)
     {
         var tilt = MathF.Sin(t * 2.6f) * 0.08f;
@@ -74,7 +69,6 @@ public static class CarePainter
         v.Circle(10.4f, -8.6f, 0.9f, Vg.Col(255, 215, 225));
     }
 
-    /// <summary>Luna dormida con gorro de noche.</summary>
     public static void Moon(Vg v, float t)
     {
         var bob = MathF.Sin(t * 1.5f) * 0.6f;
@@ -94,7 +88,6 @@ public static class CarePainter
         }
     }
 
-    /// <summary>Sol sonriente con los rayos girando despacio.</summary>
     public static void Sun(Vg v, float t)
     {
         for (var i = 0; i < 8; i++)
@@ -111,7 +104,6 @@ public static class CarePainter
         Face(v, 0, -0.4f, 0.95f);
     }
 
-    /// <summary>Frasco de jarabe con cara, una cruz en forma de corazón y una pastilla al lado.</summary>
     public static void Medicine(Vg v, float t)
     {
         var b = v;

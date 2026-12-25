@@ -12,24 +12,16 @@ namespace PocketMog.UI;
 
 internal enum TowerStage
 {
-    /// <summary>Al pie de la torre, sin subir.</summary>
     Outside,
 
-    /// <summary>En la puerta del piso, con las criaturas esperando.</summary>
     Room,
     Fight,
 
-    /// <summary>Piso superado: cofre y a celebrarlo.</summary>
     Won,
 }
 
-/// <summary>Lo que hace falta saber para pintar la escena de la torre.</summary>
 internal readonly record struct TowerShot(TowerStage Stage, int Floor, MogLook Look, Role Role, string? Spec, string? Weapon, Rarity WeaponRarity, IReadOnlyList<string> Foes, int Cleared, TowerFloorResult? Result);
 
-/// <summary>
-/// La escena de la torre. Los combates los decide <see cref="TowerBattle"/> de golpe; aquí se van enseñando, uno a uno,
-/// los pasos que devuelve: quién ataca, con qué efecto, cuánto quita y quién cae.
-/// </summary>
 internal sealed class TowerView
 {
     private readonly GameFx fx = new(new Random());
@@ -88,13 +80,10 @@ internal sealed class TowerView
 
     private sealed record Banner(string Text, CombatSkill? Skill, SkillArt Art, bool Foe, bool Limit);
 
-    /// <summary>Todavía está enseñando lo que ha pasado.</summary>
     public bool Busy => queue.Count > 0 || wait > 0;
 
-    /// <summary>Criatura elegida como blanco.</summary>
     public int Target { get; set; }
 
-    /// <summary>Criatura bajo el ratón (-1: ninguna).</summary>
     public int Hover { get; private set; } = -1;
 
     public TowerBattle? Battle => battle;
@@ -139,8 +128,6 @@ internal sealed class TowerView
     public IReadOnlyList<(Ailment Kind, int Turns)> Marks(int who) => (who < 0 ? me : foes[who]).Marks;
 
     private Actor Of(int who) => who < 0 ? me : foes[who];
-
-    // ---------------- Avanzar ----------------
 
     public void Update(float dt, float speed, ISoundOut sounds)
     {
@@ -193,7 +180,6 @@ internal sealed class TowerView
             Settle();
     }
 
-    /// <summary>Al terminar de enseñarlo, lo que se ve es exactamente lo que hay.</summary>
     private void Settle()
     {
         wait = 0;
@@ -216,7 +202,6 @@ internal sealed class TowerView
             Target = Math.Max(0, battle.Aim(Target));
     }
 
-    /// <summary>Enseña un paso y devuelve lo que tarda.</summary>
     private float Next(Beat b, ISoundOut sounds)
     {
         var who = Of(b.Who);
@@ -351,7 +336,6 @@ internal sealed class TowerView
         }
     }
 
-    /// <summary>Los golpes a varios a la vez salen juntos; los seguidos, muy rápidos.</summary>
     private float Gap(Beat b, float normal)
     {
         if (!queue.TryPeek(out var n) || n.Kind is not (BeatKind.Hit or BeatKind.Miss or BeatKind.Block) || n.Who != b.Who)
@@ -366,7 +350,6 @@ internal sealed class TowerView
         casts.Clear();
         if (b.Who >= 0)
         {
-            // Una criatura.
             var move = TowerFoes.Move(b.Id);
             var self = move.Power <= 0;
             var a = foes[b.Who];
@@ -390,7 +373,6 @@ internal sealed class TowerView
             return len;
         }
 
-        // El moogle.
         dimTo = 0;
         var skill = CombatSkills.Get(b.Id);
         var (art, col, length, targets) = (SkillArt.Slash, Vg.Col(255, 226, 150), 0.5f, b.Target >= 0 ? new[] { b.Target } : Array.Empty<int>());
@@ -441,7 +423,6 @@ internal sealed class TowerView
     private Role role;
     private string? spec;
 
-    /// <summary>El ataque normal, según la clase.</summary>
     private (SkillArt Art, uint Color) AttackLook => role switch
     {
         Role.Healer => (SkillArt.Star, Vg.Col(255, 240, 170)),
@@ -466,8 +447,6 @@ internal sealed class TowerView
         _ => Vg.Col(255, 140, 110),
     };
 
-    // ---------------- Sitios ----------------
-
     private float width = 480;
 
     private Vector2 MeFeet => new(width * 0.2f, 276);
@@ -488,8 +467,6 @@ internal sealed class TowerView
     }
 
     private Vector2 Center(int who) => who < 0 ? MeFeet - new Vector2(0, 46) : FoeFeet(who) - new Vector2(0, big ? 74 : 38);
-
-    // ---------------- Pintar ----------------
 
     public void Draw(ImDrawListPtr dl, Vector2 min, Vector2 size, in TowerShot shot, float t, bool pick)
     {
@@ -573,7 +550,6 @@ internal sealed class TowerView
 
     private void Fight(Vg v, in TowerShot shot, float t, bool pick, Vector2 min, float k)
     {
-        // De atrás adelante, para que las de delante tapen a las otras; el moogle, a su altura.
         var order = Enumerable.Range(0, count).OrderBy(i => FoeFeet(i).Y).ToList();
         var mouse = (ImGui.GetMousePos() - min) / k;
         if (pick)
@@ -587,7 +563,6 @@ internal sealed class TowerView
             }
         }
 
-        // Al acercarse a un jefe se pone delante: son tan grandes que lo taparían.
         bool Behind(int i) => FoeFeet(i).Y <= MeAt.Y || (big && lunge > 0.2f);
         foreach (var i in order.Where(Behind))
             Foe(v, shot, i, t);
@@ -614,7 +589,6 @@ internal sealed class TowerView
                 pose.Mouth = Mouth.Open;
                 if (c.To.Length == 0 || !actCloses)
                 {
-                    // Lo lanza con el brazo en alto.
                     swing = MathF.Sin(n * MathF.PI) * 0.5f;
                     pose.ArmR = 6 + (MathF.Sin(n * MathF.PI) * 15);
                     pose.ArmL = MathF.Sin(n * MathF.PI) * 9;
@@ -671,7 +645,6 @@ internal sealed class TowerView
             return;
         if (me.Marks.Any(m => m.Kind == Ailment.Ally) && !me.Down)
         {
-            // El ayudante flota a su lado.
             var p = MeFeet + new Vector2(-46, -58 + (MathF.Sin(t * 2.6f) * 4));
             if (shot.Role == Role.Ranged)
                 AbilityPainter.Turret(v.At(p + new Vector2(0, 38)), t);
@@ -741,7 +714,6 @@ internal sealed class TowerView
 
         if (a.Charge > 0 && !a.Down)
         {
-            // Aviso de golpe enorme.
             var p = new Vector2(feet.X, feet.Y - (big ? 176 : 86 * scale) - (MathF.Abs(MathF.Sin(t * 5)) * 5));
             v.Tri(p.X - 13, p.Y + 10, p.X + 13, p.Y + 10, p.X, p.Y - 14, Vg.Col(255, 206, 70), MogPainter.Line, 2);
             v.Line(p.X, p.Y - 5, p.X, p.Y + 3, MogPainter.Line, 3);
@@ -749,7 +721,6 @@ internal sealed class TowerView
         }
     }
 
-    /// <summary>Bajo los pies: anillo del blanco elegido, barra de vida y estados.</summary>
     private void Under(Vg v, int who, Vector2 feet, Actor a, float half, float t)
     {
         if (a.Down)
@@ -805,7 +776,6 @@ internal sealed class TowerView
             c.Y -= drop * drop * 200;
             if (open > 0)
             {
-                // Rayos de luz que salen del cofre.
                 for (var i = 0; i < 9; i++)
                 {
                     var r = v.At(c - new Vector2(0, 40), ((i - 4) * 0.3f) + (MathF.Sin(t + i) * 0.06f));
@@ -831,12 +801,8 @@ internal sealed class TowerView
         Moogle(v, at, shot, pose, 1.3f, t, 0);
     }
 
-    // ---------------- Letreros ----------------
-
-    /// <summary>Lo que ocupa el letrero del piso, para poner al lado el del ataque.</summary>
     private float titleWidth;
 
-    /// <summary>Lo que ocupa el botón de agrandar arriba a la derecha: ahí no se pone ningún letrero.</summary>
     public float Reserve { get; set; }
 
     private void Title(ImDrawListPtr dl, Vector2 min, Vector2 size, string title, string sub)
@@ -867,7 +833,6 @@ internal sealed class TowerView
         var k = Math.Min(1, bannerClock * 8) * Math.Min(1, (1.15f - bannerClock) * 7);
         var px = ImGui.GetFontSize() * (b.Limit ? 1.55f : 1.25f);
         var ts = UiKit.Measure(b.Text, px);
-        // A la derecha del letrero del piso, para no tapar a nadie.
         var max = size.X - titleWidth - Reserve - (20 * s);
         var icon = ts.Y + (12 * s);
         if (ts.X + icon + (30 * s) > max)
@@ -899,7 +864,6 @@ internal sealed class TowerView
     }
 }
 
-/// <summary>Los sonidos de un combate.</summary>
 internal interface ISoundOut
 {
     void Hit(bool crit);

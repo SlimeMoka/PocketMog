@@ -13,14 +13,11 @@ public enum ItemKind
     Title,
     GardenDecor,
 
-    /// <summary>Árbol frutal del huerto (se planta en uno de los dos huecos de árbol).</summary>
     GardenTree,
 
-    /// <summary>Aspecto del mayordomo Paissa.</summary>
     PaissaSkin,
 }
 
-/// <summary>Hueco de la habitación donde va un mueble (uno por hueco).</summary>
 public enum Slot
 {
     None,
@@ -32,10 +29,8 @@ public enum Slot
     Ceiling,
     FloorBack,
 
-    /// <summary>Esquina de abajo a la derecha, delante de todo (algunas camas bajas).</summary>
     FloorFront,
 
-    // Sitios de más de la casa ancha (ver FurnitureSpots). Siempre al final: se guardan en la partida.
     WallFarLeft,
     WallFarRight,
     CeilingLeft,
@@ -45,7 +40,6 @@ public enum Slot
     FloorBackRight,
 }
 
-/// <summary>Parte del moogle que cambia una skin.</summary>
 public enum SkinPart
 {
     None,
@@ -57,15 +51,10 @@ public enum SkinPart
     Outfit,
 }
 
-/// <summary>
-/// Un objeto del juego. El nombre se traduce con la clave "item.{Id}".
-/// Price 0 y sin logro = se tiene desde el principio. Con <see cref="Achievement"/> solo se gana con ese logro.
-/// </summary>
 public sealed record ItemDef(string Id, ItemKind Kind, int Price)
 {
     public string? Achievement { get; init; }
 
-    // Comida: lo que suma (o resta) a cada necesidad.
     public float Hunger { get; init; }
 
     public float Happy { get; init; }
@@ -80,97 +69,66 @@ public sealed record ItemDef(string Id, ItemKind Kind, int Price)
 
     public bool Medicine { get; init; }
 
-    // Mueble.
     public Slot Slot { get; init; }
 
-    /// <summary>Mueble de descanso: cuánto más rápido recupera energía durmiendo (0.5 = +50 %).</summary>
     public float SleepBonus { get; init; }
 
-    /// <summary>Mueble para estar tirado: cuánta menos energía gasta despierto (0.2 = -20 %).</summary>
     public float AwakeSave { get; init; }
 
-    // Bonos pequeños (0,02 = 2 %) de muebles puestos en la casa. Varios del mismo tipo se suman, con tope.
-    /// <summary>La felicidad baja este tanto más despacio.</summary>
     public float HappySave { get; init; }
 
-    /// <summary>El hambre baja este tanto más despacio.</summary>
     public float HungerSave { get; init; }
 
-    /// <summary>La higiene baja este tanto más despacio.</summary>
     public float HygieneSave { get; init; }
 
-    /// <summary>La salud se recupera este tanto más deprisa.</summary>
     public float HealthBoost { get; init; }
 
-    /// <summary>Gana cariño este tanto más deprisa.</summary>
     public float LoveBoost { get; init; }
 
-    // Bonos pequeños de adornos puestos en el huerto.
-    /// <summary>Los cultivos crecen este tanto más deprisa.</summary>
     public float GrowBoost { get; init; }
 
-    /// <summary>La tierra se seca este tanto más despacio.</summary>
     public float WaterSave { get; init; }
 
-    /// <summary>Las plantas enferman este tanto menos.</summary>
     public float SickSave { get; init; }
 
-    /// <summary>La cosecha se vende este tanto más cara.</summary>
     public float SellBoost { get; init; }
 
-    /// <summary>Las cosechas salen de mejor calidad (plata y oro) en este tanto.</summary>
     public float QualityBoost { get; init; }
 
-    /// <summary>Más probabilidad de una unidad de más al cosechar.</summary>
     public float YieldBoost { get; init; }
 
-    /// <summary>Salen este tanto menos plagas.</summary>
     public float PestSave { get; init; }
 
-    /// <summary>Tiene algún bono (además de los de descanso).</summary>
     public bool HasBonus => HappySave > 0 || HungerSave > 0 || HygieneSave > 0 || HealthBoost > 0 || LoveBoost > 0 || GrowBoost > 0 || WaterSave > 0 || SickSave > 0 || SellBoost > 0 || QualityBoost > 0 || YieldBoost > 0 || PestSave > 0;
 
-    /// <summary>Tiene algo que enseñar en azul: bonos pequeños o de descanso (camas, sofás, cojines). Los de descanso no cuentan para el límite.</summary>
     public bool ShowsBonus => HasBonus || SleepBonus > 0 || AwakeSave > 0;
 
-    // Skin.
     public SkinPart Part { get; init; }
 
-    // Adorno del huerto.
     public GardenSlot GardenSlot { get; init; }
 
-    /// <summary>Hallazgo de un mapa (ver <see cref="FindCatalog"/>): ni se vende ni se gana con logros.</summary>
     public bool Found { get; init; }
 
-    /// <summary>Mueble único de aventura: solo lo trae el moogle de un sitio concreto (ni se vende ni se gana con logros).</summary>
     public string? AdvPlace { get; init; }
 
-    /// <summary>Se gana en el pueblo: no cuenta para «todos los muebles».</summary>
     public bool Town { get; init; }
 
-    /// <summary>Mueble de forja: solo sale a veces en la estantería de Mogferro, en La Fragua.</summary>
     public bool Smith { get; init; }
 
-    /// <summary>Solo de la Edición Coleccionista (se consigue con un código de canje): se ve en la tienda, pero no se compra.</summary>
     public bool Collector { get; init; }
 
-    /// <summary>Regalo de un código secreto: no se vende, se ve en la tienda como «solo con un código» y no cuenta para los logros.</summary>
     public bool Secret { get; init; }
 
-    /// <summary>Solo se consigue con un código (Edición Coleccionista o código secreto).</summary>
     public bool CodeOnly => Collector || Secret;
 
-    /// <summary>Precio en sellos kupo: solo se vende en el Bazar Kupo (tienda especial), no por nueces.</summary>
     public int StampPrice { get; init; }
 
     public bool Special => StampPrice > 0;
 
-    /// <summary>Bebidas de energía: tras tomar una, hay que esperar estas horas para tomar otra (de cualquier tipo).</summary>
     public float CooldownHours { get; init; }
 
     public bool Boost => CooldownHours > 0;
 
-    /// <summary>Plato cocinado en el huerto (no se vende en la tienda): además da un poco más de cariño.</summary>
     public bool Homemade { get; init; }
 
     public bool Starter => Price == 0 && Achievement == null && !Found && !CodeOnly && !Special && AdvPlace == null;
@@ -199,10 +157,8 @@ public static class Catalog
         new("feast", ItemKind.Food, 150) { Hunger = 80, Happy = 25, Health = 10, Energy = 5 },
         new("medicine", ItemKind.Food, 40) { Health = 25, Happy = -5, Medicine = true },
 
-        // Bebidas de energía: recuperan mucha energía, pero comparten una espera larga para que no se abuse.
         new("coffee", ItemKind.Food, 60) { Hunger = 2, Happy = 3, Energy = 30, CooldownHours = 4 },
         new("energy_drink", ItemKind.Food, 120) { Happy = 5, Health = -3, Energy = 50, CooldownHours = 8 },
-        // Más energía = más espera (la espera es la misma para todas: tomar una bloquea las demás ese tiempo).
         new("tea_green", ItemKind.Food, 22) { Happy = 2, Energy = 8, CooldownHours = 0.5f },
         new("energy_bar", ItemKind.Food, 35) { Hunger = 6, Energy = 12, CooldownHours = 1 },
         new("trail_mix", ItemKind.Food, 45) { Hunger = 8, Happy = 2, Energy = 16, CooldownHours = 1.5f },
@@ -213,14 +169,12 @@ public static class Catalog
         new("mega_bar", ItemKind.Food, 160) { Hunger = 12, Happy = 2, Energy = 60, CooldownHours = 11 },
         new("hi_ether", ItemKind.Food, 400) { Health = 3, Energy = 100, CooldownHours = 24 },
 
-        // Bazar Kupo (se pagan con sellos kupo).
         new("food_goldnut", ItemKind.Food, 0) { StampPrice = 3, Hunger = 30, Happy = 10, Health = 5 },
         new("food_starcandy", ItemKind.Food, 0) { StampPrice = 4, Hunger = 8, Happy = 25, Energy = 10, Sweet = true },
         new("food_moonmilk", ItemKind.Food, 0) { StampPrice = 5, Hunger = 15, Happy = 8, Health = 5, Energy = 30 },
         new("food_pomcake", ItemKind.Food, 0) { StampPrice = 6, Hunger = 50, Happy = 30, Health = 5, Sweet = true },
     };
 
-    /// <summary>Juguetes: Happy = alegría que da, Energy = lo que cansa (en positivo).</summary>
     public static readonly ItemDef[] Toys =
     {
         new("toy_ball", ItemKind.Toy, 0) { Happy = 15, Energy = 8 },
@@ -232,7 +186,6 @@ public static class Catalog
         new("toy_kite", ItemKind.Toy, 360) { Happy = 30, Energy = 8 },
         new("toy_duck", ItemKind.Toy, 0) { Happy = 25, Energy = 4, Achievement = "clean_25" },
 
-        // Bazar Kupo.
         new("toy_balloon", ItemKind.Toy, 0) { StampPrice = 12, Happy = 26, Energy = 3 },
         new("toy_wand", ItemKind.Toy, 0) { StampPrice = 15, Happy = 30, Energy = 5 },
         new("toy_rocket", ItemKind.Toy, 0) { StampPrice = 20, Happy = 36, Energy = 7 },
@@ -278,7 +231,6 @@ public static class Catalog
         new("furn_tower_model", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "tower_30" },
         new("furn_treasure", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, Achievement = "adv_treasures_all" },
 
-        // Del pueblo: el regalo de cada vecino al acabar su historia, las piezas del museo y las fotos firmadas.
         new("furn_town_pot", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "story_pukla", HungerSave = 0.05f, Town = true },
         new("furn_town_tent", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, Achievement = "story_mogtaro", HappySave = 0.05f, Town = true },
         new("furn_town_lectern", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, Achievement = "story_kupalo", HappySave = 0.04f, Town = true },
@@ -287,7 +239,6 @@ public static class Catalog
         new("furn_town_throne", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, Achievement = "story_moppo", AwakeSave = 0.25f, SleepBonus = 0.2f, Town = true },
         new("furn_town_anvil", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, Achievement = "story_mogferro", HealthBoost = 0.05f, Town = true },
         new("furn_town_paw", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, Achievement = "story_relikupo", LoveBoost = 0.04f, Town = true },
-        // De forja: los vende Mogferro cuando le salen.
         new("furn_smith_armor", ItemKind.Furniture, 520) { Slot = Slot.FloorLeft, HappySave = 0.04f, Town = true, Smith = true },
         new("furn_smith_sword", ItemKind.Furniture, 680) { Slot = Slot.FloorBack, LoveBoost = 0.05f, Town = true, Smith = true },
         new("furn_smith_brazier", ItemKind.Furniture, 420) { Slot = Slot.FloorRight, HealthBoost = 0.05f, Town = true, Smith = true },
@@ -331,7 +282,6 @@ public static class Catalog
         new("furn_easel", ItemKind.Furniture, 340) { Slot = Slot.FloorBack, HappySave = 0.03f },
         new("furn_plush", ItemKind.Furniture, 390) { Slot = Slot.FloorBack, LoveBoost = 0.05f },
 
-        // Camas (a la izquierda): duerme más rápido. Cuanto mejor la cama, más se nota.
         new("furn_bed_straw", ItemKind.Furniture, 160) { Slot = Slot.FloorFront, SleepBonus = 0.2f },
         new("furn_bed_hammock", ItemKind.Furniture, 260) { Slot = Slot.FloorLeft, SleepBonus = 0.35f },
         new("furn_bed_bunk", ItemKind.Furniture, 490) { Slot = Slot.FloorLeft, SleepBonus = 0.6f },
@@ -339,7 +289,6 @@ public static class Catalog
         new("furn_bed_canopy", ItemKind.Furniture, 1150) { Slot = Slot.FloorLeft, SleepBonus = 0.9f },
         new("furn_bed_royal", ItemKind.Furniture, 1800) { Slot = Slot.FloorLeft, SleepBonus = 1.1f },
 
-        // Sofás (al fondo): gasta menos energía despierto y echa mejores siestas.
         new("furn_sofa_bench", ItemKind.Furniture, 130) { Slot = Slot.FloorBack, AwakeSave = 0.08f, SleepBonus = 0.05f },
         new("furn_sofa_armchair", ItemKind.Furniture, 260) { Slot = Slot.FloorBack, AwakeSave = 0.12f, SleepBonus = 0.1f },
         new("furn_sofa_chester", ItemKind.Furniture, 460) { Slot = Slot.FloorBack, AwakeSave = 0.18f, SleepBonus = 0.15f },
@@ -347,7 +296,6 @@ public static class Catalog
         new("furn_sofa_chaise", ItemKind.Furniture, 980) { Slot = Slot.FloorBack, AwakeSave = 0.28f, SleepBonus = 0.25f },
         new("furn_sofa_cloud", ItemKind.Furniture, 1450) { Slot = Slot.FloorBack, AwakeSave = 0.35f, SleepBonus = 0.3f },
 
-        // Bazar Kupo.
         new("furn_rug_pom", ItemKind.Furniture, 0) { Slot = Slot.Rug, StampPrice = 18, LoveBoost = 0.03f },
         new("furn_starwindow", ItemKind.Furniture, 0) { Slot = Slot.WallLeft, StampPrice = 20, HealthBoost = 0.04f },
         new("furn_musicbox", ItemKind.Furniture, 0) { Slot = Slot.FloorBack, StampPrice = 25, HappySave = 0.05f },
@@ -355,7 +303,6 @@ public static class Catalog
         new("furn_aurora", ItemKind.Furniture, 0) { Slot = Slot.Ceiling, StampPrice = 35, HappySave = 0.06f },
         new("furn_mogthrone", ItemKind.Furniture, 0) { Slot = Slot.FloorLeft, StampPrice = 45, LoveBoost = 0.06f },
 
-        // Muebles únicos de aventura (uno por sitio; los trae el moogle de allí).
         new("furn_adv_flowerpot", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, AdvPlace = "meadow", HappySave = 0.03f },
         new("furn_adv_lantern", ItemKind.Furniture, 0) { Slot = Slot.Ceiling, AdvPlace = "forest", HappySave = 0.04f },
         new("furn_adv_shell", ItemKind.Furniture, 0) { Slot = Slot.FloorRight, AdvPlace = "coast", HygieneSave = 0.05f },
@@ -374,7 +321,6 @@ public static class Catalog
         new("bg_crystal", ItemKind.Background, 0) { Achievement = "adult" },
         new("bg_saucer", ItemKind.Background, 0) { Achievement = "nuts_5000" },
 
-        // Interiores, de lo más humilde a lo más lujoso.
         new("bg_in_attic", ItemKind.Background, 200),
         new("bg_in_cabin", ItemKind.Background, 290),
         new("bg_in_cottage", ItemKind.Background, 360),
@@ -393,7 +339,6 @@ public static class Catalog
         new("bg_tonberry", ItemKind.Background, 0) { Secret = true },
         new("bg_marble", ItemKind.Background, 0) { Collector = true },
 
-        // Zonas de Eorzea: dos escenas por sitio («a» panorámica, «b» rincón).
         new("bg_moghome_a", ItemKind.Background, 0) { Achievement = "hatch" },
         new("bg_moghome_b", ItemKind.Background, 0) { Achievement = "days_7" },
         new("bg_mist_a", ItemKind.Background, 390),
@@ -424,7 +369,6 @@ public static class Catalog
         new("bg_tuliyollal_b", ItemKind.Background, 0) { Achievement = "levelup_5" },
     };
 
-    /// <summary>Sitios con dos escenas cada uno (id "bg_{sitio}_a" y "bg_{sitio}_b").</summary>
     public static readonly string[] Places =
     {
         "moghome", "mist", "lavender", "goblet", "shirogane", "empyreum", "limsa", "gridania", "uldah", "ishgard", "kugane", "crystarium", "sharlayan", "tuliyollal",
@@ -584,9 +528,6 @@ public static class Catalog
         new("outfit_angler", ItemKind.Skin, 0) { Part = SkinPart.Outfit, Achievement = "fish_20" },
     };
 
-    /// <summary>Títulos para el nombre del moogle («{0} el Glotón»). El texto es "item.{Id}" con {0} = nombre.</summary>
-
-    /// <summary>Adornos del huerto: se compran en la pestaña Huerto, se ganan con logros o se encuentran en los mapas.</summary>
     public static readonly ItemDef[] GardenDecor =
     {
         new("gdec_fence_wood", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Fence },
@@ -617,7 +558,6 @@ public static class Catalog
         new("gdec_rainbow", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Right, Achievement = "garden_rain" },
         new("gdec_mandrake_statue", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Scarecrow, Achievement = "garden_mandrake", GrowBoost = 0.06f },
 
-        // Bazar Kupo.
         new("gdec_fence_pom", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Fence, StampPrice = 20 },
         new("gdec_starlights", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Lights, StampPrice = 22 },
         new("gdec_path_gold", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Path, StampPrice = 25 },
@@ -625,7 +565,6 @@ public static class Catalog
         new("gdec_fountain", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Left, StampPrice = 35, WaterSave = 0.06f },
         new("gdec_balloon", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Right, StampPrice = 40, SellBoost = 0.05f },
 
-        // Ampliación del huerto: rincón, macetas, abonera y más cosas con bonos de cosecha y contra plagas.
         new("gdec_gnome", ItemKind.GardenDecor, 180) { GardenSlot = GardenSlot.Corner, QualityBoost = 0.04f },
         new("gdec_sundial", ItemKind.GardenDecor, 380) { GardenSlot = GardenSlot.Corner, GrowBoost = 0.03f, QualityBoost = 0.03f },
         new("gdec_nophica", ItemKind.GardenDecor, 0) { GardenSlot = GardenSlot.Corner, Achievement = "garden_level_12", QualityBoost = 0.06f, GrowBoost = 0.03f },
@@ -642,7 +581,6 @@ public static class Catalog
         new("gdec_fence_bamboo", ItemKind.GardenDecor, 200) { GardenSlot = GardenSlot.Fence },
         new("gdec_path_wood", ItemKind.GardenDecor, 170) { GardenSlot = GardenSlot.Path },
     };
-    /// <summary>Aspectos del mayordomo Paissa: unos los da un logro y otros se compran en el Bazar Kupo del pueblo, con nueces o con sellos.</summary>
     public static readonly ItemDef[] PaissaSkins =
     {
         new("paissa_none", ItemKind.PaissaSkin, 0),
@@ -743,10 +681,6 @@ public static class Catalog
         new("title_eorzea", ItemKind.Title, 0) { Achievement = "duty_500" },
     };
 
-    /// <summary>
-    /// Árboles frutales del huerto (ver <see cref="GardenCatalog.Trees"/>): tres en la tienda, cuatro por logros
-    /// y tres que solo trae el moogle de aventura de un sitio concreto.
-    /// </summary>
     public static readonly ItemDef[] GardenTrees =
     {
         new("tree_lemon", ItemKind.GardenTree, 450),
@@ -761,7 +695,6 @@ public static class Catalog
         new("tree_crystal", ItemKind.GardenTree, 0) { AdvPlace = "crystalcave" },
     };
 
-    /// <summary>Platos de la cocina del huerto: solo se consiguen cocinando (ver <see cref="CookingCatalog"/>).</summary>
     public static readonly ItemDef[] Dishes =
     {
         new("dish_veggie_soup", ItemKind.Food, 0) { Homemade = true, Hunger = 45, Happy = 8, Health = 12 },
@@ -793,18 +726,16 @@ public static class Catalog
         new("dish_winter_hotpot", ItemKind.Food, 0) { Homemade = true, Hunger = 65, Happy = 16, Health = 10, Energy = 8 },
     };
 
-    /// <summary>Todo lo que puede estar en la despensa: la comida de la tienda y los platos cocinados.</summary>
     public static IEnumerable<ItemDef> PantryFoods => Foods.Concat(Dishes);
 
     public static readonly IReadOnlyDictionary<string, ItemDef> ById =
         Foods.Concat(Dishes).Concat(Toys).Concat(Furniture).Concat(Backgrounds).Concat(Skins).Concat(Titles).Concat(PaissaSkins).Concat(GardenDecor).Concat(GardenTrees)
-            .GroupBy(i => i.Id).ToDictionary(g => g.Key, g => g.First()); // un id repetido no debe impedir que cargue el plugin
+            .GroupBy(i => i.Id).ToDictionary(g => g.Key, g => g.First());
 
     public static ItemDef? Get(string? id) => id == null ? null : ById.TryGetValue(id, out var def) ? def : FindCatalog.Item(id);
 
     public static IEnumerable<ItemDef> SkinsFor(SkinPart part) => Skins.Where(s => s.Part == part);
 
-    /// <summary>Skin que se lleva por defecto en cada parte.</summary>
     public static string DefaultSkin(SkinPart part) => part switch
     {
         SkinPart.Fur => "fur_white",
@@ -815,10 +746,8 @@ public static class Catalog
         _ => "acc_none",
     };
 
-    /// <summary>Objetos (no comida) que tienes desde el principio.</summary>
     public static IEnumerable<string> StarterItems =>
         Toys.Concat(Furniture).Concat(Backgrounds).Concat(Skins).Concat(Titles).Concat(PaissaSkins).Concat(GardenDecor).Where(i => i.Starter).Select(i => i.Id);
 
-    /// <summary>Objetos que regala un logro.</summary>
     public static IEnumerable<ItemDef> RewardsOf(string achievementId) => ById.Values.Where(i => i.Achievement == achievementId);
 }

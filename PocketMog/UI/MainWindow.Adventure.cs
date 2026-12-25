@@ -11,7 +11,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>La pestaña Aventura: salir de viaje, ver cómo va, la ficha del moogle y su bolsa.</summary>
 public sealed partial class MainWindow
 {
     private static readonly Vector4 RareColor = new(0.45f, 0.7f, 1f, 1f);
@@ -21,11 +20,9 @@ public sealed partial class MainWindow
     private string advPlace = "meadow";
     private int advHours = 1;
 
-    /// <summary>Pieza de la Bolsa sobre la que está el ratón: el moogle de la vista previa se la prueba.</summary>
     private GearItem? gearTry;
     private GearItem? gearTryNext;
 
-    /// <summary>Se ha pulsado «Hacerle volver» y falta confirmarlo.</summary>
     private bool recallAsk;
 
     private AdventureSim Adv => Sim.Adventure;
@@ -47,7 +44,6 @@ public sealed partial class MainWindow
     {
         Adv.EnsureStarter();
 
-        // En mitad de un combate de la torre solo se ven las órdenes: nada que pulsar por error.
         if (towerFight != null)
         {
             advSub = TowerSub;
@@ -55,7 +51,6 @@ public sealed partial class MainWindow
             return;
         }
 
-        // La pestaña que tiene algo esperando brilla y lleva su globo rojo, como en el menú.
         var prizes = Adv.BestiaryPrizes;
         var asks = Adv.OpenQuestion != null;
         var sub = new (FontAwesomeIcon Icon, string Label)[]
@@ -85,7 +80,6 @@ public sealed partial class MainWindow
         switch (advSub)
         {
             case 0:
-                // Lo que ha traído, en la misma pestaña desde la que salió.
                 if (Adv.HasNews && Adv.Data.Last is { } last)
                     AdventureResultBox(last);
                 if (Adv.Away)
@@ -114,8 +108,6 @@ public sealed partial class MainWindow
         }
     }
 
-    // ---------------- Ficha ----------------
-
     private static uint RoleColor(Role r) => r switch
     {
         Role.Tank => Vg.Col(110, 160, 240),
@@ -125,7 +117,6 @@ public sealed partial class MainWindow
         _ => Vg.Col(190, 140, 250),
     };
 
-    /// <summary>El moogle con el equipo puesto, en un recuadro (así ves cómo le queda antes de salir).</summary>
     private void GearPreview(GearItem? tryOn = null)
     {
         var size = new Vector2(110 * S, 150 * S);
@@ -146,7 +137,6 @@ public sealed partial class MainWindow
         var feet = new Vector2(pos.X + (size.X / 2), max.Y - (12 * S));
         var scale = 1.05f * S * (Sim.Pet.Stage == Stage.Adult ? 1f : 1.1f);
         new Vg(dl, feet, scale).Ellipse(0, 0, 30, 5, Vg.Col(0, 0, 0, 50));
-        // Con una pieza «en prueba», se ve puesta en lugar de la que lleva (un arma enseña el arma de su rol).
         var look = AdventureView.Dressed(Sim, plugin.Service.Look());
         var role = Adv.Data.Role;
         if (tryOn != null)
@@ -177,7 +167,6 @@ public sealed partial class MainWindow
 
     private static string GearName(GearItem g) => $"{BaseName(g)} +{g.Level}";
 
-    /// <summary>Nombre de la pieza: las del Bazar Kupo tienen el suyo.</summary>
     private static string BaseName(GearItem g) => g.Kupo != null ? Loc.T("kgear." + g.Kupo) : Loc.T("gear." + g.Base);
 
     private static string GearTip(GearItem g)

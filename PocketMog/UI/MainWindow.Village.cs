@@ -10,27 +10,22 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>El pueblo en el que se pasea: la escena de la izquierda y lo que pasa al hablar, entrar o usar algo.</summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Pestaña de «El pueblo» dentro del menú Pueblo.</summary>
     private const int VillageSub = 4;
 
-    /// <summary>Pestaña del puerto: solo existe con el puente de la playa hecho.</summary>
     private const int HarborSub = 6;
 
     private readonly Random townRng = new();
     private TownView? townView;
     private TownConcert? concert;
 
-    /// <summary>Vecino al que se le está eligiendo un regalo (la pantalla de la derecha enseña lo que hay).</summary>
     private string? giftFor;
 
     private TownView Village => townView ??= new TownView(plugin);
 
     private TownSim Town => Sim.Town;
 
-    /// <summary>Se está viendo el pueblo a la izquierda, en vez de la casa. De aventura, dormido o en el huevo, no.</summary>
     private bool TownOnScreen => tab == TownTab && (townSub == VillageSub || (townSub == HarborSub && Sea.Open)) && Town.CanWalk;
 
     private void DrawVillageScene(Vector2 size, float dt)
@@ -83,12 +78,8 @@ public sealed partial class MainWindow
             giftFor = null;
     }
 
-    // ---------------- Salir al pueblo ----------------
-
-    /// <summary>Por qué no puede salir ahora al pueblo (nulo: puede).</summary>
     private string? TownBlocked => Sim.Away ? Loc.T("town.go_away") : Sim.Pet.Sleeping ? Loc.T("town.go_asleep") : null;
 
-    /// <summary>De su casa o de su huerto, a la calle.</summary>
     private void GoToTown(string from)
     {
         tab = TownTab;
@@ -97,7 +88,6 @@ public sealed partial class MainWindow
         Service.Sounds.Play(SoundCue.Click);
     }
 
-    /// <summary>El botón de salir al pueblo, en la casa. Devuelve si el ratón está encima.</summary>
     private bool TownExit(Vector2 min, Vector2 size, bool hovered, float below)
     {
         var r = WorldHud.TownRect(min, size, below);
@@ -107,8 +97,6 @@ public sealed partial class MainWindow
             GoToTown("home");
         return over;
     }
-
-    // ---------------- Avisos ----------------
 
     private void Tell(TownNews n)
     {
@@ -149,8 +137,6 @@ public sealed partial class MainWindow
         Village.Toast(text, color, icon);
         Service.Sounds.Play(n.Key is "heart" or "heart_max" or "work" or "story_end" or "duo" or "case" or "set" or "museum_gift" or "club" ? SoundCue.Celebrate : SoundCue.Coin);
     }
-
-    // ---------------- Lo que pasa en el pueblo ----------------
 
     private void TownHappened(TownEvent e)
     {
@@ -223,7 +209,6 @@ public sealed partial class MainWindow
 
     private static readonly uint BoardColor = Vg.Col(158, 112, 72);
 
-    /// <summary>Un cartel, un papel... algo que se lee y no lo dice nadie.</summary>
     private void Note(string text)
     {
         Village.Talk.Begin(null);
@@ -238,7 +223,6 @@ public sealed partial class MainWindow
 
     private uint MoogleColor => Vg.Col(196, 140, 60);
 
-    /// <summary>Algo que piensa o dice tu moogle.</summary>
     private void Thought(string text)
     {
         Village.Talk.Begin(null);
@@ -270,7 +254,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Algo de una habitación: los muebles de las casas, los mostradores, las estanterías y las vitrinas.</summary>
     private void TownSpot(string id)
     {
         var room = Village.Inside;
@@ -330,12 +313,9 @@ public sealed partial class MainWindow
         }));
     }
 
-    // ---------------- Conversaciones ----------------
-
     private string Fill(string text, string? v = null, string? w = null, string? o = null, string? c = null)
         => text.Replace("{m}", Sim.Pet.Name).Replace("{v}", v ?? string.Empty).Replace("{w}", w ?? string.Empty).Replace("{o}", Start(text, "{o}") ? Upper(o ?? string.Empty) : o ?? string.Empty).Replace("{c}", c ?? string.Empty);
 
-    /// <summary>Lo que se cambia va al empezar una frase, así que lleva mayúscula.</summary>
     private static bool Start(string text, string mark)
     {
         var before = text[..Math.Max(0, text.IndexOf(mark, StringComparison.Ordinal))].TrimEnd(' ', '¡', '¿');
@@ -356,7 +336,6 @@ public sealed partial class MainWindow
             Speak(l.By ?? nb, Fill(l.Text), l.Who == 'M');
     }
 
-    /// <summary>Empieza a hablar con un vecino: saludo, lo que se le trae, lo que ya está hecho y qué se le puede decir.</summary>
     private void TalkTo(string nb)
     {
         giftFor = null;
@@ -377,7 +356,6 @@ public sealed partial class MainWindow
         Town.Greet(nb);
         var brought = Town.Deliver(nb);
 
-        // Los rompecabezas y las preguntas esperan a que se elija hacerlos: si no, no habría forma de charlar de otra cosa.
         var turn = TownSim.TalesOf(nb).FirstOrDefault(id => Town.StoryOf(id).Active && Town.StoryDone(id) && Town.StepOf(id).Goal is not (StoryGoal.Order or StoryGoal.Riddle));
         if (Town.ErrandOf(nb) is { State: ErrandState.Ready } done)
         {
@@ -392,7 +370,6 @@ public sealed partial class MainWindow
         foreach (var (from, what) in brought)
             Handed(nb, from, what);
 
-        // Lo que sabe de la historia de otro, o la suya, que sigue.
         if (Town.TaleFor(nb) is { } tale)
         {
             TellTale(tale, nb);
@@ -411,7 +388,6 @@ public sealed partial class MainWindow
         Village.Talk.Choices(TalkOptions(nb));
     }
 
-    /// <summary>Se le da a un vecino lo que se le traía de parte de otro.</summary>
     private void Handed(string nb, string from, string what)
     {
         var name = TownText.Name(from);
@@ -442,7 +418,6 @@ public sealed partial class MainWindow
         if (seen >= 8)
             return TownTalk.Pick(nb, "repetida");
 
-        // Con la historia acabada, a veces se acuerda de algo que decidisteis.
         if (!OfHarbor(nb) && Town.StoryOver(nb) && townRng.Next(6) == 0)
         {
             var chapter = 1 + townRng.Next(TownCatalog.Chapters);
@@ -462,7 +437,6 @@ public sealed partial class MainWindow
         return TownTalk.Pick(nb, sections.ToArray());
     }
 
-    /// <summary>Vuelve a preguntar qué más, después de algo.</summary>
     private void TalkMenu(string nb)
     {
         Speak(nb, Loc.T("town.more." + townRng.Next(6), Sim.Pet.Name));
@@ -500,7 +474,6 @@ public sealed partial class MainWindow
         return list;
     }
 
-    /// <summary>Una charla: a veces un chisme, casi siempre una escenita con sus respuestas.</summary>
     private void Chat(string nb)
     {
         var talked = Town.Data.TalksToday.GetValueOrDefault(nb);
@@ -550,8 +523,6 @@ public sealed partial class MainWindow
         Village.Talk.Then(() => TalkMenu(nb));
     }
 
-    // ---------------- Recados ----------------
-
     private string ErrandCount(ErrandData e) => Loc.T("town.count." + e.Item, e.Need);
 
     private void AskErrand(string nb, ErrandData e)
@@ -591,7 +562,6 @@ public sealed partial class MainWindow
         });
     }
 
-    /// <summary>Lo que hay que hacer en un recado, en una frase.</summary>
     private string ErrandGoal(ErrandData e) => e.State == ErrandState.Ready
         ? Loc.T("town.goal.back", TownText.Name(e.Neighbor))
         : e.Kind switch
@@ -607,8 +577,6 @@ public sealed partial class MainWindow
             ErrandKind.Swap => Loc.T("town.goal.swap", string.Join(", ", e.To.Select(TownText.Name)), ErrandCount(e), Math.Min(e.Need, Town.Data.Pocket.GetValueOrDefault(e.Item)), e.Need),
             _ => Loc.T("town.goal.chick", e.Got, e.Need),
         };
-
-    // ---------------- Regalos ----------------
 
     private void AskGift(string nb)
     {
@@ -636,8 +604,6 @@ public sealed partial class MainWindow
             Service.Sounds.Play(SoundCue.Celebrate);
         Village.Toast(Loc.T("town.gift_" + taste, TownText.Name(nb)), Vg.Col(255, 130, 160), FontAwesomeIcon.Heart);
     }
-
-    // ---------------- Lo de cada negocio, hablando ----------------
 
     private void HostOptions(string nb, string room, Action<FontAwesomeIcon, string, Action> add)
     {
@@ -822,8 +788,6 @@ public sealed partial class MainWindow
             Village.Talk.Then(() => AskQuiz(nb, false));
         })));
     }
-
-    // ---------------- Conciertos ----------------
 
     private bool SongOpen(SongDef s) => Town.Hearts("momimo") >= s.Hearts;
 

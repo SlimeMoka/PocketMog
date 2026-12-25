@@ -12,13 +12,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Algo que ha hecho el jugador en el pueblo y que atiende la ventana: hablar con alguien, entrar en un sitio, usar algo...</summary>
 public readonly record struct TownEvent(string Kind, string Id);
 
-/// <summary>
-/// El pueblo en el que se pasea: cámara que sigue al moogle, vecinos que van y vienen, cosas del suelo, puertas y el interior de casas y
-/// negocios. Se anda pulsando en el suelo (o dejando pulsado) y con las flechas; pulsar en algo lleva al moogle hasta allí y lo usa.
-/// </summary>
 public sealed partial class TownView
 {
     private const float Body = 0.8f;
@@ -26,7 +21,6 @@ public sealed partial class TownView
     private const float Rush = 255;
     private const float Stroll = 48;
 
-    /// <summary>Lo que corre un vecino que va a algún sitio.</summary>
     private const float Errand = 74;
 
     private readonly Plugin plugin;
@@ -39,18 +33,14 @@ public sealed partial class TownView
 
     public Queue<TownEvent> Events { get; } = new();
 
-    /// <summary>Habitación en la que está (nulo: en la calle).</summary>
     public string? Inside { get; private set; }
 
-    /// <summary>Se ve en grande (lo guarda la ventana, que es la que cambia de tamaño).</summary>
     public bool Big { get; set; }
 
     public bool BigClicked { get; private set; }
 
-    /// <summary>El ratón está sobre la escena: la rueda acerca o aleja y no mueve la ventana.</summary>
     public bool Hovered => hoveredFrame >= ImGui.GetFrameCount() - 1;
 
-    /// <summary>Se está hablando o cambiando de sitio: el clic no es para andar.</summary>
     private bool Busy => Talk.Open || fade > 0;
 
     private PetSim Sim => plugin.Service.Sim;
@@ -61,7 +51,6 @@ public sealed partial class TownView
     private float t;
     private int hoveredFrame = -10;
 
-    // El moogle.
     private Vector2 at;
     private Vector2 street;
     private bool placed;
@@ -83,22 +72,18 @@ public sealed partial class TownView
     private Vector2? marker;
     private float markerAt;
 
-    // La cámara.
     private readonly ChaseCam cam0 = new();
     private Vector2 flow;
     private float span = 470;
     private float wanted = 470;
 
-    // El paso de un sitio a otro.
     private float fade;
     private Action? pending;
 
     private float bell = -9;
 
-    /// <summary>Cuándo se ha tocado la campanilla de un local para que venga su dueño.</summary>
     private float called = -9;
 
-    /// <summary>Una cosa con la que se puede hacer algo, en el sitio en el que se está.</summary>
     private readonly record struct Thing(string Kind, string Id, Vector2 At, float Half, float Height, Vector2 Stand, int Index = 0, object? Data = null)
     {
         public bool Same(Thing o) => Kind == o.Kind && Id == o.Id && Index == o.Index;
@@ -116,46 +101,36 @@ public sealed partial class TownView
         public Gait Gait { get; } = new();
         public float Wait;
 
-        /// <summary>Lo que lleva parado mirándote y lo que lleva sin avanzar.</summary>
         public float Stare;
         public float Stuck;
 
-        /// <summary>Se ha apartado de su camino para rodear a alguien.</summary>
         public bool Strayed;
         public float Least = float.MaxValue;
         public bool Moving;
         public readonly List<Vector2> Path = new();
 
-        /// <summary>Lo que va diciendo por la calle.</summary>
         public string? Line;
         public float LineAt = -99;
 
-        /// <summary>Edificio en el que está metido (nulo: en la calle) y su sitio dentro.</summary>
         public string? In;
         public Vector2 RoomAt;
 
-        /// <summary>Lo que le toca hacer ahora y cuándo se pondrá con lo siguiente (cada uno sale a su tiempo).</summary>
         public TownStay Stay;
         public float Due = -1;
 
-        /// <summary>Va andando a meterse en un edificio, o hacia el sitio que le toca.</summary>
         public string? Entering;
         public bool Bound;
 
-        /// <summary>Le han llamado: se queda en la habitación hasta que tu moogle se vaya.</summary>
         public bool Called;
 
-        /// <summary>Por dónde anda, en la calle o en la habitación.</summary>
         public Vector2 Here => In == null ? At : RoomAt;
     }
 
     private readonly List<Walker> walkers = new();
 
-    /// <summary>El puesto del bazar, y quien lo atiende: no se mueve de detrás del mostrador.</summary>
     private const string Stall = "bazaar";
     private readonly Walker keeper = new() { Def = OrderCatalog.Vendor, Look = LookOf(OrderCatalog.Vendor), In = Stall, Face = 1, Stay = new TownStay("work", Stall), RoomAt = TownRooms.Get(Stall).Host };
 
-    /// <summary>Un vecino, o quien atiende el bazar.</summary>
     private Walker? Person(string id) => id == keeper.Def.Id ? keeper : id == sailor.Def.Id ? sailor : id == nurse.Def.Id ? nurse : walkers.FirstOrDefault(w => w.Def.Id == id);
 
     private sealed class Chick
@@ -177,7 +152,6 @@ public sealed partial class TownView
 
     public static MogLook LookOf(NeighborDef nb) => new(Stage.Adult, nb.Form, nb.Fur, nb.Pom, nb.Wings, nb.Hat, nb.Accessory) { Body = BodyType.Round, Outfit = nb.Outfit };
 
-    /// <summary>Color de cada vecino: la placa de su nombre y sus botones.</summary>
     public static uint ColorOf(string neighbor) => neighbor switch
     {
         "pukla" => Vg.Col(226, 122, 74),
@@ -196,12 +170,8 @@ public sealed partial class TownView
 
     public static NeighborDef Neighbor(string id) => id == TownMap.Stallkeeper ? OrderCatalog.Vendor : id == SeaCatalog.Sailor ? OrderCatalog.Sailor : id == SeaCatalog.Nurse ? OrderCatalog.Nurse : OrderCatalog.Neighbors.First(n => n.Id == id);
 
-    /// <summary>Un aviso arriba de la escena: premios, corazones...</summary>
     public void Toast(string text, uint color, FontAwesomeIcon icon) => toasts.Add(text, color, icon, t);
 
-    // ---------------- Entrar y salir ----------------
-
-    /// <summary>Entra en un edificio (o en una sala del museo) con un fundido.</summary>
     public void Enter(string room)
     {
         if (fade > 0 || !TownRooms.Exists(room))
@@ -223,13 +193,11 @@ public sealed partial class TownView
         var r = TownRooms.Get(room);
         at = r.Entry;
 
-        // Al volver de una sala del museo, se sale por su puerta.
         if (from != null && r.Spots.FirstOrDefault(s => TownRooms.Exists("museum_" + s.Id.Replace("wing_", string.Empty)) && from == "museum_" + s.Id.Replace("wing_", string.Empty)) is { } door)
             at = r.Nearest(new Vector2(door.X, door.Y + 16));
         cam0.Reset();
         if (room == Stall)
         {
-            // Los que estaban mirando el puesto siguen ahí cuando se ve de cerca.
             foreach (var w in walkers.Where(w => w.In == null && w.Stay.Spot == Stall && Vector2.Distance(w.At, TownMap.Building(Stall)!.Door) < 190).Take(3))
             {
                 w.Path.Clear();
@@ -243,7 +211,6 @@ public sealed partial class TownView
             Events.Enqueue(new TownEvent("arrive", room));
     }
 
-    /// <summary>Sale a la calle, o de una sala del museo al vestíbulo.</summary>
     public void Leave()
     {
         if (Inside == null || fade > 0)
@@ -264,7 +231,6 @@ public sealed partial class TownView
         });
     }
 
-    /// <summary>Sale de su casa o de su huerto: aparece delante de la puerta.</summary>
     public void StepOut(string from)
     {
         if (TownMap.Building(from) is not { } b || Busy)
@@ -281,7 +247,6 @@ public sealed partial class TownView
         });
     }
 
-    /// <summary>Lleva al moogle hasta la puerta de un sitio (desde el mapa del menú).</summary>
     public void WalkTo(string building)
     {
         if (TownMap.Building(building) is not { } b || Busy)
@@ -289,7 +254,6 @@ public sealed partial class TownView
         Outside(() => Head(BuildingThing(b)));
     }
 
-    /// <summary>Lo mismo, hasta un vecino que esté por la calle o hasta donde se haya metido.</summary>
     public void WalkToNeighbor(string id)
     {
         if (Busy)
@@ -320,7 +284,6 @@ public sealed partial class TownView
         Outside(() => Head(NeighborThing(w)));
     }
 
-    /// <summary>Lo mismo, hasta algo de la calle: un sitio que mirar, una pista, algo roto...</summary>
     public void WalkToThing(string kind, string id)
     {
         if (Busy)
@@ -332,7 +295,6 @@ public sealed partial class TownView
         });
     }
 
-    /// <summary>Lo que hace andando desde donde está; si queda lejísimos, aparece ya cerca y anda solo el final.</summary>
     private const float FarAway = 1150;
 
     private void Head(Thing to)
@@ -342,7 +304,6 @@ public sealed partial class TownView
         if (Left() <= FarAway)
             return;
 
-        // Desde el final del camino hacia atrás, hasta quedar a unos pasos.
         var rest = 280f;
         var spot = path[^1];
         for (var i = path.Count - 2; i >= 0 && rest > 0; i--)
@@ -362,14 +323,12 @@ public sealed partial class TownView
             Route(to.Stand);
         }
 
-        // Si ya se está cambiando de sitio, aprovecha el mismo fundido.
         if (fade > 0)
             There();
         else
             Go(There);
     }
 
-    /// <summary>Lo que le queda de camino.</summary>
     private float Left()
     {
         var (sum, from) = (0f, at);
@@ -382,7 +341,6 @@ public sealed partial class TownView
         return sum;
     }
 
-    /// <summary>Hace algo en la calle: si está dentro de un sitio, sale antes.</summary>
     private void Outside(Action start)
     {
         if (Inside == null)
@@ -401,7 +359,6 @@ public sealed partial class TownView
         });
     }
 
-    /// <summary>Lo que está haciendo un vecino, con palabras. Si aún no se ha salido al pueblo, lo que le toca por su rutina.</summary>
     public string WhereIs(string id)
     {
         if (id == keeper.Def.Id)
@@ -419,12 +376,10 @@ public sealed partial class TownView
         return TownText.Stay(id, w.Called && w.Stay.Kind == "sleep" ? w.Stay with { Kind = "home" } : w.Stay);
     }
 
-    /// <summary>El dueño del sitio está ahora en él.</summary>
     public bool Present(string id) => Inside != null && Person(id)?.In == Inside;
 
     public bool Dozing(string id) => walkers.FirstOrDefault(w => w.Def.Id == id) is { Called: false, In: not null, Stay.Kind: "sleep" };
 
-    /// <summary>Los que están de visita en la habitación en la que está tu moogle.</summary>
     public IEnumerable<string> Guests => Inside == null ? Array.Empty<string>() : walkers.Where(w => w.In == Inside && w.Def.Id != HostOf(Inside)).Select(w => w.Def.Id);
 
     public Vector2? SpotOf(string id) => id == sailor.Def.Id ? HarborOpen && sailor.In == null ? sailor.At : null : walkers.FirstOrDefault(w => w.Def.Id == id) is { In: null } w ? w.At : null;
@@ -443,7 +398,6 @@ public sealed partial class TownView
 
     public void RingBell() => bell = t;
 
-    /// <summary>El dueño del sitio saluda al entrar, en un bocadillo.</summary>
     public void Welcome(string host, string text)
     {
         if (Person(host) is { } w && !Dozing(host))
@@ -455,7 +409,6 @@ public sealed partial class TownView
 
     private (string Who, string Text, float At)? welcome;
 
-    /// <summary>El saludo de quien atiende se oye a la vez que sale su globo (si no se ha puesto a charlar antes).</summary>
     private void Greet()
     {
         if (welcome is not { } w || t < w.At || plugin.Service.Sounds.Busy)
@@ -465,13 +418,10 @@ public sealed partial class TownView
             plugin.Service.Sounds.PlayNeighbor(w.Who, w.Text, 1.8f);
     }
 
-    // ---------------- Vecinos ----------------
-
     private long seen;
     private float gossip;
     private int said = -1;
 
-    /// <summary>Hace rato que no se mira el pueblo: los vecinos han seguido con su día.</summary>
     private bool Stale => DateTimeOffset.UtcNow.ToUnixTimeSeconds() - seen > 12;
 
     private void MoveWalkers(float dt)
@@ -486,14 +436,12 @@ public sealed partial class TownView
         Gossip();
     }
 
-    /// <summary>A qué velocidad ha ido, en las medidas del moogle (si ha aparecido en otro sitio, no cuenta).</summary>
     internal static Vector2 Pace(Vector2 from, Vector2 to, float dt)
         => dt <= 0 || Vector2.DistanceSquared(from, to) > 1600 ? Vector2.Zero : (to - from) / (dt * Body);
 
     private float hawk = 4;
     private int cried = -1;
 
-    /// <summary>Quien atiende el puesto mira a tu moogle y, si anda cerca, le ofrece el género a voces.</summary>
     private void Hawk()
     {
         var there = Inside == null ? TownMap.Building(Stall)!.Door : keeper.RoomAt;
@@ -521,7 +469,6 @@ public sealed partial class TownView
 
         if (Stale)
         {
-            // Mientras no se miraba, cada uno ha seguido con lo suyo: ya están donde les toca, y alguno va de camino.
             foreach (var w in walkers.Where(w => w.In == null || w.In != Inside))
             {
                 w.In = null;
@@ -547,12 +494,10 @@ public sealed partial class TownView
             var near = Inside == null ? Vector2.Distance(w.At, at) : 9999;
             var talking = Talk.With == w.Def.Id;
 
-            // Al dejar de ver el puesto de cerca, los que miraban siguen en la calle, donde estaban.
             if (w.In == Stall && Inside != Stall)
                 (w.In, w.Called) = (null, false);
             var with = w.In != null && w.In == Inside;
 
-            // Si se le habla en su local y no está, viene; y si dormía, se despierta.
             if (talking && Inside != null && !w.Called && (!with || w.Stay.Kind == "sleep"))
             {
                 w.Called = true;
@@ -573,7 +518,6 @@ public sealed partial class TownView
                     Begin(w, w.Stay);
             }
 
-            // Le toca otra cosa: lo deja todo a su tiempo, y nunca se esfuma delante de tu moogle.
             var next = plan[w.Def.Id];
             if (next == w.Stay)
                 w.Due = -1;
@@ -595,7 +539,6 @@ public sealed partial class TownView
             w.Stare = near < 74 ? w.Stare + dt : near > 120 ? 0 : w.Stare;
             if (talking || (near < 74 && w.Stare < 5 && w.Entering == null) || (goal is { Kind: "talk" } g && g.Id == w.Def.Id && near < 210))
             {
-                // Se para y te mira.
                 if (MathF.Abs(at.X - w.At.X) > 4)
                     w.Face = MathF.Sign(at.X - w.At.X);
                 w.Wait = MathF.Max(w.Wait, 1.6f);
@@ -616,7 +559,6 @@ public sealed partial class TownView
                     (w.Stuck, w.Least) = (0, float.MaxValue);
                     if (w.Path.Count == 0)
                     {
-                        // En un sitio se queda más rato; paseando, enseguida sigue.
                         w.Wait = w.Stay.Kind == "stroll" ? 1.5f + (rng.NextSingle() * 5) : 6 + (rng.NextSingle() * 12);
                         w.Bound = false;
                         if (w.Entering is { } door)
@@ -636,7 +578,6 @@ public sealed partial class TownView
                     }
                     else if (w.Strayed && !planned)
                     {
-                        // Ya ha rodeado a quien tenía delante: si desde aquí no hay línea recta, busca el camino de nuevo.
                         (w.Strayed, planned) = (false, true);
                         if (!TownMap.Straight(w.At, w.Path[0], works))
                         {
@@ -653,7 +594,6 @@ public sealed partial class TownView
                     if (MathF.Abs(way.X) > 0.25f)
                         w.Face = MathF.Sign(way.X);
 
-                    // Si no se acerca, busca otro camino; y si tampoco, lo deja.
                     var left = Vector2.Distance(w.Path[0], w.At);
                     if (left < w.Least - 1)
                     {
@@ -681,14 +621,12 @@ public sealed partial class TownView
         }
     }
 
-    /// <summary>Hacia dónde da el paso: si tiene a alguien delante, lo rodea.</summary>
     private Vector2 Around(Walker w, Vector2 dir)
     {
         const float Room = 52;
         var aside = Vector2.Zero;
         void Dodge(Vector2 other)
         {
-            // De alto cuentan menos, que se ve un poco desde arriba.
             var d = (other - w.At) * new Vector2(1, 1.7f);
             var len = d.Length();
             if (len is > Room or < 0.1f || Vector2.Dot(d, dir) < 0)
@@ -720,7 +658,6 @@ public sealed partial class TownView
         return dir;
     }
 
-    /// <summary>Se pone con lo que le toca: sale de donde esté y echa a andar.</summary>
     private void Begin(Walker w, TownStay stay)
     {
         var works = Town.Data.Works;
@@ -744,7 +681,6 @@ public sealed partial class TownView
         }
     }
 
-    /// <summary>Entra en un edificio. <paramref name="walk"/>: tu moogle está dentro y le ve llegar.</summary>
     private void Settle(Walker w, string room, bool walk)
     {
         w.In = room;
@@ -754,7 +690,6 @@ public sealed partial class TownView
         w.RoomAt = !walk ? spot : HostOf(room) == w.Def.Id ? spot + new Vector2(spot.X > r.Width / 2 ? 96 : -96, 0) : r.Entry;
     }
 
-    /// <summary>Su sitio en la habitación: el del dueño, o uno de los de las visitas.</summary>
     private Vector2 PlaceIn(Walker w, TownRoom r)
     {
         if (HostOf(r.Id) == w.Def.Id)
@@ -785,20 +720,17 @@ public sealed partial class TownView
             return;
         }
 
-        // Quieto: mira a tu moogle si está cerca; si no, las visitas miran al dueño.
         var look = Vector2.Distance(at, w.RoomAt) < 170 || HostOf(room.Id) == w.Def.Id ? at.X : room.Host.X;
         if (MathF.Abs(look - w.RoomAt.X) > 5)
             w.Face = MathF.Sign(look - w.RoomAt.X);
     }
 
-    /// <summary>Si tiene a alguien parado al lado, se vuelve hacia él.</summary>
     private void FaceSomeone(Walker w)
     {
         if (walkers.Where(o => o != w && o.In == null && Vector2.Distance(o.At, w.At) < 130).MinBy(o => Vector2.Distance(o.At, w.At)) is { } other && MathF.Abs(other.At.X - w.At.X) > 4)
             w.Face = MathF.Sign(other.At.X - w.At.X);
     }
 
-    /// <summary>De vez en cuando, dos vecinos que están juntos cerca de tu moogle charlan entre ellos.</summary>
     private void Gossip()
     {
         if (Talk.Open || fade > 0 || t < gossip)
@@ -823,7 +755,6 @@ public sealed partial class TownView
         }
     }
 
-    /// <summary>A dónde va: alrededor de su sitio o, si está de paseo, a la otra punta de la calle.</summary>
     private Vector2 Somewhere(Walker w)
     {
         var works = Town.Data.Works;
@@ -832,7 +763,6 @@ public sealed partial class TownView
         {
             if (w.Stay.Spot == null && i % 3 != 2)
             {
-                // De paseo: por delante de los negocios, de las casas o de la plaza.
                 var b = TownMap.Buildings[rng.Next(TownMap.Buildings.Length)];
                 (spot, reach) = rng.Next(5) == 0 ? (TownMap.Plaza, new Vector2(210, 100)) : (b.Door + new Vector2(0, b.Door.Y < b.Y ? -20 : 26), new Vector2(110, 26));
             }
@@ -847,12 +777,10 @@ public sealed partial class TownView
         return w.Stay.Spot == null ? w.At : TownMap.Nearest(spot, works);
     }
 
-    /// <summary>Al pasar cerca, algún vecino suelta una frase.</summary>
     private void Chatter(Walker w, float near, bool talking)
     {
         if (talking || Talk.Open || near > 150)
         {
-            // Al acabar de hablar no suelta otra enseguida.
             if (talking)
                 w.LineAt = t - 10;
             return;
@@ -863,8 +791,6 @@ public sealed partial class TownView
         w.LineAt = t;
         w.Line = TownTalk.Pick(w.Def.Id, "calle").Replace("{m}", Sim.Pet.Name);
     }
-
-    // ---------------- El moogle ----------------
 
     private void Route(Vector2 to)
     {
@@ -886,7 +812,6 @@ public sealed partial class TownView
 
     private float Swift => Inside != null ? 172 : Speed + ((Rush - Speed) * stride.Run * stride.Run * (3 - (2 * stride.Run)));
 
-    /// <summary>Un paso con ese impulso (de 0 a 1); si algo estorba, se desliza por el borde.</summary>
     private bool Step(Vector2 drive, float dt)
     {
         var force = drive.Length();
@@ -913,10 +838,8 @@ public sealed partial class TownView
 
     private static readonly float[] Turns = { 0, 0.25f, -0.25f, 0.5f, -0.5f, 0.8f, -0.8f, 1.1f, -1.1f, 1.4f, -1.4f };
 
-    /// <summary>Sigue el camino: recorta las esquinas en cuanto ve el tramo siguiente, corre si queda lejos y frena al llegar.</summary>
     private void Follow(float dt)
     {
-        // Si va hacia un vecino que se mueve, corrige el camino.
         chase += dt;
         if (chase > 0.5f && Inside == null && goal is { Kind: "talk" } g && walkers.FirstOrDefault(w => w.Def.Id == g.Id) is { In: null } who)
         {
@@ -964,7 +887,6 @@ public sealed partial class TownView
             return;
         }
 
-        // Atascado en una esquina: busca otro camino y, si ni así, va en línea recta hasta el siguiente punto.
         if (++tries < 3)
         {
             var to = path[^1];
@@ -986,10 +908,8 @@ public sealed partial class TownView
             face = MathF.Sign(d.X);
     }
 
-    /// <summary>Se ve el sitio desde ahí: se puede ir recto.</summary>
     private bool Clear(Vector2 a, Vector2 b) => Inside == null ? TownMap.Straight(a, b, Town.Data.Works) : TownRooms.Get(Inside).Straight(a, b);
 
-    /// <summary>Al hablar en una sala se pone al lado del dueño: así no lo tapa el cuadro de la conversación.</summary>
     private void StandBeside(float dt)
     {
         var room = TownRooms.Get(Inside!);
@@ -1014,7 +934,6 @@ public sealed partial class TownView
         moving -= dt;
         if (steering && held && !Busy && keys == Vector2.Zero && t - steered > 0.09f)
         {
-            // Mantener pulsado es ir marcando el sitio: el camino se rehace hacia el ratón, rodeando lo que haya, y al soltar llega hasta ahí.
             steered = t;
             if (Vector2.Distance(mouse, at) < 12)
             {
@@ -1059,7 +978,6 @@ public sealed partial class TownView
 
         if (Inside == null)
         {
-            // Lo del suelo se recoge al pasar por encima.
             Gather();
             var data = Town.Data;
             (data.X, data.Y) = (at.X, at.Y);
@@ -1101,7 +1019,6 @@ public sealed partial class TownView
                 Leave();
                 break;
             case "talk" when Inside == null && walkers.FirstOrDefault(w => w.Def.Id == g.Id) is { } w && (w.In != null || Vector2.Distance(w.At, at) > 130):
-                // Se ha ido mientras llegaba: a por él.
                 if (w.In == null)
                 {
                     goal = NeighborThing(w);
@@ -1174,10 +1091,8 @@ public sealed partial class TownView
         void Add(Vector2 where, string kind, string text) => pops.Add(new Pop(where, kind, t, text));
     }
 
-    /// <summary>Recados cuyas cosas están por el suelo.</summary>
     private static bool OnGround(ErrandData e) => e is { State: ErrandState.Active, Kind: ErrandKind.Lost or ErrandKind.Gather or ErrandKind.Trail };
 
-    /// <summary>Lo que se ve ahora de un recado: de un rastro, solo la huella siguiente.</summary>
     private static IEnumerable<TownPoint> Showing(ErrandData e) => e.Kind == ErrandKind.Trail ? e.Spots.Where(s => !s.Done).Take(1) : e.Spots.Where(s => !s.Done);
 
     private static string Looks(ErrandData e, TownPoint s) => e.Kind switch
@@ -1187,7 +1102,6 @@ public sealed partial class TownView
         _ => e.Item,
     };
 
-    /// <summary>Ha pillado a uno de los pequeños que se esconden.</summary>
     private void Found(ErrandData e, int index)
     {
         if (e.State != ErrandState.Active || index >= e.Spots.Count || e.Spots[index].Done)
@@ -1197,8 +1111,6 @@ public sealed partial class TownView
         plugin.Service.Sounds.PlayNote(rng.Next(4, 8));
         Events.Enqueue(new TownEvent("found", e.Neighbor));
     }
-
-    // ---------------- El pollito ----------------
 
     private void MoveChicks(float dt)
     {
@@ -1217,7 +1129,6 @@ public sealed partial class TownView
             var run = t - c.Scare < 1.1f;
             if (Inside == null && d < 27 && !run)
             {
-                // ¡Casi! A la tercera se deja coger.
                 if (Town.CatchChick(e))
                 {
                     pops.Add(new Pop(c.At, "heart", t, string.Empty));
@@ -1246,15 +1157,12 @@ public sealed partial class TownView
             }
             else if (rng.NextDouble() < dt * 0.4)
             {
-                // Picotea por la zona.
                 var p = c.At + new Vector2((rng.NextSingle() - 0.5f) * 90, (rng.NextSingle() - 0.5f) * 50);
                 if (TownMap.Free(p.X, p.Y, Town.Data.Works))
                     c.To = p;
             }
         }
     }
-
-    // ---------------- Lo que se puede usar ----------------
 
     private static Thing BuildingThing(TownBuilding b)
     {
@@ -1271,7 +1179,6 @@ public sealed partial class TownView
         return new Thing("talk", w.Def.Id, w.At, 24, 88, stand);
     }
 
-    /// <summary>Al lado del dueño, para hablar con él sin taparlo.</summary>
     private static Vector2 Beside(TownRoom room)
     {
         var (side, y) = room.Id switch
@@ -1384,10 +1291,8 @@ public sealed partial class TownView
         }
     }
 
-    /// <summary>De quién es ese sitio (nulo: de nadie, como las salas del museo).</summary>
     public static string? HostOf(string room) => TownMap.Building(room)?.Owner;
 
-    /// <summary>Nombre de algo, para su letrero.</summary>
     private string Label(Thing g)
     {
         switch (g.Kind)
@@ -1423,9 +1328,6 @@ public sealed partial class TownView
         }
     }
 
-    // ---------------- Dibujar ----------------
-
-    /// <summary>Dibuja el pueblo y atiende el ratón y las teclas.</summary>
     public void Draw(Vector2 size)
     {
         var service = plugin.Service;
@@ -1462,7 +1364,6 @@ public sealed partial class TownView
         if (overBig)
             pressed = false;
 
-        // Primero se mueve todo y luego se mira por la cámara.
         var cam = Camera(min, size, dt);
         var keys = focused && !Busy ? Keys() : Vector2.Zero;
         var world = cam.ToTown(mousePos);
@@ -1558,7 +1459,6 @@ public sealed partial class TownView
                 return;
             k += dir;
 
-            // La flecha es para el moogle, no para tu personaje.
             Plugin.Quiet(game);
         }
 
@@ -1581,7 +1481,6 @@ public sealed partial class TownView
             return new TownCam(min, size, new Vector2(Math.Clamp(eye.X, 0, MathF.Max(0, r.Width - wide)), TownRoom.Height - (size.Y / scale)), scale);
         }
 
-        // Al hablar se acerca un poco; si la caja tapa el suelo, los dos quedan en la parte de arriba.
         var talking = Talk.Open && Talk.With != null;
         var target = talking ? MathF.Min(wanted, 390) : wanted;
         span += (target - span) * Math.Clamp(dt * 5, 0, 1);
@@ -1600,7 +1499,6 @@ public sealed partial class TownView
 
     private static Thing? Under(List<Thing> things, Vector2 p)
     {
-        // Primero lo pequeño: un vecino o una seta delante de una casa se eligen antes que la casa.
         Thing? best = null;
         var least = float.MaxValue;
         foreach (var g in things)
@@ -1616,7 +1514,6 @@ public sealed partial class TownView
         return best;
     }
 
-    /// <summary>Lo que tiene al lado (para la barra espaciadora y para enseñar su nombre).</summary>
     private Thing? Closest(List<Thing> things)
     {
         Thing? best = null;
@@ -1636,23 +1533,16 @@ public sealed partial class TownView
 
     private static bool Night => ScenePainter.Hour is < 6 or >= 20;
 
-    /// <summary>Cuánto deja ver la hoguera quien está en <paramref name="p"/>: 0 si está delante de las llamas.</summary>
     private static float CampClear(Vector2 p)
     {
         var d = p - TownMap.Camp;
         return d.Y < 0 ? 1 : Math.Clamp(Math.Max((MathF.Abs(d.X) - 46) / 14, (d.Y - 96) / 14), 0, 1);
     }
 
-    // ---------------- El concierto del quiosco ----------------
-
-    /// <summary>Quienes tocan en el quiosco, mientras dura el concierto.</summary>
     private Action? players;
 
-    /// <summary>Dónde se ponen a escuchar los vecinos, a los lados de la tarima.</summary>
     private static readonly Vector2[] Listeners = { new(-134, 10), new(134, 8), new(-190, -6), new(190, -6), new(-246, 12), new(246, 10) };
 
-    /// <summary>El pueblo durante un concierto en la plaza: quien toca, en la tarima, y los vecinos que andan por la calle, escuchando.</summary>
-    /// <param name="cheer">Cuánto les gusta, de 0 a 1.</param>
     public void DrawConcert(ImDrawListPtr dl, TownCam cam, float now, float cheer, Action play)
     {
         t = now;
@@ -1689,7 +1579,6 @@ public sealed partial class TownView
         ScenePainter.Village(dl, cam, works, t, raining);
         if (marker is { } m)
         {
-            // Dónde va a ir: una onda en el suelo.
             var k = MathF.Min(1, (t - markerAt) * 2.4f);
             var p = cam.ToScreen(m);
             new Vg(dl, p, cam.Scale).Ellipse(0, 0, 5 + (k * 13), 2.4f + (k * 6), 0, Vg.Col(255, 255, 255, (int)(230 * (1 - (k * 0.6f)))), 2.2f);
@@ -1697,14 +1586,12 @@ public sealed partial class TownView
                 marker = null;
         }
 
-        // El rastro que se está siguiendo, desde la primera huella hasta la que toca.
         foreach (var e in data.Errands.Where(e => e is { Kind: ErrandKind.Trail, State: ErrandState.Active }))
         {
             for (var i = 1; i < e.Spots.Count && i <= e.Got; i++)
                 ScenePainter.Track(dl, cam, e.Spots[i - 1].At, e.Spots[i].At, t);
         }
 
-        // De atrás hacia delante.
         var list = new List<(float Y, Action Draw)>();
         void Add(float x, float y, float half, float height, Action draw)
         {
@@ -1720,7 +1607,6 @@ public sealed partial class TownView
                 if (b.Id != Stall)
                     return;
 
-                // Detrás del mostrador, vendiendo; y por delante, el género y el toldo.
                 NeighborAt(dl, cam, keeper, new Vector2(b.X, b.Y - 25), true, false);
                 ScenePainter.VillageStall(dl, cam, b, t);
             });
@@ -1825,7 +1711,6 @@ public sealed partial class TownView
             Add(c.At.X, c.At.Y, 30, 40, () => DrawChick(dl, cam, c));
         if (players != null)
         {
-            // Los que andan por la calle se acercan a escuchar; quien toca al lado de tu moogle, no.
             var stage = TownMap.WorkSpots["stage"].At();
             var crowd = walkers.Where(w => w.In == null && w.Def.Id != "momimo").OrderBy(w => w.Def.Id, StringComparer.Ordinal).Take(Listeners.Length).ToList();
             for (var i = 0; i < crowd.Count; i++)
@@ -1844,13 +1729,11 @@ public sealed partial class TownView
         foreach (var (_, draw) in list.OrderBy(x => x.Y))
             draw();
 
-        // Si una casa o un árbol tapan al moogle, se le ve a través.
         if (players != null)
         {
             ScenePainter.VillageLight(dl, cam, t, raining, raining && Seasons.Now == Season.Winter);
             if (Night)
             {
-                // De noche, el quiosco se queda encendido.
                 var lit = TownMap.WorkSpots["stage"];
                 var lamp = new Vg(dl, cam.ToScreen(lit.At()), cam.Scale);
                 lamp.Soft(0, -46, 96, 78, Vg.Col(255, 214, 130), 0.3f, 0.15f);
@@ -1874,13 +1757,11 @@ public sealed partial class TownView
         if (!Talk.Open && keeper.Line != null && t - keeper.LineAt is > 0 and < 4.6f && cam.Sees(stall.X, stall.Y, 30, 90))
             RoomView.SpeechBubble(dl, cam.ToScreen(new Vector2(stall.X, stall.Y - 100)), keeper.Line, cam.Min, cam.Max, Math.Clamp(cam.Scale, 0.8f, 1.1f) * ImGuiHelpers.GlobalScale);
 
-        // Lo que lleva caliente, con lo que le queda.
         if (!Talk.Open && data.Errands.FirstOrDefault(e => e is { Kind: ErrandKind.Hot, State: ErrandState.Active }) is { } hot)
             ScenePainter.HotPot(new Vg(dl, cam.ToScreen(at - new Vector2(0, 108 + (MathF.Sin(t * 2.4f) * 2))), Math.Clamp(cam.Scale, 0.7f, 1.6f)), Town.Heat(hot), t);
 
         HarborSays(dl, cam);
 
-        // Avisos encima de los vecinos (o de la puerta de donde estén metidos).
         foreach (var w in walkers)
         {
             var door = w.In == null ? null : TownMap.Building(w.In);
@@ -1908,7 +1789,6 @@ public sealed partial class TownView
             ScenePainter.TownCounter(dl, cam, room, Town, t);
         }
 
-        // Las visitas y tu moogle, el de más atrás primero.
         var people = walkers.Where(w => w.In == room.Id && w.Def.Id != HostOf(room.Id)).ToList();
         foreach (var w in people.Where(w => w.RoomAt.Y <= at.Y))
             NeighborAt(dl, cam, w, w.RoomAt, false, Talk.With == w.Def.Id);
@@ -1917,13 +1797,11 @@ public sealed partial class TownView
             NeighborAt(dl, cam, w, w.RoomAt, false, Talk.With == w.Def.Id);
         if (room.Id == Stall)
         {
-            // Está en la calle: con su luz y su lluvia.
             ScenePainter.TownInteriorFront(dl, cam, room, t);
             ScenePainter.VillageLight(dl, cam, t, plugin.Service.Raining, plugin.Service.Raining && Seasons.Now == Season.Winter);
             ScenePainter.StallGlow(dl, cam, t, true);
         }
 
-        // Los avisos debajo y lo que se dice por encima de todo.
         foreach (var talk in new[] { false, true })
         {
             if (HostOf(room.Id) is { } owner && Person(owner) is { } o)
@@ -1938,7 +1816,6 @@ public sealed partial class TownView
             new Vg(dl, cam.ToScreen(m), cam.Scale).Ellipse(0, 0, 12, 5, 0, Vg.Col(255, 255, 255, 170), 2);
     }
 
-    /// <summary>Lo que dice alguien de la habitación, o su aviso de que tiene algo que contar.</summary>
     private void Aloud(ImDrawListPtr dl, TownCam cam, Walker w, Vector2 where, bool talk)
     {
         if (Talk.With == w.Def.Id)
@@ -2008,7 +1885,6 @@ public sealed partial class TownView
         NeighborPainter.Front(v, w.Look, pose, w.Def.Id, clock, place);
     }
 
-    /// <summary>Las zetas de quien duerme, que suben y se van.</summary>
     private static void Snore(Vg v, float t)
     {
         for (var i = 0; i < 3; i++)
@@ -2033,7 +1909,6 @@ public sealed partial class TownView
         PaissaPainter.Draw(v, run ? PaissaPainter.Pose.Walk : PaissaPainter.Pose.Idle, t, c.Face < 0);
     }
 
-    /// <summary>Algo del suelo: con un destello para que se vea, y más grande si es de un encargo.</summary>
     private void Item(ImDrawListPtr dl, TownCam cam, Vector2 p, string kind, bool wantedItem)
     {
         var v = new Vg(dl, cam.ToScreen(p), cam.Scale * (wantedItem ? 1.15f : 0.95f));
@@ -2050,7 +1925,6 @@ public sealed partial class TownView
             v.Star(9, -19, 4.4f * (s - 0.3f), Vg.Col(255, 255, 255, 230), t);
     }
 
-    /// <summary>Repite un dibujo medio transparente, por encima de lo que lo tapa.</summary>
     private static unsafe void Ghost(ImDrawListPtr dl, Action draw)
     {
         var from = dl.VtxBuffer.Size;
@@ -2064,7 +1938,6 @@ public sealed partial class TownView
         }
     }
 
-    /// <summary>«!» (quiere algo) o «?» (ya está hecho: a contárselo) en un bocadillo.</summary>
     private static void Mark(ImDrawListPtr dl, Vector2 p, float scale, char mark)
     {
         var v = new Vg(dl, p, Math.Clamp(scale, 0.7f, 1.6f));
@@ -2077,7 +1950,6 @@ public sealed partial class TownView
         var ink = Vg.Col(84, 48, 40);
         if (done)
         {
-            // Una palomita: hecho.
             v.Line(-6, 0, -1.6f, 5, ink, 3.4f);
             v.Line(-1.6f, 5, 6.4f, -5, ink, 3.4f);
             return;
@@ -2117,9 +1989,6 @@ public sealed partial class TownView
         }
     }
 
-    // ---------------- Letreros ----------------
-
-    /// <summary>Hay un bocadillo encima de esto: el de su vecino, o el del dueño si estamos dentro.</summary>
     private bool Speaking(Thing g)
     {
         var who = g.Kind == "talk" ? g.Id : Inside != null ? HostOf(Inside) : null;
@@ -2146,7 +2015,6 @@ public sealed partial class TownView
         var top = MathF.Min(g.Height, g.Kind == "door" ? 116 : g.Height) + 8;
         var p = cam.ToScreen(g.At - new Vector2(0, top));
 
-        // El letrero baja a los pies mientras un vecino habla, para no pisarle el bocadillo, y con lo que cuelga de la pared, para no taparlo.
         if (g.Kind is not ("door" or "exit") && (g.Height == TownRooms.OnWall || Speaking(g)))
             p = cam.ToScreen(new Vector2(g.At.X, 14 + (MathF.Abs(at.X - g.At.X) < 70 ? MathF.Max(at.Y, g.At.Y) : g.At.Y))) + new Vector2(0, ImGui.GetTextLineHeight() + (8 * ImGuiHelpers.GlobalScale));
         if (g.Kind == "exit" && Inside != null && TownRooms.Get(Inside).Back == null)
@@ -2157,7 +2025,6 @@ public sealed partial class TownView
     private void PlaceLabel(ImDrawListPtr dl, Vector2 min, float right)
         => WorldHud.Place(dl, min, right, Inside == null ? Loc.T("town.zone." + TownMap.ZoneAt(at.X)) : TownText.Room(Inside), Inside == null ? FontAwesomeIcon.MapMarkerAlt : Inside == Stall ? FontAwesomeIcon.Store : FontAwesomeIcon.Home);
 
-    /// <summary>Un círculo que se cierra sobre el moogle y se vuelve a abrir en el sitio nuevo.</summary>
     private void Fade(ImDrawListPtr dl, Vector2 min, Vector2 size, TownCam cam, float dt)
     {
         if (fade <= 0)

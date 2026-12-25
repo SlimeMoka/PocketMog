@@ -4,12 +4,10 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>Los sombreros del moogle. Se dibujan con el origen en lo alto de la cabeza, y hacia arriba es negativo.</summary>
 public static partial class MogPainter
 {
     private static readonly uint Straw = Vg.Col(242, 212, 128);
 
-    /// <summary>El sombrero que se ve: el elegido o, si no lleva ninguno, el de su forma.</summary>
     private static string HatOf(MogLook look)
     {
         if (look.Hat != "hat_none")
@@ -30,12 +28,10 @@ public static partial class MogPainter
         };
     }
 
-    /// <summary>Los que siguen el contorno de la cabeza no se agrandan: ya se adaptan solos.</summary>
     private static bool Hugs(string hat) => hat is "hat_cat" or "hat_headband" or "hat_chocobo" or "form_band" or "form_bandana";
 
     private static float HatScale(string hat, Geo g) => Hugs(hat) ? g.HeadRx / 31f : 1.25f * g.HeadRx / 31f;
 
-    /// <summary>Lo que sobresale cada sombrero, para que el pompón asome siempre por encima y la antena no lo cruce.</summary>
     private static float HatRise(string hat) => hat switch
     {
         "hat_party" => 24,
@@ -60,7 +56,6 @@ public static partial class MogPainter
         _ => 0,
     };
 
-    /// <summary>La barba del marinero: mechones blancos que siguen la mandíbula, bigote y pipa. Origen, lo alto de la cabeza.</summary>
     private static void SailorBeard(Vg v, uint line, float time)
     {
         var hair = Vg.Col(250, 250, 252);
@@ -78,14 +73,12 @@ public static partial class MogPainter
             }
         }
 
-        // El bigote, por debajo de la nariz.
         foreach (var s in new[] { -1, 1 })
         {
             Feather(v, new Vector2(s * 1.4f, 27.6f), new Vector2(s * 13.6f, 31 + (MathF.Sin((time * 1.5f) + s) * 0.4f)), 4.8f, hair, line, 1.1f);
             v.Curve(s * 3, 27.6f, s * 8, 27.4f, s * 11.6f, 30, shade, 0.8f);
         }
 
-        // La pipa, con su humo.
         var wood = Vg.Col(150, 88, 56);
         v.Stroke(6, 31.6f, 13, 35, 18.6f, 33.4f, line, 3.8f, 0.7f);
         v.Stroke(6, 31.6f, 13, 35, 18.6f, 33.4f, Vg.Col(60, 46, 50), 2.2f, 0.7f);
@@ -99,7 +92,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Copa redonda, con la base curvada hacia delante.</summary>
     internal static void Dome(Vg v, float rx, float y0, float h, uint col, uint line, float lean = 0, float square = 1)
     {
         const int n = 15;
@@ -121,7 +113,6 @@ public static partial class MogPainter
         v.Ellipse((-rx * 0.4f) + (lean * 0.6f), y0 - (h * 0.68f), rx * 0.24f, h * 0.12f, Vg.WithAlpha(White, 0.35f));
     }
 
-    /// <summary>Ala del sombrero, con su sombra hacia la copa.</summary>
     internal static void Brim(Vg v, float y, float rx, float ry, uint col, uint line)
     {
         v.Ellipse(0, y, rx, ry, Vg.Darken(col, 0.2f), line, 1.5f);
@@ -129,7 +120,6 @@ public static partial class MogPainter
         v.Ellipse(0, y - (ry * 0.22f), rx * 0.62f, ry * 0.62f, Vg.Darken(col, 0.24f));
     }
 
-    /// <summary>Cinta curvada alrededor de la copa.</summary>
     internal static void Hoop(Vg v, float y, float r0, float r1, float h, uint col, uint line, float bulge = 2.6f)
     {
         const int n = 9;
@@ -144,7 +134,6 @@ public static partial class MogPainter
         Solid(v, new Vector2(0, y - (h / 2) + (bulge * 0.7f)), pts, col, Vg.Darken(col, 0.2f), line, 1.1f, 0.93f, -0.3f, -0.4f);
     }
 
-    /// <summary>Diadema que sigue la cabeza.</summary>
     internal static void HeadArc(Vg v, Geo g, float open, float inset, uint col, uint line, float thick)
     {
         var (rx, ry) = (g.HeadRx - inset, g.HeadRy - inset);
@@ -153,7 +142,6 @@ public static partial class MogPainter
         v.Arc(0, g.HeadY - 0.5f, rx, ry, MathF.PI + open + 0.03f, MathF.Tau - open - 0.03f, col, thick * 0.62f);
     }
 
-    /// <summary>Trenzado de paja.</summary>
     internal static void Weave(Vg v, float rx, float y0, float h, uint col)
     {
         for (var i = 1; i < 4; i++)
@@ -166,7 +154,6 @@ public static partial class MogPainter
             v.Curve(i * rx * 0.36f, y0 + 1, i * rx * 0.34f, y0 - (h * 0.6f), i * rx * 0.14f, y0 - (h * 0.94f), col, 0.7f);
     }
 
-    /// <summary>Cascabel.</summary>
     internal static void Jingle(Vg v, float x, float y, float r, uint line)
     {
         if (Vg.Fine)
@@ -190,7 +177,6 @@ public static partial class MogPainter
         v.Circle(x, y + (r * 0.36f), r * 0.2f, line);
     }
 
-    /// <summary>Pluma de sombrero, con las barbas marcadas.</summary>
     internal static void Plume(Vg v, Vector2 from, Vector2 to, float bend, float width, uint col, uint line)
     {
         var d = to - from;
@@ -218,7 +204,6 @@ public static partial class MogPainter
             return;
         }
 
-        // El sombrero crece con la cabeza; se apoya un poco por debajo de la coronilla.
         var k = HatScale(hat, g);
         var v = vg.At(new Vector2(0, g.HeadY - g.HeadRy + 5 - (2 * k)), 0, k);
         switch (hat)
@@ -243,7 +228,6 @@ public static partial class MogPainter
 
             case "npc_captain":
             {
-                // Gorra de capitán, con su ancla y sus galones, y la barba blanca que le da el nombre.
                 var navy = Vg.Col(38, 62, 104);
                 var white = Vg.Col(252, 250, 244);
                 SailorBeard(v, line, time);
@@ -254,11 +238,9 @@ public static partial class MogPainter
                 foreach (var y in new[] { -3f, 1.6f })
                     v.Curve(-17.4f, y, 0, y + 5.2f, 17.4f, y, Vg.Darken(Gold, 0.06f), 1.1f);
 
-                // Visera de charol.
                 Solid(v, new Vector2(0, 7.6f), new Vector2[] { new(-15.4f, 3.6f), new(0, 6.4f), new(15.4f, 3.6f), new(14, 8.6f), new(7, 11), new(0, 11.8f), new(-7, 11), new(-14, 8.6f) }, Vg.Col(48, 46, 62), Vg.Col(30, 28, 42), line, 1.4f, 0.92f);
                 v.Curve(-11, 7.6f, -4, 9.6f, 3, 9.4f, Vg.Col(170, 176, 206), 1.3f);
 
-                // El escudo: un ancla entre laureles.
                 v.Circle(0, -0.6f, 5, Gold, line, 1.1f);
                 v.Line(0, -3.4f, 0, 2.2f, navy, 1.3f);
                 v.Line(-1.8f, -2, 1.8f, -2, navy, 1.1f);
@@ -274,7 +256,6 @@ public static partial class MogPainter
 
             case "npc_turban":
             {
-                // Turbante de feria: la tela da varias vueltas y se cierra con un broche y una pluma.
                 var col = Vg.Col(206, 62, 78);
                 var low = Vg.Col(250, 236, 208);
                 Plume(v, new Vector2(3, -6), new Vector2(17 + (MathF.Sin(time * 1.6f) * 1.2f), -27), -6, 4.6f, Vg.Col(96, 186, 190), line);
@@ -286,7 +267,6 @@ public static partial class MogPainter
                     v.Curve(-15.6f + (i * 4.4f), -0.4f - (i * 5), -4 + (i * 4), -14.6f - (u * 5), 12.6f - (u * 7), -9.6f - (u * 6.6f), Vg.WithAlpha(Vg.Lighten(col, 0.4f), 0.7f), 0.9f);
                 }
 
-                // La vuelta de abajo, trenzada en dos tonos.
                 for (var i = -4; i <= 4; i++)
                 {
                     var y = 3.6f + (2 * (1 - (i * i / 16f)));
@@ -320,7 +300,6 @@ public static partial class MogPainter
 
             case "hat_jester":
             {
-                // Gorro de bufón: tres puntas de colores, cada una con su cascabel.
                 var a = Vg.Col(246, 132, 52);
                 var b = Vg.Col(82, 160, 214);
                 var jig = MathF.Sin(time * 3) * 1.4f;
@@ -426,7 +405,6 @@ public static partial class MogPainter
 
             case "hat_beanie":
             {
-                // Gorro de lana con canalé, vuelta y pompón.
                 var col = Vg.Col(86, 158, 212);
                 Dome(v, 18.6f, 4, 16, col, line);
                 for (var i = -3; i <= 3; i++)
@@ -456,7 +434,6 @@ public static partial class MogPainter
                 v.Curve(1, -10, 9, -7, 11.4f, 2, Vg.Darken(col, 0.26f), 0.9f);
                 v.Ellipse(0, -10.2f, 2, 1.3f, Vg.Lighten(col, 0.2f), line, 0.9f);
 
-                // Visera.
                 var peak = new Vector2[] { new(-13, 4), new(-4, 1.6f), new(6, 1.4f), new(16, 1), new(25, 3.4f), new(23, 7), new(12, 9.4f), new(0, 9), new(-10, 7) };
                 Solid(v, new Vector2(5, 5), peak, courier ? Vg.Col(62, 58, 84) : Vg.Lighten(col, 0.1f), Vg.Darken(courier ? Vg.Col(62, 58, 84) : col, 0.24f), line, 1.4f, 0.88f, -0.4f, -0.5f);
                 v.Curve(-7, 4.6f, 6, 3.2f, 19, 3.6f, Vg.WithAlpha(White, 0.4f), 1);
@@ -485,7 +462,6 @@ public static partial class MogPainter
                 var weave = Vg.WithAlpha(Vg.Darken(Straw, 0.28f), 0.85f);
                 var rx = hat == "form_gardener" ? 26f : 28f;
 
-                // Ala con el borde un poco deshilachado.
                 Fuzz(v, 0, 2.6f, rx - 0.6f, 6.2f, 26, 1.1f, 0, Vg.Darken(Straw, 0.16f), line, 1.4f);
                 v.Ellipse(-0.4f, 2, rx - 1.6f, 5.2f, Straw);
                 v.Ellipse(0, 1.8f, rx * 0.8f, 3.9f, 0, weave, 0.8f);
@@ -559,7 +535,6 @@ public static partial class MogPainter
 
             case "hat_pirate":
             {
-                // Tricornio con ribete dorado, pluma y calavera.
                 var col = Vg.Col(56, 50, 62);
                 Plume(v, new Vector2(15, -4), new Vector2(28 + MathF.Sin(time * 1.6f), -19), -4, 4, Vg.Col(222, 70, 70), line);
                 Dome(v, 15, -1, 12, Vg.Darken(col, 0.2f), line);
@@ -595,7 +570,6 @@ public static partial class MogPainter
                 for (var i = -4; i <= 4; i++)
                     v.Line(i * 4, 3 - (i * i * 0.14f), i * 4, 6 - (i * i * 0.14f), Vg.Col(196, 204, 232), 0.9f);
 
-                // Luna colgando de la punta.
                 v.Circle(27, 8.4f + bob, 4.4f, Vg.Col(255, 240, 150), line, 1.1f);
                 v.Circle(28.6f, 7.4f + bob, 3.4f, Vg.Col(236, 206, 100));
                 v.Circle(28.9f, 7 + bob, 3, Vg.Col(255, 250, 214, 120));
@@ -632,7 +606,6 @@ public static partial class MogPainter
                 v.Rect(-3.8f, -1, 3.8f, 6, Gold, line, 1);
                 v.Rect(-1.9f, 0.8f, 1.9f, 4.2f, Vg.Darken(col, 0.3f));
 
-                // Arañita que cuelga del ala.
                 var drop = 5 + (MathF.Sin(time * 1.1f) * 2.4f);
                 v.Line(-21, 5, -21, 5 + drop, Vg.Col(220, 210, 236), 0.7f);
                 foreach (var s in new[] { -1, 1 })
@@ -702,7 +675,6 @@ public static partial class MogPainter
 
             case "hat_viking":
             {
-                // Casco vikingo de metal con cuernos.
                 var metal = Vg.Col(180, 186, 200);
                 foreach (var s in new[] { -1, 1 })
                 {
@@ -763,7 +735,6 @@ public static partial class MogPainter
                 foreach (var (x, y) in new[] { (-11f, -1f), (11.6f, -2.4f), (9.4f, 1.6f) })
                     v.Curve(x - 1.6f, y - 1, x, y + 0.6f, x + 1.4f, y - 0.4f, Vg.Darken(col, 0.3f), 0.9f);
 
-                // Linterna encendida.
                 var shine = 0.7f + (0.3f * MathF.Sin(time * 3));
                 v.Circle(0, -2.4f, 13, Vg.Col(255, 246, 170, (int)(34 * shine)));
                 v.Circle(0, -2.4f, 9, Vg.Col(255, 246, 170, (int)(56 * shine)));
@@ -796,7 +767,6 @@ public static partial class MogPainter
 
             case "hat_bucket":
             {
-                // Gorro de pesca, con anzuelos de plumas en la cinta.
                 var col = Vg.Col(160, 174, 118);
                 Brim(v, 3.4f, 25.6f, 6, Vg.Darken(col, 0.04f), line);
                 Solid(v, new Vector2(0, -5), new Vector2[] { new(-16.4f, 2), new(-13, -11.6f), new(-7, -13.6f), new(0, -14.2f), new(7, -13.6f), new(13, -11.6f), new(16.4f, 2), new(8, 4.6f), new(0, 5.4f), new(-8, 4.6f) }, col, Vg.Darken(col, 0.2f), line, 1.5f, 0.91f);
@@ -816,7 +786,6 @@ public static partial class MogPainter
 
             case "hat_antennae":
             {
-                // Antenas de bicho en una diadema: se balancean y las puntas brillan.
                 v.Curve(-19, 3, 0, -13.6f, 19, 3, line, 5);
                 v.Curve(-19, 3, 0, -13.6f, 19, 3, Vg.Col(96, 178, 110), 3);
                 foreach (var s in new[] { -1f, 1f })
@@ -841,7 +810,6 @@ public static partial class MogPainter
 
             case "hat_sleuth":
             {
-                // Gorra de detective: paño a cuadros, dos viseras, las orejeras atadas arriba y una lupa en la cinta.
                 var tweed = Vg.Col(186, 142, 98);
                 var dark = Vg.Col(128, 86, 66);
                 foreach (var s in new[] { -1f, 1f })
@@ -865,7 +833,6 @@ public static partial class MogPainter
                 v.Curve(-20, 3.6f, 0, 8.4f, 20, 3.6f, line, 4.6f);
                 v.Curve(-20, 3.6f, 0, 8.4f, 20, 3.6f, dark, 2.8f);
 
-                // Las orejeras, dobladas y con su lazo.
                 foreach (var s in new[] { -1f, 1f })
                 {
                     v.Fan(new Vector2(s * 9, -9), new Vector2[] { new(s * 17, -3), new(s * 14.6f, -11), new(s * 7, -16.4f), new(s * 1.6f, -16), new(s * 5, -9), new(s * 11, -3.4f) }, Vg.Lighten(tweed, 0.1f), line, 1.4f);
@@ -881,7 +848,6 @@ public static partial class MogPainter
 
                 v.Circle(0, -16.4f, 2.2f, Vg.Col(236, 112, 100), line, 1.1f);
 
-                // La lupa, con su destello de vez en cuando.
                 var lens = v.At(new Vector2(12.6f, 3), 0.3f);
                 lens.Line(2.4f, 3.4f, 5.4f, 8.4f, line, 3.6f);
                 lens.Line(2.4f, 3.4f, 5.4f, 8.4f, Vg.Col(150, 96, 62), 2);
@@ -896,7 +862,6 @@ public static partial class MogPainter
 
             case "hat_acorn":
             {
-                // La caperuza de una bellota gigante, con su rabito y dos hojas de roble.
                 var shell = Vg.Col(150, 98, 62);
                 foreach (var (a, len) in new[] { (-1.05f, 15f), (0.95f, 13f) })
                     MogPainter.Leaf(v.At(new Vector2(0, -15), a + (MathF.Sin((time * 1.1f) + a) * 0.06f)), new Vector2(0, -len), 5.4f, Vg.Col(122, 178, 88), line);
@@ -924,7 +889,6 @@ public static partial class MogPainter
 
             case "hat_dodo":
             {
-                // Un nido de paja con un pollito de dodo que se asoma y pía.
                 var straw = Vg.Col(232, 188, 98);
                 var peep = MathF.Max(0, MathF.Sin(time * 1.3f));
                 var chick = v.At(new Vector2(0, -7 - (peep * 2.4f)), MathF.Sin(time * 0.8f) * 0.08f);
@@ -960,7 +924,6 @@ public static partial class MogPainter
 
             case "hat_diver":
             {
-                // Casco de buzo antiguo, levantado como una visera, con un pececillo dentro.
                 var brass = Vg.Col(226, 170, 84);
                 Brim(v, 3.6f, 22, 5, Vg.Darken(brass, 0.12f), line);
                 Dome(v, 19.4f, 2.6f, 21, brass, line, 0, 0.86f);
@@ -985,7 +948,6 @@ public static partial class MogPainter
 
             case "hat_curator":
             {
-                // Bombín de Relikupo con lupa, entrada del museo y una pluma de pavo real.
                 var felt = Vg.Col(72, 118, 122);
                 MogPainter.Leaf(v.At(new Vector2(12, -2), 0.12f + (MathF.Sin(time * 1.8f) * 0.05f)), new Vector2(7, -23), 7, Vg.Col(80, 176, 150), line);
                 v.Circle(17.6f, -19.6f, 3.4f, Vg.Col(246, 206, 96), line, 0.9f);
@@ -1004,7 +966,6 @@ public static partial class MogPainter
 
             case "hat_explorer":
             {
-                // Salacot de explorador, con una mariposa que no se quiere ir.
                 var col = Vg.Col(230, 206, 154);
                 Brim(v, 3.4f, 27, 6.4f, Vg.Darken(col, 0.06f), line);
                 Dome(v, 18.4f, 2.4f, 17, col, line, 0, 0.86f);
@@ -1030,7 +991,6 @@ public static partial class MogPainter
 
             case "hat_feather":
             {
-                // Sombrero de viaje con una pluma larga.
                 var col = Vg.Col(68, 134, 106);
                 Plume(v, new Vector2(11, -2), new Vector2(25 + (MathF.Sin(time * 1.7f) * 1.4f), -25), 6, 4.6f, Vg.Col(240, 108, 84), line);
                 Dome(v, 15.4f, 1.6f, 14, col, line);
@@ -1046,7 +1006,6 @@ public static partial class MogPainter
 
             case "hat_seasons":
             {
-                // Corona de las cuatro estaciones: cerezo, girasol, hoja de otoño y copo de nieve.
                 for (var i = -5; i <= 5; i++)
                 {
                     var y = 4.6f - (5 * (1 - (i * i / 25f)));
@@ -1146,7 +1105,6 @@ public static partial class MogPainter
         }
     }
 
-    /// <summary>Diademas y cintas que siguen la cabeza.</summary>
     private static void DrawBand(Vg vg, string hat, Geo g, uint line, float time)
     {
         var top = g.HeadY - g.HeadRy;
@@ -1199,7 +1157,6 @@ public static partial class MogPainter
                     vg.Stroke(x + 0.8f, y - 2, x - 1.2f, y - 0.2f, x + 0.7f, y + 1.4f, Vg.Darken(col, 0.4f), 0.8f);
                 }
 
-                // Cinta de deporte: cruza la frente siguiendo la curva de la cabeza, de borde a borde.
                 Vector2 Side(float h, int s) => new(s * MathF.Sqrt(1 - (h * h)) * g.HeadRx, g.HeadY - (h * g.HeadRy));
                 Span<Vector2> pts = stackalloc Vector2[26];
                 for (var i = 0; i < 13; i++)
@@ -1244,7 +1201,6 @@ public static partial class MogPainter
                 vg.Poly(new Vector2[] { new(kx, ky - 1), new(kx + 12, ky - 7 + f), new(kx + 10, ky - 2 + f), new(kx + 13, ky + 1 + f), new(kx + 1, ky + 3) }, col, line, 1.1f);
                 vg.Poly(new Vector2[] { new(kx, ky + 1), new(kx + 9, ky + 5 - f), new(kx + 5, ky + 6 - f), new(kx + 6, ky + 11 - f), new(kx - 1, ky + 4) }, Vg.Darken(col, 0.16f), line, 1.1f);
 
-                // Pañuelo que cubre lo alto de la cabeza.
                 Span<Vector2> pts = stackalloc Vector2[24];
                 var a0 = 0.42f;
                 for (var i = 0; i < 15; i++)
@@ -1269,7 +1225,6 @@ public static partial class MogPainter
 
             case "hat_chocobo":
             {
-                // Capucha de chocobo, con cresta, ojos y pico.
                 var col = Vg.Col(255, 222, 96);
                 for (var i = -1; i <= 1; i++)
                     Feather(v, new Vector2(i * 4, 2), new Vector2((i * 9) + (MathF.Sin((time * 2) + i) * 0.6f), -13 + (MathF.Abs(i) * 4)), 3, i == 0 ? col : Vg.Col(248, 200, 66), line, 1.2f, Vg.Col(206, 146, 40));

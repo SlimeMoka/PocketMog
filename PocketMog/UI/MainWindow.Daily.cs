@@ -11,7 +11,6 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>La pestaña Diarias: tareas sencillas que se renuevan cada día y la tienda especial de sellos kupo.</summary>
 public sealed partial class MainWindow
 {
     private int dailySub;
@@ -22,7 +21,6 @@ public sealed partial class MainWindow
         var dailies = Sim.Dailies;
         dailies.EnsureToday(DateTime.UtcNow);
 
-        // En una ventana baja, los sellos y el reinicio van dentro de la lista para dejarle sitio.
         var low = ImGui.GetContentRegionAvail().Y < 480 * S;
         if (!low)
             DailyStatus();
@@ -56,7 +54,6 @@ public sealed partial class MainWindow
             DrawStampShop();
     }
 
-    /// <summary>Sellos kupo y cuánto falta para el reinicio.</summary>
     private void DailyStatus()
     {
         var left = DailyCatalog.UntilReset(DateTime.UtcNow);
@@ -69,7 +66,6 @@ public sealed partial class MainWindow
 
     private static readonly Vector4 StampColor = new(1f, 0.62f, 0.75f, 1);
 
-    /// <summary>Icono del sello kupo (un sello de lacre con la carita de un moogle).</summary>
     private void StampIcon()
     {
         var h = ImGui.GetTextLineHeight();
@@ -78,7 +74,6 @@ public sealed partial class MainWindow
         ImGui.Dummy(new Vector2(h, h));
     }
 
-    /// <summary>Las tareas de hoy, el premio por hacerlas todas y las nueces de cada contenido, todo en tarjetas.</summary>
     private void DrawDailyTasks(DailySim dailies)
     {
         var tasks = dailies.Data.Tasks.Select(DailyCatalog.Get).OfType<DailyTaskDef>().ToList();
@@ -108,7 +103,6 @@ public sealed partial class MainWindow
 
     private static readonly DutyKind[] DutyKinds = { DutyKind.Guildhest, DutyKind.Dungeon, DutyKind.DeepDungeon, DutyKind.Trial, DutyKind.TrialExtreme, DutyKind.Raid, DutyKind.Savage, DutyKind.Ultimate };
 
-    /// <summary>Una tarea: su dibujo, cuánto lleva, qué da y el botón de recoger.</summary>
     private void TaskCard(CardGrid grid, DailySim dailies, DailyTaskDef task)
     {
         using var pid = ImRaii.PushId(task.Id);
@@ -139,7 +133,6 @@ public sealed partial class MainWindow
             });
     }
 
-    /// <summary>El premio extra por hacerlas todas, con su cofre: se abre al conseguirlo.</summary>
     private void DailyBonusCard(DailySim dailies, int ready, int total)
     {
         var got = dailies.Data.BonusClaimed;
@@ -160,7 +153,6 @@ public sealed partial class MainWindow
             });
     }
 
-    /// <summary>Un tipo de contenido: lo que paga cada vez y si queda el doble de hoy.</summary>
     private void DutyCard(CardGrid grid, DutyKind kind, bool used)
     {
         var nuts = DailyCatalog.DutyNuts(kind);
@@ -177,7 +169,6 @@ public sealed partial class MainWindow
             });
     }
 
-    /// <summary>Recuadro con un dibujo; con la marca verde en la esquina si ya está hecho.</summary>
     private static void DailyIcon(float size, bool done, Action<Vg> draw)
     {
         var pos = ItemFrame(size, done ? Good : null, false);
@@ -187,7 +178,6 @@ public sealed partial class MainWindow
             DailyPainter.Check(new Vg(dl, pos + new Vector2(size - (6 * S)), S));
     }
 
-    /// <summary>Lo que se gana: nueces y, si los hay, sellos.</summary>
     private void PrizeLine(int nuts, int stamps)
     {
         NutIcon();
@@ -203,7 +193,6 @@ public sealed partial class MainWindow
 
     private int bazaarKind;
 
-    /// <summary>El Bazar Kupo: objetos especiales que solo se compran con sellos kupo.</summary>
     private void DrawStampShop()
     {
         var kinds = new[] { ItemKind.Furniture, ItemKind.GardenDecor, ItemKind.Food, ItemKind.Toy };
@@ -248,7 +237,6 @@ public sealed partial class MainWindow
             return;
         }
 
-        // Los muebles, en un apartado plegable por tipo, como en la Tienda.
         foreach (var group in ItemGroups.Order)
         {
             var list = items.Where(i => ItemGroups.Of(i) == group).ToList();
@@ -318,7 +306,6 @@ public sealed partial class MainWindow
         }
     }
 
-    /// <summary>Precio en sellos: icono y número (rojo si no te llega).</summary>
     private void StampPrice(int price)
     {
         StampIcon();

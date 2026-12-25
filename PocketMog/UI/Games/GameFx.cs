@@ -17,7 +17,6 @@ internal enum BitShape
     Heart,
 }
 
-/// <summary>Los efectos de los minijuegos: chispas, hojas, ondas, confeti, palabras que suben y temblor de la escena. Todo en unidades de la escena (alto = 330).</summary>
 internal sealed class GameFx
 {
     private const int Most = 170;
@@ -34,7 +33,6 @@ internal sealed class GameFx
 
     private record struct Word(Vector2 At, string Text, uint Col, float Life, float Total, float Size);
 
-    /// <summary>Cuánto se mueve la escena ahora mismo.</summary>
     public Vector2 Offset => shake <= 0 ? Vector2.Zero : new Vector2(MathF.Sin(shake * 71), MathF.Cos(shake * 53)) * shakeForce * Math.Min(1, shake * 4);
 
     public void Clear()
@@ -48,7 +46,6 @@ internal sealed class GameFx
 
     public float Dice(float a, float b) => a + ((float)rng.NextDouble() * (b - a));
 
-    /// <summary>Chispas o trocitos que saltan hacia todas partes.</summary>
     public void Burst(BitShape shape, Vector2 at, int n, float force, uint col, float size = 3, float fall = 220, float life = 0.8f)
     {
         for (var i = 0; i < n && bits.Count < Most; i++)
@@ -63,14 +60,12 @@ internal sealed class GameFx
 
     public void Ring(Vector2 at, float size, uint col, float life = 0.45f) => bits.Add(new Bit(BitShape.Ring, at, Vector2.Zero, life, life, col, size, 0, 0));
 
-    /// <summary>Algo suelto con su velocidad (una hoja que cae, una pluma...).</summary>
     public void Add(BitShape shape, Vector2 at, Vector2 vel, float life, uint col, float size, float fall)
     {
         if (bits.Count < Most)
             bits.Add(new Bit(shape, at, vel, life, life, col, size, Dice(0, 6), fall));
     }
 
-    /// <summary>Lluvia de confeti desde arriba.</summary>
     public void Party(float width, int n = 60)
     {
         for (var i = 0; i < n && bits.Count < Most; i++)
@@ -82,14 +77,12 @@ internal sealed class GameFx
 
     public void Say(Vector2 at, string text, uint col, float size = 1.15f, float life = 1)
     {
-        // Las palabras seguidas en el mismo sitio se separan, para que no se pisen.
         foreach (var w in words)
         {
             if (Vector2.Distance(w.At, at) < 15 && w.Life > w.Total - 0.25f)
                 at.Y -= 16;
         }
 
-        // Y las de antes que aún se lean dejan sitio subiendo.
         var floor = at.Y;
         var tall = size;
         for (var i = words.Count - 1; i >= 0; i--)
@@ -173,7 +166,6 @@ internal sealed class GameFx
 
                 case BitShape.Confetti:
                 {
-                    // Cada papelito gira sobre sí mismo: se ve más fino y más ancho.
                     var flip = MathF.Abs(MathF.Cos((b.Life * 7) + b.Seed));
                     v.At(b.Pos, (b.Life * 3) + b.Seed).Rect(-b.Size, -b.Size * 0.55f * flip, b.Size, b.Size * 0.55f * flip, col);
                     break;
@@ -193,14 +185,12 @@ internal sealed class GameFx
         }
     }
 
-    /// <summary>Letrero grande y quieto en mitad de la escena (el punto de quién ha sido, por ejemplo).</summary>
     public static void DrawBanner(Vg v, Vector2 at, string text, uint col)
     {
         var px = Math.Max(ImGui.GetFontSize() * 1.35f, 22 * v.Scale);
         UiKit.WriteOutlined(v.Dl, text, px, v.P(at) - (UiKit.Measure(text, px) / 2), col, Vg.Col(44, 26, 34, 235), Math.Max(1.4f, px * 0.07f));
     }
 
-    /// <summary>Las palabras, por encima de todo. La letra crece con la escena pero nunca queda más pequeña que la normal.</summary>
     public void DrawWords(Vg v, Vector2 min, Vector2 max)
     {
         foreach (var w in words)

@@ -5,33 +5,22 @@ using Dalamud.Bindings.ImGui;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Las lucecitas (guirnaldas, faroles, ventanas...). Su brillo se pinta al final, encima de la oscuridad de la noche; por eso
-/// hay que mirar si después de dibujar cada una se ha puesto algo delante (un mueble, el Paissa, el moogle): si la tapa, no se ve.
-/// </summary>
 public static unsafe partial class ScenePainter
 {
-    /// <summary>Una luz. <c>From</c>: lo que se había dibujado al terminar su objeto (-1: aún sin cerrar, no la tapa nada).</summary>
     private record struct Glow(Vector2 Pos, float Radius, uint Color, int From);
 
     private static readonly List<Glow> Lights = new();
 
-    /// <summary>Puntos que se miran de cada luz: el centro y cuatro alrededor.</summary>
     private static readonly Vector2[] Samples = { Vector2.Zero, new(0.6f, 0), new(-0.6f, 0), new(0, 0.6f), new(0, -0.6f) };
 
-    /// <summary>Una lucecita más que brilla de noche (la usan las lámparas), en coordenadas de pantalla.</summary>
     public static void AddLight(Vector2 pos, float radius, uint color) => Lights.Add(new Glow(pos, radius, color, -1));
 
-    /// <summary>
-    /// Se llama al acabar de dibujar un objeto: lo que se dibuje a partir de aquí está delante de sus luces y las puede tapar.
-    /// </summary>
     public static void SealLights(ImDrawListPtr dl)
     {
         for (var i = Lights.Count - 1; i >= 0 && Lights[i].From < 0; i--)
             Lights[i] = Lights[i] with { From = dl.IdxBuffer.Size };
     }
 
-    /// <summary>Cuánto se ve de cada luz (0 = tapada del todo, 1 = entera), mirando lo que se ha dibujado encima.</summary>
     private static float[] Visible(ImDrawListPtr dl, List<Glow> lights)
     {
         var seen = new float[lights.Count];
@@ -67,7 +56,6 @@ public static unsafe partial class ScenePainter
                 if (ia >= vtxCount || ib >= vtxCount || ic >= vtxCount)
                     continue;
 
-                // Solo tapa lo que es opaco: ni sombras, ni cristales, ni el borde suavizado de las figuras.
                 if (vtx[ia].Col >> 24 < 200 || vtx[ib].Col >> 24 < 200 || vtx[ic].Col >> 24 < 200)
                     continue;
                 var a = vtx[ia].Pos;

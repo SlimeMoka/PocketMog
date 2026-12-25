@@ -39,7 +39,6 @@ public static partial class UiKit
         (ImGuiCol.ResizeGripActive, Vg.Col(240, 190, 100, 230)),
     };
 
-    /// <summary>Los mismos colores en piedra (estilo Simple), en el mismo orden.</summary>
     private static readonly uint[] StoneColors =
     {
         Vg.Col(38, 41, 48, 248), Vg.Col(0, 0, 0, 0), Vg.Col(48, 52, 60, 252), Vg.Col(120, 127, 140, 150),
@@ -63,31 +62,22 @@ public static partial class UiKit
         (ImGuiStyleVar.WindowBorderSize, 1.5f),
     };
 
-    /// <summary>Esquinas de la piedra: casi rectas.</summary>
     private static readonly float[] StoneVars = { 3, 3, 3, 3, 2, 2, 1.5f };
 
-    /// <summary>
-    /// Estilo Simple (piedra) en vez del Rústico (madera); lo elige el jugador arriba. El tema se pone con <see cref="PushTheme"/>
-    /// en el PreDraw de cada ventana y se quita con <see cref="PopTheme"/> en su PostDraw.
-    /// </summary>
     public static bool Classic { get; set; }
 
-    /// <summary>Lo más transparente que se puede poner una ventana (que no se pierda de vista del todo).</summary>
     public const float MaxTransparency = 0.85f;
 
     private static float transparency;
 
-    /// <summary>Transparencia del fondo de las ventanas, de 0 a <see cref="MaxTransparency"/>. Textos, dibujos y botones no cambian.</summary>
     public static float Transparency
     {
         get => transparency;
         set => transparency = float.IsFinite(value) ? Math.Clamp(value, 0, MaxTransparency) : 0;
     }
 
-    /// <summary>Colores que son fondo de ventana: los que se aclaran con <see cref="Transparency"/>.</summary>
     private static bool IsBack(ImGuiCol col) => col is ImGuiCol.WindowBg or ImGuiCol.TitleBg or ImGuiCol.TitleBgActive or ImGuiCol.TitleBgCollapsed;
 
-    /// <summary>Si la ventana que se está dibujando puso el tema (para quitarlo igual aunque cambie a mitad).</summary>
     private static bool themed;
 
     public static void PushTheme()
@@ -112,10 +102,6 @@ public static partial class UiKit
         ImGui.PopStyleColor(ThemeColors.Length);
     }
 
-    /// <summary>
-    /// Deslizador de la transparencia: a la izquierda, ventanas opacas; a la derecha, casi transparentes. Doble clic: opacas otra vez.
-    /// Devuelve true mientras cambia; <paramref name="done"/>, al soltarlo (para guardar).
-    /// </summary>
     public static bool TransparencySlider(float width, string tip, out bool done)
     {
         var h = ImGui.GetFrameHeight();
@@ -136,7 +122,6 @@ public static partial class UiKit
         var y = pos.Y + (h / 2);
         var (a, b) = (new Vector2(pos.X, y - r), new Vector2(pos.X + width, y + r));
 
-        // Canal: del color de la ventana a cuadritos, como en los programas de dibujo.
         dl.AddRectFilled(a, b, Vg.Col(176, 178, 184), r);
         var cell = r;
         for (var i = 0; a.X + r + (i * cell) < b.X - r; i++)
@@ -158,10 +143,6 @@ public static partial class UiKit
         return Transparency != before;
     }
 
-    /// <summary>
-    /// Dibuja un icono centrado de verdad en <paramref name="center"/>: por el contorno de su dibujo (no por el ancho de la letra,
-    /// que en los iconos anchos lo descuadra). Si es más grande que <paramref name="maxSize"/>, se encoge para caber.
-    /// </summary>
     public static unsafe void CenteredIcon(ImDrawListPtr dl, FontAwesomeIcon icon, Vector2 center, float maxSize, uint col, float scale = 1f)
     {
         var font = UiBuilder.IconFont;
@@ -182,9 +163,6 @@ public static partial class UiKit
         dl.AddText(font, font.FontSize * k, center - mid, col, text);
     }
 
-    /// <summary>
-    /// Interruptor del estilo de la interfaz (madera o clásico). Devuelve true si se ha pulsado.
-    /// </summary>
     public static bool StyleSwitch(string tip)
     {
         var h = ImGui.GetFrameHeight();
@@ -212,10 +190,6 @@ public static partial class UiKit
         return clicked;
     }
 
-    /// <summary>
-    /// Título de una parte de la pantalla: icono y texto en oro, una nota a la derecha y una línea debajo (un surco tallado en la madera o en la piedra).
-    /// Si la nota no cabe al lado, va debajo.
-    /// </summary>
     public static void Section(string text, FontAwesomeIcon? icon = null, string? note = null, FontAwesomeIcon? end = null)
     {
         ImGui.Spacing();
@@ -231,7 +205,6 @@ public static partial class UiKit
             x = (line * 1.2f) + (7 * S);
         }
 
-        // El título, partido en líneas si no cabe.
         var right = end != null ? line + (4 * S) : 0;
         var wrap = Math.Max(40 * S, w - x - right);
         var h = ImGui.CalcTextSize(text, false, wrap).Y;

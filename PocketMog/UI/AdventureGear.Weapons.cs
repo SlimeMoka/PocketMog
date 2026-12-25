@@ -5,16 +5,11 @@ using M = PocketMog.UI.MogPainter;
 
 namespace PocketMog.UI;
 
-/// <summary>
-/// Armas de aventura. Cada una se dibuja con el origen en la mano que la sujeta y hacia arriba, así sigue al brazo;
-/// la mano se vuelve a dibujar encima para que se vea que la agarra.
-/// </summary>
 public static partial class AdventureGear
 {
     private static readonly uint Leather = Vg.Col(110, 72, 48);
     private static readonly uint Edge = Vg.Col(246, 249, 255);
 
-    /// <summary>El arma que se ve: la que lleva puesta o, con una básica, la propia de su especialización o su rol.</summary>
     private static string WeaponId(Role role, string? spec, string? weapon)
     {
         if (weapon is not (null or "sword" or "staff" or "axe" or "bow" or "rod"))
@@ -34,20 +29,17 @@ public static partial class AdventureGear
 
     private static string Family(string id) => id.IndexOf('_') is var i and > 0 ? id[..i] : id;
 
-    /// <summary>Lo que lleva en las manos, con el moogle en su postura. swing va de 0 a 1 durante un golpe.</summary>
     public static void Weapon(Vg v, Role role, string? spec, MogPose pose, MogLook look, string? weapon, Rarity rarity, float time, float swing = 0)
     {
         var id = WeaponId(role, spec, weapon);
         var family = Family(id);
         var line = look.Fur == "fur_shadow" ? Vg.Col(40, 32, 48) : M.Line;
 
-        // Mismo salto, balanceo y aplastado que el cuerpo.
         M.Place(ref v, look, pose);
         var (left, right, rad) = M.HandsOf(look, pose);
         var k = rad / 6;
         if (bare)
         {
-            // En el icono las dos piezas van juntas: dagas cruzadas, puños a la par y la espada tras el escudo.
             (left, right) = family switch
             {
                 "daggers" => (new Vector2(4.6f, 8) * k, new Vector2(-4.6f, 8) * k),
@@ -161,9 +153,6 @@ public static partial class AdventureGear
         w.Ellipse(x, y, rx * 0.9f, ry * 0.9f, Vg.WithAlpha(col, r == Rarity.Epic ? 0.2f : 0.13f));
     }
 
-    // ---------------- Piezas comunes ----------------
-
-    /// <summary>Mango o vara, con su brillo a un lado.</summary>
     private static void Shaft(Vg w, float y0, float y1, float thick, uint col, uint line)
     {
         w.Line(0, y0, 0, y1, line, thick + 2.2f);
@@ -178,7 +167,6 @@ public static partial class AdventureGear
         w.Curve(a.X - (thick * 0.2f), a.Y, c.X - (thick * 0.2f), c.Y, b.X - (thick * 0.2f), b.Y, Vg.Lighten(col, 0.24f), thick * 0.36f);
     }
 
-    /// <summary>Vueltas de cuero en el mango.</summary>
     private static void Grip(Vg w, float y0, float y1, float half, uint col, uint line)
     {
         w.Rect(-half, y1, half, y0, col, line, 1);
@@ -192,7 +180,6 @@ public static partial class AdventureGear
         w.Line(-half + 0.8f, y - 0.5f, half * 0.3f, y - 0.5f, Vg.Lighten(col, 0.6f), 0.9f);
     }
 
-    /// <summary>Orbe brillante con su halo.</summary>
     private static void Orb(Vg w, float x, float y, float r, uint col, uint line, float time)
     {
         w.Circle(x, y, r * (1.55f + (0.12f * MathF.Sin(time * 3))), Vg.WithAlpha(col, 0.25f));
@@ -202,7 +189,6 @@ public static partial class AdventureGear
         w.Ellipse(x - (r * 0.34f), y - (r * 0.4f), r * 0.3f, r * 0.22f, Shine);
     }
 
-    /// <summary>Cristal alargado con sus caras.</summary>
     private static void Crystal(Vg w, float x, float y, float wide, float tall, uint col, uint line)
     {
         w.Poly(new Vector2[] { new(x, y - tall), new(x + wide, y - (tall * 0.4f)), new(x + (wide * 0.8f), y + (tall * 0.5f)), new(x, y + tall), new(x - (wide * 0.8f), y + (tall * 0.5f)), new(x - wide, y - (tall * 0.4f)) }, Vg.Darken(col, 0.18f), line, 1.2f);
@@ -211,7 +197,6 @@ public static partial class AdventureGear
         w.Line(x, y - (tall * 0.86f), x, y + (tall * 0.84f), Vg.Lighten(col, 0.35f), 0.8f);
     }
 
-    /// <summary>Llama de tres lenguas que se mueve.</summary>
     private static void Fire(Vg w, float x, float y, float r, uint outer, uint mid, uint core, float time)
     {
         var f = 0.92f + (0.1f * MathF.Sin(time * 9));
@@ -229,8 +214,6 @@ public static partial class AdventureGear
         Tongue(0.68f, mid);
         Tongue(0.36f, core);
     }
-
-    // ---------------- Espada y escudo ----------------
 
     private static void Sword(Vg w, string id, uint trim, uint line, float time)
     {
@@ -254,7 +237,6 @@ public static partial class AdventureGear
                 w.Heart(0, y, 1.5f, Vg.Col(255, 150, 186));
         }
 
-        // Guarda.
         var guard = id == "sword_moogle" ? Vg.Col(170, 124, 214) : trim;
         foreach (var s in new[] { -1, 1 })
             M.Horn(w, new Vector2(0, -8), new Vector2(s * 6, -8), new Vector2(s * (id == "sword_round" ? 8.4f : 9.4f), id == "sword_round" ? -11 : -4), new Vector2(s * 5, -3.4f), new Vector2(0, -3.6f), guard, line, 1.2f);
@@ -310,7 +292,6 @@ public static partial class AdventureGear
 
             case "sword_moogle":
             {
-                // Escudo con cara de moogle: orejitas, nariz roja y su pompón.
                 foreach (var s in new[] { -1, 1 })
                 {
                     M.Horn(w, new Vector2(s * 9, 0), new Vector2(s * 14, -6), new Vector2(s * 18, -3), new Vector2(s * 14, 2), new Vector2(s * 9, 6), Vg.Col(160, 116, 204), line, 1.2f);
@@ -355,8 +336,6 @@ public static partial class AdventureGear
         }
     }
 
-    // ---------------- Bastones y varas ----------------
-
     private static void Staff(Vg w, string id, uint trim, uint line, float time)
     {
         var pale = Vg.Col(240, 232, 214);
@@ -367,7 +346,6 @@ public static partial class AdventureGear
         {
             case "staff_flower":
             {
-                // Enredadera con hojas que sube hasta una flor abierta.
                 for (var i = 0; i < 4; i++)
                 {
                     var (y, s) = (-10f - (i * 4.4f), i % 2 == 0 ? 1 : -1);
@@ -419,7 +397,6 @@ public static partial class AdventureGear
 
             default:
             {
-                // Bastón de sanador: dos brotes que abrazan un orbe verde.
                 foreach (var s in new[] { -1, 1 })
                     Bend(w, new Vector2(0, -25), new Vector2(s * 11, -29), new Vector2(s * 6, -42), 2.4f, Wood, line);
                 Orb(w, 0, -35.4f, 5.8f, trim, line, time);
@@ -525,7 +502,6 @@ public static partial class AdventureGear
                 w.Circle(0, -34, 12, Vg.WithAlpha(bolt, flick));
                 foreach (var s in new[] { -1, 1 })
                     M.Horn(w, new Vector2(0, -23), new Vector2(s * 9, -24), new Vector2(s * 9.4f, -36), new Vector2(s * 6, -28), new Vector2(0, -26.6f), trim, line, 1.1f);
-                // Rayo en dos piezas, para que cada una sea convexa.
                 w.Poly(new Vector2[] { new(3.6f, -46), new(-5, -34), new(0.6f, -33.4f) }, bolt, line, 1.6f);
                 w.Poly(new Vector2[] { new(-0.8f, -36.6f), new(5.4f, -36), new(-3, -24.4f) }, bolt, line, 1.6f);
                 w.Poly(new Vector2[] { new(3, -44.6f), new(-4, -34.6f), new(0.4f, -34.2f) }, bolt);
@@ -564,9 +540,6 @@ public static partial class AdventureGear
         }
     }
 
-    // ---------------- Hachas ----------------
-
-    /// <summary>Hoja de hacha hacia un lado: cuerpo de metal, filo claro y su sombra.</summary>
     private static void Blade(Vg w, int side, float y, float reach, float half, uint steel, uint line, float droop = 0)
     {
         var pts = new Vector2[15];
@@ -647,7 +620,6 @@ public static partial class AdventureGear
                 break;
             case "greataxe_crescent":
             {
-                // Hoja de media luna.
                 w.Arc(3, -28, 12, 12, -1.9f, 1.75f, line, 8.6f);
                 w.Arc(3, -28, 12, 12, -1.86f, 1.71f, Vg.Darken(Steel, 0.06f), 6.4f);
                 w.Arc(3, -28, 14, 14, -1.6f, 1.45f, Edge, 1.8f);
@@ -695,14 +667,11 @@ public static partial class AdventureGear
         }
     }
 
-    // ---------------- Arcos ----------------
-
     private static void Bow(Vg w, string id, uint trim, uint line, float time)
     {
         var tall = id == "bow_long" ? 27f : 22f;
         var wood = id switch { "bow_recurve" => Vg.Col(176, 92, 66), "bow_long" => Vg.Col(206, 164, 108), "bow_leaf" => Vg.Col(140, 104, 66), _ => Wood };
 
-        // Cuerda, flecha y palas.
         w.Line(-5, -tall, -5, tall, Vg.Col(244, 240, 228), 1.1f);
         if (id is "bow_recurve" or "bow")
         {
@@ -750,8 +719,6 @@ public static partial class AdventureGear
 
         w.Rect(1, -5, 5, 5, Leather, line, 1.1f);
     }
-
-    // ---------------- Dagas y puños ----------------
 
     private static void Dagger(Vg w, string id, int side, uint trim, uint line, float time)
     {
@@ -801,7 +768,6 @@ public static partial class AdventureGear
             Fire(w, 0, -1, 7, Vg.WithAlpha(Vg.Col(86, 160, 250), 0.7f), Vg.WithAlpha(Vg.Col(150, 208, 255), 0.8f), Vg.WithAlpha(Vg.Col(232, 246, 255), 0.8f), time + side);
         }
 
-        // Cabo suelto de la venda y la vuelta que cubre media mano.
         var f = MathF.Sin((time * 3) + side) * 1.4f;
         w.Poly(new Vector2[] { new(side * 3, 4), new(side * 6, 3), new((side * 10.4f) + f, 11), new((side * 7.4f) + f, 13) }, Vg.Darken(cloth, 0.1f), line, 1.2f);
         w.Ellipse(0, 1.8f, 7.2f, 5.6f, Vg.Darken(cloth, 0.18f), line, 1.6f);
@@ -842,8 +808,6 @@ public static partial class AdventureGear
                 break;
         }
     }
-
-    // ---------------- Globos, armas de fuego y libros ----------------
 
     private static void Globe(Vg w, string id, uint trim, uint line, float time)
     {
@@ -928,7 +892,6 @@ public static partial class AdventureGear
 
             default:
             {
-                // Globo celeste con constelaciones, aro inclinado y pie.
                 var sky = Vg.Col(70, 98, 190);
                 w.Line(0, 9, 0, 14, line, 4);
                 w.Line(0, 9, 0, 14, trim, 2.2f);
@@ -1042,7 +1005,6 @@ public static partial class AdventureGear
     {
         if (id == "tome_scroll")
         {
-            // Pergamino abierto con letras que brillan.
             var paper = Vg.Col(250, 236, 200);
             M.Solid(w, new Vector2(0, -1), new Vector2[] { new(-10, -11), new(10, -11), new(9.4f, 0), new(10, 10), new(-10, 10), new(-9.4f, 0) }, paper, Vg.Darken(paper, 0.16f), line, 1.4f, 0.93f);
             var a = 0.6f + (0.4f * MathF.Sin(time * 3));
@@ -1067,7 +1029,6 @@ public static partial class AdventureGear
 
         var cover = id switch { "tome_red" => Vg.Col(208, 70, 68), "tome_star" => Vg.Col(62, 62, 128), _ => Vg.Col(70, 144, 106) };
 
-        // Libro cerrado visto de frente, con el canto de las hojas a la derecha.
         w.Rect(-9, -12, 11.6f, 11.6f, Vg.Darken(cover, 0.3f), line, 1.5f);
         w.Rect(-7, -10.6f, 10.6f, 10.4f, Vg.Col(250, 240, 214), line, 0.9f);
         foreach (var y in new[] { -8f, -5f, -2f, 1f, 4f, 7f })
@@ -1089,7 +1050,6 @@ public static partial class AdventureGear
                 w.Heart(1, -0.6f, 2.6f, trim);
                 for (var i = 0; i < 2; i++)
                 {
-                    // Páginas sueltas que revolotean.
                     var p = w.At(new Vector2(-6 + (i * 13), -17 - (MathF.Sin((time * 1.8f) + (i * 2)) * 2)), (i == 0 ? -0.4f : 0.3f) + (MathF.Sin(time + i) * 0.2f));
                     p.Rect(-3, -3.8f, 3, 3.8f, Vg.Col(252, 246, 226), line, 1);
                     p.Line(-1.8f, -1.6f, 1.8f, -1.6f, Vg.Col(150, 130, 120), 0.8f);

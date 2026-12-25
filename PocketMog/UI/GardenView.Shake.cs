@@ -9,10 +9,8 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI;
 
-/// <summary>«Sacude el árbol»: la escena, el moogle con su cesta y los marcadores. Las reglas están en <see cref="TreeShake"/>.</summary>
 public sealed partial class GardenView
 {
-    /// <summary>Tamaño del moogle y altura (en la escena) del pie del árbol.</summary>
     private const float ShakeMog = 0.8f, TreeFoot = 288;
 
     private readonly List<Bit> bits = new();
@@ -37,13 +35,10 @@ public sealed partial class GardenView
         Ring,
     }
 
-    /// <summary>Una hoja, chispa o gota que salta; <c>Ring</c> es una onda que se abre.</summary>
     private record struct Bit(BitKind Kind, Vector2 Pos, Vector2 Vel, float Life, uint Col, float Seed);
 
-    /// <summary>Fruta que vuela de la cesta al cajón.</summary>
     private record struct Flight(string Crop, Vector2 From, Vector2 To, float Age);
 
-    /// <summary>Empieza «Sacude el árbol» (la energía ya la ha cobrado el huerto).</summary>
     public void StartTreeGame()
     {
         shake = new TreeShake();
@@ -58,7 +53,6 @@ public sealed partial class GardenView
         working = false;
     }
 
-    /// <summary>Un paso del juego y su dibujo, a toda la escena.</summary>
     private void DrawShake(ImDrawListPtr dl, Vector2 min, Vector2 size, bool hovered, bool raining, float dt, float t)
     {
         if (shake is not { } g)
@@ -91,7 +85,6 @@ public sealed partial class GardenView
         Tick(dt);
         Listen(g, sim);
 
-        // Fondo, árbol y luz de la hora. Lo que hay que ver bien (fruta, moogle y cajón) va por delante de la luz.
         var season = Seasons.Now;
         var v = new Vg(dl, min, s);
         var o = v.At(new Vector2(width / 2, 0));
@@ -141,8 +134,6 @@ public sealed partial class GardenView
         if (g.Finished)
             EndTreeGame(sim, g);
     }
-
-    // ---------------- Lo que pasa ----------------
 
     private void Tick(float dt)
     {
@@ -300,7 +291,6 @@ public sealed partial class GardenView
             bits.Add(new Bit(BitKind.Drop, at, new Vector2(Dice(-80, 80), Dice(-130, -40)), Dice(0.4f, 0.8f), i % 3 == 0 ? Vg.Lighten(col, 0.3f) : col, Dice(1.4f, 3)));
     }
 
-    /// <summary>Palabra que sube y se borra (x desde el centro de la escena).</summary>
     private void Word(Vector2 at, string text, uint col, float life)
         => words.Add((at, text, col, life, life));
 
@@ -352,8 +342,6 @@ public sealed partial class GardenView
         }
     }
 
-    // ---------------- La fruta ----------------
-
     private static void Hanging(Vg o, TreeShake g, TreeFruit f, float t)
     {
         var spot = g.SpotOf(f.Slot);
@@ -362,7 +350,6 @@ public sealed partial class GardenView
         var turn = (g.Sway * 0.014f) + (MathF.Sin((t * 1.5f) + f.Slot) * 0.05f);
         if (f.Loose >= 0)
         {
-            // Se está soltando: tiembla cada vez más.
             var k = f.Loose / TreeShake.LooseTime;
             turn += MathF.Sin(t * 34) * 0.36f * k;
             at.Y += k * 4;
@@ -377,7 +364,6 @@ public sealed partial class GardenView
         GardenPainter.TreeFruitArt(stem.At(new Vector2(0, 13), 0, grow), f.Kind, f.Crop, false, t);
     }
 
-    /// <summary>Sombra donde va a caer: crece al acercarse. Roja y con una cruz si no hay que cogerla.</summary>
     private static void Landing(Vg o, TreeShake g, TreeFruit f, float t)
     {
         if (f.Loose < 0 && !f.Falling)
@@ -404,8 +390,6 @@ public sealed partial class GardenView
         o.Tri(g.CrateX - 10, y - 4, g.CrateX + 10, y - 4, g.CrateX, y + 7, Vg.Col(255, 222, 96), MogPainter.Line, 1.4f);
     }
 
-    // ---------------- El moogle ----------------
-
     private void DrawShaker(Vg o, TreeShake g, MogLook look, Stage stage, float dt, float t)
     {
         var pose = MogPose.Neutral;
@@ -426,7 +410,6 @@ public sealed partial class GardenView
 
         if (pushing)
         {
-            // Agarrado al tronco: coge impulso con la marca y, al empujar, se echa encima.
             var lunge = g.PushAge is >= 0 and < 0.4f ? MathF.Sin(Math.Clamp(g.PushAge / 0.4f, 0, 1) * MathF.PI) : 0;
             pose.HandR = new Vector2(27, -38);
             pose.HandL = new Vector2(19, -26);
@@ -443,7 +426,6 @@ public sealed partial class GardenView
         }
         else if (holding)
         {
-            // La cesta en alto, cogida con las dos manos; mira a la fruta que baja.
             pose.ArmL = pose.ArmR = 26;
             var next = g.Fruits.Where(f => f.Falling && f.Vel.Y > 0 && f.Pos.Y < g.CatchY).OrderByDescending(f => f.Pos.Y).FirstOrDefault();
             if (next != null)
@@ -535,7 +517,6 @@ public sealed partial class GardenView
             }
         }
 
-        // Cuánto falta para otro acelerón.
         if (g.Phase == ShakePhase.Rain && g.DashReady < 1)
         {
             o.Rect(feet.X - 15, 307, feet.X + 15, 310.4f, Vg.Col(20, 20, 28, 170));
@@ -543,9 +524,6 @@ public sealed partial class GardenView
         }
     }
 
-    // ---------------- Marcadores ----------------
-
-    /// <summary>Barra de los empujones: la marca (un pompón) va y viene, y hay que pulsar en lo verde.</summary>
     private void PowerBar(Vg o, TreeShake g, float t)
     {
         const float half = 104, y0 = 307, y1 = 323;
@@ -565,7 +543,6 @@ public sealed partial class GardenView
         m.Circle(-0.6f, -2.8f, 4.8f, Vg.Col(246, 96, 104));
         m.Circle(-2, -4.2f, 1.6f, Vg.Col(255, 222, 218));
 
-        // Cómo han ido los tres empujones.
         for (var i = 0; i < TreeShake.Pushes; i++)
         {
             var c = new Vector2(half + 25 + (i * 17), (y0 + y1) / 2);
@@ -589,7 +566,6 @@ public sealed partial class GardenView
         _ => Loc.T(g.Caught > 0 ? "tree.hint_done" : "tree.hint_none"),
     };
 
-    /// <summary>Arriba: sacudida, cesta, cajón, doradas y racha con sus dibujos; debajo, qué hay que hacer ahora.</summary>
     private void ShakeHud(ImDrawListPtr dl, Vector2 min, Vector2 max, TreeShake g, float t)
     {
         var u = UiKit.S;
@@ -639,7 +615,6 @@ public sealed partial class GardenView
             dl.AddText(new Vector2(((min.X + max.X) / 2) - (ImGui.CalcTextSize(lines[i]).X / 2), p0.Y + (3 * u) + (i * lh)), Vg.Col(245, 242, 232), lines[i]);
     }
 
-    /// <summary>Tabla (o losa) para los marcadores de los minijuegos, siempre opaca para que se lea sobre la escena.</summary>
     private static void Panel(ImDrawListPtr dl, Vector2 a, Vector2 b, uint seed)
     {
         dl.AddRectFilled(a, b, UiKit.Classic ? Vg.Col(40, 43, 51) : Vg.Col(60, 36, 24), 6 * UiKit.S);

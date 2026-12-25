@@ -4,7 +4,6 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>Elementos de los hechizos. Cada criatura es débil a unos y resiste otros.</summary>
 public enum Element
 {
     None,
@@ -15,66 +14,48 @@ public enum Element
     Holy,
 }
 
-/// <summary>A quién alcanza una habilidad de combate.</summary>
 public enum Reach
 {
     Self,
     One,
     All,
 
-    /// <summary>Varios golpes repartidos al azar.</summary>
     Scatter,
 }
 
-/// <summary>Estados de combate. Los primeros son malos; los demás, buenos.</summary>
 public enum Ailment
 {
-    /// <summary>Pierde vida cada turno (valor: parte de la fuerza de quien lo puso).</summary>
     Poison,
 
     Burn,
 
-    /// <summary>Pierde el turno.</summary>
     Stun,
 
-    /// <summary>Falla más (valor: probabilidad de fallar).</summary>
     Blind,
 
-    /// <summary>Hace menos daño.</summary>
     Weak,
 
-    /// <summary>Recibe más daño.</summary>
     Frail,
 
-    /// <summary>Hace más daño.</summary>
     Might,
 
-    /// <summary>Recibe menos daño.</summary>
     Guard,
 
-    /// <summary>Recupera vida cada turno (valor: parte de su vida máxima).</summary>
     Regen,
 
-    /// <summary>Escudo que aguanta daño (valor: parte de su vida máxima al ponerlo).</summary>
     Barrier,
 
-    /// <summary>Más golpes críticos.</summary>
     Keen,
 
-    /// <summary>Puede esquivar.</summary>
     Evade,
 
-    /// <summary>Devuelve parte de su fuerza a quien le pega.</summary>
     Counter,
 
-    /// <summary>Un ayudante pelea a su lado (valor: fuerza de cada golpe).</summary>
     Ally,
 
-    /// <summary>Una vez, aguanta de pie un golpe que lo tumbaría.</summary>
     Endure,
 }
 
-/// <summary>Dibujo del efecto y del icono de una habilidad.</summary>
 public enum SkillArt
 {
     Slash,
@@ -116,16 +97,11 @@ public enum SkillArt
     Coin,
 }
 
-/// <summary>Un estado que pone una habilidad: cuántos turnos dura, cuánto vale y con qué probabilidad entra.</summary>
 public readonly record struct Affix(Ailment Kind, int Turns, float Value, float Chance = 1)
 {
     public bool Bad => Kind <= Ailment.Frail;
 }
 
-/// <summary>
-/// Una habilidad o hechizo de los combates de la torre. <see cref="Node"/>: la del árbol que la desbloquea (null: la tiene siempre).
-/// <see cref="Power"/>: 1 es lo que hace un ataque normal, por golpe.
-/// </summary>
 public sealed record CombatSkill(string Id, Role Role, string? Spec, int Cost, SkillArt Art)
 {
     public string? Node { get; init; }
@@ -140,57 +116,39 @@ public sealed record CombatSkill(string Id, Role Role, string? Spec, int Cost, S
 
     public int Hits { get; init; } = 1;
 
-    /// <summary>Hechizo (si no, es un golpe): lo que cambia es la resistencia de la criatura.</summary>
     public bool Magic { get; init; }
 
     public Affix[] Affixes { get; init; } = Array.Empty<Affix>();
 
-    /// <summary>Parte de la vida máxima que cura.</summary>
     public float Heal { get; init; }
 
-    /// <summary>Parte del daño hecho que recupera como vida.</summary>
     public float Drain { get; init; }
 
-    /// <summary>PM que devuelve.</summary>
     public int Mana { get; init; }
 
-    /// <summary>Turnos que tarda en poder repetirse (99: una vez por combate).</summary>
     public int Wait { get; init; }
 
-    /// <summary>No gasta el turno.</summary>
     public bool Quick { get; init; }
 
-    /// <summary>Crítico seguro.</summary>
     public bool SureCrit { get; init; }
 
-    /// <summary>Pega el doble si a la criatura le queda poca vida.</summary>
     public bool Finisher { get; init; }
 
-    /// <summary>El daño baila mucho: puede salir flojo o buenísimo.</summary>
     public bool Wild { get; init; }
 
-    /// <summary>Quita los estados malos.</summary>
     public bool Cleanse { get; init; }
 
-    /// <summary>Nueces que roba.</summary>
     public bool Steal { get; init; }
 
-    /// <summary>Uno de sus estados al azar, no todos.</summary>
     public bool OneOf { get; init; }
 
     public bool Hurts => Power > 0;
 
-    /// <summary>Cuánto crece con cada rango del árbol a partir del segundo.</summary>
     public const float PerRank = 0.09f;
 }
 
-/// <summary>
-/// Las habilidades de combate de cada clase. Cada rol empieza con una y con su Límite; la especialización cambia el Límite,
-/// y cada habilidad del árbol (rama del rol y de la especialización) desbloquea la suya: según dónde pongas los puntos, peleas de una forma u otra.
-/// </summary>
 public static class CombatSkills
 {
-    /// <summary>PM con los que empieza una subida, y máximo.</summary>
     public const int MaxMana = 100;
 
     private static CombatSkill Node(string id, Role role, string? spec, int cost, SkillArt art) => new(id, role, spec, cost, art) { Node = id };
@@ -199,7 +157,6 @@ public static class CombatSkills
 
     public static readonly CombatSkill[] All =
     {
-        // ---------------- Tanque ----------------
         new("tank_start", Role.Tank, null, 14, SkillArt.Bash) { Reach = Reach.One, Power = 1.3f, Affixes = new[] { On(Ailment.Stun, 1, 0, 0.25f) } },
         Node("tank_def", Role.Tank, null, 16, SkillArt.Guard) with { Quick = true, Wait = 4, Affixes = new[] { On(Ailment.Guard, 3, 0.3f) } },
         Node("tank_hp", Role.Tank, null, 26, SkillArt.Heal) with { Wait = 3, Heal = 0.2f, Cleanse = true },
@@ -220,7 +177,6 @@ public static class CombatSkills
         Node("war_inner", Role.Tank, "warrior", 38, SkillArt.Beast) with { Reach = Reach.One, Power = 0.85f, Hits = 3, SureCrit = true, Wait = 3 },
         new("warrior_limit", Role.Tank, "warrior", 0, SkillArt.Smash) { Limit = true, Reach = Reach.All, Power = 2.9f, Affixes = new[] { On(Ailment.Frail, 3, 0.2f) } },
 
-        // ---------------- Sanador ----------------
         new("heal_start", Role.Healer, null, 12, SkillArt.Wind) { Reach = Reach.One, Power = 1.4f, Element = Element.Wind, Magic = true },
         Node("heal_mag", Role.Healer, null, 18, SkillArt.Focus) with { Quick = true, Wait = 5, Affixes = new[] { On(Ailment.Might, 4, 0.25f) } },
         Node("heal_mend", Role.Healer, null, 24, SkillArt.Heal) with { Heal = 0.2f, Wait = 2 },
@@ -241,7 +197,6 @@ public static class CombatSkills
         Node("ast_arcana", Role.Healer, "astrologian", 38, SkillArt.Comet) with { Reach = Reach.One, Power = 2.5f, Element = Element.Holy, Magic = true, Affixes = new[] { On(Ailment.Weak, 3, 0.2f) } },
         new("astrologian_limit", Role.Healer, "astrologian", 0, SkillArt.Star) { Limit = true, Reach = Reach.All, Power = 2.6f, Element = Element.Holy, Magic = true, Heal = 0.15f, Affixes = new[] { On(Ailment.Might, 3, 0.2f) } },
 
-        // ---------------- Cuerpo a cuerpo ----------------
         new("melee_start", Role.Melee, null, 14, SkillArt.Flurry) { Reach = Reach.One, Power = 0.72f, Hits = 2 },
         Node("melee_atk", Role.Melee, null, 24, SkillArt.Smash) with { Reach = Reach.One, Power = 1.9f },
         Node("melee_win", Role.Melee, null, 20, SkillArt.Focus) with { Quick = true, Wait = 5, Affixes = new[] { On(Ailment.Evade, 3, 0.3f), On(Ailment.Keen, 3, 0.2f) } },
@@ -262,7 +217,6 @@ public static class CombatSkills
         Node("nin_shadow", Role.Melee, "ninja", 34, SkillArt.Shadow) with { Reach = Reach.One, Power = 2.2f, Drain = 0.25f },
         new("ninja_limit", Role.Melee, "ninja", 0, SkillArt.Shadow) { Limit = true, Reach = Reach.Scatter, Power = 0.62f, Hits = 7, Affixes = new[] { On(Ailment.Evade, 2, 0.4f) } },
 
-        // ---------------- A distancia ----------------
         new("rng_start", Role.Ranged, null, 14, SkillArt.Arrow) { Reach = Reach.Scatter, Power = 0.74f, Hits = 2 },
         Node("rng_atk", Role.Ranged, null, 22, SkillArt.Arrow) with { Reach = Reach.One, Power = 1.85f },
         Node("rng_luck", Role.Ranged, null, 18, SkillArt.Clover) with { Quick = true, Wait = 5, Affixes = new[] { On(Ailment.Keen, 4, 0.25f), On(Ailment.Evade, 4, 0.15f) } },
@@ -283,7 +237,6 @@ public static class CombatSkills
         Node("mch_drill", Role.Ranged, "machinist", 38, SkillArt.Drill) with { Reach = Reach.One, Power = 2.4f, Affixes = new[] { On(Ailment.Frail, 2, 0.2f) } },
         new("machinist_limit", Role.Ranged, "machinist", 0, SkillArt.Bolt) { Limit = true, Reach = Reach.One, Power = 4, Element = Element.Bolt },
 
-        // ---------------- Mago ----------------
         new("cast_start", Role.Caster, null, 12, SkillArt.Fire) { Reach = Reach.One, Power = 1.4f, Element = Element.Fire, Magic = true },
         Node("cast_mag", Role.Caster, null, 20, SkillArt.Focus) with { Quick = true, Wait = 5, Affixes = new[] { On(Ailment.Might, 3, 0.28f) } },
         Node("cast_win", Role.Caster, null, 0, SkillArt.Focus) with { Wait = 4, Mana = 45, Affixes = new[] { On(Ailment.Keen, 3, 0.2f), On(Ailment.Guard, 1, 0.3f) } },
@@ -309,23 +262,18 @@ public static class CombatSkills
 
     public static CombatSkill? Get(string? id) => id != null && ById.TryGetValue(id, out var s) ? s : null;
 
-    /// <summary>Las de un rol: la inicial, las de su rama y las de la especialización, en el orden del árbol (sin el Límite).</summary>
     public static IEnumerable<CombatSkill> Of(Role role, string? spec) => All.Where(s => s.Role == role && !s.Limit && (s.Spec == null || s.Spec == spec));
 
-    /// <summary>El Límite: el de su especialización o, si aún no tiene, el del rol.</summary>
     public static CombatSkill LimitOf(Role role, string? spec) =>
         All.FirstOrDefault(s => s.Limit && s.Role == role && s.Spec == spec) ?? All.First(s => s.Limit && s.Role == role && s.Spec == null);
 
-    /// <summary>Clave del nombre: el de la habilidad del árbol o el suyo.</summary>
     public static string NameKey(CombatSkill s) => s.Node != null ? "adv.skill." + s.Node : "combat." + s.Id;
 }
 
 public sealed partial class AdventureSim
 {
-    /// <summary>Tiene ya esa habilidad de combate (las del árbol, con al menos un punto).</summary>
     public bool Knows(CombatSkill s) => s.Node == null || Rank(s.Role, s.Node) > 0;
 
-    /// <summary>Las habilidades de combate que tiene un rol ahora mismo, con la fuerza que les da su rango.</summary>
     public List<(CombatSkill Skill, float Boost)> Known(Role role) =>
         CombatSkills.Of(role, Spec(role)).Where(Knows).Select(s => (s, 1 + (CombatSkill.PerRank * Math.Max(0, (s.Node == null ? 1 : Rank(role, s.Node)) - 1)))).ToList();
 }

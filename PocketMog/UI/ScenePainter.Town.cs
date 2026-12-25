@@ -3,15 +3,12 @@ using System.Numerics;
 
 namespace PocketMog.UI;
 
-/// <summary>Casas, torres, barcos, puestos, farolas y cacharros de los fondos de fuera.</summary>
 public static partial class ScenePainter
 {
-    /// <summary>Una luz de noche en coordenadas del pincel.</summary>
     private static void Shine(Vg v, float x, float y, float r, uint col) => AddLight(v.P(x, y), r * v.Scale, col);
 
     private static readonly uint Warm = Vg.Col(255, 210, 120);
 
-    /// <summary>Ventanita de un edificio: cristal que se enciende de noche, marco, cruceta y alféizar.</summary>
     private static void Pane(Ctx c, Vg v, float x, float y, float w, float h, uint frame, bool arch = false, bool sill = true)
     {
         var glass = Vg.Mix(Vg.Col(126, 170, 206), Vg.Col(255, 214, 124), c.Night);
@@ -40,7 +37,6 @@ public static partial class ScenePainter
         Shine(v, x, y - (h * 0.5f), MathF.Min(w, h) * 0.34f, Warm);
     }
 
-    /// <summary>Jardinera con flores bajo una ventana.</summary>
     private static void FlowerBox(Vg v, float x, float y, float w, uint box, int seed)
     {
         var n = Math.Max(3, (int)(w / 3));
@@ -59,7 +55,6 @@ public static partial class ScenePainter
         Craft.Round(v, x - (w / 2) - 1, y, x + (w / 2) + 1, y + 3.6f, 0.8f, box, Ink(box), 0.9f);
     }
 
-    /// <summary>Puerta redonda de madera con bisagras, tirador y ventanuco.</summary>
     private static void Doorway(Ctx c, Vg v, float x, float y, float w, float h, uint col, uint frame)
     {
         var line = Ink(col);
@@ -79,7 +74,6 @@ public static partial class ScenePainter
         Craft.Round(v, x - r - 4, y - 1, x + r + 4, y + 2, 0.8f, Vg.Col(190, 184, 178), line, 0.9f);
     }
 
-    /// <summary>Humo de chimenea que se deshace.</summary>
     internal static void Smoke(Vg v, float x, float y, float t, float k = 1)
     {
         for (var i = 0; i < 4; i++)
@@ -89,7 +83,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Tejado a cuatro aguas con sus hileras de tejas, cumbrera y alero en sombra. De (0, y) hacia arriba.</summary>
     internal static void Roof(Vg v, float x, float y, float half, float ridge, float h, uint col, bool scales = true)
     {
         var line = Ink(col);
@@ -121,7 +114,6 @@ public static partial class ScenePainter
         Craft.Round(v, x - ridge - 1.6f, y - h - 1.8f, x + ridge + 1.6f, y - h + 1.2f, 1.2f, Vg.Lighten(col, 0.14f), line, 1.1f);
     }
 
-    /// <summary>Casita con zócalo de piedra, tejado de tejas, chimenea que echa humo, puerta y ventanas con flores.</summary>
     private static void House(Ctx c, float x, float y, float w, float h, uint wall, uint roof, float roofH, bool windows = true)
     {
         var v = Stand(c, x, y);
@@ -130,7 +122,6 @@ public static partial class ScenePainter
         var big = w >= 34;
         v.Ellipse(2, 1.4f, half + 6, 3, Vg.Col(30, 30, 40, 50));
 
-        // Chimenea, por detrás del tejado.
         if (roofH > 14)
         {
             var cx = half * 0.42f;
@@ -140,7 +131,6 @@ public static partial class ScenePainter
             Craft.Round(v, cx - (w * 0.05f) - 2.6f, -h - roofH - 5, cx + (w * 0.05f) + 2.6f, -h - roofH - 1.6f, 0.8f, Vg.Lighten(brick, 0.2f), Ink(brick), 1);
         }
 
-        // Pared con sombra bajo el alero, vigas en las esquinas y piedras abajo.
         v.Rect(-half, -h, half, 0, wall, line, 1.2f);
         v.Rect(half * 0.72f, -h, half - 0.6f, -0.6f, Vg.WithAlpha(Vg.Darken(wall, 0.24f), 0.5f));
         v.Rect(-half + 0.6f, -h, half - 0.6f, -h + (h * 0.13f), Vg.WithAlpha(Vg.Darken(wall, 0.4f), 0.45f));
@@ -186,7 +176,6 @@ public static partial class ScenePainter
         Roof(v, 0, -h + 2, half + (w * 0.1f) + 2, half * 0.42f, roofH, roof);
         if (roofH > 20)
         {
-            // Buhardilla redonda.
             v.Circle(0, -h - (roofH * 0.4f), roofH * 0.17f, Vg.Lighten(wall, 0.2f), Ink(roof), 1.1f);
             v.Circle(0, -h - (roofH * 0.4f), roofH * 0.115f, Vg.Mix(Vg.Col(126, 170, 206), Warm, c.Night));
             v.Line(-roofH * 0.11f, -h - (roofH * 0.4f), roofH * 0.11f, -h - (roofH * 0.4f), Vg.Lighten(wall, 0.2f), 0.9f);
@@ -194,7 +183,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Casita de moogle: redonda, con techo de paja, puerta y un pompón que se mece en lo alto.</summary>
     private static void MogHut(Ctx c, float x, float y, float s)
     {
         var v = Stand(c, x, y, s);
@@ -216,7 +204,6 @@ public static partial class ScenePainter
             Shine(v, k * 18, -22, 2.4f, Warm);
         }
 
-        // Techo de paja en tres capas, con flecos.
         for (var r = 0; r < 3; r++)
         {
             var w = 37 - (r * 10.5f);
@@ -243,7 +230,6 @@ public static partial class ScenePainter
         Shine(v, 0, -16, 2.6f, Warm);
     }
 
-    /// <summary>Isla que flota: césped arriba, roca por debajo y raíces colgando.</summary>
     private static void Isle(Ctx c, float x, float y, float r)
     {
         var v = Stand(c, x, y);
@@ -265,7 +251,6 @@ public static partial class ScenePainter
         v.Ellipse(-r * 0.1f, -r * 0.03f, r * 0.8f, r * 0.12f, Vg.Lighten(grass, 0.2f));
     }
 
-    /// <summary>Torre oriental: tejados de alero curvado, celosías encendidas, vigas y remate dorado.</summary>
     private static void Pagoda(Ctx c, float x, float y, float s, uint roof, uint wall)
     {
         var v = Stand(c, x, y, s);
@@ -305,7 +290,6 @@ public static partial class ScenePainter
                     v.Line(k * (hw + 4) / 4, by - 4, k * (hw + 4) / 4, by + 1, beam, 1.1f);
             }
 
-            // Tejado con las puntas hacia arriba.
             var ew = w + 10;
             var y0 = by - 23;
             v.Fan(new Vector2(0, y0 - 5), new Vector2[] { new(-ew, y0 - 4.6f), new(-ew * 0.8f, y0 - 0.4f), new(-ew * 0.4f, y0 + 1.6f), new(ew * 0.4f, y0 + 1.6f), new(ew * 0.8f, y0 - 0.4f), new(ew, y0 - 4.6f), new(w * 0.76f, y0 - 7), new(w * 0.56f, y0 - 14), new(-w * 0.56f, y0 - 14), new(-w * 0.76f, y0 - 7) }, roof, line, 1.5f);
@@ -328,7 +312,6 @@ public static partial class ScenePainter
         Craft.Knob(v, 0, -130, 2.4f);
     }
 
-    /// <summary>Casa señorial de piedra: tejado empinado con nieve, buhardilla, ventanas en punta y portalón.</summary>
     private static void Manor(Ctx c, float x, float y, float s)
     {
         var v = Stand(c, x, y, s);
@@ -341,7 +324,6 @@ public static partial class ScenePainter
         v.Rect(16, -110, 24, -78, Vg.Darken(stone, 0.14f), line, 1.3f);
         Craft.Round(v, 14, -112, 26, -107, 1.6f, white, line, 1);
 
-        // Sillares.
         v.Rect(-30, -72, 30, 0, stone, line, 1.6f);
         v.Rect(20, -72, 29.4f, -0.8f, Vg.WithAlpha(Vg.Darken(stone, 0.26f), 0.45f));
         for (var i = 0; i < 16 && s * c.S > 0.3f; i++)
@@ -361,7 +343,6 @@ public static partial class ScenePainter
         Craft.Round(v, -34, -32.4f, 34, -29, 0.8f, Vg.Lighten(stone, 0.2f), line, 1);
         Doorway(c, v, 0, 0, 13, 24, Vg.Col(104, 78, 88), Vg.Lighten(stone, 0.16f));
 
-        // Tejado, nieve con borde ondulado y buhardilla.
         v.Tri(-38, -70, 38, -70, 0, -114, roof, line, 1.7f);
         for (var i = 1; i < 6; i++)
         {
@@ -384,7 +365,6 @@ public static partial class ScenePainter
         v.Star(0, -125, 4, Craft.Gold, 0);
     }
 
-    /// <summary>Velero: casco de tablas, velas hinchadas con costuras, jarcias, gallardete y reflejo.</summary>
     private static void Sail(Ctx c, float x, float y, float s)
     {
         var v = Stand(c, x, y, s);
@@ -400,7 +380,6 @@ public static partial class ScenePainter
         v.Line(-38, -12, 0, -106, Vg.WithAlpha(line, 0.7f), 0.9f);
         v.Line(40, -14, 0, -106, Vg.WithAlpha(line, 0.7f), 0.9f);
 
-        // Vela mayor con rayas y foque.
         v.Fan(new Vector2(14, -52), new Vector2[] { new(3, -104), new(18 + puff, -78), new(33 + puff, -50), new(39, -27), new(20, -25), new(3, -23) }, cloth, line, 1.4f);
         v.Fan(new Vector2(16, -40), new Vector2[] { new(3, -52), new(32 + puff, -52), new(36.4f + puff, -39), new(3, -39) }, Vg.Col(232, 100, 92));
         v.Fan(new Vector2(26, -48), new Vector2[] { new(12, -88), new(18 + puff, -78), new(33 + puff, -50), new(39, -27), new(30, -26), new(26, -52) }, Vg.Col(170, 130, 130, 60));
@@ -414,7 +393,6 @@ public static partial class ScenePainter
         var wave = MathF.Sin(c.T * 4) * 2;
         v.Fan(new Vector2(-6, -110), new Vector2[] { new(0, -114), new(-9, -112 + wave), new(-20, -109 - wave), new(-9, -107 + wave), new(0, -106) }, Vg.Col(232, 80, 84), line, 1);
 
-        // Casco.
         v.Fan(new Vector2(0, -4), new Vector2[] { new(-43, -15), new(-34, -11), new(0, -9.6f), new(34, -11), new(46, -16), new(36, 2), new(28, 8), new(-26, 8), new(-35, 2) }, hull, line, 1.7f);
         v.Curve(-42, -13, 0, -5, 44, -14, Vg.Lighten(hull, 0.34f), 2);
         v.Curve(-38, -5, 0, 1.6f, 40, -6, Vg.Darken(hull, 0.28f), 1);
@@ -430,7 +408,6 @@ public static partial class ScenePainter
 
     private static void Sailboat(Ctx c, float x, float y, float s) => Sail(c, x, y + (MathF.Sin(c.T * 1.1f) * 1.2f), s);
 
-    /// <summary>Faro con franjas, balconcillo, linterna que gira y rocas.</summary>
     private static void Lighthouse(Ctx c, float x, float y, float s)
     {
         var v = Stand(c, x, y, s);
@@ -438,7 +415,6 @@ public static partial class ScenePainter
         var red = Vg.Col(222, 78, 72);
         var line = Ink(Vg.Col(190, 170, 170));
 
-        // Haz de luz.
         var a = MathF.Sin(c.T * 0.7f);
         if (c.Night > 0.1f)
         {
@@ -473,7 +449,6 @@ public static partial class ScenePainter
             v.Curve(-32 + (i * 11), 7, -28 + (i * 11), 4.6f + MathF.Sin((c.T * 2) + i), -22 + (i * 11), 7, Vg.Col(255, 255, 255, 210), 1.6f);
     }
 
-    /// <summary>Farolillo de cristal colgado de un cordón.</summary>
     private static void Lantern(Ctx c, float x, float y, uint col)
     {
         var sway = MathF.Sin((c.T * 1.3f) + (x * 0.7f)) * 0.06f;
@@ -493,7 +468,6 @@ public static partial class ScenePainter
         Shine(v, 0, 14, 4.2f, Vg.Lighten(col, 0.3f));
     }
 
-    /// <summary>Farola de hierro con basa, volutas y farol de cristal.</summary>
     private static void LampPost(Ctx c, float x, float y, float h)
     {
         var v = Stand(c, x, y);
@@ -564,7 +538,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Sombrilla de playa abierta, con su toalla.</summary>
     private static void Umbrella(Ctx c, float x, float y)
     {
         var v = Stand(c, x, y);
@@ -653,7 +626,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Tinaja de barro con cenefa.</summary>
     private static void Pot(Ctx c, float x, float y, uint col)
     {
         var v = Stand(c, x, y);
@@ -676,7 +648,6 @@ public static partial class ScenePainter
         v.Curve(-7, -23, -10, -19, -10, -14, Vg.Col(255, 255, 255, 130), 1.7f);
     }
 
-    /// <summary>Fuente de piedra con dos platos y chorros.</summary>
     private static void Fountain(Ctx c, float x, float y, float s, uint stone)
     {
         var v = Stand(c, x, y, s);
@@ -714,7 +685,6 @@ public static partial class ScenePainter
         }
     }
 
-    /// <summary>Puesto de mercado: mostrador de tablas, toldo a rayas con ondas, género a la vista y farolillo.</summary>
     private static void Stall(Ctx c, float x, float y, float w, uint wood, uint cloth, int kind)
     {
         var v = Stand(c, x, y);
@@ -727,7 +697,6 @@ public static partial class ScenePainter
         v.Rect(-h + 4, -80, h - 4, -28, Vg.WithAlpha(Vg.Darken(wood, 0.55f), 0.85f));
         Craft.Wood(v, -h + 4, -56, h - 4, -52.6f, Vg.Lighten(wood, 0.1f), 0.4f, false, 0.9f);
 
-        // Género: arriba y en el mostrador.
         for (var row = 0; row < 2; row++)
         {
             var yy = row == 0 ? -56.4f : -30.4f;
@@ -761,7 +730,6 @@ public static partial class ScenePainter
             }
         }
 
-        // Mostrador con faldón.
         Craft.Wood(v, -h, -31, h, -26, Vg.Lighten(wood, 0.16f), 1, false, 1.3f);
         var planks = Math.Max(3, (int)(w / 11));
         for (var i = 0; i < planks; i++)
@@ -769,7 +737,6 @@ public static partial class ScenePainter
         v.Fan(new Vector2(0, -20), new Vector2[] { new(-h * 0.5f, -26), new(h * 0.5f, -26), new(h * 0.36f, -16), new(0, -11), new(-h * 0.36f, -16) }, cloth, Ink(cloth), 1.1f);
         v.Star(0, -19.6f, 4.2f, trim);
 
-        // Toldo.
         var stripes = Math.Max(5, (int)(w / 11)) | 1;
         var d = (w + 12) / stripes;
         for (var i = 0; i < stripes; i++)
@@ -786,7 +753,6 @@ public static partial class ScenePainter
         Lantern(c, x, y - 64, Vg.Lighten(Warm, 0.1f));
     }
 
-    /// <summary>Colina de cactus y mesetas del desierto: roca por capas.</summary>
     private static void Mesa(Ctx c, float x, float y, float half, float h, uint rock)
     {
         var v = Stand(c, x, y);
@@ -805,7 +771,6 @@ public static partial class ScenePainter
         v.Curve(-half * 0.6f, -h, 0, (-h * 1.02f) - 1, half * 0.62f, -h * 1.02f, Vg.Lighten(rock, 0.4f), 2);
     }
 
-    /// <summary>Torre con cúpula de cebolla dorada y remate.</summary>
     private static void DomeTower(Ctx c, float x, float y, float half, float h, uint wall, uint dome)
     {
         var v = Stand(c, x, y);
@@ -832,7 +797,6 @@ public static partial class ScenePainter
         v.Arc(0, -h - (half * 2.1f) - 9, 3, 3, -0.6f, 3.8f, Craft.Gold, 1.6f);
     }
 
-    /// <summary>Banderines de tela con ondas, de lado a lado.</summary>
     private static void Bunting(Ctx c, float x0, float x1, float y, float sag)
     {
         var v = c.Vg;

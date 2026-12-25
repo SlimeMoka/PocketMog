@@ -3,29 +3,20 @@ using FFXIVClientStructs.FFXIV.Client.System.Framework;
 
 namespace PocketMog.Game;
 
-/// <summary>Qué hora siguen los fondos para el día y la noche.</summary>
 public enum DayCycle
 {
-    /// <summary>Hora de Eorzea del servidor (un día dura 70 minutos reales).</summary>
     Eorzea,
 
-    /// <summary>Hora real: la del servidor, pasada a tu zona horaria.</summary>
     Real,
     AlwaysDay,
     AlwaysDusk,
     AlwaysNight,
 }
 
-/// <summary>
-/// Relojes sincronizados con el servidor del juego: la hora de Eorzea y la hora real.
-/// Si el juego todavía no da la hora (pantalla de inicio), se calcula con el reloj del PC.
-/// </summary>
 public static unsafe class GameClock
 {
-    /// <summary>Segundos de Eorzea por segundo real (3600 / 175).</summary>
     public const double EorzeaRate = 3600.0 / 175.0;
 
-    /// <summary>Hora del servidor (UTC).</summary>
     public static DateTimeOffset ServerUtc
     {
         get
@@ -38,17 +29,14 @@ public static unsafe class GameClock
             }
             catch
             {
-                // Sin juego: reloj del PC.
             }
 
             return DateTimeOffset.UtcNow;
         }
     }
 
-    /// <summary>Hora real del servidor en tu zona horaria.</summary>
     public static DateTime RealNow => ServerUtc.ToLocalTime().DateTime;
 
-    /// <summary>Hora de Eorzea en horas (0-24, con decimales).</summary>
     public static double EorzeaHour
     {
         get
@@ -71,7 +59,6 @@ public static unsafe class GameClock
         }
     }
 
-    /// <summary>Hora (0-24) que deben seguir los fondos según el ajuste.</summary>
     public static float SceneHour(DayCycle cycle) => cycle switch
     {
         DayCycle.Real => (float)RealNow.TimeOfDay.TotalHours,

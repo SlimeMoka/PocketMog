@@ -4,10 +4,6 @@ using System.Linq;
 
 namespace PocketMog.Pet;
 
-/// <summary>
-/// Un movimiento de una criatura. <see cref="Power"/>: 1 es su ataque normal. <see cref="Windup"/>: lo prepara un turno antes
-/// y se ve venir, para que dé tiempo a cubrirse.
-/// </summary>
 public sealed record FoeMove(string Id, float Power, SkillArt Art)
 {
     public Affix? Affix { get; init; }
@@ -21,13 +17,10 @@ public sealed record FoeMove(string Id, float Power, SkillArt Art)
     public float Heal { get; init; }
 }
 
-/// <summary>Cómo es cada criatura en combate: aguante, fuerza, resistencias (1 = normal) y sus dos movimientos especiales.</summary>
 public sealed record FoeDef(string Id, float Hp, float Atk, float Armor, float Ward, Element[] Weak, Element[] Resist, string[] Moves);
 
-/// <summary>Un jefe: lo que hace, en orden, al principio y cuando le queda la mitad de la vida.</summary>
 public sealed record BossDef(string Id, int Floor, Element[] Weak, Element[] Resist, string[] First, string[] Rage);
 
-/// <summary>Un tramo de diez pisos, con su paisaje y su jefe.</summary>
 public sealed record TowerZone(string Id, int From, string[] Foes)
 {
     public int To => From + 9;
@@ -41,7 +34,6 @@ public static class TowerFoes
     {
         new("hit", 1, SkillArt.Slash),
 
-        // Comunes.
         new("sting", 0.75f, SkillArt.Arrow) { Affix = On(Ailment.Poison, 3, 0.25f, 0.8f) },
         new("spores", 0.55f, SkillArt.Smoke) { Affix = On(Ailment.Blind, 2, 0.3f, 0.7f) },
         new("roar", 0, SkillArt.Rage) { Affix = On(Ailment.Might, 3, 0.25f) },
@@ -57,7 +49,6 @@ public static class TowerFoes
         new("sap", 0, SkillArt.Heal) { Heal = 0.14f },
         new("boom", 2.2f, SkillArt.Flare) { Windup = true },
 
-        // De los jefes.
         new("ivy_slam", 1.15f, SkillArt.Smash),
         new("ivy_roots", 0.7f, SkillArt.Stone) { Affix = On(Ailment.Weak, 2, 0.2f) },
         new("ivy_quake", 2.1f, SkillArt.Stone) { Windup = true },
@@ -163,7 +154,6 @@ public static class TowerFoes
 
     public static BossDef? BossAt(int floor) => Bosses.FirstOrDefault(b => b.Floor == floor);
 
-    /// <summary>Los diez tramos, de abajo arriba, con las criaturas que viven en cada uno.</summary>
     public static readonly TowerZone[] Zones =
     {
         new("ivy", 1, new[] { "slime", "bunny", "ladybug", "snail", "bee" }),

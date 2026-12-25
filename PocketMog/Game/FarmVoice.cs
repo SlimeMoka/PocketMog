@@ -3,13 +3,8 @@ using System.Collections.Generic;
 
 namespace PocketMog.Game;
 
-/// <summary>
-/// Las voces de la granja, sintetizadas como la voz «kupo» (sin archivos de sonido): cada animal tiene la suya,
-/// el perro ladra o lloriquea contento y el tractor tose, arranca, traquetea, pita y se apaga.
-/// </summary>
 public static class FarmVoice
 {
-    /// <summary>Todo lo que sabe sonar.</summary>
     public static readonly string[] All =
     {
         "dodo", "karakul", "aurochs", "boar", "chocobo", "alpaca", "korpokkur",
@@ -21,7 +16,6 @@ public static class FarmVoice
 
     private const int Rate = KupoVoice.Rate;
 
-    /// <summary>La forma de la boca: dónde están sus tres resonancias, en Hz, y cuánto suena cada una.</summary>
     private readonly record struct Mouth(float A, float B, float C, float GainB = 0.6f, float GainC = 0.3f);
 
     private static readonly Mouth Hum = new(240, 900, 2200, 0.1f, 0.03f);
@@ -31,7 +25,6 @@ public static class FarmVoice
     private static readonly Mouth Eh = new(560, 1850, 2600, 0.75f, 0.45f);
     private static readonly Mouth Snout = new(620, 1450, 2900, 0.9f, 0.5f);
 
-    /// <summary>Un golpe de voz: tono al empezar, en medio y al acabar, boca de salida y de llegada, y cuánto aire, temblor y ronquera lleva.</summary>
     private sealed record Call(float Len, float Gap, float From, float Mid, float To, Mouth Open, Mouth Close)
     {
         public float Loud { get; init; } = 1;
@@ -43,13 +36,11 @@ public static class FarmVoice
         public float Attack { get; init; } = 0.02f;
         public float Release { get; init; } = 0.08f;
 
-        /// <summary>Qué parte del golpe tarda la boca en abrirse.</summary>
         public float Bite { get; init; } = 0.5f;
     }
 
     private static Call[] Calls(string id, Random rng) => id switch
     {
-        // Cloqueo grave y un «¡cooo!» final.
         "dodo" => new[]
         {
             new Call(0.09f, 0.07f, 330, 300, 230, Oh, Oo) { Air = 0.1f, Attack = 0.006f, Release = 0.04f },
@@ -58,13 +49,10 @@ public static class FarmVoice
             new Call(0.42f, 0, 300, 470, 350, Oo, Oh) { Air = 0.06f, Rough = 0.18f },
         },
 
-        // «Beeee», con su temblor.
         "karakul" => new[] { new Call(0.78f, 0, 300, 335, 285, Hum, Eh) { Shake = 0.55f, ShakeHz = 7.6f, Air = 0.05f, Bite = 0.12f, Release = 0.16f } },
 
-        // «Muuuu», largo y de pecho.
         "aurochs" => new[] { new Call(1.25f, 0, 104, 142, 92, Hum, Oh) { Air = 0.05f, Rough = 0.12f, RoughHz = 24, Bite = 0.34f, Attack = 0.07f, Release = 0.28f } },
 
-        // Dos gruñidos con el hocico y un chillidito.
         "boar" => new[]
         {
             new Call(0.17f, 0.08f, 118, 138, 104, Snout, Oh) { Air = 0.5f, Rough = 0.75f, RoughHz = 38 },
@@ -72,21 +60,18 @@ public static class FarmVoice
             new Call(0.2f, 0, 420, 690, 480, Eh, Eh) { Air = 0.12f, Rough = 0.25f, Loud = 0.6f },
         },
 
-        // Un pío grandullón que sube y se queda arriba.
         "chocobo" => new[]
         {
             new Call(0.15f, 0.07f, 560, 760, 820, Oo, Eh) { Air = 0.06f, Attack = 0.01f, Release = 0.05f, Loud = 0.8f },
             new Call(0.42f, 0, 600, 980, 740, Oo, Eh) { Air = 0.06f, Attack = 0.012f, Release = 0.16f, Shake = 0.14f, ShakeHz = 13, Bite = 0.3f },
         },
 
-        // Un «mmm» curioso, que acaba en pregunta.
         "alpaca" => new[]
         {
             new Call(0.5f, 0.05f, 236, 214, 250, Hum, Oo) { Shake = 0.12f, ShakeHz = 6, Attack = 0.06f, Release = 0.1f, Bite = 1 },
             new Call(0.34f, 0, 250, 300, 400, Hum, Oo) { Shake = 0.1f, ShakeHz = 6, Attack = 0.04f, Release = 0.12f, Bite = 1, Loud = 0.85f },
         },
 
-        // Vocecita de brote: tres saltitos.
         "korpokkur" => new[]
         {
             new Call(0.1f, 0.05f, 880, 1040, 980, Oo, Eh) { Attack = 0.008f, Release = 0.04f },
@@ -97,10 +82,8 @@ public static class FarmVoice
             ? new[] { Woof(0.2f, 0, 1) }
             : new[] { Woof(0.15f, 0.11f, 1), Woof(0.17f, 0, 1.06f) },
 
-        // Un lloriqueo de contento y un ladrido.
         "dog_happy" => new[] { new Call(0.24f, 0.05f, 620, 900, 700, Hum, Oo) { Air = 0.05f, Loud = 0.5f, Bite = 1, Attack = 0.04f }, Woof(0.14f, 0.09f, 1.1f), Woof(0.16f, 0, 1.16f) },
 
-        // Lo que dicen bajito mientras se les acaricia: cada uno, su ronroneo.
         "pet_dodo" => new[]
         {
             new Call(0.2f, 0.06f, 250, 285, 240, Oo, Oo) { Air = 0.08f, Shake = 0.5f, ShakeHz = 22, Attack = 0.03f },
@@ -133,7 +116,6 @@ public static class FarmVoice
 
     private static Call Woof(float len, float gap, float k) => new(len, gap, 250 * k, 430 * k, 210 * k, Ah, Oo) { Air = 0.3f, Rough = 0.35f, RoughHz = 55, Attack = 0.006f, Release = 0.07f, Bite = 1 };
 
-    /// <summary>El WAV de una de las voces. Cada vez sale con una pizca de diferencia.</summary>
     public static byte[] Render(string id, float volume, Random rng)
     {
         var samples = new List<float>();
@@ -153,7 +135,6 @@ public static class FarmVoice
         for (var i = 0; i < tail; i++)
             samples.Add(0);
 
-        // Un rebote muy corto, de sitio abierto.
         var wav = samples.ToArray();
         var delay = (int)(0.061f * Rate);
         for (var i = delay; i < wav.Length; i++)
@@ -189,7 +170,6 @@ public static class FarmVoice
                 var open = Smooth(Math.Clamp(p / Math.Max(0.02f, c.Bite), 0, 1));
                 if (j % 64 == 0)
                 {
-                    // Cuánto deja pasar la boca de cada armónico.
                     n = Math.Clamp((int)(6500 / hz), 1, gains.Length);
                     for (var h = 0; h < n; h++)
                     {
@@ -205,7 +185,6 @@ public static class FarmVoice
                 for (var h = 0; h < n; h++)
                     s += gains[h] * Wave.Sin((float)(phase / MathF.Tau % 1) * (h + 1));
 
-                // El aire, pasado por la misma boca.
                 var g = MathF.Min(0.9f, MathF.Tau * Mix(c.Open.B, c.Close.B, open) / Rate);
                 low += g * band;
                 band += g * (Noise(rng) - low - (0.7f * band));
@@ -228,9 +207,6 @@ public static class FarmVoice
         return 1 / (1 + (d * d));
     }
 
-    // ---------------- La paja y el cepillo ----------------
-
-    /// <summary>La paja: un golpe blando y cientos de briznas que crujen. Al caer desde fuera suena más hondo; al salir, solo el roce.</summary>
     private static void Hay(string id, List<float> s, Random rng)
     {
         var (thump, crunch, len) = id switch { "hay_in" => (1f, 1f, 0.5f), "hay_out" => (0f, 0.75f, 0.3f), _ => (0.7f, 0.85f, 0.38f) };
@@ -245,7 +221,6 @@ public static class FarmVoice
             }
         }
 
-        // El roce de fondo.
         var (low, high) = (0f, 0f);
         for (var j = 0; j < (int)(len * Rate); j++)
         {
@@ -256,7 +231,6 @@ public static class FarmVoice
             Put(s, j, (low - high) * crunch * 0.34f * Math.Min(1, p * 12) * MathF.Pow(1 - p, 1.8f));
         }
 
-        // Y las briznas, muchas al principio y cada vez menos.
         for (var i = 0; i < (int)(170 * crunch); i++)
         {
             var at = MathF.Pow((float)rng.NextDouble(), 1.9f) * len;
@@ -264,7 +238,6 @@ public static class FarmVoice
         }
     }
 
-    /// <summary>Tres abejas que pasan zumbando, cada una con su tono, y el «plop» de la miel al caer en el tarro.</summary>
     private static void Bees(List<float> s, Random rng)
     {
         for (var b = 0; b < 3; b++)
@@ -278,7 +251,6 @@ public static class FarmVoice
                 phase += f / Rate;
                 phase -= MathF.Floor(phase);
 
-                // Diente de sierra suavizado, con el batir de las alas.
                 var saw = (Wave.Sin(phase) + (0.55f * Wave.Sin(phase * 2)) + (0.4f * Wave.Sin(phase * 3)) + (0.26f * Wave.Sin(phase * 4)) + (0.16f * Wave.Sin(phase * 6)));
                 Put(s, (int)(at * Rate) + j, 0.24f * saw * MathF.Sin(MathF.PI * p) * (0.78f + (0.22f * MathF.Sin(j / (float)Rate * MathF.Tau * 26))));
             }
@@ -310,7 +282,6 @@ public static class FarmVoice
         }
     }
 
-    /// <summary>Una pasada de cepillo, ida y vuelta: cada pelaje suena a lo suyo (tono del roce, cuánto dura y lo áspero que es).</summary>
     private static void Stroke(string kind, List<float> s, Random rng)
     {
         var (hz, len, comb, force) = kind switch
@@ -335,21 +306,17 @@ public static class FarmVoice
                 low += g * band;
                 band += g * (Noise(rng) - low - (0.75f * band));
 
-                // Las púas, una detrás de otra.
                 var teeth = 1 - (force * 0.7f * (0.5f + (0.5f * MathF.Sin(j / (float)Rate * MathF.Tau * comb))));
                 Put(s, start + j, band * teeth * MathF.Sin(MathF.PI * MathF.Pow(p, 0.7f)) * (way == 0 ? 1 : 0.7f));
             }
         }
     }
 
-    // ---------------- El tractor ----------------
-
     private static void Engine(string id, List<float> s, Random rng)
     {
         switch (id)
         {
             case "tractor_cough":
-                // La manivela da vueltas, tose tres veces y se rinde.
                 Clank(s, 0, 0.5f);
                 Clank(s, 0.13f, 0.5f);
                 Putt(s, 0.28f, 1, 62, rng);
@@ -359,7 +326,6 @@ public static class FarmVoice
                 break;
             case "tractor_start":
             {
-                // Tose, coge ritmo, acelera y se queda ronroneando.
                 Clank(s, 0, 0.45f);
                 var at = 0.14f;
                 for (var i = 0; i < 26; i++)
@@ -404,7 +370,6 @@ public static class FarmVoice
         s[at] += v;
     }
 
-    /// <summary>Una explosión del motor: un golpe grave que cae, con su soplido por el escape.</summary>
     private static void Putt(List<float> s, float at, float force, float hz, Random rng)
     {
         var start = (int)((at + ((float)rng.NextDouble() * 0.006f)) * Rate);
@@ -443,7 +408,6 @@ public static class FarmVoice
         }
     }
 
-    /// <summary>La bocina: dos notas a la vez, algo nasales.</summary>
     private static void Horn(List<float> s, float at, float len)
     {
         var start = (int)(at * Rate);

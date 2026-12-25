@@ -10,10 +10,8 @@ using static PocketMog.UI.UiKit;
 
 namespace PocketMog.UI;
 
-/// <summary>El puesto del Bazar Kupo dentro del pueblo: la tienda a la derecha y quien vende, que habla, aconseja y da las gracias.</summary>
 public sealed partial class MainWindow
 {
-    /// <summary>El género del puesto, en el orden de los apartados de la tienda.</summary>
     private static readonly string[] Wares = { "home", "garden", "food", "toys", "adventure", "tackle", "paissa" };
 
     private int stampsSpent = -1;
@@ -22,7 +20,6 @@ public sealed partial class MainWindow
 
     private void BazaarPanel()
     {
-        // Si se acaba de pagar algo, lo agradece en voz alta.
         var spent = Sim.Profile.StampsSpent;
         if (stampsSpent >= 0 && spent > stampsSpent)
             Village.Welcome(TownMap.Stallkeeper, Loc.T("town.bz.thanks." + townRng.Next(TownText.VendorThanks), Sim.Pet.Name));
@@ -32,7 +29,6 @@ public sealed partial class MainWindow
         DrawStampShop();
     }
 
-    /// <summary>Se ha acercado a una parte del puesto: se abre su apartado y quien vende dice qué hay.</summary>
     private void LookAtWares(string id)
     {
         var k = Array.IndexOf(Wares, id);
@@ -72,7 +68,6 @@ public sealed partial class MainWindow
         });
     }
 
-    /// <summary>Aconseja algo que aún no se tenga, mejor si ya alcanzan los sellos, y deja abierto su apartado.</summary>
     private string Advice()
     {
         var kinds = new[] { ItemKind.Furniture, ItemKind.GardenDecor, ItemKind.Food, ItemKind.Toy };

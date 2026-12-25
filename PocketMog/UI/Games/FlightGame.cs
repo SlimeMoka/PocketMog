@@ -6,10 +6,6 @@ using PocketMog.Pet;
 
 namespace PocketMog.UI.Games;
 
-/// <summary>
-/// Vuelo entre las rocas flotantes hasta la meta. Cada clic es un aleteo y, si se mantiene, planea. Hay corrientes de viento,
-/// estrellas (cinco dan una burbuja que aguanta un golpe) y el cielo pasa del día al atardecer y a la tormenta.
-/// </summary>
 internal sealed class FlightGame : SoloGame
 {
     private const float Top = 34, Floor = 312, Body = 12, Gravity = 561, Flap = 205, Glide = 92;
@@ -61,7 +57,6 @@ internal sealed class FlightGame : SoloGame
         public bool Taken;
     }
 
-    /// <summary>Corriente de aire: empuja hacia arriba o hacia abajo mientras se está dentro.</summary>
     private sealed class Wind
     {
         public float X;
@@ -79,7 +74,6 @@ internal sealed class FlightGame : SoloGame
 
     private float MogX => Math.Clamp(W * 0.24f, 84, 140);
 
-    /// <summary>Por dónde va el viaje, de 0 (salida) a 1 (meta).</summary>
     private float Trip => Math.Clamp(passed / (float)Goal, 0, 1);
 
     public override string Hint => T(bubble ? "flight2.hint_bubble" : "flight2.hint", Goal);
@@ -99,7 +93,6 @@ internal sealed class FlightGame : SoloGame
             Fx.Burst(BitShape.Feather, new Vector2(MogX - 10, y - 6), 1, 30, Vg.Col(255, 255, 255), 2.6f, 60, 0.9f);
         }
 
-        // Los globos de viento empujan; planeando se nota más.
         var push = 0f;
         foreach (var w in winds)
         {
@@ -143,7 +136,6 @@ internal sealed class FlightGame : SoloGame
         var moves = H.Hard ? made > 4 && H.Chance(0.55) : !H.Easy && made > 10 && H.Chance(0.3);
         gates.Add(new Gate { X = x, Mid = mid, Swing = moves ? 26 : 0, Phase = H.Dice(0, 6), Seed = made });
 
-        // Entre roca y roca, estrellas o viento.
         var between = x + (every / 2);
         if (H.Chance(0.62))
         {
@@ -211,7 +203,6 @@ internal sealed class FlightGame : SoloGame
             passed++;
             H.Sound(SoundCue.Coin);
 
-            // Pasar rozando tiene mérito.
             if (Math.Min(y - Body - (mid - (Gap / 2)), mid + (Gap / 2) - y - Body) < 7)
                 Fx.Say(new Vector2(MogX + 26, y - 28), T("flight2.close"), Vg.Col(255, 214, 140), 1, 0.8f);
         }
@@ -226,7 +217,6 @@ internal sealed class FlightGame : SoloGame
         Fx.Shake(0.4f, 6);
         if (bubble)
         {
-            // La burbuja se rompe, lo devuelve al centro y da un momento para recolocarse.
             bubble = false;
             saved = true;
             safe = 1.6f;
@@ -297,8 +287,6 @@ internal sealed class FlightGame : SoloGame
             parts.Add(new HudPart(v => GameArt.Bubble(v, 11, clock), string.Empty));
     }
 
-    // ---------------- Dibujo ----------------
-
     public override void Draw(Vg v, float t)
     {
         Sky(v, t);
@@ -333,7 +321,6 @@ internal sealed class FlightGame : SoloGame
             v.Rect(-GameArt.Spare, -GameArt.Spare, W + GameArt.Spare, 342, Vg.Col(236, 240, 255, (int)(90 * flash)));
     }
 
-    /// <summary>Tres cielos (día, atardecer y tormenta) que se funden según avanza el viaje.</summary>
     private void Sky(Vg v, float t)
     {
         var k = Trip * 2;
@@ -345,7 +332,6 @@ internal sealed class FlightGame : SoloGame
         GameArt.Grad(v, -sp, -sp, W + sp, 170, top, mid);
         GameArt.Grad(v, -sp, 170, W + sp, 342, mid, low);
 
-        // Estrellas y luna cuando anochece.
         var night = Math.Clamp((Trip - 0.55f) * 3, 0, 1);
         for (var i = 0; i < 34 && night > 0; i++)
         {
@@ -353,7 +339,6 @@ internal sealed class FlightGame : SoloGame
             v.Circle(i * 71 % 620 / 620f * W, 14 + (i * 47 % 150), 0.7f + (i % 3 * 0.35f), Vg.Col(255, 250, 226, (int)(210 * night * tw)));
         }
 
-        // El sol baja y sale la luna.
         var sunY = 62 + (Trip * 360);
         if (sunY < 360)
         {
@@ -370,7 +355,6 @@ internal sealed class FlightGame : SoloGame
             v.Circle((W * 0.72f) - 7, my + 6, 3, Vg.Col(222, 212, 186, (int)(220 * night)));
         }
 
-        // Montañas flotantes a lo lejos, a distintas velocidades.
         for (var layer = 0; layer < 2; layer++)
         {
             var shift = traveled * (0.08f + (layer * 0.1f));
@@ -384,7 +368,6 @@ internal sealed class FlightGame : SoloGame
             }
         }
 
-        // Nubes que pasan.
         var light = Three(Vg.Col(255, 255, 255), Vg.Col(255, 222, 206), Vg.Col(116, 116, 158));
         var shade = Three(Vg.Col(206, 226, 242), Vg.Col(232, 164, 164), Vg.Col(76, 76, 122));
         for (var i = 0; i < 6; i++)
@@ -395,7 +378,6 @@ internal sealed class FlightGame : SoloGame
             GameArt.Cloud(v, x, 46 + (i * 61 % 150), 0.62f + (i % 3 * 0.2f), Vg.WithAlpha(light, 0.9f), Vg.WithAlpha(shade, 0.9f), 0);
         }
 
-        // Mar de nubes abajo.
         for (var layer = 0; layer < 2; layer++)
         {
             var shift = traveled * (0.35f + (layer * 0.25f));
@@ -409,7 +391,6 @@ internal sealed class FlightGame : SoloGame
             }
         }
 
-        // Lluvia fina en la tormenta.
         var rain = Math.Clamp((Trip - 0.74f) * 5, 0, 1);
         for (var i = 0; i < 40 && rain > 0; i++)
         {
@@ -434,7 +415,6 @@ internal sealed class FlightGame : SoloGame
         }
     }
 
-    /// <summary>Roca de arriba y de abajo, con vetas, musgo y cristales; las que se mueven llevan una runa que brilla.</summary>
     private void Rocks(Vg v, Gate g, float t)
     {
         var mid = MidOf(g);
@@ -456,7 +436,6 @@ internal sealed class FlightGame : SoloGame
                 pts.Add(new Vector2(g.X - (i == 0 ? 19 : Wide(i + 9)), edge + (d * ((i * 26) + 7))));
             v.Fan(new Vector2(g.X, edge + (d * 40)), pts.ToArray(), Vg.Darken(stone, 0.12f), line, 2);
 
-            // Cara iluminada, grietas y vetas.
             for (var i = 0; i < rows - 1; i++)
             {
                 var (y0, y1) = (edge + (d * ((i * 26) + 9)), edge + (d * ((i * 26) + 33)));
@@ -468,7 +447,6 @@ internal sealed class FlightGame : SoloGame
                 v.Curve(g.X + 7, y0 + (d * 4), g.X + 13, y0 + (d * 12), g.X + 6, y0 + (d * 20), Vg.WithAlpha(line, 0.4f), 1.1f);
             }
 
-            // Cristales en la punta.
             foreach (var (cx, h, w) in new[] { (-10f, 12f, 4f), (0f, 17f, 5f), (10f, 11f, 4f) })
             {
                 var at = new Vector2(g.X + cx, edge + (d * 6));
@@ -476,7 +454,6 @@ internal sealed class FlightGame : SoloGame
                 v.Line(at.X - (w * 0.3f), at.Y - (d * 1), at.X - (w * 0.3f), at.Y - (d * h * 0.42f), Vg.Lighten(gem, 0.6f), 1.2f);
             }
 
-            // Musgo que cuelga o que crece.
             var moss = Vg.Mix(Vg.Col(120, 176, 104), Vg.Col(74, 108, 112), dusk);
             for (var i = -2; i <= 2; i++)
             {
@@ -498,7 +475,6 @@ internal sealed class FlightGame : SoloGame
         }
     }
 
-    /// <summary>La corriente: cintas de aire que suben o bajan, con flechitas.</summary>
     private static void Gust(Vg v, Wind w, float t)
     {
         var col = w.Dir < 0 ? Vg.Col(200, 246, 255) : Vg.Col(255, 226, 206);
@@ -518,7 +494,6 @@ internal sealed class FlightGame : SoloGame
 
     private void Flyer(Vg v, float t)
     {
-        // Parpadea mientras no le pueden dar.
         if (safe > 0 && (int)(safe * 12) % 2 == 0)
             return;
         var p = MogPose.Neutral;
@@ -541,7 +516,6 @@ internal sealed class FlightGame : SoloGame
         }
         else if (gliding)
         {
-            // Planea con los brazos en cruz y las alas quietas.
             p.HandL = new Vector2(-34, -40 + (MathF.Sin(t * 9) * 2));
             p.HandR = new Vector2(34, -40 - (MathF.Sin(t * 9) * 2));
             p.Wing = -0.55f + (MathF.Sin(t * 14) * 0.08f);
@@ -566,7 +540,6 @@ internal sealed class FlightGame : SoloGame
             GameArt.Bubble(v.At(new Vector2(MogX, y - 3)), 31, t);
     }
 
-    /// <summary>Nubes rápidas por delante, para dar velocidad.</summary>
     private void Near(Vg v, float t)
     {
         var col = Vg.Mix(Vg.Col(255, 255, 255), Vg.Col(120, 118, 160), Trip);
@@ -590,7 +563,6 @@ internal sealed class FlightGame : SoloGame
         if (back)
             return;
 
-        // Pancarta de cuadros con pompón.
         for (var i = 0; i < 4; i++)
         {
             for (var j = 0; j < 2; j++)
