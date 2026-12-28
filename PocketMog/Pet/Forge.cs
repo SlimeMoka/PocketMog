@@ -20,7 +20,7 @@ public static class ForgeCatalog
 
     public static ForgeCost TemperCost(GearItem g)
     {
-        var c = TemperCosts[Math.Clamp(g.Temper, 0, MaxTemper - 1)];
+        var c = TemperCosts[Limit.Clamp(g.Temper, 0, MaxTemper - 1)];
         return new ForgeCost((int)(c.Nuts * RarityMult(g.Rarity)), c.Shards);
     }
 
@@ -32,7 +32,7 @@ public static class ForgeCatalog
 
     private static float RarityMult(Rarity r) => r switch { Rarity.Epic => 1.5f, Rarity.Rare => 1.2f, _ => 1f };
 
-    public static int Melt(GearItem g) => (g.Rarity switch { Rarity.Epic => 8, Rarity.Rare => 3, _ => 1 }) + (TemperCosts.Take(Math.Clamp(g.Temper, 0, MaxTemper)).Sum(c => c.Shards) / 2);
+    public static int Melt(GearItem g) => (g.Rarity switch { Rarity.Epic => 8, Rarity.Rare => 3, _ => 1 }) + (TemperCosts.Take(Limit.Clamp(g.Temper, 0, MaxTemper)).Sum(c => c.Shards) / 2);
 
     public static void Apply(GearItem g)
     {

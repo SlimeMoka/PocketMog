@@ -146,7 +146,7 @@ public static class FarmCatalog
 
     public static TractorJob? Job(string part, int level) => level < MaxPart ? Jobs[part][level] : null;
 
-    public static float EnergyFor(int engine) => EngineEnergy[Math.Clamp(engine, 0, MaxPart)];
+    public static float EnergyFor(int engine) => EngineEnergy[Limit.Clamp(engine, 0, MaxPart)];
 
     public static int LevelFor(int xp) => LevelXp.Count(x => xp >= x);
 
@@ -195,6 +195,9 @@ public sealed class FarmAnimal
 
 public sealed class FarmData
 {
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; set; }
+
     public bool Open { get; set; }
 
     public int Xp { get; set; }

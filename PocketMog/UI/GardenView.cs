@@ -617,7 +617,7 @@ public sealed partial class GardenView : IDisposable
 
         var edge = mouse.X - cam;
         if (mouse.X > -5000 && (edge < 34 || edge > width - 34))
-            look = Math.Clamp(cam + (edge < 34 ? -60 : 60), -Side, Side);
+            look = Limit.Clamp(cam + (edge < 34 ? -60 : 60), -Side, Side);
     }
 
     private static Vg At(Vg v, float x, float y, float scale)

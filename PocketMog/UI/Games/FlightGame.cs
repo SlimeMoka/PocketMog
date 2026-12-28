@@ -132,7 +132,7 @@ internal sealed class FlightGame : SoloGame
 
         var half = Gap / 2;
         var last = gates.Count > 0 ? gates[^1].Mid : 165;
-        var mid = Math.Clamp(last + H.Dice(-105, 105), 48 + half, 296 - half);
+        var mid = Limit.Clamp(last + H.Dice(-105, 105), 48 + half, 296 - half);
         var moves = H.Hard ? made > 4 && H.Chance(0.55) : !H.Easy && made > 10 && H.Chance(0.3);
         gates.Add(new Gate { X = x, Mid = mid, Swing = moves ? 26 : 0, Phase = H.Dice(0, 6), Seed = made });
 

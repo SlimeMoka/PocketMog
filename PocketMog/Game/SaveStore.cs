@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using Dalamud.Plugin.Services;
 using PocketMog.Pet;
@@ -70,10 +71,15 @@ public sealed class SaveStore
 
         if (TryRead(path, out var data))
         {
+            data = FillFromCopies(character, path, data);
+
             try
             {
                 if (data.Pet.Created)
+                {
                     File.Copy(path, path + ".backup", overwrite: true);
+                    Keep(character);
+                }
             }
             catch (Exception ex)
             {
@@ -115,6 +121,71 @@ public sealed class SaveStore
         catch (Exception ex)
         {
             log.Error(ex, "No se pudo guardar el moogle");
+        }
+    }
+
+    private const int KeptCopies = 8;
+    private static readonly TimeSpan KeepEvery = TimeSpan.FromHours(1);
+
+    public void Keep(ulong character)
+    {
+        if (character == 0 || character == unreadableCharacter)
+            return;
+        try
+        {
+            var path = PathFor(character);
+            if (!File.Exists(path))
+                return;
+            var auto = Prefix(character) + ".saved-auto-";
+            var copies = Directory.GetFiles(directory, auto + "*.json").OrderByDescending(File.GetLastWriteTimeUtc).ToList();
+            if (copies.Count > 0 && File.GetLastWriteTimeUtc(path) - File.GetLastWriteTimeUtc(copies[0]) < KeepEvery)
+                return;
+            File.Copy(path, Path.Combine(directory, auto + Stamp() + ".json"), overwrite: false);
+            foreach (var old in copies.Skip(KeptCopies - 1))
+                File.Delete(old);
+        }
+        catch (Exception ex)
+        {
+            log.Warning(ex, "No se pudo guardar la copia con fecha");
+        }
+    }
+
+    private SaveData FillFromCopies(ulong character, string path, SaveData data)
+    {
+        try
+        {
+            if (!data.Pet.Created || JsonNode.Parse(File.ReadAllText(path)) is not JsonObject root || root["Profile"] is not JsonObject profile)
+                return data;
+            var missing = typeof(ProfileData).GetProperties().Select(p => p.Name).Where(n => n != nameof(ProfileData.Unknown) && !profile.ContainsKey(n)).ToList();
+            if (missing.Count == 0)
+                return data;
+            var found = false;
+            foreach (var copy in Backups(character).Where(b => b.Created))
+            {
+                if (JsonNode.Parse(File.ReadAllText(copy.Path))?["Profile"] is not JsonObject from
+                    || !TryRead(copy.Path, out var old, quiet: true) || old.Profile.NutsEarned > data.Profile.NutsEarned)
+                    continue;
+                foreach (var name in missing.Where(from.ContainsKey).ToList())
+                {
+                    profile[name] = from[name]?.DeepClone();
+                    missing.Remove(name);
+                    found = true;
+                }
+
+                if (missing.Count == 0)
+                    break;
+            }
+
+            if (!found || root.Deserialize<SaveData>(JsonOptions) is not { } whole)
+                return data;
+            Write(path, whole);
+            log.Information("Pocket Mog: lo que faltaba en la partida ha vuelto de una copia");
+            return whole;
+        }
+        catch (Exception ex)
+        {
+            log.Warning(ex, "No se pudo completar la partida con las copias");
+            return data;
         }
     }
 

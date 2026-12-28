@@ -73,6 +73,9 @@ public enum Personality
 
 public sealed class PetData
 {
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; set; }
+
     public string Name { get; set; } = "Mog";
 
     public bool Created { get; set; }
@@ -170,6 +173,9 @@ public sealed class PetData
 
 public sealed class ProfileData
 {
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; set; }
+
     public int Nuts { get; set; } = 100;
 
     public long NutsEarned { get; set; }
@@ -319,6 +325,9 @@ public sealed class ProfileData
 
 public sealed class SaveData
 {
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; set; }
+
     public int Version { get; set; } = 1;
 
     public PetData Pet { get; set; } = new();

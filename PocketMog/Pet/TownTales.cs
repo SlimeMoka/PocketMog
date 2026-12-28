@@ -143,7 +143,7 @@ public static class TaleCatalog
 
     public static IEnumerable<string> All => Tales.Keys;
 
-    public static ChapterDef Chapter(string tale, int chapter) => Tales[tale][Math.Clamp(chapter, 1, Tales[tale].Length) - 1];
+    public static ChapterDef Chapter(string tale, int chapter) => Tales[tale][Limit.Clamp(chapter, 1, Tales[tale].Length) - 1];
 
     public static int[] Tune(string tale) => tale == "momimo" ? new[] { 0, 2, 4, 7, 5 } : new[] { 4, 4, 2, 5, 0, 7 };
 }

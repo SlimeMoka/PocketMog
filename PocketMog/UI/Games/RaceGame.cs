@@ -186,8 +186,8 @@ internal sealed class RaceGame : SoloGame
             return;
         if (input.Inside)
         {
-            var y = Math.Clamp(input.Mouse.Y + 10, LaneY(0) - 8, LaneY(3) + 6);
-            k.Y += Math.Clamp(y - k.Y, -190 * dt, 190 * dt) * (k.Air >= 0 ? 0.4f : 1);
+            var y = Limit.Clamp(input.Mouse.Y + 10, LaneY(0) - 8, LaneY(3) + 6);
+            k.Y += Limit.Clamp(y - k.Y, -190 * dt, 190 * dt) * (k.Air >= 0 ? 0.4f : 1);
         }
 
         k.Boosting = (input.Held || input.SpaceHeld) && k.Turbo > 0 && k.Stun <= 0 && k.Mud <= 0;
@@ -197,7 +197,7 @@ internal sealed class RaceGame : SoloGame
     private void Think(Kart k, float dt)
     {
         k.Think -= dt;
-        k.Y += Math.Clamp(LaneY(k.Lane) - k.Y, -120 * dt, 120 * dt) * (k.Air >= 0 ? 0.3f : 1);
+        k.Y += Limit.Clamp(LaneY(k.Lane) - k.Y, -120 * dt, 120 * dt) * (k.Air >= 0 ? 0.3f : 1);
         if (k.Think > 0)
             return;
         k.Think = H.Dice(0.22f, 0.4f);
@@ -225,7 +225,7 @@ internal sealed class RaceGame : SoloGame
         }
 
         if (!H.Chance(H.By(0.34, 0.2, 0.1)))
-            k.Lane = Math.Clamp(best, k.Lane - 1, k.Lane + 1);
+            k.Lane = Limit.Clamp(best, k.Lane - 1, k.Lane + 1);
         k.Boosting = k.Turbo > (k.Boosting ? 0.05f : 0.55f) && H.Chance(H.By(0.35, 0.55, 0.8));
     }
 
@@ -346,9 +346,9 @@ internal sealed class RaceGame : SoloGame
 
                 var side = a.Y <= b.Y ? -1 : 1;
                 if (a.Me)
-                    b.Y = Math.Clamp(b.Y - (side * 26 * dt), LaneY(0) - 6, LaneY(3) + 6);
+                    b.Y = Limit.Clamp(b.Y - (side * 26 * dt), LaneY(0) - 6, LaneY(3) + 6);
                 else
-                    a.Y = Math.Clamp(a.Y + (side * 26 * dt), LaneY(0) - 6, LaneY(3) + 6);
+                    a.Y = Limit.Clamp(a.Y + (side * 26 * dt), LaneY(0) - 6, LaneY(3) + 6);
             }
         }
     }

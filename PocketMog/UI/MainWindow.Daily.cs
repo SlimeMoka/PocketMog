@@ -225,7 +225,7 @@ public sealed partial class MainWindow
             return;
         }
 
-        var kind = kinds[Math.Clamp(bazaarKind, 0, kinds.Length - 1)];
+        var kind = kinds[Limit.Clamp(bazaarKind, 0, kinds.Length - 1)];
         var items = Catalog.ById.Values.Where(i => i.Special && i.Kind == kind).OrderBy(i => i.StampPrice).ToList();
 
         var look = Service.Look();

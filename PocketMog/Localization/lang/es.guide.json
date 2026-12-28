@@ -71,7 +71,7 @@
     "guide.party.body": "Si alguien de tu party también tiene Pocket Mog, podéis sincronizaros con el botón de amigos de la cabecera.\n- Solo se sincroniza si los dos pulsáis Sincronizar; nunca es automático.\n- Los mensajes van por privado y el plugin los oculta: quien no lo tiene no ve nada.\n- Vuestros moogles se visitan en casa, charlan y juegan entre ellos.\n- En esta versión el tenis y el ahorcado se juegan solo contra bots, cada uno con su moogle inventado.",
 
     "guide.commands.title": "Comandos",
-    "guide.commands.body": "- /pmog: abre o cierra la ventana grande.\n- /pmog mini: enseña u oculta la ventana pequeña.\n- /pmog config: abre los ajustes.\n- /pmog guia: abre esta guía.\n- /pmog novedades: abre las novedades de las últimas versiones.\nEn Ajustes puedes cambiar el idioma, la voz y los sonidos, lo que dice por el chat, la ventana pequeña y mucho más.\n- También puedes elegir si los vecinos hablan con su voz, guardar y recuperar copias de tu partida, canjear códigos o empezar con otro moogle."
+    "guide.commands.body": "- /pmog: abre o cierra la ventana grande.\n- /pmog mini: enseña u oculta la ventana pequeña. Para moverla, arrástrala por la parte de abajo, debajo del moogle.\n- /pmog config: abre los ajustes.\n- /pmog guia: abre esta guía.\n- /pmog novedades: abre las novedades de las últimas versiones.\nEn Ajustes puedes cambiar el idioma, la voz y los sonidos, lo que dice por el chat, la ventana pequeña y mucho más.\n- También puedes elegir si los vecinos hablan con su voz, guardar y recuperar copias de tu partida, canjear códigos o empezar con otro moogle."
   },
   "Phrases": {}
 }

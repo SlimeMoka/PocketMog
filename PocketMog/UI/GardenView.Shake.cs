@@ -180,7 +180,7 @@ public sealed partial class GardenView
                 case ShakeCue.Weak or ShakeCue.Good or ShakeCue.Perfect:
                 {
                     var q = g.PushGrade;
-                    grades[Math.Clamp(g.PushDone - 1, 0, TreeShake.Pushes - 1)] = q;
+                    grades[Limit.Clamp(g.PushDone - 1, 0, TreeShake.Pushes - 1)] = q;
                     Leaves(g, 6 + (q * 9));
                     laughT = 0.4f + (q * 0.35f);
                     if (birdT <= 0)

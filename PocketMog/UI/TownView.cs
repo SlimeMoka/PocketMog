@@ -1476,24 +1476,23 @@ public sealed partial class TownView
             var r = TownRooms.Get(Inside);
             var scale = MathF.Max(size.Y / TownRoom.Height, size.X / r.Width);
             var wide = size.X / scale;
-            var goalX = Math.Clamp(at.X - (wide / 2), 0, MathF.Max(0, r.Width - wide));
+            var goalX = Limit.Clamp(at.X - (wide / 2), 0, MathF.Max(0, r.Width - wide));
             var eye = cam0.Follow(new Vector2(goalX, 0), Vector2.Zero, dt);
-            return new TownCam(min, size, new Vector2(Math.Clamp(eye.X, 0, MathF.Max(0, r.Width - wide)), TownRoom.Height - (size.Y / scale)), scale);
+            return new TownCam(min, size, new Vector2(Limit.Clamp(eye.X, 0, MathF.Max(0, r.Width - wide)), TownRoom.Height - (size.Y / scale)), scale);
         }
 
         var talking = Talk.Open && Talk.With != null;
         var target = talking ? MathF.Min(wanted, 390) : wanted;
         span += (target - span) * Math.Clamp(dt * 5, 0, 1);
         var k = size.Y / span;
+        k = MathF.Max(k, size.X / TownMap.Width);
         var view = size / k;
-        if (view.X > TownMap.Width)
-            view = size / (size.X / TownMap.Width);
         var c = at + new Vector2(0, talking ? 26 : -34);
         if (talking && walkers.FirstOrDefault(w => w.Def.Id == Talk.With) is { In: null } who)
             c.X = (at.X + who.At.X) / 2;
         var a = cam0.Follow(c, talking ? Vector2.Zero : flow, dt) - (view / 2);
-        a.X = Math.Clamp(a.X, 0, TownMap.Width - view.X);
-        a.Y = Math.Clamp(a.Y, ScenePainter.VillageTop, TownMap.Height - view.Y);
+        a.X = Limit.Clamp(a.X, 0, TownMap.Width - view.X);
+        a.Y = Limit.Clamp(a.Y, ScenePainter.VillageTop, TownMap.Height - view.Y);
         return new TownCam(min, size, a, k);
     }
 

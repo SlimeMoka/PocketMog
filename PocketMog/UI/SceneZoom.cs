@@ -115,7 +115,7 @@ public sealed unsafe class SceneZoom
         {
             var wheel = ImGui.GetIO().MouseWheel;
             if (wheel != 0)
-                target = Math.Clamp(target * (wheel > 0 ? 1.2f : 1 / 1.2f), 1, MaxZoom);
+                target = Limit.Clamp(target * (wheel > 0 ? 1.2f : 1 / 1.2f), 1, MaxZoom);
         }
 
         if (target < 1.02f)

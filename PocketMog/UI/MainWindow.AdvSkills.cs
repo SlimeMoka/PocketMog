@@ -249,7 +249,7 @@ public sealed partial class MainWindow
         }
 
         var view = ImGui.GetWindowPos().Y + (4 * S);
-        var stick = cardH < ImGui.GetWindowHeight() * 0.42f ? Math.Clamp(view, top.Y, Math.Max(top.Y, bottom - cardH)) : top.Y;
+        var stick = cardH < ImGui.GetWindowHeight() * 0.42f ? Limit.Clamp(view, top.Y, Math.Max(top.Y, bottom - cardH)) : top.Y;
         var edge = 5 * S;
         ImGui.SetCursorScreenPos(new Vector2(top.X - edge, stick - edge));
         using (ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, Vector2.Zero))

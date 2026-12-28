@@ -56,7 +56,7 @@ public sealed class PeerProfile
             var face = new FaceData
             {
                 Eyes = E<EyeStyle>(13), Mouth = E<MouthStyle>(14), Brows = E<BrowStyle>(15), Mark = E<FaceMark>(16), Tuft = E<Tuft>(17),
-                EyeColor = Math.Clamp(I(18), 0, FaceData.EyeColors - 1), NoseColor = Math.Clamp(I(19), 0, FaceData.NoseColors - 1), BlushColor = Math.Clamp(I(20), 0, FaceData.BlushColors - 1),
+                EyeColor = Limit.Clamp(I(18), 0, FaceData.EyeColors - 1), NoseColor = Limit.Clamp(I(19), 0, FaceData.NoseColors - 1), BlushColor = Limit.Clamp(I(20), 0, FaceData.BlushColors - 1),
             };
             string Item(int i, string fallback) => Catalog.Get(p[i]) != null ? p[i] : fallback;
             var stage = E<Stage>(1);

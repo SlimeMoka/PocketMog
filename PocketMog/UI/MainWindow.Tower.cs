@@ -347,7 +347,7 @@ public sealed partial class MainWindow
         var w = ImGui.GetContentRegionAvail().X;
         var gap = 6 * S;
         var n = b.Foes.Count;
-        var cols = Math.Clamp((int)((w + gap) / ((215 * S) + gap)), 1, n);
+        var cols = Limit.Clamp((int)((w + gap) / ((215 * S) + gap)), 1, n);
         var cw = (w - (gap * (cols - 1))) / cols;
         var line = ImGui.GetTextLineHeight();
         var h = (line * 2) + (31 * S);

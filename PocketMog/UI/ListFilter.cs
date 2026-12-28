@@ -78,7 +78,7 @@ public sealed class ListFilter
             avail = ImGui.GetContentRegionAvail().X;
         }
 
-        var width = Math.Clamp(avail - (search.Length > 0 ? 34 * S : 0), 120 * S, 260 * S);
+        var width = Limit.Clamp(avail - (search.Length > 0 ? 34 * S : 0), 120 * S, 260 * S);
         var boxPos = ImGui.GetCursorScreenPos();
         var pad = ImGui.GetStyle().FramePadding;
         using (ImRaii.PushStyle(ImGuiStyleVar.FramePadding, new Vector2(pad.X + (24 * S), pad.Y)))

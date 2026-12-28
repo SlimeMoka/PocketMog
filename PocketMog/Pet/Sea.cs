@@ -6,6 +6,9 @@ namespace PocketMog.Pet;
 
 public sealed class SeaData
 {
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; set; }
+
     public int Built { get; set; }
 
     public Dictionary<string, int> Upgrades { get; set; } = new();
@@ -596,7 +599,7 @@ public sealed class SeaSim
         }
     }
 
-    public double HealWait => Data.HealedAt is { } at && at <= sim.Now ? Math.Clamp(SeaCatalog.HealMinutes - (sim.Now - at).TotalMinutes, 0, SeaCatalog.HealMinutes) / 60 : 0;
+    public double HealWait => Data.HealedAt is { } at && at <= sim.Now ? Limit.Clamp(SeaCatalog.HealMinutes - (sim.Now - at).TotalMinutes, 0, SeaCatalog.HealMinutes) / 60 : 0;
 
     public bool NeedsHeal => sim.Pet.Sick || sim.Pet.Health < 99.5f || sim.Adventure.Data.Injury > 0;
 

@@ -176,7 +176,7 @@ public sealed class BugHunt
 
     private Vector2 Place() => new(R(Side + 16, Math.Max(Side + 40, Width - Side - 16)), R(High, Low));
 
-    private Vector2 Keep(Vector2 p) => new(Math.Clamp(p.X, Side, Math.Max(Side + 10, Width - Side)), Math.Clamp(p.Y, High, Low));
+    private Vector2 Keep(Vector2 p) => new(Limit.Clamp(p.X, Side, Math.Max(Side + 10, Width - Side)), Limit.Clamp(p.Y, High, Low));
 
     public void Update(float dt, Vector2? aim, bool pressed, float width)
     {
@@ -230,7 +230,7 @@ public sealed class BugHunt
 
     private void MoveNet(float dt, Vector2? aim)
     {
-        var to = aim is { } a ? new Vector2(Math.Clamp(a.X, Side - 8, Width - Side + 8), Math.Clamp(a.Y, Top - 10, Bottom)) : Net;
+        var to = aim is { } a ? new Vector2(Limit.Clamp(a.X, Side - 8, Width - Side + 8), Limit.Clamp(a.Y, Top - 10, Bottom)) : Net;
         var speed = Phase == HuntPhase.Caught ? 0 : Swing >= 0 ? 70 : 236 * (1 + Tool.Speed);
         var d = to - Net;
         var len = d.Length();

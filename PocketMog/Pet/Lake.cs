@@ -288,6 +288,9 @@ public sealed class FishRecord
 
 public sealed class LakeData
 {
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; set; }
+
     public Dictionary<string, int> Bag { get; set; } = new();
 
     public Dictionary<string, FishRecord> Album { get; set; } = new();

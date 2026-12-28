@@ -94,7 +94,7 @@ internal sealed class SnowGame : VersusGame
             splat[i] = Math.Max(0, splat[i] - dt);
             sip[i] = Math.Max(0, sip[i] - dt);
             walking[i] = Math.Max(0, walking[i] - (dt * 5));
-            shown[i] += Math.Clamp(match.Sides[i].Hp - shown[i], -60 * dt, 60 * dt);
+            shown[i] += Limit.Clamp(match.Sides[i].Hp - shown[i], -60 * dt, 60 * dt);
         }
     }
 

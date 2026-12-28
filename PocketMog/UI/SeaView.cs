@@ -345,7 +345,7 @@ public sealed partial class SeaView
             var px = ImGui.GetFontSize() * (1.1f + (0.2f * Math.Clamp((n.Life - 1.3f) * 5, 0, 1)));
             var text = UiKit.Measure(n.Text, px);
             var at = v.P(n.At) - (text / 2);
-            at.X = Math.Clamp(at.X, v.Origin.X + 6, Math.Max(v.Origin.X + 6, v.Origin.X + (v.Scale * SeaTrip.Tall * 4) - text.X));
+            at.X = Limit.Clamp(at.X, v.Origin.X + 6, Math.Max(v.Origin.X + 6, v.Origin.X + (v.Scale * SeaTrip.Tall * 4) - text.X));
             UiKit.WriteOutlined(v.Dl, n.Text, px, at, Vg.WithAlpha(n.Col, a), Vg.Col(24, 20, 44, (int)(230 * a)), 1.6f * Dalamud.Interface.Utility.ImGuiHelpers.GlobalScale);
         }
     }

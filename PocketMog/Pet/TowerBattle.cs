@@ -583,7 +583,7 @@ public sealed class TowerBattle
         f.Next = pick;
     }
 
-    private void AddMana(int n) => Mana = Math.Clamp(Mana + n, 0, CombatSkills.MaxMana);
+    private void AddMana(int n) => Mana = Limit.Clamp(Mana + n, 0, CombatSkills.MaxMana);
 
     private void Fill(float k) => Gauge = Math.Min(1, Gauge + k);
 

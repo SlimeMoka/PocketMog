@@ -127,7 +127,7 @@ public sealed partial class MainWindow
             case WardrobeTab:
             {
                 var parts = new[] { "wardrobe.titles", "part.Fur", "part.Pom", "part.Wings", "part.Hat", "part.Accessory", "part.Outfit", "part.Face" };
-                var i = Math.Clamp(wardrobeView, 0, parts.Length - 1);
+                var i = Limit.Clamp(wardrobeView, 0, parts.Length - 1);
                 return (i, Loc.T(parts[i]));
             }
 

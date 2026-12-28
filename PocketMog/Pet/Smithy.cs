@@ -133,7 +133,7 @@ public sealed partial class TownSim
         var rare = rng.NextDouble();
         var rarity = rare < 0.5 ? Rarity.Common : rare < 0.84 ? Rarity.Rare : Rarity.Epic;
         var top = b.Role is { } r ? Adv.Level(r) : Enum.GetValues<Role>().Max(Adv.Level);
-        var gear = AdventureCatalog.MakeGear(rng, b, Math.Clamp(top + rng.Next(-2, 2), 1, AdventureCatalog.MaxLevel), rarity);
+        var gear = AdventureCatalog.MakeGear(rng, b, Limit.Clamp(top + rng.Next(-2, 2), 1, AdventureCatalog.MaxLevel), rarity);
 
         if (rarity != Rarity.Common && rng.NextDouble() < 0.35)
         {

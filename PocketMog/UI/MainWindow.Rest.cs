@@ -363,7 +363,7 @@ public sealed partial class MainWindow
         var paged = foods.Count > cols * rows;
         var per = paged ? (cols * rows) - 2 : cols * rows;
         var pages = Math.Max(1, (foods.Count + per - 1) / per);
-        picnicPage = Math.Clamp(picnicPage, 0, pages - 1);
+        picnicPage = Limit.Clamp(picnicPage, 0, pages - 1);
         var shown = foods.Skip(picnicPage * per).Take(per).ToList();
         var across = paged ? cols : Math.Min(cols, foods.Count);
         var grid = (across * (cell + gap)) - gap;

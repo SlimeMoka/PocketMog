@@ -20,7 +20,7 @@ public sealed partial class MainWindow
 
         var display = ImGui.GetIO().DisplaySize;
         var width = Math.Min(280 * S, display.X);
-        var x = Math.Clamp(max.X - width, 0, Math.Max(0, display.X - width));
+        var x = Limit.Clamp(max.X - width, 0, Math.Max(0, display.X - width));
         var below = max.Y + (10 * S);
         var tall = styleHintHeight > 0 ? styleHintHeight : 160 * S;
         var fitsBelow = below + tall < display.Y;
@@ -34,7 +34,7 @@ public sealed partial class MainWindow
         if (ImGui.Begin("##pmogstylehint", flags))
         {
             var wp = ImGui.GetWindowPos();
-            var mid = Math.Clamp((min.X + max.X) / 2, wp.X + (12 * S), wp.X + width - (12 * S));
+            var mid = Limit.Clamp((min.X + max.X) / 2, wp.X + (12 * S), wp.X + width - (12 * S));
             if (fitsBelow)
                 ImGui.GetForegroundDrawList().AddTriangleFilled(new Vector2(mid - (7 * S), wp.Y), new Vector2(mid + (7 * S), wp.Y), new Vector2(mid, wp.Y - (8 * S)), Vg.Col(255, 215, 100));
 

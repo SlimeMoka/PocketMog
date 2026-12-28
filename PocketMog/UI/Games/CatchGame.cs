@@ -135,11 +135,11 @@ internal sealed class CatchGame : SoloGame
         var before = x;
         if (dizzy <= 0 && input.Inside)
         {
-            var to = Math.Clamp(input.Mouse.X, 24, W - 24);
+            var to = Limit.Clamp(input.Mouse.X, 24, W - 24);
             x += (to - x) * Math.Min(1, dt * 12);
         }
 
-        x = Math.Clamp(x, 24, W - 24);
+        x = Limit.Clamp(x, 24, W - 24);
         vel += (((x - before) / Math.Max(0.001f, dt)) - vel) * Math.Min(1, dt * 14);
         if (jump >= 0)
         {
@@ -303,7 +303,7 @@ internal sealed class CatchGame : SoloGame
             var was = d.Pos.Y;
             d.Pos += new Vector2(d.Vel.X + push, d.Vel.Y) * dt;
             if (d.Pos.X < 10 || d.Pos.X > W - 10)
-                (d.Pos.X, d.Vel.X) = (Math.Clamp(d.Pos.X, 10, W - 10), -d.Vel.X * 0.5f);
+                (d.Pos.X, d.Vel.X) = (Limit.Clamp(d.Pos.X, 10, W - 10), -d.Vel.X * 0.5f);
 
             var mouth = Mouth;
             if (!d.Bounced && d.Pos.Y >= mouth - 7 && was <= mouth + 20 && MathF.Abs(d.Pos.X - x) < Reach && d.Vel.Y > 0)

@@ -194,6 +194,9 @@ public sealed class AdventureResult
 
 public sealed partial class AdventureData
 {
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; set; }
+
     public Role Role { get; set; } = Role.Tank;
 
     public Dictionary<Role, int> Xp { get; set; } = new();
@@ -487,7 +490,7 @@ public static class AdventureCatalog
 
     public static int XpFor(int level)
     {
-        var n = Math.Clamp(level, 1, MaxLevel) - 1;
+        var n = Limit.Clamp(level, 1, MaxLevel) - 1;
         return (40 * n) + (12 * n * n);
     }
 
@@ -947,7 +950,7 @@ public sealed partial class AdventureSim
         var family = pool[rng.Next(pool.Length)].Id;
         var looks = AdventureCatalog.Bases.Where(x => x.FamilyId == family).ToArray();
         var b = looks[rng.Next(looks.Length)];
-        var level = Math.Clamp(place.Level + rng.Next(0, 5), 1, AdventureCatalog.MaxLevel);
+        var level = Limit.Clamp(place.Level + rng.Next(0, 5), 1, AdventureCatalog.MaxLevel);
         return AdventureCatalog.MakeGear(rng, b, level, rarity);
     }
 
@@ -1220,7 +1223,7 @@ public sealed partial class AdventureSim
         a.Questions.Remove(q);
         var def = QuestionCatalog.Get(q.Id);
         var options = def?.Options ?? new[] { ChoiceKind.Safe };
-        option = Math.Clamp(option, 0, options.Length - 1);
+        option = Limit.Clamp(option, 0, options.Length - 1);
         var ev = new AdvEvent { At = at, Kind = AdvEventKind.Choice, Question = q.Id, Option = option, Auto = auto };
         if (AdventureCatalog.Place(a.Place) is not { } place)
             return ev;

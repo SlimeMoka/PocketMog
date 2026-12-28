@@ -183,7 +183,7 @@ internal sealed class SurfGame : SoloGame
                 grounded = true;
 
                 var speed = vel.Length() * MathF.Exp(-d * (held && tangent.Y > 0.12f ? 5f : !held && tangent.Y < -0.12f ? 2.6f : 0.08f));
-                var want = Math.Clamp(speed, Slow, glow > 0 ? Top * 1.12f : Top);
+                var want = Limit.Clamp(speed, Slow, glow > 0 ? Top * 1.12f : Top);
                 vel = Vector2.Normalize(vel.X < 1 ? tangent : vel) * (speed < want ? speed + Math.Min(want - speed, 1600 * d) : want);
             }
         }

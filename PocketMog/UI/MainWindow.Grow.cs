@@ -73,7 +73,7 @@ public sealed partial class MainWindow
             new(FontAwesomeIcon.PaintBrush, Loc.T("garden.tab_decor"), Vg.Col(230, 130, 175), Tip: Hint("garden", DecorSub)),
             new(FontAwesomeIcon.ProjectDiagram, upgrades, Vg.Col(115, 160, 240), points, WithHint("garden", UpgradesSub, points > 0 ? SkillsTabLabel() : null), Old: points > 0 ? $"{upgrades} ({points})" : null),
         };
-        gardenSub = TileTabs("gardentabs", tiles, Math.Clamp(gardenSub, 0, tiles.Length - 1));
+        gardenSub = TileTabs("gardentabs", tiles, Limit.Clamp(gardenSub, 0, tiles.Length - 1));
         if (Classic)
             UiKit.Line();
 

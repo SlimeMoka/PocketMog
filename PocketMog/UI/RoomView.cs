@@ -44,13 +44,13 @@ public static class RoomView
             unit = Math.Max(unit, moogleScale / 1.5f);
             var house = new Vector2(Math.Max(size.X, unit * ScenePainter.WideW), unit * 330);
             var spare = house.X - size.X;
-            var at = Math.Clamp((spare / 2) + (walker.X * unit), 0, spare);
+            var at = Limit.Clamp((spare / 2) + (walker.X * unit), 0, spare);
 
             if (!Views.TryGetValue(id, out var seen) || MathF.Abs(seen - (at / unit)) > 330)
                 seen = at / unit;
             seen += ((at / unit) - seen) * Math.Clamp(ImGui.GetIO().DeltaTime * 3, 0, 1);
             Views[id] = seen;
-            min = new Vector2(view.X - Math.Clamp(seen * unit, 0, spare), viewEnd.Y - house.Y);
+            min = new Vector2(view.X - Limit.Clamp(seen * unit, 0, spare), viewEnd.Y - house.Y);
             max = min + house;
         }
 
@@ -231,12 +231,12 @@ public static class RoomView
         var pad = new Vector2(8, 5);
         var boxSize = textSize + (pad * 2);
         var pos = new Vector2(anchor.X - (boxSize.X / 2), anchor.Y - boxSize.Y - 10);
-        pos.X = Math.Clamp(pos.X, min.X + 4, Math.Max(min.X + 4, max.X - boxSize.X - 4));
+        pos.X = Limit.Clamp(pos.X, min.X + 4, Math.Max(min.X + 4, max.X - boxSize.X - 4));
         pos.Y = Math.Max(min.Y + 4, pos.Y);
 
         dl.AddRectFilled(pos, pos + boxSize, BubbleBg, 8);
         dl.AddRect(pos, pos + boxSize, BubbleLine, 8, ImDrawFlags.None, 1.5f);
-        var tail = new Vector2(Math.Clamp(anchor.X, pos.X + 12, pos.X + boxSize.X - 12), pos.Y + boxSize.Y);
+        var tail = new Vector2(Limit.Clamp(anchor.X, pos.X + 12, pos.X + boxSize.X - 12), pos.Y + boxSize.Y);
         dl.AddTriangleFilled(tail + new Vector2(-6, -1), tail + new Vector2(6, -1), tail + new Vector2(0, 9), BubbleBg);
         dl.AddLine(tail + new Vector2(-6, 0), tail + new Vector2(0, 9), BubbleLine, 1.5f);
         dl.AddLine(tail + new Vector2(6, 0), tail + new Vector2(0, 9), BubbleLine, 1.5f);

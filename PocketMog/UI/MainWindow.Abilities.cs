@@ -22,7 +22,7 @@ public sealed partial class MainWindow
             return clicked;
         var gap = 7 * S;
         var avail = ImGui.GetContentRegionAvail().X;
-        var cols = Math.Clamp((int)((avail + gap) / ((minWidth * S) + gap)), 1, Math.Min(max, tiles.Count));
+        var cols = Limit.Clamp((int)((avail + gap) / ((minWidth * S) + gap)), 1, Math.Min(max, tiles.Count));
         var w = MathF.Floor((avail - (gap * (cols - 1))) / cols);
         var pad = 8 * S;
         var icon = AbilityIcon * S;

@@ -126,7 +126,7 @@ public readonly ref struct CardGrid
         seed = ImGui.GetID(id);
         this.minHeight = minHeight;
         var gap = 7 * UiKit.S;
-        Columns = Math.Clamp((int)((ImGui.GetContentRegionAvail().X + gap) / (minWidth + gap)), 1, max);
+        Columns = Limit.Clamp((int)((ImGui.GetContentRegionAvail().X + gap) / (minWidth + gap)), 1, max);
         using (ImRaii.PushStyle(ImGuiStyleVar.CellPadding, new Vector2(gap / 2, gap / 2)))
             table = ImRaii.Table(id, Columns, ImGuiTableFlags.SizingStretchSame | ImGuiTableFlags.NoPadOuterX | ImGuiTableFlags.NoSavedSettings);
         Open = table;

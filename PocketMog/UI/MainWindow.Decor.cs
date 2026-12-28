@@ -96,6 +96,6 @@ public sealed partial class MainWindow
 
         var (coreMin, coreMax) = ScenePainter.Core(min, max, true);
         var spot = (mouse - dragGrab - coreMin) / (coreMax - coreMin);
-        Sim.Profile.Moved[dragId] = new FurniturePos { X = System.Math.Clamp(spot.X, -ScenePainter.WideReach, 1 + ScenePainter.WideReach), Y = System.Math.Clamp(spot.Y, 0f, 0.98f) };
+        Sim.Profile.Moved[dragId] = new FurniturePos { X = Limit.Clamp(spot.X, -ScenePainter.WideReach, 1 + ScenePainter.WideReach), Y = System.Math.Clamp(spot.Y, 0f, 0.98f) };
     }
 }

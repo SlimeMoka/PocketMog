@@ -87,7 +87,7 @@ public static class NeighborVoice
     {
         if (!All.TryGetValue(id, out var who))
             return null;
-        seconds = Math.Clamp(seconds, 0.35f, Longest);
+        seconds = Limit.Clamp(seconds, 0.35f, Longest);
         var beats = Beats(text, Math.Max(2, (int)(seconds * who.Rate)));
         if (beats.Count == 0)
             return null;
@@ -204,7 +204,7 @@ public static class NeighborVoice
                     var k = Math.Clamp(p / 0.32f, 0, 1);
                     var (fa, fb, fc) = (Mix(from.A, to.A, k) * who.Mouth, Mix(from.B, to.B, k) * who.Mouth, Mix(from.C, to.C, k) * who.Mouth);
                     var hum = beat.Bite == Bite.Hum ? Math.Clamp(1 - (p / 0.3f), 0, 1) : 0;
-                    n = Math.Clamp((int)(6200 / hz), 1, gains.Length);
+                    n = Limit.Clamp((int)(6200 / hz), 1, gains.Length);
                     for (var h = 0; h < n; h++)
                     {
                         var f = hz * (h + 1);

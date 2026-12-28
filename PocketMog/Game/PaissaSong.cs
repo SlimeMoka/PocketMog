@@ -11,11 +11,11 @@ public static class PaissaSong
 
     public static byte[] RenderVersion(int version, float volume)
     {
-        var song = Math.Clamp(version, 0, Versions - 1) / 2;
+        var song = Limit.Clamp(version, 0, Versions - 1) / 2;
         return Render(song, volume, new Random((song * 10) + (version % 2) + 3));
     }
 
-    public static float VersionLength(int version) => Length(Math.Clamp(version, 0, Versions - 1) / 2) * 1.05f;
+    public static float VersionLength(int version) => Length(Limit.Clamp(version, 0, Versions - 1) / 2) * 1.05f;
 
     private const float BaseHz = 1046.5f;
 
@@ -68,7 +68,7 @@ public static class PaissaSong
         const int rate = KupoVoice.Rate;
         var transpose = MathF.Pow(2, ((float)rng.NextDouble() - 0.5f) * 2 / 12f);
         var tempo = 0.95f + ((float)rng.NextDouble() * 0.1f);
-        var notes = Song(Math.Clamp(index, 0, Count - 1));
+        var notes = Song(Limit.Clamp(index, 0, Count - 1));
 
         var samples = new List<float>();
         var phase = 0.0;

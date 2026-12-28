@@ -334,7 +334,7 @@ public partial struct Vg
     {
         if (Hidden(P(cx, cy), (MathF.Max(MathF.Abs(rx), MathF.Abs(ry)) * Wide) + W(thick)))
             return;
-        var n = Math.Clamp((int)(MathF.Abs(a1 - a0) * (rx + ry) * Scale * 0.5f / 1.5f), 5, 16 + (int)Math.Max(0, (((rx + ry) * Scale * 0.5f) - 14) * 0.6f));
+        var n = Limit.Clamp((int)(MathF.Abs(a1 - a0) * (rx + ry) * Scale * 0.5f / 1.5f), 5, 16 + (int)Math.Max(0, (((rx + ry) * Scale * 0.5f) - 14) * 0.6f));
         for (var i = 0; i <= n; i++)
         {
             var a = a0 + ((a1 - a0) * i / n);

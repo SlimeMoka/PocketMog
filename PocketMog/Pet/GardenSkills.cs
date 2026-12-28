@@ -73,7 +73,7 @@ public static class GardenSkills
 
     public static double XpFor(int level)
     {
-        var n = Math.Clamp(level, 1, MaxLevel) - 1;
+        var n = Limit.Clamp(level, 1, MaxLevel) - 1;
         return (25.0 * n) + (5.0 * n * n);
     }
 

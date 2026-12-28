@@ -118,8 +118,8 @@ public sealed partial class GardenView
         anim.Hold = false;
         UpdatePests(dt, width, sim, mouse, inside);
 
-        mx = Math.Clamp(mx, width * 0.1f, width * 0.9f);
-        target = Math.Clamp(target, width * 0.1f, width * 0.9f);
+        mx = Limit.Clamp(mx, width * 0.1f, width * 0.9f);
+        target = Limit.Clamp(target, width * 0.1f, width * 0.9f);
         my += (FeetY - my) * Math.Min(1, dt * 8);
         (walkTo, stroll, marker) = (null, null, null);
         var walk = 0f;
@@ -163,7 +163,7 @@ public sealed partial class GardenView
         {
             hammerT = 0.18f;
             hammerAt = mouse;
-            target = Math.Clamp(mouse.X, width * 0.1f, width * 0.9f);
+            target = Limit.Clamp(mouse.X, width * 0.1f, width * 0.9f);
             var best = -1;
             var bestD = 19f;
             for (var i = 0; i < bugs.Count; i++)

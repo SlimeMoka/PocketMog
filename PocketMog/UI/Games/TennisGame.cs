@@ -114,7 +114,7 @@ internal sealed class TennisGame : SoloGame
         me.Armed = Math.Max(0, me.Armed - dt);
 
         var serving = phase is Phase.Serve or Phase.Toss;
-        Run(me, serving && mineServe ? 46 : Math.Clamp(mouse, 20, Net - 24), RunMe, dt);
+        Run(me, serving && mineServe ? 46 : Limit.Clamp(mouse, 20, Net - 24), RunMe, dt);
         Run(bot, botGoal, RunBot, dt);
 
         switch (phase)
@@ -160,8 +160,8 @@ internal sealed class TennisGame : SoloGame
 
     private static void Run(Side s, float to, float max, float dt)
     {
-        var want = Math.Clamp((to - s.X) * 9, -max, max);
-        s.Vel += Math.Clamp(want - s.Vel, -max * 9 * dt, max * 9 * dt);
+        var want = Limit.Clamp((to - s.X) * 9, -max, max);
+        s.Vel += Limit.Clamp(want - s.Vel, -max * 9 * dt, max * 9 * dt);
         s.X += s.Vel * dt;
         s.Step += s.Vel * dt;
     }
@@ -295,7 +295,7 @@ internal sealed class TennisGame : SoloGame
             return;
 
         var land = Landing();
-        botGoal = Math.Clamp(land, Net + 24, W - 18);
+        botGoal = Limit.Clamp(land, Net + 24, W - 18);
         var ready = ball.X > Net + 18 && InReach(bot.X) && (bounces == 1 ? speed.Y > -40 || ball.X > bot.X : ball.Y < Ground - 60 && quality < 0.4f && H.Hard);
         if (!ready)
             return;

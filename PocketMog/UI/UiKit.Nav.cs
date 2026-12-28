@@ -35,7 +35,7 @@ public static partial class UiKit
             gap = 2 * S;
             split = 7 * S;
             free = high - (pad * 2) - (splits * split) - ((tabs.Count - 1) * gap);
-            row = Math.Clamp(free / tabs.Count, line + (5 * S), 34 * S);
+            row = Limit.Clamp(free / tabs.Count, line + (5 * S), 34 * S);
         }
 
         using var child = ImRaii.Child("##" + id, new Vector2(width, 0), false, ImGuiWindowFlags.NoScrollbar);

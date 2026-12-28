@@ -210,7 +210,7 @@
     "pomshape.Heart": "Heart",
     "pomshape.Double": "Double",
 
-    "mini.tip": "Click: pet · Double-click: expand · Right-click: menu",
+    "mini.tip": "Click: pet · Drag the bottom part: move · Double-click: expand · Right-click: menu",
     "mini.move_title": "How to move this window",
     "mini.move_hint": "Drag it by the bottom part, the highlighted strip below the moogle. Clicking on the moogle pets it instead of moving the window.",
     "mini.move_locked": "It is locked right now and won't move: turn off Lock position in the right-click menu.",

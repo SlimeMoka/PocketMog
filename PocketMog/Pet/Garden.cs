@@ -264,6 +264,9 @@ public sealed class PlotData
 
 public sealed partial class GardenData
 {
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; set; }
+
     public List<PlotData> Plots { get; set; } = new();
 
     public List<OrchardTree> Orchard { get; set; } = new();

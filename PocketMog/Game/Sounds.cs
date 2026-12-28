@@ -82,7 +82,7 @@ public sealed class Sounds : IDisposable
         try
         {
             ReadOnlySpan<float> steps = [1f, 1.122f, 1.26f, 1.335f, 1.498f, 1.682f];
-            var p = steps[Math.Clamp(index, 0, steps.Length - 1)];
+            var p = steps[Limit.Clamp(index, 0, steps.Length - 1)];
             var syl = new[] { new KupoVoice.Syllable(KupoVoice.Consonant.M, p, p, 0.22f, 0.4f) };
             PlayWav(KupoVoice.Render(syl, BaseHz * config.VoicePitch * 0.8f, config.SoundVolume / 100f, rng, VoiceProfile.For(Voice)));
             lastPlayed = DateTime.UtcNow;

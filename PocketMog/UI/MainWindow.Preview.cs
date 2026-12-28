@@ -138,7 +138,7 @@ public sealed partial class MainWindow
         var (a, b) = mainRect;
         ImGui.SetNextWindowPos((a + b) / 2, ImGuiCond.Always, new Vector2(0.5f));
         var pad = new Vector2(16, 14) * S;
-        var width = Math.Clamp(b.X - a.X - (70 * S), 300 * S, 620 * S);
+        var width = Limit.Clamp(b.X - a.X - (70 * S), 300 * S, 620 * S);
         ImGui.SetNextWindowSize(new Vector2(width + (pad.X * 2), 0));
         using var nopad = ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, pad);
         using var clear = ImRaii.PushColor(ImGuiCol.PopupBg, 0u).Push(ImGuiCol.Border, 0u);
@@ -156,7 +156,7 @@ public sealed partial class MainWindow
         PreviewHeader(item);
         var all = previewAchv == null ? PreviewList(item) : Catalog.RewardsOf(previewAchv).Where(CanPreview).ToArray();
         var room = b.Y - a.Y - (330 * S);
-        DrawPreviewScene(item, new Vector2(width, Math.Clamp(width * 0.5f, 150 * S, Math.Max(150 * S, room))));
+        DrawPreviewScene(item, new Vector2(width, Limit.Clamp(width * 0.5f, 150 * S, Math.Max(150 * S, room))));
         PreviewArrows(item, all, width);
 
         if (item.Kind is ItemKind.Background or ItemKind.Furniture)

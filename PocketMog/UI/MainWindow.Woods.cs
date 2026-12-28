@@ -190,7 +190,7 @@ public sealed partial class MainWindow
             new TileTab(FontAwesomeIcon.BoxOpen, Loc.T("woods.tab_box", Woods.Total), Vg.Col(215, 170, 110), 0, Loc.T("woods.tab_box_tip")),
             new TileTab(FontAwesomeIcon.BookOpen, Loc.T("woods.tab_album", Woods.Species, WoodsCatalog.Bugs.Length), Vg.Col(240, 190, 100), 0, Loc.T("woods.tab_album_tip")),
         };
-        woodsSub = SmallPills("woodstabs", tabs, Math.Clamp(woodsSub, 0, tabs.Length - 1));
+        woodsSub = SmallPills("woodstabs", tabs, Limit.Clamp(woodsSub, 0, tabs.Length - 1));
         ImGui.Spacing();
         switch (woodsSub)
         {

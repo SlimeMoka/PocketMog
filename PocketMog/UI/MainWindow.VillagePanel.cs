@@ -481,7 +481,7 @@ public sealed partial class MainWindow
         {
             if (t.Size < 60)
                 continue;
-            var r = Math.Clamp(t.Size * k * 0.36f, 2.6f * S, 9 * S);
+            var r = Limit.Clamp(t.Size * k * 0.36f, 2.6f * S, 9 * S);
             var at = p(t.X, t.Y - 30);
             var leaf = t.Kind switch
             {

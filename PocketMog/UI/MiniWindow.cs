@@ -70,6 +70,10 @@ public sealed class MiniWindow : Window
 
     private float hintHeight;
 
+    private bool hintAgain;
+    private bool hintAgainDone;
+    private Vector2 hintAgainPos;
+
     public override void Draw()
     {
         var scale = ImGuiHelpers.GlobalScale * Config.MiniScale;
@@ -79,6 +83,7 @@ public sealed class MiniWindow : Window
 
         if (RoomView.Draw(plugin, new Vector2(avail.X, sceneHeight), Config.MiniShowRoom, (Config.MiniShowRoom ? 0.9f : 1.1f) * scale, "##minimog", zoom))
             service.Sim.Caress();
+        WatchDrag(sceneHeight);
 
         var hoveredWin = ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem | ImGuiHoveredFlags.ChildWindows);
         if (hoveredWin && ImGui.IsMouseDoubleClicked(ImGuiMouseButton.Left))
@@ -107,8 +112,23 @@ public sealed class MiniWindow : Window
 
         DrawMenu();
 
-        if (!Config.MiniHintSeen)
+        if (!Config.MiniHintSeen || hintAgain)
             MoveHint(scale);
+    }
+
+    private void WatchDrag(float sceneHeight)
+    {
+        var pos = ImGui.GetWindowPos();
+        if (hintAgain && Vector2.Distance(pos, hintAgainPos) > 1)
+            hintAgain = false;
+        if (hintAgainDone || !Config.MiniHintSeen || !ImGui.IsMouseDragging(ImGuiMouseButton.Left, 25 * ImGuiHelpers.GlobalScale)
+            || !ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows))
+            return;
+        var from = ImGui.GetIO().MousePos - ImGui.GetMouseDragDelta(ImGuiMouseButton.Left, 0);
+        if (from.X < pos.X || from.X > pos.X + ImGui.GetWindowWidth() || from.Y < pos.Y || from.Y > pos.Y + 4 + sceneHeight)
+            return;
+        hintAgain = hintAgainDone = true;
+        hintAgainPos = pos;
     }
 
     private void MoveHint(float scale)
@@ -128,12 +148,16 @@ public sealed class MiniWindow : Window
             ImGui.GetColorU32(gold with { W = pulse }), 6 * gs, ImDrawFlags.None, 2 * gs);
         dl.PopClipRect();
 
-        var display = ImGui.GetIO().DisplaySize;
-        var width = Math.Min(Math.Max(size.X, 230 * gs), display.X);
-        var x = Math.Clamp(pos.X, 0, Math.Max(0, display.X - width));
+        var view = ImGui.GetMainViewport();
+        var (from, to) = (view.Pos, view.Pos + view.Size);
+        var middle = pos + (size / 2);
+        if (middle.X < from.X || middle.X > to.X || middle.Y < from.Y || middle.Y > to.Y)
+            (from, to) = (pos - new Vector2(1000 * gs), pos + size + new Vector2(1000 * gs));
+        var width = Math.Min(Math.Max(size.X, 230 * gs), to.X - from.X);
+        var x = Limit.Clamp(pos.X, from.X, Math.Max(from.X, to.X - width));
         var below = pos.Y + size.Y + (6 * gs);
         var tall = hintHeight > 0 ? hintHeight : 200 * gs;
-        var fitsBelow = below + tall < display.Y || pos.Y - (6 * gs) - tall < 0;
+        var fitsBelow = below + tall < to.Y || pos.Y - (6 * gs) - tall < from.Y;
         ImGui.SetNextWindowPos(fitsBelow ? new Vector2(x, below) : new Vector2(x, pos.Y - (6 * gs)), ImGuiCond.Always, new Vector2(0, fitsBelow ? 0 : 1));
         ImGui.SetNextWindowSize(new Vector2(width, 0), ImGuiCond.Always);
         ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(10 * gs, 8 * gs));
@@ -157,6 +181,7 @@ public sealed class MiniWindow : Window
             ImGui.PopTextWrapPos();
             if (UiKit.Button(Loc.T("mini.move_ok")))
             {
+                hintAgain = false;
                 Config.MiniHintSeen = true;
                 Config.Save();
             }

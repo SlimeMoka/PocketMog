@@ -355,7 +355,7 @@ public static class TownMap
             return new List<Vector2> { to };
 
         var g = Grid(works);
-        int At(Vector2 p) => (Math.Clamp((int)(p.Y / Cell), 0, Rows - 1) * Cols) + Math.Clamp((int)(p.X / Cell), 0, Cols - 1);
+        int At(Vector2 p) => (Limit.Clamp((int)(p.Y / Cell), 0, Rows - 1) * Cols) + Limit.Clamp((int)(p.X / Cell), 0, Cols - 1);
         Vector2 Mid(int k) => new(((k % Cols) + 0.5f) * Cell, ((k / Cols) + 0.5f) * Cell);
         var (start, goal) = (At(from), At(to));
         var cost = new Dictionary<int, float> { [start] = 0 };

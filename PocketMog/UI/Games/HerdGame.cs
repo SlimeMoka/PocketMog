@@ -130,7 +130,7 @@ internal sealed class HerdGame : SoloGame
 
         dogSpeed += (want - dogSpeed) * (1 - MathF.Exp(-dt * 11));
         dog += dogSpeed * dt;
-        dog = new Vector2(Math.Clamp(dog.X, 16, PenX - 12), Math.Clamp(dog.Y, FieldTop, FieldBottom));
+        dog = new Vector2(Limit.Clamp(dog.X, 16, PenX - 12), Limit.Clamp(dog.Y, FieldTop, FieldBottom));
         dogStep += dogSpeed.Length() * dt * 0.09f;
         if (MathF.Abs(dogSpeed.X) > 22)
             dogFace = MathF.Sign(dogSpeed.X);
@@ -230,7 +230,7 @@ internal sealed class HerdGame : SoloGame
             if (b.Think <= 0)
             {
                 b.Think = H.Dice(1.6f, 4);
-                b.Roam = new Vector2(Math.Clamp(b.At.X + H.Dice(-70, 60), 40, PenX - 40), Math.Clamp(b.At.Y + H.Dice(-44, 44), FieldTop + 8, FieldBottom - 6));
+                b.Roam = new Vector2(Limit.Clamp(b.At.X + H.Dice(-70, 60), 40, PenX - 40), Limit.Clamp(b.At.Y + H.Dice(-44, 44), FieldTop + 8, FieldBottom - 6));
 
                 if (def.Kind == "boar" && H.Chance(0.4))
                     (b.Boost, b.Roam) = (0.9f, new Vector2(H.Dice(40, PenX - 60), H.Dice(FieldTop + 8, FieldBottom - 6)));
@@ -265,7 +265,7 @@ internal sealed class HerdGame : SoloGame
 
         b.Speed += (want - b.Speed) * (1 - MathF.Exp(-dt * 8));
         b.At += b.Speed * dt;
-        b.At.Y = Math.Clamp(b.At.Y, FieldTop + 2, FieldBottom - 2);
+        b.At.Y = Limit.Clamp(b.At.Y, FieldTop + 2, FieldBottom - 2);
         if (b.Age > 3)
             b.At.X = Math.Max(24, b.At.X);
         if (b.At.X > PenX - 14 && MathF.Abs(b.At.Y - GateY) > GateHalf)

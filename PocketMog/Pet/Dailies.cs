@@ -24,6 +24,9 @@ public sealed record DailyTaskDef(string Id, Func<SaveData, double> Counter, int
 
 public sealed class DailyData
 {
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; set; }
+
     public string? Day { get; set; }
 
     public List<string> Tasks { get; set; } = new();
@@ -156,7 +159,7 @@ public sealed class DailySim
     }
 
     public double Progress(DailyTaskDef task) =>
-        Math.Clamp(task.Counter(sim.Data) - (Data.Baseline.TryGetValue(task.Id, out var b) ? b : 0), 0, task.Goal);
+        Limit.Clamp(task.Counter(sim.Data) - (Data.Baseline.TryGetValue(task.Id, out var b) ? b : 0), 0, task.Goal);
 
     public bool Done(DailyTaskDef task) => Progress(task) >= task.Goal;
 

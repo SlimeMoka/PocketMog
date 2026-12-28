@@ -18,7 +18,7 @@ internal static class CatchCard
         var quality = Loc.T("fish.q." + q.ToString().ToLowerInvariant()) + " · " + Loc.T("fish.r." + rarity.ToString().ToLowerInvariant());
         var foot = note == null ? new List<string>() : UiKit.WrapToWidth(note, width - (24 * gs));
         var tag = isNew ? Loc.T("fishing.new") : isRecord ? Loc.T("fishing.record") : null;
-        var tall = Math.Clamp(size.Y - ((name.Count + 2 + foot.Count) * lineH) - (52 * gs), 44 * gs, 92 * gs);
+        var tall = Limit.Clamp(size.Y - ((name.Count + 2 + foot.Count) * lineH) - (52 * gs), 44 * gs, 92 * gs);
         var height = tall + ((name.Count + 2 + foot.Count) * lineH) + (26 * gs);
 
         var pop = Math.Clamp(shown * 5, 0, 1);

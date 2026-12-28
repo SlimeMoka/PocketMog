@@ -345,7 +345,7 @@ internal sealed class TruffleGame : SoloGame
         {
             Patch(v, i, t);
 
-            if (i % cols == cols - 1 && (int)Math.Clamp((pig.Y - TopY) / Tall, 0, rows - 1) == i / cols)
+            if (i % cols == cols - 1 && (int)Limit.Clamp((pig.Y - TopY) / Tall, 0, rows - 1) == i / cols)
                 Pig(v, t);
         }
 

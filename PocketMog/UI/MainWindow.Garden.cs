@@ -310,7 +310,7 @@ public sealed partial class MainWindow
             gardenGroup = jump;
         gardenJump = null;
 
-        gardenGroup = SmallPills("gshop", groups.Select(g => new TileTab(g.Icon, $"{g.Text} ({g.Note})", g.Color, 0, Loc.T("garden.shop_have", g.Note))).ToArray(), Math.Clamp(gardenGroup, 0, groups.Length - 1));
+        gardenGroup = SmallPills("gshop", groups.Select(g => new TileTab(g.Icon, $"{g.Text} ({g.Note})", g.Color, 0, Loc.T("garden.shop_have", g.Note))).ToArray(), Limit.Clamp(gardenGroup, 0, groups.Length - 1));
         ImGui.Spacing();
         ImGui.TextColored(Dim, groups[gardenGroup].Hint);
         ImGui.Spacing();

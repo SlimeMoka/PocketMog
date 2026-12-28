@@ -168,7 +168,7 @@ internal sealed class WhackGame : SoloGame
 
             var scared = h.Who == Who.Shy && stun <= 0 && Vector2.Distance(mouse, HeadOf(i)) is > 34 and < 80;
             var goal = h.Age < h.Stay ? (scared ? 0.35f : 1) : 0;
-            h.Out += Math.Clamp(goal - h.Out, -dt * 6, dt * 7);
+            h.Out += Limit.Clamp(goal - h.Out, -dt * 6, dt * 7);
             if (h.Age >= h.Stay && h.Out <= 0)
             {
                 h.Busy = false;

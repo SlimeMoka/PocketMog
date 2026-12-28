@@ -121,7 +121,7 @@ internal sealed class SnowMatch
 
     public float Ground(float x)
     {
-        var f = Math.Clamp(x / Step, 0, Land.Length - 1.001f);
+        var f = Limit.Clamp(x / Step, 0, Land.Length - 1.001f);
         var i = (int)f;
         return Land[i] + ((Land[i + 1] - Land[i]) * (f - i));
     }
@@ -144,12 +144,12 @@ internal sealed class SnowMatch
     public float Move(float dx)
     {
         var s = Sides[Turn];
-        dx = Math.Clamp(dx, -(Walk - s.Walked), Walk - s.Walked);
+        dx = Limit.Clamp(dx, -(Walk - s.Walked), Walk - s.Walked);
         var (lo, hi) = Turn == 0 ? (18f, 168f) : (Wide - 168, Wide - 18);
 
         if (s.Wall.Sum() > 0)
             (lo, hi) = Turn == 0 ? (lo, Math.Min(hi, s.WallX - 21)) : (Math.Max(lo, s.WallX + 21), hi);
-        var to = Math.Clamp(s.X + dx, Math.Min(lo, s.X), Math.Max(hi, s.X));
+        var to = Limit.Clamp(s.X + dx, Math.Min(lo, s.X), Math.Max(hi, s.X));
         var went = to - s.X;
         s.X = to;
         s.Walked += MathF.Abs(went);
@@ -315,7 +315,7 @@ internal sealed class SnowMatch
         }
         else if (a == SnowAmmo.Wall)
         {
-            s.WallX = Math.Clamp(s.X + (Dir(Turn) * 40), 30, Wide - 30);
+            s.WallX = Limit.Clamp(s.X + (Dir(Turn) * 40), 30, Wide - 30);
             (s.Wall[0], s.Wall[1]) = (4, 3);
             news.Add(new SnowEvent(SnowNews.Build, Turn, 7, new Vector2(s.WallX, Ground(s.WallX) - 20)));
         }

@@ -277,7 +277,7 @@ public sealed partial class TownSim
     {
         var s = StoryOf(tale);
         var steps = TaleCatalog.Chapter(tale, s.Chapter).Steps;
-        return steps[Math.Clamp(s.Step, 0, steps.Length - 1)];
+        return steps[Limit.Clamp(s.Step, 0, steps.Length - 1)];
     }
 
     public bool StoryOver(string tale) => StoryOf(tale).Chapter > TaleCatalog.ChaptersOf(tale);
@@ -347,7 +347,7 @@ public sealed partial class TownSim
             StoryGoal.Meet or StoryGoal.Talk => s.Met.Count,
             StoryGoal.Give => Data.Pocket.GetValueOrDefault(c.What),
             StoryGoal.Order or StoryGoal.Riddle => 0,
-            _ => Spent(c.What) ? c.Need : (int)Math.Clamp(Counter(c.What) - s.From, 0, c.Need),
+            _ => Spent(c.What) ? c.Need : (int)Limit.Clamp(Counter(c.What) - s.From, 0, c.Need),
         };
         return (Math.Min(got, c.Need), c.Need);
     }
@@ -408,7 +408,7 @@ public sealed partial class TownSim
             AddBond(tale, TownCatalog.StoryBond);
         }
 
-        Reward(def.Picks[Math.Clamp(pick, 0, def.Picks.Length - 1)]);
+        Reward(def.Picks[Limit.Clamp(pick, 0, def.Picks.Length - 1)]);
         return chapter;
     }
 
@@ -484,7 +484,7 @@ public sealed partial class TownSim
 
     public bool ContractFree => !Data.ContractOn && Data.ContractDay != DailyCatalog.GameDay(sim.Now);
 
-    public int ContractGot => Data.ContractOn ? (int)Math.Clamp(Counter(Contract.What) - Data.ContractFrom, 0, Contract.Need) : 0;
+    public int ContractGot => Data.ContractOn ? (int)Limit.Clamp(Counter(Contract.What) - Data.ContractFrom, 0, Contract.Need) : 0;
 
     public bool ContractReady => Data.ContractOn && ContractGot >= Contract.Need;
 

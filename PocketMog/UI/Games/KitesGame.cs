@@ -142,7 +142,7 @@ internal sealed class KitesGame : SoloGame
 
     private void Fly(float dt, in GameInput input)
     {
-        var want = input.Inside ? new Vector2(Math.Clamp(input.Mouse.X, 60, W - 34), Math.Clamp(input.Mouse.Y, Roof, Floor)) : kite;
+        var want = input.Inside ? new Vector2(Limit.Clamp(input.Mouse.X, 60, W - 34), Limit.Clamp(input.Mouse.Y, Roof, Floor)) : kite;
         if ((input.Click || input.Space) && tug <= 0 && stun <= 0)
         {
             tug = Tug;
@@ -165,7 +165,7 @@ internal sealed class KitesGame : SoloGame
         vel += pull * dt;
         vel *= MathF.Exp(-dt * 7.2f);
         kite += vel * dt;
-        kite = new Vector2(Math.Clamp(kite.X, 40, W - 20), Math.Clamp(kite.Y, Roof - 8, Floor + 14));
+        kite = new Vector2(Limit.Clamp(kite.X, 40, W - 20), Limit.Clamp(kite.Y, Roof - 8, Floor + 14));
     }
 
     private void Hoops(float dt)

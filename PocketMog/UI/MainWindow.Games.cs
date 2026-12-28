@@ -30,9 +30,9 @@ public sealed partial class MainWindow
 
     private static Vector2 GameSceneSize(float all, float rest, float wide)
     {
-        var w = Math.Max(wide, Math.Min(Math.Clamp(all * 0.5f, 300 * S, 660 * S), Math.Max(200 * S, rest - (230 * S))));
+        var w = Math.Max(wide, Math.Min(Limit.Clamp(all * 0.5f, 300 * S, 660 * S), Math.Max(200 * S, rest - (230 * S))));
         var room = Math.Max(210 * S, ImGui.GetContentRegionAvail().Y - UiKit.GameButtonHeight - (16 * S));
-        return new Vector2(w, Math.Clamp(w / 1.45f, w / 1.82f, Math.Max(w / 1.82f, room)));
+        return new Vector2(w, Limit.Clamp(w / 1.45f, w / 1.82f, Math.Max(w / 1.82f, room)));
     }
 
     private static Vector2 BigGameSize(float rest)
@@ -198,7 +198,7 @@ public sealed partial class MainWindow
         using var id = ImRaii.PushId("game" + kind);
         var inner = card.Inner;
         var pos = ImGui.GetCursorScreenPos();
-        var banner = new Vector2(inner, Math.Clamp(inner * 0.4f, 78 * S, 138 * S));
+        var banner = new Vector2(inner, Limit.Clamp(inner * 0.4f, 78 * S, 138 * S));
         var lit = ImGui.IsWindowHovered() && ImGui.IsMouseHoveringRect(card.Pos, card.Pos + new Vector2(card.Width, card.Height));
         ImGui.Dummy(banner);
         if (ImGui.IsItemVisible())

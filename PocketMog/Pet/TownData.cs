@@ -91,6 +91,9 @@ public sealed class TownStory
 
 public sealed class TownData
 {
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; set; }
+
     public Dictionary<string, int> Bond { get; set; } = new();
 
     public Dictionary<string, int> Hearts { get; set; } = new();

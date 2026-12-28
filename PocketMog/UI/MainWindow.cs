@@ -175,8 +175,8 @@ public sealed partial class MainWindow : Window, IDisposable
         var playing = games.Active != MinigameKind.None;
         var lake = !playing && (LakeOnScreen || WoodsOnScreen || (tab == GardenTab && gardenView is { GameActive: true }));
         var arranging = decorating || gardenArranging;
-        var gameWidth = Math.Min(Math.Clamp(all * 0.46f, 300 * S, 440 * S), Math.Max(200 * S, free - (230 * S)));
-        var wideWidth = Math.Clamp(Math.Min(free * 0.4f, free - (400 * S)), 190 * S, 600 * S);
+        var gameWidth = Math.Min(Limit.Clamp(all * 0.46f, 300 * S, 440 * S), Math.Max(200 * S, free - (230 * S)));
+        var wideWidth = Limit.Clamp(Math.Min(free * 0.4f, free - (400 * S)), 190 * S, 600 * S);
         var gameSize = GameSceneSize(all, free, wideWidth);
         var leftWidth = playing
             ? gameSize.X
@@ -191,12 +191,12 @@ public sealed partial class MainWindow : Window, IDisposable
 
         if (!playing && ((tab == GardenTab && Config.GardenBig) || ((TownOnScreen || FarmOnScreen) && Config.TownBig) || AwayOnScreen || (TownOnScreen && (puzzle != null || ((Village.Talk.Open || concert != null) && leftWidth < 380 * S)))))
         {
-            leftWidth = Math.Max(leftWidth, free - Math.Clamp(free * 0.29f, 255 * S, 360 * S));
+            leftWidth = Math.Max(leftWidth, free - Limit.Clamp(free * 0.29f, 255 * S, 360 * S));
             var bars = (5 * ((25 * S) + ImGui.GetStyle().ItemSpacing.Y)) + (76 * S) + (AwayOnScreen ? VoyageRow : 0);
-            sceneSize = new Vector2(leftWidth, Math.Clamp(ImGui.GetContentRegionAvail().Y - bars, leftWidth / ScenePainter.WideRatio, leftWidth / ((puzzle != null && TownOnScreen) || AwayOnScreen ? 1.25f : 1.6f)));
+            sceneSize = new Vector2(leftWidth, Limit.Clamp(ImGui.GetContentRegionAvail().Y - bars, leftWidth / ScenePainter.WideRatio, leftWidth / ((puzzle != null && TownOnScreen) || AwayOnScreen ? 1.25f : 1.6f)));
         }
 
-        var broad = Math.Max(leftWidth, free - Math.Clamp(free * 0.29f, 255 * S, 360 * S));
+        var broad = Math.Max(leftWidth, free - Limit.Clamp(free * 0.29f, 255 * S, 360 * S));
         towerCanGrow = broad > leftWidth * 1.05f;
         var gameBig = playing && Config.GamesBig;
         if (gameBig)
@@ -213,13 +213,13 @@ public sealed partial class MainWindow : Window, IDisposable
         {
             leftWidth = broad;
             var under = (3 * (ImGui.GetFontSize() + (10 * S) + ImGui.GetStyle().ItemSpacing.Y)) + (2 * (GameButtonHeight + ImGui.GetStyle().ItemSpacing.Y)) + (34 * S);
-            sceneSize = new Vector2(broad, Math.Clamp(ImGui.GetContentRegionAvail().Y - under, broad / 1.82f, broad / 1.45f));
+            sceneSize = new Vector2(broad, Limit.Clamp(ImGui.GetContentRegionAvail().Y - under, broad / 1.82f, broad / 1.45f));
         }
         else if (!playing && Config.WildBig && (LakeOnScreen || WoodsOnScreen))
         {
             leftWidth = broad;
             var under = (5 * ((25 * S) + ImGui.GetStyle().ItemSpacing.Y)) + (170 * S);
-            sceneSize = new Vector2(broad, Math.Clamp(ImGui.GetContentRegionAvail().Y - under, broad / ScenePainter.WideRatio, broad / CoreRatio));
+            sceneSize = new Vector2(broad, Limit.Clamp(ImGui.GetContentRegionAvail().Y - under, broad / ScenePainter.WideRatio, broad / CoreRatio));
         }
 
         var wheelZoom = roomZoom.Hovered || (tab == GardenTab && rest == null && gardenView?.Zoom.Hovered == true) || (TownOnScreen && Village.Hovered) || (FarmOnScreen && FarmScene.Hovered);

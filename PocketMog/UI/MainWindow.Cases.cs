@@ -124,7 +124,7 @@ public sealed partial class MainWindow
         var wide = ImGui.GetContentRegionAvail().X;
         var gap = 6 * S;
         var least = 74 * S;
-        var cols = Math.Clamp((int)((wide + gap) / (least + gap)), 1, all.Count);
+        var cols = Limit.Clamp((int)((wide + gap) / (least + gap)), 1, all.Count);
         var w = MathF.Min(104 * S, (wide - (gap * (cols - 1))) / cols);
         var line = ImGui.GetTextLineHeight();
         var icon = MathF.Min(20 * S, (w - (10 * S)) / 3);

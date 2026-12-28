@@ -960,8 +960,8 @@ public sealed partial class FarmView
         var view = size / k;
         var c = Me + new Vector2(0, -20);
         var a = cam0.Follow(c, flow, dt) - (view / 2);
-        a.X = Math.Clamp(a.X, 0, FarmMap.Width - view.X);
-        a.Y = Math.Clamp(a.Y, ScenePainter.VillageTop, FarmMap.Height - view.Y);
+        a.X = Limit.Clamp(a.X, 0, FarmMap.Width - view.X);
+        a.Y = Limit.Clamp(a.Y, ScenePainter.VillageTop, FarmMap.Height - view.Y);
         return new TownCam(min, size, a, k);
     }
 
@@ -1327,7 +1327,7 @@ public sealed partial class FarmView
         var s = ImGuiHelpers.GlobalScale;
         var list = new List<BarButton>();
         var gap = 5 * s;
-        var side = MathF.Min(Math.Clamp(size.Y * 0.17f, 29 * s, 44 * s), (size.X - (20 * s) - (gap * 4)) / 5);
+        var side = MathF.Min(Limit.Clamp(size.Y * 0.17f, 29 * s, 44 * s), (size.X - (20 * s) - (gap * 4)) / 5);
         var total = care != null ? 4 : Inside ? 1 : 5;
         var x = min.X + ((size.X - (side * total) - (gap * (total - 1))) / 2);
         var y = min.Y + size.Y - side - (9 * s);
@@ -1366,7 +1366,7 @@ public sealed partial class FarmView
         var crops = FarmCatalog.Crops.Where(c => c.Level <= Farm.Level).ToList();
 
         gap = 3 * s;
-        var small = Math.Clamp(((size.X - (16 * s)) / crops.Count) - gap, 22 * s, MathF.Min(34 * s, MathF.Max(side, 30 * s)));
+        var small = Limit.Clamp(((size.X - (16 * s)) / crops.Count) - gap, 22 * s, MathF.Min(34 * s, MathF.Max(side, 30 * s)));
         var per = Math.Max(1, (int)(((size.X - (16 * s)) / (small + gap)) + 0.01f));
         var rows = (crops.Count + per - 1) / per;
         for (var i = 0; i < crops.Count; i++)

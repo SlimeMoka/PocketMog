@@ -314,7 +314,7 @@ public sealed partial class AdventureSim
 
     public bool TowerStart(int zone = 0)
     {
-        zone = Math.Clamp(zone, 0, TowerFoes.Zones.Length - 1);
+        zone = Limit.Clamp(zone, 0, TowerFoes.Zones.Length - 1);
         if (Data.Tower != null || TowerRunsLeft <= 0 || TowerCantClimb() != null || !TowerOpen(zone))
             return false;
         Data.TowerRunsToday++;
@@ -367,7 +367,7 @@ public sealed partial class AdventureSim
         sim.Pet.Energy = Math.Max(0, sim.Pet.Energy - TowerEnergy);
         sim.Pet.Hunger = Math.Max(0, sim.Pet.Hunger - 0.7f);
         var me = TowerFighter(floor);
-        me.Hp = Math.Clamp((int)MathF.Ceiling(me.MaxHp * run.Hp), 1, me.MaxHp);
+        me.Hp = Limit.Clamp((int)MathF.Ceiling(me.MaxHp * run.Hp), 1, me.MaxHp);
         Data.BestiarySeen ??= new();
         foreach (var id in ids.Where(i => TowerFoes.Boss(i) == null))
             Data.BestiarySeen.Add(id);
@@ -515,7 +515,7 @@ public sealed partial class AdventureSim
             _ => magic ? "circlet" : Data.Role == Role.Tank ? "helm" : "hood",
         };
         var looks = AdventureCatalog.Bases.Where(x => x.FamilyId == family).ToArray();
-        var level = Math.Clamp(Math.Max(TowerCatalog.LevelOf(floor) + 2, Level(Data.Role)), 1, AdventureCatalog.MaxLevel);
+        var level = Limit.Clamp(Math.Max(TowerCatalog.LevelOf(floor) + 2, Level(Data.Role)), 1, AdventureCatalog.MaxLevel);
         return AdventureCatalog.MakeGear(rng, looks[rng.Next(looks.Length)], level, Rarity.Epic);
     }
 

@@ -71,7 +71,7 @@
     "guide.party.body": "If someone in your party also has Pocket Mog, you can sync with the friends button in the header.\n- You only sync if both of you click Sync; it is never automatic.\n- Messages go by private tell and the plugin hides them: people without it see nothing.\n- Your moogles visit each other at home, chat and play together.\n- In this version tennis and hangman are only played against bots, each with a made-up moogle.",
 
     "guide.commands.title": "Commands",
-    "guide.commands.body": "- /pmog: open or close the big window.\n- /pmog mini: show or hide the small window.\n- /pmog config: open the settings.\n- /pmog guide: open this guide.\n- /pmog news: open what changed in the latest versions.\nIn Settings you can change the language, voice and sounds, what it says in chat, the small window and much more.\n- You can also choose whether the neighbors speak with their own voices, save and restore backups of your game, redeem codes or start over with another moogle."
+    "guide.commands.body": "- /pmog: open or close the big window.\n- /pmog mini: show or hide the small window. To move it, drag it by the bottom part, below the moogle.\n- /pmog config: open the settings.\n- /pmog guide: open this guide.\n- /pmog news: open what changed in the latest versions.\nIn Settings you can change the language, voice and sounds, what it says in chat, the small window and much more.\n- You can also choose whether the neighbors speak with their own voices, save and restore backups of your game, redeem codes or start over with another moogle."
   },
   "Phrases": {}
 }

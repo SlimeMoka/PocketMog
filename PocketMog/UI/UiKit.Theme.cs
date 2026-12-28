@@ -73,7 +73,7 @@ public static partial class UiKit
     public static float Transparency
     {
         get => transparency;
-        set => transparency = float.IsFinite(value) ? Math.Clamp(value, 0, MaxTransparency) : 0;
+        set => transparency = float.IsFinite(value) ? Limit.Clamp(value, 0, MaxTransparency) : 0;
     }
 
     private static bool IsBack(ImGuiCol col) => col is ImGuiCol.WindowBg or ImGuiCol.TitleBg or ImGuiCol.TitleBgActive or ImGuiCol.TitleBgCollapsed;

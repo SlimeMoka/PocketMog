@@ -109,7 +109,7 @@ public sealed partial class TownSim
         return true;
     }
 
-    private double WaitFrom(DateTime? at, double hours) => at is { } a && a <= sim.Now ? Math.Clamp(hours - (sim.Now - a).TotalHours, 0, hours) : 0;
+    private double WaitFrom(DateTime? at, double hours) => at is { } a && a <= sim.Now ? Limit.Clamp(hours - (sim.Now - a).TotalHours, 0, hours) : 0;
 
     public double HammockWait => WaitFrom(Data.NapAt, RestCatalog.HammockHours);
 

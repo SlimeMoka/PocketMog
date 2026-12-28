@@ -70,7 +70,7 @@ public sealed class DuoPlay
         var middle = (a.Walker.X + b.Walker.X) / 2;
         for (var i = 0; i < 24; i++)
         {
-            var m = Math.Clamp(middle + ((i % 2 == 0 ? 1 : -1) * (i / 2) * 20), half - RoomWalker.Reach, RoomWalker.Reach - half);
+            var m = Limit.Clamp(middle + ((i % 2 == 0 ? 1 : -1) * (i / 2) * 20), half - RoomWalker.Reach, RoomWalker.Reach - half);
             foreach (var y in new[] { 44f, 52f, 60f, 36f })
             {
                 if (!a.Walker.GoodSpot(m - half, y) || !b.Walker.GoodSpot(m + half, y))

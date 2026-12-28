@@ -227,7 +227,7 @@ public sealed partial class MainWindow
             new TileTab(FontAwesomeIcon.Snowflake, Loc.T("lake.tab_fridge", total), Vg.Col(150, 210, 245), 0, Loc.T("lake.tab_fridge_tip")),
             new TileTab(FontAwesomeIcon.BookOpen, Loc.T("lake.tab_album", Lake.Species, LakeCatalog.Fish.Length), Vg.Col(240, 190, 100), 0, Loc.T("lake.tab_album_tip")),
         };
-        lakeSub = SmallPills("laketabs", tabs, Math.Clamp(lakeSub, 0, tabs.Length - 1));
+        lakeSub = SmallPills("laketabs", tabs, Limit.Clamp(lakeSub, 0, tabs.Length - 1));
         ImGui.Spacing();
         switch (lakeSub)
         {

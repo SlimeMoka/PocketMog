@@ -12,7 +12,7 @@ public static class TownText
     public static string Lost(ErrandData e)
     {
         var list = TownTalk.Book(e.Neighbor).Of("perdidos");
-        return list.Count == 0 ? Loc.T("town.pk.lost") : list[Math.Clamp(int.TryParse(e.Item, out var i) ? i : 0, 0, list.Count - 1)];
+        return list.Count == 0 ? Loc.T("town.pk.lost") : list[Limit.Clamp(int.TryParse(e.Item, out var i) ? i : 0, 0, list.Count - 1)];
     }
 
     public static string Room(string room)

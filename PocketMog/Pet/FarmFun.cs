@@ -88,7 +88,7 @@ public sealed partial class FarmSim
 
     private const int LeastTiles = 5;
 
-    private int LandGoal(string id, int full) => Data.TasksToday.Contains(id) ? full : Math.Clamp(Data.Did.GetValueOrDefault(id) + TilesToDo(id == "drive"), 1, full);
+    private int LandGoal(string id, int full) => Data.TasksToday.Contains(id) ? full : Limit.Clamp(Data.Did.GetValueOrDefault(id) + TilesToDo(id == "drive"), 1, full);
 
     private int TilesToDo(bool driving)
     {

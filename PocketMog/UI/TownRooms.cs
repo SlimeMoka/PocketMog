@@ -74,7 +74,7 @@ public sealed record TownRoom(string Id, float Width, Vector2 Host, RoomSpot[] S
 
     public Vector2 Nearest(Vector2 p)
     {
-        p = new Vector2(Math.Clamp(p.X, 26, Width - 26), Math.Clamp(p.Y, Top, Bottom));
+        p = new Vector2(Limit.Clamp(p.X, 26, Width - 26), Limit.Clamp(p.Y, Top, Bottom));
         foreach (var s in Solids)
         {
             if (p.X > s.X0 && p.X < s.X1)

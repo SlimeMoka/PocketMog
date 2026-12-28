@@ -75,7 +75,7 @@ public sealed partial class MainWindow
     private void PlacePostcard(PlaceDef[] places, PlaceDef chosen)
     {
         var w = ImGui.GetContentRegionAvail().X;
-        var h = Math.Clamp(w * 0.36f, 140 * S, 230 * S);
+        var h = Limit.Clamp(w * 0.36f, 140 * S, 230 * S);
         var pos = ImGui.GetCursorScreenPos();
         var max = pos + new Vector2(w, h);
         ImGui.Dummy(new Vector2(w, h));

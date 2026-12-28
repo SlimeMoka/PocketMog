@@ -107,7 +107,7 @@ internal sealed class StarsGame : SoloGame
         clock += dt;
         miss = Math.Max(0, miss - dt);
         if (input.Inside)
-            lens += (new Vector2(Math.Clamp(input.Mouse.X, 0, W), Math.Clamp(input.Mouse.Y, 0, 330)) - lens) * (1 - MathF.Exp(-dt * 18));
+            lens += (new Vector2(Limit.Clamp(input.Mouse.X, 0, W), Math.Clamp(input.Mouse.Y, 0, 330)) - lens) * (1 - MathF.Exp(-dt * 18));
         if (show > 0)
         {
             show -= dt;

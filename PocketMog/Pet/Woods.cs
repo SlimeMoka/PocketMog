@@ -139,6 +139,9 @@ public sealed class BugRecord
 
 public sealed class WoodsData
 {
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; set; }
+
     public Dictionary<string, int> Box { get; set; } = new();
 
     public Dictionary<string, BugRecord> Album { get; set; } = new();

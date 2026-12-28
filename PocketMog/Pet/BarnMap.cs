@@ -46,7 +46,7 @@ public static class BarnMap
 
     public static Vector2 Nearest(Vector2 p, int stalls)
     {
-        p = new Vector2(Math.Clamp(p.X, 28.5f, Width(stalls) - 28.5f), Math.Clamp(p.Y, Top, Bottom));
+        p = new Vector2(Limit.Clamp(p.X, 28.5f, Width(stalls) - 28.5f), Limit.Clamp(p.Y, Top, Bottom));
         while (!Free(p, stalls) && p.Y < Bottom)
             p.Y += 4;
         return p;

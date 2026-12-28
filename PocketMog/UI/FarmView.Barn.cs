@@ -192,9 +192,9 @@ public sealed partial class FarmView
         var width = BarnMap.Width(Stalls);
         var scale = MathF.Max(size.Y / BarnMap.Height, size.X / width);
         var wide = size.X / scale;
-        var goalX = Math.Clamp(at.X - (wide / 2), 0, MathF.Max(0, width - wide));
+        var goalX = Limit.Clamp(at.X - (wide / 2), 0, MathF.Max(0, width - wide));
         var eye = cam0.Follow(new Vector2(goalX, 0), Vector2.Zero, dt);
-        var from = new TownCam(min, size, new Vector2(Math.Clamp(eye.X, 0, MathF.Max(0, width - wide)), BarnMap.Height - (size.Y / scale)), scale);
+        var from = new TownCam(min, size, new Vector2(Limit.Clamp(eye.X, 0, MathF.Max(0, width - wide)), BarnMap.Height - (size.Y / scale)), scale);
         return CareCam(from, width);
     }
 

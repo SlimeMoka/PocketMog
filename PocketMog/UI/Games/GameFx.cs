@@ -200,7 +200,7 @@ internal sealed class GameFx
             var px = ImGui.GetFontSize() * GameHud.Zoom * w.Size * pop;
             var ts = UiKit.Measure(w.Text, px);
             var p = v.P(w.At) - (ts / 2);
-            p.X = Math.Clamp(p.X, min.X + 4, Math.Max(min.X + 4, max.X - ts.X - 4));
+            p.X = Limit.Clamp(p.X, min.X + 4, Math.Max(min.X + 4, max.X - ts.X - 4));
             var a = Math.Min(1, w.Life * 3);
             UiKit.WriteOutlined(v.Dl, w.Text, px, p, Vg.WithAlpha(w.Col, a), Vg.Col(44, 26, 34, (int)(225 * a)), Math.Max(1, px * 0.075f));
         }

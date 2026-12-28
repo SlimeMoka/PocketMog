@@ -268,7 +268,7 @@ public sealed class TownDialogue
             }
         }
 
-        slid = Math.Clamp(slid, 0, hidden);
+        slid = Limit.Clamp(slid, 0, hidden);
         dl.PushClipRect(new Vector2(min.X, hidden > 1 ? roof - (2 * s) : min.Y), new Vector2(min.X + size.X, foot + (3 * s)), true);
         for (var c = 0; c < columns; c++)
         {

@@ -170,7 +170,7 @@ public static class FarmVoice
                 var open = Smooth(Math.Clamp(p / Math.Max(0.02f, c.Bite), 0, 1));
                 if (j % 64 == 0)
                 {
-                    n = Math.Clamp((int)(6500 / hz), 1, gains.Length);
+                    n = Limit.Clamp((int)(6500 / hz), 1, gains.Length);
                     for (var h = 0; h < n; h++)
                     {
                         var f = hz * (h + 1);

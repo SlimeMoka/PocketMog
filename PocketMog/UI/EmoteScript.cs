@@ -207,7 +207,7 @@ public sealed class EmoteScript
         if (turns > 0)
         {
             to[(int)Ch.Spin].Base = 0;
-            step.Sways = Math.Clamp((int)(step.Length / 0.34f), 1, turns);
+            step.Sways = Limit.Clamp((int)(step.Length / 0.34f), 1, turns);
         }
 
         step.From = from;

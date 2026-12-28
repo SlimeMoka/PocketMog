@@ -180,7 +180,7 @@ internal sealed class MemoryGame : SoloGame
         {
             c.Deal = Math.Max(0, c.Deal - dt);
             var up = c.Up || c.Found || peek > 0.3f || lens > 0.3f;
-            c.Flip += Math.Clamp((up ? 1 : 0) - c.Flip, -dt * 5, dt * 5);
+            c.Flip += Limit.Clamp((up ? 1 : 0) - c.Flip, -dt * 5, dt * 5);
             c.Pop = Math.Max(0, c.Pop - (dt * 2.4f));
             c.Shake = Math.Max(0, c.Shake - (dt * 2.6f));
         }

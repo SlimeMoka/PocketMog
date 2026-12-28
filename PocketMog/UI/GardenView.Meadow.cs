@@ -63,7 +63,7 @@ public sealed partial class GardenView
 
     private static Vector2 Nearest(Vector2 p, float width)
     {
-        p = new Vector2(Math.Clamp(p.X, 30 - Side, width + Side - 30), Math.Clamp(p.Y, 180, 320));
+        p = new Vector2(Limit.Clamp(p.X, 30 - Side, width + Side - 30), Math.Clamp(p.Y, 180, 320));
         if (Free(p, width))
             return p;
         var (best, least) = (new Vector2(p.X, FeetY), MathF.Abs(p.Y - FeetY));
@@ -93,7 +93,7 @@ public sealed partial class GardenView
             look = null;
         var margin = width * 0.17f;
         var want = look ?? (!here || GameActive ? 0 : mx < margin ? (mx - margin) * 1.7f : mx > width - margin ? (mx - width + margin) * 1.7f : 0);
-        want = Math.Clamp(want, -Side, Side);
+        want = Limit.Clamp(want, -Side, Side);
         cam += (want - cam) * (1 - MathF.Exp(-dt * (GameActive ? 9 : 4)));
         if (MathF.Abs(want - cam) < 0.1f)
             cam = want;
@@ -105,7 +105,7 @@ public sealed partial class GardenView
     {
         var s = ImGuiHelpers.GlobalScale;
         var half = new Vector2(12, 21) * s;
-        var c = new Vector2(side < 0 ? min.X + half.X + (5 * s) : min.X + size.X - half.X - (5 * s), min.Y + Math.Clamp(size.Y * 0.43f, Math.Min(90 * s, size.Y - (27 * s)), Math.Max(90 * s, size.Y - (27 * s))));
+        var c = new Vector2(side < 0 ? min.X + half.X + (5 * s) : min.X + size.X - half.X - (5 * s), min.Y + Limit.Clamp(size.Y * 0.43f, Math.Min(90 * s, size.Y - (27 * s)), Math.Max(90 * s, size.Y - (27 * s))));
         return (c - half, c + half);
     }
 

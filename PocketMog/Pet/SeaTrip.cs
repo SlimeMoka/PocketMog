@@ -769,7 +769,7 @@ public sealed partial class SeaTrip
                 var pace = (b.Big ? 40 : b.Fish.Mood switch { FishMood.Nervous => 74, FishMood.Calm => 36, _ => 52 }) * wild;
                 b.At.X += (b.Right ? 1 : -1) * pace * dt * (0.75f + (0.4f * MathF.Sin(b.Beat * 1.7f)));
                 var y = b.Home + (MathF.Sin(b.Beat * (b.Big ? 0.8f : 1.3f)) * (b.Big ? 16 : 20) * wild);
-                b.At.Y += (Math.Clamp(y, Water + b.Tall + 8, Tall - 16) - b.At.Y) * MathF.Min(1, dt * 2);
+                b.At.Y += (Limit.Clamp(y, Water + b.Tall + 8, Tall - 16) - b.At.Y) * MathF.Min(1, dt * 2);
                 var edge = b.Big ? b.Long * 0.7f : -b.Long - 16;
                 if ((b.Right && b.At.X > Width - edge) || (!b.Right && b.At.X < edge))
                 {

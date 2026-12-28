@@ -210,7 +210,7 @@ public sealed partial class FarmView
         var scale = from.Scale * MathF.Pow(near / from.Scale, k);
         var view = from.Size / scale;
         var a = careEye - new Vector2(view.X / 2, view.Y * 0.69f);
-        a = new Vector2(Math.Clamp(a.X, 0, MathF.Max(0, width - view.X)), Math.Clamp(a.Y, 0, BarnMap.Height - view.Y));
+        a = new Vector2(Limit.Clamp(a.X, 0, MathF.Max(0, width - view.X)), Limit.Clamp(a.Y, 0, BarnMap.Height - view.Y));
 
         var w = near <= from.Scale ? 1 : (1 - MathF.Pow(from.Scale / near, k)) / (1 - (from.Scale / near));
         return new TownCam(from.Min, from.Size, Vector2.Lerp(from.At, a, Math.Clamp(w, 0, 1)), scale);

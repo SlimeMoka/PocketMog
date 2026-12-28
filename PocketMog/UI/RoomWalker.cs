@@ -75,8 +75,8 @@ public sealed class RoomWalker
 
     public void GoTo(float x, float y, float at)
     {
-        goalX = Math.Clamp(x, -Reach, Reach);
-        goalY = Math.Clamp(y, Far, Near);
+        goalX = Limit.Clamp(x, -Reach, Reach);
+        goalY = Limit.Clamp(y, Far, Near);
         pace = at;
         doubtAt = float.NaN;
         gazeAt = null;
@@ -137,8 +137,8 @@ public sealed class RoomWalker
 
                 if (aside > 4 && Blocked(X + (dir * 14), Y))
                     want *= 0.12f;
-                speed += Math.Clamp(want - speed, -170 * dt, 95 * dt);
-                Y += Math.Clamp(y - Y, -Math.Max(16, pace * 0.7f) * dt, Math.Max(16, pace * 0.7f) * dt);
+                speed += Limit.Clamp(want - speed, -170 * dt, 95 * dt);
+                Y += Limit.Clamp(y - Y, -Math.Max(16, pace * 0.7f) * dt, Math.Max(16, pace * 0.7f) * dt);
             }
 
             var go = Math.Min(far, speed * dt);
@@ -161,7 +161,7 @@ public sealed class RoomWalker
 
         Walking = moving && (speed > 1 || stuck > 0);
         var face = Walking ? dir : gazeAt is { } g && MathF.Abs(g - X) > 6 ? MathF.Sign(g - X) : 0;
-        Face += Math.Clamp(face - Face, -5.5f * dt, 5.5f * dt);
+        Face += Limit.Clamp(face - Face, -5.5f * dt, 5.5f * dt);
 
         if (dt > 0)
             Gait.Update(dt, (new Vector2(X, Y) - from) / (dt * 1.5f));
@@ -284,7 +284,7 @@ public sealed class RoomWalker
                 bans.Add((lo, hi));
         }
 
-        want = Math.Clamp(want, Far, Near);
+        want = Limit.Clamp(want, Far, Near);
         float? best = null;
         void Try(float y)
         {

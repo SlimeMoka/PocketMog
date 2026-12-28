@@ -168,5 +168,5 @@ public static class TowerFoes
         new("stars", 91, new[] { "star", "crystal", "drake", "ghost", "wisp" }),
     };
 
-    public static TowerZone ZoneOf(int floor) => Zones[Math.Clamp((floor - 1) / 10, 0, Zones.Length - 1)];
+    public static TowerZone ZoneOf(int floor) => Zones[Limit.Clamp((floor - 1) / 10, 0, Zones.Length - 1)];
 }

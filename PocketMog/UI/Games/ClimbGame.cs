@@ -109,7 +109,7 @@ internal sealed class ClimbGame : SoloGame
                 return;
             }
 
-            var x = Math.Clamp(lastX + (H.Dice(50, 128) * (H.Chance(0.5) ? 1 : -1)), -Half + 30, Half - 30);
+            var x = Limit.Clamp(lastX + (H.Dice(50, 128) * (H.Chance(0.5) ? 1 : -1)), -Half + 30, Half - 30);
             if (MathF.Abs(x - lastX) < 40)
                 x = lastX + (lastX > 0 ? -84 : 84);
             var roll = H.Rng.NextDouble();
@@ -150,7 +150,7 @@ internal sealed class ClimbGame : SoloGame
             if (s.Broken >= 0)
                 s.Broken += dt;
             if (s.Kind == Kind.Swing)
-                s.At.X = Math.Clamp(s.Base + (MathF.Sin((clock * 1.2f) + s.Phase) * 46), -Half + 20, Half - 20);
+                s.At.X = Limit.Clamp(s.Base + (MathF.Sin((clock * 1.2f) + s.Phase) * 46), -Half + 20, Half - 20);
         }
 
         foreach (var b in bugs)
@@ -170,9 +170,9 @@ internal sealed class ClimbGame : SoloGame
             return;
         }
 
-        var want = input.Inside ? Math.Clamp(input.Mouse.X - (W / 2), -Half, Half) : pos.X;
+        var want = input.Inside ? Limit.Clamp(input.Mouse.X - (W / 2), -Half, Half) : pos.X;
         vel.X += (Math.Clamp((want - pos.X) * 7, -340, 340) - vel.X) * (1 - MathF.Exp(-dt * 11));
-        pos.X = Math.Clamp(pos.X + (vel.X * dt), -Half - 6, Half + 6);
+        pos.X = Limit.Clamp(pos.X + (vel.X * dt), -Half - 6, Half + 6);
         if (saved > 0)
         {
             Lift(dt);

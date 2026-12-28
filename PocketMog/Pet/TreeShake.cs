@@ -350,9 +350,9 @@ public sealed class TreeShake
 
     private void Walk(float goal, float dt)
     {
-        goal = Math.Clamp(goal, 24 - Half, Half - 24);
+        goal = Limit.Clamp(goal, 24 - Half, Half - 24);
         var top = Dizzy > 0 ? 0 : Stung > 0 ? 170f : 310f;
-        var want = Math.Clamp((goal - X) * 11, -top, top);
+        var want = Limit.Clamp((goal - X) * 11, -top, top);
         if (!Dashing)
             vel += (want - vel) * (1 - MathF.Exp(-dt * 16));
         var to = X + (vel * dt);
@@ -364,7 +364,7 @@ public sealed class TreeShake
             dash = DashRest - 0.24f;
         }
 
-        X = Math.Clamp(to, 24 - Half, Half - 24);
+        X = Limit.Clamp(to, 24 - Half, Half - 24);
     }
 
     private void Drop(float dt)
@@ -409,7 +409,7 @@ public sealed class TreeShake
             }
 
             f.Pos += f.Vel * dt;
-            f.Pos.X = Math.Clamp(f.Pos.X, 16 - Half, Half - 16);
+            f.Pos.X = Limit.Clamp(f.Pos.X, 16 - Half, Half - 16);
             f.Turn += dt * (f.Floaty && !f.Bounced ? 0 : 3 + (f.Vel.X * 0.05f));
 
             var over = before < CatchY + 12 && f.Pos.Y >= CatchY && f.Vel.Y > 0;

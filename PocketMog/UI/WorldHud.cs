@@ -21,8 +21,8 @@ public static class WorldHud
         var lines = UiKit.WrapToWidth(text, wide - line - (24 * s));
         var box = new Vector2(lines.Max(l => ImGui.CalcTextSize(l).X) + line + (22 * s), (lines.Count * line) + (8 * s));
         p -= new Vector2(box.X / 2, box.Y);
-        p.X = Math.Clamp(p.X, min.X + (6 * s), MathF.Max(min.X + (6 * s), min.X + size.X - box.X - (6 * s)));
-        p.Y = Math.Clamp(p.Y, min.Y + (6 * s), min.Y + size.Y - box.Y - (6 * s));
+        p.X = Limit.Clamp(p.X, min.X + (6 * s), MathF.Max(min.X + (6 * s), min.X + size.X - box.X - (6 * s)));
+        p.Y = Limit.Clamp(p.Y, min.Y + (6 * s), min.Y + size.Y - box.Y - (6 * s));
 
         var row = min.Y + (10 * s) + line + (8 * s);
         if (top.At == min && p.Y < row && (p.X < top.Left || p.X + box.X > top.Right))

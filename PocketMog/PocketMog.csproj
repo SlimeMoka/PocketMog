@@ -1,9 +1,11 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.6.0</Version>
+    <Version>0.1.6.1</Version>
     <Description>A pocket moogle to raise: feed it, play with it and watch it grow, kupo!</Description>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IsPackable>false</IsPackable>
+    <PathMap>$(MSBuildProjectDirectory)=/PocketMog</PathMap>
+    <EnableSourceLink>false</EnableSourceLink>
   </PropertyGroup>
 
   <PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)\testcodes.local') And '$(PublicBuild)' != 'true'">

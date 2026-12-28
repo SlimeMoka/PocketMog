@@ -543,6 +543,7 @@ public sealed class PetSim
     public void Load(SaveData data)
     {
         Data = data;
+        SaveRepair.FromAchievements(Profile);
         foreach (var id in Catalog.StarterItems)
             Profile.Owned.Add(id);
         FixPlacedSlots();

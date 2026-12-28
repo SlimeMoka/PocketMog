@@ -26,9 +26,9 @@ public static class HiveCatalog
     private static readonly int[] Prices = { 350, 900, 1800 };
     private static readonly int[] Levels = { 2, 5, 8 };
 
-    public static int Price(int index) => Prices[Math.Clamp(index, 0, Max - 1)];
+    public static int Price(int index) => Prices[Limit.Clamp(index, 0, Max - 1)];
 
-    public static int Level(int index) => Levels[Math.Clamp(index, 0, Max - 1)];
+    public static int Level(int index) => Levels[Limit.Clamp(index, 0, Max - 1)];
 }
 
 public sealed partial class GardenData

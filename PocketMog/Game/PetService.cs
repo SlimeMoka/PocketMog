@@ -83,7 +83,11 @@ public sealed class PetService : IDisposable
     {
         var inGame = Plugin.InGame;
         if (wasInGame && !inGame)
+        {
             Save();
+            store.Keep(Character);
+        }
+
         wasInGame = inGame;
 
         var id = inGame ? Plugin.PlayerState.ContentId : 0;
@@ -160,6 +164,7 @@ public sealed class PetService : IDisposable
         clientState.Login -= OnLogin;
         Sounds.Dispose();
         Save();
+        store.Keep(Character);
     }
 
     public bool LoadFailed => store.LastLoadFailed;
